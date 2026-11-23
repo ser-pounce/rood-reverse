@@ -1822,13 +1822,11 @@ int func_800E2F5C(func_800E78F4_t* state, int (*test)(func_800E78F4_t*, int), in
     return -1;
 }
 
-#ifdef NON_MATCHING
-#define VS_REG_VAR(type, name, reg) type name
-#else
-#define VS_REG_VAR(type, name, reg) register type name __asm__(reg)
-#endif
-
-extern int (*D_800F1760[][4])();
+extern struct {
+    int (*unk0[4])(func_800E78F4_t*, int, int, int (*)(func_800E78F4_t*, int));
+    int (*unk10[4])(func_800E78F4_t*, int, int, int (*)(func_800E78F4_t*, int));
+    int (*unk20[4])(func_800E78F4_t*, int, int (*)(func_800E78F4_t*, int));
+} D_800F1760;
 
 void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
 {
@@ -1841,11 +1839,11 @@ void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
     int counter;
     int blockedCw;
     int blockedCcw;
-    VS_REG_VAR(int, step, "$5");
+    int step;
     int distance;
-    VS_REG_VAR(int, limit, "$3");
-    VS_REG_VAR(u_int, value, "$2");
-    VS_REG_VAR(func_800E78F4_t*, self, "$4");
+    int limit;
+    u_int value;
+    func_800E78F4_t* self;
     vs_TileWord point;
     vs_TilePosition* pointer;
     vs_TileWord probe1;
@@ -1865,7 +1863,8 @@ void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
 
         if (mode < 0) {
             func_800E4BB8(state);
-            goto stop;
+            func_800E2CCC(state);
+            return;
         }
 
         state->unk188 = state->unk190.direction;
@@ -1930,12 +1929,13 @@ void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
                 value = func_800D8400(state, clockwise, counter, angle);
                 probe1.value = value;
 
-                if ((&probe1)->fields.extra == 2) {
+                if (probe1.fields.extra == 2) {
                     if (!state->unk156) {
                         state->unk156 = 0xFE;
                     }
 
-                    goto stop;
+                    func_800E2CCC(state);
+                    return;
                 }
 
                 if (value) {
@@ -1950,13 +1950,14 @@ void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
                 }
             }
 
-            if (D_800F1760[0][type](state, clockwise, counter, test)) {
+            if (D_800F1760.unk0[type](state, clockwise, counter, test)) {
                 state->unk188 = state->unk190.direction;
                 func_800DEEFC(state, 5);
                 return;
             }
 
-            goto stop;
+            func_800E2CCC(state);
+            return;
         }
 
         if (blockedCw) {
@@ -1986,12 +1987,13 @@ void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
             value = func_800D8400(state, 0, 0, blockedCw ? counter : clockwise);
             probe2.value = value;
 
-            if ((&probe2)->fields.extra == 2) {
+            if (probe2.fields.extra == 2) {
                 if (!state->unk156) {
                     state->unk156 = 0xFE;
                 }
 
-                goto stop;
+                func_800E2CCC(state);
+                return;
             }
 
             if (value) {
@@ -2023,13 +2025,14 @@ void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
         }
 
         if (step) {
-            if (D_800F1760[1][type](state, state->unk188, blockedCw ? 1 : -1, test)) {
+            if (D_800F1760.unk10[type](state, state->unk188, blockedCw ? 1 : -1, test)) {
                 state->unk188 = state->unk190.direction;
                 func_800DEEFC(state, 5);
                 return;
             }
 
-            goto stop;
+            func_800E2CCC(state);
+            return;
         }
 
         func_800DEEFC(state, 5);
@@ -2048,20 +2051,13 @@ void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
         value = func_800D8400(state, 0, 0, clockwise);
         probe3.value = value;
 
-        if ((&probe3)->fields.extra == 2) {
-#ifdef NON_MATCHING
+        if (probe3.fields.extra == 2) {
             if (!state->unk156) {
-#else
-            // Comparing against $zero assembles like bnez but keeps gcc from merging this
-            // body with the two identical ones above.
-            register int zero __asm__("$0");
-
-            if (state->unk156 == zero) {
-#endif
                 state->unk156 = 0xFE;
             }
 
-            goto stop;
+            func_800E2CCC(state);
+            return;
         }
 
         if (value) {
@@ -2076,19 +2072,11 @@ void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
         }
     }
 
-    if (type != 1 || state->unk4) {
-        if (D_800F1760[2][type](state, clockwise, test)) {
-            goto found;
-        }
+    if ((type == 1 && !state->unk4) || !D_800F1760.unk20[type](state, clockwise, test)) {
+        func_800E2CCC(state);
+        return;
     }
 
-stop:
-    func_800E2CCC(state);
-    return;
-
-found:
     state->unk188 = state->unk190.direction;
     func_800DEEFC(state, 5);
 }
-
-#undef VS_REG_VAR

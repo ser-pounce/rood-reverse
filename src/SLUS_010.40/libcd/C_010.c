@@ -1,10 +1,13 @@
-extern int D_80039C1C;
-extern int D_80039C3C;
-extern int D_80039C40;
+#include <stddef.h>
+#include <libcd.h>
 
-void StSetMask(int arg0, int arg1, int arg2)
+extern int StStartFrame;
+extern int StEndFrame;
+extern int StSTART_FLAG;
+
+void StSetMask(u_long mask, u_long start, u_long end)
 {
-    D_80039C40 = arg0;
-    D_80039C1C = arg1;
-    D_80039C3C = arg2;
+    StSTART_FLAG = mask;
+    StStartFrame = start;
+    StEndFrame = end;
 }

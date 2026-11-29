@@ -1,3 +1,15 @@
-#include "common.h"
+#include "libcdInternal.h"
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libcd/C_002", StClearRing);
+void StClearRing(void)
+{
+    StReadIndex = 0;
+    StFrameStartIndex = 0;
+    StWriteIndex = 0;
+    StFrameDmaPending = 0;
+
+    init_ring_status(0, StRingSize);
+
+    StCdIntrFlag = 0;
+    StExpectedSector = 0;
+    StFrameCount = 0;
+}

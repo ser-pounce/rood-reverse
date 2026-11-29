@@ -2,14 +2,14 @@
 
 void StClearRing(void)
 {
-    StReadIndex = 0;
-    StFrameStartIndex = 0;
-    StWriteIndex = 0;
-    StFrameDmaPending = 0;
+    StRingIdx3 = 0;
+    StRingIdx2 = 0;
+    StRingIdx1 = 0;
+    StFinalSector = 0;
 
     init_ring_status(0, StRingSize);
 
     StCdIntrFlag = 0;
-    StExpectedSector = 0;
-    StFrameCount = 0;
+    Stsector_offset = 0;
+    Stframe_no = 0;
 }

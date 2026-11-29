@@ -12,7 +12,7 @@ extern void DsReadMode(u_int);
 extern int VSyncCallbacks(int, void (*)());
 extern void (*D_800321FC)();
 extern void (*D_80032200)();
-extern int D_8003221C;
+extern int DsInitialized;
 extern void CD_init(void);
 extern void CD_initvol(void);
 extern void CD_flush(void);
@@ -32,7 +32,7 @@ void DS_init(void)
     D_800321FC = func_80024F34;
     D_80032200 = func_8002559C;
     VSyncCallbacks(0, func_80024BDC);
-    D_8003221C = 1;
+    DsInitialized = 1;
     D_8003267C = 1;
 }
 

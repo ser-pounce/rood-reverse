@@ -1,3 +1,25 @@
-#include "common.h"
+#include "libcdInternal.h"
+#include <libapi.h>
+#include <libds.h>
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libcd/C_003", StUnSetRing);
+extern int DsInitialized;
+extern volatile u_char* CdRegIndex;
+extern volatile u_char* CdRegRequest;
+
+void StUnSetRing(void)
+{
+    EnterCriticalSection();
+
+    if (DsInitialized == 1) {
+        DsDataCallback(NULL);
+        DsReadyCallback(NULL);
+    } else {
+        CdDataCallback(NULL);
+        CdReadyCallback(NULL);
+    }
+
+    *CdRegIndex = 0;
+    *CdRegRequest = 0;
+
+    ExitCriticalSection();
+}

@@ -23,6 +23,12 @@ typedef struct {
 
 extern u_char D_800F175C[];
 
+extern struct {
+    int (*unk0[4])(func_800E78F4_t*, int, int, int (*)(func_800E78F4_t*, int));
+    int (*unk10[4])(func_800E78F4_t*, int, int, int (*)(func_800E78F4_t*, int));
+    int (*unk20[4])(func_800E78F4_t*, int, int (*)(func_800E78F4_t*, int));
+} D_800F1760;
+
 int func_800DFAF8(func_800E78F4_t* arg0, vs_TilePosition arg1, int arg2);
 void func_800E1238(func_800E78F4_t*, int);
 
@@ -386,7 +392,7 @@ int func_800E02B4(func_800E78F4_t* arg0, int arg1, int arg2)
     }
 
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
-        func_800E78F4_t* other = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actor->id];
+        func_800E78F4_t* other = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actor->slot];
         D_800F4538_t* model = other->unk58;
 
         if (other->unk88 == arg0->unk88 || other->unk88 == 0) {
@@ -415,8 +421,8 @@ int func_800E02B4(func_800E78F4_t* arg0, int arg1, int arg2)
 
         if (ABS(dx) <= radius && ABS(dz) <= radius && ABS(dy) <= height) {
             VS_SCRATCH_AT(D_1F8003D0_t*, 0x3D0)->unk2 |= 1 << arg1;
-            VS_SCRATCH_AT(D_1F8003D0_t*, 0x3D0)->unk4[arg1] = actor->id + 1;
-            return actor->id + 1;
+            VS_SCRATCH_AT(D_1F8003D0_t*, 0x3D0)->unk4[arg1] = actor->slot + 1;
+            return actor->slot + 1;
         }
     }
 
@@ -1822,4 +1828,273 @@ int func_800E2F5C(func_800E78F4_t* state, int (*test)(func_800E78F4_t*, int), in
     return -1;
 }
 
-INCLUDE_ASM("build/src/BATTLE/BATTLE.PRG/nonmatchings/770A4", func_800E3600);
+void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
+{
+    int (*test)(func_800E78F4_t*, int);
+    int mask;
+    int mode;
+    int diagonal;
+    int direction;
+    int clockwise;
+    int counter;
+    int blockedCw;
+    int blockedCcw;
+    int from;
+    int to;
+    u_int quadrant;
+    int cardinal;
+    u_int rawQuadrant;
+    u_int point;
+    vs_TilePosition* pointer;
+
+    if (type == 2 || type == 3) {
+        test = func_800E0678;
+        mask = 12;
+    } else {
+        test = func_800D9B6C;
+        mask = 11;
+    }
+
+    if (state->unk190.unk0) {
+        mode = func_800E2F5C(state, test, mask);
+
+        if (mode < 0) {
+            func_800E4BB8(state);
+            func_800E2CCC(state);
+
+            return;
+        }
+
+        state->unk188 = state->unk190.direction;
+
+        func_800DEEFC(state, mode);
+
+        return;
+    }
+
+    quadrant = (angle & (ONE - 1)) / (ONE / 4);
+    direction = (angle & 0x3FF) > ONE / 8 ? ((quadrant + 1) & 3) * 2 : quadrant * 2;
+
+    *(vs_TilePosition*)&point = state->unk34;
+    pointer = (vs_TilePosition*)&point;
+    pointer->x += VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[direction].dx;
+    pointer->z += VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[direction].dz;
+
+    if (direction & 2) {
+        to = state->unk168.x;
+        from = state->unk34.x;
+    } else {
+        to = state->unk168.z;
+        from = state->unk34.z;
+    }
+
+    {
+#ifdef NON_MATCHING
+        int limit = state->unkB2;
+#else
+        register int limit asm("$3") = state->unkB2;
+#endif
+
+        if (abs(to - from) <= limit) {
+            limit = abs(to - from);
+        }
+
+        point = func_800E49D8(state, point, direction, limit);
+    }
+
+    if (point) {
+        pointer = (vs_TilePosition*)&point;
+        pointer->surface = 0;
+        state->unk170 = *pointer;
+
+        func_800DEEFC(state, 14);
+
+        return;
+    }
+
+    if (angle & 0x3FF) {
+        rawQuadrant = angle / (ONE / 4);
+        clockwise = ((rawQuadrant + 1) * 2) & 7;
+        counter = (rawQuadrant * 2) & 7;
+        diagonal = (rawQuadrant * 2 + 1) & 7;
+        blockedCw = test(state, clockwise);
+        blockedCcw = test(state, counter);
+
+        if (!blockedCw && !blockedCcw) {
+            if (state->unk156 == 0 || state->unk156 > 0x7E) {
+                int tile = func_800D8400(state, clockwise, counter, angle);
+                pointer = (vs_TilePosition*)&tile;
+
+                if (pointer->extra == 2) {
+                    if (state->unk156) {
+                        func_800E2CCC(state);
+
+                        return;
+                    }
+
+                    state->unk156 = 0xFE;
+
+                    func_800E2CCC(state);
+
+                    return;
+                }
+
+                if (tile) {
+                    if (!func_800E47E4(state, tile)
+                        || !func_800E4180(state, 0x80, 2, state->unk89)) {
+
+                        state->unk170 = *pointer;
+                        func_800DEEFC(state, 14);
+                    }
+
+                    return;
+                }
+            }
+
+            if (!D_800F1760.unk0[type](state, clockwise, counter, test)) {
+                func_800E2CCC(state);
+                return;
+            }
+
+            state->unk188 = state->unk190.direction;
+
+            func_800DEEFC(state, 5);
+
+            return;
+        }
+
+        if (blockedCw && blockedCcw) {
+            if (!test(state, diagonal)) {
+
+                state->unk188 = direction == clockwise ? clockwise : counter;
+                func_800DEEFC(state, 5);
+
+                return;
+            }
+
+            state->unk188 = angle;
+            func_800DEEFC(state, 7);
+            return;
+        }
+
+        if (blockedCw) {
+            state->unk188 = clockwise;
+        } else {
+            state->unk188 = counter;
+        }
+
+        if (state->unk156 == 0 || state->unk156 > 0x7E) {
+            int tile = func_800D8400(state, 0, 0, blockedCw ? counter : clockwise);
+            pointer = (vs_TilePosition*)&tile;
+
+            if (pointer->extra == 2) {
+                if (state->unk156) {
+                    func_800E2CCC(state);
+
+                    return;
+                }
+
+                state->unk156 = 0xFE;
+                func_800E2CCC(state);
+
+                return;
+            }
+
+            if (tile) {
+                if (!func_800E47E4(state, tile)
+                    || !func_800E4180(state, 0x80, 2, state->unk89)) {
+                    state->unk170 = *pointer;
+                    func_800DEEFC(state, 14);
+                }
+
+                return;
+            }
+        }
+
+        if (type == 0 || type == 2) {
+            mode = 0;
+
+            if ((state->unk188 & 2) ? state->unk34.x == state->unk168.x
+                                    : state->unk34.z == state->unk168.z) {
+                mode = 1;
+            }
+        } else {
+            mode = 0;
+
+            if (state->unk4) {
+                mode = rcos(((blockedCw ? counter : clockwise) * 512 - angle) & 0xFFF)
+                    >= 0xF77;
+            }
+        }
+
+        if (mode) {
+            if (!D_800F1760.unk10[type](state, state->unk188, blockedCw ? 1 : -1, test)) {
+                func_800E2CCC(state);
+
+                return;
+            }
+
+            state->unk188 = state->unk190.direction;
+            func_800DEEFC(state, 5);
+
+            return;
+        }
+
+        func_800DEEFC(state, 5);
+
+        return;
+    }
+
+    cardinal = (angle / (ONE / 8)) & 6;
+
+    if (test(state, cardinal)) {
+        state->unk188 = angle;
+        func_800DEEFC(state, 7);
+
+        return;
+    }
+
+    if (state->unk156 == 0 || state->unk156 > 0x7E) {
+
+        int tile = func_800D8400(state, 0, 0, cardinal);
+        pointer = (vs_TilePosition*)&tile;
+
+        if (pointer->extra == 2) {
+            if (state->unk156) {
+                func_800E2CCC(state);
+
+                return;
+            }
+
+            state->unk156 = 0xFE;
+            func_800E2CCC(state);
+
+            return;
+        }
+
+        if (tile) {
+            if (!func_800E47E4(state, tile)
+                || !func_800E4180(state, 0x80, 2, state->unk89)) {
+                state->unk170 = *pointer;
+                func_800DEEFC(state, 14);
+            }
+
+            return;
+        }
+    }
+
+    if (type == 1 && !state->unk4) {
+        func_800E2CCC(state);
+
+        return;
+    }
+
+    if (!D_800F1760.unk20[type](state, cardinal, test)) {
+        func_800E2CCC(state);
+
+        return;
+    }
+
+    state->unk188 = state->unk190.direction;
+    func_800DEEFC(state, 5);
+}

@@ -1,8 +1,5 @@
 #include "spu.h"
 
-extern long D_80030894;
-extern void _spu_Fw(u_char* addr, u_int size);
-
 u_long SpuWrite(u_char* addr, u_long size)
 {
     if (size > 0x7EFF0) {

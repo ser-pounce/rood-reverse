@@ -25,6 +25,8 @@ typedef struct {
 } SpuMallocRec;
 
 u_int _spu_FsetRXXa(int reg, u_int addr);
+u_int _spu_Fr(u_char* addr, u_int size);
+u_int _spu_Fw(u_char* addr, u_int size);
 
 extern SpuReverbAttr _spu_rev_attr;
 extern SpuRegs* _spu_RXX;
@@ -34,3 +36,4 @@ extern SpuTransferCallbackProc _spu_transferCallback;
 extern int _spu_AllocBlockNum;
 extern int _spu_AllocLastNum;
 extern SpuMallocRec* _spu_memList;
+extern int D_80030894;

@@ -1,20 +1,18 @@
 #include "common.h"
-#include <libcd.h>
+#include "libcdInternal.h"
 
 int CD_init(void);
 void CD_initintr(void);
 int CD_initvol(void);
 
-extern u_char D_80032208;
+extern u_char CD_status;
 extern CdlLOC D_80032214;
-extern u_char D_80032218;
-extern u_char D_80032219;
 
-int CdStatus(void) { return D_80032208; }
+int CdStatus(void) { return CD_status; }
 
-int CdMode(void) { return D_80032218; }
+int CdMode(void) { return CD_mode; }
 
-int CdLastCom(void) { return D_80032219; }
+int CdLastCom(void) { return CD_com; }
 
 CdlLOC* CdLastPos(void) { return &D_80032214; }
 

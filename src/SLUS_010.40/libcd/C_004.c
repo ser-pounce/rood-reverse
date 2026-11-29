@@ -1,7 +1,6 @@
 #include "common.h"
 #include "libcdInternal.h"
 
-extern int StSkipLoc;
 extern CdlLOC StBackLoc;
 extern int StBackFrame;
 

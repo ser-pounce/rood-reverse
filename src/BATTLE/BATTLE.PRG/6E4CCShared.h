@@ -497,7 +497,7 @@ int func_800E4624(SVECTOR*, SVECTOR*, int, int);
 int func_800E4690(vs_TilePosition, int);
 int func_800E4764(func_800E78F4_t*, int*, int*);
 int func_800E47E4(func_800E78F4_t*, u_int);
-u_int func_800E49D8(func_800E78F4_t*, vs_TilePosition, int, int);
+u_int func_800E49D8(func_800E78F4_t*, u_int, int, int);
 void func_800E48A8(func_800E78F4_t*, int, int);
 void func_800E48F8(func_800E78F4_t*);
 void func_800E4904(func_800E78F4_t*);

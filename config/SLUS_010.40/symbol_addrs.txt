@@ -236,6 +236,7 @@ StGetNext = 0x80022484;
 StSetMask = 0x80022544;
 StCdInterrupt = 0x80022564;
 CD_memcpy_words = 0x80022E80;
+CD_dma_start = 0x80022EAC;
 CdIntToPos = 0x80023054;
 CdPosToInt = 0x80023158;
 DS_CQ_flush = 0x80023300;

@@ -1,25 +1,15 @@
-#include "common.h"
-#include <libcd.h>
-
-extern int StCdIntrFlag;
-extern u_long D_80039C4C;
-extern int D_80039C34;
-extern int D_80039C30;
-extern int D_80039C2C;
-extern int D_80039C24;
-extern u_short D_80039C0C;
-extern int D_80039C08;
-
-void init_ring_status(int start, u_int count);
+#include "libcdInternal.h"
 
 void StClearRing(void)
 {
-    D_80039C34 = 0;
-    D_80039C30 = 0;
-    D_80039C2C = 0;
-    D_80039C24 = 0;
-    init_ring_status(0, D_80039C4C);
+    StRingIdx3 = 0;
+    StRingIdx2 = 0;
+    StRingIdx1 = 0;
+    StFinalSector = 0;
+
+    init_ring_status(0, StRingSize);
+
     StCdIntrFlag = 0;
-    D_80039C0C = 0;
-    D_80039C08 = 0;
+    Stsector_offset = 0;
+    Stframe_no = 0;
 }

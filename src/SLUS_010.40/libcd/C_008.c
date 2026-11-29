@@ -1,16 +1,11 @@
-#include "common.h"
-#include <libcd.h>
+#include "libcdInternal.h"
 
-extern u_long* D_80039C48;
-
-void init_ring_status(int start, u_int count)
+void init_ring_status(u_long first_sector, u_long sector_count)
 {
-    u_int i = 0;
+    int i;
 
-    if (count != 0) {
-        do {
-            u_long* p = D_80039C48 + (i + start) * HEADER_SIZE;
-            *p = 0;
-        } while (++i < count);
+    for (i = 0; i < sector_count; ++i) {
+        u_long* header = (void*)(StRingAddr + (i + first_sector));
+        *header = 0;
     }
 }

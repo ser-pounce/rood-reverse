@@ -1,30 +1,25 @@
-#include "common.h"
-#include <libcd.h>
-
-extern u_long* D_80039C48;
-extern u_long D_80039C4C;
-extern int D_80039C34;
+#include "libcdInternal.h"
 
 u_long StFreeRing(u_long* base)
 {
+    StHEADER* ring = StRingAddr;
+    int first_sector =
+        (base - (u_long*)(ring + StRingSize)) / (SECTOR_SIZE - HEADER_SIZE);
+    StHEADER* record = ring + first_sector;
+    short sectors = record->nSectors;
+    short status = record->id;
     int i;
-    int idx;
-    short n;
-    short* hdr;
 
-    idx = (base - (D_80039C48 + D_80039C4C * HEADER_SIZE)) / (SECTOR_SIZE - HEADER_SIZE);
-    hdr = (short*)(D_80039C48 + idx * HEADER_SIZE);
-    n = hdr[3];
-    if (hdr[0] == StLOCK) {
-        i = 0;
-        if (n > 0) {
-            do {
-                short* p = (short*)(D_80039C48 + (i + idx) * HEADER_SIZE);
-                *p = 0;
-            } while (++i < n);
+    if (status == StLOCK) {
+        for (i = 0; i < sectors; i++) {
+            short* header = (void*)(StRingAddr + (i + first_sector));
+            *header = StFREE;
         }
-        D_80039C34 = i + idx;
+
+        StRingIdx3 = i + first_sector;
+
         return 0;
     }
+
     return 1;
 }

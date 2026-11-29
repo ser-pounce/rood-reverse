@@ -11,13 +11,13 @@ int CD_getsector2(void* madr, int size);
 int CD_datasync(int mode);
 int CD_cw(u_char com, u_char* param, u_char* result, int async);
 
-extern CdlCB D_800321FC;
-extern CdlCB D_80032200;
+extern CdlCB CD_cbsync;
+extern CdlCB CD_cbready;
 extern int D_80032204;
-extern u_char D_80032208; /* CD status */
+extern u_char CD_status; /* CD status */
 extern int D_80032174[]; /* commands that take a CdlLOC parameter */
-extern char* D_80032220[];
-extern char* D_800322A0[];
+extern char* CD_comstr[];
+extern char* CD_intstr[];
 extern char D_80010284[];
 
 void CdFlush(void) { CD_flush(); }
@@ -36,7 +36,7 @@ char* CdComstr(u_char com)
     if (com > 27) {
         return D_80010284;
     }
-    return D_80032220[com];
+    return CD_comstr[com];
 }
 
 char* CdIntstr(u_char intr)
@@ -44,7 +44,7 @@ char* CdIntstr(u_char intr)
     if (intr > 6) {
         return D_80010284;
     }
-    return D_800322A0[intr];
+    return CD_intstr[intr];
 }
 
 int CdSync(int mode, u_char* result) { return CD_sync(mode, result); }
@@ -53,17 +53,17 @@ int CdReady(int mode, u_char* result) { return CD_ready(mode, result); }
 
 CdlCB CdSyncCallback(CdlCB func)
 {
-    CdlCB old = D_800321FC;
+    CdlCB old = CD_cbsync;
 
-    D_800321FC = func;
+    CD_cbsync = func;
     return old;
 }
 
 CdlCB CdReadyCallback(CdlCB func)
 {
-    CdlCB old = D_80032200;
+    CdlCB old = CD_cbready;
 
-    D_80032200 = func;
+    CD_cbready = func;
     return old;
 }
 
@@ -71,23 +71,23 @@ CdlCB CdReadyCallback(CdlCB func)
  * position. */
 static inline int CD_controlRetry(u_char com, u_char* param, u_char* result, int async)
 {
-    CdlCB old = D_800321FC;
+    CdlCB old = CD_cbsync;
     int count = 4;
 
     while (count--) {
-        D_800321FC = NULL;
-        if (com != CdlNop && (D_80032208 & CdlStatShellOpen)) {
+        CD_cbsync = NULL;
+        if (com != CdlNop && (CD_status & CdlStatShellOpen)) {
             CD_cw(CdlNop, NULL, NULL, 0);
         }
         if (param == NULL || D_80032174[com] == 0
             || CD_cw(CdlSetloc, param, result, 0) == 0) {
-            D_800321FC = old;
+            CD_cbsync = old;
             if (CD_cw(com, param, result, async) == 0) {
                 return 0;
             }
         }
     }
-    D_800321FC = old;
+    CD_cbsync = old;
     return -1;
 }
 

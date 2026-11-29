@@ -1,25 +1,25 @@
-#include "common.h"
-#include <libcd.h>
+#include "libcdInternal.h"
 #include <libapi.h>
+#include <libds.h>
 
-extern int D_8003221C;
-extern volatile u_char* D_80032524; /* CD-ROM index/status register (0x1F801800) */
-extern volatile u_char* D_80032530; /* CD-ROM register 3 (0x1F801803) */
-
-void DsDataCallback(void (*func)());
-void* DsReadyCallback(void* func);
+extern int DsInitialized;
+extern volatile u_char* CdRegIndex;
+extern volatile u_char* CdRegRequest;
 
 void StUnSetRing(void)
 {
     EnterCriticalSection();
-    if (D_8003221C == 1) {
+
+    if (DsInitialized == 1) {
         DsDataCallback(NULL);
         DsReadyCallback(NULL);
     } else {
         CdDataCallback(NULL);
         CdReadyCallback(NULL);
     }
-    *D_80032524 = 0;
-    *D_80032530 = 0;
+
+    *CdRegIndex = 0;
+    *CdRegRequest = 0;
+
     ExitCriticalSection();
 }

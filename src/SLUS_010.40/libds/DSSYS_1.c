@@ -42,9 +42,9 @@ extern volatile DslCB D_80039E5C;
 
 extern void DsReadMode(u_int);
 extern int VSyncCallbacks(int, void (*)());
-extern void (*D_800321FC)();
-extern void (*D_80032200)();
-extern int D_8003221C;
+extern void (*CD_cbsync)();
+extern void (*CD_cbready)();
+extern int DsInitialized;
 extern void CD_init(void);
 extern void CD_initvol(void);
 extern void CD_flush(void);
@@ -64,10 +64,10 @@ void DS_init(void)
     D_80039E50 = NULL;
     DS_reset_members();
     DsReadMode(0);
-    D_800321FC = func_80024F34;
-    D_80032200 = func_8002559C;
+    CD_cbsync = func_80024F34;
+    CD_cbready = func_8002559C;
     VSyncCallbacks(0, func_80024BDC);
-    D_8003221C = 1;
+    DsInitialized = 1;
     D_8003267C.active = 1;
 }
 
@@ -115,8 +115,8 @@ void func_8002480C(void)
 {
     D_8003267C.active = 0;
     CD_flush();
-    D_800321FC = NULL;
-    D_80032200 = NULL;
+    CD_cbsync = NULL;
+    CD_cbready = NULL;
     VSyncCallbacks(0, NULL);
 }
 

@@ -47,11 +47,12 @@ $(patsubst %,$(BUILD)/src/SLUS_010.40/%.c.o,libpad/PADIF libpad/PADSEQD libetc/I
 $(BUILD)/src/SLUS_010.40/libds/DSSYS_2.c.o: CC1VER := 2.7.2-cdk
 $(BUILD)/src/SLUS_010.40/libds/DSSYS_2.c.o: CC1FLAGS += -mmips-as
 
-# libcd BIOS was built with the CDK 2.7.2 cc1 (MIPS-as syntax): getintr's result[] loops keep their
-# index (no strength reduction) and reorg fills delay slots from branch-target threads. Previously
-# matched BIOS code is byte-identical either way.
-$(BUILD)/src/SLUS_010.40/libcd/BIOS.c.o: CC1VER := 2.7.2-cdk
-$(BUILD)/src/SLUS_010.40/libcd/BIOS.c.o: CC1FLAGS += -mmips-as
+# libcd was built with the CDK 2.7.2 cc1 (MIPS-as syntax), as upstream now builds it: BIOS's getintr
+# result[] loops keep their index (no strength reduction) and reorg fills delay slots from
+# branch-target threads. SYS and SYS_2 keep their own settings above and below.
+LIBCD_CDK := CDROM BIOS C_002 C_003 C_004 C_005 C_007 C_008 C_009 C_010 C_011
+$(patsubst %,$(BUILD)/src/SLUS_010.40/libcd/%.c.o,$(LIBCD_CDK)): CC1VER := 2.7.2-cdk
+$(patsubst %,$(BUILD)/src/SLUS_010.40/libcd/%.c.o,$(LIBCD_CDK)): CC1FLAGS += -mmips-as
 
 # libspu SPU was built with the CDK 2.7.2 cc1 (MIPS-as syntax): its newer reorg drops the spurious
 # `addiu v1,v1,-1` after the DMA timeout loops that 2.7.2-psx's mark_target_live_regs emits. All

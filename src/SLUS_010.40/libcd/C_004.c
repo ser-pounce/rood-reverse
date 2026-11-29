@@ -1,35 +1,36 @@
 #include "common.h"
-#include <libcd.h>
+#include "libcdInternal.h"
 
-extern u_long* D_80039C48;
-extern int D_80039C30;
-extern int D_80039C2C;
-extern int D_80039C24;
-extern int D_80039C80;
-extern CdlLOC D_80039C88;
-extern u_long D_80039C8C;
-extern void (*D_80039C98)(void);
+extern CdlLOC StBackLoc;
+extern int StBackFrame;
 
 void data_ready_callback(void)
 {
-    u_long* h;
+    StHEADER* record = &StRingAddr[StRingIdx2];
+    u_short* id = &record->id;
 
-    h = D_80039C48 + D_80039C30 * HEADER_SIZE;
-    *(u_short*)h = StCOMPLETE;
-    D_80039C88 = ((StHEADER*)h)->loc;
-    D_80039C8C = h[2];
-    D_80039C30 = D_80039C2C;
-    if (D_80039C98 != NULL) {
-        D_80039C98();
+    *id = StCOMPLETE;
+    StBackLoc = record->loc;
+    StBackFrame = record->frameCount;
+    StRingIdx2 = StRingIdx1;
+
+    if (StFunc1) {
+        StFunc1();
     }
-    D_80039C24 = 0;
+
+    StFinalSector = 0;
 }
 
 int StGetBackloc(CdlLOC* loc)
 {
-    if (D_80039C80 != 0) {
-        return -1;
+    int frame;
+
+    if (StSkipLoc == 0) {
+        CdIntToPos(CdPosToInt(&StBackLoc) + 1, loc);
+        frame = StBackFrame;
+    } else {
+        frame = -1;
     }
-    CdIntToPos(CdPosToInt(&D_80039C88) + 1, loc);
-    return D_80039C8C;
+
+    return frame;
 }

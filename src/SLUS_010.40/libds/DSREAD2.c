@@ -1,7 +1,7 @@
 #include "common.h"
 #include <libds.h>
 
-extern int D_80039C80;
+extern int StSkipLoc;
 void data_ready_callback(void);
 void func_80026238(void);
 
@@ -13,9 +13,9 @@ int DsRead2(DslLOC* pos, int mode)
 
     if (mode & DslModeStream) {
         if (mode & DslModeSize1) {
-            D_80039C80 = 0;
+            StSkipLoc = 0;
         } else {
-            D_80039C80 = 1;
+            StSkipLoc = 1;
         }
         oldData = DsDataCallback(data_ready_callback);
         oldReady = DsReadyCallback((DslCB)func_80026238);

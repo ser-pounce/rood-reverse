@@ -1,9 +1,4 @@
-#include <stddef.h>
-#include <libcd.h>
-
-extern int StStartFrame;
-extern int StEndFrame;
-extern int StSTART_FLAG;
+#include "libcdInternal.h"
 
 void StSetMask(u_long mask, u_long start, u_long end)
 {

@@ -4,7 +4,13 @@
 
 extern StHEADER* StRingAddr;
 extern u_long StRingSize;
+extern int StRgb24;
 extern int StCdIntrFlag;
+extern int StCHANNEL;
+extern int CChannel;
+extern int StEmu_Addr;
+extern void (*StFunc1)();
+extern void (*StFunc2)();
 extern int Stframe_no;
 extern short Stsector_offset;
 extern int StFinalSector;

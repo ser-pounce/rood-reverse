@@ -12,7 +12,8 @@
 /tools/.sysdeps
 /tools/python
 /tools/objdiff
-/tools/old-gcc
+/tools/old-gcc/*
+!/tools/old-gcc/2.7.2-cdk-961023/
 /tools/mkpsxiso
 /tools/xdelta
 /progress.json

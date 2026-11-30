@@ -49,8 +49,8 @@ int CD_sync(int mode, u_char* result);
 extern u_char CD_result[3][8];
 extern CD_Timeout CD_timeout;
 
-void (*CD_cbsync)() = NULL;
-void (*CD_cbready)() = NULL;
+CdlCB CD_cbsync = NULL;
+CdlCB CD_cbready = NULL;
 int CD_debug = 0;
 int CD_status = 0;
 int CD_status1 = 0;

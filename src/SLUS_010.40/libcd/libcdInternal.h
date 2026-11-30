@@ -2,8 +2,8 @@
 #include <stddef.h>
 #include <libcd.h>
 
-extern void (*CD_cbsync)();
-extern void (*CD_cbready)();
+extern CdlCB CD_cbsync;
+extern CdlCB CD_cbready;
 extern u_char CD_pos[4];
 extern u_char CD_mode;
 extern u_char CD_com;

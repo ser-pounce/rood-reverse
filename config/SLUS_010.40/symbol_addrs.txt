@@ -469,6 +469,7 @@ _spu_memList = 0x800308C8;
 __initialised = 0x80030FB0;
 __heapbase = 0x80030FB4;
 __heapsize = 0x80030FB8;
+CD_setloc = 0x80032174; // size:0x80
 CD_cbsync = 0x800321FC;
 CD_cbready = 0x80032200;
 CD_debug = 0x80032204;

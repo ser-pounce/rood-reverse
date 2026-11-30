@@ -18,6 +18,8 @@ typedef struct {
 
 extern D_80039CF0_t D_80039CF0;
 
+INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_2", D_80010510);
+
 int DS_system_status(int);
 int DS_cw(u_char com, u_char* param);
 

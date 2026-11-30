@@ -38,6 +38,9 @@ int func_800209C4(void);
 int CD_cw(u_char command, u_char* param, u_char* result, int async);
 int CD_sync(int mode, u_char* result);
 
+extern char D_800103D0[];
+extern char D_800103E0[];
+
 extern int CD_status;
 extern int CD_status1;
 extern int CD_param_counts[32];
@@ -79,6 +82,10 @@ static inline int CD_checkTimeout(int limit)
 
     return 0;
 }
+
+INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/BIOS", D_800103D0);
+
+INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/BIOS", D_800103E0);
 
 INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libcd/BIOS", func_800209C4);
 

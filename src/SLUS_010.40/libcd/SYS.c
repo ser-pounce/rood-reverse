@@ -68,15 +68,3 @@ INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libcd/SYS", CdDataCallback);
 INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libcd/SYS", CdDataSync);
 
 INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/SYS", D_80010284);
-
-INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/SYS", D_800103D0);
-
-INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/SYS", D_800103E0);
-
-INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/SYS", D_800103FC);
-
-INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/SYS", D_80010408);
-
-INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/SYS", D_80010424);
-
-INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/SYS", D_80010438);

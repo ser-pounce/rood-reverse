@@ -20,7 +20,7 @@ typedef struct {
 
 extern u_long* StRingBase;
 extern int D_800325DC;
-extern StHEADER* D_80039CA0;
+extern volatile u_short* D_80039CA0;
 extern volatile u_long* D_800325B4;
 extern volatile u_long* D_800325C4;
 extern volatile u_long* D_800325A4;
@@ -33,7 +33,7 @@ void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
     volatile u_long control, u_char enable_irq, int unused);
 void data_ready_callback(void);
 
-INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/C_011", D_800104F0);
+static int const D_800104F0 = 0;
 
 void StCdInterrupt(void)
 {
@@ -76,9 +76,9 @@ void StCdInterrupt(void)
         return;
     }
 
-    D_80039CA0 = &StRingAddr[StRingIdx1];
+    D_80039CA0 = (u_short*)&StRingAddr[StRingIdx1];
 
-    if (*&D_80039CA0->id) {
+    if (D_80039CA0[0]) {
 
         if (StEmu_Addr) {
             StEmu_Idx++;
@@ -117,15 +117,15 @@ void StCdInterrupt(void)
 
     while (*D_800325C4 & 0x01000000) { }
 
-    D_80039CA0->loc = sector_position;
+    ((StHEADER*)D_80039CA0)->loc = sector_position;
     *D_800325A4 = 0x20843;
     *D_800325A8 = 0x1325;
 
     if (StSTART_FLAG == 1 && StStartFrame) {
-        frame_count = D_80039CA0->frameCount;
+        frame_count = D_80039CA0[4];
 
         if (StStartFrame != frame_count) {
-            *(volatile short*)&D_80039CA0->id = StFREE;
+            D_80039CA0[0] = StFREE;
 
             if (StEmu_Addr) {
                 StEmu_Idx++;
@@ -137,23 +137,22 @@ void StCdInterrupt(void)
         StSTART_FLAG = 0;
     }
 
-    if (*(volatile short*)&D_80039CA0->id != 0x160u
-        || ((D_80039CA0->type >> 10) & 0x1f) != CChannel) {
+    if (D_80039CA0[0] != 0x160u || ((D_80039CA0[1] >> 10) & 0x1f) != CChannel) {
 
         if (StEmu_Addr) {
             StEmu_Idx = 0;
         } else {
-            *(volatile short*)&D_80039CA0->id;
+            D_80039CA0[0];
         }
 
         D_800325DC = 5;
-        *(volatile short*)&D_80039CA0->id = StFREE;
+        D_80039CA0[0] = StFREE;
 
         return;
     }
 
-    if (Stsector_offset != D_80039CA0->secCount
-        || (Stframe_no && Stframe_no != (frame_count = D_80039CA0->frameCount))) {
+    if (Stsector_offset != D_80039CA0[2]
+        || (Stframe_no && Stframe_no != (frame_count = D_80039CA0[4]))) {
 
         Stframe_no = 0;
         Stsector_offset = 0;
@@ -161,7 +160,7 @@ void StCdInterrupt(void)
         init_ring_status(StRingIdx2, StRingIdx1 - StRingIdx2);
 
         StRingIdx1 = StRingIdx2;
-        *(volatile short*)&D_80039CA0->id = StFREE;
+        D_80039CA0[0] = StFREE;
 
         if (StEmu_Addr) {
             StEmu_Idx++;
@@ -172,9 +171,9 @@ void StCdInterrupt(void)
         return;
     }
 
-    if (D_80039CA0->secCount == 0) {
+    if (D_80039CA0[2] == 0) {
 
-        frame_count = D_80039CA0->frameCount;
+        frame_count = D_80039CA0[4];
         Stsector_offset = 0;
         Stframe_no = frame_count;
 
@@ -185,7 +184,7 @@ void StCdInterrupt(void)
             init_ring_status(StRingIdx2, StRingIdx1 - StRingIdx2);
 
             StRingIdx1 = StRingIdx2;
-            *(volatile short*)&D_80039CA0->id = StFREE;
+            D_80039CA0[0] = StFREE;
             StSTART_FLAG = 1;
 
             if (StFunc2) {
@@ -201,10 +200,10 @@ void StCdInterrupt(void)
             return;
         }
 
-        if ((StRingSize - StRingIdx1 - 1) < D_80039CA0->nSectors) {
+        if ((StRingSize - StRingIdx1 - 1) < D_80039CA0[3]) {
 
             if (!StEndFrame) {
-                *(volatile short*)&D_80039CA0->id = StREWIND;
+                D_80039CA0[0] = StREWIND;
                 StSTART_FLAG = 1;
                 if (StFunc2) {
                     StFunc2();
@@ -219,7 +218,7 @@ void StCdInterrupt(void)
             ring_status = StRingAddr[0].id;
 
             if (ring_status) {
-                *(volatile short*)&D_80039CA0->id = StFREE;
+                D_80039CA0[0] = StFREE;
                 if (StEmu_Addr) {
                     StEmu_Idx++;
                 }
@@ -227,7 +226,7 @@ void StCdInterrupt(void)
                 return;
             }
 
-            *(volatile short*)&D_80039CA0->id = StREWIND;
+            D_80039CA0[0] = StREWIND;
             destination = (u_long*)StRingAddr;
             source = (u_long*)D_80039CA0;
             StRingIdx1 = 0;
@@ -236,7 +235,7 @@ void StCdInterrupt(void)
                 *destination++ = *source++;
             }
 
-            D_80039CA0 = StRingAddr;
+            D_80039CA0 = (u_short*)StRingAddr;
         }
 
         StRingIdx2 = StRingIdx1;
@@ -256,7 +255,7 @@ void StCdInterrupt(void)
         dma_control = 0x11400100;
     }
 
-    if (D_80039CA0->nSectors - 1 == D_80039CA0->secCount) {
+    if (D_80039CA0[3] - 1 == D_80039CA0[2]) {
 
         StFinalSector = 1;
 
@@ -282,7 +281,7 @@ void StCdInterrupt(void)
     }
 
     *D_800325A8 = 0x1325;
-    *(volatile short*)&D_80039CA0->id = StBUSY;
+    D_80039CA0[0] = StBUSY;
     StRingIdx1++;
 
     if (StEmu_Addr && StFinalSector) {

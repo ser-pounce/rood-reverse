@@ -12,7 +12,7 @@ u_long StFreeRing(u_long* base)
 
     if (status == StLOCK) {
         for (i = 0; i < sectors; i++) {
-            short* header = (void*)(StRingAddr + (i + first_sector));
+            volatile short* header = (void*)(StRingAddr + (i + first_sector));
             *header = StFREE;
         }
 

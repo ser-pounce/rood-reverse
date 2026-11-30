@@ -1,4 +1,5 @@
 vs_overlay_slots = 0x80010000; // size:0x14
+D_80010284 = 0x80010284; // size:0xC
 Sound_Cmd_10_StartFieldMusic = 0x80016DF8;
 Sound_Cmd_40_PushMusicState = 0x80016E74;
 Sound_Cmd_19_SetMusicLevelImmediate = 0x80016F0C;

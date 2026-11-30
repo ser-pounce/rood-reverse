@@ -29,7 +29,7 @@ segments:
       - [0x9E4, .rodata, libetc/INTR]
       - [0xA54, .rodata, libetc/INTR_DMA]
       - [0xA84, .rodata, libcd/SYS]
-      - [0xBD0, .rodata, libcd/BIOS]
+      - [0xA90, .rodata, libcd/BIOS]
       - [0xCF0, .rodata, libcd/C_011]
       - [0xD10, .rodata, libds/DSSYS_2]
       - [0xD84, .rodata, libds/DSSYS_1]

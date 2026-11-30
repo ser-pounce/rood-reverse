@@ -83,6 +83,8 @@ static inline int CD_checkTimeout(int limit)
     return 0;
 }
 
+INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/BIOS", D_80010290);
+
 INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/BIOS", D_800103D0);
 
 INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/BIOS", D_800103E0);
@@ -162,7 +164,56 @@ void CD_initintr(void)
     InterruptCallback(2, CD_callback);
 }
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libcd/BIOS", CD_init);
+int CD_init(void)
+{
+    std_out_puts("CD_init:");
+    printf("addr=%08x\n", &D_800324DC);
+
+    CD_com = 0;
+    CD_mode = 0;
+    CD_cbready = NULL;
+    CD_cbsync = NULL;
+    CD_status1 = 0;
+    CD_status = 0;
+
+    ResetCallback();
+    InterruptCallback(2, CD_callback);
+
+    *CD_regIndex = 1;
+
+    while (*CD_regRequest & 7) {
+        *CD_regIndex = 1;
+        *CD_regRequest = 7;
+        *CD_regParameter = 7;
+    }
+
+    CD_irq_state.ready = CD_irq_state.second_ready = 0;
+    CD_irq_state.sync = 2;
+
+    *CD_regIndex = 0;
+    *CD_regRequest = 0;
+    *CD_regCommonDelay = 0x1325;
+
+    CD_cw(1, NULL, NULL, 0);
+
+    if (CD_status & 0x10) {
+        CD_cw(1, NULL, NULL, 0);
+    }
+
+    if (CD_cw(0xA, NULL, NULL, 0)) {
+        return -1;
+    }
+
+    if (CD_cw(0xC, NULL, NULL, 0)) {
+        return -1;
+    }
+
+    if (CD_sync(0, NULL) != 2) {
+        return -1;
+    }
+
+    return 0;
+}
 
 int CD_datasync(int mode)
 {

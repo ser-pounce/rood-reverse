@@ -7,7 +7,7 @@ u_long StGetNext(u_long** addr, u_long** header)
     if (*(volatile u_short*)&record->id == StREWIND) {
         StRingIdx3 = 0;
         if (StEndFrame) {
-            record->id = StFREE;
+            *(volatile short*)&record->id = StFREE;
         }
         record = &StRingAddr[StRingIdx3];
     }
@@ -16,7 +16,7 @@ u_long StGetNext(u_long** addr, u_long** header)
         return 1;
     }
 
-    *(volatile u_short*)&record->id = StLOCK;
+    *(volatile short*)&record->id = StLOCK;
     *addr = (u_long*)(StRingAddr + StRingSize) + StRingIdx3 * (SECTOR_SIZE - HEADER_SIZE);
     *header = (u_long*)record;
 

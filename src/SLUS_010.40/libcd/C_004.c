@@ -7,9 +7,7 @@ extern int StBackFrame;
 void data_ready_callback(void)
 {
     StHEADER* record = &StRingAddr[StRingIdx2];
-    u_short* id = &record->id;
-
-    *id = StCOMPLETE;
+    *(volatile u_short*)&record->id = StCOMPLETE;
     StBackLoc = record->loc;
     StBackFrame = record->frameCount;
     StRingIdx2 = StRingIdx1;

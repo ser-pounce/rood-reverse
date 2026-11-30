@@ -4,6 +4,7 @@
 
 extern void (*CD_cbsync)();
 extern void (*CD_cbready)();
+extern u_char CD_pos[4];
 extern u_char CD_mode;
 extern u_char CD_com;
 extern char* CD_comstr[];

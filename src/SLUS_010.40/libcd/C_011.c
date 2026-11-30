@@ -33,18 +33,14 @@ void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
     volatile u_long control, u_char enable_irq, int unused);
 void data_ready_callback(void);
 
-static int const D_800104F0 = 0;
-
 void StCdInterrupt(void)
 {
     volatile u_short response_status[3];
     CdlLOC sector_position;
     u_char response[8];
     u_long index;
-    u_short frame_count;
     short ring_status;
     u_long dma_control;
-    int emulation_base;
     u_long* destination;
     u_long* source;
 
@@ -108,9 +104,9 @@ void StCdInterrupt(void)
 
     dma_control = 0x11000000;
 
-    if ((emulation_base = StEmu_Addr) != 0) {
-        CD_memcpy_words((u_long*)D_80039CA0,
-            (u_long*)(emulation_base + (StEmu_Idx << 11)), HEADER_SIZE, 0);
+    if (StEmu_Addr != 0) {
+        CD_memcpy_words((u_long*)D_80039CA0, (u_long*)(StEmu_Addr + (StEmu_Idx << 11)),
+            HEADER_SIZE, 0);
     } else {
         CD_dma_start(3, (u_long*)D_80039CA0, 0, HEADER_SIZE, dma_control, 0, 0);
     }
@@ -122,9 +118,7 @@ void StCdInterrupt(void)
     *D_800325A8 = 0x1325;
 
     if (StSTART_FLAG == 1 && StStartFrame) {
-        frame_count = D_80039CA0[4];
-
-        if (StStartFrame != frame_count) {
+        if (StStartFrame != D_80039CA0[4]) {
             D_80039CA0[0] = StFREE;
 
             if (StEmu_Addr) {
@@ -151,8 +145,7 @@ void StCdInterrupt(void)
         return;
     }
 
-    if (Stsector_offset != D_80039CA0[2]
-        || (Stframe_no && Stframe_no != (frame_count = D_80039CA0[4]))) {
+    if (Stsector_offset != D_80039CA0[2] || (Stframe_no && Stframe_no != D_80039CA0[4])) {
 
         Stframe_no = 0;
         Stsector_offset = 0;
@@ -173,9 +166,8 @@ void StCdInterrupt(void)
 
     if (D_80039CA0[2] == 0) {
 
-        frame_count = D_80039CA0[4];
         Stsector_offset = 0;
-        Stframe_no = frame_count;
+        Stframe_no = D_80039CA0[4];
 
         if (StEndFrame && (u_long)Stframe_no >= StEndFrame) {
             Stframe_no = 0;
@@ -259,9 +251,8 @@ void StCdInterrupt(void)
 
         StFinalSector = 1;
 
-        if ((emulation_base = StEmu_Addr) != 0) {
-            CD_memcpy_words(StRingBase,
-                (u_long*)(emulation_base + (StEmu_Idx << 11) + 32),
+        if (StEmu_Addr != 0) {
+            CD_memcpy_words(StRingBase, (u_long*)(StEmu_Addr + (StEmu_Idx << 11) + 32),
                 SECTOR_SIZE - HEADER_SIZE, 1);
             StEmu_Idx++;
         } else {
@@ -272,8 +263,8 @@ void StCdInterrupt(void)
         Stframe_no = 0;
         CChannel = StCHANNEL;
 
-    } else if ((emulation_base = StEmu_Addr) != 0) {
-        CD_memcpy_words(StRingBase, (u_long*)(emulation_base + (StEmu_Idx << 11) + 32),
+    } else if (StEmu_Addr != 0) {
+        CD_memcpy_words(StRingBase, (u_long*)(StEmu_Addr + (StEmu_Idx << 11) + 32),
             SECTOR_SIZE - HEADER_SIZE, 0);
         StEmu_Idx++;
     } else {
@@ -302,20 +293,20 @@ void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
     volatile u_long control, u_char enable_irq, int unused)
 {
     u_char enabled;
-    int polls = 0;
+    int polls;
     volatile u_long observed;
     volatile u_long* dma;
     u_long value;
     u_long mask;
 
-    while ((*(volatile u_long*)((u_char*)0x1F801088 + (channel << 4))) & 0x01000000) {
+    for (polls = 0;
+        (*(volatile u_long*)((u_char*)0x1F801088 + (channel << 4))) & 0x01000000;
+        polls++) {
         if (polls == 0x10000) {
             printf("DMA STATUS ERROR %x\n",
                 (*(volatile u_long*)((u_char*)0x1F801088 + (channel << 4))));
             break;
         }
-
-        polls++;
     }
 
     if (enable_irq == 1) {

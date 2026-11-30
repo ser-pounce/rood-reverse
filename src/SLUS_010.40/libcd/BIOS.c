@@ -24,9 +24,18 @@ typedef struct {
 } CD_IrqState;
 
 typedef struct {
+    volatile CD_IrqState* intr;
+    u_char (*result)[8];
+    u_char* cd_com;
+    int* cd_status;
+    u_char* cd_pos;
+    const char* rcsid;
+} CD_InitInfo;
+
+typedef struct {
     int deadline;
     int counter;
-    char* name;
+    char const* name;
 } CD_Timeout;
 
 int ResetCallback(void);
@@ -37,32 +46,47 @@ int CD_getintr(void);
 int CD_cw(u_char command, u_char* param, u_char* result, int async);
 int CD_sync(int mode, u_char* result);
 
-extern int CD_debug;
-extern int CD_status;
-extern int CD_status1;
-extern int CD_comAttr[4][32];
-extern volatile u_char* CD_regIndex;
-extern volatile u_char* CD_regCommand;
-extern volatile u_char* CD_regParameter;
-extern volatile u_char* CD_regRequest;
-extern volatile u_long* CD_regCommonDelay;
-extern volatile CD_SpuRegs* CD_spuRegs;
-extern volatile CD_IrqState CD_irq_state;
-extern int D_800324DC;
-extern volatile u_long* CD_regAccessDelay;
-extern volatile u_long* CD_dmaPriority;
-extern volatile u_long* CD_dmaAddress;
-extern volatile u_long* CD_dmaBlock;
-extern volatile u_long* CD_dmaControl;
-extern u_char D_80039C50[8];
-extern u_char D_80039C58[8];
-extern u_char D_80039C60[8];
-extern int CD_nopen;
+extern u_char CD_result[3][8];
 extern CD_Timeout CD_timeout;
 
-INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libcd/BIOS", D_80010294);
+void (*CD_cbsync)() = NULL;
+void (*CD_cbready)() = NULL;
+int CD_debug = 0;
+int CD_status = 0;
+int CD_status1 = 0;
+int CD_nopen = 0;
+u_char CD_pos[4] = { 2, 0, 0, 0 };
+u_char CD_mode = 0;
+u_char CD_com = 0;
+int DsInitialized = 0;
 
-static inline void CD_setTimeout(char* name)
+char const* CD_comstr[] = { "CdlSync", "CdlNop", "CdlSetloc", "CdlPlay", "CdlForward",
+    "CdlBackward", "CdlReadN", "CdlStandby", "CdlStop", "CdlPause", "CdlReset", "CdlMute",
+    "CdlDemute", "CdlSetfilter", "CdlSetmode", "?", "CdlGetlocL", "CdlGetlocP", "?",
+    "CdlGetTN", "CdlGetTD", "CdlSeekL", "CdlSeekP", "?", "?", "?", "?", "CdlReadS", "?",
+    "?", "?", "?" };
+
+char const* CD_intstr[] = { "NoIntr", "DataReady", "Complete", "Acknowledge", "DataEnd",
+    "DiskError", "?", "?" };
+
+int CD_comAttr[4][32] = { { 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
+                              1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1,
+        0, 0, 0, 0 },
+    { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+        1, 1, 1, 1 },
+    { 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0 } };
+
+static volatile u_char* CD_regIndex = (u_char*)0x1F801800;
+static volatile u_char* CD_regCommand = (u_char*)0x1F801801;
+static volatile u_char* CD_regParameter = (u_char*)0x1F801802;
+static volatile u_char* CD_regRequest = (u_char*)0x1F801803;
+static volatile u_long* CD_regCommonDelay = (u_long*)0x1F801020;
+static volatile CD_SpuRegs* CD_spuRegs = (CD_SpuRegs*)0x1F801C00;
+static volatile CD_IrqState CD_irq_state = { 0, 0, 0 };
+
+static inline void CD_setTimeout(char const* name)
 {
     CD_timeout.deadline = VSync(-1) + 960;
     CD_timeout.counter = 0;
@@ -97,11 +121,11 @@ static inline void CD_callback(void)
         }
 
         if ((events & 4) && CD_cbready != NULL) {
-            CD_cbready(CD_irq_state.ready, D_80039C58);
+            CD_cbready(CD_irq_state.ready, CD_result[1]);
         }
 
         if ((events & 2) && CD_cbsync != NULL) {
-            CD_cbsync(CD_irq_state.sync, D_80039C50);
+            CD_cbsync(CD_irq_state.sync, CD_result[0]);
         }
     }
 
@@ -182,27 +206,27 @@ int CD_getintr(void)
     case 3:
         if (error) {
             CD_irq_state.sync = 5;
-            CD_copyResult(D_80039C50, (u_char*)buf);
+            CD_copyResult(CD_result[0], (u_char*)buf);
 
             return 2;
         }
 
         if (CD_comAttr[0][CD_com]) {
             CD_irq_state.sync = 3;
-            CD_copyResult(D_80039C50, (u_char*)buf);
+            CD_copyResult(CD_result[0], (u_char*)buf);
 
             return 1;
         }
 
         CD_irq_state.sync = 2;
 
-        CD_copyResult(D_80039C50, (u_char*)buf);
+        CD_copyResult(CD_result[0], (u_char*)buf);
 
         return 2;
 
     case 2:
         CD_irq_state.sync = error ? 5 : 2;
-        CD_copyResult(D_80039C50, (u_char*)buf);
+        CD_copyResult(CD_result[0], (u_char*)buf);
         return 2;
 
     case 1:
@@ -212,7 +236,7 @@ int CD_getintr(void)
 
         CD_irq_state.ready = error ? 5 : 1;
 
-        CD_copyResult(D_80039C58, (u_char*)buf);
+        CD_copyResult(CD_result[1], (u_char*)buf);
 
         *CD_regIndex = 0;
         *CD_regRequest = 0;
@@ -222,16 +246,16 @@ int CD_getintr(void)
     case 4:
         CD_irq_state.ready = CD_irq_state.second_ready = 4;
 
-        CD_copyResult(D_80039C60, (u_char*)buf);
-        CD_copyResult(D_80039C58, (u_char*)buf);
+        CD_copyResult(CD_result[2], (u_char*)buf);
+        CD_copyResult(CD_result[1], (u_char*)buf);
 
         return 4;
 
     case 5:
         CD_irq_state.sync = CD_irq_state.ready = 5;
 
-        CD_copyResult(D_80039C50, (u_char*)buf);
-        CD_copyResult(D_80039C58, (u_char*)buf);
+        CD_copyResult(CD_result[0], (u_char*)buf);
+        CD_copyResult(CD_result[1], (u_char*)buf);
 
         return 6;
 
@@ -263,7 +287,7 @@ int CD_sync(int mode, u_char* result)
         if (sync == 2 || sync == 5) {
             CD_irq_state.sync = 2;
 
-            CD_copyResult(result, D_80039C50);
+            CD_copyResult(result, CD_result[0]);
 
             return sync;
         }
@@ -295,7 +319,7 @@ int CD_ready(int mode, u_char* result)
         if (c != 0) {
             CD_irq_state.second_ready = 0;
 
-            CD_copyResult(result, D_80039C58 + 8);
+            CD_copyResult(result, CD_result[1] + 8);
 
             return c;
         }
@@ -305,7 +329,7 @@ int CD_ready(int mode, u_char* result)
         if (ready != 0) {
             CD_irq_state.ready = 0;
 
-            CD_copyResult(result, D_80039C58);
+            CD_copyResult(result, CD_result[1]);
 
             return ready;
         }
@@ -375,7 +399,7 @@ int CD_cw(u_char com, u_char* param, u_char* result, int async)
         }
     }
 
-    CD_copyResult(result, D_80039C50);
+    CD_copyResult(result, CD_result[0]);
 
     return -(CD_irq_state.sync == 5);
 }
@@ -449,10 +473,17 @@ void CD_initintr(void)
 
 int CD_init(void)
 {
-    static const char rcsid[] = "$Id: bios.c,v 1.86 1997/03/28 07:42:42 makoto Exp yos $";
+    static CD_InitInfo tab = {
+        &CD_irq_state,
+        &CD_result[0],
+        &CD_com,
+        &CD_status,
+        CD_pos,
+        "$Id: bios.c,v 1.86 1997/03/28 07:42:42 makoto Exp yos $",
+    };
 
     std_out_puts("CD_init:");
-    printf("addr=%08x\n", &D_800324DC);
+    printf("addr=%08x\n", (u_int)&tab);
 
     CD_com = 0;
     CD_mode = 0;
@@ -499,6 +530,12 @@ int CD_init(void)
 
     return 0;
 }
+
+static volatile u_long* CD_regAccessDelay = (u_long*)0x1F801018;
+static volatile u_long* CD_dmaPriority = (u_long*)0x1F8010F0;
+static volatile u_long* CD_dmaAddress = (u_long*)0x1F8010B0;
+static volatile u_long* CD_dmaBlock = (u_long*)0x1F8010B4;
+static volatile u_long* CD_dmaControl = (u_long*)0x1F8010B8;
 
 int CD_datasync(int mode)
 {

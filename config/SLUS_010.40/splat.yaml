@@ -196,6 +196,8 @@ segments:
       - [0x1FD44, data]
       - [0x217B0, .data, libsn/SNMAIN]
       - [0x217DC, data]
+      - [0x229FC, .data, libcd/BIOS]
+      - [0x22D0C, data]
       - [0x23034, .data, libapi/COUNTER]
       - [0x23054, data]
       - [0x23E78, .sbss, libsn/SNMAIN]

@@ -1,0 +1,13 @@
+--- a/function.c	2025-07-15 21:40:28.000000000 +0200
++++ b/function.c	2026-12-01 00:00:00.000000000 +0000
+@@ -3979,7 +3979,9 @@
+ 	  if (nominal_mode == passed_mode
+ 	      && ! did_conversion
+ 	      && stack_parm != 0
+-	      && GET_CODE (stack_parm) == MEM
++	      && ((current_function_stdarg || current_function_varargs)
++		  ? GET_CODE (stack_parm) == MEM
++		  : (GET_CODE (entry_parm) == MEM && entry_parm == stack_parm))
+ 	      && stack_offset.var == 0
+ 	      && reg_mentioned_p (virtual_incoming_args_rtx,
+ 				  XEXP (stack_parm, 0)))

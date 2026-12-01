@@ -1,0 +1,12 @@
+--- a/global.c
++++ b/global.c
+@@ -606,6 +606,9 @@
+ 
+   /* If regs are equally good, sort by allocno,
+      so that the results of qsort leave nothing to chance.  */
++  /* Among equally good regs, prefer the one that is live for less time.  */
++  if (allocno_live_length[v1] != allocno_live_length[v2])
++    return allocno_live_length[v1] < allocno_live_length[v2] ? -1 : 1;
+   return v1 - v2;
+ }
+ 

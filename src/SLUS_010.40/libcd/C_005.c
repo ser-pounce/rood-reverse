@@ -1,3 +1,17 @@
-#include "common.h"
+#include "libcdInternal.h"
+#include "libcdRegs.h"
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libcd/C_005", StSetStream);
+void StSetStream(
+    u_long mode, u_long start_frame, u_long end_frame, void (*func1)(), void (*func2)())
+{
+    StSetMask(1, start_frame, end_frame);
+
+    StEmu_Addr = 0;
+    StFunc1 = func1;
+    StRgb24 = mode & 1;
+    CChannel = 0;
+    StCHANNEL = 0;
+    Stsector_offset = 0;
+    Stframe_no = 0;
+    StFunc2 = func2;
+}

@@ -9,8 +9,9 @@ $(BUILD)/data/SLUS_010.40.elf: private LDFLAGS += \
 
 $(BUILD)/src/SLUS_010.40/main.c.o: CC1FLAGS += -Wno-return-type
 $(BUILD)/src/SLUS_010.40/25AC.c.o: MASFLAGS += --expand-div
-$(patsubst %,$(BUILD)/src/SLUS_010.40/%.c.o,libgpu/SYS libds/DSSYS_2): CC1VER := 2.7.2-cdk
-$(patsubst %,$(BUILD)/src/SLUS_010.40/%.c.o,libgpu/SYS libds/DSSYS_2): CC1FLAGS += -mmips-as
+$(patsubst %,$(BUILD)/src/SLUS_010.40/%/%.c.o,libcd libapi libgpu libds): CC1VER := 2.7.2-cdk-961023
+$(BUILD)/src/SLUS_010.40/libc/SPRINTF.c.o: CC1VER := 2.7.2-cdk-961023
+$(BUILD)/src/SLUS_010.40/libc/SPRINTF.c.o: CC1FLAGS += -fsigned-char
 
 $(patsubst %,$(BUILD)/src/SLUS_010.40/%.c.o, \
 	libsn/SNMAIN 2MBYTE.OBJ 25AC main \
@@ -23,9 +24,9 @@ $(patsubst %,$(BUILD)/src/SLUS_010.40/libgte/%.s.o, \
 
 $(patsubst %,$(BUILD)/src/SLUS_010.40/%.s.o,overlay 3988C): ASFLAGS += -no-pad-sections
 
-$(patsubst %,$(BUILD)/src/SLUS_010.40/%.c.o,2MBYTE.OBJ libcd/SYS 25AC main): CC1VER := 2.8.1-psx
+$(patsubst %,$(BUILD)/src/SLUS_010.40/%.c.o,2MBYTE.OBJ 25AC main): CC1VER := 2.8.1-psx
 
-$(BUILD)/src/SLUS_010.40/lib%.c.o: PREPROCESS.s = $(PSQ_PATCH)
+$(BUILD)/src/SLUS_010.40/lib%.c.o: PREPROCESS.s = $(PSYQ_PATCH)
 $(BUILD)/src/SLUS_010.40/libsn/SNMAIN.c.o: PREPROCESS.s = $(MAS) $(MASFLAGS)
 
 $(BUILD)/config/SLUS_010.40/link.d: \

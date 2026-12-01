@@ -1,9 +1,36 @@
 #include "common.h"
+#include "src/SLUS_010.40/libetc/INTR.h"
+#include <libds.h>
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSCB", DsSyncCallback);
+extern DslCB DS_cbsync;
+extern DslCB DS_cbready;
+extern DslCB DS_cbstart;
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSCB", DsReadyCallback);
+DslCB DsSyncCallback(DslCB func)
+{
+    DslCB* cb = &DS_cbsync;
+    DslCB old = *cb;
+    *cb = func;
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSCB", DsStartCallback);
+    return old;
+}
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSCB", DsDataCallback);
+DslCB DsReadyCallback(DslCB func)
+{
+    DslCB* cb = &DS_cbready;
+    DslCB old = *cb;
+    *cb = func;
+
+    return old;
+}
+
+DslCB DsStartCallback(DslCB func)
+{
+    DslCB* cb = &DS_cbstart;
+    DslCB old = *cb;
+    *cb = func;
+
+    return old;
+}
+
+void* DsDataCallback(void (*func)()) { return DMACallback(3, func); }

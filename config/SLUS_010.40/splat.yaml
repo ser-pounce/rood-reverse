@@ -182,7 +182,7 @@ segments:
       - [0x1F544, c, libapi/A19]
       - [0x1F554, c, libapi/A20]
       - [0x1F564, c, libapi/A21]
-      - [0x1F574, c, libapi/PATCH]
+      - [0x1F574, hasm, libapi/PATCH]
       - [0x1F614, hasm, libapi/CHCLRPAD]
       - [0x1F684, c, libcard/A74]
       - [0x1F694, c, libcard/A75]
@@ -224,7 +224,7 @@ segments:
       - [0x2A670, .bss, libapi/FIRST]
       - [0x2A6A0, bss]
       - [0x306A8, .bss, libapi/PAD]
-      - [0x306B8, bss]
+      - [0x306B8, .bss, libapi/PATCH]
       - [0x306C8, .bss, libapi/CHCLRPAD]
       - [0x306D8, bss]
   - start: 0x30A10

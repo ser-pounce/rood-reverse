@@ -59,6 +59,7 @@ extern int StEmu_Idx;
 VS_HIDDEN(StEmu_Idx);
 
 extern int StSkipLoc;
+void data_ready_callback(void);
 
 extern void (*StFunc1)();
 VS_HIDDEN(StFunc1);

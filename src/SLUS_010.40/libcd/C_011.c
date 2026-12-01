@@ -33,7 +33,6 @@ extern int CdReady(int intr, u_char* result);
 static void CD_memcpy_words(u_long* dst, u_long* src, u_long words, int unused);
 static void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
     volatile u_long control, u_char enable_irq, int unused);
-void data_ready_callback(void);
 
 void StCdInterrupt(void)
 {

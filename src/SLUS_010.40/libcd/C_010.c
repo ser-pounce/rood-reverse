@@ -1,4 +1,5 @@
 #include "libcdInternal.h"
+#include "libcdRegs.h"
 
 void StSetMask(u_long mask, u_long start, u_long end)
 {

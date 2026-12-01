@@ -14,6 +14,7 @@ RUN patch -u -p1 Makefile.in -i ../patches/Makefile-2.7.2-cdk.in.patch
 RUN patch -u -p1 obstack.h -i ../patches/obstack-2.7.2-cdk.h.patch
 RUN patch -u -p1 config/mips/mips.h -i ../patches/mipsel-2.7-cdk.patch
 RUN patch -su -p1 < ../patches/psx-2.7.2-cdk.patch
+RUN sed -i 's/(MASK_GAS+MASK_SOFT_FLOAT)/(MASK_GAS)/' config/mips/psx.h
 RUN patch -u -p1 reload1.c -i ../patches/cdk-961023.patch
 RUN patch -u -p1 function.c -i ../patches/cdk-961023-function.patch
 RUN sed -i s/cygnus-2.7.2-970404/cygnus-2.7.2-961023/ version.c

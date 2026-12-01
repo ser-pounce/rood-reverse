@@ -1,8 +1,6 @@
-#include "common.h"
 #include "libcdInternal.h"
 
 int CD_init(void);
-void CD_initintr(void);
 int CD_initvol(void);
 void CD_flush(void);
 int CD_sync(int mode, u_char* result);
@@ -16,7 +14,6 @@ void* DMACallback(int dma, void (*func)());
 
 extern u_char CD_status;
 extern int CD_debug;
-extern int CD_setloc[32];
 
 inline int CdStatus(void) { return CD_status; }
 
@@ -95,6 +92,8 @@ CdlCB CdReadyCallback(CdlCB func)
 
 static inline int CD_command(u_char com, u_char* param, u_char* result, int async)
 {
+    static int setloc[] = { 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0 };
     CdlCB old = CD_cbsync;
     int count = 4;
 
@@ -105,7 +104,7 @@ static inline int CD_command(u_char com, u_char* param, u_char* result, int asyn
             CD_cw(CdlNop, NULL, NULL, 0);
         }
 
-        if (param == NULL || CD_setloc[com] == 0 || !CD_cw(CdlSetloc, param, result, 0)) {
+        if (param == NULL || setloc[com] == 0 || !CD_cw(CdlSetloc, param, result, 0)) {
             CD_cbsync = old;
 
             if (!CD_cw(com, param, result, async)) {

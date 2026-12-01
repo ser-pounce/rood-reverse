@@ -1,4 +1,3 @@
-#include "common.h"
 #include "libcdInternal.h"
 #include <stdio.h>
 
@@ -7,9 +6,21 @@ typedef union {
     u_char bytes[4];
 } DmaInterruptReg;
 
-extern volatile u_char* D_80032594;
-extern volatile u_long* D_800325AC;
-extern volatile DmaInterruptReg* D_800325B0;
+#include "libcdRegs.h"
+static volatile u_long* DEV5_DELAY = (u_long*)0x1F801018;
+static volatile u_long* COMMON_DELAY = (u_long*)0x1F801020;
+static volatile u_long* Dma_PCR = (u_long*)0x1F8010F0;
+static volatile DmaInterruptReg* Dma_ICR = (DmaInterruptReg*)0x1F8010F4;
+static volatile u_long* Dma_CHCR1 = (u_long*)0x1F801098;
+static volatile u_long* Dma_MADR1 = (u_long*)0x1F801090;
+static volatile u_long* Dma_CHCR2 = (u_long*)0x1F8010A8;
+static volatile u_long* Dma_MADR2 = (u_long*)0x1F8010A0;
+static volatile u_long* Dma_CHCR3 = (u_long*)0x1F8010B8;
+static volatile u_long* Dma_MADR3 = (u_long*)0x1F8010B0;
+static volatile u_long* Dma_CHCR5 = (u_long*)0x1F8010D8;
+static volatile u_long* Dma_MADR5 = (u_long*)0x1F8010D0;
+static volatile u_long* i_reg = (u_long*)0x1F801070;
+static volatile u_long* i_mask = (u_long*)0x1F801074;
 
 typedef struct {
     u_long address;
@@ -18,23 +29,17 @@ typedef struct {
     u_long pad;
 } DmaChannel;
 
-extern u_long* StRingBase;
-extern int D_800325DC;
-extern volatile u_short* D_80039CA0;
-extern volatile u_long* D_800325B4;
-extern volatile u_long* D_800325C4;
-extern volatile u_long* D_800325A4;
-extern volatile u_long* D_800325A8;
-extern volatile u_char* D_8003259C;
-extern volatile u_char* D_800325A0;
 extern int CdReady(int intr, u_char* result);
 static void CD_memcpy_words(u_long* dst, u_long* src, u_long words, int unused);
-void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
+static void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
     volatile u_long control, u_char enable_irq, int unused);
 void data_ready_callback(void);
 
 void StCdInterrupt(void)
 {
+    static int debug_cause[1] = { 0 };
+    static volatile u_short* HeaderArea;
+    static int count = 0;
     volatile u_short response_status[3];
     CdlLOC sector_position;
     u_char response[8];
@@ -48,14 +53,14 @@ void StCdInterrupt(void)
         return;
     }
 
-    if (StRgb24 && (*D_800325B4 & 0x01000000)) {
+    if (StRgb24 && (*Dma_CHCR1 & 0x01000000)) {
         StCdIntrFlag = 1;
 
         if (StEmu_Addr) {
             StEmu_Idx++;
         }
 
-        D_800325DC = 1;
+        debug_cause[0] = 1;
 
         return;
     }
@@ -68,58 +73,58 @@ void StCdInterrupt(void)
     response_status[2] = response[1];
 
     if (response_status[1] & 4) {
-        D_800325DC = 3;
+        debug_cause[0] = 3;
         return;
     }
 
-    D_80039CA0 = (u_short*)&StRingAddr[StRingIdx1];
+    HeaderArea = (u_short*)&StRingAddr[StRingIdx1];
 
-    if (D_80039CA0[0]) {
+    if (HeaderArea[0]) {
 
         if (StEmu_Addr) {
             StEmu_Idx++;
         }
 
-        D_800325DC = 4;
+        debug_cause[0] = 4;
 
         return;
     }
 
-    *D_80032594 = 0;
-    *D_800325A0 = 0;
-    *D_80032594 = 0;
-    *D_800325A0 = 0x80;
-    *D_800325A4 = 0x20943;
-    *D_800325A8 = 0x1323;
+    *HADR0 = 0;
+    *HADR3 = 0;
+    *HADR0 = 0;
+    *HADR3 = 0x80;
+    *DEV5_DELAY = 0x20943;
+    *COMMON_DELAY = 0x1323;
 
     if (!StSkipLoc) {
         for (index = 0; index < 4; index++) {
-            ((u_char*)&sector_position)[index] = *D_8003259C;
+            ((u_char*)&sector_position)[index] = *HADR2;
         }
 
         for (index = 0; index < HEADER_SIZE; index++) {
-            *D_8003259C;
+            *HADR2;
         }
     }
 
     dma_control = 0x11000000;
 
     if (StEmu_Addr != 0) {
-        CD_memcpy_words((u_long*)D_80039CA0, (u_long*)(StEmu_Addr + (StEmu_Idx << 11)),
+        CD_memcpy_words((u_long*)HeaderArea, (u_long*)(StEmu_Addr + (StEmu_Idx << 11)),
             HEADER_SIZE, 0);
     } else {
-        CD_dma_start(3, (u_long*)D_80039CA0, 0, HEADER_SIZE, dma_control, 0, 0);
+        CD_dma_start(3, (u_long*)HeaderArea, 0, HEADER_SIZE, dma_control, 0, 0);
     }
 
-    while (*D_800325C4 & 0x01000000) { }
+    while (*Dma_CHCR3 & 0x01000000) { }
 
-    ((StHEADER*)D_80039CA0)->loc = sector_position;
-    *D_800325A4 = 0x20843;
-    *D_800325A8 = 0x1325;
+    ((StHEADER*)HeaderArea)->loc = sector_position;
+    *DEV5_DELAY = 0x20843;
+    *COMMON_DELAY = 0x1325;
 
     if (StSTART_FLAG == 1 && StStartFrame) {
-        if (StStartFrame != D_80039CA0[4]) {
-            D_80039CA0[0] = StFREE;
+        if (StStartFrame != HeaderArea[4]) {
+            HeaderArea[0] = StFREE;
 
             if (StEmu_Addr) {
                 StEmu_Idx++;
@@ -131,21 +136,21 @@ void StCdInterrupt(void)
         StSTART_FLAG = 0;
     }
 
-    if (D_80039CA0[0] != 0x160u || ((D_80039CA0[1] >> 10) & 0x1f) != CChannel) {
+    if (HeaderArea[0] != 0x160u || ((HeaderArea[1] >> 10) & 0x1f) != CChannel) {
 
         if (StEmu_Addr) {
             StEmu_Idx = 0;
         } else {
-            D_80039CA0[0];
+            HeaderArea[0];
         }
 
-        D_800325DC = 5;
-        D_80039CA0[0] = StFREE;
+        debug_cause[0] = 5;
+        HeaderArea[0] = StFREE;
 
         return;
     }
 
-    if (Stsector_offset != D_80039CA0[2] || (Stframe_no && Stframe_no != D_80039CA0[4])) {
+    if (Stsector_offset != HeaderArea[2] || (Stframe_no && Stframe_no != HeaderArea[4])) {
 
         Stframe_no = 0;
         Stsector_offset = 0;
@@ -153,30 +158,30 @@ void StCdInterrupt(void)
         init_ring_status(StRingIdx2, StRingIdx1 - StRingIdx2);
 
         StRingIdx1 = StRingIdx2;
-        D_80039CA0[0] = StFREE;
+        HeaderArea[0] = StFREE;
 
         if (StEmu_Addr) {
             StEmu_Idx++;
         }
 
-        D_800325DC = 6;
+        debug_cause[0] = 6;
 
         return;
     }
 
-    if (D_80039CA0[2] == 0) {
+    if (HeaderArea[2] == 0) {
 
         Stsector_offset = 0;
-        Stframe_no = D_80039CA0[4];
+        Stframe_no = HeaderArea[4];
 
-        if (StEndFrame && (u_long)Stframe_no >= StEndFrame) {
+        if (StEndFrame && (u_long)Stframe_no >= (u_long)StEndFrame) {
             Stframe_no = 0;
             Stsector_offset = 0;
 
             init_ring_status(StRingIdx2, StRingIdx1 - StRingIdx2);
 
             StRingIdx1 = StRingIdx2;
-            D_80039CA0[0] = StFREE;
+            HeaderArea[0] = StFREE;
             StSTART_FLAG = 1;
 
             if (StFunc2) {
@@ -187,15 +192,15 @@ void StCdInterrupt(void)
                 StEmu_Idx++;
             }
 
-            D_800325DC = 7;
+            debug_cause[0] = 7;
 
             return;
         }
 
-        if ((StRingSize - StRingIdx1 - 1) < D_80039CA0[3]) {
+        if ((StRingSize - StRingIdx1 - 1) < HeaderArea[3]) {
 
             if (!StEndFrame) {
-                D_80039CA0[0] = StREWIND;
+                HeaderArea[0] = StREWIND;
                 StSTART_FLAG = 1;
                 if (StFunc2) {
                     StFunc2();
@@ -203,51 +208,51 @@ void StCdInterrupt(void)
                 if (StEmu_Addr) {
                     StEmu_Idx++;
                 }
-                D_800325DC = 8;
+                debug_cause[0] = 8;
                 return;
             }
 
             ring_status = StRingAddr[0].id;
 
             if (ring_status) {
-                D_80039CA0[0] = StFREE;
+                HeaderArea[0] = StFREE;
                 if (StEmu_Addr) {
                     StEmu_Idx++;
                 }
-                D_800325DC = 9;
+                debug_cause[0] = 9;
                 return;
             }
 
-            D_80039CA0[0] = StREWIND;
+            HeaderArea[0] = StREWIND;
             destination = (u_long*)StRingAddr;
-            source = (u_long*)D_80039CA0;
+            source = (u_long*)HeaderArea;
             StRingIdx1 = 0;
 
             for (index = 0; index < HEADER_SIZE; index++) {
                 *destination++ = *source++;
             }
 
-            D_80039CA0 = (u_short*)StRingAddr;
+            HeaderArea = (u_short*)StRingAddr;
         }
 
         StRingIdx2 = StRingIdx1;
     }
 
-    D_800325DC = 10;
+    debug_cause[0] = 10;
     Stsector_offset++;
     StRingBase = (u_long*)((u_char*)(StRingAddr + StRingSize)
                            + StRingIdx1 * ((SECTOR_SIZE - HEADER_SIZE) * 4));
     dma_control = 0x11000000;
 
     if (StRgb24) {
-        *D_800325A4 = 0x20943;
-        *D_800325A8 = 0x1323;
+        *DEV5_DELAY = 0x20943;
+        *COMMON_DELAY = 0x1323;
     } else {
-        *D_800325A4 = 0x21020843;
+        *DEV5_DELAY = 0x21020843;
         dma_control = 0x11400100;
     }
 
-    if (D_80039CA0[3] - 1 == D_80039CA0[2]) {
+    if (HeaderArea[3] - 1 == HeaderArea[2]) {
 
         StFinalSector = 1;
 
@@ -271,8 +276,8 @@ void StCdInterrupt(void)
         CD_dma_start(3, StRingBase, 0, SECTOR_SIZE - HEADER_SIZE, dma_control, 0, 0);
     }
 
-    *D_800325A8 = 0x1325;
-    D_80039CA0[0] = StBUSY;
+    *COMMON_DELAY = 0x1325;
+    HeaderArea[0] = StBUSY;
     StRingIdx1++;
 
     if (StEmu_Addr && StFinalSector) {
@@ -289,7 +294,7 @@ static void CD_memcpy_words(u_long* dst, u_long* src, u_long words, int unused)
     }
 }
 
-void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
+static void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
     volatile u_long control, u_char enable_irq, int unused)
 {
     u_char enabled;
@@ -304,21 +309,21 @@ void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
         polls++) {
         if (polls == 0x10000) {
             printf("DMA STATUS ERROR %x\n",
-                (*(volatile u_long*)((u_char*)0x1F801088 + (channel << 4))));
+                (u_int)(*(volatile u_long*)((u_char*)0x1F801088 + (channel << 4))));
             break;
         }
     }
 
     if (enable_irq == 1) {
-        enabled = D_800325B0->bytes[2];
+        enabled = Dma_ICR->bytes[2];
         enabled |= 1 << channel;
-        D_800325B0->bytes[2] = enabled;
-        observed = D_800325B0->word;
+        Dma_ICR->bytes[2] = enabled;
+        observed = Dma_ICR->word;
     } else {
-        enabled = D_800325B0->bytes[2];
+        enabled = Dma_ICR->bytes[2];
         enabled &= ~(1 << channel);
-        D_800325B0->bytes[2] = enabled;
-        observed = D_800325B0->word;
+        Dma_ICR->bytes[2] = enabled;
+        observed = Dma_ICR->word;
     }
 
     value = channel << 2;
@@ -326,13 +331,13 @@ void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
     mask = 1;
     mask <<= value;
     dma = &((volatile DmaChannel*)0x1F801080)[channel].address;
-    value = *D_800325AC;
+    value = *Dma_PCR;
     value |= mask;
-    *D_800325AC = value;
+    *Dma_PCR = value;
     *dma++ = (u_long)dst;
     *dma++ = (blocks << 16) | words;
 
-    while (!(*D_80032594 & 0x40)) { }
+    while (!(*HADR0 & 0x40)) { }
 
     *dma = control;
     observed = *dma;

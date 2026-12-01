@@ -1,4 +1,3 @@
-#include "common.h"
 #include "libcdInternal.h"
 #include <libetc.h>
 #include <stdio.h>
@@ -42,18 +41,20 @@ int ResetCallback(void);
 void* InterruptCallback(int irq, void (*func)());
 void std_out_puts(char* str);
 void CD_flush(void);
-int CD_getintr(void);
+static int CD_getintr(void);
 int CD_cw(u_char command, u_char* param, u_char* result, int async);
 int CD_sync(int mode, u_char* result);
 
-extern u_char CD_result[3][8];
-extern CD_Timeout CD_timeout;
+static u_char CD_result[3][8];
+static CD_Timeout CD_timeout;
+
+static char __ps_libinfo__[] = "Ps\x04\0\0\0\x45";
 
 CdlCB CD_cbsync = NULL;
 CdlCB CD_cbready = NULL;
 int CD_debug = 0;
 int CD_status = 0;
-int CD_status1 = 0;
+static int CD_status1 = 0;
 int CD_nopen = 0;
 u_char CD_pos[4] = { 2, 0, 0, 0 };
 u_char CD_mode = 0;
@@ -69,8 +70,8 @@ char const* CD_comstr[] = { "CdlSync", "CdlNop", "CdlSetloc", "CdlPlay", "CdlFor
 char const* CD_intstr[] = { "NoIntr", "DataReady", "Complete", "Acknowledge", "DataEnd",
     "DiskError", "?", "?" };
 
-int CD_comAttr[4][32] = { { 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
-                              1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0 },
+static int CD_comAttr[4][32] = { { 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+                                     1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1,
         0, 0, 0, 0 },
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -143,7 +144,7 @@ static inline void CD_copyResult(u_char* dst, u_char* src)
     }
 }
 
-int CD_getintr(void)
+static int CD_getintr(void)
 {
     volatile u_char interrupt;
     volatile u_char buf[8];

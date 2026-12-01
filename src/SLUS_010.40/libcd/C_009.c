@@ -1,4 +1,5 @@
 #include "libcdInternal.h"
+#include "libcdRegs.h"
 
 u_long StGetNext(u_long** addr, u_long** header)
 {

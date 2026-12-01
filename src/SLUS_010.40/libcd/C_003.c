@@ -1,10 +1,7 @@
 #include "libcdInternal.h"
+#include "libcdRegs.h"
 #include <libapi.h>
 #include <libds.h>
-
-extern int DsInitialized;
-extern volatile u_char* CdRegIndex;
-extern volatile u_char* CdRegRequest;
 
 void StUnSetRing(void)
 {
@@ -18,8 +15,8 @@ void StUnSetRing(void)
         CdReadyCallback(NULL);
     }
 
-    *CdRegIndex = 0;
-    *CdRegRequest = 0;
+    *HADR0 = 0;
+    *HADR3 = 0;
 
     ExitCriticalSection();
 }

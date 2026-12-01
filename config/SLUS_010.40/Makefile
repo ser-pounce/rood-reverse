@@ -9,9 +9,7 @@ $(BUILD)/data/SLUS_010.40.elf: private LDFLAGS += \
 
 $(BUILD)/src/SLUS_010.40/main.c.o: CC1FLAGS += -Wno-return-type
 $(BUILD)/src/SLUS_010.40/25AC.c.o: MASFLAGS += --expand-div
-$(patsubst %,$(BUILD)/src/SLUS_010.40/%.c.o,libgpu/SYS libds/DSSYS_2): CC1VER := 2.7.2-cdk
-$(patsubst %,$(BUILD)/src/SLUS_010.40/%.c.o,libgpu/SYS libds/DSSYS_2): CC1FLAGS += -mmips-as
-$(BUILD)/src/SLUS_010.40/libcd/%.c.o: CC1VER := 2.7.2-cdk-961023
+$(patsubst %,$(BUILD)/src/SLUS_010.40/%/%.c.o,libcd libapi libgpu libds): CC1VER := 2.7.2-cdk-961023
 
 $(patsubst %,$(BUILD)/src/SLUS_010.40/%.c.o, \
 	libsn/SNMAIN 2MBYTE.OBJ 25AC main \

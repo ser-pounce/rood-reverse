@@ -322,6 +322,9 @@ VS_HIDDEN(func_8008E320);
 int roomHasNoSoundBank(void);
 VS_HIDDEN(roomHasNoSoundBank);
 
+short func_8008E4AC(void);
+VS_HIDDEN(func_8008E4AC);
+
 void setBackgroundParallax(int, int);
 VS_HIDDEN(setBackgroundParallax);
 
@@ -339,6 +342,9 @@ VS_HIDDEN(pollBackgroundLoad);
 
 int unloadBackground(void);
 VS_HIDDEN(unloadBackground);
+
+int func_8008B6FC(void);
+VS_HIDDEN(func_8008B6FC);
 
 int getCollisionMapDimensions(UNUSED int arg0);
 VS_HIDDEN(getCollisionMapDimensions);

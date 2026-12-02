@@ -1,6 +1,5 @@
-#include "common.h"
 #include "src/SLUS_010.40/libetc/INTR.h"
-#include <libds.h>
+#include "src/SLUS_010.40/libds/libdsInternal.h"
 
 extern DslCB DS_cbsync;
 extern DslCB DS_cbready;

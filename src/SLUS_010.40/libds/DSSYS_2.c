@@ -1,4 +1,5 @@
 #include "common.h"
+#include "src/SLUS_010.40/libds/libdsInternal.h"
 
 typedef struct {
     int unk0;
@@ -17,9 +18,6 @@ typedef struct {
 } D_80039CF0_t;
 
 extern D_80039CF0_t D_80039CF0;
-
-int DS_system_status(int);
-int DS_cw(u_char com, u_char* param);
 
 INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_2", func_800231E4);
 

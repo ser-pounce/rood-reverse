@@ -1,7 +1,5 @@
-#include "common.h"
-#include <libds.h>
+#include "src/SLUS_010.40/libds/libdsInternal.h"
 #include <libetc.h>
-#include <stddef.h>
 
 #define VSYNC_TIMEOUT 0x4B0
 
@@ -20,12 +18,6 @@ typedef struct {
 extern DsReadState dsRead;
 extern DslCB dsReadCallback;
 
-int ER_active(void);
-void ER_clear(void);
-void DS_stop(void);
-void DS_restart(void);
-int DS_cw_system(u_char com, u_char* param);
-void DS_CQ_flush(void);
 static void readStartCallback(u_char status, u_char* result);
 static void readReadyCallback(u_char status, u_char* result, u_long* unused);
 static void readDataCallback(void);
@@ -82,8 +74,6 @@ static void readStartCallback(u_char status, u_char* result)
 
 static void readReadyCallback(u_char status, u_char* result, u_long* unused)
 {
-    DslCB cb;
-
     dsRead.lastTime = VSync(-1);
 
     if (dsRead.mode & 1) {
@@ -95,9 +85,7 @@ static void readReadyCallback(u_char status, u_char* result, u_long* unused)
 
         readEnd(1);
 
-        cb = dsReadCallback;
-
-        if (cb == NULL) {
+        if (dsReadCallback == NULL) {
             return;
         }
 
@@ -105,7 +93,7 @@ static void readReadyCallback(u_char status, u_char* result, u_long* unused)
             status = DslDiskError;
         }
 
-        cb(status, result);
+        dsReadCallback(status, result);
     } else {
         if (dsRead.remaining > 0) {
             DsGetSector(dsRead.buf, dsRead.sectorWords);
@@ -125,9 +113,7 @@ static void readReadyCallback(u_char status, u_char* result, u_long* unused)
 
         readEnd(1);
 
-        cb = dsReadCallback;
-
-        if (cb == NULL) {
+        if (dsReadCallback == NULL) {
             return;
         }
 
@@ -137,7 +123,7 @@ static void readReadyCallback(u_char status, u_char* result, u_long* unused)
             status = DslDiskError;
         }
 
-        cb(status, result);
+        dsReadCallback(status, result);
     }
 }
 

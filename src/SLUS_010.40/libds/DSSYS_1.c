@@ -1,5 +1,5 @@
 #include "common.h"
-#include <libds.h>
+#include "src/SLUS_010.40/libds/libdsInternal.h"
 
 extern int D_8003267C;
 extern volatile DslCB D_80039E50;

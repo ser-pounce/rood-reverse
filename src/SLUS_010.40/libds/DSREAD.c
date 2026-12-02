@@ -105,10 +105,8 @@ static void readReadyCallback(u_char status, u_char* result, u_long* unused)
             dsRead.remaining = -1;
         }
 
-        if (dsRead.remaining != 0) {
-            if (VSync(-1) <= dsRead.startTime + VSYNC_TIMEOUT) {
-                return;
-            }
+        if (dsRead.remaining != 0 && VSync(-1) <= dsRead.startTime + VSYNC_TIMEOUT) {
+            return;
         }
 
         readEnd(1);
@@ -136,10 +134,8 @@ static void readDataCallback(void)
         dsRead.remaining = -1;
     }
 
-    if (dsRead.remaining != 0) {
-        if (VSync(-1) <= dsRead.startTime + VSYNC_TIMEOUT) {
-            return;
-        }
+    if (dsRead.remaining != 0 && VSync(-1) <= dsRead.startTime + VSYNC_TIMEOUT) {
+        return;
     }
 
     readEnd(1);

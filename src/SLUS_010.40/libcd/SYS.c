@@ -34,10 +34,8 @@ int CdReset(int mode)
         return 0;
     }
 
-    if (mode == 1) {
-        if (CD_initvol() != 0) {
-            return 0;
-        }
+    if (mode == 1 && CD_initvol() != 0) {
+        return 0;
     }
     return 1;
 }

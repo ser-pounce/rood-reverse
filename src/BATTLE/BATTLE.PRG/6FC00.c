@@ -13,7 +13,6 @@
 #include <rand.h>
 
 extern int D_800F16F4;
-extern int D_800F58C4;
 extern int D_800F58D4;
 
 static inline int historyRepeats(func_800E78F4_t* state)

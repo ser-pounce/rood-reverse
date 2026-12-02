@@ -104,7 +104,7 @@ VS_HIDDEN(loadEffPurge);
 void func_800E685C(int, int, int);
 VS_HIDDEN(func_800E685C);
 
-void func_800E6898(void*);
+void func_800E6898(D_800F45E0_t*);
 VS_HIDDEN(func_800E6898);
 
 void func_800E68A0(D_800F45E0_t*);

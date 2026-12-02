@@ -256,7 +256,6 @@ void func_8008C6B4(int, int);
 int func_8008C8A8(void);
 void func_8008CEB0(void);
 int func_8008D418(void);
-MpdRoomSection9* func_8008D438(int, int, int);
 MpdRoomSection13* func_8008D508(int arg0, int arg1, int arg2);
 void func_8008D5FC(MpdRoomSectionA* arg0);
 void func_8008D658(MpdRoomSectionA*);

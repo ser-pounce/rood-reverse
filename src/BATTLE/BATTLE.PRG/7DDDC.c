@@ -92,7 +92,8 @@ void func_800E678C(func_800E78F4_t* state)
     if (state->unk19B != 0) {
         // Potential bug in original, needs investigating.
         // The mask is built from unkE itself and negated, not inverted, so unkE is
-        // set to 0 whenever it is below 32.
+        // set to 0 whenever it is below 32. The negate is a trapping sub, so an unkE
+        // whose low 5 bits are all set raises an overflow exception.
         D_800F58BC->unkE &= -(1 << D_800F58BC->unkE);
     }
 }

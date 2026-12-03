@@ -1,31 +1,46 @@
-#include "common.h"
-#include "INTR.h"
-#include <libetc.h>
+#include "libetcInternal.h"
 
-void func_8001FFEC(void);
+static void trapIntrVSync(void);
 void func_80020058(int, void (*)(void));
-void func_80020084(void*, int);
+static void memclr(void (**ptr)(void), int count);
 
-extern void (*D_800320F4[8])(void);
-extern int D_80032114;
-extern int* D_80032118;
+static void (*vsyncCallbacks[8])(void) = { 0 };
+volatile long Vcount = 0;
+static int* rcnt1Mode = (int*)0x1F801114;
 
 void* startIntrVSync(void)
 {
-    *D_80032118 = 0x100;
-    D_80032114 = 0;
-    func_80020084(D_800320F4, 8);
-    InterruptCallback(0, func_8001FFEC);
+    *rcnt1Mode = 0x100;
+    Vcount = 0;
+
+    memclr(vsyncCallbacks, 8);
+    InterruptCallback(0, trapIntrVSync);
+
     return func_80020058;
 }
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libetc/INTR_VB", func_8001FFEC);
-
-void func_80020058(int index, void (*callback)(void))
+static void trapIntrVSync(void)
 {
-    if (callback != D_800320F4[index]) {
-        D_800320F4[index] = callback;
+    int i;
+
+    ++Vcount;
+    for (i = 0; i < 8; ++i) {
+        if (vsyncCallbacks[i] != NULL) {
+            vsyncCallbacks[i]();
+        }
     }
 }
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libetc/INTR_VB", func_80020084);
+void func_80020058(int index, void (*callback)(void))
+{
+    if (callback != vsyncCallbacks[index]) {
+        vsyncCallbacks[index] = callback;
+    }
+}
+
+static void memclr(void (**ptr)(void), int count)
+{
+    while (count-- != 0) {
+        *ptr++ = NULL;
+    }
+}

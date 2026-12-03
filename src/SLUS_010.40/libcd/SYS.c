@@ -1,5 +1,5 @@
 #include "libcdInternal.h"
-#include "src/SLUS_010.40/libetc/INTR.h"
+#include "src/SLUS_010.40/libetc/libetcInternal.h"
 
 int CD_init(void);
 int CD_initvol(void);

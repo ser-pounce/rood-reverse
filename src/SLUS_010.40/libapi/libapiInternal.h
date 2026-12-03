@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include <libapi.h>
+#include <setjmp.h>
 
 void _remove_ChgclrPAD(void);
 void _patch_pad(void);
@@ -14,3 +15,5 @@ int SysEnqIntRP(int, void*);
 int ChangeClearRCnt(int, int);
 int ReadInitPadFlag(void);
 void SetInitPadFlag(int flag);
+void ResetEntryInt(void);
+void HookEntryInt(jmp_buf buf);

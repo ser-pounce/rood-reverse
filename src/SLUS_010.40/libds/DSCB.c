@@ -1,4 +1,4 @@
-#include "src/SLUS_010.40/libetc/INTR.h"
+#include "src/SLUS_010.40/libetc/libetcInternal.h"
 #include "src/SLUS_010.40/libds/libdsInternal.h"
 
 DsCallbacks dsCallbacks;

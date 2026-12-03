@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "src/SLUS_010.40/libcd/libcdInternal.h"
 #include "src/SLUS_010.40/libds/libdsInternal.h"
+#include "src/SLUS_010.40/libetc/libetcInternal.h"
 
 typedef struct {
     int active;
@@ -35,7 +36,6 @@ typedef struct {
 } DsSystem;
 
 void DsReadMode(u_int);
-int VSyncCallbacks(int, void (*)());
 void CD_init(void);
 void CD_initvol(void);
 void CD_flush(void);

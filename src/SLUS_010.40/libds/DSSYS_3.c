@@ -1,9 +1,6 @@
 #include "src/SLUS_010.40/libcd/libcdInternal.h"
 #include "src/SLUS_010.40/libds/libdsInternal.h"
 
-#define ITOB(n) ((((n) / 10) << 4) + ((n) % 10))
-#define BTOI(b) ((((b) >> 4) * 10) + ((b) & 0xF))
-
 int DsMix(DslATV* vol)
 {
     CD_vol((CdlATV*)vol);
@@ -26,16 +23,16 @@ DslLOC* DsIntToPos(int i, DslLOC* p)
     sec = i / 75;
     min = sec / 60;
 
-    p->sector = ITOB(i - sec * 75);
-    p->second = ITOB(sec - min * 60);
-    p->minute = ITOB(min);
+    p->sector = itob(i - sec * 75);
+    p->second = itob(sec - min * 60);
+    p->minute = itob(min);
 
     return p;
 }
 
 int DsPosToInt(DslLOC* p)
 {
-    return ((BTOI(p->minute) * 60 + BTOI(p->second)) * 75 + BTOI(p->sector)) - 150;
+    return ((btoi(p->minute) * 60 + btoi(p->second)) * 75 + btoi(p->sector)) - 150;
 }
 
 int DsSetDebug(int level)

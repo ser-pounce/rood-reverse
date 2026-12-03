@@ -1,10 +1,7 @@
 #include "PADMAIN.h"
 #include "WAITRC2.h"
 #include "pad.h"
-#include <libapi.h>
-
-int ChangeClearRCnt(int, int);
-int SysDeqIntRP(int, void*);
+#include "src/SLUS_010.40/libapi/libapiInternal.h"
 
 extern void (*D_8003359C)(int);
 extern void (*D_800335C4)(void);

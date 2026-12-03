@@ -1,6 +1,8 @@
 #include "libcardInternal.h"
 #include <libetc.h>
 
+static char __ps_libinfo__[] = "Ps\x03\0\0\0\x46";
+
 void InitCARD(long val)
 {
     int prev;

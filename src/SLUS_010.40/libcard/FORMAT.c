@@ -8,11 +8,11 @@ typedef struct {
     u_char unk_A[22];
 } CardDirEntry;
 
-extern u_char D_80040128[128];
-extern CardDirEntry D_8003FEF8[15];
-extern int D_800400D8[20];
+static CardDirEntry dirFrames[15];
+static int brokenSectors[20];
+static u_char frameBuf[128];
 
-int func_8002F154(int chan, int block, u_char* buf)
+static int writeFrame(int chan, int block, u_char* buf)
 {
     u_char readBuf[128];
     u_char* data;
@@ -82,47 +82,47 @@ long _card_format(long chan)
 
     for (i = 0; i < 15; ++i) {
 
-        bzero(D_80040128, 128);
-        bzero((u_char*)&D_8003FEF8[i], sizeof(CardDirEntry));
+        bzero(frameBuf, 128);
+        bzero((u_char*)&dirFrames[i], sizeof(CardDirEntry));
 
-        D_8003FEF8[i].state = 0xA0;
-        D_8003FEF8[i].size = 0;
-        D_8003FEF8[i].next = 0xFFFF;
+        dirFrames[i].state = 0xA0;
+        dirFrames[i].size = 0;
+        dirFrames[i].next = 0xFFFF;
 
-        memcpy(D_80040128, &D_8003FEF8[i], sizeof(CardDirEntry));
+        memcpy(frameBuf, &dirFrames[i], sizeof(CardDirEntry));
 
-        if (func_8002F154(chan, i + 1, D_80040128) != 1) {
+        if (writeFrame(chan, i + 1, frameBuf) != 1) {
             return 0;
         }
     }
 
     for (i = 0; i < 20; ++i) {
 
-        D_800400D8[i] = -1;
+        brokenSectors[i] = -1;
 
-        bzero(D_80040128, 128);
-        memcpy(D_80040128, &D_800400D8[i], 4);
+        bzero(frameBuf, 128);
+        memcpy(frameBuf, &brokenSectors[i], 4);
 
-        if (func_8002F154(chan, i + 16, D_80040128) != 1) {
+        if (writeFrame(chan, i + 16, frameBuf) != 1) {
             return 0;
         }
     }
 
-    bzero(D_80040128, 128);
+    bzero(frameBuf, 128);
 
-    D_80040128[0] = 'M';
-    D_80040128[1] = 'C';
+    frameBuf[0] = 'M';
+    frameBuf[1] = 'C';
 
-    ret = func_8002F154(chan, 0, D_80040128);
+    ret = writeFrame(chan, 0, frameBuf);
 
     if (ret != 1) {
         return 0;
     }
 
-    bzero(D_80040128, 128);
+    bzero(frameBuf, 128);
     _new_card();
 
-    if (_card_read(chan, 0, D_80040128) == ret) {
+    if (_card_read(chan, 0, frameBuf) == ret) {
         while (!(_card_status(chan >> 4) & 1)) { }
         ret = 1;
     } else {

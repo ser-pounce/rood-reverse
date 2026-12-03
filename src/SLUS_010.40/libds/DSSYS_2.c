@@ -35,8 +35,8 @@ typedef struct {
     DslCB callback;
 } DsStep;
 
-static int dsNeedsPos[32] = { 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0,
-    0, 0, 0, 1, 0, 0, 0, 0 };
+static int dsNeedsPos[32] = { 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0 };
 static int dsCommandId = 0;
 static UNUSED int _0[3] = { 0, 0, 0 };
 

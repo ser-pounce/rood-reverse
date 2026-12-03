@@ -1,33 +1,26 @@
 #include "src/SLUS_010.40/libetc/INTR.h"
 #include "src/SLUS_010.40/libds/libdsInternal.h"
 
-extern DslCB DS_cbsync;
-extern DslCB DS_cbready;
-extern DslCB DS_cbstart;
-
 DslCB DsSyncCallback(DslCB func)
 {
-    DslCB* cb = &DS_cbsync;
-    DslCB old = *cb;
-    *cb = func;
+    DslCB old = dsCallbacks.sync;
+    dsCallbacks.sync = func;
 
     return old;
 }
 
 DslCB DsReadyCallback(DslCB func)
 {
-    DslCB* cb = &DS_cbready;
-    DslCB old = *cb;
-    *cb = func;
+    DslCB old = dsCallbacks.ready;
+    dsCallbacks.ready = func;
 
     return old;
 }
 
 DslCB DsStartCallback(DslCB func)
 {
-    DslCB* cb = &DS_cbstart;
-    DslCB old = *cb;
-    *cb = func;
+    DslCB old = dsCallbacks.start;
+    dsCallbacks.start = func;
 
     return old;
 }

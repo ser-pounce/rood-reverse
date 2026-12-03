@@ -1,3 +1,16 @@
-#include "common.h"
+#include <stddef.h>
+#include <memory.h>
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libc/MEMCMP", memcmp);
+int memcmp(u_char* a, u_char* b, int n)
+{
+    while (*a == *b) {
+        ++a;
+        ++b;
+
+        if (--n <= 0) {
+            return 0;
+        }
+    }
+
+    return *a - *b;
+}

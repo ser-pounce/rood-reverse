@@ -1,6 +1,16 @@
-#include "common.h"
-#include <libapi.h>
+#include "libcardInternal.h"
 #include <memory.h>
+
+typedef struct {
+    int state;
+    int size;
+    u_short next;
+    u_char unk_A[22];
+} CardDirEntry;
+
+extern u_char D_80040128[128];
+extern CardDirEntry D_8003FEF8[15];
+extern int D_800400D8[20];
 
 int func_8002F154(int chan, int block, u_char* buf)
 {
@@ -41,6 +51,7 @@ int func_8002F154(int chan, int block, u_char* buf)
         while (!(_card_status(chan >> 4) & 1)) { }
 
         dest = readBuf;
+
         bzero(dest, 128);
         _new_card();
 
@@ -64,4 +75,71 @@ int func_8002F154(int chan, int block, u_char* buf)
     }
 }
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libcard/FORMAT", _card_format);
+long _card_format(long chan)
+{
+    int i;
+    int ret;
+
+    for (i = 0; i < 15; ++i) {
+
+        bzero(D_80040128, 128);
+        bzero((u_char*)&D_8003FEF8[i], sizeof(CardDirEntry));
+
+        D_8003FEF8[i].state = 0xA0;
+        D_8003FEF8[i].size = 0;
+        D_8003FEF8[i].next = 0xFFFF;
+
+        memcpy(D_80040128, &D_8003FEF8[i], sizeof(CardDirEntry));
+
+        if (func_8002F154(chan, i + 1, D_80040128) != 1) {
+            return 0;
+        }
+    }
+
+    for (i = 0; i < 20; ++i) {
+
+        D_800400D8[i] = -1;
+
+        bzero(D_80040128, 128);
+        memcpy(D_80040128, &D_800400D8[i], 4);
+
+        if (func_8002F154(chan, i + 16, D_80040128) != 1) {
+            return 0;
+        }
+    }
+
+    bzero(D_80040128, 128);
+
+    D_80040128[0] = 'M';
+    D_80040128[1] = 'C';
+
+    ret = func_8002F154(chan, 0, D_80040128);
+
+    if (ret != 1) {
+        return 0;
+    }
+
+    bzero(D_80040128, 128);
+    _new_card();
+
+    if (_card_read(chan, 0, D_80040128) == ret) {
+        while (!(_card_status(chan >> 4) & 1)) { }
+        ret = 1;
+    } else {
+        ret = 0;
+    }
+
+    if (ret != 1) {
+        return 0;
+    }
+
+    _new_card();
+
+    if (_card_load(chan) != ret) {
+        return 0;
+    }
+
+    while (!(_card_status(chan >> 4) & 1)) { }
+
+    return 1;
+}

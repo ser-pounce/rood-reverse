@@ -1,6 +1,9 @@
 #include "src/SLUS_010.40/libetc/INTR.h"
 #include "src/SLUS_010.40/libds/libdsInternal.h"
 
+DsCallbacks dsCallbacks;
+static UNUSED int _0;
+
 DslCB DsSyncCallback(DslCB func)
 {
     DslCB old = dsCallbacks.sync;

@@ -15,8 +15,9 @@ typedef struct {
     int reading;
 } DsReadState;
 
-extern DsReadState dsRead;
-extern DslCB dsReadCallback;
+static DsReadState dsRead = { 0 };
+static DslCB dsReadCallback = NULL;
+static UNUSED int _0[2] = { 0, 0 };
 
 static void readStartCallback(u_char status, u_char* result);
 static void readReadyCallback(u_char status, u_char* result, u_long* unused);

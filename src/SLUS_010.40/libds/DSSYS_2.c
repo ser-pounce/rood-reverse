@@ -35,12 +35,18 @@ typedef struct {
     DslCB callback;
 } DsStep;
 
-extern DsQueue dsQueue;
-extern DsResult dsResults[3];
-extern DsResult dsResultTmp;
-extern DsRing dsRing;
-extern int dsCommandId;
-extern int dsNeedsPos[32];
+static int dsNeedsPos[32] = { 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0,
+    0, 0, 0, 1, 0, 0, 0, 0 };
+static int dsCommandId = 0;
+static UNUSED int _0[3] = { 0, 0, 0 };
+
+static DsResult dsResultTmp;
+static DsResult dsResults[3];
+static DsQueue dsQueue;
+static DsRing dsRing;
+static UNUSED int _1;
+static UNUSED int _2;
+static UNUSED int _3;
 
 void DS_CQ_next(void);
 void DS_CQ_complete(u_char status, u_char* result);

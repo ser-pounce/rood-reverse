@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "src/SLUS_010.40/libcd/libcdInternal.h"
 #include "src/SLUS_010.40/libds/libdsInternal.h"
 
 typedef struct {
@@ -54,25 +55,30 @@ void DS_ready_cb(u_char status, u_char* result);
 void DS_vsync_handler(void);
 int DS_retry_command(void);
 
-extern void (*volatile D_80039E50)(void);
-extern volatile DslCB D_80039E54;
-extern volatile DslCB D_80039E58;
-extern volatile DslCB D_80039E5C;
-extern DslCB CD_cbsync;
-extern DslCB CD_cbready;
-extern int DsInitialized;
-extern int dsTimeout[];
-extern int dsResultLen[];
-extern int dsToggle;
-extern DsSystem dsSystem;
+static char __ps_libinfo__[] = "Ps\x16\0\0\0\x45";
+
+static DsSystem dsSystem = { 0 };
+
+static int dsTimeout[32] = { 0, 0, 0, 0, 0, 0, 0, 5, 3, 2, 5, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 3, 3, 0,
+    0, 0, 5, 0, 0, 0, 0, 0 };
+
+static int dsResultLen[32] = { 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 0, 1, 1, 1, 1, 1,
+    1, 0, 0, 0, 1, 0, 0, 0, 0 };
+
+static int dsToggle = 0;
+
+static void (*volatile dsVsyncCb)(void);
+static volatile DslCB dsSyncCb;
+static volatile DslCB dsReadyCb;
+static volatile DslCB dsStartCb;
 
 void DS_init(void)
 {
     CD_init();
     CD_initvol();
 
-    D_80039E54 = D_80039E58 = NULL;
-    D_80039E50 = NULL;
+    dsSyncCb = dsReadyCb = NULL;
+    dsVsyncCb = NULL;
 
     DS_reset_members();
     DsReadMode(0);
@@ -161,13 +167,13 @@ int DS_cw(u_char com, u_char* param)
     return DS_send_command(com, param);
 }
 
-void DS_vsync_callback(void (*func)(void)) { D_80039E50 = func; }
+void DS_vsync_callback(void (*func)(void)) { dsVsyncCb = func; }
 
-void DS_sync_callback(DslCB func) { D_80039E54 = func; }
+void DS_sync_callback(DslCB func) { dsSyncCb = func; }
 
-void DS_ready_callback(DslCB func) { D_80039E58 = func; }
+void DS_ready_callback(DslCB func) { dsReadyCb = func; }
 
-void DS_start_callback(DslCB func) { D_80039E5C = func; }
+void DS_start_callback(DslCB func) { dsStartCb = func; }
 
 int DS_system_status(int i) { return dsSystem.systemStatus[i]; }
 
@@ -384,8 +390,8 @@ void DS_vsync_handler(void)
         break;
     }
 
-    if (D_80039E50 != NULL && dsSystem.active != 0) {
-        D_80039E50();
+    if (dsVsyncCb != NULL && dsSystem.active != 0) {
+        dsVsyncCb();
     }
 
     if (((dsSystem.systemStatus[0] == 1 && dsSystem.activity.motorOn == 0)
@@ -511,8 +517,8 @@ void DS_sync_user(u_char status, u_char* result)
         dsSystem.systemStatus[1] = 0xB;
     }
 
-    if (D_80039E54 != NULL && dsSystem.active != 0) {
-        D_80039E54(status, result);
+    if (dsSyncCb != NULL && dsSystem.active != 0) {
+        dsSyncCb(status, result);
     }
 }
 
@@ -550,8 +556,8 @@ void DS_sync_system(u_char status, u_char* result)
 
                         dsSystem.systemStatus[0] = 3;
 
-                        if (D_80039E5C != NULL) {
-                            D_80039E5C(5, result);
+                        if (dsStartCb != NULL) {
+                            dsStartCb(5, result);
                         }
                     }
 
@@ -574,8 +580,8 @@ void DS_sync_system(u_char status, u_char* result)
                     dsSystem.systemStatus[1] = 0xB;
                     dsSystem.unkA4 = 0;
 
-                    if (D_80039E5C != NULL) {
-                        D_80039E5C(2, result);
+                    if (dsStartCb != NULL) {
+                        dsStartCb(2, result);
                     }
                 }
             }
@@ -585,12 +591,12 @@ void DS_sync_system(u_char status, u_char* result)
                 dsSystem.systemStatus[0] = 1;
                 dsSystem.systemStatus[1] = 0xB;
 
-                if (D_80039E58 != NULL && dsSystem.active != 0) {
-                    D_80039E58(5, result);
+                if (dsReadyCb != NULL && dsSystem.active != 0) {
+                    dsReadyCb(5, result);
                 }
 
-                if (D_80039E54 != NULL && dsSystem.active != 0) {
-                    D_80039E54(5, result);
+                if (dsSyncCb != NULL && dsSystem.active != 0) {
+                    dsSyncCb(5, result);
                 }
             }
         }
@@ -623,8 +629,8 @@ void DS_sync_cb(u_char status, u_char* result)
         dsSystem.systemStatus[0] = 2;
         dsSystem.systemStatus[1] = 0xC;
 
-        if (D_80039E54 != NULL && dsSystem.active != 0) {
-            D_80039E54(5, result);
+        if (dsSyncCb != NULL && dsSystem.active != 0) {
+            dsSyncCb(5, result);
         }
     } else {
         dsSystem.systemStatus[0] = 1;
@@ -641,8 +647,8 @@ void DS_ready_cb(u_char status, u_char* result)
         dsSystem.systemStatus[1] = 0xC;
     }
 
-    if (D_80039E58 != NULL && dsSystem.active != 0) {
-        D_80039E58(status, result);
+    if (dsReadyCb != NULL && dsSystem.active != 0) {
+        dsReadyCb(status, result);
     }
 }
 
@@ -737,7 +743,7 @@ void tipDsSystem(void)
         dsSystem.param[1], dsSystem.param[2], dsSystem.param[3]);
     printf("\tcommand execution(remain): %d\n", dsSystem.timeout);
     printf("\tsystem timer: %d\n", dsSystem.unkBC);
-    printf("\tcallbacks vsync: %08x sync: %08x ready: %08x\n", (u_int)D_80039E50,
-        (u_int)D_80039E54, (u_int)D_80039E58);
+    printf("\tcallbacks vsync: %08x sync: %08x ready: %08x\n", (u_int)dsVsyncCb,
+        (u_int)dsSyncCb, (u_int)dsReadyCb);
     printf("\tready system: %s\n", ER_active() ? "active" : "none");
 }

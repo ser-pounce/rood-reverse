@@ -12,7 +12,8 @@ typedef struct {
     int active;
 } DsReadyState;
 
-extern DsReadyState dsReady;
+static DsReadyState dsReady = { 0 };
+static UNUSED int _0[3] = { 0, 0, 0 };
 
 static void startCallback(u_char status, u_char* result);
 static void readyCallback(u_char status, u_char* result, u_long* unused);

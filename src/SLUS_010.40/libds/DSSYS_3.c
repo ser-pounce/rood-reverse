@@ -1,17 +1,59 @@
-#include "common.h"
+#include "src/SLUS_010.40/libcd/libcdInternal.h"
+#include "src/SLUS_010.40/libds/libdsInternal.h"
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_3", DsMix);
+#define ITOB(n) ((((n) / 10) << 4) + ((n) % 10))
+#define BTOI(b) ((((b) >> 4) * 10) + ((b) & 0xF))
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_3", DsGetSector);
+int DsMix(DslATV* vol)
+{
+    CD_vol((CdlATV*)vol);
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_3", DsGetSector2);
+    return 1;
+}
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_3", DsDataSync);
+int DsGetSector(void* madr, int size) { return CD_getsector(madr, size) == 0; }
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_3", DsIntToPos);
+int DsGetSector2(void* madr, int size) { return CD_getsector2(madr, size) == 0; }
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_3", DsPosToInt);
+int DsDataSync(int mode) { return CD_datasync(mode); }
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_3", DsSetDebug);
+DslLOC* DsIntToPos(int i, DslLOC* p)
+{
+    int sec;
+    int min;
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_3", DsLastPos);
+    i += 150;
+    sec = i / 75;
+    min = sec / 60;
+
+    p->sector = ITOB(i - sec * 75);
+    p->second = ITOB(sec - min * 60);
+    p->minute = ITOB(min);
+
+    return p;
+}
+
+int DsPosToInt(DslLOC* p)
+{
+    return ((BTOI(p->minute) * 60 + BTOI(p->second)) * 75 + BTOI(p->sector)) - 150;
+}
+
+int DsSetDebug(int level)
+{
+    int old = CD_debug;
+
+    CD_debug = level;
+
+    return old;
+}
+
+DslLOC* DsLastPos(DslLOC* p)
+{
+    if (p != NULL) {
+        *p = *DS_lastpos();
+
+        return p;
+    }
+
+    return DS_lastpos();
+}

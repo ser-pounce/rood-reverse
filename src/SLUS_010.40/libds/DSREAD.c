@@ -1,3 +1,4 @@
+#include "common.h"
 #include "src/SLUS_010.40/libds/libdsInternal.h"
 #include <libetc.h>
 

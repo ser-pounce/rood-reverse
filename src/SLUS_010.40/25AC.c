@@ -17,8 +17,6 @@
 typedef struct {
     int unk0;
     int unk4;
-    int unk8;
-    int unkC;
 } D_80036770_t;
 
 // From https://ff7-mods.github.io/ff7-flat-wiki/FF7/PSX/Sound/AKAO_sequence.html
@@ -121,76 +119,81 @@ static void Sound_SetReverbMode(int in_ReverbMode);
 
 extern int g_Sound_EventDescriptor;
 extern char soundFlush[64];
-extern CdlATV g_Sound_CdlATV;
-extern D_80036770_t D_80036770;
-extern int D_800377E0[3];
-extern u_int* g_Sound_Sfx_ProgramOffsets;
-extern u_short* g_Sound_Sfx_MetadataTableA;
-extern char* g_Sound_Sfx_ProgramData;
-extern int D_800378A0;
-extern D_800378C0_t g_Sound_Vm2Params;
-extern int g_Sound_MutedMusicChannelMask;
-extern char spuMemInfo;
-extern volatile int g_bSpuTransferring;
-extern FSoundChannel g_SfxSoundChannels[12];
-extern int D_80039AFC;
-extern int D_80039B14;
-extern int D_80039B64;
-extern int g_Sound_CdVolumeFadeStep;
-extern short g_Sound_CdVolumeFadeLength;
-extern int g_CdVolume;
-extern short D_800378E2;
 extern char D_8002F66C[];
-extern int D_800378D4;
-extern char D_80039AF2;
 extern int D_8002F548;
 extern u_short D_8002F54C;
 extern int D_8002F550[];
 extern FSoundCommandHandler g_Sound_CommandHandlers[];
-extern FSoundCommandParams D_80037788;
-extern FSoundCommandParams g_Sound_CommandContext;
-extern int D_80037898;
-extern int D_8003789C;
-extern int D_80039B00;
 extern u_int D_8002F63C[];
-extern int D_80039BCC;
-extern FSoundAkaoLoadState g_Sound_AkaoLoadState;
-extern int D_80037850[16];
 extern u_char D_8002F5A0[];
 extern u_char D_8002F600[];
 
-extern FSoundMusicContext* g_pActiveMusicContext;
-extern FSoundSfxState g_Sound_SfxState;
-extern FSoundGlobalFlags g_Sound_GlobalFlags;
-extern FSpuVoiceInfo g_SpuVoiceInfo[VOICE_COUNT];
-extern FSoundChannel g_ActiveMusicChannels[0x20];
-extern FSoundMusicContext* g_pSuspendedMusicContext;
-extern FSoundChannel* g_pSecondaryMusicChannels;
-extern FSoundChannel* g_Sound_pMusicSoudChannels;
-extern FSoundFadeTimer g_Sound_MasterFadeTimer;
-extern FSoundCutsceneStreamState g_Sound_Cutscene_StreamState;
 extern u_int g_Sound_ProgramCounter;
-extern FSoundMusicContext* g_Sound_VoiceOwnerContexts[VOICE_COUNT];
 #define SPU_PAN_TABLE_SIZE (0x100)
 #define PAN_CENTER_INDEX (SPU_PAN_TABLE_SIZE / 2)
 extern short g_Sound_StereoPanGainTableQ15[SPU_PAN_TABLE_SIZE];
-extern FSoundMusicContext g_SuspendedMusicContext;
-extern u_int g_Music_LoopCounter;
-extern FSoundMusicContext g_PrimaryMusicContext;
-extern FSoundChannel g_PushedMusicChannels[];
-extern FSoundInstrumentInfo g_InstrumentInfo[256];
 extern short* g_Sound_LfoTable[];
-extern FSoundCommandParams g_Sound_CommandParams_Vm_FE08;
-extern int g_Sound_MasterPitchScaleStep;
-extern int g_Sound_TempoScaleStep;
-extern short g_Sound_MasterPitchScaleStepsRemaining;
-extern short g_Sound_TempoScaleStepsRemaining;
-extern int g_Sound_MasterPitchScaleQ16_16;
-extern int g_Sound_TempoScale;
-extern int D_80039B48;
-extern int g_Sound_LfoPhase;
-extern FSoundVoiceModeFlags g_Sound_VoiceModeFlags;
-extern int D_80037894;
+
+FSoundChannel g_ActiveMusicChannels[0x20];
+FSoundMusicContext g_SuspendedMusicContext;
+FSoundChannel g_SfxSoundChannels[12];
+CdlATV g_Sound_CdlATV;
+FSoundChannel* g_pSecondaryMusicChannels;
+u_char D_800365D8[0x50];
+FSoundMusicContext* g_pSuspendedMusicContext;
+u_char D_8003662C[4];
+FSpuVoiceInfo g_SpuVoiceInfo[VOICE_COUNT];
+FSoundMusicContext g_PrimaryMusicContext;
+D_80036770_t D_80036770;
+int g_Sound_MasterPitchScaleStep;
+int g_Sound_TempoScaleStep;
+short g_Sound_MasterPitchScaleStepsRemaining;
+short g_Sound_TempoScaleStepsRemaining;
+u_char D_80036784[4];
+FSoundInstrumentInfo g_InstrumentInfo[256];
+u_int D_80037788;
+u_char D_8003778C[4];
+FSoundCommandParams g_Sound_CommandContext;
+u_char D_800377A8[8];
+char spuMemInfo[0x28];
+u_int g_Music_LoopCounter;
+u_char D_800377DC[4];
+int D_800377E0[3];
+u_int* g_Sound_Sfx_ProgramOffsets;
+volatile int g_bSpuTransferring;
+u_short* g_Sound_Sfx_MetadataTableA;
+char* g_Sound_Sfx_ProgramData;
+FSoundChannel* g_Sound_pMusicSoudChannels;
+FSoundCommandParams g_Sound_CommandParams_Vm_FE08;
+u_char D_80037818[8];
+FSoundMusicContext* g_pActiveMusicContext;
+u_char D_80037824[0x14];
+FSoundFadeTimer g_Sound_MasterFadeTimer;
+int g_Sound_CdVolumeFadeStep;
+short g_Sound_CdVolumeFadeLength;
+u_char D_8003784E[2];
+int D_80037850[16];
+FSoundSfxState g_Sound_SfxState;
+D_800378C0_t g_Sound_Vm2Params;
+u_char D_800378D8[8];
+int g_CdVolume;
+int g_Sound_MutedMusicChannelMask;
+FSoundChannel g_PushedMusicChannels[0x20];
+int g_Sound_LfoPhase;
+int g_Sound_MasterPitchScaleQ16_16;
+int g_Sound_TempoScale;
+u_char D_80039AF4[4];
+FSoundGlobalFlags g_Sound_GlobalFlags;
+u_char D_80039B04[4];
+FSoundCutsceneStreamState g_Sound_Cutscene_StreamState;
+int g_Sound_Cutscene_ControlFlags;
+FSoundMusicContext* g_Sound_VoiceOwnerContexts[VOICE_COUNT];
+FSoundAkaoLoadState g_Sound_AkaoLoadState;
+FSoundVoiceModeFlags g_Sound_VoiceModeFlags;
+int D_80039BE4;
+// libspu common, the linker allocates it right after the sound state
+volatile u_short _spu_RQ[10];
+u_char D_80039BFC[4];
 
 int InitSound(void)
 {
@@ -228,13 +231,13 @@ static int func_80011E40(void)
             var_v1 |= 2;
         }
     }
-    if (D_80037788.Param1 != 0) {
+    if (D_80037788 != 0) {
         var_v1 |= 0x10;
     }
     if (g_Sound_SfxState.ActiveVoiceMask != 0) {
         var_v1 |= 0x100;
     }
-    if (D_80039B14 != 0) {
+    if (g_Sound_Cutscene_StreamState.VoicesInUseFlags != 0) {
         var_v1 |= 0x10000;
     }
     return var_v1;
@@ -740,7 +743,8 @@ static int func_80012C14(int* arg0, int* arg1, int* arg2)
         D_80036770.unk0 = 0;
     } else {
         if ((g_pActiveMusicContext->StatusFlags & 0x20)
-            || (!(g_pActiveMusicContext->StatusFlags & 0x40) && (D_80039AFC & 0x10000))) {
+            || (!(g_pActiveMusicContext->StatusFlags & 0x40)
+                && (g_Sound_GlobalFlags.MixBehavior & 0x10000))) {
             var_a3 = 1;
             g_Sound_GlobalFlags.MixBehavior &= 0xFFFEFFFF;
         } else {
@@ -801,7 +805,7 @@ static int func_80012E50(int arg0)
     } else if (D_80036770.unk4 == arg0) {
         g_Sound_GlobalFlags.MixBehavior &= 0xFFFEFFFF;
     }
-    return D_80039AFC & 0x10000;
+    return g_Sound_GlobalFlags.MixBehavior & 0x10000;
 }
 
 int Sound_ResetMusicBankIds(void)
@@ -814,7 +818,7 @@ int Sound_ResetMusicBankIds(void)
 
 static int Sound_StartAkaoBankStreaming(void)
 {
-    D_80039BCC = 0;
+    g_Sound_AkaoLoadState.SpuTransferStartAddr = 0;
     g_Sound_GlobalFlags.ControlLatches |= 1;
     return 0;
 }
@@ -914,7 +918,7 @@ int Sound_LoadSfxBank(void* arg0, int arg1, int arg2)
 
 int Sound_SetCdMixVolume(u_int arg0)
 {
-    if (D_80039AFC & 2) {
+    if (g_Sound_GlobalFlags.MixBehavior & 2) {
         g_Sound_CdlATV.val0 = g_Sound_CdlATV.val2 = g_Sound_CdlATV.val1 =
             g_Sound_CdlATV.val3 = (arg0 * 0xB570) >> 0x11;
     } else {
@@ -1082,7 +1086,7 @@ static void Sound_Setup(void)
     g_pSecondaryMusicChannels = NULL;
     g_Sound_GlobalFlags.ControlLatches = 0;
     g_Sound_LfoPhase = 0;
-    D_80037788.Param1 = 0;
+    D_80037788 = 0;
     D_80036770.unk4 = 0;
     D_80036770.unk0 = 0;
     D_800377E0[2] = 0;
@@ -1122,7 +1126,7 @@ static void Sound_Setup(void)
     count = *SPU_CONTROL;
     g_Music_LoopCounter = 0;
     g_Sound_MutedMusicChannelMask = 0;
-    D_80039B64 = 0;
+    g_Sound_Cutscene_ControlFlags = 0;
     g_Sound_Cutscene_StreamState.VolFadeStepsRemaining = 0;
     g_Sound_Cutscene_StreamState.Volume = 0x7F00;
     g_Sound_VoiceModeFlags.Fm = 0;
@@ -1181,7 +1185,7 @@ static void Sound_Start(void)
     int event;
 
     SpuStart();
-    SpuInitMalloc(4, &spuMemInfo);
+    SpuInitMalloc(4, spuMemInfo);
     SpuSetTransferMode(SPU_TRANSFER_BY_DMA);
     SpuSetTransferStartAddr(0x1010);
     WriteSpu(soundFlush, 64);
@@ -1754,7 +1758,7 @@ static void Sound_UpdateModulation(FSoundChannel* in_pChannel, UNUSED int in_Voi
             (Volume * (int)(((u_int)g_pActiveMusicContext->MasterVolume >> 16) & 0x7F))
             >> 7;
         temp = ((in_pChannel->ChannelPan >> 8) + in_pChannel->AutoPanVolume) & 0xFF;
-        if (D_80039AFC & 2) {
+        if (g_Sound_GlobalFlags.MixBehavior & 2) {
             in_pChannel->VoiceParams.Volume.right =
                 (Volume * g_Sound_StereoPanGainTableQ15[PAN_CENTER_INDEX]) >> 15;
             in_pChannel->VoiceParams.Volume.left = in_pChannel->VoiceParams.Volume.right;
@@ -1872,7 +1876,7 @@ static void func_800147CC(FSoundChannel* in_pChannel, UNUSED int in_VoiceFlags)
         } else {
             temp = 0x80;
         }
-        if (D_80039AFC & 2) {
+        if (g_Sound_GlobalFlags.MixBehavior & 2) {
             in_pChannel->VoiceParams.Volume.right =
                 (Volume * g_Sound_StereoPanGainTableQ15[PAN_CENTER_INDEX]) >> 15;
             in_pChannel->VoiceParams.Volume.left = in_pChannel->VoiceParams.Volume.right;
@@ -2150,7 +2154,8 @@ static void func_80015220(void)
 {
     u_int KeyOnFlags = 0;
     u_int ReservedVoices = g_Sound_SfxState.ActiveVoiceMask
-                         | g_Sound_SfxState.SuspendedVoiceMask | D_80039B14;
+                         | g_Sound_SfxState.SuspendedVoiceMask
+                         | g_Sound_Cutscene_StreamState.VoicesInUseFlags;
     u_int Voices;
     u_int Flags;
     u_int SavedChannels;
@@ -2250,7 +2255,7 @@ static void func_80015220(void)
                 Flags &= ~Voices;
             }
         }
-        D_80037894 = 0;
+        g_Sound_SfxState.KeyOnFlags = 0;
     }
 
     Flags = g_Sound_GlobalFlags.UpdateFlags;
@@ -2370,7 +2375,7 @@ static void Sound_BuildVoiceModeMask(int* out_VoiceMask, int in_SavedChannelMask
     int SavedKeyedMask;
     int ActiveKeyedMask;
     int Filter = ~(g_Sound_SfxState.ActiveVoiceMask | g_Sound_SfxState.SuspendedVoiceMask
-                   | D_80039B14);
+                   | g_Sound_Cutscene_StreamState.VoicesInUseFlags);
     int ActiveMask;
     int SavedMask = 0;
 
@@ -2491,8 +2496,9 @@ static void Sound_ReconcileSavedMusicVoices(void)
         release &= ~(1 << voice);
     }
 
-    g_Sound_SfxState.KeyOffFlags |=
-        keyOff & ~(g_Sound_SfxState.ActiveVoiceMask | D_80039B14);
+    g_Sound_SfxState.KeyOffFlags |= keyOff
+                                  & ~(g_Sound_SfxState.ActiveVoiceMask
+                                      | g_Sound_Cutscene_StreamState.VoicesInUseFlags);
 }
 
 static void Sound_SetInstrumentToChannel(FSoundChannel* arg0, int arg1);
@@ -2567,12 +2573,13 @@ static void Sound_LoadAkaoSequence(FAkaoSequence* in_Sequence)
         mask = 0;
     }
 
-    g_Sound_SfxState.KeyOffFlags |=
-        ~mask & 0xFFFFFF & ~(g_Sound_SfxState.ActiveVoiceMask | D_80039B14);
+    g_Sound_SfxState.KeyOffFlags |= ~mask & 0xFFFFFF
+                                  & ~(g_Sound_SfxState.ActiveVoiceMask
+                                      | g_Sound_Cutscene_StreamState.VoicesInUseFlags);
     pConfig = g_pActiveMusicContext;
     pConfig->PendingKeyOffMask = 0;
 
-    if (D_80039B64 & 1) {
+    if (g_Sound_Cutscene_ControlFlags & 1) {
         pConfig->ActiveChannelMask = 0;
         pConfig->SuspendedChannelMask |= channelMask;
     } else {
@@ -2847,7 +2854,7 @@ static void func_8001653C(FSoundChannel* in_Channel,
     g_Sound_SfxState.ReverbVoiceFlags &= in_VoiceBit;
     g_Sound_SfxState.FmVoiceFlags &= in_VoiceBit;
 
-    if (D_80039B64 & 2) {
+    if (g_Sound_Cutscene_ControlFlags & 2) {
         in_VoiceBit = 0x1000;
         in_Channel = g_SfxSoundChannels;
         for (i = 12; i != 0; i--, in_Channel++, in_VoiceBit <<= 1) {
@@ -3081,8 +3088,9 @@ static void Sound_SetMusicSequence(FAkaoSequence* in_Sequence, int in_SwapWithSa
     pConfig = g_pActiveMusicContext;
     pConfig->PendingKeyOffMask = 0;
     g_SuspendedMusicContext.MusicId = 0;
-    g_Sound_SfxState.KeyOffFlags |=
-        ~mask & 0xFFFFFF & ~(g_Sound_SfxState.ActiveVoiceMask | D_80039B14);
+    g_Sound_SfxState.KeyOffFlags |= ~mask & 0xFFFFFF
+                                  & ~(g_Sound_SfxState.ActiveVoiceMask
+                                      | g_Sound_Cutscene_StreamState.VoicesInUseFlags);
     g_Sound_GlobalFlags.UpdateFlags |= 0x100;
 
     if (in_SwapWithSavedState != 0) {
@@ -3110,7 +3118,7 @@ static void Sound_SetMusicSequence(FAkaoSequence* in_Sequence, int in_SwapWithSa
         }
     }
 
-    if (D_80039B64 & 1) {
+    if (g_Sound_Cutscene_ControlFlags & 1) {
         g_pActiveMusicContext->SuspendedChannelMask =
             g_pActiveMusicContext->ActiveChannelMask;
         g_pActiveMusicContext->ActiveChannelMask = 0;
@@ -3777,7 +3785,7 @@ void Sound_Cmd_F0_StopMusic(void)
     }
 
     g_pActiveMusicContext->StatusFlags &= 0xFFFEFFFF;
-    *(int*)&D_80037788.Param1 = 0;
+    D_80037788 = 0;
 }
 
 void Sound_Cmd_11_StopMusicById(FSoundCommandParams* in_Params)
@@ -3813,7 +3821,7 @@ void Sound_Cmd_F1_StopSfx(void)
 
 void Sound_Cmd_80_SetModeStereo(UNUSED FSoundCommandParams* in_Params)
 {
-    D_80039AFC = 1;
+    g_Sound_GlobalFlags.MixBehavior = 1;
     Sound_MarkActiveChannelsVolumeDirty(g_pActiveMusicContext, g_ActiveMusicChannels);
     if (g_pSuspendedMusicContext != NULL) {
         Sound_MarkActiveChannelsVolumeDirty(
@@ -3824,7 +3832,7 @@ void Sound_Cmd_80_SetModeStereo(UNUSED FSoundCommandParams* in_Params)
 
 void Sound_Cmd_81_SetModeMono(UNUSED FSoundCommandParams* in_Params)
 {
-    D_80039AFC = 2;
+    g_Sound_GlobalFlags.MixBehavior = 2;
     Sound_MarkActiveChannelsVolumeDirty(g_pActiveMusicContext, g_ActiveMusicChannels);
     if (g_pSuspendedMusicContext != NULL) {
         Sound_MarkActiveChannelsVolumeDirty(
@@ -3858,7 +3866,8 @@ void Sound_Cmd_9B_SuspendMusic(UNUSED FSoundCommandParams* arg0)
     int var_s2;
 
     if (g_pActiveMusicContext->ActiveChannelMask != 0) {
-        int v0 = ~(g_Sound_SfxState.ActiveVoiceMask | D_80039B14);
+        int v0 = ~(g_Sound_SfxState.ActiveVoiceMask
+                   | g_Sound_Cutscene_StreamState.VoicesInUseFlags);
         var_s2 = 1;
         var_s1 = v0 & 0xFFFFFF;
 
@@ -3880,7 +3889,7 @@ void Sound_Cmd_9B_SuspendMusic(UNUSED FSoundCommandParams* arg0)
         g_pActiveMusicContext->ActiveChannelMask = 0;
         g_pActiveMusicContext->SuspendedChannelMask = temp_v1;
     }
-    D_80039B64 |= 1;
+    g_Sound_Cutscene_ControlFlags |= 1;
 }
 
 void Sound_Cmd_9A_RestoreMusic(UNUSED FSoundCommandParams* in_Params)
@@ -3904,7 +3913,7 @@ void Sound_Cmd_9A_RestoreMusic(UNUSED FSoundCommandParams* in_Params)
         g_pActiveMusicContext->ActiveChannelMask = temp_v1;
         g_Sound_GlobalFlags.UpdateFlags |= 0x100;
     }
-    D_80039B64 &= ~1;
+    g_Sound_Cutscene_ControlFlags &= ~1;
 }
 
 void Sound_Cmd_9D_SuspendSfx(UNUSED FSoundCommandParams* in_Params)
@@ -3943,15 +3952,15 @@ void Sound_Cmd_9D_SuspendSfx(UNUSED FSoundCommandParams* in_Params)
             var_s2 += 1;
         }
     }
-    D_80039B64 |= 2;
+    g_Sound_Cutscene_ControlFlags |= 2;
 }
 
 void Sound_Cmd_9C_RestoreSfx(UNUSED FSoundCommandParams* in_Params)
 {
-    if (D_800378A0 != 0) {
+    if (g_Sound_SfxState.SuspendedVoiceMask != 0) {
         u_int temp_a2;
         FSoundChannel* c = g_SfxSoundChannels;
-        int var_a2 = D_800378A0;
+        int var_a2 = g_Sound_SfxState.SuspendedVoiceMask;
         int var_a1 = 0x1000;
 
         do {
@@ -3968,7 +3977,7 @@ void Sound_Cmd_9C_RestoreSfx(UNUSED FSoundCommandParams* in_Params)
         g_Sound_SfxState.ActiveVoiceMask |= temp_a2;
         g_Sound_GlobalFlags.UpdateFlags |= 0x100;
     }
-    D_80039B64 &= ~2;
+    g_Sound_Cutscene_ControlFlags &= ~2;
 }
 
 void Sound_Cmd_9F_SuspendCutsceneAudio(UNUSED FSoundCommandParams* in_Params)
@@ -4073,7 +4082,7 @@ static u_int Sound_ExecuteSoundVm2Function(u_int in_Command)
 
         pData = g_Sound_Vm2Params.unk0.ptr;
         g_pActiveMusicContext->StatusFlags |= 0x10000;
-        D_80037788.Param1 = (u_int)pData;
+        D_80037788 = (u_int)pData;
         result = ((AkaoSeqHeader*)g_Sound_Vm2Params.unk0.ptr)->id;
         break;
 
@@ -4164,7 +4173,7 @@ static u_int Sound_ExecuteSoundVm2Function(u_int in_Command)
 
 static void Sound_UpdateCdVolume(void)
 {
-    int v = D_800378E2;
+    int v = (short)(g_CdVolume >> 16);
     *CD_VOL_L = v;
     *CD_VOL_R = v;
 }
@@ -4248,7 +4257,7 @@ static void func_8001924C(void)
         temp_s1 = g_Sound_Cutscene_StreamState.Volume
                 + g_Sound_Cutscene_StreamState.VolFadeStepSize;
         if ((temp_s1 & 0xFF00) != (g_Sound_Cutscene_StreamState.Volume & 0xFF00)) {
-            if (D_80039AFC & 2) {
+            if (g_Sound_GlobalFlags.MixBehavior & 2) {
                 int temp_s0 = (g_Sound_Cutscene_StreamState.Volume
                                   * g_Sound_StereoPanGainTableQ15[PAN_CENTER_INDEX])
                            >> 0x10;
@@ -4263,7 +4272,7 @@ static void func_8001924C(void)
                     g_Sound_Cutscene_StreamState.VoiceIndex + 1, 0, temp_s0, 0);
             }
         }
-        D_80039B48 = temp_s1 & 0xFFFF;
+        g_Sound_Cutscene_StreamState.Volume = temp_s1 & 0xFFFF;
     }
     if (g_Sound_TempoScaleStepsRemaining != 0) {
         --g_Sound_TempoScaleStepsRemaining;
@@ -4353,8 +4362,8 @@ static void func_80019614(void)
     if (g_Sound_GlobalFlags.ControlLatches & 0x6600) {
         temp_v1 = g_pActiveMusicContext->TimerLowerCurrent
                 + (g_pActiveMusicContext->TimerUpperCurrent << 0x10);
-        D_800378D4 = temp_v1;
-        if (D_800378D4 == 0) {
+        g_Sound_Vm2Params.unk14 = temp_v1;
+        if (g_Sound_Vm2Params.unk14 == 0) {
             if (g_Sound_GlobalFlags.ControlLatches & 0x100) {
                 if (g_Sound_GlobalFlags.ControlLatches & 0x4000) {
                     g_Sound_GlobalFlags.ControlLatches =
@@ -4390,7 +4399,7 @@ static int Music_UpdateChannels(FSoundChannel* arg0, int arg1)
     u_int var_s1;
 
     int var_a0 = (u_short)(g_pActiveMusicContext->Tempo >> 16);
-    u_int tempoScale = D_80039AF2;
+    u_int tempoScale = (u_char)(g_Sound_TempoScale >> 16);
 
     if (tempoScale != 0) {
         if (tempoScale < 0x80) {
@@ -4402,7 +4411,8 @@ static int Music_UpdateChannels(FSoundChannel* arg0, int arg1)
 
     g_pActiveMusicContext->TempoUpdate += var_a0;
 
-    if ((g_pActiveMusicContext->TempoUpdate & 0xFFFF0000) || (D_80039B64 & 4)) {
+    if ((g_pActiveMusicContext->TempoUpdate & 0xFFFF0000)
+        || (g_Sound_Cutscene_ControlFlags & 4)) {
         g_pActiveMusicContext->TempoUpdate = g_pActiveMusicContext->TempoUpdate & 0xFFFF;
 
         do {
@@ -4536,7 +4546,8 @@ static long Sound_MainLoop(void)
         var_a0->PendingKeyOnMask &= ~var_a0->unk2C;
         var_a0->ActiveNoteMask &= ~var_a0->unk2C;
     }
-    if ((g_pActiveMusicContext->PendingKeyOffMask != 0) || (D_8003789C != 0)
+    if ((g_pActiveMusicContext->PendingKeyOffMask != 0)
+        || (g_Sound_SfxState.KeyOffFlags != 0)
         || (g_pSuspendedMusicContext != NULL
             && g_pSuspendedMusicContext->PendingKeyOffMask != 0)) {
         Sound_ProcessKeyOffRequests();
@@ -4556,7 +4567,7 @@ static long Sound_MainLoop(void)
             temp_v0->ActiveChannelMask = 0;
         }
     }
-    p = (u_short*)D_80037788.Param1;
+    p = (u_short*)D_80037788;
     if (p != 0) {
         if (g_pActiveMusicContext->ActiveChannelMask == 0) {
             g_Sound_CommandParams_Vm_FE08.Param1 = (u_int)p;
@@ -4569,10 +4580,12 @@ static long Sound_MainLoop(void)
                 ++var_s2_2;
             }
 
-            D_80037788.Param1 = 0;
+            D_80037788 = 0;
         }
     }
-    if (((D_80039B00 | g_pActiveMusicContext->ActiveNoteMask | D_80037898) != 0)
+    if (((g_Sound_GlobalFlags.UpdateFlags | g_pActiveMusicContext->ActiveNoteMask
+             | g_Sound_SfxState.KeyedFlags)
+            != 0)
         || ((g_pSuspendedMusicContext != NULL)
             && (g_pSuspendedMusicContext->ActiveNoteMask != 0))) {
         func_80015220();
@@ -4599,13 +4612,15 @@ static long Sound_MainLoop(void)
         i = g_Sound_SfxState.ActiveVoiceMask;
         g_Sound_SfxState.TempoAccumulator +=
             (g_Sound_SfxState.TempoBase >> 0x10) & 0xFFFF;
-        if ((g_Sound_SfxState.TempoAccumulator & 0xFFFF0000) || (D_80039B64 & 4)) {
+        if ((g_Sound_SfxState.TempoAccumulator & 0xFFFF0000)
+            || (g_Sound_Cutscene_ControlFlags & 4)) {
             g_Sound_SfxState.TempoAccumulator &= 0xFFFF;
             var_s1 = 0x1000;
             var_s2_2 = g_SfxSoundChannels;
             do {
                 if (i & var_s1) {
-                    if (!(D_80039B64 & 2) || (var_s2_2->unk_Flags & 0x02000000)) {
+                    if (!(g_Sound_Cutscene_ControlFlags & 2)
+                        || (var_s2_2->unk_Flags & 0x02000000)) {
                         ++var_s2_2->Priority;
                         --var_s2_2->NoteLength;
                         --var_s2_2->KeyLength;
@@ -5068,7 +5083,7 @@ static void Sound_ProcessAkaoVM(FSoundChannel* arg0, int arg1)
             } else {
                 if (!(arg0->Articulation & 2)) {
                     if (arg0->Type == 0) {
-                        if (D_80039AFC & 0x10) {
+                        if (g_Sound_GlobalFlags.MixBehavior & 0x10) {
                             temp_s0 += *((signed char*)g_pActiveMusicContext->unk44
                                          + ((temp_s0) % 12));
                         }
@@ -6501,7 +6516,7 @@ static void Sound_Cutscene_InitVoice(
     short VolR;
     short VolL;
 
-    if (D_80039AFC & 2) {
+    if (g_Sound_GlobalFlags.MixBehavior & 2) {
         int volume = (g_Sound_Cutscene_StreamState.Volume
                          * g_Sound_StereoPanGainTableQ15[PAN_CENTER_INDEX])
                   >> 0x10;
@@ -6678,7 +6693,7 @@ void Sound_Cmd_E6_SetCutscenePan(int* arg0)
     g_Sound_Cutscene_StreamState.field19_0x4c.s32 = *arg0;
 
     if (g_Sound_Cutscene_StreamState.VoicesInUseFlags != 0) {
-        if (D_80039AFC & 2) {
+        if (g_Sound_GlobalFlags.MixBehavior & 2) {
             int var_s0 = (g_Sound_Cutscene_StreamState.Volume
                              * g_Sound_StereoPanGainTableQ15[PAN_CENTER_INDEX])
                       >> 0x10;

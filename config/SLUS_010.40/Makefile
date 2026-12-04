@@ -22,8 +22,8 @@ $(filter %.c.o,$(SLUS_010_GAME_OBJS)): CC1VER := 2.8.1-psx
 $(patsubst %,$(BUILD)/src/SLUS_010.40/%.o, \
 	libsn/SNMAIN.s libpad/WAITRC2.c \
 	$(addprefix libgte/, \
-		REG13.c REG12.c REG11.c MTX_12.c MTX_09.c SMP_05.c \
-		MTX_005.s MTX_004.s MTX_06.s MTX_05.s SMP_04.s SMP_02.s CMB_02.s MTX_07.s CMB_00.s) \
+		MTX_005.s REG13.s REG12.s REG11.s MTX_12.s MTX_09.s MTX_004.s MTX_06.s MTX_05.s \
+		SMP_05.s SMP_04.s SMP_02.s CMB_02.s MTX_07.s CMB_00.s) \
 ): ASFLAGS += -no-pad-sections
 
 $(BUILD)/src/SLUS_010.40/lib%.c.o: PREPROCESS.s = $(PSYQ_PATCH)

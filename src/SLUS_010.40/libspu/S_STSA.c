@@ -1,4 +1,4 @@
-#include "spu.h"
+#include "libspuInternal.h"
 
 u_long SpuSetTransferStartAddr(u_long addr)
 {
@@ -7,5 +7,6 @@ u_long SpuSetTransferStartAddr(u_long addr)
     }
 
     _spu_tsa = _spu_FsetRXXa(-1, addr);
+
     return _spu_tsa << _spu_mem_mode_plus;
 }

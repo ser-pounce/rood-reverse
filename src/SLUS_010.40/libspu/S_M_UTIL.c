@@ -1,4 +1,4 @@
-#include "spu.h"
+#include "libspuInternal.h"
 
 inline int _SpuIsInAllocateArea(u_long addr)
 {

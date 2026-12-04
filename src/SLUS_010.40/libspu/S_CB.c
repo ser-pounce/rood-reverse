@@ -1,4 +1,3 @@
-#include "common.h"
 #include "src/SLUS_010.40/libetc/libetcInternal.h"
 #include <libetc.h>
 

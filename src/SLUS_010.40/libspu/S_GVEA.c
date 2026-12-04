@@ -1,6 +1,6 @@
-#include "spu.h"
+#include "libspuInternal.h"
 
 void SpuGetVoiceEnvelope(int vNum, short* envx)
 {
-    *envx = (&_spu_RXX->voice[vNum])->envx;
+    *envx = (&_spu_RXX->rxx.voice[vNum])->volumex;
 }

@@ -1,15 +1,15 @@
-#include "spu.h"
+#include "libspuInternal.h"
 
-extern volatile SpuIRQCallbackProc D_8003089C;
 extern void _SpuCallback(void (*func)(void));
 
 SpuIRQCallbackProc SpuSetIRQCallback(SpuIRQCallbackProc func)
 {
-    SpuIRQCallbackProc old = D_8003089C;
+    SpuIRQCallbackProc old = _spu_IRQCallback;
 
     if (func != old) {
-        D_8003089C = func;
+        _spu_IRQCallback = func;
         _SpuCallback(func);
     }
+
     return old;
 }

@@ -193,7 +193,7 @@ segments:
       - [0x1FD14, c, libcard/A79]
       - [0x1FD24, c, libcard/A92]
       - [0x1FD34, .data, libgte/MSC00]
-      - [0x1FD44, data]
+      - [0x1FD44, .data, 25AC]
       - [0x20FE0, .data, libspu/S_INI]
       - [0x21060, .data, libspu/SPU]
       - [0x210C0, .data, libspu/S_M]

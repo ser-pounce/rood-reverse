@@ -174,7 +174,6 @@ extern FSoundMusicContext* g_Sound_VoiceOwnerContexts[VOICE_COUNT];
 #define SPU_PAN_TABLE_SIZE (0x100)
 #define PAN_CENTER_INDEX (SPU_PAN_TABLE_SIZE / 2)
 extern short g_Sound_StereoPanGainTableQ15[SPU_PAN_TABLE_SIZE];
-extern short D_8002F89C;
 extern FSoundMusicContext g_SuspendedMusicContext;
 extern u_int g_Music_LoopCounter;
 extern FSoundMusicContext g_PrimaryMusicContext;
@@ -1756,7 +1755,8 @@ static void Sound_UpdateModulation(FSoundChannel* in_pChannel, UNUSED int in_Voi
             >> 7;
         temp = ((in_pChannel->ChannelPan >> 8) + in_pChannel->AutoPanVolume) & 0xFF;
         if (D_80039AFC & 2) {
-            in_pChannel->VoiceParams.Volume.right = (Volume * D_8002F89C) >> 15;
+            in_pChannel->VoiceParams.Volume.right =
+                (Volume * g_Sound_StereoPanGainTableQ15[PAN_CENTER_INDEX]) >> 15;
             in_pChannel->VoiceParams.Volume.left = in_pChannel->VoiceParams.Volume.right;
         } else {
             in_pChannel->VoiceParams.Volume.left =
@@ -1873,7 +1873,8 @@ static void func_800147CC(FSoundChannel* in_pChannel, UNUSED int in_VoiceFlags)
             temp = 0x80;
         }
         if (D_80039AFC & 2) {
-            in_pChannel->VoiceParams.Volume.right = (Volume * D_8002F89C) >> 15;
+            in_pChannel->VoiceParams.Volume.right =
+                (Volume * g_Sound_StereoPanGainTableQ15[PAN_CENTER_INDEX]) >> 15;
             in_pChannel->VoiceParams.Volume.left = in_pChannel->VoiceParams.Volume.right;
         } else {
             in_pChannel->VoiceParams.Volume.left =
@@ -4248,7 +4249,9 @@ static void func_8001924C(void)
                 + g_Sound_Cutscene_StreamState.VolFadeStepSize;
         if ((temp_s1 & 0xFF00) != (g_Sound_Cutscene_StreamState.Volume & 0xFF00)) {
             if (D_80039AFC & 2) {
-                int temp_s0 = (g_Sound_Cutscene_StreamState.Volume * D_8002F89C) >> 0x10;
+                int temp_s0 = (g_Sound_Cutscene_StreamState.Volume
+                                  * g_Sound_StereoPanGainTableQ15[PAN_CENTER_INDEX])
+                           >> 0x10;
                 SetVoiceVolume(
                     g_Sound_Cutscene_StreamState.VoiceIndex, temp_s0, temp_s0, 0);
                 SetVoiceVolume(
@@ -4966,8 +4969,8 @@ static int Sound_PlayKeymapNote(FSoundChannel* arg0, int arg1, int arg2)
 
 extern u_short D_8002F620[];
 extern char D_8002F69C[];
-extern void (*D_800305E0[])(FSoundChannel*, int);
-extern void (*D_80030760[])(FSoundChannel*, int);
+extern void (*D_800305E0[])(FSoundChannel*, u_int);
+extern void (*D_80030760[])(FSoundChannel*, u_int);
 
 static void Sound_ProcessAkaoVM(FSoundChannel* arg0, int arg1)
 {
@@ -6676,7 +6679,9 @@ void Sound_Cmd_E6_SetCutscenePan(int* arg0)
 
     if (g_Sound_Cutscene_StreamState.VoicesInUseFlags != 0) {
         if (D_80039AFC & 2) {
-            int var_s0 = (g_Sound_Cutscene_StreamState.Volume * D_8002F89C) >> 0x10;
+            int var_s0 = (g_Sound_Cutscene_StreamState.Volume
+                             * g_Sound_StereoPanGainTableQ15[PAN_CENTER_INDEX])
+                      >> 0x10;
             SetVoiceVolume(g_Sound_Cutscene_StreamState.VoiceIndex, var_s0, var_s0, 0);
             SetVoiceVolume(
                 g_Sound_Cutscene_StreamState.VoiceIndex + 1, var_s0, var_s0, 0);
@@ -6703,3 +6708,314 @@ void Sound_Cmd_E6_SetCutscenePan(int* arg0)
         }
     }
 }
+
+int g_Sound_EventDescriptor = 0;
+
+int D_8002F548 = 0;
+
+u_short D_8002F54C = 0;
+
+int D_8002F550[4] = { 0, 0, 0, 0 };
+
+char soundFlush[64] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 3, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7,
+    119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119, 119 };
+
+u_char D_8002F5A0[96] = { 0, 2, 2, 2, 3, 2, 1, 1, 2, 3, 2, 3, 2, 2, 2, 2, 3, 2, 2, 1, 4,
+    2, 1, 2, 4, 2, 1, 2, 3, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 2, 2, 1, 0,
+    2, 2, 1, 1, 1, 1, 2, 2, 2, 0, 2, 3, 3, 3, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+u_char D_8002F600[32] = { 3, 4, 3, 4, 1, 1, 0, 0, 0, 0, 2, 5, 1, 0, 0, 0, 2, 1, 3, 0, 2,
+    3, 3, 0, 0, 4, 1, 1, 2, 1, 1, 0 };
+
+u_short D_8002F620[12] = { 0x00C0, 0x0060, 0x0030, 0x0018, 0x000C, 6, 3, 0x0020, 0x0010,
+    8, 4, 0 };
+
+u_int g_Sound_ProgramCounter = 0xA0A0A0A0;
+
+u_int D_8002F63C[12] = { 0x00001000, 0x000010F3, 0x000011F5, 0x00001306, 0x00001428,
+    0x0000155B, 0x000016A0, 0x000017F9, 0x00001966, 0x00001AE8, 0x00001C82, 0x00001E34 };
+
+char D_8002F66C[48] = { 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0,
+    -1, 0, -1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0,
+    0 };
+
+char D_8002F69C[256] = { -115, 0, -26, 99, -116, -94, 94, 31, 49, 108, 21, -3, -52, 62,
+    -7, -123, -43, 127, 98, 1, 101, 69, -33, -113, 112, -86, 88, 111, 56, 96, 79, 126,
+    105, -17, 124, -85, 12, -50, -55, 66, 8, -42, -4, 5, -24, -9, -105, -34, 42, -107,
+    -90, -13, 87, -77, 53, -11, 64, -16, -20, 3, -69, 61, 57, 51, 41, -122, -31, -22, 44,
+    68, -103, 47, 93, -12, -8, 6, 120, 102, 9, -118, -67, 35, -101, -35, -48, 65, -10,
+    -120, -51, -1, 83, -53, -27, -49, -25, -112, 80, -70, 43, -68, 7, 85, 121, -5, -18,
+    -84, -98, 118, 37, 86, 33, 25, -38, -114, -61, -87, 67, -111, -28, 14, 34, 109, -104,
+    50, 2, -23, -93, -46, 28, -19, -127, 13, -97, 45, 84, 36, 23, 110, 39, 104, 95, 123,
+    117, -74, 114, -126, 74, -82, 125, 71, -95, -63, 77, -30, -60, 52, 27, 113, -102, 116,
+    15, -92, -99, 97, -37, 46, 30, 48, -56, -108, 76, -73, -41, 29, -100, 81, 54, 16, 4,
+    70, -71, 26, 22, 20, 115, 122, 11, 78, -109, -128, 90, 73, -81, 18, -2, 60, -117, -58,
+    38, -106, -89, -44, 119, 106, -83, -45, 89, 103, -110, 10, 91, 72, -29, 100, -80, 107,
+    -15, -40, -21, -125, -124, -88, 17, -14, -64, -66, 63, 82, -47, 40, -72, -6, 24, -57,
+    -79, 32, 58, -78, 19, -59, -76, -32, -121, -75, -96, -36, -54, -65, 92, -91, -62, 55,
+    59, 75, -39, -119 };
+
+short g_Sound_StereoPanGainTableQ15[SPU_PAN_TABLE_SIZE] = { 0, 6, 24, 54, 96, 150, 219,
+    294, 384, 486, 600, 726, 864, 1014, 1176, 1350, 1536, 1734, 1944, 2166, 2400, 2646,
+    2904, 3174, 3456, 3750, 4056, 4374, 4704, 5046, 5400, 5766, 6144, 6534, 6936, 7350,
+    7776, 8214, 8664, 9126, 9600, 10086, 10584, 11094, 11616, 12150, 12696, 13254, 13824,
+    14406, 15000, 15606, 16224, 16854, 17496, 18150, 18816, 19494, 20184, 20886, 21600,
+    22326, 23064, 23814, 24576, 24462, 24348, 24235, 24121, 24007, 23894, 23780, 23667,
+    23553, 23439, 23326, 23212, 23098, 22985, 22871, 22758, 22644, 22530, 22417, 22303,
+    22190, 22076, 21962, 21849, 21735, 21621, 21508, 21394, 21281, 21167, 21053, 20940,
+    20826, 20712, 20599, 20485, 20372, 20258, 20144, 20031, 19917, 19804, 19690, 19576,
+    19463, 19349, 19235, 19122, 19008, 18895, 18781, 18667, 18554, 18440, 18326, 18213,
+    18099, 17986, 17872, 17758, 17645, 17531, 17418, 17418, 17141, 16865, 16588, 16312,
+    16035, 15759, 15482, 15206, 14929, 14653, 14376, 14100, 13823, 13547, 13270, 12994,
+    12717, 12441, 12164, 11888, 11612, 11335, 11059, 10782, 10506, 10229, 9953, 9676,
+    9400, 9123, 8847, 8570, 8294, 8017, 7741, 7464, 7188, 6911, 6635, 6358, 6082, 5806,
+    5529, 5253, 4976, 4700, 4423, 4147, 3870, 3594, 3317, 3041, 2764, 2488, 2211, 1935,
+    1658, 1382, 1105, 829, 552, 276, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+short D_8002F99C[12] = { 8191, -8191, 16383, -16383, 24575, -24575, 32767, -32767, 0, 0,
+    -2, 0 };
+
+short D_8002F9B4[6] = { 32767, -32767, 0, 0, -2, 0 };
+
+short D_8002F9C0[10] = { 8191, 0, 16383, 0, 24575, 0, 32767, 0, 0, -2 };
+
+short D_8002F9D4[6] = { 32767, 0, 32767, 0, 0, -2 };
+
+short D_8002F9E0[10] = { -8191, 0, -16383, 0, -24575, 0, -32767, 0, 0, -2 };
+
+short D_8002F9F4[6] = { -32767, 0, -32767, 0, 0, -2 };
+
+short D_8002FA00[160] = { 0, 1280, 2530, 4813, 5790, 6625, 7297, 7789, 8090, 8191, 8092,
+    7793, 7302, 6632, 5799, 4823, 3728, 2542, 1293, 0, -1268, -2518, -3706, -4803, -5782,
+    -6618, -7292, -7786, -8089, -8192, -8095, -7798, -7309, -6641, -5809, -4835, -3741,
+    -2556, -1307, 0, 2561, 5060, 9626, 11580, 13250, 14594, 15578, 16180, 16383, 16184,
+    15586, 14605, 13265, 11599, 9647, 7457, 5085, 2587, 0, -2536, -5036, -7412, -9605,
+    -11563, -13235, -14583, -15571, -16177, -16384, -16189, -15595, -14618, -13281,
+    -11618, -9669, -7482, -5111, -2614, 0, 3842, 7590, 14439, 17370, 19875, 21891, 23367,
+    24270, 24575, 24276, 23379, 21908, 19898, 17398, 14470, 11186, 7627, 3881, 0, -3804,
+    -7554, -11118, -14408, -17344, -19853, -21874, -23357, -24265, -24576, -24284, -23393,
+    -21927, -19922, -17427, -14503, -11223, -7666, -3921, 0, 5123, 10120, 19252, 23161,
+    26500, 29188, 31157, 32360, 32767, 32369, 31173, 29211, 26531, 23198, 19294, 14915,
+    10170, 5175, 0, -5072, -10072, -14823, -19210, -23125, -26470, -29165, -31142, -32353,
+    -32768, -32378, -31190, -29236, -26562, -23235, -19337, -14963, -10221, -5227, 0, 0,
+    -39, 0 };
+
+short D_8002FB40[42] = { 0, 5123, 10120, 19252, 23161, 26500, 29188, 31157, 32360, 32767,
+    32369, 31173, 29211, 26531, 23198, 19294, 14915, 10170, 5175, 0, -5072, -10072,
+    -14823, -19210, -23125, -26470, -29165, -31142, -32353, -32768, -32378, -31190,
+    -29236, -26562, -23235, -19337, -14963, -10221, -5227, 0, 0, -39 };
+
+short D_8002FB94[84] = { 0, 2530, 4813, 6625, 7789, 8191, 7793, 6632, 4823, 2542, 13,
+    -2518, -4803, -6618, -7786, -8192, -7798, -6641, -4835, -2556, 0, 5060, 9626, 13250,
+    15578, 16383, 15586, 13265, 9647, 5085, 26, -5036, -9605, -13235, -15571, -16384,
+    -15595, -13281, -9669, -5111, 0, 7590, 14439, 19875, 23367, 24575, 23379, 19898,
+    14470, 7627, 39, -7554, -14408, -19853, -23357, -24576, -23393, -19922, -14503, -7666,
+    0, 10120, 19252, 26500, 31157, 32767, 31173, 26531, 19294, 10170, 52, -10072, -19210,
+    -26470, -31142, -32768, -31190, -26562, -19337, -10221, 0, 0, -20, 0 };
+
+short D_8002FC3C[24] = { 0, 10120, 19252, 26500, 31157, 32767, 31173, 26531, 19294, 10170,
+    52, -10072, -19210, -26470, -31142, -32768, -31190, -26562, -19337, -10221, 0, 0, -20,
+    0 };
+
+short D_8002FC6C[68] = { 0, 2047, 4095, 6143, 8191, 6143, 4095, 2047, 0, -2047, -4095,
+    -6143, -8191, -6143, -4095, -2047, 0, 4095, 8191, 12287, 16383, 12287, 8191, 4095, 0,
+    -4095, -8191, -12287, -16383, -12287, -8191, -4095, 0, 6143, 12287, 18431, 24575,
+    18431, 12287, 6143, 0, -6143, -12287, -18431, -24575, -18431, -12287, -6143, 0, 8191,
+    16383, 24575, 32767, 24575, 16383, 8191, 0, -8191, -16383, -24575, -32767, -24575,
+    -16383, -8191, 0, 0, -16, 0 };
+
+short D_8002FCF4[20] = { 0, 8191, 16383, 24575, 32767, 24575, 16383, 8191, 0, -8191,
+    -16383, -24575, -32767, -24575, -16383, -8191, 0, 0, -16, 0 };
+
+short D_8002FD1C[260] = { 0, 12797, 32005, -2563, -4882, 31036, 30160, 2044, -3055,
+    -15627, 26127, 13070, 16362, -16671, -29678, 6177, -20485, 18944, -11289, -2827,
+    -7881, -6189, 21005, 4355, -20769, 19192, 1862, 28916, -28991, -26855, 13586, -2560,
+    6912, -19223, 15134, -20971, -25400, 26105, -15581, 29176, 11505, -23036, -27908,
+    -14066, -20471, 4325, 2052, -32767, 4858, 4376, -6391, 18424, -27175, -8932, 6921,
+    3060, 31740, 8447, -27644, 32252, -29963, -18665, 29945, 11004, -8954, -10253, -2819,
+    1544, -3560, 27103, -17401, 19191, -30229, -17625, 4361, 32751, 13845, -4915, 30241,
+    -26603, 22223, -11258, 13090, -8218, -20726, -17931, -12792, 23813, -16402, -4070,
+    8424, -24810, -29454, -15641, -11730, -14847, -17968, -32500, 17187, 10461, -26889,
+    23612, -24610, -20760, -18917, 16115, 5128, -9495, 11275, -20173, -22303, 1498, 2324,
+    20002, -24, -30735, 8688, -29403, 32252, 7408, 24081, 15848, -14582, -28905, -16,
+    27149, -29, 4851, 1055, 30732, -15121, 23298, 15618, 754, 5401, -9515, -17143, -28135,
+    -2813, 25309, 14342, 3878, -22277, -7938, -2333, 3586, 528, 17414, -27436, -12022,
+    -22458, 4337, 6860, -16899, 6704, -24341, 24554, -16624, -17425, -8421, -15860, 10976,
+    16114, -20953, 20481, -1571, 13841, -21222, 2015, 27909, 6669, -18725, 27947, 13831,
+    -1076, 16904, 3873, 14070, -14330, 1539, -553, 30743, 1541, -20725, -27140, 4332,
+    -22770, -21005, 26127, -16910, -8456, -7135, -19993, -787, 23324, -24311, -13070,
+    -2573, -25861, -19433, -27928, 32520, 19450, -30211, 15388, -785, -3365, 18973, 26397,
+    -10497, 26074, -3588, 28170, 2572, 4600, 18946, 23548, -5370, -23059, 12518, -32751,
+    -11724, 2296, 17372, -2551, -22798, -26099, 28678, -2582, -25348, -32482, -21018,
+    -6642, -27145, -19708, -25345, -4118, -2791, -1536, 15094, -14379, 10018, -17608,
+    17361, 30701, 18696, -12798, -21745, 15851, -9462, 25601, 16377, 30450, -27895,
+    -11761, 29925, 0, 0, -256, 0 };
+
+short D_8002FF24[260] = { -4791, -13878, -15687, -3608, -31116, -11693, -15681, -7242,
+    -24782, -3481, -31398, -29157, -18153, -30152, -1243, -21569, -16673, -13947, -31469,
+    -30413, -17273, -2236, -12940, -5635, -8148, -8433, -20568, -16027, -91, -20402,
+    -13660, -5375, -24862, -9432, -26072, -12544, -19710, -18646, -19780, -25031, -25034,
+    -77, -913, -28174, -24488, -3546, -30642, -9360, -18359, -26163, -9051, -20669,
+    -19954, -27250, -11273, -26547, -8792, -7344, -5442, -362, -21834, -726, -26654,
+    -29230, -23348, -11184, -29702, -6227, -29551, -2627, -3260, -12836, -30310, -7009,
+    -27035, -20508, -20216, -2426, -2593, -14169, -8990, -17077, -17322, -18509, -28622,
+    -13631, -23678, -15799, -7199, -9699, -22542, -22481, -18349, -21724, -22651, -18379,
+    -22591, -25831, -14680, -28537, -2727, -14492, -18353, -18761, -2794, -14845, -15180,
+    -3191, -22433, -16464, -21806, -24964, -29855, -2090, -18273, -15076, -12500, -29133,
+    -18933, -9719, -881, -31155, -325, -10298, -17485, -8043, -6524, -31935, -17288,
+    -11940, -15191, -17882, -1134, -7816, -15916, -1822, -8094, -31563, -15147, -31623,
+    -4203, -3587, -26084, -7161, -29058, -14010, -19977, -27113, -27853, -11457, -28277,
+    -21082, -25240, -6472, -11630, -15628, -3059, -16428, -12839, -7152, -7255, -11024,
+    -13193, -3806, -9868, -2735, -9267, -28554, -18633, -17008, -24512, -22965, -25630,
+    -21052, -15688, -928, -25359, -4748, -11049, -31430, -21378, -30406, -14343, -6346,
+    -22491, -18889, -11537, -17583, -13157, -6342, -7558, -21575, -30196, -16467, -3960,
+    -8686, -2760, -20410, -8657, -10872, -11957, -13975, -21395, -18279, -4481, -28834,
+    -20580, -22881, -9870, -9161, -26185, -30434, -26808, -25730, -2226, -29487, -5505,
+    -5215, -1207, -20875, -9068, -3810, -19105, -30892, -30630, -6292, -28844, -14960,
+    -7915, -17489, -21259, -973, -3496, -17126, -29997, -18694, -11101, -20702, -2111,
+    -549, -11590, -13976, -15090, -19365, -1082, -3741, -13950, -32623, -25043, -17969,
+    -27879, -23048, -6351, -3112, -7294, -8, 0, 0, -256, 0 };
+
+short D_8003012C[44] = { 0, 4813, 7789, 7793, 4823, 13, -4803, -7786, -7798, -4835, 0,
+    9626, 15578, 15586, 9647, 26, -9605, -15571, -15595, -9669, 0, 14439, 23367, 23379,
+    14470, 39, -14408, -23357, -23393, -14503, 0, 19252, 31157, 31173, 19294, 52, -19210,
+    -31142, -31190, -19337, 0, 0, -10, 0 };
+
+short D_80030184[14] = { 0, 19252, 31157, 31173, 19294, 52, -19210, -31142, -31190,
+    -19337, 0, 0, -10, 0 };
+
+short* g_Sound_LfoTable[16] = { D_8002F99C, D_8002F9B4, D_8002F9C0, D_8002F9D4,
+    D_8002F9E0, D_8002F9F4, D_8002FA00, D_8002FB40, D_8002FC6C, D_8002FCF4, D_8002FB94,
+    D_8002FC3C, D_8002FD1C, D_8002FF24, D_8003012C, D_80030184 };
+
+FSoundCommandHandler g_Sound_CommandHandlers[256] = { Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_10_StartFieldMusic,
+    Sound_Cmd_11_StopMusicById, Sound_Cmd_12_PlayFieldMusicLooped, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_19_SetMusicLevelImmediate,
+    Sound_Cmd_1A_StartMasterAndMusicVolumeFade, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_20_PlaySfx,
+    Sound_Cmd_21_EvictSfxVoice, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_24_PlaySfxFromPointer, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_30_PlaySfxProtected, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_34_PlaySfxDirect, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    (FSoundCommandHandler)Sound_Cmd_40_PushMusicState, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_80_SetModeStereo, Sound_Cmd_81_SetModeMono,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_90_SetMutedMusicChannelMask,
+    Sound_Cmd_11_Nop, Sound_Cmd_92_SetMusicTargetCue, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_9A_RestoreMusic, Sound_Cmd_9B_SuspendMusic,
+    Sound_Cmd_9C_RestoreSfx, Sound_Cmd_9D_SuspendSfx, Sound_Cmd_9E_RestoreCutsceneAudio,
+    Sound_Cmd_9F_SuspendCutsceneAudio, Sound_Cmd_A0_SetSfxVolumeMod,
+    Sound_Cmd_A1_FadeSfxVolumeMod, Sound_Cmd_A2_SetSfxPanMod, Sound_Cmd_A3_FadeSfxPanMod,
+    Sound_Cmd_A4_SetSfxPitchMod, Sound_Cmd_A5_FadeSfxPitchMod, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_A8_SetAllSfxVolumeMod, Sound_Cmd_A9_FadeAllSfxVolumeMod,
+    Sound_Cmd_AA_SetAllSfxPanMod, Sound_Cmd_AB_FadeAllSfxPanMod,
+    Sound_Cmd_AC_SetAllSfxPitchMod, Sound_Cmd_AD_FadeAllSfxPitchMod, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_C0_SetMasterVolumeByMusicId,
+    Sound_Cmd_C1_FadeMasterVolumeByMusicId, Sound_Cmd_C2_FadeMasterVolumeFromByMusicId,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_C8_SetCdVolume, Sound_Cmd_C9_FadeCdVolume,
+    Sound_Cmd_CA_FadeCdVolumeFrom, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, (FSoundCommandHandler)Sound_Cmd_D0_SetTempoScale,
+    Sound_Cmd_D1_FadeTempoScale, Sound_Cmd_D2_FadeTempoScaleFrom, Sound_Cmd_11_Nop,
+    (FSoundCommandHandler)Sound_Cmd_D4_SetMasterPitchScale,
+    Sound_Cmd_D5_FadeMasterPitchScale, Sound_Cmd_D6_FadeMasterPitchScaleFrom,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, (FSoundCommandHandler)Sound_Cmd_E0_RestartCutsceneStream,
+    Sound_Cmd_11_Nop, (FSoundCommandHandler)Sound_Cmd_E2_StopCutsceneStream,
+    Sound_Cmd_11_Nop, Sound_Cmd_E4_SetCutsceneVolume, Sound_Cmd_E5_FadeOutCutscene,
+    (FSoundCommandHandler)Sound_Cmd_E6_SetCutscenePan, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    (FSoundCommandHandler)Sound_Cmd_F0_StopMusic,
+    (FSoundCommandHandler)Sound_Cmd_F1_StopSfx, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop,
+    Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop, Sound_Cmd_11_Nop };
+
+void (*D_800305E0[96])(FSoundChannel*, u_int) = { SoundVM_A0_FinishChannel,
+    SoundVM_A1_LoadInstrument, SoundVM_A2_OverwriteNextNoteLength,
+    SoundVM_A3_ChannelMasterVolume, SoundVM_A4_PitchBendSlide, SoundVM_A5_SetOctave,
+    SoundVM_A6_IncreaseOctave, SoundVM_A7_DecreaseOctave, SoundVM_A8_ChannelVolume,
+    SoundVM_A9_ChannelVolumeSlide, SoundVM_AA_ChannelPan, SoundVM_AB_ChannelPanSlide,
+    SoundVM_AC_NoiseClockFrequency, SoundVM_AD_AttackRate, SoundVM_AE_DecayRate,
+    SoundVM_AF_SustainLevel, SoundVM_B0_DecayRateAndSustainLevel, SoundVM_B1_SustainRate,
+    SoundVM_B2_ReleaseRate, SoundVM_B3_ResetAdsr, SoundVM_B4_Vibrato,
+    SoundVM_B5_VibratoDepth, SoundVM_B6_DisableVibrato, SoundVM_B7_AttackMode,
+    SoundVM_B8_Tremolo, SoundVM_B9_TremoloDepth, SoundVM_BA_DisableTremolo,
+    SoundVM_BB_SustainMode, SoundVM_BC_AutoPan, SoundVM_BD_AutoPanDepth,
+    SoundVM_BE_DisableAutoPan, SoundVM_BF_ReleaseMode,
+    SoundVM_C0_ChannelTranspose_Absolute, SoundVM_C1_ChannelTranspose_Relative,
+    SoundVM_C2_EnableReverbVoices, SoundVM_C3_DisableReverbVoices,
+    SoundVM_C4_EnableNoiseVoices, SoundVM_C5_DisableNoiseVoices,
+    SoundVM_C6_EnableFmVoices, SoundVM_C7_DisableFmVoices, SoundVM_C8_LoopPoint,
+    SoundVM_C9_LoopN, SoundVM_CA_LoopInf, SoundVM_CB_DisableVoiceModes,
+    SoundVM_CC_EnableLegato, SoundVM_CD_DEBUG, SoundVM_CE_EnableNoiseAndDelayToggle,
+    SoundVM_CF_ToggleNoiseOnDelay, SoundVM_D0_EnableSustainedNote, SoundVM_D1_DEBUG,
+    SoundVM_D2_EnableFmAndDelayToggle, SoundVM_D3_ToggleFmDelay,
+    SoundVM_D4_EnablePlaybackRateSidechain, SoundVM_D5_DisablePlaybackRateSidechain,
+    SoundVM_D6_EnablePitchVolumeSidechain, SoundVM_D7_DisablePitchVolumeSidechain,
+    SoundVM_D8_ChannelFineTune_Absolute, SoundVM_D9_ChannelFineTune_Relative,
+    SoundVM_DA_EnablePortamento, SoundVM_DB_DisablePortamento, SoundVM_DC_FixNoteLength,
+    SoundVM_DD_VibratoDepthSlide, SoundVM_DE_TremoloDepthSlide,
+    SoundVM_DF_AutoPanDepthSlide, SoundVM_E0_DeferSfxStop, SoundVM_E1_SetRandomPitchDepth,
+    SoundVM_E2_ResetRandomPitchDepth, SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented,
+    SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented,
+    SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented,
+    SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented,
+    SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented,
+    SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented,
+    SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented,
+    SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented,
+    SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented,
+    SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented };
+
+void (*D_80030760[32])(FSoundChannel*, u_int) = { SoundVM_FE00_SetTempo,
+    SoundVM_FE01_SetTempoSlide, SoundVM_FE02_SetMasterReverbDepth,
+    SoundVM_FE03_SetMasterReverbSlide, SoundVM_FE04_ClearKeymapTable,
+    SoundVM_FE05_MuteVoice, SoundVM_FE06_JumpRelativeOffset,
+    SoundVM_FE07_JumpRelativeIfTargetCue, SoundVM_FE08_JumpOnNthLoopPass,
+    SoundVM_FE09_JumpAndPopStackOnNthLoopPass, SoundVM_FE0A_ClearInstrument,
+    SoundVM_FE0B_PlaySfxProgram, SoundVM_FE0C_unk, SoundVM_XX_Unimplemented,
+    SoundVM_FE0E_CallRelativeOffset, SoundVM_FE0F_Return, SoundVM_FE10_SetVoiceAllocStart,
+    SoundVM_FE11_ResetVoiceAllocStart, SoundVM_FE12_VolumeBalanceSlide,
+    SoundVM_XX_Unimplemented, SoundVM_FE14_ChangePatch, SoundVM_FE15_unk,
+    SoundVM_FE16_unk, SoundVM_XX_Unimplemented, SoundVM_XX_Unimplemented,
+    SoundVM_FE19_KeyOnVolumeSlide, SoundVM_FE1A_SetChannelTenuto,
+    SoundVM_FE1B_UnsetChannelTenuto, SoundVM_FE1C_SetKeymap, SoundVM_FE1D_MarkVoicesKeyed,
+    SoundVM_FE1E_ClearVoicesKeyed, SoundVM_FE1F_FinishIfMusicQueued };

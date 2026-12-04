@@ -13,6 +13,8 @@ options:
   undefined_funcs_auto_path: build/config/SLUS_010.40/undefined_funcs_auto.txt
   undefined_syms_auto_path: build/config/SLUS_010.40/undefined_syms_auto.txt
   subalign: 4
+  # TODO: drop once splat's default linker script generator stops discarding top-level pad segments
+  ld_legacy_generation: true
 
 segments:
   - [0, header]
@@ -192,6 +194,7 @@ segments:
       - [0x1F954, c, libcard/FORMAT]
       - [0x1FD14, hasm, libcard/A79]
       - [0x1FD24, hasm, libcard/A92]
+      - [0x1FD34, .data, overlay]
       - [0x1FD34, .data, libgte/MSC00]
       - [0x1FD44, .data, 25AC]
       - [0x20FE0, .data, libspu/S_INI]

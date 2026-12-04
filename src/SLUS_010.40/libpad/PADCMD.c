@@ -18,7 +18,7 @@ void _padSendAtLoadInfo(padPort* port)
         break;
 
     case 3:
-        func_8002D61C(port, port->unkE4);
+        func_8002D61C(port, port->curExOffs);
         break;
 
     case 4:

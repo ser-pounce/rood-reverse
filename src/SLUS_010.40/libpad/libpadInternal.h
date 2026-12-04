@@ -4,16 +4,22 @@
 #include <libpad.h>
 
 typedef struct {
-    u_char unk0[2];
-    u_char unk2;
-    u_char unk3;
-    u_char unk4;
+    u_char func;
+    u_char sub;
+    u_char size;
+    u_char curr;
+    u_char sign;
 } padPort_act;
 
+typedef struct {
+    u_char count;
+    u_char* list;
+} padPort_comb;
+
 typedef struct padPort {
-    int unk0;
-    padPort_act* unk4;
-    int unk8;
+    u_short* idTable;
+    padPort_act* actTable;
+    padPort_comb* combTable;
     struct padPort* unkC;
     struct padPort* unk10;
     void (*unk14)(struct padPort*);
@@ -49,13 +55,13 @@ typedef struct padPort {
     u_char unk57[6];
     u_char unk5D[6];
     char unk63[0x80];
-    u_char unkE3;
-    u_char unkE4;
+    u_char idCount;
+    u_char curExOffs;
     char unkE5;
-    u_short unkE6;
-    u_char unkE8;
-    u_char unkE9;
-    u_char unkEA;
+    u_short curExId;
+    u_char curId;
+    u_char actCount;
+    u_char combCount;
     char unkEB[5];
 } padPort;
 
@@ -87,6 +93,9 @@ extern int _padModeMtap;
 void _padSendAtLoadInfo(padPort* port);
 int _padRecvAtLoadInfo(padPort* port);
 void _padCmdParaMode(padPort* port, int mode);
+void _padSetAct(padPort* port, u_char* data, int len);
+int _padSetActAlign(padPort* port, u_char* data);
+int _padSetMainMode(padPort* port, u_char offs, u_char lock);
 
 int _padChkVsync(void);
 void _padStartCom(void);

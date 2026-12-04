@@ -14,7 +14,7 @@ void _padInitDirSeq(void)
 static int dirSendAuto(padPort* port)
 {
     if (port->unk3C[0] == 0xF3) {
-        if (port->unkE8 == 0) {
+        if (port->curId == 0) {
             _padCmdParaMode(port, 0);
             return 0;
         }
@@ -66,7 +66,7 @@ static void dirRecvAuto(padPort* port)
 
         port->unk30[0] = 0xFF;
         port->unk30[1] = 0;
-        port->unkE8 = 0;
+        port->curId = 0;
         port->unk35 = 0;
 
         _padFuncClrInfo(port);
@@ -74,11 +74,11 @@ static void dirRecvAuto(padPort* port)
         return;
     }
 
-    prev = port->unkE8;
-    port->unkE8 = port->unk3C[0] >> 4;
+    prev = port->curId;
+    port->curId = port->unk3C[0] >> 4;
 
-    if (port->unkE8 == 0xF) {
-        port->unkE8 = prev;
+    if (port->curId == 0xF) {
+        port->curId = prev;
     } else {
         port->unk30[0] = 0;
         port->unk30[1] = port->unk3C[0];
@@ -91,7 +91,7 @@ static void dirRecvAuto(padPort* port)
 
     if ((port->unk3C[1] == 0 && (port->unk46 != 1 || port->unk14 != NULL)
             && port->unk50 == 0)
-        || port->unkE8 != prev) {
+        || port->curId != prev) {
         _padFuncClrInfo(port);
     }
 
@@ -163,7 +163,7 @@ void _dirFailAuto(padPort* port)
     if (port->unk3C[0] != 0xF3) {
         port->unk30[0] = 0xFF;
         port->unk30[1] = 0;
-        port->unkE8 = 0;
+        port->curId = 0;
         port->unk35 = 0;
     }
 }
@@ -172,7 +172,7 @@ static int dirChkEng(padPort* port)
 {
     int ret;
 
-    if ((port->unkE6 == 0) || (port->unk46 != 0xFF)) {
+    if ((port->curExId == 0) || (port->unk46 != 0xFF)) {
         ret = 1;
     } else {
         ret = 0;

@@ -13,17 +13,17 @@ void func_8002DE24(padPort* port)
         slot = port->unk5D;
         port->unk49 = 0;
         port->unk46 = 0;
-        port->unkE6 = 0;
+        port->curExId = 0;
         port->unk14 = 0;
         port->unk18 = 0;
-        port->unkE3 = 0;
-        port->unkE4 = 0;
-        port->unkE6 = 0;
-        port->unkE9 = 0;
-        port->unkEA = 0;
-        port->unk0 = 0;
-        port->unk4 = NULL;
-        port->unk8 = 0;
+        port->idCount = 0;
+        port->curExOffs = 0;
+        port->curExId = 0;
+        port->actCount = 0;
+        port->combCount = 0;
+        port->idTable = 0;
+        port->actTable = NULL;
+        port->combTable = 0;
 
         for (i = 0; i < 6; ++i) {
             *slot++ = 0xFF;

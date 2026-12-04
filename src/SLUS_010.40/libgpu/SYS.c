@@ -53,7 +53,7 @@ typedef struct {
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
 
-// prototype differs from gcc's builtin memcpy keeps it a real call
+// real call: SYS.c is built with -fno-builtin
 void* memcpy(void*, void*, int);
 void _GPU_ResetCallback(void);
 static void _addque(void (*func)(), u_long* param, int arg);
@@ -138,7 +138,7 @@ int ResetGraph(int mode)
     switch (mode & 7) {
     case 0:
     case 3:
-        printf("ResetGraph:jtb=%08x,env=%08x\n", &jtb, &GEnv);
+        printf("ResetGraph:jtb=%08x,env=%08x\n", (u_int)&jtb, (u_int)&GEnv);
 
         // Fallthrough
     case 5:
@@ -168,7 +168,7 @@ int SetGraphDebug(int level)
 {
     u_char old = GEnv.level;
 
-    if (GEnv.level = level) {
+    if ((GEnv.level = level)) {
         GPU_printf("SetGraphDebug:level:%d,type:%d reverse:%d\n", GEnv.level,
             GEnv.version, GEnv.reverse);
     }
@@ -254,7 +254,8 @@ int ClearImage(RECT* rect, u_char r, u_char g, u_char b)
 {
     checkRECT("ClearImage", rect);
 
-    return jtbp->addque2(jtbp->clr, rect, sizeof(RECT), (b << 16) | (g << 8) | r);
+    return jtbp->addque2(
+        (void (*)())jtbp->clr, rect, sizeof(RECT), (b << 16) | (g << 8) | r);
 }
 
 int ClearImage2(RECT* rect, u_char r, u_char g, u_char b)
@@ -262,21 +263,21 @@ int ClearImage2(RECT* rect, u_char r, u_char g, u_char b)
     checkRECT("ClearImage2", rect);
 
     return jtbp->addque2(
-        jtbp->clr, rect, sizeof(RECT), 0x80000000 | (b << 16) | (g << 8) | r);
+        (void (*)())jtbp->clr, rect, sizeof(RECT), 0x80000000 | (b << 16) | (g << 8) | r);
 }
 
 int LoadImage(RECT* rect, u_long* p)
 {
     checkRECT("LoadImage", rect);
 
-    return jtbp->addque2(jtbp->dws, rect, sizeof(RECT), (int)p);
+    return jtbp->addque2((void (*)())jtbp->dws, rect, sizeof(RECT), (int)p);
 }
 
 int StoreImage(RECT* rect, u_long* p)
 {
     checkRECT("StoreImage", rect);
 
-    return jtbp->addque2(jtbp->drs, rect, sizeof(RECT), (int)p);
+    return jtbp->addque2((void (*)())jtbp->drs, rect, sizeof(RECT), (int)p);
 }
 
 int MoveImage(RECT* rect, int x, int y)
@@ -976,7 +977,7 @@ static int get_alarm(void)
         *gp1;
 
         printf("GPU timeout:que=%d,stat=%08x,chcr=%08x,madr=%08x\n",
-            (_qin - _qout) & 0x3F, *gp1, *d2_chcr, *d2_madr);
+            (_qin - _qout) & 0x3F, (u_int)*gp1, (u_int)*d2_chcr, (u_int)*d2_madr);
 
         i_mask_save = SetIntrMask(0);
 

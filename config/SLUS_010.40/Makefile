@@ -14,6 +14,8 @@ $(BUILD)/src/SLUS_010.40/25AC.c.o: MASFLAGS += --expand-div
 SLUS_010_SDK_OBJS := $(patsubst %,$(BUILD)/src/SLUS_010.40/%/%.c.o,libc libcd libapi libgpu libds libcard libetc libpad libspu)
 $(SLUS_010_SDK_OBJS): CC1VER := 2.7.2-cdk-961023
 $(BUILD)/src/SLUS_010.40/libc/MEMCMP.c.o: CC1FLAGS += -fno-builtin
+$(BUILD)/src/SLUS_010.40/libgpu/SYS.c.o: CC1FLAGS += -Wno-return-type -fno-builtin
+$(BUILD)/src/SLUS_010.40/libgpu/FONT.c.o: CC1FLAGS += -Wno-uninitialized
 
 SLUS_010_GAME_OBJS := $(patsubst %,$(BUILD)/%.o,$(wildcard src/SLUS_010.40/*.c src/SLUS_010.40/*.s))
 $(SLUS_010_GAME_OBJS): ASFLAGS += -no-pad-sections

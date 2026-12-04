@@ -12,6 +12,9 @@ __datalen:      .word 0x00004140
 __bss:          .word 0x80033680
 __bsslen:       .word 0x0000CB28
 
+.section .sdata
+gpBase: .word 0 # _gp points here
+
 .section .sbss
 __ra_temp:
     .space 8

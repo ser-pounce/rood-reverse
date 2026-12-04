@@ -518,7 +518,6 @@ _padModeMtap = 0x800335E8;
 _padChanStart = 0x800335EC;
 _padChanStop = 0x800335F0;
 _padFixResult = 0x800335F4;
-_padVsyncParam = 0x800335FC;
 __ra_temp = 0x80033678;
 g_ActiveMusicChannels = 0x80033690;
 g_SuspendedMusicContext = 0x80035890;

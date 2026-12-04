@@ -3,6 +3,10 @@
 #include <stddef.h>
 #include <libpad.h>
 
+#define RCNT2_COUNT ((volatile u_short*)0x1F801120)
+#define RCNT2_MODE ((volatile u_short*)0x1F801124)
+#define RCNT2_TARGET ((volatile u_short*)0x1F801128)
+
 typedef struct {
     u_char func;
     u_char sub;

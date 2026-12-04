@@ -1,3 +1,11 @@
-#include "common.h"
+#include "libgpuInternal.h"
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libgpu/E02", LoadClut2);
+u_short LoadClut2(u_long* clut, int x, int y)
+{
+    RECT rect;
+
+    setRECT(&rect, x, y, 16, 1);
+    LoadImage(&rect, clut);
+
+    return GetClut(x, y);
+}

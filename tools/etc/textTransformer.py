@@ -7,7 +7,12 @@ the blocks, and unrecognised pragmas, pass through untouched.
 Supported encodings:
     vsstring  The game's own font encoding (tools.etc.vsString).
     sjis      Shift-JIS, for text stored in the game's save data.
+
+It also expands the `#embed "..." __gnu__::__base64__("...")` directives that GCC's
+preprocessor leaves in its output for large `#embed`s into plain byte lists, so the old
+compilers can read them.
 """
+import base64
 import re
 import sys
 from ast import literal_eval
@@ -42,6 +47,17 @@ TOKEN_RE = re.compile(
     re.DOTALL,
 )
 PRAGMA_RE = re.compile(r'\s*#\s*pragma\s+(\w+)\((start|end)\)\s*')
+EMBED_BASE64_RE = re.compile(r'\s*#\s*embed\s+"[^"]*"\s+__gnu__::__base64__\(')
+EMBED_BYTES_PER_LINE = 16
+
+
+def expand_embed_base64(directive: str) -> List[str]:
+    # GCC emits the first and last embedded bytes (and their commas) itself; the directive
+    # holds only the bytes in between, as adjacent base64 string literals.
+    data = base64.b64decode(''.join(re.findall(r'"([^"]*)"', directive)))
+    rows = [data[i:i + EMBED_BYTES_PER_LINE] for i in range(0, len(data), EMBED_BYTES_PER_LINE)]
+    return [','.join(str(b) for b in row) + (',' if i < len(rows) - 1 else '') + '\n'
+            for i, row in enumerate(rows)]
 
 
 def encode_c_string_literal(s: str, encode: Encoder) -> str:
@@ -85,8 +101,16 @@ def process_lines(lines: List[str]) -> List[str]:
     output: List[str] = []
     active = None  # name of the encoding whose block is open
     block: List[str] = []
+    embed: List[str] = []  # lines of an unfinished base64 #embed directive
 
     for line in lines:
+        if embed or EMBED_BASE64_RE.match(line):
+            embed.append(line)
+            if not line.rstrip().endswith('\\'):
+                output.extend(expand_embed_base64(''.join(embed)))
+                embed = []
+            continue
+
         pragma = PRAGMA_RE.fullmatch(line.rstrip('\n'))
         if pragma and pragma.group(1) in ENCODERS:
             name, edge = pragma.groups()

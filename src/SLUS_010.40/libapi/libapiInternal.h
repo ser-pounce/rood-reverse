@@ -17,3 +17,4 @@ int ReadInitPadFlag(void);
 void SetInitPadFlag(int flag);
 void ResetEntryInt(void);
 void HookEntryInt(jmp_buf buf);
+void GPU_cw(u_long);

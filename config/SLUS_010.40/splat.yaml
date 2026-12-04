@@ -224,7 +224,10 @@ segments:
       - [0x23004, .data, libds/DSREADY]
       - [0x23034, .data, libapi/COUNTER]
       - [0x23054, .data, libc/SPRINTF]
-      - [0x23064, data]
+      - [0x23064, .data, libgpu/FONT]
+      - {start: 0x231EC, type: indexed, name: libgpu/font, width: 128, height: 32, num_cluts: 16, plte_clut: 0, linker_entry: false}
+      - {start: 0x23BEC, type: data, linker_entry: false}
+      - [0x23BF4, .data, libgpu/SYS]
       - [0x23D94, .data, libpad/PADMAIN]
       - [0x23E14, .data, libpad/PADIF]
       - [0x23E44, .data, libpad/PADPORTD]
@@ -242,7 +245,8 @@ segments:
       - [0x2A650, .bss, libds/DSSYS_1]
       - [0x2A660, .bss, libds/DSCB]
       - [0x2A670, .bss, libapi/FIRST]
-      - [0x2A6A0, bss]
+      - [0x2A6A0, .bss, libgpu/FONT]
+      - [0x2EAB0, .bss, libgpu/SYS]
       - [0x30400, .bss, libpad/PADMAIN]
       - [0x30420, .bss, libpad/PADCMD]
       - [0x30430, .bss, libpad/PADPORTD]

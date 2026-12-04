@@ -24,6 +24,7 @@ $(patsubst %,$(BUILD)/src/SLUS_010.40/libgte/%.s.o, \
 ): ASFLAGS += -no-pad-sections
 
 $(patsubst %,$(BUILD)/src/SLUS_010.40/%.s.o,overlay 3988C): ASFLAGS += -no-pad-sections
+$(BUILD)/src/SLUS_010.40/libpad/WAITRC2.c.o: ASFLAGS += -no-pad-sections
 
 $(patsubst %,$(BUILD)/src/SLUS_010.40/%.c.o,2MBYTE.OBJ 25AC main): CC1VER := 2.8.1-psx
 

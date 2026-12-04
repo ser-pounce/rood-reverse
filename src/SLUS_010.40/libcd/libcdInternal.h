@@ -6,6 +6,21 @@
 extern CdlCB CD_cbsync;
 extern CdlCB CD_cbready;
 
+extern int CD_debug;
+VS_HIDDEN(CD_debug);
+
+int CD_vol(CdlATV* volume);
+VS_HIDDEN(CD_vol);
+
+int CD_getsector(void* madr, int size);
+VS_HIDDEN(CD_getsector);
+
+int CD_getsector2(void* madr, int size);
+VS_HIDDEN(CD_getsector2);
+
+int CD_datasync(int mode);
+VS_HIDDEN(CD_datasync);
+
 extern u_char CD_pos[4];
 VS_HIDDEN(CD_pos);
 
@@ -59,6 +74,7 @@ extern int StEmu_Idx;
 VS_HIDDEN(StEmu_Idx);
 
 extern int StSkipLoc;
+void data_ready_callback(void);
 
 extern void (*StFunc1)();
 VS_HIDDEN(StFunc1);

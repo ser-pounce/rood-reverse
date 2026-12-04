@@ -140,7 +140,9 @@ int sprintf(char* out, char* f, ...)
                 info.leadingChar = '-';
             } else {
                 if (info.prependPlus) {
-                    info.leadingChar = '+';
+                    do {
+                        info.leadingChar = '+';
+                    } while (0);
                 }
             }
 
@@ -217,8 +219,10 @@ int sprintf(char* out, char* f, ...)
             }
 
             if (info.alternativeForm && (len != 0) && (*bufPtr != '0')) {
-                *--bufPtr = '0';
-                len++;
+                do {
+                    *--bufPtr = '0';
+                    len++;
+                } while (0);
             }
 
             while (len < info.precision) {
@@ -278,9 +282,11 @@ int sprintf(char* out, char* f, ...)
             }
 
             if (info.alternativeForm) {
-                *--bufPtr = ch;
-                *--bufPtr = '0';
-                len += 2;
+                do {
+                    *--bufPtr = ch;
+                    *--bufPtr = '0';
+                    len += 2;
+                } while (0);
             }
 
             break;

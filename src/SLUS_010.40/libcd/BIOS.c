@@ -1,5 +1,5 @@
 #include "libcdInternal.h"
-#include <libetc.h>
+#include "src/SLUS_010.40/libetc/libetcInternal.h"
 #include <stdio.h>
 
 typedef struct {
@@ -37,8 +37,6 @@ typedef struct {
     char const* name;
 } CD_Timeout;
 
-int ResetCallback(void);
-void* InterruptCallback(int irq, void (*func)());
 void std_out_puts(char* str);
 void CD_flush(void);
 static int CD_getintr(void);

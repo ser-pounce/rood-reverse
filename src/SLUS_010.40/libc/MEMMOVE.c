@@ -1,3 +1,21 @@
-#include "common.h"
+#include <stddef.h>
+#include <memory.h>
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libc/MEMMOVE", memmove);
+void* memmove(u_char* dst, u_char* src, int n)
+{
+    u_char* d = dst;
+
+    if (d >= src) {
+        while (n-- > 0) {
+            d[n] = src[n];
+        }
+
+        return d;
+    }
+
+    while (n-- > 0) {
+        *d++ = *src++;
+    }
+
+    return d;
+}

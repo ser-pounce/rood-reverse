@@ -33,7 +33,6 @@ extern int CdReady(int intr, u_char* result);
 static void CD_memcpy_words(u_long* dst, u_long* src, u_long words, int unused);
 static void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
     volatile u_long control, u_char enable_irq, int unused);
-void data_ready_callback(void);
 
 void StCdInterrupt(void)
 {
@@ -343,26 +342,23 @@ static void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
     observed = *dma;
 }
 
-static inline int ENCODE_BCD(int n) { return ((n / 10) << 4) + (n % 10); }
-
 CdlLOC* CdIntToPos(int i, CdlLOC* p)
 {
+    int sec;
+    int min;
 
     i += 150;
-    p->sector = ENCODE_BCD(i % 75);
-    p->second = ENCODE_BCD(i / 75 % 60);
-    p->minute = ENCODE_BCD(i / 75 / 60);
+    sec = i / 75;
+    min = sec / 60;
+
+    p->sector = itob(i - sec * 75);
+    p->second = itob(sec - min * 60);
+    p->minute = itob(min);
+
     return p;
 }
 
 int CdPosToInt(CdlLOC* p)
 {
-    char temp_v1 = p->minute;
-    char temp_a2 = p->second;
-    char temp_a1 = p->sector;
-    return (((((((temp_v1 >> 4) * 0xA) + (temp_v1 & 0xF)) * 0x3C)
-                 + (((temp_a2 >> 4) * 0xA) + (temp_a2 & 0xF)))
-                * 0x4B)
-               + (((temp_a1 >> 4) * 0xA) + (temp_a1 & 0xF)))
-         - 0x96;
+    return (btoi(p->minute) * 60 + btoi(p->second)) * 75 + btoi(p->sector) - 150;
 }

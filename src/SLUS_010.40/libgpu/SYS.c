@@ -1,9 +1,8 @@
 #include "common.h"
 #include "gpu.h"
-#include "src/SLUS_010.40/libetc/INTR.h"
+#include "src/SLUS_010.40/libetc/libetcInternal.h"
 #include <libgte.h>
 #include <libgpu.h>
-#include <libetc.h>
 #include <stdio.h>
 
 typedef struct {
@@ -24,7 +23,6 @@ typedef struct {
     u_int data[21];
 } D_8003E400_t;
 
-int SetIntrMask(int);
 u_int func_80029904(int, int, int);
 u_int func_80029924(short, short);
 u_int func_800299BC(short, short);

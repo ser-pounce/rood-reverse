@@ -1,5 +1,37 @@
-#include "common.h"
+#include "src/SLUS_010.40/libcd/libcdInternal.h"
+#include <libds.h>
+#include <stddef.h>
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSREAD2", DsRead2);
+static void stream_ready_callback(u_char status, u_char* result);
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSREAD2", func_80026238);
+int DsRead2(DslLOC* pos, int mode)
+{
+    if (mode & DslModeStream) {
+        void (*oldData)();
+        DslCB oldReady;
+        int ret;
+
+        if (mode & DslModeSize1) {
+            StSkipLoc = 0;
+        } else {
+            StSkipLoc = 1;
+        }
+
+        oldData = DsDataCallback(data_ready_callback);
+        oldReady = DsReadyCallback(stream_ready_callback);
+        ret = DsPacket(mode, pos, DslReadS, NULL, -1);
+
+        if (ret == 0) {
+            DsDataCallback(oldData);
+            DsReadyCallback(oldReady);
+
+            return 0;
+        }
+
+        return ret;
+    }
+
+    return DsPacket(mode, pos, DslReadS, NULL, -1);
+}
+
+static void stream_ready_callback(u_char status, u_char* result) { StCdInterrupt(); }

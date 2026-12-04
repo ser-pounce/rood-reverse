@@ -5,12 +5,12 @@
 __initialised:  .word 0
 __heapbase:     .word 0
 __heapsize:     .word 0
-__text:         .word 0x80010AA4
-__textlen:      .word 0x0001EA90
-__data:         .word 0x8002F534
-__datalen:      .word 0x00004140
-__bss:          .word 0x80033680
-__bsslen:       .word 0x0000CB28
+__text:         .word _800_TEXT_START
+__textlen:      .word _800_TEXT_SIZE
+__data:         .word _800_DATA_START
+__datalen:      .word _800_DATA_SIZE
+__bss:          .word _800_BSS_START
+__bsslen:       .word _800_BSS_SIZE
 
 .section .sdata
 gpBase: .word 0 # _gp points here
@@ -22,7 +22,7 @@ __ra_temp:
 .text
 glabel __SN_ENTRY_POINT
     la      $v0, __ra_temp
-    la      $v1, D_800401A8
+    la      $v1, _800_BSS_END
 0:
     sw      $zero, 0x0($v0)
     addiu   $v0, 0x4
@@ -36,7 +36,7 @@ glabel __SN_ENTRY_POINT
     addi    $v0, -0x8
     lui     $t0, 0x8000
     or      $sp, $v0, $t0
-    la      $a0, D_800401A8
+    la      $a0, _800_BSS_END
     sll     $a0, 3
     srl     $a0, 3
     lw      $v1, _stacksize

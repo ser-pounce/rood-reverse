@@ -257,7 +257,7 @@ segments:
       - [0x306D8, .bss, libcard/PATCH]
       - [0x306E8, .bss, libcard/END]
       - [0x306F8, .bss, libcard/FORMAT]
-      - [0x309A8, bss]
+  - [0x309A8, pad] # 0x68 unreferenced zero bytes between end of bss (__bsslen) and the next segment
   - start: 0x30A10
     type: code
     vram: 0x80040210

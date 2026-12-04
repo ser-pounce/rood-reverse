@@ -4,7 +4,6 @@
 extern int _padSioState;
 extern volatile padIntr* _padVsyncParam;
 extern volatile padSio* D_80033600;
-extern int (*D_80033624[])(padPort*);
 extern int D_8003FC00[];
 
 INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libpad/PADMAIN", PadEnableCom);
@@ -49,7 +48,7 @@ void func_8002C438(padPort* port)
     index = &_padSioState;
 
     do {
-        func = D_80033624[*index];
+        func = _padSioSteps[*index];
     } while (0);
 
     *index += 1;

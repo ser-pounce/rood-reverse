@@ -66,7 +66,8 @@ typedef struct padPort {
 } padPort;
 
 typedef struct {
-    u_long data;
+    u_char data;
+    char unk1[3];
     u_short stat;
     u_short unk6;
     u_short mode;
@@ -82,13 +83,23 @@ typedef struct {
 
 extern void (*_padFuncNextPort)(int);
 extern void (*_padFuncClrInfo)(padPort*);
+extern u_char (*_padFuncGetTxd)(padPort*, int);
+extern void (*_padFuncCurrLimit)(padPort*);
 extern padPort* (*_padFuncPort2Info)(int);
 extern int (*_padFuncSendAuto)(padPort*);
 extern int (*_padFuncChkEng)(padPort*);
 extern void (*_padFuncRecvAuto)(padPort*);
+extern void (*_padFuncClrCmdNo)(padPort*);
 extern void (*_padFuncIntGun)(void);
+extern void (*_padFuncSetGunPort)(void);
+extern void (*_padFuncGetGunPos)(void);
 extern padPort* _padInfoDir;
+extern int _padGunExec;
+extern int _padSioChan;
 extern int _padModeMtap;
+extern int _padChanStart;
+extern int _padFixResult[2];
+extern int (*_padSioSteps[])(padPort*);
 
 void _padSendAtLoadInfo(padPort* port);
 int _padRecvAtLoadInfo(padPort* port);
@@ -101,6 +112,9 @@ int _padChkVsync(void);
 void _padStartCom(void);
 void _padStopCom(void);
 int _padClrIntSio0(void);
+int _padSioRW(padPort* port, int txd);
+int _padSioRW2(padPort* port, int txd);
+void _padWaitRXready(void);
 
 extern u_int rc2Start;
 extern u_int rc2Wait;

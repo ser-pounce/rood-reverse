@@ -219,6 +219,8 @@ segments:
       - [0x23034, .data, libapi/COUNTER]
       - [0x23054, .data, libc/SPRINTF]
       - [0x23064, data]
+      - [0x23E14, .data, libpad/PADIF]
+      - [0x23E44, data]
       - [0x23E54, .data, libcard/INIT]
       - [0x23E64, .data, libapi/PAD]
       - [0x23E74, data]

@@ -1,5 +1,7 @@
 #pragma once
 #include "common.h"
+#include <stddef.h>
+#include <libpad.h>
 
 typedef struct {
     u_char unk0[2];
@@ -14,8 +16,8 @@ typedef struct padPort {
     int unk8;
     struct padPort* unkC;
     struct padPort* unk10;
-    int unk14;
-    int unk18;
+    void (*unk14)(struct padPort*);
+    int (*unk18)(struct padPort*);
     char unk1C[0x4];
     u_char* unk20;
     char unk24[0x4];
@@ -31,13 +33,16 @@ typedef struct padPort {
     char unk3A[2];
     u_char* unk3C;
     u_char* unk40;
-    char unk44;
+    u_char unk44;
     u_char unk45;
     u_char unk46;
     u_char unk47;
     u_char unk48;
     u_char unk49;
-    char unk4A[7];
+    u_char unk4A;
+    char unk4B;
+    int unk4C;
+    u_char unk50;
     u_char unk51[2];
     u_char unk53;
     char unk54[3];
@@ -68,3 +73,28 @@ typedef struct {
     u_long stat;
     u_long mask;
 } padIntr;
+
+extern void (*_padFuncNextPort)(int);
+extern void (*_padFuncClrInfo)(padPort*);
+extern padPort* (*_padFuncPort2Info)(int);
+extern int (*_padFuncSendAuto)(padPort*);
+extern int (*_padFuncChkEng)(padPort*);
+extern void (*_padFuncRecvAuto)(padPort*);
+extern void (*_padFuncIntGun)(void);
+extern padPort* _padInfoDir;
+extern int _padModeMtap;
+
+void _padSendAtLoadInfo(padPort* port);
+int _padRecvAtLoadInfo(padPort* port);
+void _padCmdParaMode(padPort* port, int mode);
+
+int _padChkVsync(void);
+void _padStartCom(void);
+void _padStopCom(void);
+int _padClrIntSio0(void);
+
+extern u_int rc2Start;
+extern u_int rc2Wait;
+
+void setRC2wait(int);
+int chkRC2wait(void);

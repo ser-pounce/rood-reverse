@@ -1,4 +1,4 @@
-#include "pad.h"
+#include "libpadInternal.h"
 
 extern padPort D_8003FCC0[];
 

@@ -1,9 +1,4 @@
-#include "PADMAIN.h"
-#include "pad.h"
-
-extern padPort* (*D_800335B0)(int);
-extern padPort* D_800335D0;
-extern int D_800335E8;
+#include "libpadInternal.h"
 
 int PadChkVsync(void) { return _padChkVsync(); }
 
@@ -15,10 +10,10 @@ int PadChkMtap(int port)
 {
     int ret;
 
-    if (D_800335E8 == 0) {
+    if (_padModeMtap == 0) {
         ret = 0;
     } else {
-        ret = D_800335D0[port >> 4].unkE8 == 8;
+        ret = _padInfoDir[port >> 4].unkE8 == 8;
     }
 
     return ret;
@@ -26,7 +21,7 @@ int PadChkMtap(int port)
 
 int PadGetState(int port)
 {
-    padPort* pad = D_800335B0(port);
+    padPort* pad = _padFuncPort2Info(port);
 
     if ((pad->unk37 == 0) && (pad->unk38 == 0)
         && ((pad == pad->unk10) || (pad->unk39 == 0)) && (pad->unk30[0] == 0)) {

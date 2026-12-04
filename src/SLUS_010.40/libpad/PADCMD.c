@@ -1,12 +1,10 @@
-#include "pad.h"
+#include "libpadInternal.h"
 
 void func_8002D608(padPort*);
 void func_8002D61C(padPort*, int);
 void func_8002D63C(padPort*, int);
 void func_8002D65C(padPort*, int);
 void func_8002D67C(padPort*);
-
-extern void (*D_800335A0)(padPort*);
 
 INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libpad/PADCMD", _padSetAct);
 
@@ -99,7 +97,7 @@ int func_8002D588(padPort* port)
 
         port->unk46 = 0xFE;
     } else {
-        D_800335A0(port);
+        _padFuncClrInfo(port);
     }
 
     return 0;

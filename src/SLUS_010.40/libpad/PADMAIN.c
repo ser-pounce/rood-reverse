@@ -1,12 +1,8 @@
-#include "PADMAIN.h"
-#include "WAITRC2.h"
-#include "pad.h"
+#include "libpadInternal.h"
 #include "src/SLUS_010.40/libapi/libapiInternal.h"
 
-extern void (*D_8003359C)(int);
-extern void (*D_800335C4)(void);
-extern int D_800335E0;
-extern volatile padIntr* D_800335FC;
+extern int _padSioState;
+extern volatile padIntr* _padVsyncParam;
 extern volatile padSio* D_80033600;
 extern int (*D_80033624[])(padPort*);
 extern int D_8003FC00[];
@@ -17,12 +13,12 @@ INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libpad/PADMAIN", _padSetVsyncPar
 
 int func_8002BDE8(void)
 {
-    if (!(D_800335FC->mask & 1) || !(D_800335FC->stat & 1)) {
+    if (!(_padVsyncParam->mask & 1) || !(_padVsyncParam->stat & 1)) {
         return 0;
     }
 
-    if (D_800335C4 != NULL) {
-        D_800335C4();
+    if (_padFuncIntGun != NULL) {
+        _padFuncIntGun();
     }
 
     return 1;
@@ -50,7 +46,7 @@ void func_8002C438(padPort* port)
     int* index;
     int (*func)(padPort*);
 
-    index = &D_800335E0;
+    index = &_padSioState;
 
     do {
         func = D_80033624[*index];
@@ -60,18 +56,18 @@ void func_8002C438(padPort* port)
     ret = func(port);
 
     if (ret >= 0) {
-        if ((D_800335E0 != 0) && ((D_800335E0 != 3) || (*port->unk3C != 128))) {
+        if ((_padSioState != 0) && ((_padSioState != 3) || (*port->unk3C != 128))) {
             setRC2wait(60);
 
             if (_padClrIntSio0() == 0) {
-                D_8003359C(-3);
+                _padFuncNextPort(-3);
             }
         }
-        if (D_800335E0 >= 5) {
-            --D_800335E0;
+        if (_padSioState >= 5) {
+            --_padSioState;
         }
     } else {
-        D_8003359C(ret);
+        _padFuncNextPort(ret);
     }
 }
 
@@ -81,7 +77,7 @@ INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libpad/PADMAIN", _padSioRW2);
 
 int _padClrIntSio0(void)
 {
-    D_800335FC->stat = ~0x80;
+    _padVsyncParam->stat = ~0x80;
 
     while (D_80033600->stat & 0x80) {
         if (chkRC2wait()) {

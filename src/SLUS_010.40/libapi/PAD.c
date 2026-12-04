@@ -1,51 +1,53 @@
-#include "common.h"
-#include <libapi.h>
+#include "libapiInternal.h"
 
-extern int D_80033664;
-extern void _remove_ChgclrPAD(void);
-extern void _patch_pad(void);
-extern int PAD_init2(int, int, int, int);
-extern long InitPAD2(char*, long, char*, long);
-int func_8002EBD8(void);
-extern volatile int* D_8003366C;
-extern int D_8003FEA8;
-extern int (*D_8003FEAC[2])(void);
-extern int D_8003FEB4;
-extern long StartPAD2(void);
-extern void StopPAD2(void);
-extern int SysDeqIntRP(int, void*);
-extern int SysEnqIntRP(int, void*);
-int func_8002EC88(void);
-int func_8002ECF0(void);
-int func_8002EC50(void);
+typedef struct {
+    void* next;
+    int (*func2)(void);
+    int (*func1)(void);
+    int dummy;
+} IntRP;
 
-void SetInitPadFlag(int flag) { D_80033664 = flag; }
+static int SetPatchPad(void);
+static int RemovePatchPad(void);
+static int Pad1(void);
+static int IsVSync(void);
 
-int ReadInitPadFlag(void) { return D_80033664; }
+static int initPadFlag = 0;
+static volatile u_short* sio = (u_short*)0x1F801040;
+static volatile int* intc = (int*)0x1F801070;
+static IntRP patch0;
 
-int PAD_init(int a0, int a1, int a2, int a3)
+void SetInitPadFlag(int flag) { initPadFlag = flag; }
+
+int ReadInitPadFlag(void) { return initPadFlag; }
+
+long PAD_init(long mode, long* tbl, long a2, long a3)
 {
     _remove_ChgclrPAD();
     EnterCriticalSection();
     _patch_pad();
     ExitCriticalSection();
     ChangeClearPAD(0);
-    func_8002EBD8();
-    PAD_init2(a0, a1, a2, a3);
-    D_80033664 = 1;
+    SetPatchPad();
+    PAD_init2(mode, tbl, a2, a3);
+
+    initPadFlag = 1;
+
     return 1;
 }
 
-long func_8002EAE0(char* a0, long a1, char* a2, long a3)
+long InitPAD(char* bufA, long lenA, char* bufB, long lenB)
 {
     _remove_ChgclrPAD();
     EnterCriticalSection();
     _patch_pad();
     ExitCriticalSection();
     ChangeClearPAD(0);
-    func_8002EBD8();
-    InitPAD2(a0, a1, a2, a3);
-    D_80033664 = 1;
+    SetPatchPad();
+    InitPAD2(bufA, lenA, bufB, lenB);
+
+    initPadFlag = 1;
+
     return 1;
 }
 
@@ -54,6 +56,7 @@ long StartPAD(void)
     StartPAD2();
     ChangeClearPAD(0);
     EnablePAD();
+
     return 1;
 }
 
@@ -61,56 +64,56 @@ void StopPAD(void)
 {
     DisablePAD();
     StopPAD2();
-    func_8002EC50();
-    D_80033664 = 0;
+    RemovePatchPad();
+
+    initPadFlag = 0;
 }
 
-int func_8002EBD8(void)
+static inline void SetVsync(void)
+{
+    patch0.func2 = Pad1;
+    patch0.func1 = IsVSync;
+    patch0.next = 0;
+    patch0.dummy = 0;
+}
+
+static int SetPatchPad(void)
 {
     EnterCriticalSection();
-    D_8003FEAC[0] = func_8002EC88;
-    D_8003FEAC[1] = func_8002ECF0;
-    D_8003FEA8 = 0;
-    D_8003FEB4 = 0;
-    SysDeqIntRP(1, &D_8003FEAC[-1]);
-    SysEnqIntRP(1, &D_8003FEAC[-1]);
+    SetVsync();
+    SysDeqIntRP(1, &patch0);
+    SysEnqIntRP(1, &patch0);
     ExitCriticalSection();
+
     return 1;
 }
 
-int func_8002EC50(void)
+static int RemovePatchPad(void)
 {
     EnterCriticalSection();
-    SysDeqIntRP(1, &D_8003FEA8);
+    SysDeqIntRP(1, &patch0);
     ExitCriticalSection();
+
     return 1;
 }
 
-extern volatile unsigned short* D_80033668;
-
-int func_8002EC88(void)
+static int Pad1(void)
 {
-    volatile int i;
-    UNUSED int _[2];
+    volatile int i[4];
 
-    D_80033668[5] = 0;
-    i = 10;
-    while (--i != -1)
-        ;
+    sio[5] = 0;
+    i[0] = 10;
+
+    while (--i[0] != -1) { }
+
     return 0;
 }
 
-int func_8002ECF0(void)
+static int IsVSync(void)
 {
-    int ret;
+    if ((intc[1] & 1) == 0 || (intc[0] & 1) == 0) {
+        return 0;
+    }
 
-    ret = D_8003366C[1] & 1;
-    if (ret == 0) {
-        return 0;
-    }
-    if ((D_8003366C[0] & 1) == 0) {
-        return 0;
-    }
-    ret = 1;
-    return ret;
+    return 1;
 }

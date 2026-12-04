@@ -1,84 +1,77 @@
-#include "common.h"
-#include <strings.h>
-#include <kernel.h>
 #include <fs.h>
+#include <kernel.h>
+#include <strings.h>
 
-static void (*D_80039E70)(void*, signed char*, struct DIRENTRY*);
-static UNUSED int _;
-static signed char D_80039E78[40];
+#define DEVTAB (*(struct device_table**)0x150)
+#define DEVTAB_SIZE (*(unsigned int*)0x154)
 
-extern struct DIRENTRY* firstfile2(char*, struct DIRENTRY*);
-void func_80026D30(void* fcb, signed char* name, struct DIRENTRY* dir);
+struct DIRENTRY* firstfile2(char*, struct DIRENTRY*);
 
-/* BIOS device table: pointer at 0x150, size in bytes at 0x154 */
-#define DEVICE_TABLE (*(struct device_table**)0x150)
-#define DEVICE_TABLE_SIZE (*(u_long*)0x154)
+static int (*savedFirstfile)();
+static signed char deviceName[32];
 
-static inline int findDevice(void)
+static int firstfileHook(int* fd, int a1, int a2);
+
+static inline int saveFirstfile(char* name)
 {
-    struct device_table* table;
-    struct device_table* dev;
-    u_long n;
+    struct device_table* d;
+    struct device_table* tbl = DEVTAB;
+    int n = DEVTAB_SIZE / sizeof(struct device_table);
 
-    n = DEVICE_TABLE_SIZE / sizeof(struct device_table);
-    table = DEVICE_TABLE;
-    for (dev = table; dev < table + n; dev++) {
-        if (dev->dt_string != NULL && strcmp(dev->dt_string, D_80039E78) == 0) {
-            D_80039E70 =
-                (void (*)(void*, signed char*, struct DIRENTRY*))dev->dt_firstfile;
+    for (d = tbl; d < tbl + n; d++) {
+        if (d->dt_string != 0 && strcmp(d->dt_string, name) == 0) {
+            savedFirstfile = d->dt_firstfile;
             return 1;
         }
     }
+
     return 0;
+}
+
+static inline void setFirstfile(char* name, int (*func)())
+{
+    struct device_table* d;
+    struct device_table* tbl = DEVTAB;
+    int n = DEVTAB_SIZE / sizeof(struct device_table);
+
+    for (d = tbl; d < tbl + n; d++) {
+        if (d->dt_string != 0 && strcmp(d->dt_string, name) == 0) {
+            d->dt_firstfile = func;
+            return;
+        }
+    }
 }
 
 struct DIRENTRY* firstfile(char* name, struct DIRENTRY* dir)
 {
-    struct device_table* table;
-    struct device_table* dev;
-    signed char* src;
-    signed char* dst;
-    u_long n;
+    signed char* s;
+    signed char* p;
 
-    src = name;
-    dst = D_80039E78;
-    while (*src >= ';') {
-        *dst++ = *src++;
-    }
-    *dst = 0;
+    s = (signed char*)name;
+    p = deviceName;
 
-    if (!findDevice()) {
-        return NULL;
+    while (*s >= ';') {
+        *p++ = *s++;
     }
-    n = DEVICE_TABLE_SIZE / sizeof(struct device_table);
-    table = DEVICE_TABLE;
-    for (dev = table; dev < table + n; dev++) {
-        if (dev->dt_string != NULL && strcmp(dev->dt_string, D_80039E78) == 0) {
-            dev->dt_firstfile = (int (*)())func_80026D30;
-            break;
-        }
+
+    *p = 0;
+
+    if (!saveFirstfile((char*)deviceName)) {
+        return 0;
     }
+
+    setFirstfile((char*)deviceName, firstfileHook);
+
     return firstfile2(name, dir);
 }
 
-void func_80026D30(void* fcb, signed char* name, struct DIRENTRY* dir)
+static int firstfileHook(int* fd, int a1, int a2)
 {
-    struct device_table* table;
-    struct device_table* dev;
-    void (*func)(void*, signed char*, struct DIRENTRY*);
-    u_long n;
+    if (*fd == 0) {
+        *fd = 1;
+    }
 
-    if (*(int*)fcb == 0) {
-        *(int*)fcb = 1;
-    }
-    n = DEVICE_TABLE_SIZE / sizeof(struct device_table);
-    table = DEVICE_TABLE;
-    func = D_80039E70;
-    for (dev = table; dev < table + n; dev++) {
-        if (dev->dt_string != NULL && strcmp(dev->dt_string, D_80039E78) == 0) {
-            dev->dt_firstfile = (int (*)())func;
-            break;
-        }
-    }
-    D_80039E70(fcb, name, dir);
+    setFirstfile((char*)deviceName, savedFirstfile);
+
+    return savedFirstfile(fd, a1, a2);
 }

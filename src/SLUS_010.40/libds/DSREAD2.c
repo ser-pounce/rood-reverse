@@ -1,33 +1,37 @@
-#include "common.h"
+#include "src/SLUS_010.40/libcd/libcdInternal.h"
 #include <libds.h>
+#include <stddef.h>
 
-extern int StSkipLoc;
-void data_ready_callback(void);
-void func_80026238(void);
+static void stream_ready_callback(u_char status, u_char* result);
 
 int DsRead2(DslLOC* pos, int mode)
 {
-    void* oldData;
-    DslCB oldReady;
-    int ret;
-
     if (mode & DslModeStream) {
+        void (*oldData)();
+        DslCB oldReady;
+        int ret;
+
         if (mode & DslModeSize1) {
             StSkipLoc = 0;
         } else {
             StSkipLoc = 1;
         }
+
         oldData = DsDataCallback(data_ready_callback);
-        oldReady = DsReadyCallback((DslCB)func_80026238);
+        oldReady = DsReadyCallback(stream_ready_callback);
         ret = DsPacket(mode, pos, DslReadS, NULL, -1);
+
         if (ret == 0) {
             DsDataCallback(oldData);
             DsReadyCallback(oldReady);
+
             return 0;
         }
+
         return ret;
     }
+
     return DsPacket(mode, pos, DslReadS, NULL, -1);
 }
 
-void func_80026238(void) { StCdInterrupt(); }
+static void stream_ready_callback(u_char status, u_char* result) { StCdInterrupt(); }

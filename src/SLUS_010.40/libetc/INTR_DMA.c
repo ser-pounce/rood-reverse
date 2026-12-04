@@ -1,71 +1,73 @@
-#include "common.h"
-#include <libetc.h>
+#include "libetcInternal.h"
+#include <stdio.h>
 
-extern volatile u_int* D_80032124;
-extern void (*D_80032128[8])();
-extern volatile int* D_80032148;
-extern int printf(const char*, ...);
+static void trapIntrDMA(void);
+static void* setIntrDMA(int ch, void (*func)(void));
+static void memclr(void (**ptr)(void), int count);
 
-void func_80020100(void);
-void* func_80020280(int ch, void (*func)());
-void func_8002032C(long* ptr, long size);
+static volatile u_int* dmaIcr = (u_int*)0x1F8010F4;
+static void (*dmaCallbacks[8])(void) = { 0 };
+static volatile u_int* dmaMadr = (u_int*)0x1F801080;
 
 void* startIntrDMA(void)
 {
-    func_8002032C((long*)D_80032128, 8);
-    *D_80032124 = 0;
-    InterruptCallback(3, func_80020100);
-    return func_80020280;
+    memclr(dmaCallbacks, 8);
+
+    *dmaIcr = 0;
+
+    InterruptCallback(3, trapIntrDMA);
+
+    return setIntrDMA;
 }
 
-void func_80020100(void)
+static void trapIntrDMA(void)
 {
     int i;
     u_int mask;
 
-    mask = (*D_80032124 >> 24) & 0x7F;
-    while (mask != 0) {
-        for (i = 0; mask != 0 && i < 7; i++, mask >>= 1) {
+    while ((mask = (*dmaIcr >> 24) & 0x7F) != 0) {
+        for (i = 0; mask != 0 && i < 7; ++i, mask >>= 1) {
             if (mask & 1) {
-                *D_80032124 &= 0xFFFFFF | (1 << (i + 24));
-                if (D_80032128[i] != NULL) {
-                    D_80032128[i]();
+                *dmaIcr &= (1 << (i + 24)) | 0xFFFFFF;
+                if (dmaCallbacks[i] != NULL) {
+                    dmaCallbacks[i]();
                 }
             }
         }
-        mask = (*D_80032124 >> 24) & 0x7F;
     }
-    if ((*D_80032124 & 0xFF000000) == 0x80000000 || (*D_80032124 & 0x8000)) {
-        printf("DMA bus error: code=%08x\n", *D_80032124);
-        for (i = 0; i < 7; i++) {
-            printf("MADR[%d]=%08x\n", i, D_80032148[i * 4]);
+
+    if ((*dmaIcr & 0xFF000000) == 0x80000000 || (*dmaIcr & 0x8000)) {
+
+        printf("DMA bus error: code=%08x\n", *dmaIcr);
+
+        for (i = 0; i < 7; ++i) {
+            printf("MADR[%d]=%08x\n", i, dmaMadr[i * 4]);
         }
     }
 }
 
-void* func_80020280(int ch, void (*func)())
+static void* setIntrDMA(int ch, void (*func)(void))
 {
-    void (*prev)() = D_80032128[ch];
+    void (*prev)(void) = dmaCallbacks[ch];
 
-    if (func != prev) {
-        if (func != NULL) {
-            D_80032128[ch] = func;
-            *D_80032124 = (*D_80032124 & 0xFFFFFF) | 0x800000 | (1 << (ch + 16));
-        } else {
-            D_80032128[ch] = NULL;
-            *D_80032124 = ((*D_80032124 & 0xFFFFFF) | 0x800000) & ~(1 << (ch + 16));
-        }
+    if (func == prev) {
+        return prev;
     }
+
+    if (func != NULL) {
+        dmaCallbacks[ch] = func;
+        *dmaIcr = (*dmaIcr & 0xFFFFFF) | 0x800000 | (1 << (ch + 16));
+    } else {
+        dmaCallbacks[ch] = NULL;
+        *dmaIcr = ((*dmaIcr & 0xFFFFFF) | 0x800000) & ~(1 << (ch + 16));
+    }
+
     return prev;
 }
 
-void func_8002032C(long* ptr, long size)
+static void memclr(void (**ptr)(void), int count)
 {
-    long i = size - 1;
-
-    if (size != 0) {
-        do {
-            *ptr++ = 0;
-        } while (--i != -1);
+    while (count-- != 0) {
+        *ptr++ = NULL;
     }
 }

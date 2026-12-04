@@ -712,7 +712,7 @@ alabel func_800E44E8
 alabel func_800E45B4
     lui        $t0, (0x1F801110 >> 16)
     lw         $t1, (0x1F801110 & 0xFFFF)($t0)
-    lw         $t2, D_80030FE4
+    lw         $t2, Hcount
     nop
     subu       $v0, $t1, $t2
     jr         $ra

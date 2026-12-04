@@ -1,15 +1,21 @@
-#include "common.h"
+#include <stddef.h>
+#include <memory.h>
 
 void* memmove(u_char* dst, u_char* src, int n)
 {
-    if (dst >= src) {
+    u_char* d = dst;
+
+    if (d >= src) {
         while (n-- > 0) {
-            dst[n] = src[n];
+            d[n] = src[n];
         }
-    } else {
-        while (n-- > 0) {
-            *dst++ = *src++;
-        }
+
+        return d;
     }
-    return dst;
+
+    while (n-- > 0) {
+        *d++ = *src++;
+    }
+
+    return d;
 }

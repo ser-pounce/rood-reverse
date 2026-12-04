@@ -1,13 +1,14 @@
-#include "common.h"
+#include "libetcInternal.h"
 
-extern long D_80032154;
+static long videoMode = 0;
 
 long SetVideoMode(long mode)
 {
-    long previousMode = D_80032154;
+    long previousMode = videoMode;
 
-    D_80032154 = mode;
+    videoMode = mode;
+
     return previousMode;
 }
 
-long GetVideoMode(void) { return D_80032154; }
+long GetVideoMode(void) { return videoMode; }

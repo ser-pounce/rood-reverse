@@ -1,141 +1,251 @@
-#include "common.h"
+#include "libetcInternal.h"
+#include "src/SLUS_010.40/libapi/libapiInternal.h"
 #include <setjmp.h>
-#include <libapi.h>
+#include <stdio.h>
 
 typedef struct {
-    int unk0;
-    int (*unk4)(int, void (*)());
-    void (*unk8)(int, void (*)());
-    void (*unkC)(void);
-    void (*unk10)(void);
-    int (*unk14)(int, void (*)());
-    void (*unk18)(void);
-} D_800320D4_t;
-
-extern D_800320D4_t* D_800320D4;
-extern unsigned short D_8003104E;
-extern volatile unsigned short* D_800320DC;
-extern volatile unsigned short* D_800320D8;
-extern volatile int* D_800320E0;
-
-typedef struct {
-    unsigned short interruptsInitialized;
-    unsigned short inInterrupt;
-    void (*handlers[11])();
-    unsigned short enabledInterruptsMask;
-    unsigned short savedMask;
+    u_short initialized;
+    u_short inInterrupt;
+    void (*handlers[11])(void);
+    u_short enabledMask;
+    u_short savedMask;
     int savedPcr;
     jmp_buf buf;
     int stack[1024];
 } IntrEnv;
 
-extern IntrEnv D_8003104C;
+typedef struct {
+    char* rcsid;
+    void* (*DMACallback)(int dma, void (*func)(void));
+    void* (*InterruptCallback)(int irq, void (*func)(void));
+    IntrEnv* (*ResetCallback)(void);
+    IntrEnv* (*StopCallback)(void);
+    int (*VSyncCallbacks)(int ch, void (*func)(void));
+    IntrEnv* (*RestartCallback)(void);
+    IntrEnv* env;
+} IntrCallbacks;
 
-extern void HookEntryInt(jmp_buf);
-extern void ResetEntryInt(void);
-extern void ChangeClearRCnt(int, int);
+// Defined in INTR_DMA.c, weird return type is the only way to match
+long long startIntrDMA(void);
 
-void ResetCallback(void) { D_800320D4->unkC(); }
+static IntrEnv* startIntr(void);
+static void trapIntr(void);
+static void* setIntr(int irq, void (*func)(void));
+static IntrEnv* stopIntr(void);
+static IntrEnv* restartIntr(void);
+static void memzero(int* ptr, int count);
 
-void InterruptCallback(int irq, void (*f)()) { D_800320D4->unk8(irq, f); }
+static char copyright[] =
+    "Library Programs (c) 1993-1997 Sony Computer Entertainment Inc., All Rights Reserved.";
 
-int DMACallback(int dma, void (*f)()) { return D_800320D4->unk4(dma, f); }
+static IntrEnv intrEnv = { 0 };
 
-int VSyncCallback(void (*f)()) { return D_800320D4->unk14(4, f); }
+static IntrCallbacks intrCallbacks = {
+    "$Id: intr.c,v 1.75 1997/02/07 09:00:36 makoto Exp $",
+    NULL,
+    setIntr,
+    startIntr,
+    stopIntr,
+    NULL,
+    restartIntr,
+    &intrEnv,
+};
 
-int VSyncCallbacks(int ch, void (*f)()) { return D_800320D4->unk14(ch, f); }
+static IntrCallbacks* pIntrCallbacks = &intrCallbacks;
+static volatile u_short* intrStat = (u_short*)0x1F801070;
+static volatile u_short* intrMask = (u_short*)0x1F801074;
+static volatile int* dmaPcr = (int*)0x1F8010F0;
+static int intrTimeout = 0;
 
-void StopCallback(void) { D_800320D4->unk10(); }
+int ResetCallback(void) { return (int)pIntrCallbacks->ResetCallback(); }
 
-void RestartCallback(void) { D_800320D4->unk18(); }
+void* InterruptCallback(int irq, void (*func)(void))
+{
+    return pIntrCallbacks->InterruptCallback(irq, func);
+}
 
-int CheckCallback(void) { return D_8003104E; }
+void* DMACallback(int dma, void (*func)())
+{
+    return pIntrCallbacks->DMACallback(dma, func);
+}
 
-int GetIntrMask(void) { return *D_800320DC; }
+int VSyncCallback(void (*f)(void)) { return pIntrCallbacks->VSyncCallbacks(4, f); }
+
+int VSyncCallbacks(int ch, void (*f)(void))
+{
+    return pIntrCallbacks->VSyncCallbacks(ch, f);
+}
+
+int StopCallback(void) { return (int)pIntrCallbacks->StopCallback(); }
+
+int RestartCallback(void) { return (int)pIntrCallbacks->RestartCallback(); }
+
+int CheckCallback(void) { return intrEnv.inInterrupt; }
+
+u_short GetIntrMask(void) { return *intrMask; }
 
 int SetIntrMask(int mask)
 {
-    unsigned short old = *D_800320DC;
-    *D_800320DC = mask;
-    return old;
-}
+    u_short prev = *intrMask;
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libetc/INTR", func_8001FA68);
-
-INCLUDE_RODATA("build/src/SLUS_010.40/nonmatchings/libetc/INTR", D_800101E4);
-
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libetc/INTR", func_8001FB40);
-
-void* func_8001FD10(int irq, void (*handler)())
-{
-    void (*prev)() = D_8003104C.handlers[irq];
-    int mask;
-
-    if (handler != prev && D_8003104C.interruptsInitialized != 0) {
-        mask = *D_800320DC;
-        *D_800320DC = 0;
-        if (handler != NULL) {
-            D_8003104C.handlers[irq] = handler;
-            mask |= 1 << irq;
-            D_8003104C.enabledInterruptsMask |= 1 << irq;
-        } else {
-            D_8003104C.handlers[irq] = NULL;
-            mask &= ~(1 << irq);
-            D_8003104C.enabledInterruptsMask &= ~(1 << irq);
-        }
-        if (irq == 0) {
-            ChangeClearPAD(handler == NULL);
-            ChangeClearRCnt(3, handler == NULL);
-        }
-        if (irq == 4) {
-            ChangeClearRCnt(0, handler == NULL);
-        }
-        if (irq == 5) {
-            ChangeClearRCnt(1, handler == NULL);
-        }
-        if (irq == 6) {
-            ChangeClearRCnt(2, handler == NULL);
-        }
-        *D_800320DC = mask;
-    }
+    *intrMask = mask;
     return prev;
 }
 
-void* func_8001FE58(void)
+static IntrEnv* startIntr(void)
 {
-    if (D_8003104C.interruptsInitialized == 0) {
+    if (intrEnv.initialized != 0) {
         return NULL;
     }
-    EnterCriticalSection();
-    D_8003104C.savedMask = *D_800320DC;
-    D_8003104C.savedPcr = *D_800320E0;
-    *D_800320D8 = *D_800320DC = 0;
-    *D_800320E0 &= 0x77777777;
-    ResetEntryInt();
-    D_8003104C.interruptsInitialized = 0;
-    return &D_8003104C;
-}
 
-void* func_8001FEF8(void)
-{
-    if (D_8003104C.interruptsInitialized != 0) {
-        return NULL;
+    *intrStat = *intrMask = 0;
+    *dmaPcr = 0x33333333;
+
+    memzero((int*)&intrEnv, sizeof(intrEnv) / sizeof(int));
+
+    if (setjmp(intrEnv.buf)) {
+        trapIntr();
     }
-    HookEntryInt(D_8003104C.buf);
-    D_8003104C.interruptsInitialized = 1;
-    *D_800320DC = D_8003104C.savedMask;
-    *D_800320E0 = D_8003104C.savedPcr;
+
+    intrEnv.buf[JB_SP] = (int)&intrEnv.stack[1004];
+
+    HookEntryInt(intrEnv.buf);
+
+    intrEnv.initialized = 1;
+    pIntrCallbacks->VSyncCallbacks = startIntrVSync();
+    pIntrCallbacks->DMACallback = (void*)(int)startIntrDMA();
+
+    _96_remove();
     ExitCriticalSection();
-    return &D_8003104C;
+
+    return &intrEnv;
 }
 
-void memzero(long* ptr, long size)
+static void trapIntr(void)
 {
-    long i = size - 1;
+    int i;
+    u_short mask;
 
-    if (size != 0) {
-        do {
-            *ptr++ = 0;
-        } while (--i != -1);
+    if (intrEnv.initialized == 0) {
+        printf("unexpected interrupt(%04x)\n", *intrStat);
+        ReturnFromException();
+    }
+
+    intrEnv.inInterrupt = 1;
+
+    while ((mask = intrEnv.enabledMask & *intrStat & *intrMask) != 0) {
+        for (i = 0; mask != 0 && i < 11; ++i, mask >>= 1) {
+            if (mask & 1) {
+                *intrStat = ~(1 << i);
+                if (intrEnv.handlers[i] != NULL) {
+                    intrEnv.handlers[i]();
+                }
+            }
+        }
+    }
+
+    if (*intrStat & *intrMask) {
+        if (intrTimeout++ > 0x800) {
+            printf("intr timeout(%04x:%04x)\n", *intrStat, *intrMask);
+
+            intrTimeout = 0;
+            *intrStat = 0;
+        }
+    } else {
+        intrTimeout = 0;
+    }
+
+    intrEnv.inInterrupt = 0;
+
+    ReturnFromException();
+}
+
+static void* setIntr(int irq, void (*func)(void))
+{
+    void (*prev)(void) = intrEnv.handlers[irq];
+    int mask;
+
+    if (func == prev) {
+        return prev;
+    }
+    if (intrEnv.initialized != 0) {
+
+        mask = *intrMask;
+        *intrMask = 0;
+
+        if (func != NULL) {
+            intrEnv.handlers[irq] = func;
+            mask |= 1 << irq;
+            intrEnv.enabledMask |= 1 << irq;
+        } else {
+            intrEnv.handlers[irq] = NULL;
+            mask &= ~(1 << irq);
+            intrEnv.enabledMask &= ~(1 << irq);
+        }
+
+        if (irq == 0) {
+            ChangeClearPAD(func == NULL);
+            ChangeClearRCnt(3, func == NULL);
+        }
+
+        if (irq == 4) {
+            ChangeClearRCnt(0, func == NULL);
+        }
+
+        if (irq == 5) {
+            ChangeClearRCnt(1, func == NULL);
+        }
+
+        if (irq == 6) {
+            ChangeClearRCnt(2, func == NULL);
+        }
+
+        *intrMask = mask;
+    }
+
+    return prev;
+}
+
+static IntrEnv* stopIntr(void)
+{
+    if (intrEnv.initialized == 0) {
+        return NULL;
+    }
+
+    EnterCriticalSection();
+
+    intrEnv.savedMask = *intrMask;
+    intrEnv.savedPcr = *dmaPcr;
+    *intrStat = *intrMask = 0;
+    *dmaPcr &= 0x77777777;
+
+    ResetEntryInt();
+
+    intrEnv.initialized = 0;
+
+    return &intrEnv;
+}
+
+static IntrEnv* restartIntr(void)
+{
+    if (intrEnv.initialized != 0) {
+        return NULL;
+    }
+
+    HookEntryInt(intrEnv.buf);
+
+    intrEnv.initialized = 1;
+    *intrMask = intrEnv.savedMask;
+    *dmaPcr = intrEnv.savedPcr;
+
+    ExitCriticalSection();
+
+    return &intrEnv;
+}
+
+static void memzero(int* ptr, int count)
+{
+    while (count-- != 0) {
+        *ptr++ = 0;
     }
 }

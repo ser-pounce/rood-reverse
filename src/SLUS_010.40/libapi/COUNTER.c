@@ -32,7 +32,7 @@ long SetRCnt(u_long counter, u_short targetVal, long mode)
     (*_rootCounter0)[i].mode = 0;
     (*_rootCounter0)[i].targetVal = targetVal;
 
-    if (i < 2u) {
+    if ((u_int)i < 2u) {
         if (mode & 0x10) {
             newMode = 0x49;
         }

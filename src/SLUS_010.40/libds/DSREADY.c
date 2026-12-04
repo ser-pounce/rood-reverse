@@ -1,110 +1,194 @@
-#include "common.h"
-#include <libds.h>
+#include "src/SLUS_010.40/libds/libdsInternal.h"
 
-/* ready-system state (DsStartReadySystem) */
 typedef struct {
-    int pos; /* 0x00: expected position */
-    int lastPos; /* 0x04: last position reported to func */
-    DslRCB func; /* 0x08 */
-    int request; /* 0x0C: resend the packet */
-    int count; /* 0x10 */
-    DslCB oldReady; /* 0x14 */
-    DslCB oldStart; /* 0x18 */
-    int mode; /* 0x1C */
-    int active; /* 0x20 */
-} ERSystem;
+    int lastPos;
+    int nextPos;
+    DslRCB callback;
+    int pending;
+    int count;
+    DslCB oldReadyCallback;
+    DslCB oldStartCallback;
+    int mode;
+    int active;
+} DsReadyState;
 
-extern ERSystem D_80032804;
+static DsReadyState dsReady = { 0 };
+static UNUSED int _0[3] = { 0, 0, 0 };
 
-void func_80026360(u_char intr, u_char* result);
-void func_8002663C(u_char intr, u_char* result);
-void func_8002676C(u_char intr, u_char* result);
-void func_800266F4(void);
-DslCB DsStartCallback(DslCB func);
-int DS_lastmode(void);
-DslLOC* DS_lastpos(void);
-int DS_lastread(void);
+static void startCallback(u_char status, u_char* result);
+static void readyCallback(u_char status, u_char* result, u_long* unused);
+static void restartCallback(u_char status, u_char* result);
+static void restart(void);
 
 int DsStartReadySystem(DslRCB func, int count)
 {
-    if (D_80032804.active == 1) {
+    if (dsReady.active == 1) {
         return 0;
     }
-    D_80032804.pos = -1;
-    D_80032804.lastPos = 0;
-    D_80032804.request = 0;
-    D_80032804.func = func;
-    D_80032804.count = count;
-    D_80032804.oldReady = DsReadyCallback(func_80026360);
-    D_80032804.oldStart = DsStartCallback(func_8002663C);
-    D_80032804.active = 1;
+
+    dsReady.lastPos = -1;
+    dsReady.nextPos = 0;
+    dsReady.pending = 0;
+    dsReady.callback = func;
+    dsReady.count = count;
+    dsReady.oldReadyCallback = DsReadyCallback((DslCB)readyCallback);
+    dsReady.oldStartCallback = DsStartCallback(startCallback);
+    dsReady.active = 1;
+
     return 1;
 }
 
-void DsEndReadySystem(void)
+inline void DsEndReadySystem(void)
 {
-    if (D_80032804.active == 1) {
-        DsReadyCallback(D_80032804.oldReady);
-        DsStartCallback(D_80032804.oldStart);
+    if (dsReady.active == 1) {
+        DsReadyCallback(dsReady.oldReadyCallback);
+        DsStartCallback(dsReady.oldStartCallback);
         DsCommand(DslPause, NULL, NULL, -1);
     }
-    D_80032804.active = 0;
+
+    dsReady.active = 0;
 }
 
 int DsReadySystemMode(int mode)
 {
-    int old = D_80032804.mode;
+    int old = dsReady.mode;
+    dsReady.mode = mode;
 
-    D_80032804.mode = mode;
     return old;
 }
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSREADY", func_80026360);
-
-void func_8002663C(u_char intr, u_char* result)
+static void readyCallback(u_char status, u_char* result, u_long* unused)
 {
-    if (D_80032804.mode != 0 && D_80032804.active != 0) {
-        if (intr == DslComplete) {
-            if (DsQueueLen() == 0) {
-                func_800266F4();
+    u_long data[3];
+
+    if (dsReady.lastPos == -1) {
+        dsReady.lastPos = DsPosToInt(DS_lastpos());
+    }
+
+    if (status == DslDataReady) {
+        if (DS_lastmode() & DslModeSize1) {
+            void* old = DsDataCallback(NULL);
+            int pos;
+
+            DsGetSector(data, 3);
+            DsDataCallback(old);
+
+            pos = DsPosToInt((DslLOC*)data);
+
+            if (pos != dsReady.lastPos) {
+                dsReady.pending = 1;
+            } else {
+                if (dsReady.callback != NULL && dsReady.nextPos < pos) {
+                    dsReady.callback(DslDataReady, result, data);
+                    dsReady.nextPos = pos;
+                }
+
+                dsReady.lastPos++;
             }
         } else {
-            DsReadyCallback(D_80032804.oldReady);
-            DsStartCallback(D_80032804.oldStart);
-            D_80032804.active = 0;
-            if (D_80032804.func != NULL) {
-                D_80032804.func(intr, result, NULL);
+            if (dsReady.callback != NULL && dsReady.lastPos > dsReady.nextPos) {
+                dsReady.callback(DslDataReady, result, data);
+                dsReady.nextPos = dsReady.lastPos;
             }
+
+            dsReady.lastPos++;
+        }
+    } else if (status == DslDataEnd) {
+        if (dsReady.callback != NULL) {
+            dsReady.callback(DslDataEnd, result, data);
+        }
+    } else if (result[0] & 0x10) {
+
+        if (dsReady.mode == 1) {
+            DsReadyCallback(NULL);
+            return;
+        }
+
+        DsReadyCallback(dsReady.oldReadyCallback);
+        DsStartCallback(dsReady.oldStartCallback);
+        dsReady.active = 0;
+
+        if (dsReady.callback != NULL) {
+            dsReady.callback(status, result, data);
+        }
+
+        return;
+
+    } else if (DsQueueLen() == 0 && !(result[0] & 0xA0)) {
+        dsReady.pending = 1;
+    }
+
+    if (dsReady.pending != 1) {
+        return;
+    }
+
+    if (dsReady.count > 0 || dsReady.count == -1) {
+        restart();
+
+        if (dsReady.count > 0) {
+            dsReady.count--;
+        }
+    } else {
+        DsEndReadySystem();
+
+        if (dsReady.callback != NULL) {
+            dsReady.callback(DslDiskError, result, data);
         }
     }
+
+    dsReady.pending = 0;
 }
 
-void func_800266F4(void)
+static void startCallback(u_char status, u_char* result)
 {
-    int mode;
-    DslLOC* pos;
+    if (dsReady.mode == 0 || dsReady.active == 0) {
+        return;
+    }
 
-    DsReadyCallback(NULL);
-    D_80032804.pos = DsPosToInt(DS_lastpos());
-    mode = (u_char)DS_lastmode();
-    pos = DS_lastpos();
-    DsPacket(mode, pos, DS_lastread(), func_8002676C, -1);
-}
+    if (status == DslComplete) {
+        if (DsQueueLen() == 0) {
+            restart();
+        }
 
-void func_8002676C(u_char intr, u_char* result)
-{
-    if (intr == DslComplete) {
-        DsReadyCallback(func_80026360);
+        return;
+    }
+
+    DsReadyCallback(dsReady.oldReadyCallback);
+    DsStartCallback(dsReady.oldStartCallback);
+
+    dsReady.active = 0;
+
+    if (dsReady.callback != NULL) {
+        dsReady.callback(status, result, NULL);
     }
 }
 
-int ER_active(void) { return D_80032804.active; }
+static void restart(void)
+{
+    DsReadyCallback(NULL);
+
+    dsReady.lastPos = DsPosToInt(DS_lastpos());
+
+    DsPacket(DS_lastmode(), DS_lastpos(), DS_lastread(), restartCallback, -1);
+}
+
+static void restartCallback(u_char status, u_char* result)
+{
+    if (status != DslComplete) {
+        return;
+    }
+
+    DsReadyCallback((DslCB)readyCallback);
+}
+
+int ER_active(void) { return dsReady.active; }
 
 void ER_clear(void)
 {
-    if (D_80032804.active == 1) {
-        DsReadyCallback(D_80032804.oldReady);
-        DsStartCallback(D_80032804.oldStart);
+    if (dsReady.active == 1) {
+        DsReadyCallback(dsReady.oldReadyCallback);
+        DsStartCallback(dsReady.oldStartCallback);
     }
-    D_80032804.active = 0;
+
+    dsReady.active = 0;
 }

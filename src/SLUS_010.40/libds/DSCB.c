@@ -1,33 +1,31 @@
-#include "common.h"
-#include <libds.h>
-#include <libetc.h>
+#include "src/SLUS_010.40/libetc/libetcInternal.h"
+#include "src/SLUS_010.40/libds/libdsInternal.h"
 
-extern DslCB D_80039E60;
-extern DslCB D_80039E64;
-extern DslCB D_80039E68;
+DsCallbacks dsCallbacks;
+static UNUSED int _0;
 
 DslCB DsSyncCallback(DslCB func)
 {
-    DslCB* p = &D_80039E60;
-    DslCB old = *p;
-    *p = func;
+    DslCB old = dsCallbacks.sync;
+    dsCallbacks.sync = func;
+
     return old;
 }
 
 DslCB DsReadyCallback(DslCB func)
 {
-    DslCB* p = &D_80039E64;
-    DslCB old = *p;
-    *p = func;
+    DslCB old = dsCallbacks.ready;
+    dsCallbacks.ready = func;
+
     return old;
 }
 
 DslCB DsStartCallback(DslCB func)
 {
-    DslCB* p = &D_80039E68;
-    DslCB old = *p;
-    *p = func;
+    DslCB old = dsCallbacks.start;
+    dsCallbacks.start = func;
+
     return old;
 }
 
-void(*DsDataCallback(void (*func)())) { return (void*)DMACallback(3, func); }
+void* DsDataCallback(void (*func)()) { return DMACallback(3, func); }

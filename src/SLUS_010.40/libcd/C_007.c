@@ -1,4 +1,5 @@
 #include "libcdInternal.h"
+#include "libcdRegs.h"
 
 u_long StFreeRing(u_long* base)
 {

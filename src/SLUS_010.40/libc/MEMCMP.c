@@ -1,13 +1,16 @@
-#include "common.h"
+#include <stddef.h>
+#include <memory.h>
 
-int memcmp(u_char* s1, u_char* s2, int n)
+int memcmp(u_char* a, u_char* b, int n)
 {
-    while (*s1 == *s2) {
-        s1++;
-        s2++;
+    while (*a == *b) {
+        ++a;
+        ++b;
+
         if (--n <= 0) {
             return 0;
         }
     }
-    return *s1 - *s2;
+
+    return *a - *b;
 }

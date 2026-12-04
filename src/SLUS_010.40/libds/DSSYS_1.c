@@ -1,275 +1,735 @@
-#include "common.h"
-#include <libds.h>
+#include <stdio.h>
+#include "src/SLUS_010.40/libcd/libcdInternal.h"
+#include "src/SLUS_010.40/libds/libdsInternal.h"
+#include "src/SLUS_010.40/libetc/libetcInternal.h"
 
 typedef struct {
-    int active; /* 8003267C */
-    u_char com; /* 80032680 */
-    u_char param[4]; /* 80032681 */
-    u_char* pparam; /* 80032688 */
-    u_char result[8]; /* 8003268C */
-    u_char status; /* 80032694 */
-    int state; /* 80032698 */
-    int sys[3]; /* 8003269C */
-    u_char lastcom; /* 800326A8 */
-    u_char lastmode; /* 800326A9 */
-    DslLOC lastpos; /* 800326AA */
-    u_char lastseek; /* 800326AE */
-    u_char lastread; /* 800326AF */
-    u_char stat[4]; /* 800326B0 */
-    int u38; /* 800326B4 */
-    int shell_open; /* 800326B8 */
-    int timer; /* 800326BC */
-    int remain; /* 800326C0 */
-    int retry; /* 800326C4 */
-    int u4C; /* 800326C8 */
-    u_char u50; /* 800326CC */
-    u_char u51; /* 800326CD */
-} DS_SYS;
+    int active;
+    u_char command;
+    u_char param[4];
+    u_char pad[3];
+    u_char* paramPtr;
+    u_char result[8];
+    u_char status;
+    int unk1C;
+    int systemStatus[2];
+    int unkA4;
+    u_char lastCom;
+    u_char lastMode;
+    DslLOC lastPos;
+    u_char lastSeek;
+    u_char lastRead;
+    struct {
+        u_int playing : 8;
+        u_int seeking : 8;
+        u_int reading : 8;
+        u_int motorOn : 8;
+    } activity;
+    int unkB4;
+    int shellOpen;
+    int unkBC;
+    int timeout;
+    int unkC4;
+    int unkC8;
+    u_char unkCC;
+    u_char unkCD;
+} DsSystem;
 
-extern int CD_sync(int, u_char*);
-extern int CD_ready(int, u_char*);
-extern int CD_cw(u_char, u_char*, u_char*, int);
-extern int printf(const char*, ...);
-extern int ER_active(void);
+void DsReadMode(u_int);
+void CD_init(void);
+void CD_initvol(void);
+void CD_flush(void);
+int CD_cw(u_char com, u_char* param, u_char* result, int async);
+int CD_sync(int mode, u_char* result);
+int CD_ready(int mode, u_char* result);
+void parcpy(u_char* dst, u_char* src);
+void rescpy(u_char* dst, u_char* src);
+void DS_reset_members(void);
+void DS_parse_status(u_char status, u_char* result);
+int DS_send_command(u_char com, u_char* param);
+void DS_sync_dispatch(u_char status, u_char* result);
+void DS_sync_user(u_char status, u_char* result);
+void DS_sync_system(u_char status, u_char* result);
+void DS_sync_cb(u_char status, u_char* result);
+void DS_ready_cb(u_char status, u_char* result);
+void DS_vsync_handler(void);
+int DS_retry_command(void);
 
-extern DS_SYS D_8003267C;
-extern int D_800326D0[]; /* per-command timeout (seconds) */
-extern int D_80032750[]; /* per-command result count */
-extern volatile DslCB D_80039E50;
-extern volatile DslCB D_80039E54;
-extern volatile DslCB D_80039E58;
-extern volatile DslCB D_80039E5C;
+static char __ps_libinfo__[] = "Ps\x16\0\0\0\x45";
 
-extern void DsReadMode(u_int);
-extern int VSyncCallbacks(int, void (*)());
-extern void (*CD_cbsync)();
-extern void (*CD_cbready)();
-extern int DsInitialized;
-extern void CD_init(void);
-extern void CD_initvol(void);
-extern void CD_flush(void);
-extern void DS_reset_members(void);
-extern void func_80024BDC();
-extern int func_80024A04(u_char, u_char*);
-extern void rescpy(u_char*, u_char*);
-extern void func_80025630(u_char, u_char*);
-extern void func_80024F34(u_char, u_char*);
-extern void func_8002559C(u_char, u_char*);
+static DsSystem dsSystem = { 0 };
+
+static int dsTimeout[32] = { 0, 0, 0, 0, 0, 0, 0, 5, 3, 2, 5, 0, 0, 0, 0, 0, 0, 0, 5, 0,
+    0, 3, 3, 0, 0, 0, 5, 0, 0, 0, 0, 0 };
+
+static int dsResultLen[32] = { 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 0, 1, 1,
+    1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0 };
+
+static int dsToggle = 0;
+
+static void (*volatile dsVsyncCb)(void);
+static volatile DslCB dsSyncCb;
+static volatile DslCB dsReadyCb;
+static volatile DslCB dsStartCb;
 
 void DS_init(void)
 {
     CD_init();
     CD_initvol();
-    D_80039E54 = D_80039E58 = NULL;
-    D_80039E50 = NULL;
+
+    dsSyncCb = dsReadyCb = NULL;
+    dsVsyncCb = NULL;
+
     DS_reset_members();
     DsReadMode(0);
-    CD_cbsync = func_80024F34;
-    CD_cbready = func_8002559C;
-    VSyncCallbacks(0, func_80024BDC);
+
+    CD_cbsync = DS_sync_dispatch;
+    CD_cbready = DS_ready_cb;
+    VSyncCallbacks(0, DS_vsync_handler);
+
     DsInitialized = 1;
-    D_8003267C.active = 1;
+    dsSystem.active = 1;
 }
 
 void DS_reset_members(void)
 {
-    u_char* p;
     int i;
 
-    D_8003267C.active = 0;
-    D_8003267C.com = 0;
-    p = D_8003267C.param;
-    for (i = 0; i < 4; i++) {
-        p[i] = 0;
+    dsSystem.active = 0;
+    dsSystem.command = 0;
+
+    for (i = 0; i < 4; ++i) {
+        dsSystem.param[i] = 0;
     }
-    D_8003267C.pparam = NULL;
-    p = D_8003267C.result;
-    for (i = 0; i < 8; i++) {
-        p[i] = 0;
+
+    dsSystem.paramPtr = NULL;
+
+    for (i = 0; i < 8; ++i) {
+        dsSystem.result[i] = 0;
     }
-    D_8003267C.status = 0;
-    D_8003267C.state = 0;
-    D_8003267C.sys[0] = 2;
-    D_8003267C.sys[1] = 14;
-    D_8003267C.sys[2] = 21;
-    D_8003267C.lastcom = 0;
-    D_8003267C.lastmode = 0;
-    DsIntToPos(0, &D_8003267C.lastpos);
-    D_8003267C.lastseek = 0;
-    D_8003267C.lastread = 0;
-    D_8003267C.stat[0] = 0;
-    D_8003267C.stat[1] = 0;
-    D_8003267C.stat[2] = 0;
-    D_8003267C.stat[3] = 0;
-    D_8003267C.u38 = 0;
-    D_8003267C.shell_open = 1;
-    D_8003267C.timer = 0;
-    D_8003267C.retry = 0;
-    D_8003267C.remain = 0;
-    D_8003267C.u4C = 0;
-    D_8003267C.u50 = 0;
-    D_8003267C.u51 = 0;
+
+    dsSystem.status = 0;
+    dsSystem.unk1C = 0;
+    dsSystem.systemStatus[0] = 2;
+    dsSystem.systemStatus[1] = 0xE;
+    dsSystem.unkA4 = 0x15;
+    dsSystem.lastCom = 0;
+    dsSystem.lastMode = 0;
+
+    DsIntToPos(0, &dsSystem.lastPos);
+
+    dsSystem.lastSeek = 0;
+    dsSystem.lastRead = 0;
+    dsSystem.activity.playing = 0;
+    dsSystem.activity.seeking = 0;
+    dsSystem.activity.reading = 0;
+    dsSystem.activity.motorOn = 0;
+    dsSystem.unkB4 = 0;
+    dsSystem.shellOpen = 1;
+    dsSystem.unkBC = 0;
+    dsSystem.unkC4 = 0;
+    dsSystem.timeout = 0;
+    dsSystem.unkC8 = 0;
+    dsSystem.unkCC = 0;
+    dsSystem.unkCD = 0;
 }
 
-void func_8002480C(void)
+void DS_close(void)
 {
-    D_8003267C.active = 0;
+    dsSystem.active = 0;
+
     CD_flush();
+
     CD_cbsync = NULL;
     CD_cbready = NULL;
+
     VSyncCallbacks(0, NULL);
 }
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_1", DS_cw);
+int DS_cw(u_char com, u_char* param)
+{
+    if (dsSystem.timeout > 0) {
+        return 0;
+    }
 
-void DS_vsync_callback(DslCB func) { D_80039E50 = func; }
+    if (dsSystem.active == 0) {
+        return 0;
+    }
 
-void DS_sync_callback(DslCB func) { D_80039E54 = func; }
+    if (dsSystem.systemStatus[0] != 1) {
+        return 0;
+    }
 
-void DS_ready_callback(DslCB func) { D_80039E58 = func; }
+    dsSystem.unk1C = 0x1F;
+    dsSystem.systemStatus[0] = 2;
+    dsSystem.systemStatus[1] = 0xB;
 
-void DS_start_callback(DslCB func) { D_80039E5C = func; }
+    return DS_send_command(com, param);
+}
 
-int DS_system_status(int i) { return D_8003267C.sys[i]; }
+void DS_vsync_callback(void (*func)(void)) { dsVsyncCb = func; }
 
-int DS_lastcom(void) { return D_8003267C.lastcom; }
+void DS_sync_callback(DslCB func) { dsSyncCb = func; }
 
-int DS_lastmode(void) { return D_8003267C.lastmode; }
+void DS_ready_callback(DslCB func) { dsReadyCb = func; }
 
-DslLOC* DS_lastpos(void) { return &D_8003267C.lastpos; }
+void DS_start_callback(DslCB func) { dsStartCb = func; }
 
-int DS_lastseek(void) { return D_8003267C.lastseek; }
+int DS_system_status(int i) { return dsSystem.systemStatus[i]; }
 
-int DS_lastread(void) { return D_8003267C.lastread; }
+u_char DS_lastcom(void) { return dsSystem.lastCom; }
 
-int DS_status(void) { return D_8003267C.status; }
+u_char DS_lastmode(void) { return dsSystem.lastMode; }
+
+DslLOC* DS_lastpos(void) { return &dsSystem.lastPos; }
+
+u_char DS_lastseek(void) { return dsSystem.lastSeek; }
+
+u_char DS_lastread(void) { return dsSystem.lastRead; }
+
+u_char DS_status(void) { return dsSystem.status; }
 
 int DS_sync(u_char* result) { return CD_sync(1, result); }
 
 int DS_ready(u_char* result) { return CD_ready(1, result); }
 
-int DS_shell_open(void) { return D_8003267C.shell_open; }
+int DS_shell_open(void) { return dsSystem.shellOpen; }
 
 int DS_cw_system(u_char com, u_char* param)
 {
-    if (D_8003267C.remain > 0) {
+    if (dsSystem.timeout > 0) {
         return 0;
     }
-    D_8003267C.state = 32;
-    return func_80024A04(com, param);
+
+    dsSystem.unk1C = 0x20;
+
+    return DS_send_command(com, param);
 }
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_1", func_80024A04);
-
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_1", func_80024BDC);
-
-int func_80024EAC(void)
+int DS_send_command(u_char com, u_char* param)
 {
     CD_flush();
-    D_8003267C.retry++;
-    D_8003267C.remain = D_800326D0[D_8003267C.com] ? D_800326D0[D_8003267C.com] * 60 : 30;
-    CD_cw(D_8003267C.com, D_8003267C.pparam, 0, 1);
+    dsSystem.command = com;
+
+    if (param != NULL) {
+        parcpy(dsSystem.param, param);
+        dsSystem.paramPtr = dsSystem.param;
+    } else {
+        dsSystem.paramPtr = NULL;
+    }
+
+    dsSystem.timeout =
+        dsTimeout[dsSystem.command] ? dsTimeout[dsSystem.command] * 60 : 30;
+    dsSystem.unkC4 = 0;
+
+    switch (dsSystem.command) {
+    case 9:
+        if (dsSystem.unkCC != 0 && dsSystem.unkCD == 9) {
+            dsSystem.command = 1;
+        }
+        break;
+
+    case 7:
+        if (dsSystem.activity.motorOn == 1) {
+            dsSystem.command = 1;
+        }
+        break;
+
+    case 8:
+        if (dsSystem.activity.motorOn != 1) {
+            dsSystem.command = 1;
+        }
+        break;
+    }
+
+    if (dsSystem.command == 1) {
+        dsSystem.paramPtr = NULL;
+        dsSystem.timeout =
+            dsTimeout[dsSystem.command] ? dsTimeout[dsSystem.command] * 60 : 30;
+    }
+
+    if (CD_cw(dsSystem.command, dsSystem.paramPtr, NULL, 1)) {
+        dsSystem.unkC4 = 0;
+        dsSystem.timeout = 0;
+
+        return 0;
+    }
+
+    dsSystem.lastCom = dsSystem.command;
+
+    if (dsSystem.command != 1) {
+        dsSystem.unkCD = dsSystem.command;
+        dsSystem.unkCC = 0;
+    }
+
+    return 1;
+}
+
+static inline int DsTimeout(void) { return dsSystem.timeout; }
+
+void DS_vsync_handler(void)
+{
+    if (dsSystem.timeout > 0) {
+        --dsSystem.timeout;
+
+        if (dsSystem.timeout == 0) {
+            DS_retry_command();
+
+            return;
+        }
+    }
+
+    if (dsSystem.unkBC > 0) {
+        --dsSystem.unkBC;
+    }
+
+    if (dsSystem.unkC8 > 0) {
+        --dsSystem.unkC8;
+    }
+
+    switch (dsSystem.systemStatus[0]) {
+    case 1:
+        break;
+
+    case 2:
+        if (dsSystem.systemStatus[1] == 0xB) {
+            break;
+        }
+
+        if (dsSystem.systemStatus[1] == 0xC) {
+
+            if (dsToggle != 0) {
+                u_char param[4];
+                u_char* p = param;
+
+                param[0] = 0;
+
+                if (DsTimeout() <= 0) {
+                    dsSystem.unk1C = 0x20;
+                    DS_send_command(0xE, p);
+                }
+
+                dsToggle = 0;
+            } else {
+
+                if (DsTimeout() <= 0) {
+                    dsSystem.unk1C = 0x20;
+                    DS_send_command(1, NULL);
+                }
+
+                dsToggle = 1;
+            }
+        } else if (dsSystem.systemStatus[1] == 0xD) {
+
+            dsToggle = 0;
+
+            if (DsTimeout() <= 0) {
+                dsSystem.unk1C = 0x20;
+                DS_send_command(1, NULL);
+            }
+
+        } else if (dsSystem.systemStatus[1] == 0xE) {
+
+            if (dsSystem.unkA4 == 0x15) {
+
+                if (DsTimeout() <= 0) {
+                    dsSystem.unk1C = 0x20;
+                    DS_send_command(1, NULL);
+                }
+
+            } else if (dsSystem.unkA4 == 0x16) {
+
+                ++dsSystem.unkB4;
+
+                if (DsTimeout() <= 0) {
+                    dsSystem.unk1C = 0x20;
+                    DS_send_command(1, NULL);
+                }
+
+            } else if (dsSystem.unkA4 == 0x17) {
+
+                if (DsTimeout() <= 0) {
+                    dsSystem.unk1C = 0x20;
+                    DS_send_command(0x13, NULL);
+                }
+
+            } else if (dsSystem.unkA4 == 0x18) {
+
+                if (DsTimeout() <= 0) {
+                    dsSystem.unk1C = 0x20;
+                    DS_send_command(1, NULL);
+                }
+            }
+        } else if (dsSystem.systemStatus[1] == 0xF) {
+
+            if (dsSystem.unkBC == 0) {
+                dsSystem.systemStatus[0] = 1;
+                dsSystem.systemStatus[1] = 0xB;
+            }
+
+        } else if (dsSystem.systemStatus[1] == 0x10) {
+
+            if (dsSystem.activity.playing != 0) {
+                dsSystem.systemStatus[0] = 1;
+                dsSystem.systemStatus[1] = 0xB;
+            } else if (DsTimeout() <= 0) {
+                dsSystem.unk1C = 0x20;
+                DS_send_command(1, NULL);
+            }
+
+        } else if (dsSystem.systemStatus[1] == 0x11) {
+
+            if (dsSystem.activity.reading != 0) {
+                dsSystem.systemStatus[0] = 1;
+                dsSystem.systemStatus[1] = 0xB;
+            } else if (DsTimeout() <= 0) {
+                dsSystem.unk1C = 0x20;
+                DS_send_command(1, NULL);
+            }
+        }
+        break;
+    }
+
+    if (dsVsyncCb != NULL && dsSystem.active != 0) {
+        dsVsyncCb();
+    }
+
+    if (((dsSystem.systemStatus[0] == 1 && dsSystem.activity.motorOn == 0)
+            || dsSystem.systemStatus[0] == 3)
+        && DsTimeout() <= 0) {
+
+        dsSystem.unk1C = 0x21;
+
+        DS_send_command(1, NULL);
+    }
+}
+
+int DS_retry_command(void)
+{
+    CD_flush();
+
+    ++dsSystem.unkC4;
+    dsSystem.timeout =
+        dsTimeout[dsSystem.command] ? dsTimeout[dsSystem.command] * 60 : 30;
+
+    CD_cw(dsSystem.command, dsSystem.paramPtr, NULL, 1);
+
     return 0;
 }
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_1", func_80024F34);
-
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_1", func_80025044);
-
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_1", func_80025228);
-
-void func_800254B0(u_char intr, u_char* result)
+void DS_sync_dispatch(u_char status, u_char* result)
 {
-    u_char mode;
-    u_char old;
+    u_char s = status;
 
-    if (intr == DslComplete && D_8003267C.com == DslSetmode) {
-        old = D_8003267C.lastmode;
-        mode = D_8003267C.param[0];
-        if ((old ^ mode) & DslModeSpeed) {
-            D_8003267C.sys[0] = intr;
-            D_8003267C.sys[1] = 15;
-            D_8003267C.timer = 3;
-        }
-        D_8003267C.lastmode = mode;
+    DS_parse_status(s, result);
+
+    dsSystem.timeout = dsSystem.unkC4 = 0;
+
+    if (s == 2 && dsSystem.command != 1
+        && (dsSystem.command != 9
+            || (dsSystem.activity.playing == 0 && dsSystem.activity.reading == 0))) {
+        dsSystem.unkCC = 1;
     }
-    if (intr == DslDiskError) {
-        if (D_8003267C.status & DslStatShellOpen) {
-            D_8003267C.sys[0] = 2;
-            D_8003267C.sys[1] = 12;
-            if (D_80039E54 && D_8003267C.active) {
-                D_80039E54(DslDiskError, result);
+
+    if (dsSystem.status & 0x10) {
+        status = 5;
+    }
+
+    switch (dsSystem.unk1C) {
+    case 0x1F:
+        DS_sync_user(status, result);
+        break;
+
+    case 0x20:
+        DS_sync_system(status, result);
+        break;
+
+    default:
+        DS_sync_cb(status, result);
+        break;
+    }
+
+    if (dsSystem.timeout == 0) {
+        dsSystem.unk1C = 0x21;
+    }
+}
+
+void DS_sync_user(u_char status, u_char* result)
+{
+    if (status == 2) {
+        u_char cmd = dsSystem.command;
+
+        if (cmd == 0xE) {
+
+            if ((dsSystem.lastMode ^ dsSystem.param[0]) & 0x80) {
+                dsSystem.systemStatus[1] = 0xF;
+                dsSystem.systemStatus[0] = 2;
+                dsSystem.unkBC = 3;
+            } else {
+                dsSystem.systemStatus[0] = 1;
+                dsSystem.systemStatus[1] = 0xB;
             }
+
+            dsSystem.lastMode = dsSystem.param[0];
+
+        } else if (cmd == 3) {
+
+            dsSystem.systemStatus[1] = 0x10;
+            dsSystem.systemStatus[0] = 2;
+            dsSystem.lastRead = cmd;
+            dsSystem.unkC8 = 0x4B0;
+
+        } else if (cmd == 6 || cmd == 0x1B) {
+
+            dsSystem.systemStatus[1] = 0x11;
+            dsSystem.systemStatus[0] = 2;
+            dsSystem.lastRead = cmd;
+            dsSystem.unkC8 = 0x4B0;
+
         } else {
-            D_8003267C.sys[0] = 1;
-            D_8003267C.sys[1] = 11;
+
+            switch (dsSystem.command) {
+            case 2:
+                dsSystem.lastPos = *(DslLOC*)dsSystem.param;
+                break;
+
+            case 0x15:
+            case 0x16:
+                dsSystem.lastSeek = dsSystem.command;
+                break;
+
+            case 3:
+            case 6:
+            case 0x1B:
+                dsSystem.lastRead = dsSystem.command;
+                break;
+            }
+
+            dsSystem.systemStatus[0] = 1;
+            dsSystem.systemStatus[1] = 0xB;
         }
+
+    } else if (dsSystem.status & 0x10) {
+        dsSystem.systemStatus[0] = 2;
+        dsSystem.systemStatus[1] = 0xC;
+    } else {
+        dsSystem.systemStatus[0] = 1;
+        dsSystem.systemStatus[1] = 0xB;
+    }
+
+    if (dsSyncCb != NULL && dsSystem.active != 0) {
+        dsSyncCb(status, result);
     }
 }
 
-void func_8002559C(u_char intr, u_char* result)
+void DS_sync_system(u_char status, u_char* result)
 {
-    func_80025630(intr, result);
-    if (D_8003267C.status & DslStatShellOpen) {
-        D_8003267C.sys[0] = 2;
-        D_8003267C.sys[1] = 12;
+    if (dsSystem.systemStatus[1] == 0xC) {
+        dsSystem.systemStatus[1] = 0xD;
     }
-    if (D_80039E58 && D_8003267C.active) {
-        D_80039E58(intr, result);
+
+    if (status == 2) {
+        if (dsSystem.systemStatus[1] == 0xD) {
+
+            if (!(dsSystem.status & 0x10)) {
+                dsSystem.systemStatus[1] = 0xE;
+                dsSystem.systemStatus[0] = 2;
+                dsSystem.unkA4 = 0x15;
+                ++dsSystem.shellOpen;
+            }
+
+        } else if (dsSystem.systemStatus[1] == 0xE) {
+
+            if (dsSystem.unkA4 == 0x15) {
+
+                if (!(dsSystem.status & 0x10)) {
+                    dsSystem.systemStatus[0] = 2;
+                    dsSystem.systemStatus[1] = 0xE;
+                    dsSystem.unkA4 = 0x16;
+                    dsSystem.unkB4 = 0;
+                }
+
+            } else if (dsSystem.unkA4 == 0x16) {
+                if (!(dsSystem.status & 2)) {
+
+                    if (dsSystem.unkB4 > 0x12C) {
+
+                        dsSystem.systemStatus[0] = 3;
+
+                        if (dsStartCb != NULL) {
+                            dsStartCb(5, result);
+                        }
+                    }
+
+                } else {
+                    dsSystem.systemStatus[0] = 2;
+                    dsSystem.systemStatus[1] = 0xE;
+                    dsSystem.unkA4 = 0x17;
+                }
+
+            } else if (dsSystem.unkA4 == 0x17) {
+
+                dsSystem.systemStatus[0] = 2;
+                dsSystem.systemStatus[1] = 0xE;
+                dsSystem.unkA4 = 0x18;
+
+            } else if (dsSystem.unkA4 == 0x18) {
+
+                if (dsSystem.status == 2) {
+                    dsSystem.systemStatus[0] = 1;
+                    dsSystem.systemStatus[1] = 0xB;
+                    dsSystem.unkA4 = 0;
+
+                    if (dsStartCb != NULL) {
+                        dsStartCb(2, result);
+                    }
+                }
+            }
+
+        } else if (dsSystem.systemStatus[1] == 0x10 || dsSystem.systemStatus[1] == 0x11) {
+            if (dsSystem.unkC8 == 0 && !(dsSystem.status & 2)) {
+                dsSystem.systemStatus[0] = 1;
+                dsSystem.systemStatus[1] = 0xB;
+
+                if (dsReadyCb != NULL && dsSystem.active != 0) {
+                    dsReadyCb(5, result);
+                }
+
+                if (dsSyncCb != NULL && dsSystem.active != 0) {
+                    dsSyncCb(5, result);
+                }
+            }
+        }
+    } else if (dsSystem.status & 0x10) {
+        dsSystem.systemStatus[0] = 2;
+        dsSystem.systemStatus[1] = 0xC;
+    } else if (dsSystem.systemStatus[1] == 0x10 || dsSystem.systemStatus[1] == 0x11) {
+        dsSystem.systemStatus[0] = 1;
+        dsSystem.systemStatus[1] = 0xB;
     }
 }
 
-void func_80025630(u_char intr, u_char* result)
+void DS_sync_cb(u_char status, u_char* result)
 {
-    int n;
-    u_char st;
-    if (intr != DslDiskError) {
-        n = D_80032750[D_8003267C.com] - 1;
-        if (n < 0) {
+    if (status == 2 && dsSystem.command == 0xE) {
+        if ((dsSystem.lastMode ^ dsSystem.param[0]) & 0x80) {
+            dsSystem.systemStatus[1] = 0xF;
+            dsSystem.systemStatus[0] = status;
+            dsSystem.unkBC = 3;
+        }
+
+        dsSystem.lastMode = dsSystem.param[0];
+    }
+
+    if (status != 5) {
+        return;
+    }
+
+    if (dsSystem.status & 0x10) {
+        dsSystem.systemStatus[0] = 2;
+        dsSystem.systemStatus[1] = 0xC;
+
+        if (dsSyncCb != NULL && dsSystem.active != 0) {
+            dsSyncCb(5, result);
+        }
+    } else {
+        dsSystem.systemStatus[0] = 1;
+        dsSystem.systemStatus[1] = 0xB;
+    }
+}
+
+void DS_ready_cb(u_char status, u_char* result)
+{
+    DS_parse_status(status, result);
+
+    if (dsSystem.status & 0x10) {
+        dsSystem.systemStatus[0] = 2;
+        dsSystem.systemStatus[1] = 0xC;
+    }
+
+    if (dsReadyCb != NULL && dsSystem.active != 0) {
+        dsReadyCb(status, result);
+    }
+}
+
+void DS_parse_status(u_char status, u_char* result)
+{
+    int idx;
+    u_char flags;
+
+    if (status != 5) {
+        idx = dsResultLen[dsSystem.command] - 1;
+
+        if (idx < 0) {
             return;
         }
     } else {
-        n = 0;
+        idx = 0;
     }
-    st = result[n];
-    D_8003267C.stat[0] = st >> 7;
-    D_8003267C.stat[1] = (st >> 6) & 1;
-    D_8003267C.stat[2] = (st >> 5) & 1;
-    D_8003267C.stat[3] = (st >> 1) & 1;
-    D_8003267C.status = st;
-    rescpy(D_8003267C.result, result);
+
+    flags = result[idx];
+    dsSystem.activity.playing = flags >> 7;
+    dsSystem.activity.seeking = (flags >> 6) & 1;
+    dsSystem.activity.reading = (flags >> 5) & 1;
+    dsSystem.activity.motorOn = (flags >> 1) & 1;
+    dsSystem.status = flags;
+
+    rescpy(dsSystem.result, result);
 }
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSSYS_1", DS_stop);
+void DS_stop(void)
+{
+    int cmd;
 
-void DS_restart(void) { D_8003267C.active = 1; }
+    dsSystem.active = 0;
 
-int DS_system_active(void) { return D_8003267C.active; }
+    CD_flush();
+
+    dsSystem.unkC4 = 0;
+    dsSystem.timeout = 0;
+
+    if (dsSystem.systemStatus[0] != 2) {
+        return;
+    }
+
+    cmd = dsSystem.systemStatus[1];
+
+    if (cmd == 0xB || cmd == 0x11 || cmd == 0x10) {
+        dsSystem.systemStatus[0] = 1;
+        dsSystem.systemStatus[1] = 0xB;
+    }
+}
+
+void DS_restart(void) { dsSystem.active = 1; }
+
+int DS_system_active(void) { return dsSystem.active; }
 
 void parcpy(u_char* dst, u_char* src)
 {
-    int i;
-    if (src) {
-        if (dst) {
-            for (i = 0; i < 4; i++) {
+    if (src != NULL) {
+        if (dst != NULL) {
+            int i;
+
+            for (i = 0; i < 4; ++i) {
                 *dst++ = *src++;
             }
         }
-    } else if (dst) {
+    } else if (dst != NULL) {
         *dst = 0;
     }
 }
 
 void rescpy(u_char* dst, u_char* src)
 {
-    int i;
-    if (src) {
-        if (dst) {
-            for (i = 0; i < 8; i++) {
+    if (src != NULL) {
+        if (dst != NULL) {
+            int i;
+
+            for (i = 0; i < 8; ++i) {
                 *dst++ = *src++;
             }
         }
-    } else if (dst) {
+    } else if (dst != NULL) {
         *dst = 0;
     }
 }
@@ -277,13 +737,13 @@ void rescpy(u_char* dst, u_char* src)
 void tipDsSystem(void)
 {
     printf("*** STATUS of DS system ***\n");
-    printf("\tcommand status: %d %d %d\n", D_8003267C.sys[0], D_8003267C.sys[1],
-        D_8003267C.sys[2]);
-    printf("\tlast command: %02x %02x%02x%02x%02x\n", D_8003267C.com, D_8003267C.param[0],
-        D_8003267C.param[1], D_8003267C.param[2], D_8003267C.param[3]);
-    printf("\tcommand execution(remain): %d\n", D_8003267C.remain);
-    printf("\tsystem timer: %d\n", D_8003267C.timer);
-    printf("\tcallbacks vsync: %08x sync: %08x ready: %08x\n", D_80039E50, D_80039E54,
-        D_80039E58);
+    printf("\tcommand status: %d %d %d\n", dsSystem.systemStatus[0],
+        dsSystem.systemStatus[1], dsSystem.unkA4);
+    printf("\tlast command: %02x %02x%02x%02x%02x\n", dsSystem.command, dsSystem.param[0],
+        dsSystem.param[1], dsSystem.param[2], dsSystem.param[3]);
+    printf("\tcommand execution(remain): %d\n", dsSystem.timeout);
+    printf("\tsystem timer: %d\n", dsSystem.unkBC);
+    printf("\tcallbacks vsync: %08x sync: %08x ready: %08x\n", (u_int)dsVsyncCb,
+        (u_int)dsSyncCb, (u_int)dsReadyCb);
     printf("\tready system: %s\n", ER_active() ? "active" : "none");
 }

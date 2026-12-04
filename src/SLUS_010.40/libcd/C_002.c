@@ -1,4 +1,5 @@
 #include "libcdInternal.h"
+#include "libcdRegs.h"
 
 void StClearRing(void)
 {

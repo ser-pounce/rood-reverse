@@ -1,4 +1,5 @@
 #include "libcdInternal.h"
+#include "libcdRegs.h"
 
 void StSetStream(
     u_long mode, u_long start_frame, u_long end_frame, void (*func1)(), void (*func2)())

@@ -1,140 +1,200 @@
-#include "common.h"
-#include <libds.h>
+#include "src/SLUS_010.40/libds/libdsInternal.h"
+#include <libetc.h>
+
+#define VSYNC_TIMEOUT 0x4B0
 
 typedef struct {
-    int sectsize;
-    u_long* addr;
-    int nsector;
+    int sectorWords;
+    u_long* buf;
+    int remaining;
     int mode;
     u_char* result;
-    DslCB oldcb;
-    int starttime;
-    int lasttime;
-    int state;
-} DsReadCtx;
+    void* oldDataCallback;
+    int startTime;
+    int lastTime;
+    int reading;
+} DsReadState;
 
-extern DsReadCtx D_800327D4;
-extern DslCB D_800327F8;
+static DsReadState dsRead = { 0 };
+static DslCB dsReadCallback = NULL;
+static UNUSED int _0[2] = { 0, 0 };
 
-void func_80025DB8(u_char intr, u_char* result, u_long* buf);
-void func_80025F30(u_char intr, u_char* result);
-void func_800260A8(int abort);
-void func_80025D84(u_char intr, u_char* result);
-extern int ER_active(void);
-extern void ER_clear(void);
-extern int VSync(int);
-extern void DS_stop(void);
-extern void DS_CQ_flush(void);
-extern void DS_restart(void);
-extern int DS_cw_system(int, int);
+static void readStartCallback(u_char status, u_char* result);
+static void readReadyCallback(u_char status, u_char* result, u_long* unused);
+static void readDataCallback(void);
+static void readEnd(int abort);
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libds/DSREAD", DsRead);
-
-void func_80025D84(u_char intr, u_char* result)
+int DsRead(DslLOC* pos, int sectors, u_long* buf, int mode)
 {
-    if (intr == DslComplete) {
-        DsStartReadySystem((DslRCB)func_80025DB8, -1);
+    DslLOC loc;
+    int id;
+
+    if (dsRead.reading == 1) {
+        return 0;
+    }
+
+    if (ER_active() != 0) {
+        return 0;
+    }
+
+    dsRead.sectorWords = 0x200;
+    dsRead.buf = buf;
+    dsRead.remaining = sectors;
+
+    if (pos == NULL) {
+        loc = *DsLastPos(NULL);
+    } else {
+        loc = *pos;
+    }
+
+    mode |= DslModeSize1;
+
+    id = DsPacket(mode, &loc, DslReadN, readStartCallback, -1);
+
+    if (id == 0) {
+        return 0;
+    }
+
+    dsRead.startTime = VSync(-1);
+
+    if (dsRead.mode & 1) {
+        dsRead.oldDataCallback = DsDataCallback(readDataCallback);
+    }
+
+    dsRead.reading = 1;
+
+    return id;
+}
+
+static void readStartCallback(u_char status, u_char* result)
+{
+    if (status == DslComplete) {
+        DsStartReadySystem(readReadyCallback, -1);
     }
 }
 
-void func_80025DB8(u_char intr, u_char* result, u_long* buf)
+static void readReadyCallback(u_char status, u_char* result, u_long* unused)
 {
-    D_800327D4.lasttime = VSync(-1);
-    if (D_800327D4.mode & 1) {
-        if (D_800327D4.nsector > 0) {
-            DsGetSector2(D_800327D4.addr, D_800327D4.sectsize);
-            D_800327D4.result = result;
+    dsRead.lastTime = VSync(-1);
+
+    if (dsRead.mode & 1) {
+        if (dsRead.remaining > 0) {
+            DsGetSector2(dsRead.buf, dsRead.sectorWords);
+            dsRead.result = result;
             return;
         }
-        func_800260A8(1);
-        if (D_800327F8 != NULL) {
-            if (D_800327D4.nsector < 0) {
-                intr = DslDiskError;
-            }
-            D_800327F8(intr, result);
+
+        readEnd(1);
+
+        if (dsReadCallback == NULL) {
+            return;
         }
+
+        if (dsRead.remaining < 0) {
+            status = DslDiskError;
+        }
+
+        dsReadCallback(status, result);
     } else {
-        if (D_800327D4.nsector > 0) {
-            DsGetSector(D_800327D4.addr, D_800327D4.sectsize);
-            D_800327D4.addr += D_800327D4.sectsize;
-            D_800327D4.nsector--;
+        if (dsRead.remaining > 0) {
+            DsGetSector(dsRead.buf, dsRead.sectorWords);
+            dsRead.buf += dsRead.sectorWords;
+            dsRead.remaining--;
         }
-        if (VSync(-1) > D_800327D4.starttime + 1200) {
-            D_800327D4.nsector = -1;
+
+        if (VSync(-1) > dsRead.startTime + VSYNC_TIMEOUT) {
+            dsRead.remaining = -1;
         }
-        if (D_800327D4.nsector == 0 || VSync(-1) > D_800327D4.starttime + 1200) {
-            func_800260A8(1);
-            if (D_800327F8 != NULL) {
-                intr = DslComplete;
-                if (D_800327D4.nsector < 0) {
-                    intr = DslDiskError;
-                }
-                D_800327F8(intr, result);
-            }
+
+        if (dsRead.remaining != 0 && VSync(-1) <= dsRead.startTime + VSYNC_TIMEOUT) {
+            return;
         }
+
+        readEnd(1);
+
+        if (dsReadCallback == NULL) {
+            return;
+        }
+
+        status = DslComplete;
+
+        if (dsRead.remaining < 0) {
+            status = DslDiskError;
+        }
+
+        dsReadCallback(status, result);
     }
 }
 
-void func_80025F30(u_char intr, u_char* result)
+static void readDataCallback(void)
 {
-    D_800327D4.addr += D_800327D4.sectsize;
-    D_800327D4.nsector--;
-    if (VSync(-1) > D_800327D4.starttime + 1200) {
-        D_800327D4.nsector = -1;
+    dsRead.buf += dsRead.sectorWords;
+    dsRead.remaining--;
+
+    if (VSync(-1) > dsRead.startTime + VSYNC_TIMEOUT) {
+        dsRead.remaining = -1;
     }
-    if (D_800327D4.nsector == 0 || VSync(-1) > D_800327D4.starttime + 1200) {
-        func_800260A8(1);
-        if (D_800327F8 != NULL) {
-            D_800327F8(
-                D_800327D4.nsector < 0 ? DslDiskError : DslComplete, D_800327D4.result);
-        }
+
+    if (dsRead.remaining != 0 && VSync(-1) <= dsRead.startTime + VSYNC_TIMEOUT) {
+        return;
+    }
+
+    readEnd(1);
+
+    if (dsReadCallback != NULL) {
+        dsReadCallback(dsRead.remaining < 0 ? DslDiskError : DslComplete, dsRead.result);
     }
 }
 
 int DsReadSync(u_char* result)
 {
-    int ret;
-    if (VSync(-1) > D_800327D4.starttime + 1200) {
-        ret = -1;
-        func_800260A8(1);
+    int ret = -1;
+
+    if (VSync(-1) > dsRead.startTime + VSYNC_TIMEOUT) {
+        readEnd(1);
     } else {
-        ret = D_800327D4.nsector;
+        ret = dsRead.remaining;
     }
+
     DsReady(result);
+
     return ret;
 }
 
 DslCB DsReadCallback(DslCB func)
 {
-    DslCB old = D_800327F8;
-    D_800327F8 = func;
+    DslCB old = dsReadCallback;
+    dsReadCallback = func;
+
     return old;
 }
 
-void DsReadBreak(void) { func_800260A8(0); }
+void DsReadBreak(void) { readEnd(0); }
 
-void func_800260A8(int abort)
+static void readEnd(int abort)
 {
-    if (D_800327D4.state == 1) {
+    if (dsRead.reading == 1) {
         if (abort) {
             DS_stop();
             DS_CQ_flush();
             ER_clear();
             DS_restart();
-            DS_cw_system(9, 0);
+            DS_cw_system(DslPause, NULL);
         } else {
             DsFlush();
         }
-        if (D_800327D4.mode & 1) {
-            DsDataCallback(D_800327D4.oldcb);
+
+        if (dsRead.mode & 1) {
+            DsDataCallback(dsRead.oldDataCallback);
         }
     }
-    D_800327D4.state = 0;
+
+    dsRead.reading = 0;
 }
 
-void DsReadMode(u_int mode)
+void DsReadMode(int mode)
 {
-    if (mode < 2) {
-        D_800327D4.mode = mode;
+    if ((u_int)mode < 2) {
+        dsRead.mode = mode;
     }
 }

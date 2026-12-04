@@ -1,10 +1,8 @@
 #include "PADMAIN.h"
 #include "WAITRC2.h"
 #include "pad.h"
-#include <libapi.h>
+#include "src/SLUS_010.40/libapi/libapiInternal.h"
 
-int ChangeClearRCnt(int, int);
-int SysDeqIntRP(int, void*);
 int _padInitSioMode(padPort*);
 void func_8002C438(padPort*);
 

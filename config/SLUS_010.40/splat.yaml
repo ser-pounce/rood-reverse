@@ -236,6 +236,7 @@ segments:
       - [0x2A660, .bss, libds/DSCB]
       - [0x2A670, .bss, libapi/FIRST]
       - [0x2A6A0, bss]
+      - [0x30420, .bss, libpad/PADCMD]
       - [0x30430, .bss, libpad/PADPORTD]
       - [0x306A0, .bss, libpad/WAITRC2]
       - [0x306A8, .bss, libapi/PAD]

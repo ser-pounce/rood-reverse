@@ -26,7 +26,7 @@ typedef struct padPort {
     int (*unk18)(struct padPort*);
     char unk1C[0x4];
     u_char* unk20;
-    char unk24[0x4];
+    u_char unk24[4];
     u_char* unk28;
     u_char* unk2C;
     u_char* unk30;
@@ -54,7 +54,7 @@ typedef struct padPort {
     char unk54[3];
     u_char unk57[6];
     u_char unk5D[6];
-    char unk63[0x80];
+    u_char unk63[0x80];
     u_char idCount;
     u_char curExOffs;
     char unkE5;
@@ -62,7 +62,9 @@ typedef struct padPort {
     u_char curId;
     u_char actCount;
     u_char combCount;
-    char unkEB[5];
+    u_char unkEB;
+    u_short unkEC;
+    u_short unkEE;
 } padPort;
 
 typedef struct {
@@ -110,6 +112,9 @@ void _padSendAtLoadInfo(padPort* port);
 int _padRecvAtLoadInfo(padPort* port);
 void _padCmdParaMode(padPort* port, int mode);
 void _padSetAct(padPort* port, u_char* data, int len);
+void _padSetCmd(padPort* port, int cmd, u_char* data, int size);
+int _padGetActSize(padPort* port);
+int _padLoadActInfo(padPort* port, u_char* buf);
 int _padSetActAlign(padPort* port, u_char* data);
 int _padSetMainMode(padPort* port, u_char offs, u_char lock);
 

@@ -68,7 +68,9 @@ segments:
       - [0xFB64, c, libspu/S_CRWA]
       - [0xFD04, c, libspu/S_SRMD]
       - [0xFD34, c, libspu/S_GRMT]
-      - [0xFD44, c, libsn/SNMAIN]
+      - [0xFD44, hasm, libsn/SNENTRY]
+      - [0xFDEC, c, libsn/SNMAIN]
+      - [0xFE5C, hasm, libsn/SNDTORS]
       - [0xFEC4, c, libetc/VSYNC]
       - [0x100D4, c, libetc/INTR]
       - [0x10794, c, libetc/INTR_VB]
@@ -248,23 +250,25 @@ segments:
     subsegments:
       - [0x30A10, rodata, 31724]
       - [0x31418, rodata, 32154]
-      - [0x31724, asm]
+      - [0x31724, hasm]
+      - [0x31B7C, c]
+      - [0x31C0C, hasm]
       - [0x31D08, hasm, libgte/MTX_005] # |
       - [0x31D34, c, libgte/REG13]      # |
-      - [0x31D40, c, libgte/REG12]      # |
+      - [0x31D40, hasm, libgte/REG12]   # |
       - [0x31D58, c, libgte/REG11]      # |
-      - [0x31D78, c, libgte/MTX_12]     # |
-      - [0x31D98, c, libgte/MTX_09]     # |
+      - [0x31D78, hasm, libgte/MTX_12]  # |
+      - [0x31D98, hasm, libgte/MTX_09]  # |
       - [0x31DC8, hasm, libgte/MTX_004] # |
       - [0x31F24, hasm, libgte/MTX_06]  # |- Presumably compiled as raw ASM 
       - [0x31F7C, hasm, libgte/MTX_05]  # |
-      - [0x31FC8, c, libgte/SMP_05]     # |
+      - [0x31FC8, hasm, libgte/SMP_05]  # |
       - [0x31FEC, hasm, libgte/SMP_04]  # |
       - [0x32014, hasm, libgte/SMP_02]  # |
       - [0x32040, hasm, libgte/CMB_02]  # |
       - [0x320BC, hasm, libgte/MTX_07]  # |
       - [0x320DC, hasm, libgte/CMB_00]  # |
-      - [0x32154, asm]
+      - [0x32154, hasm]
   - start: 0x32568
     type: code
     vram: 0x80041D68

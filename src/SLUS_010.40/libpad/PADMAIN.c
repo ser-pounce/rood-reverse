@@ -1,7 +1,6 @@
 #include "libpadInternal.h"
 #include "src/SLUS_010.40/libapi/libapiInternal.h"
 
-extern int _padSioState;
 extern volatile padIntr* _padVsyncParam;
 extern volatile padSio* D_80033600;
 extern int D_8003FC00[];

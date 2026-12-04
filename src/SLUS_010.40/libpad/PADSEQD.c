@@ -134,7 +134,7 @@ static void dirRecvAuto(padPort* port)
     }
 }
 
-void _dirFailAuto(padPort* port)
+void _dirFailAuto(padPort* port, int result)
 {
     port->unk4C++;
 

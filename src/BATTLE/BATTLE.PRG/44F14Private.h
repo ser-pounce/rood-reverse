@@ -11,6 +11,9 @@ VS_HIDDEN(func_800AD714);
 void func_800AE47C(D_800F4538_t*);
 VS_HIDDEN(func_800AE47C);
 
+void func_800AE828(int, D_800F4538_t*, int);
+VS_HIDDEN(func_800AE828);
+
 void func_800AE4FC(D_800F4538_t*, int);
 VS_HIDDEN(func_800AE4FC);
 

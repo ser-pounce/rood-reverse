@@ -6,6 +6,7 @@
 #include "38C1C.h"
 #include "3A1A0.h"
 #include "44F14Private.h"
+#include "6E4CCPrivate.h"
 #include "battleUnk.h"
 #include "entity.h"
 #include "src/SLUS_010.40/32154.h"
@@ -32,6 +33,8 @@ void func_800AA984(int, short, int);
 void func_800AAA88(int arg0, SVECTOR* arg1, int arg2);
 void func_800AA290(int, vs_TilePosition*, int, int);
 void func_800AA490(int, vs_TilePosition*, int, int);
+void func_800E6764(int);
+void func_800E6EB0(int);
 
 extern func_800AAE9C_t D_800E916C[][8];
 extern short D_800F4B00;
@@ -40,6 +43,11 @@ extern u_char D_800F2450[];
 extern func_800AAE9C_t D_800E909C[][28];
 extern short D_800E8F30[];
 extern u_char D_800E8F2C;
+extern u_char D_800E92E8[];
+extern u_char D_800E92F0[];
+extern u_char D_800E92F8[];
+extern u_char D_800E9300[];
+extern MpdTile* D_800F49F0;
 
 static inline DR_MOVE* vs_battlePacketBegin(void) { return VS_SCRATCH->nextPrim; }
 static inline void vs_battlePacketEnd(DR_MOVE* p) { VS_SCRATCH->nextPrim = p + 1; }
@@ -2257,7 +2265,337 @@ void processActorMove(int arg0, D_800F4538_t* arg1)
     }
 }
 
-INCLUDE_ASM("build/src/BATTLE/BATTLE.PRG/nonmatchings/40564", func_800AC690);
+static inline int getJumpAnimationIndex(D_800F4538_t* actor)
+{
+    if (actor->unk0.unk9_0) {
+        return 3;
+    }
+
+    if (actor->unk0.unkA_6) {
+        return 4;
+    }
+
+    if (actor->unk0.unkA_5) {
+        return 5;
+    }
+
+    if (actor->unk5AC_3) {
+        return 6;
+    }
+
+    return actor->unk5B0_0 & 3;
+}
+
+void func_800AC690(int actorId, D_800F4538_t* actor)
+{
+    SVECTOR* position;
+    int jumpIndex = getJumpAnimationIndex(actor);
+    int state = actor->unk0.unkA_0;
+
+    switch (state) {
+    case 2:
+        if (actor->unk0.unk11 > 0) {
+
+            actor->unk0.unk11 -= vs_gametime_vblanksPerFrame / 2;
+
+            if (actor->unk0.unk11 < 2) {
+                vs_battle_setActorAnimation(actorId, D_800E92E8[jumpIndex], 0, 8);
+                actor->unk0.unk11 = 0;
+            }
+
+            break;
+        }
+
+        if (actor->unk181A == 0) {
+            actor->unk0.unk34.vy = -30;
+        }
+
+        actor->unk5B7 = 0;
+        actor->unk0.unkA_0 = 3;
+
+        if (actor->unk0.unkC_0) {
+            func_8008C49C(actor->unk0.unkC_0 - 2, -1);
+            actor->unk0.unkC_0 = 0;
+        }
+
+        break;
+
+    case 3: {
+        int limit;
+        int y;
+        int top;
+
+        if (actor->unk0.unk11 > 0) {
+
+            actor->unk0.unk11 -= vs_gametime_vblanksPerFrame / 2;
+
+            if (actor->unk0.unk11 > 0) {
+                break;
+            }
+
+            vs_battle_setActorAnimation(actor->unk0.unkF, 0x2F, 0, 8);
+
+            actor->unk0.unk11 = 0;
+        }
+
+        if (actor->unk0.unkA_6) {
+            y = vs_gametime_vblanksPerFrame / 2;
+            actor->unk5B7 += y;
+            limit = 7;
+            y = actor->unk5B7 >> 1;
+            actor->unk5B7 -= y * 2;
+        } else {
+            limit = 9;
+            y = (vs_gametime_vblanksPerFrame / 2) * state;
+        }
+
+        actor->unk0.unk34.vy += y;
+
+        if (actor->unk0.unk34.vy < 0) {
+            int floor = func_8008DD0C(actor->unk0.position.vx, actor->unk0.position.vz);
+            int ground;
+
+            y = 1;
+            floor <<= 17;
+            floor >>= 17;
+
+            if (actorId != 0) {
+                y = 3;
+                D_800F4B00 = actor->menuCameraHeightOffset + 0x40;
+            }
+
+            ground = func_800A9378(actor->unk0.position.vx, actor->unk0.position.vy,
+                actor->unk0.position.vz, y);
+
+            if (ground != 0 && floor < ground) {
+                floor = ground;
+            }
+
+            top = actor->unk0.position.vy + actor->unk0.unk34.vy - 0xC0;
+
+            if (top < floor) {
+
+                actor->unk0.unk34.vy = -actor->unk0.unk34.vy;
+
+                if (actorId != 0) {
+                    actor->unk0.unk34.vx = 0;
+                    actor->unk0.unk34.vz = 0;
+                    actor->unk181A = 0;
+
+                    func_800E4C28(actor->unk5EC.tile.x, actor->unk5EC.tile.z);
+                }
+            }
+        }
+
+        y = actor->unk0.unk34.vy;
+
+        if (y <= limit) {
+            if (y >= -limit) {
+                vs_battle_setActorAnimation(actorId, D_800E92F0[jumpIndex], 0, 16);
+            }
+        } else {
+            vs_battle_setActorAnimation(actorId, D_800E92F8[jumpIndex], 0, 8);
+        }
+
+        switch (actor->unk181A) {
+        case 0:
+            if (actor->unk0.unk34.vy < 0) {
+                goto airborne;
+            }
+
+            break;
+
+        case 1:
+        stopAtTarget: {
+            short speedX = actor->unk0.unk34.vx;
+            short speedZ;
+
+            if (speedX != 0) {
+                int nextX = actor->unk0.position.vx + speedX;
+                int hit;
+
+                if (speedX > 0) {
+                    hit = actor->unk1814 < nextX;
+                } else {
+                    hit = nextX < actor->unk1814;
+                }
+
+                if (hit) {
+                    actor->unk0.unk34.vx = 0;
+                }
+            }
+
+            speedZ = actor->unk0.unk34.vz;
+
+            if (speedZ != 0) {
+                int nextZ = actor->unk0.position.vz + speedZ;
+                int hit;
+
+                if (speedZ > 0) {
+                    hit = actor->unk1818 < nextZ;
+                } else {
+                    hit = nextZ < actor->unk1818;
+                }
+
+                if (hit) {
+                    actor->unk0.unk34.vz = 0;
+                }
+            }
+
+            break;
+        }
+
+        case 2:
+            --actor->unk1816;
+
+            if (actor->unk0.unk34.vy < 0) {
+                goto airborne;
+            }
+
+            y = func_800A9378(actor->unk0.position.vx + actor->unk0.unk34.vx,
+                actor->unk0.position.vy + actor->unk0.unk34.vy,
+                actor->unk0.position.vz + actor->unk0.unk34.vz, 2);
+
+            if (D_800F49F4 != 0 && D_800F49F4 != actor->unk5EC.tile.surface) {
+
+                actor->unk6E4 = D_800F49F4;
+                actor->unk0.currentTile.x = actor->unk0.position.vx / 128;
+                actor->unk0.currentTile.z = actor->unk0.position.vz / 128;
+                actor->unk0.currentTile.surface = 0;
+
+                func_8008C49C(D_800F49F4 - 2, actorId);
+                func_8008C49C(D_800F49F4 - 2, -1);
+
+                D_800F49F4 = 0;
+
+                func_800E6764(actorId);
+                goto land;
+            }
+
+            if (actor->unk1816 > 0) {
+                goto airborne;
+            }
+
+            goto stopAtTarget;
+
+        default:
+            break;
+        }
+
+        position = &actor->unk0.position;
+
+        y = func_800A6EE8(position, actor->unk0.unk34.vx, actor->unk0.unk34.vz, 1);
+
+        if (y == 3000 && D_800E9278[D_800F49F0->unk0_0] == 20
+            && actor->unk0.position.vy <= 0
+            && actor->unk0.position.vy + actor->unk0.unk34.vy >= 0) {
+            func_8006F450(position);
+        }
+
+        top = actor->unk0.position.vy + actor->unk0.unk34.vy;
+
+        if (top >= y) {
+
+            if (D_800F49F4 != 0 && y - top < -0x80) {
+                actor->unk0.unk34.vx = 0;
+                actor->unk0.unk34.vz = 0;
+            } else {
+                int drop;
+
+            land:
+                if (D_800F49F8 != 0 && D_800F45E0[D_800F49F8]->unk0.unk1A != 0) {
+                    actor->unk0.position.vy =
+                        D_800F45E0[D_800F49F8]->unk0.position.vy - 0x80;
+                    break;
+                }
+
+#ifdef NON_MATCHING
+                actor->unk6EE = 0;
+                actor->unk6EF = 0;
+#else
+                *(short*)&actor->unk6EE = 0;
+#endif
+                actor->unk0.unkC_0 = D_800F49F4;
+                actor->unk0.currentTile.surface = D_800F49F4;
+                actor->unk5AC_28 = D_800F49F8;
+                actor->unk0.unk34.vy = y - actor->unk0.position.vy;
+                actor->unk0.unkA_0 = 4;
+
+                func_800AA698(actorId, &actor->unk0.unk34, 0);
+
+                drop = actor->unk0.position.vy - actor->unk0.lastPosition.vy;
+                drop /= 64;
+                actor->unk0.unk11 = 0;
+
+                if (y < 3000
+                    && (actor->unk0.unkF != 0 || !actor->unk0.unk9_0
+                        || actor->unk0.unk9_0 >= 6)) {
+
+                    if (drop >= 4) {
+
+                        func_800AE828(actorId, actor, 0x42);
+
+                        if (drop >= 6 && actorId == 0) {
+                            actor->unk0.unk11 = 8;
+                        }
+                    } else {
+                        func_800AE828(actorId, actor, 0x41);
+                    }
+                }
+
+                actor->unk181A = 0;
+                actor->unk5AC_26 = 0;
+
+                vs_battle_setActorAnimation(actorId, D_800E9300[jumpIndex], 0, 8);
+
+                break;
+            }
+        }
+
+    airborne:
+        func_800AA698(actorId, &actor->unk0.unk34, 0);
+        break;
+    }
+
+    case 4:
+        if (actor->unk0.unkA_5) {
+            actor->unk0.unkA_5 = 0;
+            actor->unk0.unkA_6 = 0;
+        }
+
+        func_800ACF54(actor);
+
+        actor->unk0.unk11 -= vs_gametime_vblanksPerFrame / 2;
+
+        if (actor->unk0.unk11 < 0) {
+            actor->unk0.unk11 = 0;
+        }
+
+        if (actor->unk0.unk11 != 0) {
+            break;
+        }
+
+        actor->unk6EC = 0;
+
+        if (actor->unk0.unkF != 0) {
+
+            if (!actor->unk0.unkA_6 && actor->unk5CC != 0) {
+                break;
+            }
+
+            if (jumpIndex != 3) {
+                vs_battle_setActorAnimation(actorId, 1, 0, 8);
+            }
+
+            func_800E4C28(actor->unk0.currentTile.x, actor->unk0.currentTile.z);
+            func_800E6EB0(actor->unk0.unkF);
+        }
+
+        actor->unk1846 = 0;
+        actor->unk0.unkA_0 = 0;
+        break;
+    }
+}
 
 void func_800ACF54(D_800F4538_t* arg0)
 {

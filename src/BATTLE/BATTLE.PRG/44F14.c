@@ -33,7 +33,6 @@ typedef struct {
 
 void func_800AE46C(u_char*);
 void func_800AE474(u_char*);
-void func_800AE828(int, D_800F4538_t*, int);
 void func_800AF844(SVECTOR*, SVECTOR*, int);
 void func_800AFDE8(int, SVECTOR*, int);
 int func_800B101C(D_800F45E0_t*);

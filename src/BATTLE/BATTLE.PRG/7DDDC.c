@@ -583,6 +583,7 @@ void func_800E7454(Actor* actor)
     int slot;
     int i;
 
+    // Potential bug in the original, needs investigating.
     // In the original, the actor is read from $s0 and the argument is not used.
     // func_8008A3A0 calls this with its loop counter (2) in $s0, not D_800F192C.
     if (D_800F58B8 == NULL) {

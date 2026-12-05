@@ -22,7 +22,7 @@ typedef struct {
     short unk22;
     SVECTOR unk24;
     char unk2C;
-    char unk2D;
+    u_char unk2D;
     char unk2E;
     char unk2F;
     signed char unk30;
@@ -36,7 +36,8 @@ typedef struct {
     D_800EB9B8_unk990 unk990[24];
     char unkB70[0x3800];
     int unk4370[81];
-    short unk44B4[0x302];
+    short unk44B4[720];
+    char text[100];
     u_char unk4AB8[0x64];
 } D_800EB9B8_t;
 
@@ -52,3 +53,4 @@ void func_800C2B0C(SVECTOR* position, u_int row);
 int func_800C4734(void);
 void func_800C0D78(void);
 void func_800C2E24(SVECTOR*, MATRIX*, int);
+int func_800C1D84(void);

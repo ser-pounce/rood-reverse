@@ -363,6 +363,7 @@ extern u_char spellClassCounts[];
 extern u_char* spellIds[];
 extern char D_800EBD68[];
 extern u_short D_800EBDDC[];
+extern u_char D_800EABAA;
 extern u_int randState;
 extern char D_800EBF58[][12];
 extern char* D_800EC258;
@@ -849,7 +850,369 @@ char* getStatusString(uint arg0)
     return (char*)&vs_battle_statusStrings[VS_statusStrings_OFFSET_empty];
 }
 
-INCLUDE_ASM("build/src/BATTLE/BATTLE.PRG/nonmatchings/5BF94", func_800C58F8);
+int func_800C58F8(u_char* selection)
+{
+    D_800F19CC_t5* entry;
+    D_800EB9B8_unk990* item;
+    int i;
+    int limb;
+    int kind;
+
+    if (selection == NULL) {
+        D_800EABAA = 0;
+
+        return 0;
+    }
+
+    if (D_800EABAA == 0) {
+
+        D_800EB9B8->unk34 = 0x808080;
+
+        vs_battle_initInformationTextBox(0);
+        func_800C51B4(2);
+        func_800C553C();
+
+        if (D_800EB9B8->unk2C == 0) {
+            D_800EABAA = 16;
+        }
+    }
+
+    *selection = 0xFF;
+
+    if (D_800EABAA < 16) {
+        if ((D_800EABAA >= D_800F4CB1) && (D_800EABAA >= D_800F4CB0)) {
+            D_800EABAA = 18;
+
+            return 0;
+        }
+
+        if (D_800EABAA < D_800F4CB1) {
+
+            i = D_800F4C70[0][D_800EABAA];
+            item = func_800C5798(i, 2, D_800EABAA);
+
+            if (D_800EABAA != 0) {
+
+                kind = D_800F4C70[0][D_800EABAA - 1];
+
+                if (D_800EB9B8->unk40[i].unk9 != D_800EB9B8->unk40[kind].unk9) {
+                    item->unk7 = 1 - D_800EB9B8->unk990[kind].unk7;
+                } else {
+                    item->unk7 = D_800EB9B8->unk990[kind].unk7;
+                }
+            }
+        }
+
+        if (D_800EABAA < D_800F4CB0) {
+
+            i = D_800F4C70[1][D_800EABAA];
+            item = func_800C5798(i, 3, D_800EABAA);
+
+            if (D_800EABAA != 0) {
+
+                kind = D_800F4C70[1][D_800EABAA - 1];
+
+                if (D_800EB9B8->unk40[i].unk9 != D_800EB9B8->unk40[kind].unk9) {
+                    item->unk7 = 1 - D_800EB9B8->unk990[kind].unk7;
+                } else {
+                    item->unk7 = D_800EB9B8->unk990[kind].unk7;
+                }
+            }
+        }
+
+    next:
+        ++D_800EABAA;
+
+    } else {
+
+        switch (D_800EABAA) {
+        case 16:
+
+            vs_battle_textBoxes[7].unk0.shape = 1;
+
+            vs_battle_setTextBox(7, (char*)&D_800EBDDC[D_800EBDDC[0]]);
+
+            if (vs_main_buttonsPressed.all & (PADRdown | PADRright)) {
+                vs_battle_playMenuLeaveSfx();
+                D_800EABAA = 17;
+            }
+
+            break;
+
+        case 17:
+            D_800EB9AC = D_800EB9B8->unk0[0].unk1 == 2;
+            D_800EABAA = 21;
+
+            break;
+
+        case 18:
+            if (func_800C1D84() == 0) {
+                break;
+            }
+
+            goto next;
+
+        case 19:
+            if (++D_800EB9B8->unk990[D_800EB9B8->unk2D].unk3 == 34) {
+                D_800EB9B8->unk990[D_800EB9B8->unk2D].unk3 = 18;
+            }
+
+            D_800EB9B8->unk990[D_800EB9B8->unk2D].unk1 = 0;
+
+            if (vs_main_buttonsPressed.all & PADRdown) {
+
+                vs_battle_playMenuLeaveSfx();
+                func_800C56C0();
+
+                D_800EB9AC = D_800EB9B8->unk0[0].unk1 == 2;
+                D_800EABAA = 21;
+
+                break;
+            }
+
+            *selection = D_800EB9B8->unk2D;
+
+            if (vs_main_buttonsPressed.all & PADRright) {
+                func_800C56C0();
+                D_800EABAA = 20;
+
+                break;
+            }
+
+            kind = D_800EB9B8->unk2D;
+
+            if (vs_main_buttonRepeat & PADL2) {
+
+                for (i = 0; i < D_800F4CB3; ++i) {
+                    if (D_800F4C98[i] == D_800EB9B8->unk40[kind].unk9) {
+                        break;
+                    }
+                }
+
+                if (i != D_800F4CB3) {
+
+                    if (++i == D_800F4CB3) {
+                        if (D_800F4CB2 != 0) {
+                            D_800EB9B8->unk2D = D_800F4C70[1][0];
+                        }
+                    } else {
+                        D_800EB9B8->unk2D = D_800F4CA8[i];
+                    }
+
+                } else {
+
+                    for (i = 0; i < D_800F4CB2; ++i) {
+                        if (D_800F4C90[i] == D_800EB9B8->unk40[kind].unk9) {
+                            break;
+                        }
+                    }
+
+                    if (++i == D_800F4CB2) {
+                        D_800EB9B8->unk2D = D_800F4C70[0][0];
+                    } else {
+                        D_800EB9B8->unk2D = D_800F4CA0[i];
+                    }
+                }
+            } else {
+
+                for (i = 0; i < D_800F4CB1; ++i) {
+                    if (D_800F4C70[0][i] == kind) {
+                        break;
+                    }
+                }
+
+                if (i != D_800F4CB1) {
+
+                    if ((vs_main_buttonsPressed.all & PADLleft) && (D_800F4CB0 != 0)) {
+
+                        if (i >= D_800F4CB0) {
+                            i = D_800F4CB0 - 1;
+                        }
+
+                        D_800EB9B8->unk2D = D_800F4C70[1][i];
+
+                    } else {
+                        do {
+
+                            if (vs_main_buttonRepeat & PADLup) {
+                                if (i == 0) {
+
+                                    if (D_800F4CB0 != 0) {
+                                        D_800EB9B8->unk2D = D_800F4C70[1][D_800F4CB0 - 1];
+                                        goto changed;
+                                    }
+
+                                    i = D_800F4CB1 - 1;
+
+                                } else {
+                                    --i;
+                                }
+                            }
+
+                            if (vs_main_buttonRepeat & PADLdown) {
+                                if (i == D_800F4CB1 - 1) {
+
+                                    if (D_800F4CB0 != 0) {
+                                        D_800EB9B8->unk2D = D_800F4C70[1][0];
+                                        goto changed;
+                                    }
+
+                                    i = 0;
+
+                                } else {
+                                    ++i;
+                                }
+                            }
+
+                            D_800EB9B8->unk2D = D_800F4C70[0][i];
+
+                        } while (0);
+                    }
+
+                } else {
+                    do {
+
+                        for (i = 0; i < D_800F4CB0; ++i) {
+                            if (D_800F4C70[1][i] == kind) {
+                                break;
+                            }
+                        }
+
+                        if (vs_main_buttonsPressed.all & PADLright) {
+
+                            if (i >= D_800F4CB1) {
+                                i = D_800F4CB1 - 1;
+                            }
+
+                            D_800EB9B8->unk2D = D_800F4C70[0][i];
+
+                        } else {
+
+                            if (vs_main_buttonRepeat & PADLup) {
+
+                                if (i == 0) {
+                                    D_800EB9B8->unk2D = D_800F4C70[0][D_800F4CB1 - 1];
+                                    goto changed;
+                                }
+
+                                --i;
+                            }
+
+                            if (vs_main_buttonRepeat & PADLdown) {
+
+                                if (i == D_800F4CB0 - 1) {
+                                    D_800EB9B8->unk2D = D_800F4C70[0][0];
+                                    goto changed;
+                                }
+
+                                ++i;
+                            }
+
+                            D_800EB9B8->unk2D = D_800F4C70[1][i];
+                        }
+
+                    } while (0);
+                }
+            }
+
+        changed:
+            D_800EB9B8->unk990[D_800EB9B8->unk2D].unk1 = 1;
+
+            if (kind != D_800EB9B8->unk2D) {
+
+                D_800EB9B8->unk990[D_800EB9B8->unk2D].unk3 = 0;
+
+                vs_battle_playMenuChangeSfx();
+                func_800C51B4(3);
+            }
+
+            entry = &D_800EB9B8->unk40[D_800EB9B8->unk2D];
+            i = entry->unk9;
+            limb = entry->unk8;
+
+            if (i >> 4) {
+                vs_battle_printfArgs.strings[0] = (char*)&vs_battle_statusStrings
+                    [vs_battle_statusStrings[VS_statusStrings_INDEX_blocker + (i >> 5)]];
+            } else if (limb == 16) {
+                vs_battle_printfArgs.strings[0] = vs_battle_actors[i]->stats->name;
+            } else {
+                vs_battle_printfArgs.strings[0] =
+                    (char*)&vs_battle_statusStrings[vs_battle_statusStrings[limb]];
+            }
+
+            for (kind = 1; kind < 6; ++kind) {
+                vs_battle_printfArgs.strings[kind] =
+                    (char*)&vs_battle_statusStrings[VS_statusStrings_OFFSET_empty];
+            }
+
+            kind = entry->effect;
+
+            if ((limb == 16) && !(i >> 4) && (vs_battle_actors[i]->role & 0x10)) {
+                kind = 5;
+                vs_battle_printfArgs.strings[1] =
+                    (char*)&vs_battle_statusStrings[vs_battle_statusStrings
+                            [entry->unkE == 0 ? VS_statusStrings_INDEX_indestructable
+                                              : VS_statusStrings_INDEX__3]];
+            } else if (kind == 0x3A) {
+                kind = 1;
+            } else if (kind == 0x3B) {
+                kind = 2;
+            } else if (kind == 0x3E) {
+                kind = 3;
+            } else if (kind == 0x3F) {
+                kind = 4;
+            } else {
+                vs_battle_printfArgs.strings[1] =
+                    (char*)&vs_battle_statusStrings[VS_statusStrings_OFFSET_line23];
+                vs_battle_printfArgs.strings[6] = getStatusString(entry->unk10);
+                kind = 0;
+            }
+
+            vs_battle_printfArgs.strings[2] =
+                (char*)&vs_battle_statusStrings[vs_battle_statusStrings
+                        [entry->unk14 + VS_statusStrings_INDEX_indestructable]];
+
+            if (kind != 0) {
+                if (kind < 5) {
+                    vs_battle_printfArgs.strings[1] =
+                        (char*)&vs_battle_statusStrings[vs_battle_statusStrings
+                                [VS_statusStrings_INDEX_mpTemplate - (kind & 1)]];
+                    vs_battle_printfArgs.strings[5] =
+                        (char*)&vs_battle_statusStrings[vs_battle_statusStrings
+                                [entry->enemyClass + VS_statusStrings_INDEX_human]];
+                }
+
+                vs_battle_printfArgs.strings[3] =
+                    (char*)&vs_battle_statusStrings[vs_battle_statusStrings
+                            [entry->unk15 + VS_statusStrings_INDEX_empty]];
+                vs_battle_printfArgs.strings[4] =
+                    (char*)&vs_battle_statusStrings[vs_battle_statusStrings
+                            [entry->unk16 + VS_statusStrings_INDEX_physical]];
+            }
+
+            vs_battle_printfArgs.integers[0] = entry->unkC;
+            vs_battle_printfArgs.integers[1] = entry->unkE;
+
+            vs_battle_printf(D_800EB9B8->text,
+                (char*)&vs_battle_statusStrings[VS_statusStrings_OFFSET_targetTemplate]);
+            vs_battle_setTextBox(7, D_800EB9B8->text);
+
+            break;
+
+        case 20:
+            *selection = D_800EB9B8->unk2D;
+
+            // fallthrough
+        case 21:
+            vs_battle_dismissTextBox(7);
+            func_800C06E0();
+
+            return 1;
+        }
+    }
+
+    return 0;
+}
 
 void func_800C64D0(u_long* arg0, int* arg1)
 {

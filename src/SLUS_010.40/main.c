@@ -4800,4 +4800,3 @@ void vs_main_clutInit(void)
 vs_ZoneEnemyCache vs_main_zoneEnemyCache[4];
 vs_Flags vs_main_stateFlags;
 vs_InventoryIndices vs_main_inventoryIndices;
-static UNUSED int _18[0x15E];

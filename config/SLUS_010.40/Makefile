@@ -9,6 +9,9 @@ $(BUILD)/data/SLUS_010.40.elf: private LDFLAGS += \
 	--defsym=g_pActiveMusicConfig2=0x80037820\
 	--defsym=vs_scratch=0x1F800000
 
+# The executable image is a whole number of 2048-byte CD sectors
+$(BUILD)/data/SLUS_010.40: FIXUP = $(TRUNCATE) -s %2048 $@
+
 $(BUILD)/src/SLUS_010.40/main.c.o: CC1FLAGS += -Wno-return-type
 $(BUILD)/src/SLUS_010.40/25AC.c.o: MASFLAGS += --expand-div
 SLUS_010_SDK_OBJS := $(patsubst %,$(BUILD)/src/SLUS_010.40/%/%.c.o,libc libcd libapi libgpu libds libcard libetc libpad libspu)

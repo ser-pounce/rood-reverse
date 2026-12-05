@@ -13,6 +13,12 @@
 #include "build/src/include/lbas.h"
 #include <abs.h>
 #include <rand.h>
+#include "src/SLUS_010.40/graphics.h"
+#include "gpu.h"
+#include "scratch.h"
+#include "src/SLUS_010.40/31724.h"
+#include "vs_inline_c.h"
+#include <inline_c.h>
 
 void func_800D6CCC(int* arg0)
 {
@@ -69,8 +75,390 @@ void func_800D6D24(func_800D6CF_t* arg0)
 
 void func_800D6E24(func_800D2904_t* node, void* arg1) { func_800D6E44(node); }
 
-// https://decomp.me/scratch/i17Lw
-INCLUDE_ASM("build/src/BATTLE/BATTLE.PRG/nonmatchings/6E4CC", func_800D6E44);
+void func_800D6E44(func_800D2904_t* node)
+{
+    u_char* curveSizes = D_800F569C->curveBlock->curveSizes;
+    int projection = vs_main_projectionDistance << 10;
+    D_800F53B8_t* effect = D_800F53BC;
+
+    gte_ldcr(0, 11);
+    gte_ldcr(ONE, 12);
+
+    for (; node != NULL; node = node->next) {
+        int x;
+        int y;
+        int z;
+        int xy;
+        int sz;
+        int depth;
+        int mode;
+        u_int flags;
+        int cos;
+        int sin;
+        int color;
+        int i;
+        int c;
+        PFileTextureInfo* info;
+        vs_PFileTexture* texture;
+        DR_MODE* prim;
+
+        if (node->unk3C.unk6 != 0) {
+            node->unk3C.unk6 -= 2;
+        }
+
+        if (node->unk3C.unk6 == 0) {
+            while (1) {
+                c = *(int*)(node->unk3C.unk18 + node->unk3C.unkE);
+
+                switch (c & 0xF0000000) {
+                case 0:
+                    node->unk3C.textureInfo =
+                        D_800F569C->textureInfoTable[node->unk3C.textureIndex]
+                        + (c & 0xFFFF);
+                    *(short*)&node->unk3C.unk6 = (c >> 16) & 0x3FFF;
+                    node->unk3C.unkE += 4;
+                    break;
+
+                case 0x10000000:
+                    node->unk3C.unk8 = (c << 18) >> 18;
+                    node->unk3C.unkA = (c << 4) >> 18;
+                    node->unk3C.unkE += 4;
+                    continue;
+
+                case 0x20000000:
+                    node->unk3C.unkE = 0;
+                    continue;
+
+                case 0x30000000:
+                    break;
+
+                default:
+                    continue;
+                }
+
+                break;
+            }
+        }
+
+        x = (node->motion.position.vx >> 12) + node->unk3C.unk8;
+        y = (node->motion.position.vy >> 12) + node->unk3C.unkA;
+        z = node->motion.position.vz >> 12;
+        xy = (x & 0xFFFF) + (y << 16);
+
+        if (node->unk5C_17) {
+            if (node->unk5C_19) {
+                gte_SetRotMatrix(&effect->unk1C[node->unk6A[0]].world);
+                gte_SetTransMatrix(&effect->unk1C[node->unk6A[0]].world);
+
+                cos = z;
+
+                gte_ldv0reg(xy, cos);
+                gte_rtv0tr2();
+                gte_stmac2reg(cos);
+
+                if (cos > 0) {
+                    continue;
+                }
+            }
+
+            gte_SetRotMatrix(&effect->unk1C[node->unk6A[0]].view);
+            gte_SetTransMatrix(&effect->unk1C[node->unk6A[0]].view);
+
+        } else {
+            if (node->unk5C_19 && y > 0) {
+                continue;
+            }
+
+            gte_SetRotMatrix(&vs_scratch.viewMatrix);
+            gte_SetTransMatrix(&vs_scratch.viewMatrix);
+        }
+
+        cos = z;
+
+        gte_ldv0reg(xy, cos);
+        gte_rtps2();
+        gte_stsxy2reg(xy);
+        gte_stsz3reg(sz);
+
+        flags = *(u_int*)&node->unk60;
+        sz >>= 2;
+
+        if (flags & 0xF00) {
+            mode = (flags >> 8) & 0xF;
+        } else {
+            mode = node->unk3C.unk7;
+        }
+
+        depth = sz;
+
+        switch (mode) {
+        case 0:
+            break;
+        case 3:
+            depth -= 8;
+            break;
+        case 4:
+            depth -= 16;
+            break;
+        case 1:
+            depth += 8;
+            break;
+        case 2:
+            depth += 16;
+            break;
+        }
+
+        if (depth >= 0x800 || depth <= vs_main_nearClip) {
+            continue;
+        }
+
+        switch (mode) {
+        case 5:
+            depth = 0x7FE;
+            break;
+        case 6:
+            depth = -15;
+            break;
+        case 7:
+            depth = -13;
+            break;
+        case 8:
+            depth = -11;
+            break;
+        }
+
+        prim = vs_scratch.nextPrim;
+        vs_scratch.nextPrim = prim + 1;
+
+        prim->tag = vs_getTag(prim->code[0], ((u_long*)vs_scratch.depthOt)[depth]);
+        ((u_long*)vs_scratch.depthOt)[depth] =
+            (((u_long*)vs_scratch.depthOt)[depth] & 0xFF000000)
+            | ((u_long)prim & 0xFFFFFF);
+
+        prim->code[0] = vs_getTpage(0, 0, clut4Bit, semiTransparencyHalf, ditheringOn);
+        prim->code[1] = 0;
+
+        if (node->unk5C_16) {
+            int angle;
+            int shift;
+
+            x = ((x + (node->motion.velocity.vx >> 5)) & 0xFFFF)
+              + ((y + (node->motion.velocity.vy >> 5)) << 16);
+            z += node->motion.velocity.vz >> 5;
+
+            gte_ldv0reg(x, z);
+            gte_rtps2();
+            gte_stsxy2reg(x);
+
+            y = (short)xy - (short)x;
+            z = (xy >> 16) - (x >> 16);
+            angle = 0;
+            shift = z | y;
+
+            if (shift) {
+                int ax = y;
+                int ay;
+
+                if (ax < 0) {
+                    ax = -ax;
+                }
+
+                ay = z;
+
+                if (ay < 0) {
+                    ay = -ay;
+                }
+
+                shift = ONE / 8;
+
+                if (ax < ay) {
+                    angle = ax << 9;
+                    angle /= ay;
+                    angle = D_80040A14[angle];
+                    angle = shift - angle;
+                } else {
+                    angle = ay << 9;
+                    angle /= ax;
+                    angle = D_80040A14[angle];
+                }
+
+                shift = ONE / 4;
+
+                if (ax != y) {
+                    angle = shift - angle;
+                }
+
+                angle *= 2;
+
+                if (ay != z) {
+                    angle = -angle;
+                }
+            }
+
+            node->unk3C.unk14 = angle;
+        }
+
+        // Hella cursed block: this is the only div outside of the sound library
+        // and it looks hand-scheduled. It's possible to express more of this block as
+        // C but some asm will always necessarily remain, and this is the most legible
+        // variant of that.
+
+        __asm__ volatile("div $zero,%1,%2;"
+                         "sll $2,%0,16;"
+                         "sra $3,$2,16;"
+                         "ctc2 $3,$13;"
+                         "sra %0,%0,16;"
+                         "ctc2 %0,$14;"
+                         "ctc2 $0,$15"
+            : "+r"(xy)
+            : "r"(projection), "r"(sz)
+            : "$2", "$3");
+
+        info = node->unk3C.textureInfo;
+        texture = &D_800F569C->textures[info->dataIndex];
+
+        __asm__ volatile("mflo %0" : "=r"(xy));
+
+        cos = rcos(node->unk3C.unk14) * node->unk60 / 4;
+
+        __asm__ volatile("mult %1,%2;"
+                         "mflo %0"
+            : "=r"(cos)
+            : "r"(xy), "r"(cos));
+
+        sin = rsin(node->unk3C.unk14) * node->unk60 / 4;
+
+        __asm__ volatile("sra %1,%1,12;"
+                         "mult %2,%3;"
+                         "andi %1,%1,0xFFFF;"
+                         "mflo %0;"
+                         "sra %0,%0,12"
+            : "=r"(sin), "+r"(cos)
+            : "r"(xy), "r"(sin));
+
+        xy = cos | (-sin << 16);
+
+        gte_ldcr(xy, 8);
+
+        sin <<= 16;
+
+        gte_ldcr(sin, 9);
+        gte_ldcr(cos, 10);
+
+        color = 0;
+        i = (u_char)(node->unk77 + 1);
+
+        if (node->unk74[0] != 0) {
+
+            c = node->unk74[0] - 1;
+            c = D_800F569C->curves[c][i % curveSizes[c]];
+
+            if (c != 0) {
+                color = c * 2 - 1;
+            }
+        } else {
+            color = 0x80;
+        }
+
+        if (node->unk74[1] != 0) {
+
+            c = node->unk74[1] - 1;
+            c = D_800F569C->curves[c][i % curveSizes[c]];
+
+            if (c != 0) {
+                color |= (c << 9) - 0x100;
+            }
+        } else {
+            color |= 0x8000;
+        }
+
+        if (node->unk74[2] != 0) {
+
+            c = node->unk74[2] - 1;
+            c = D_800F569C->curves[c][i % curveSizes[c]];
+
+            if (c != 0) {
+                color |= (c * 2 - 1) << 16;
+            }
+        } else {
+            color |= 0x800000;
+        }
+
+        for (c = 0; c < info->unk0; ++c) {
+            u_long* poly = vs_scratch.nextPrim;
+            int wh;
+
+            gte_ldvxy0(&texture->x0);
+            gte_ldvxy1(&texture->x1);
+            gte_ldvxy2(&texture->x2);
+
+            i = *(int*)texture;
+            z = *(u_short*)&texture->u;
+            wh = *(u_short*)&texture->w;
+
+            gte_llv0bk_b2();
+            // Pointless load delay, probably due to ASPSX
+            __asm__ volatile("nop");
+
+            poly[5] = (z + (wh & 0xFF)) | ((i >> 16) << 16);
+            ((u_short*)poly)[14] = z + (wh & 0xFF00);
+
+            gte_stir1ir2reg(xy, cos);
+
+            poly[2] = (xy & 0xFFFF) + (cos << 16);
+
+            gte_llv1bk_b2();
+
+            if (i & 0x8000) {
+                poly[1] = vs_getRGB0Raw(primPolyFT4SemiTrans, color);
+            } else {
+                poly[1] = vs_getRGB0Raw(primPolyFT4, color);
+            }
+
+            ((u_short*)poly)[18] = z + wh;
+
+            gte_stir1ir2reg(xy, cos);
+
+            poly[4] = (xy & 0xFFFF) + (cos << 16);
+
+            gte_llv2bk_b2();
+
+            vs_scratch.nextPrim = (u_long*)vs_scratch.nextPrim + 10;
+            poly[0] = vs_getTag(VS_POLY_FT4, ((u_long*)vs_scratch.depthOt)[depth]);
+
+            gte_stir1ir2reg(xy, cos);
+
+            poly[6] = (xy & 0xFFFF) + (cos << 16);
+
+            gte_ldvxy0(&texture->x3);
+
+            poly[3] = (z & 0xFFFF) | (i << 16);
+
+            gte_llv0bk_b2();
+
+            ++texture;
+            ((u_long*)vs_scratch.depthOt)[depth] =
+                (((u_long*)vs_scratch.depthOt)[depth] & 0xFF000000)
+                | ((u_long)poly & 0xFFFFFF);
+
+            gte_stir1ir2reg(xy, cos);
+
+            poly[8] = (xy & 0xFFFF) + (cos << 16);
+        }
+
+        prim = vs_scratch.nextPrim;
+        vs_scratch.nextPrim = prim + 1;
+
+        prim->tag = vs_getTag(prim->code[0], ((u_long*)vs_scratch.depthOt)[depth]);
+
+        ((u_long*)vs_scratch.depthOt)[depth] =
+            (((u_long*)vs_scratch.depthOt)[depth] & 0xFF000000)
+            | ((u_long)prim & 0xFFFFFF);
+
+        prim->code[0] = vs_getTpage(0, 0, clut4Bit, semiTransparencyHalf, ditheringOff);
+        prim->code[1] = 0;
+    }
+}
 
 void func_800D7814(void)
 {

@@ -385,6 +385,9 @@ VS_HIDDEN(firstPersonRendering);
 extern u_short D_800F1CDC;
 VS_HIDDEN(D_800F1CDC);
 
+extern u_char D_800F1D70[];
+VS_HIDDEN(D_800F1D70);
+
 extern short D_800F1D98[];
 VS_HIDDEN(D_800F1D98);
 

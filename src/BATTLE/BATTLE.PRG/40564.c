@@ -28,7 +28,6 @@ typedef struct {
     u_short unk8[0];
 } func_800AD494_t;
 
-void func_800AA698(int arg0, SVECTOR* arg1, int arg2);
 void func_800AA984(int, short, int);
 void func_800AAA88(int arg0, SVECTOR* arg1, int arg2);
 void func_800AA290(int, vs_TilePosition*, int, int);

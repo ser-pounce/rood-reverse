@@ -14,17 +14,6 @@
 #include "tilePosition.h"
 
 typedef struct {
-    short unk0;
-    short unk2;
-    short unk4;
-} func_800A3054_t;
-
-typedef struct {
-    char unk0[6];
-    short unk6;
-} func_800A6660_t;
-
-typedef struct {
     int words[2];
 } func_800A6798_t;
 
@@ -38,11 +27,17 @@ int func_800A46A4(D_800F4538_t*);
 void func_800A4A88(D_800F4538_t*, int);
 int func_800A51A0(int, SVECTOR*);
 int func_800A5280(int, int, int, SVECTOR*);
+void func_800A6660(D_800F4538_t*, int, SVECTOR*);
+int func_800A6798(D_800F4538_t*, SVECTOR*, SVECTOR*);
+int func_800A69B4(D_800F4538_t*);
+int func_800A6AA0(D_800F4538_t*, int, UNUSED int);
 void func_800E4BE0(int);
 int func_800E75EC(void);
 
 extern u_char D_800E8FD0[];
 extern int D_800E90A8;
+extern int D_800E90BC;
+extern u_char D_800E90C4[];
 extern u_char D_800E90CC[];
 extern u_char D_800E90D0[];
 extern int D_800F49E8;
@@ -238,17 +233,17 @@ void func_800A2FBC(D_800F4538_t* arg0)
     --arg0->unk5CA;
 }
 
-void func_800A3054(D_800F4538_t* arg0, func_800A3054_t* arg1)
+void func_800A3054(D_800F4538_t* arg0, SVECTOR* arg1)
 {
     int var_a2;
     int var_a3;
 
     var_a2 = 0x3F;
     var_a3 = 0x3F;
-    if (arg1->unk0 < 0) {
+    if (arg1->vx < 0) {
         var_a2 = -0x3F;
     }
-    if (arg1->unk4 < 0) {
+    if (arg1->vz < 0) {
         var_a3 = -0x3F;
     }
     arg0->unk181A = 1;
@@ -1343,9 +1338,666 @@ void func_800A525C(D_800F4538_t* arg0)
     arg0->unk1848.unk6 = 0;
 }
 
-INCLUDE_ASM("build/src/BATTLE/BATTLE.PRG/nonmatchings/3A1A0", func_800A5280);
+int func_800A5280(int actorId, int angle, int speed, SVECTOR* movement)
+{
+    SVECTOR delta;
+    SVECTOR savedDelta;
+    int step;
+    u_int prevUnk5AC_28;
+    D_800F4538_t* actor;
+    int result;
+    int scaledSpeed;
+    int facing;
+    int flag = 0;
+    int tmp;
 
-void func_800A6660(D_800F4538_t* arg0, int arg1, func_800A6660_t* arg2)
+    if (actorId >= 17) {
+        return 3;
+    }
+
+    actor = D_800F4538[actorId];
+
+    if ((actor == NULL) || (actor->unk5AC_0 != 0) || (actor->unk0.unkB_0 != 0)) {
+        return 3;
+    }
+
+    if (actor->unk5AC_20 != 0) {
+        return 3;
+    }
+
+    if (actor->unk0.unk11 > 0) {
+        return 3;
+    }
+
+    if (actor->unk0.unkA_3 == 2) {
+        if (actor->unk0.unkC_0 != 0) {
+            func_800ACF54(actor);
+
+            if ((D_800F1D70[actor->unk0.unkC_0 - 2] == 7)
+                && (func_800A6EE8(&actor->unk0.position, 0, 0, 1)
+                    <= actor->unk0.position.vy)) {
+            drop:
+                actor->unk0.unk34.vy = 3;
+                actor->unk6E3 = 0xFF;
+                actor->unk0.unkA_0 = 3;
+                actor->unk0.unkA_3 = 0;
+                actor->unk0.unk9_6 = 0;
+                actor->unk0.unkC_0 = 0;
+                actor->unk5AC_28 = 0;
+                return 3;
+            }
+        }
+
+        if (speed == 0) {
+            return 3;
+        }
+
+        tmp = (angle - actor->unk1800) & 0xFFF;
+
+        if ((tmp >= ONE / 4) && (tmp <= ONE * 3 / 4)) {
+            goto drop;
+        }
+
+        if (actor->unk0.unk1A != 0) {
+            return 3;
+        }
+
+        angle = actor->unk1800;
+
+        if (speed >= actor->unk5B9 * ONE) {
+            speed = actor->unk5BA * ONE;
+        }
+    } else if (actor->unk0.unkA_3 != 0) {
+        tmp = (angle - actor->unk1800) & 0xFFF;
+
+        if (speed == 0) {
+            return 3;
+        }
+
+        if (tmp <= ONE / 4) {
+            return 3;
+        }
+
+        if (tmp >= ONE * 3 / 4) {
+            return 3;
+        }
+
+        flag = 1;
+        actor->unk0.unkA_3 = 0;
+        actor->unk0.unk9_6 = 0;
+        actor->unk0.unk1A = 0;
+        setVector(&actor->unk0.unk34, 0, 0, 0);
+        actor->unk6EC = 0;
+        vs_battle_setActorAnimation(actorId, 1, 0, 10);
+    }
+
+    if (actor->unk0.unkA_0 != 0) {
+        if (actorId != 0) {
+            return 3;
+        }
+
+        if (speed / ONE >= actor->unk5B9) {
+            if (actor->unk5B0_2 == 0) {
+                speed = actor->unk5BA * ONE;
+            }
+        } else {
+            actor->unk5B0_2 = 0;
+        }
+
+        switch (actor->unk0.unkA_0) {
+        case 4:
+            return 3;
+
+        case 1:
+        case 2:
+        case 3:
+            if (speed == 0) {
+                actor->unk0.unk34.vx = 0;
+                actor->unk0.unk34.vz = 0;
+                delta.vx = 0;
+                delta.vz = 0;
+                goto check_move;
+            }
+
+            break;
+        }
+    }
+
+    if (speed == -1) {
+        if ((movement->vx == 0) && (movement->vz == 0)) {
+            int anim = actor->animationId;
+
+            if (anim >= 100) {
+                anim -= 100;
+            }
+
+            if (anim == 1) {
+                scaledSpeed = 0;
+                actor->unk0.unk34.vx = 0;
+                actor->unk0.unk34.vz = 0;
+                delta.vx = 0;
+                delta.vz = 0;
+                goto check_move;
+            }
+
+            if ((anim < 13) || (anim > 26)) {
+                return 3;
+            }
+        }
+
+        delta.vx = movement->vx;
+        delta.vz = movement->vz;
+        scaledSpeed = actor->unk5BA * ONE;
+    } else {
+        int trigAngle;
+
+        if (speed == 0) {
+            if ((actor->unk5AC_15 != 0) && (movement->pad == 0)) {
+            decel:
+                speed = actor->unk1840;
+                speed -= vs_gametime_vblanksPerFrame;
+                angle = actor->unk1842;
+                actor->unk1840 = speed;
+
+                if (speed <= 0) {
+                    actor->unk5AC_15 = 0;
+                    speed = 0;
+                }
+
+                speed *= ONE;
+            } else {
+                if (actor->unk1840 >= actor->unk5B9) {
+                    if ((actor->unk1846 >= 20) && (actor->unk1847 < 9)) {
+                        actor->unk1846 = 0;
+                        actor->unk5AC_15 = 1;
+
+                        if (movement->pad == 0) {
+                            goto decel;
+                        }
+
+                        if (actor->unk0.unkA_0 == 0) {
+                            func_800A6AA0(actor, speed, angle);
+                        }
+
+                        return result;
+                    }
+
+                    actor->unk1846 = 0;
+                }
+
+                if (actor->unk6E4 == 0) {
+                    if ((actor->unk1840 != 0) || (actor->unk0.unkC_0 != 0)) {
+                        actor->unk1840 = 0;
+                    } else if (actor->unk5AC_12 == 0) {
+                        int anim = actor->animationId;
+
+                        if (anim >= 100) {
+                            anim -= 100;
+                        }
+
+                        if (anim != 84) {
+                            if (anim == 1) {
+                                return 3;
+                            }
+
+                            if ((anim < 13) || (anim > 26)) {
+                                return 3;
+                            }
+                        }
+                    }
+                }
+
+                scaledSpeed = 0;
+                actor->unk0.unk34.vx = 0;
+                actor->unk0.unk34.vz = 0;
+                delta.vx = 0;
+                delta.vz = 0;
+                goto check_move;
+            }
+        } else {
+            actor->unk5AC_15 = 0;
+            actor->unk1840 = speed / ONE;
+
+            if (speed >= actor->unk5B9 * ONE) {
+                tmp = actor->unk1846;
+                tmp += vs_gametime_vblanksPerFrame / 2;
+                actor->unk1842 = angle;
+
+                if (tmp >= 256) {
+                    tmp = 255;
+                }
+
+                actor->unk1846 = tmp;
+                actor->unk1847 = 0;
+            } else {
+                tmp = actor->unk1847;
+                tmp += vs_gametime_vblanksPerFrame / 2;
+
+                if (tmp >= 256) {
+                    tmp = 255;
+                }
+
+                actor->unk1847 = tmp;
+            }
+
+            facing = (movement->pad == 1) ? movement->vx : angle;
+
+            facing &= 0xFFF;
+
+            if ((speed != 0) && (actor->unk0.unkA_3 == 0)) {
+                func_800A6660(actor, facing, movement);
+            }
+        }
+
+        scaledSpeed = speed;
+
+        if (actor->unk5BE != 4) {
+            scaledSpeed = speed * actor->unk5BE / 4;
+
+            if ((movement->pad == 0) && (scaledSpeed >= 31 * ONE)) {
+                scaledSpeed = 31 * ONE;
+            }
+        }
+
+        if (scaledSpeed <= 0) {
+            if (actor->unk0.unkA_0 == 0) {
+                func_800A6AA0(actor, speed, angle);
+            }
+
+            return result;
+        }
+
+        trigAngle = ONE * 3 / 4 - angle;
+        delta.vx = rcos(trigAngle) * scaledSpeed / (ONE * ONE);
+        delta.vz = rsin(trigAngle) * scaledSpeed / (ONE * ONE);
+    }
+
+check_move:
+    if (actor->unk0.unkA_0 == 3) {
+        if (actor->unk0.position.vy > 0) {
+            actor->unk6EE = 0;
+            actor->unk6EF = 0;
+        }
+
+        delta.vx += actor->unk6EE;
+        delta.vz += actor->unk6EF;
+    }
+
+    if (actor->unk5AC_12 != 0) {
+        delta.vx /= 4;
+        delta.vz /= 4;
+    }
+
+    D_800E90BC = 0;
+    result = func_800A76BC(actor, &delta, &step, movement->pad);
+
+    switch (result) {
+    case 0:
+        speed = scaledSpeed / ONE;
+        break;
+
+    case 1:
+        speed = delta.vx;
+
+        if (speed < 0) {
+            speed = -speed;
+        }
+
+        break;
+
+    case 2:
+        speed = delta.vz;
+
+        if (speed < 0) {
+            speed = -speed;
+        }
+
+        break;
+
+    case 3:
+        speed = 0;
+
+        if (actor->unk0.unkA_3 == 2) {
+            return 3;
+        }
+
+        if (flag != 0) {
+            actor->unk0.unkA_0 = 3;
+        }
+
+        if (actor->unk0.unkA_0 != 0) {
+            actor->unk0.unk34.vx = 0;
+            actor->unk0.unk34.vz = 0;
+
+            if (actor->unk0.unkA_0 == 1) {
+                vs_battle_setActorAnimation(actorId, 48, 0, 2);
+                actor->unk0.unkA_0 = 2;
+            }
+
+            return 3;
+        }
+
+        delta.vx = 0;
+        delta.vz = 0;
+        break;
+    }
+
+    delta.vy = func_800A6EE8(&actor->unk0.position, delta.vx, delta.vz, 1);
+    delta.vy -= actor->unk0.position.vy;
+
+    if ((actor->unk0.unkA_0 == 0) && (actor->unk0.unkA_3 == 0)) {
+        prevUnk5AC_28 = actor->unk5AC_28;
+        actor->unk5AC_28 = D_800F49F8;
+        actor->unk0.unkC_0 = D_800F49F4;
+    }
+
+    if (movement->pad == 0) {
+        if ((delta.vy < -32) || (result == 3)) {
+            tmp = -(delta.vy / 64);
+
+            if (delta.vy & 0x3F) {
+                ++tmp;
+            }
+
+            if (step < tmp) {
+                step = tmp;
+            }
+        } else if (step == 4) {
+            delta.vy += actor->unk0.position.vy;
+            delta.vy = D_800F4B08.vy - delta.vy;
+
+            if (delta.vy >= -236) {
+                step = 3;
+            }
+        } else if ((D_800F4B08.vy - actor->unk0.position.vy < -95)
+                   && (actor->unk0.position.vy < 0)) {
+            step = 2;
+        }
+
+        if ((result == 3) && (step >= 0)) {
+            step = 5;
+        }
+    }
+
+    if ((actor->unk5AC_12 != 0) && (scaledSpeed == 0)) {
+        if ((actor->unk18D6 == actor->unk0.position.vx + delta.vx)
+            && (actor->unk18D8 == actor->unk0.position.vz + delta.vz)) {
+            speed = 0;
+            goto finish_anim;
+        }
+
+        actor->unk18D6 = actor->unk18D2;
+        actor->unk18D8 = actor->unk18D4;
+        actor->unk18D2 = actor->unk0.position.vx + delta.vx;
+        actor->unk18D4 = actor->unk0.position.vz + delta.vz;
+    } else {
+        actor->unk18D6 = actor->unk18D2;
+        actor->unk18D8 = actor->unk18D4;
+        actor->unk18D2 = 0;
+        actor->unk18D4 = 0;
+    }
+
+    actor->unk5BE = 4;
+
+    if (actor->unk0.unkA_0 != 0) {
+        if (actor->unk0.unkA_0 == 1) {
+            actor->unk0.unk34.vx = delta.vx;
+            actor->unk0.unk34.vz = delta.vz;
+            vs_battle_setActorAnimation(actorId, 48, 0, 4);
+            actor->unk0.unkA_0 = 2;
+            return 3;
+        }
+
+        if (step < 2) {
+            if (delta.vy > 0) {
+                actor->unk0.unk34.vx = delta.vx;
+                actor->unk0.unk34.vz = delta.vz;
+                return 3;
+            }
+
+            actor->unk0.unk34.vx = 0;
+            actor->unk0.unk34.vz = 0;
+            return 3;
+        }
+
+        if (step != 2) {
+            if (step != 3) {
+                if (step != 4) {
+                    actor->unk0.unk34.vx = 0;
+                    actor->unk0.unk34.vz = 0;
+                    return 3;
+                }
+            }
+        }
+    }
+
+    if (step > 0) {
+        if ((D_800F49F0->unk0_5 != 0) && (step == 1)) {
+            actor->unk5BE = 2;
+            func_800AA698(actorId, &delta, 0);
+            goto finish_anim;
+        }
+
+        if (step >= 5) {
+            actor->unk17FF = 0;
+        blocked:
+            if (actor->unk0.unkA_3 != 0) {
+                return 3;
+            }
+
+        blocked_air:
+            actor->unk0.unk34.vx = 0;
+            actor->unk0.unk34.vz = 0;
+
+            if (flag != 0) {
+                actor->unk0.unk34.vy = 0;
+                actor->unk0.unkA_0 = 3;
+                return 3;
+            }
+
+            actor->unk0.unkC_0 = actor->unk0.unkC_4;
+            actor->unk5AC_28 = prevUnk5AC_28;
+            speed = 0;
+            result = 3;
+            goto finish_anim;
+        }
+
+        if ((step >= 2) && ((actor->unk0.weaponDrawn != 0) || (actor->unk5AC_3 != 0))) {
+            goto blocked;
+        }
+
+        if ((actor->unk0.unkA_0 == 0) && (movement->pad == 0) && (step != 1)
+            && (actor->unk17FF < 8)) {
+            ++actor->unk17FF;
+
+            if (actor->unk0.unkA_3 == 2) {
+                return 3;
+            }
+
+            goto blocked;
+        }
+
+        memcpy(&savedDelta, &delta, sizeof savedDelta);
+        setVector(&delta, D_800F4B08.vx - actor->unk0.position.vx,
+            D_800F4B08.vy - actor->unk0.position.vy,
+            D_800F4B08.vz - actor->unk0.position.vz);
+        actor->unk0.unkC_0 = D_800F4B08.pad;
+
+        if ((step == 4) && (actor->unk0.unkA_3 != 2)) {
+            if (func_800A6798(actor, &delta, &savedDelta) == 0) {
+                goto blocked_air;
+            }
+
+            actor->unk5AC_28 = D_800F4B08.pad >> 8;
+            actor->unk6EC = D_800F4B08.vy;
+
+            if ((actor->unk5AC_28 != 0)
+                && (D_800F45E0[actor->unk5AC_28]->unk0.unk1A == 253)) {
+                for (tmp = D_800F45E0[actor->unk5AC_28]->unk16C.unk4; tmp < 15; ++tmp) {
+                    delta.vy += D_800E91AC[tmp];
+                    actor->unk6EC += D_800E91AC[tmp];
+                }
+            }
+
+            if (func_800A9530(actor, &delta) == 0) {
+                goto blocked_air;
+            }
+
+            func_800AA600(actorId, &delta, 4);
+            func_800AA850(actorId, D_800F49F9 * (ONE / 8), 4);
+            actor->unk17FF = 0;
+            actor->unk0.currentTile.x = actor->unk0.position.vx / 128;
+            actor->unk0.currentTile.z = actor->unk0.position.vz / 128;
+
+            if ((actor->unk0.lastTouchedTile.x != actor->unk0.currentTile.x)
+                || (actor->unk0.lastTouchedTile.z != actor->unk0.currentTile.z)
+                || (actor->unk0.lastTouchedTile.surface != actor->unk0.unkC_0)) {
+                actor->unk0.lastTouchedTile.x = D_800F4B08.vx / 128;
+                actor->unk0.lastTouchedTile.z = D_800F4B08.vz / 128;
+                actor->unk0.lastTouchedTile.surface = actor->unk0.unkC_0;
+            }
+        } else if (actor->unk0.unkA_3 == 2) {
+            if (actor->unk5AC_12 != 0) {
+                delta.vx = 0;
+                delta.vz = 0;
+            }
+
+            func_800AA600(actorId, &delta, 24);
+            actor->unk6EC = 0;
+        } else {
+            if ((movement->pad == 0)
+                && ((delta.vy < -255) || (delta.vy > 0) || (speed == 0))) {
+                goto blocked;
+            }
+
+            if ((step >= 2)
+                && (((actor->unk0.unkA_0 != 0) && (actor->unk5AC_12 != 0))
+                    || (func_800A69B4(actor) == 0))) {
+                goto blocked_air;
+            }
+
+            func_800AA600(actorId, &delta, step * 8);
+        }
+
+        if (step == 1) {
+            int anim = actor->animationId;
+
+            if (anim >= 100) {
+                anim -= 100;
+            }
+
+            if ((anim != 13) && (anim != 14) && (anim != 19) && (anim != 20)
+                && (anim != 84)) {
+                vs_battle_setActorAnimation(actorId, D_800E90C4[0], 0, 4);
+            }
+
+            actor->unk0.unkA_3 = 1;
+            actor->unk1800 = (actor->unk0.facing + actor->unk0.unk3E) & 0xFFF;
+            actor->unk0.unk9_6 = 1;
+        } else if (actor->unk0.unkA_3 == 2) {
+            vs_battle_setActorAnimation(actorId, D_800E90C4[2], 0, 4);
+
+            if (actorId == 0) {
+                func_800AE6C0(actor, 42, 43);
+            } else {
+                func_800AE4FC(actor, 12);
+            }
+
+            func_800A6660(actor, facing, movement);
+        } else {
+            if (step == 4) {
+                actor->unk0.unkA_3 = 2;
+            }
+
+            vs_battle_setActorAnimation(actorId, D_800E90C4[step - 1], 0, 4);
+            actor->unk1800 = (actor->unk0.facing + actor->unk0.unk3E) & 0xFFF;
+
+            if (actorId == 0) {
+                func_800AE6C0(actor, 41, 0);
+            } else {
+                func_800AE4FC(actor, 12);
+            }
+        }
+
+        actor->unk0.unk11 = 0;
+        actor->unk6EE = 0;
+        actor->unk6EF = 0;
+        actor->unk0.unkA_0 = 0;
+        return 3;
+    }
+
+    if (delta.vy > 0) {
+        if (actor->unk0.unkA_3 == 2) {
+            delta.vx = 0;
+            delta.vz = 0;
+            goto drop;
+        }
+
+        if (actor->unk0.unkC_0 != 0) {
+            func_800A9378(actor->unk0.position.vx, actor->unk0.position.vy,
+                actor->unk0.position.vz, 0);
+            actor->unk0.unkC_0 = D_800F49F4;
+        }
+
+        if (delta.vy >= 64) {
+            if (movement->pad == 0) {
+                if (delta.vy >= 256) {
+                    if ((actor->unk0.unkA_3 != 2) && (actor->unk17FF < 8)) {
+                        ++actor->unk17FF;
+                        goto blocked;
+                    }
+
+                    actor->unk0.unk11 = 0;
+                }
+            } else {
+                func_800A3054(actor, &delta);
+            }
+
+            actor->unk0.unk34.vx = delta.vx;
+            actor->unk0.unk34.vz = delta.vz;
+            actor->unk0.unk34.vy = 0;
+            vs_battle_setActorAnimation(actorId, 47, 0, 4);
+            actor->unk0.unkA_0 = 3;
+            actor->unk5B0_2 = 0;
+            actor->unk5B0_0 = 1;
+
+            if (speed >= actor->unk5B9) {
+                actor->unk5B0_0 = 2;
+                actor->unk5B0_2 = 1;
+            }
+
+            actor->unk0.unkC_0 = 0;
+            return 3;
+        }
+
+        actor->unk17FF = 0;
+
+        if (D_800F49F0->unk0_5 == 0) {
+            actor->unk5BE = 5;
+        }
+    } else {
+        actor->unk6EC = 0;
+        actor->unk0.unkA_3 = 0;
+        actor->unk0.unk9_6 = 0;
+
+        if (delta.vy < -2) {
+            actor->unk5BE = 2;
+        }
+
+        actor->unk17FF = 0;
+    }
+
+    func_800AA698(actorId, &delta, 0);
+
+finish_anim:
+    if (actor->unk0.unkA_0 == 0) {
+        func_800A6AA0(actor, speed, angle);
+    }
+
+    return result;
+}
+
+void func_800A6660(D_800F4538_t* arg0, int arg1, SVECTOR* arg2)
 {
     int delta;
 
@@ -1353,7 +2005,7 @@ void func_800A6660(D_800F4538_t* arg0, int arg1, func_800A6660_t* arg2)
         return;
     }
     if (arg0->unk0.unk18 != 0) {
-        if (arg2->unk6 == 0) {
+        if (arg2->pad == 0) {
             delta = arg1 - ((arg0->unk0.facing + arg0->unk0.unk3E) & 0xFFF);
             if (delta >= ONE / 2) {
                 delta -= ONE;
@@ -1457,7 +2109,7 @@ int func_800A69B4(D_800F4538_t* arg0)
     return ret;
 }
 
-int func_800A6AA0(D_800F4538_t* actor, int speed)
+int func_800A6AA0(D_800F4538_t* actor, int speed, UNUSED int arg2)
 {
     int next;
     int frames;

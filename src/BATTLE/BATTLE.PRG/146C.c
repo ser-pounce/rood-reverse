@@ -360,7 +360,6 @@ extern char D_800F1DC7;
 extern short cloudstoneFreezeTimer;
 extern u_char cloudstonesPaused;
 extern char cloudstonesAltPalette;
-extern u_char D_800F1D70[];
 extern vs_CdQueueSlot* backgroundImageCdSlot;
 extern vs_CdQueueSlot* backgroundLayoutCdSlot;
 extern short backgroundParallaxX;

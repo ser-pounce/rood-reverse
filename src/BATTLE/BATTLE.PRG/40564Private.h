@@ -8,6 +8,9 @@ VS_HIDDEN(func_800A8D64);
 int func_800A8E84(D_800F4538_t* actor, SVECTOR* position);
 VS_HIDDEN(func_800A8E84);
 
+int func_800A8FD4(D_800F4538_t*, SVECTOR*);
+VS_HIDDEN(func_800A8FD4);
+
 int func_800A91DC(u_int arg0, u_int arg1, int arg2);
 VS_HIDDEN(func_800A91DC);
 

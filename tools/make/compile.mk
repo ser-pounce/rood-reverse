@@ -4,9 +4,9 @@ MAS        ?= $(VPYTHON) tools/maspsx/maspsx.py
 TEXTXFORM  ?= $(VPYTHON) -m tools.etc.textTransformer
 PSYQ_PATCH ?= $(VPYTHON) -m tools.etc.psyqPatch
 
-CPPFLAGS ?= -nostdinc -I include/psx -I src/include -I ./ -D LEGACY_GCC -D_LANGUAGE_C \
+CPPFLAGS ?= -nostdinc -I include/psx -I src/include -I ./ --embed-dir=./ -D LEGACY_GCC -D_LANGUAGE_C \
             -MF $(BUILD)/$*.c.d -MT $(BUILD)/$*.c.o
-CC1FLAGS ?= -G0 -O2 -Wall -quiet -funsigned-char -Wno-unused
+CC1FLAGS ?= -G0 -O2 -Wall -quiet -Wno-unused
 MASFLAGS ?= --aspsx-version=2.77 --macro-inc
 
 PREPROCESS.c = $(CPP) $(CPPFLAGS) $<

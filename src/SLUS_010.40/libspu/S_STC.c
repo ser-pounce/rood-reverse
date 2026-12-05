@@ -1,4 +1,4 @@
-#include "spu.h"
+#include "libspuInternal.h"
 
 SpuTransferCallbackProc SpuSetTransferCallback(SpuTransferCallbackProc func)
 {

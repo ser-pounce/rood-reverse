@@ -1,5 +1,5 @@
 #include "libcdInternal.h"
-#include "src/SLUS_010.40/libetc/INTR.h"
+#include "src/SLUS_010.40/libetc/libetcInternal.h"
 
 int CD_init(void);
 int CD_initvol(void);
@@ -7,13 +7,8 @@ void CD_flush(void);
 int CD_sync(int mode, u_char* result);
 int CD_ready(int mode, u_char* result);
 int CD_cw(u_char com, u_char* param, u_char* result, int async);
-int CD_vol(CdlATV* volume);
-int CD_getsector(void* madr, int size);
-int CD_getsector2(void* madr, int size);
-int CD_datasync(int mode);
 
 extern u_char CD_status;
-extern int CD_debug;
 
 inline int CdStatus(void) { return CD_status; }
 

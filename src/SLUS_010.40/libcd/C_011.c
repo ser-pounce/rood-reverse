@@ -341,27 +341,3 @@ static void CD_dma_start(int channel, u_long* dst, u_long blocks, u_long words,
     *dma = control;
     observed = *dma;
 }
-
-static inline int ENCODE_BCD(int n) { return ((n / 10) << 4) + (n % 10); }
-
-CdlLOC* CdIntToPos(int i, CdlLOC* p)
-{
-
-    i += 150;
-    p->sector = ENCODE_BCD(i % 75);
-    p->second = ENCODE_BCD(i / 75 % 60);
-    p->minute = ENCODE_BCD(i / 75 / 60);
-    return p;
-}
-
-int CdPosToInt(CdlLOC* p)
-{
-    char temp_v1 = p->minute;
-    char temp_a2 = p->second;
-    char temp_a1 = p->sector;
-    return (((((((temp_v1 >> 4) * 0xA) + (temp_v1 & 0xF)) * 0x3C)
-                 + (((temp_a2 >> 4) * 0xA) + (temp_a2 & 0xF)))
-                * 0x4B)
-               + (((temp_a1 >> 4) * 0xA) + (temp_a1 & 0xF)))
-         - 0x96;
-}

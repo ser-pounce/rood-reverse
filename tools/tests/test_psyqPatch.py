@@ -31,6 +31,24 @@ class PsyqPatchTests(unittest.TestCase):
         self.assertEqual([comm_alignment(n) for n in (1, 2, 4, 6, 8, 12, 16, 1400)],
                          [0, 1, 2, 2, 3, 3, 3, 3])
 
+    def test_remu_is_expanded_with_divide_first(self):
+        self.assertEqual(
+            patch_line('\tremu\t$2,$5,$4\n'),
+            [
+                '\t.set\tnoreorder\n',
+                '\tdivu\t$0,$5,$4\n',
+                '\tbnez\t$4,1f\n',
+                '\tnop\n',
+                '\tbreak\t7\n',
+                '1:\n',
+                '\t.set\treorder\n',
+                '\tmfhi\t$2\n',
+            ],
+        )
+
+    def test_divu_takes_the_quotient(self):
+        self.assertEqual(patch_line('\tdivu\t$2,$5,$4\n')[-1], '\tmflo\t$2\n')
+
     def test_lcomm_is_untouched(self):
         self.assertEqual(patch_line('\t.lcomm\ts.2,4\n'), ['\t.lcomm\ts.2,4\n'])
 

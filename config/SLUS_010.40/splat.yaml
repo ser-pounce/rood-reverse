@@ -7,15 +7,14 @@ options:
   src_path: src/SLUS_010.40
   asset_path: build/assets/SLUS_010.40
   ld_script_path: build/config/SLUS_010.40/link.ld
-  symbol_addrs_path: 
-    - config/SLUS_010.40/symbol_addrs.txt
-    - config/BATTLE/BATTLE.PRG/symbol_addrs.txt
-  undefined_funcs_auto_path: build/config/SLUS_010.40/undefined_funcs_auto.txt
-  undefined_syms_auto_path: build/config/SLUS_010.40/undefined_syms_auto.txt
+  create_undefined_funcs_auto: false
+  create_undefined_syms_auto: false
   subalign: 4
+  # TODO: drop once splat's default linker script generator stops discarding top-level pad segments
+  ld_legacy_generation: true
 
 segments:
-  - [0, header]
+  - {start: 0, type: header, extract: false}
   - start: 0x800
     type: code
     vram: 0x80010000
@@ -45,8 +44,8 @@ segments:
       - [0xE0F4, c, libspu/S_INI]
       - [0xE254, c, libspu/SPU]
       - [0xED94, c, libspu/S_DCB]
-      - [0xEDC4, c, libsnd/UT_ROFF]
-      - [0xEDE4, c, libsnd/UT_RON]
+      - [0xEDC4, c, libspu/S_I]
+      - [0xEDE4, c, libspu/S_IH]
       - [0xEE04, c, libspu/S_Q]
       - [0xEE84, c, libspu/S_M_INIT]
       - [0xEEE4, c, libspu/S_SNC]
@@ -61,14 +60,14 @@ segments:
       - [0xF3C4, c, libspu/S_STSA]
       - [0xF424, c, libspu/S_STM]
       - [0xF454, c, libspu/S_STC]
-      - [0xF484, c, libspu/S_GVEA]
+      - [0xF484, c, libspu/S_GVEX]
       - [0xF4A4, c, libspu/S_SCMV]
       - [0xF4C4, c, libspu/S_SRMT]
       - [0xF694, c, libspu/S_SRA]
       - [0xFB64, c, libspu/S_CRWA]
       - [0xFD04, c, libspu/S_SRMD]
       - [0xFD34, c, libspu/S_GRMT]
-      - [0xFD44, c, libsn/SNMAIN]
+      - [0xFD44, hasm, libsn/SNMAIN]
       - [0xFEC4, c, libetc/VSYNC]
       - [0x100D4, c, libetc/INTR]
       - [0x10794, c, libetc/INTR_VB]
@@ -86,6 +85,7 @@ segments:
       - [0x12C84, c, libcd/C_009]
       - [0x12D44, c, libcd/C_010]
       - [0x12D64, c, libcd/C_011]
+      - [0x13854, c, libcd/S_002]
       - [0x139E4, c, libds/DSSYS_2]
       - [0x14E94, c, libds/DSSYS_1]
       - [0x160E4, c, libds/DSSYS_3]
@@ -94,53 +94,53 @@ segments:
       - [0x16964, c, libds/DSREAD2]
       - [0x16A64, c, libds/DSREADY]
       - [0x17004, c, libds/DSCB]
-      - [0x17064, c, libapi/C57]
-      - [0x17074, c, libapi/C68]
-      - [0x17084, c, libapi/C112]
-      - [0x17094, c, libapi/C114]
-      - [0x170B4, c, libapi/C161]
-      - [0x170C4, c, libapi/A07]
-      - [0x170D4, c, libapi/A08]
-      - [0x170E4, c, libapi/A09]
-      - [0x170F4, c, libapi/A10]
-      - [0x17104, c, libapi/A11]
-      - [0x17114, c, libapi/A12]
-      - [0x17124, c, libapi/A13]
-      - [0x17134, c, libapi/A23]
-      - [0x17144, c, libapi/A24]
-      - [0x17154, c, libapi/A25]
-      - [0x17164, c, libapi/A32]
-      - [0x17174, c, libapi/A36]
-      - [0x17184, c, libapi/A37]
-      - [0x17194, c, libapi/A50]
-      - [0x171A4, c, libapi/A52]
-      - [0x171B4, c, libapi/A53]
-      - [0x171C4, c, libapi/A54]
-      - [0x171D4, c, libapi/A67]
-      - [0x171E4, c, libapi/A68]
-      - [0x171F4, c, libapi/A69]
-      - [0x17204, c, libapi/A91]
-      - [0x17214, c, libapi/L10]
+      - [0x17064, hasm, libapi/C57]
+      - [0x17074, hasm, libapi/C68]
+      - [0x17084, hasm, libapi/C112]
+      - [0x17094, hasm, libapi/C114]
+      - [0x170B4, hasm, libapi/C161]
+      - [0x170C4, hasm, libapi/A07]
+      - [0x170D4, hasm, libapi/A08]
+      - [0x170E4, hasm, libapi/A09]
+      - [0x170F4, hasm, libapi/A10]
+      - [0x17104, hasm, libapi/A11]
+      - [0x17114, hasm, libapi/A12]
+      - [0x17124, hasm, libapi/A13]
+      - [0x17134, hasm, libapi/A23]
+      - [0x17144, hasm, libapi/A24]
+      - [0x17154, hasm, libapi/A25]
+      - [0x17164, hasm, libapi/A32]
+      - [0x17174, hasm, libapi/A36]
+      - [0x17184, hasm, libapi/A37]
+      - [0x17194, hasm, libapi/A50]
+      - [0x171A4, hasm, libapi/A52]
+      - [0x171B4, hasm, libapi/A53]
+      - [0x171C4, hasm, libapi/A54]
+      - [0x171D4, hasm, libapi/A67]
+      - [0x171E4, hasm, libapi/A68]
+      - [0x171F4, hasm, libapi/A69]
+      - [0x17204, hasm, libapi/A91]
+      - [0x17214, hasm, libapi/L10]
       - [0x17224, c, libapi/COUNTER]
       - [0x17394, c, libapi/FIRST]
-      - [0x17634, c, libapi/A66]
-      - [0x17644, c, libc/A63]
-      - [0x17664, c, libc/C19]
-      - [0x17674, c, libc/C23]
-      - [0x17684, c, libc/C25]
-      - [0x17694, c, libc/C27]
-      - [0x176A4, c, libc/C42]
-      - [0x176B4, c, libc/C43]
-      - [0x176C4, c, libc/C47]
-      - [0x176D4, c, libc/C48]
-      - [0x176E4, c, libc/C63]
+      - [0x17634, hasm, libapi/A66]
+      - [0x17644, hasm, libc/A63]
+      - [0x17664, hasm, libc/C19]
+      - [0x17674, hasm, libc/C23]
+      - [0x17684, hasm, libc/C25]
+      - [0x17694, hasm, libc/C27]
+      - [0x176A4, hasm, libc/C42]
+      - [0x176B4, hasm, libc/C43]
+      - [0x176C4, hasm, libc/C47]
+      - [0x176D4, hasm, libc/C48]
+      - [0x176E4, hasm, libc/C63]
       - [0x176F4, c, libc/SPRINTF]
-      - [0x17F84, c, libc/C46]
+      - [0x17F84, hasm, libc/C46]
       - [0x17F94, c, libc/MEMMOVE]
       - [0x18004, c, libc/MEMCMP]
       - [0x18054, c, libgpu/FONT]
       - [0x18AD4, c, libgpu/SYS]
-      - [0x1BA04, c, libapi/C73]
+      - [0x1BA04, hasm, libapi/C73]
       - [0x1BA14, c, libgpu/E00]
       - [0x1BB04, c, libgpu/E02]
       - [0x1BB74, c, libgpu/E03]
@@ -160,42 +160,54 @@ segments:
       - [0x1BE64, c, libgpu/P27]
       - [0x1BE84, c, libgpu/P33]
       - [0x1BEB4, c, libgpu/P34]
+      - [0x1BF14, c, libgpu/P40]
       - [0x1BF44, c, libgpu/P41]
       - [0x1BFE4, c, libpad/PADENTRY]
       - [0x1C4A4, c, libpad/PADMAIN]
-      - [0x1D274, c, libapi/L02]
-      - [0x1D284, c, libapi/L03]
+      - [0x1D274, hasm, libapi/L02]
+      - [0x1D284, hasm, libapi/L03]
       - [0x1D294, c, libpad/PADCMD]
       - [0x1DE94, c, libpad/PADIF]
       - [0x1E4C4, c, libpad/PADPORTD]
-      - [0x1EB24, c, libc/C40]
+      - [0x1EB24, hasm, libc/C40]
       - [0x1EB34, c, libpad/PADSEQD]
       - [0x1EFF4, c, libpad/WAITRC2]
-      - [0x1F0B4, c, libcard/C171]
-      - [0x1F0C4, c, libcard/C172]
+      - [0x1F0B4, hasm, libcard/C171]
+      - [0x1F0C4, hasm, libcard/C172]
       - [0x1F0D4, c, libcard/CARD]
-      - [0x1F114, c, libcard/A78]
-      - [0x1F124, c, libcard/A80]
+      - [0x1F114, hasm, libcard/A78]
+      - [0x1F124, hasm, libcard/A80]
       - [0x1F134, c, libcard/INIT]
       - [0x1F234, c, libapi/PAD]
-      - [0x1F534, c, libapi/A18]
-      - [0x1F544, c, libapi/A19]
-      - [0x1F554, c, libapi/A20]
-      - [0x1F564, c, libapi/A21]
+      - [0x1F534, hasm, libapi/A18]
+      - [0x1F544, hasm, libapi/A19]
+      - [0x1F554, hasm, libapi/A20]
+      - [0x1F564, hasm, libapi/A21]
       - [0x1F574, hasm, libapi/PATCH]
       - [0x1F614, hasm, libapi/CHCLRPAD]
-      - [0x1F684, c, libcard/A74]
-      - [0x1F694, c, libcard/A75]
-      - [0x1F6A4, c, libcard/A76]
-      - [0x1F6B4, c, libcard/PATCH]
-      - [0x1F8D4, c, libcard/END]
-      - [0x1F954, c, libcard/FORMAT] # Psyq 4.6 / 4.7
-      - [0x1FD14, c, libcard/A79]
-      - [0x1FD24, c, libcard/A92]
+      - [0x1F684, hasm, libcard/A74]
+      - [0x1F694, hasm, libcard/A75]
+      - [0x1F6A4, hasm, libcard/A76]
+      - [0x1F6B4, hasm, libcard/PATCH]
+      - [0x1F8D4, hasm, libcard/END]
+      - [0x1F954, c, libcard/FORMAT]
+      - [0x1FD14, hasm, libcard/A79]
+      - [0x1FD24, hasm, libcard/A92]
+      - [0x1FD34, .data, overlay]
       - [0x1FD34, .data, libgte/MSC00]
-      - [0x1FD44, data]
+      - [0x1FD44, .data, 25AC]
+      - [0x20FE0, .data, libspu/S_INI]
+      - [0x21060, .data, libspu/SPU]
+      - [0x210C0, .data, libspu/S_M]
+      - [0x210D0, .data, libspu/ZEROBUF]
+      - [0x214D0, .data, libspu/S_RMP0]
+      - [0x21500, .data, libspu/S_RMP2]
       - [0x217B0, .data, libsn/SNMAIN]
-      - [0x217DC, data]
+      - [0x217D4, .data, libetc/VSYNC]
+      - [0x217F4, .data, libetc/INTR]
+      - [0x228F4, .data, libetc/INTR_VB]
+      - [0x22924, .data, libetc/INTR_DMA]
+      - [0x22954, .data, libetc/VMODE]
       - [0x22964, .data, libcd/CDROM]
       - [0x22974, .data, libcd/SYS]
       - [0x229F4, .data, libcd/BIOS]
@@ -208,50 +220,70 @@ segments:
       - [0x22D74, .data, libcd/C_009]
       - [0x22D84, .data, libcd/C_010]
       - [0x22D94, .data, libcd/C_011]
-      - [0x22DE4, data]
+      - [0x22DE4, .data, libds/DSSYS_2]
+      - [0x22E74, .data, libds/DSSYS_1]
+      - [0x22FD4, .data, libds/DSREAD]
+      - [0x23004, .data, libds/DSREADY]
       - [0x23034, .data, libapi/COUNTER]
       - [0x23054, .data, libc/SPRINTF]
-      - [0x23064, data]
+      - [0x23064, .data, libgpu/FONT]
+      - {start: 0x231EC, type: indexed, name: libgpu/font, width: 128, height: 32, num_cluts: 16, plte_clut: 0, linker_entry: false}
+      - {start: 0x23BEC, type: data, linker_entry: false}
+      - [0x23BF4, .data, libgpu/SYS]
+      - [0x23D94, .data, libpad/PADMAIN]
+      - [0x23E14, .data, libpad/PADIF]
+      - [0x23E44, .data, libpad/PADPORTD]
+      - [0x23E54, .data, libcard/INIT]
       - [0x23E64, .data, libapi/PAD]
-      - [0x23E74, data]
+      - [0x23E74, .sdata, libsn/SNMAIN]
       - [0x23E78, .sbss, libsn/SNMAIN]
       - [0x23E80, .bss, libgte/PATCHGTE]
-      - [0x23E90, bss]
+      - [0x23E90, .bss, 25AC]
       - [0x2A400, .bss, libcd/CDROM]
       - [0x2A450, .bss, libcd/BIOS]
       - [0x2A480, .bss, libcd/C_004]
       - [0x2A4A0, .bss, libcd/C_011]
-      - [0x2A4B0, bss]
+      - [0x2A4B0, .bss, libds/DSSYS_2]
+      - [0x2A650, .bss, libds/DSSYS_1]
+      - [0x2A660, .bss, libds/DSCB]
       - [0x2A670, .bss, libapi/FIRST]
-      - [0x2A6A0, bss]
+      - [0x2A6A0, .bss, libgpu/FONT]
+      - [0x2EAB0, .bss, libgpu/SYS]
+      - [0x30400, .bss, libpad/PADMAIN]
+      - [0x30420, .bss, libpad/PADCMD]
+      - [0x30430, .bss, libpad/PADPORTD]
+      - [0x306A0, .bss, libpad/WAITRC2]
       - [0x306A8, .bss, libapi/PAD]
       - [0x306B8, .bss, libapi/PATCH]
       - [0x306C8, .bss, libapi/CHCLRPAD]
-      - [0x306D8, bss]
+      - [0x306D8, .bss, libcard/PATCH]
+      - [0x306E8, .bss, libcard/END]
+      - [0x306F8, .bss, libcard/FORMAT]
+  - [0x309A8, pad] # 0x68 unreferenced zero bytes between end of bss (__bsslen) and the next segment
   - start: 0x30A10
     type: code
     vram: 0x80040210
     align: 4
     subsegments:
-      - [0x30A10, rodata, 31724]
-      - [0x31418, rodata, 32154]
-      - [0x31724, asm]
-      - [0x31D08, hasm, libgte/MTX_005] # |
-      - [0x31D34, c, libgte/REG13]      # |
-      - [0x31D40, c, libgte/REG12]      # |
-      - [0x31D58, c, libgte/REG11]      # |
-      - [0x31D78, c, libgte/MTX_12]     # |
-      - [0x31D98, c, libgte/MTX_09]     # |
-      - [0x31DC8, hasm, libgte/MTX_004] # |
-      - [0x31F24, hasm, libgte/MTX_06]  # |- Presumably compiled as raw ASM 
-      - [0x31F7C, hasm, libgte/MTX_05]  # |
-      - [0x31FC8, c, libgte/SMP_05]     # |
-      - [0x31FEC, hasm, libgte/SMP_04]  # |
-      - [0x32014, hasm, libgte/SMP_02]  # |
-      - [0x32040, hasm, libgte/CMB_02]  # |
-      - [0x320BC, hasm, libgte/MTX_07]  # |
-      - [0x320DC, hasm, libgte/CMB_00]  # |
-      - [0x32154, asm]
+      - [0x30A10, .rodata, 31724]
+      - [0x31418, .rodata, 32154]
+      - [0x31724, hasm, 31724]
+      - [0x31D08, hasm, libgte/MTX_005]  # |
+      - [0x31D34, hasm, libgte/REG13]    # |
+      - [0x31D40, hasm, libgte/REG12]    # |
+      - [0x31D58, hasm, libgte/REG11]    # |
+      - [0x31D78, hasm, libgte/MTX_12]   # |
+      - [0x31D98, hasm, libgte/MTX_09]   # |
+      - [0x31DC8, hasm, libgte/MTX_004]  # |
+      - [0x31F24, hasm, libgte/MTX_06]   # |- Presumably compiled as raw ASM 
+      - [0x31F7C, hasm, libgte/MTX_05]   # |
+      - [0x31FC8, hasm, libgte/SMP_05]   # |
+      - [0x31FEC, hasm, libgte/SMP_04]   # |
+      - [0x32014, hasm, libgte/SMP_02]   # |
+      - [0x32040, hasm, libgte/CMB_02]   # |
+      - [0x320BC, hasm, libgte/MTX_07]   # |
+      - [0x320DC, hasm, libgte/CMB_00]   # |
+      - [0x32154, hasm, 32154]
   - start: 0x32568
     type: code
     vram: 0x80041D68
@@ -267,4 +299,4 @@ segments:
       - { start: 0x3F5DC, type: data, linker_entry: false}
       - { start: 0x405CC, type: vsStringTable, name: vs_main_actorNames, linker_entry: false }
       - [0x40788, .bss, main]
-  - [0x52800]
+  - [0x52288] # end of main .bss; the image is padded to a whole 0x800 sector at link time

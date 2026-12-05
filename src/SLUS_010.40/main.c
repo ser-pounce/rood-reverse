@@ -29,7 +29,6 @@
 #include <libapi.h>
 #include <libetc.h>
 #include <libpad.h>
-#include <libsnd.h>
 #include <libspu.h>
 #include <libgpu.h>
 #include <limits.h>
@@ -1149,7 +1148,7 @@ static void sysInit(void)
     PadStartCom();
     unlockPadModeSwitch();
     vs_main_resetPadAct();
-    SsUtReverbOff();
+    SpuInit();
     DsInit();
     initRand();
 
@@ -1170,7 +1169,7 @@ static void sysReinit(void)
     ClearImage(&rect2, 0, 0, 0);
     DrawSync(0);
     displayLoadingScreen();
-    SsUtReverbOn();
+    SpuInitHot();
     InitGeom();
     DrawSyncCallback(gpuSyncVoidCallback);
     VSyncCallback(vSyncVoidCallback);
@@ -4801,4 +4800,3 @@ void vs_main_clutInit(void)
 vs_ZoneEnemyCache vs_main_zoneEnemyCache[4];
 vs_Flags vs_main_stateFlags;
 vs_InventoryIndices vs_main_inventoryIndices;
-static UNUSED int _18[0x15E];

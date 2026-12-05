@@ -1,4 +1,4 @@
-#include "spu.h"
+#include "libspuInternal.h"
 
 long SpuInitMalloc(long num, char* top)
 {
@@ -10,6 +10,7 @@ long SpuInitMalloc(long num, char* top)
         _spu_AllocLastNum = 0;
         _spu_AllocBlockNum = num;
         rec->size = (0x10000 << _spu_mem_mode_plus) - 0x1010;
+
         return num;
     }
 

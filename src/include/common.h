@@ -10,21 +10,6 @@
             ".set pop;"                                                                  \
             ".popsection")
 
-#define BIOS_STUB(name, table, id)                                                       \
-    __asm__(".set push;"                                                                 \
-            ".set noat;"                                                                 \
-            ".set noreorder;"                                                            \
-            "glabel " #name ";"                                                          \
-            "li  $t2, " #table ";"                                                       \
-            "jr  $t2;"                                                                   \
-            "li  $t1, " #id ";"                                                          \
-            "endlabel " #name ";"                                                        \
-            ".set pop;");
-
-#define SYSCALL(id)                                                                      \
-    __asm__("li $a0, " #id ";"                                                           \
-            "syscall 0;");
-
 #ifdef LEGACY_GCC
 #define VS_HIDDEN(name) __asm__(".hidden " #name)
 #else

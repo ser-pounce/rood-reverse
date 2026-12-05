@@ -1,3 +1,3 @@
-#include "common.h"
+#include "libgpuInternal.h"
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libgpu/P22", SetSprt);
+void SetSprt(SPRT* p) { setSprt(p); }

@@ -1,3 +1,3 @@
-#include "common.h"
+#include "libgpuInternal.h"
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libgpu/P26", SetTile);
+void SetTile(TILE* p) { setTile(p); }

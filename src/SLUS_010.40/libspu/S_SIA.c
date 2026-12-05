@@ -1,4 +1,4 @@
-#include "spu.h"
+#include "libspuInternal.h"
 
 u_long SpuSetIRQAddr(u_long addr)
 {

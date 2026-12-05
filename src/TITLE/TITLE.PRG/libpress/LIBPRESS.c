@@ -1,5 +1,5 @@
 #include "common.h"
-#include "src/SLUS_010.40/libetc/INTR.h"
+#include "src/SLUS_010.40/libetc/libetcInternal.h"
 #include <libpress.h>
 #include <libetc.h>
 #include <stdio.h>

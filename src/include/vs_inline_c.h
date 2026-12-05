@@ -91,7 +91,29 @@
 
 #define gte_rtps_b2() __asm__ volatile ( "rtps" )
 
-#define gte_mvmva_b2(sf, mx, v, cv, lm) __asm__ volatile ( \
-    "mvmva %0, %1, %2, %3, %4" \
-    : \
-    : "i"( sf ), "i"( mx ), "i"( v ), "i"( cv ), "i"( lm ) )
+#define gte_llv0bk_b2() __asm__ volatile ( "llv0bk" )
+#define gte_llv1bk_b2() __asm__ volatile ( "llv1bk" )
+#define gte_llv2bk_b2() __asm__ volatile ( "llv2bk" )
+
+// Loads V0 from registers: r0 = vx | vy << 16, r1 = vz (read-write so a copy is kept)
+#define gte_ldv0reg(r0, r1) __asm__ volatile ( \
+    "mtc2 %1, $0;" \
+    "mtc2 %0, $1" \
+    : "+r"( r1 ) \
+    : "r"( r0 ) )
+
+// Single-word vertex XY loads (no Z)
+#define gte_ldvxy0(r0) __asm__ volatile ( "lwc2 $0, 0( %0 )" : : "r"( r0 ) )
+#define gte_ldvxy1(r0) __asm__ volatile ( "lwc2 $2, 0( %0 )" : : "r"( r0 ) )
+#define gte_ldvxy2(r0) __asm__ volatile ( "lwc2 $4, 0( %0 )" : : "r"( r0 ) )
+
+// Writes one GTE control register
+#define gte_ldcr(r0, reg) __asm__ volatile ( "ctc2 %z0, $" #reg : : "dJ"( r0 ) )
+
+#define gte_stsxy2reg(r0) __asm__ volatile ( "mfc2 %0, $14" : "=r"( r0 ) )
+#define gte_stsz3reg(r0) __asm__ volatile ( "mfc2 %0, $19" : "=r"( r0 ) )
+#define gte_stmac2reg(r0) __asm__ volatile ( "mfc2 %0, $26; nop" : "=r"( r0 ) )
+#define gte_stir1ir2reg(r0, r1) __asm__ volatile ( \
+    "mfc2 %0, $9;" \
+    "mfc2 %1, $10" \
+    : "=r"( r0 ), "=r"( r1 ) )

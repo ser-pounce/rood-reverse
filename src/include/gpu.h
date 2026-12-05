@@ -27,6 +27,7 @@ enum vs_primType {
     primPolyFT3 = 0x24,
     primPolyFT4 = 0x2C,
     primPolyFT4ShadeTex = primPolyFT4 | primShadeTex,
+    primPolyFT4SemiTrans = primPolyFT4 | primSemiTrans,
     primPolyGT3 = 0x34,
     primPolyGT3SemiTrans = primPolyGT3 | primSemiTrans,
     primPolyG4 = 0x38,

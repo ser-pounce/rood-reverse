@@ -345,7 +345,7 @@ void func_800C0B50(func_800C1564_t* arg0, int arg1)
 
         --count;
 
-        gte_mvmva_b2(1, 1, 0, 1, 0);
+        gte_llv0bk_b2();
         gte_ldv0ir2(x, y, z);
 
         y = vertex->flags;

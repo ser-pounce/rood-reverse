@@ -269,7 +269,7 @@ typedef struct func_800D2904_t {
     char unk61;
     short unk62[3];
     short lifetime;
-    char unk6A[2];
+    u_char unk6A[2];
     u_char endEvent;
     u_char tickEvent;
     char unk6E[2];

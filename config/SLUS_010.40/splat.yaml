@@ -7,17 +7,14 @@ options:
   src_path: src/SLUS_010.40
   asset_path: build/assets/SLUS_010.40
   ld_script_path: build/config/SLUS_010.40/link.ld
-  symbol_addrs_path: 
-    - config/SLUS_010.40/symbol_addrs.txt
-    - config/BATTLE/BATTLE.PRG/symbol_addrs.txt
-  undefined_funcs_auto_path: build/config/SLUS_010.40/undefined_funcs_auto.txt
-  undefined_syms_auto_path: build/config/SLUS_010.40/undefined_syms_auto.txt
+  create_undefined_funcs_auto: false
+  create_undefined_syms_auto: false
   subalign: 4
   # TODO: drop once splat's default linker script generator stops discarding top-level pad segments
   ld_legacy_generation: true
 
 segments:
-  - [0, header]
+  - {start: 0, type: header, extract: false}
   - start: 0x800
     type: code
     vram: 0x80010000

@@ -1,7 +1,9 @@
 SLUS_010_LDLIBS := $(patsubst %,$(BUILD)/data/%.PRG.sym.elf,BATTLE/BATTLE BATTLE/INITBTL ENDING/ENDING TITLE/TITLE)
 $(BUILD)/data/SLUS_010.40.elf: $(SLUS_010_LDLIBS)
 $(BUILD)/data/SLUS_010.40.elf: private LDLIBS += $(SLUS_010_LDLIBS)
+$(BUILD)/data/SLUS_010.40.elf $(BUILD)/data/SLUS_010.40.sym.elf: private LDSCRIPT := link.ld
 $(BUILD)/data/SLUS_010.40.elf: private LDFLAGS += \
+	'--defsym=SLUS_TEXT_SIZE=ALIGN(_32568_ROM_END,0x800)-0x800' \
 	--defsym=.ctors=0x80010000 \
 	--defsym=__nCtors=0x00000000 \
 	--defsym=.dtors=0x80010000 \
@@ -32,6 +34,3 @@ $(patsubst %,$(BUILD)/src/SLUS_010.40/%.o, \
 ): ASFLAGS += -no-pad-sections
 
 $(BUILD)/src/SLUS_010.40/lib%.c.o: PREPROCESS.s = $(PSYQ_PATCH)
-
-$(BUILD)/config/SLUS_010.40/link.d: \
-	config/BATTLE/BATTLE.PRG/symbol_addrs.txt

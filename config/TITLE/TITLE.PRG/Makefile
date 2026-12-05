@@ -9,9 +9,6 @@ $(BUILD)/src/TITLE/TITLE.PRG/22C.c.o: CC1FLAGS += -Wno-uninitialized
 $(BUILD)/src/TITLE/TITLE.PRG/22C.c.o $(BUILD)/src/TITLE/TITLE.PRG/titleData.c.o: ASFLAGS += -no-pad-sections
 $(BUILD)/src/TITLE/TITLE.PRG/22C.c.o: CC1VER := 2.8.1-psx
 
-$(BUILD)/config/TITLE/TITLE.PRG/link.d: \
-	config/SLUS_010.40/symbol_addrs.txt
-
 $(BUILD)/src/TITLE/TITLE.PRG/22C.c.o: $(BUILD)/assets/TITLE/TITLE.PRG/titleScreenBg.rleRgb555.img.png.o
 
 $(BUILD)/src/TITLE/TITLE.PRG/libpress/%.c.o: PREPROCESS.s = $(PSYQ_PATCH)

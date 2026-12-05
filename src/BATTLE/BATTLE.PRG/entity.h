@@ -159,7 +159,7 @@ typedef struct {
     u_char unkE;
     u_char unkF;
     u_char unk10;
-    u_char unk11;
+    signed char unk11;
     u_char unk12;
     u_char unk13;
     short unk14;
@@ -346,7 +346,7 @@ typedef struct {
     u_char unk5B4;
     u_char unk5B5;
     u_char unk5B6;
-    u_char unk5B7;
+    u_int unk5B7 : 8;
     u_char animationId;
     u_char unk5B9;
     u_char unk5BA;

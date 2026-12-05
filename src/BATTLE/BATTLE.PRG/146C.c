@@ -2863,7 +2863,7 @@ int stepCameraTransition(void)
     return 0;
 }
 
-void func_8006F450(u_short* arg0)
+void func_8006F450(SVECTOR* position)
 {
     ActionEffectRequest request;
 
@@ -2873,8 +2873,8 @@ void func_8006F450(u_short* arg0)
     request.otherCount = 0;
     request.source.value.actor.actor = 0;
     request.targets[0].type = 5;
-    request.targets[0].value.position.vx = arg0[0];
-    request.targets[0].value.position.vz = arg0[2];
+    request.targets[0].value.position.vx = position->vx;
+    request.targets[0].value.position.vz = position->vz;
     request.targets[0].value.position.vy = 0;
     func_800CF3F8(&request, 0);
 }

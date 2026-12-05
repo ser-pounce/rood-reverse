@@ -39,6 +39,9 @@ VS_HIDDEN(func_8006CE70);
 int setUiHidden(int);
 VS_HIDDEN(setUiHidden);
 
+void func_8006F450(SVECTOR* position);
+VS_HIDDEN(func_8006F450);
+
 void func_8007A824(void* prim);
 VS_HIDDEN(func_8007A824);
 

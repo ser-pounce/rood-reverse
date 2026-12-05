@@ -58,7 +58,6 @@ extern u_char D_800E92DC[];
 extern int D_800E9308;
 extern u_short D_800E9A28[][4];
 extern MATRIX D_800F4910;
-extern u_char D_800F4B19;
 
 int func_800AD714(D_800F4538_t* actor, D_800F4538_unkC54* state, int mode)
 {

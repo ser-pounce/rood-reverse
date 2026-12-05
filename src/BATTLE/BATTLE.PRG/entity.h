@@ -412,8 +412,8 @@ typedef struct {
     signed char unk6EE;
     signed char unk6EF;
     u_char unk6F0;
-    u_char unk6F1;
-    u_char unk6F2;
+    signed char unk6F1;
+    signed char unk6F2;
     u_char unk6F3;
     EdgeHighlight unk6F4;
     CVECTOR unk6F8;

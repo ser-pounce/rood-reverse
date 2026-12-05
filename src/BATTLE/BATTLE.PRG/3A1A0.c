@@ -2556,8 +2556,8 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
     int radius;
     D_1F8003BC_t* scratch = VS_SCRATCH_AT(D_1F8003BC_t*, 0x3BC);
     int sector;
-    int offsetX;
-    int diagX;
+    int axisOffset;
+    int axisDiag;
     int offsetZ;
     int diagZ;
     int sideMove;
@@ -2645,12 +2645,12 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
     }
 
     if (motion->vx < 0) {
-        offsetX = -radius;
-        diagX = -diag;
+        axisOffset = -radius;
+        axisDiag = -diag;
         sector = 2;
     } else {
-        offsetX = radius;
-        diagX = diag;
+        axisOffset = radius;
+        axisDiag = diag;
         sector = 6;
     }
 
@@ -2674,46 +2674,46 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
         }
     }
 
-    probe.vx = actor->unk0.position.vx + motion->vx + diagX;
+    probe.vx = actor->unk0.position.vx + motion->vx + axisDiag;
     probe.vz = actor->unk0.position.vz + motion->vz + diagZ;
     xSteps[0] = func_800A8B34(&probe, sector);
     D_800F4B08 = probe;
     savedTiles[0] = D_800F49F0;
 
     sector -= 2;
-    probe.vx -= diagX * 2;
+    probe.vx -= axisDiag * 2;
     xSteps[1] = func_800A8B34(&probe, sector);
 
     sector += 4;
-    probe.vx += diagX * 2;
+    probe.vx += axisDiag * 2;
     probe.vz -= diagZ * 2;
     xSteps[2] = func_800A8B34(&probe, sector);
 
     sector -= 3;
-    probe.vx -= diagX;
+    probe.vx -= axisDiag;
     probe.vz += diagZ + offsetZ;
     xSteps[3] = func_800A8B34(&probe, sector);
 
     sector += 2;
-    probe.vx += offsetX;
+    probe.vx += axisOffset;
     probe.vz -= offsetZ;
     xSteps[4] = func_800A8B34(&probe, sector);
 
-    offsetX = D_800F4B08.vy - actor->unk0.position.vy;
-    diagX = offsetX / 64;
+    axisOffset = D_800F4B08.vy - actor->unk0.position.vy;
+    axisDiag = axisOffset / 64;
 
-    if ((offsetX & 0x3F) != 0) {
-        --diagX;
+    if ((axisOffset & 0x3F) != 0) {
+        --axisDiag;
     }
 
-    diagX = -diagX;
+    axisDiag = -axisDiag;
 
-    if (diagX <= 0) {
-        diagX = 1;
+    if (axisDiag <= 0) {
+        axisDiag = 1;
     }
 
-    if ((xSteps[0] != 255) && (xSteps[1] <= diagX) && (xSteps[2] <= diagX)
-        && (xSteps[3] <= diagX) && (xSteps[4] <= diagX)
+    if ((xSteps[0] != 255) && (xSteps[1] <= axisDiag) && (xSteps[2] <= axisDiag)
+        && (xSteps[3] <= axisDiag) && (xSteps[4] <= axisDiag)
         && ((xSteps[0] < 4) || ((sector & 1) != 0))) {
         D_800F49F9 = (sector - 1) & 7;
         D_800F49F0 = savedTiles[0];
@@ -2724,16 +2724,16 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
     if (motion->vx != 0) {
     probe_x:
         if (motion->vx < 0) {
-            offsetX = -radius;
-            diagX = -diag;
+            axisOffset = -radius;
+            axisDiag = -diag;
             sector = 2;
         } else {
-            offsetX = radius;
-            diagX = diag;
+            axisOffset = radius;
+            axisDiag = diag;
             sector = 6;
         }
 
-        probe.vx = actor->unk0.position.vx + motion->vx + offsetX;
+        probe.vx = actor->unk0.position.vx + motion->vx + axisOffset;
         probe.vz = actor->unk0.position.vz;
         xSteps[0] = func_800A8B34(&probe, sector);
         memcpy(&savedX, &probe, sizeof savedX);
@@ -2741,21 +2741,21 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
         savedTiles[0] = D_800F49F0;
 
         sector -= 2;
-        probe.vx -= offsetX;
-        probe.vz += offsetX;
+        probe.vx -= axisOffset;
+        probe.vz += axisOffset;
         xSteps[1] = func_800A8B34(&probe, sector);
 
         sector += 4;
-        probe.vz -= offsetX * 2;
+        probe.vz -= axisOffset * 2;
         xSteps[2] = func_800A8B34(&probe, sector);
 
         sector -= 3;
-        probe.vx += diagX;
-        probe.vz += offsetX + diagX;
+        probe.vx += axisDiag;
+        probe.vz += axisOffset + axisDiag;
         xSteps[3] = func_800A8B34(&probe, sector);
 
         sector += 2;
-        probe.vz -= diagX * 2;
+        probe.vz -= axisDiag * 2;
         xSteps[4] = func_800A8B34(&probe, sector);
     } else {
         xSteps[0] = 255;
@@ -2764,59 +2764,59 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
     if (motion->vz != 0) {
     probe_z:
         if (motion->vz < 0) {
-            offsetX = -radius;
-            diagX = -diag;
+            axisOffset = -radius;
+            axisDiag = -diag;
             sector = 0;
         } else {
-            offsetX = radius;
-            diagX = diag;
+            axisOffset = radius;
+            axisDiag = diag;
             sector = 4;
         }
 
         probe.vx = actor->unk0.position.vx;
-        probe.vz = actor->unk0.position.vz + motion->vz + offsetX;
+        probe.vz = actor->unk0.position.vz + motion->vz + axisOffset;
         zSteps[0] = func_800A8B34(&probe, sector);
         memcpy(&savedZ, &probe, sizeof savedZ);
         savedSectors[1] = sector;
         savedTiles[1] = D_800F49F0;
 
         sector -= 2;
-        probe.vx -= offsetX;
-        probe.vz -= offsetX;
+        probe.vx -= axisOffset;
+        probe.vz -= axisOffset;
         zSteps[1] = func_800A8B34(&probe, sector);
 
         sector += 4;
-        probe.vx += offsetX * 2;
+        probe.vx += axisOffset * 2;
         zSteps[2] = func_800A8B34(&probe, sector);
 
         sector -= 3;
-        probe.vx -= offsetX + diagX;
-        probe.vz += diagX;
+        probe.vx -= axisOffset + axisDiag;
+        probe.vz += axisDiag;
         zSteps[3] = func_800A8B34(&probe, sector);
 
         sector += 2;
-        probe.vx += diagX * 2;
+        probe.vx += axisDiag * 2;
         zSteps[4] = func_800A8B34(&probe, sector);
     } else {
         zSteps[0] = 255;
     }
 
     if ((ABS(motion->vx) == ABS(motion->vz)) || (ABS(motion->vx) >= ABS(motion->vz))) {
-        offsetX = savedX.vy - actor->unk0.position.vy;
-        diagX = offsetX / 64;
+        axisOffset = savedX.vy - actor->unk0.position.vy;
+        axisDiag = axisOffset / 64;
 
-        if ((offsetX & 0x3F) != 0) {
-            --diagX;
+        if ((axisOffset & 0x3F) != 0) {
+            --axisDiag;
         }
 
-        diagX = -diagX;
+        axisDiag = -axisDiag;
 
-        if (diagX <= 0) {
-            diagX = 1;
+        if (axisDiag <= 0) {
+            axisDiag = 1;
         }
 
-        if ((xSteps[0] != 255) && (xSteps[1] <= diagX) && (xSteps[2] <= diagX)
-            && (xSteps[3] <= diagX) && (xSteps[4] <= diagX)) {
+        if ((xSteps[0] != 255) && (xSteps[1] <= axisDiag) && (xSteps[2] <= axisDiag)
+            && (xSteps[3] <= axisDiag) && (xSteps[4] <= axisDiag)) {
             if ((actor->unk5AC_14 == 0)
                 || !(((motion->vx < 0) && (actor->unk17FE == 6))
                      || ((motion->vx >= 0) && (actor->unk17FE == 2)))) {
@@ -2846,23 +2846,23 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
         }
 
         if (motion->vx < 0) {
-            offsetX = -radius;
-            diagX = -diag;
+            axisOffset = -radius;
+            axisDiag = -diag;
             sector = 2;
         } else {
-            offsetX = radius;
-            diagX = diag;
+            axisOffset = radius;
+            axisDiag = diag;
             sector = 6;
         }
 
         --sector;
-        probe.vx = actor->unk0.position.vx + motion->vx + offsetX;
-        probe.vz = actor->unk0.position.vz + offsetX;
+        probe.vx = actor->unk0.position.vx + motion->vx + axisOffset;
+        probe.vz = actor->unk0.position.vz + axisOffset;
         zSteps[0] = func_800A8B34(&probe, sector);
 
         sector += 2;
         probe2.vx = probe.vx;
-        probe2.vz = actor->unk0.position.vz - offsetX;
+        probe2.vz = actor->unk0.position.vz - axisOffset;
         zSteps[1] = func_800A8B34(&probe2, sector);
 
         if ((zSteps[0] == 255) && (zSteps[1] == 255)) {
@@ -2875,12 +2875,12 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
             if (zSteps[1] < 2) {
                 sector -= 2;
                 probe.vx = actor->unk0.position.vx + motion->vx;
-                probe.vz = actor->unk0.position.vz + offsetX;
+                probe.vz = actor->unk0.position.vz + axisOffset;
                 zSteps[2] = func_800A8B34(&probe, sector);
 
                 sector += 2;
                 probe2.vx = probe.vx;
-                probe2.vz = actor->unk0.position.vz - offsetX;
+                probe2.vz = actor->unk0.position.vz - axisOffset;
                 zSteps[3] = func_800A8B34(&probe2, sector);
 
                 if ((zSteps[2] == 255) && (zSteps[3] == 255)) {
@@ -2895,15 +2895,15 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
                 }
             }
 
-            sideOffset = offsetX;
-            sideDiag = -diagX;
+            sideOffset = axisOffset;
+            sideDiag = -axisDiag;
             sideMove = offsetZ;
             diagZ = 1;
             sectorTurn = -3;
 
         x_slide_common:
             sector -= diagZ;
-            probe.vx = actor->unk0.position.vx + offsetZ + offsetX;
+            probe.vx = actor->unk0.position.vx + offsetZ + axisOffset;
             probe.vz = actor->unk0.position.vz + sideMove;
             zSteps[1] = func_800A8B34(&probe, sector);
 
@@ -2912,7 +2912,7 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
             }
 
             sector += diagZ;
-            probe.vx = actor->unk0.position.vx + offsetZ + diagX;
+            probe.vx = actor->unk0.position.vx + offsetZ + axisDiag;
             probe.vz = actor->unk0.position.vz + sideMove + sideDiag;
             zSteps[2] = func_800A8B34(&probe, sector);
 
@@ -2939,47 +2939,47 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
 
                     if (zSteps[0] < 2) {
                         sector += diagZ;
-                        offsetX = 0;
+                        axisOffset = 0;
                     x_slide_done:
                         motion->vx = offsetZ;
                         motion->vz = sideMove;
                         *step = zSteps[3];
                         actor->unk17FE = sector & 7;
                         actor->unk5AC_13 = 1;
-                        return offsetX;
+                        return axisOffset;
                     }
                 }
             } else if (zSteps[3] < 2) {
                 offsetZ = 0;
-                offsetX = 2;
+                axisOffset = 2;
                 goto x_slide_done;
             }
         } else if (zSteps[1] < 2) {
         x_slide_neg:
             sector -= 2;
-            sideOffset = -offsetX;
-            sideDiag = diagX;
+            sideOffset = -axisOffset;
+            sideDiag = axisDiag;
             sideMove = -offsetZ;
             diagZ = -1;
             sectorTurn = 3;
             goto x_slide_common;
         }
     } else {
-        offsetX = savedZ.vy - actor->unk0.position.vy;
-        diagX = offsetX / 64;
+        axisOffset = savedZ.vy - actor->unk0.position.vy;
+        axisDiag = axisOffset / 64;
 
-        if ((offsetX & 0x3F) != 0) {
-            --diagX;
+        if ((axisOffset & 0x3F) != 0) {
+            --axisDiag;
         }
 
-        diagX = -diagX;
+        axisDiag = -axisDiag;
 
-        if (diagX <= 0) {
-            diagX = 1;
+        if (axisDiag <= 0) {
+            axisDiag = 1;
         }
 
-        if ((zSteps[0] != 255) && (zSteps[1] <= diagX) && (zSteps[2] <= diagX)
-            && (zSteps[3] <= diagX) && (zSteps[4] <= diagX)) {
+        if ((zSteps[0] != 255) && (zSteps[1] <= axisDiag) && (zSteps[2] <= axisDiag)
+            && (zSteps[3] <= axisDiag) && (zSteps[4] <= axisDiag)) {
             if ((actor->unk5AC_14 == 0)
                 || !(((motion->vz < 0) && (actor->unk17FE == 4))
                      || ((motion->vz >= 0) && (actor->unk17FE == 0)))) {
@@ -3009,23 +3009,23 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
         }
 
         if (motion->vz < 0) {
-            offsetX = -radius;
-            diagX = -diag;
+            axisOffset = -radius;
+            axisDiag = -diag;
             sector = 0;
         } else {
-            offsetX = radius;
-            diagX = diag;
+            axisOffset = radius;
+            axisDiag = diag;
             sector = 4;
         }
 
         --sector;
-        probe.vz = actor->unk0.position.vz + motion->vz + offsetX;
-        probe.vx = actor->unk0.position.vx - offsetX;
+        probe.vz = actor->unk0.position.vz + motion->vz + axisOffset;
+        probe.vx = actor->unk0.position.vx - axisOffset;
         zSteps[0] = func_800A8B34(&probe, sector);
 
         sector += 2;
         probe2.vz = probe.vz;
-        probe2.vx = actor->unk0.position.vx + offsetX;
+        probe2.vx = actor->unk0.position.vx + axisOffset;
         zSteps[1] = func_800A8B34(&probe2, sector);
 
         if ((zSteps[0] == 255) && (zSteps[1] == 255)) {
@@ -3038,12 +3038,12 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
             if (zSteps[1] < 2) {
                 sector -= 2;
                 probe.vz = actor->unk0.position.vz + motion->vz;
-                probe.vx = actor->unk0.position.vx - offsetX;
+                probe.vx = actor->unk0.position.vx - axisOffset;
                 zSteps[2] = func_800A8B34(&probe, sector);
 
                 sector += 2;
                 probe2.vz = probe.vz;
-                probe2.vx = actor->unk0.position.vx + offsetX;
+                probe2.vx = actor->unk0.position.vx + axisOffset;
                 zSteps[3] = func_800A8B34(&probe2, sector);
 
                 if ((zSteps[2] == 255) && (zSteps[3] == 255)) {
@@ -3058,15 +3058,15 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
                 }
             }
 
-            sideOffset = -offsetX;
-            sideDiag = diagX;
+            sideOffset = -axisOffset;
+            sideDiag = axisDiag;
             sideMove = -offsetZ;
             diagZ = 1;
             sectorTurn = -3;
 
         z_slide_common:
             sector -= diagZ;
-            probe.vz = actor->unk0.position.vz + offsetZ + offsetX;
+            probe.vz = actor->unk0.position.vz + offsetZ + axisOffset;
             probe.vx = actor->unk0.position.vx + sideMove;
             zSteps[1] = func_800A8B34(&probe, sector);
 
@@ -3075,7 +3075,7 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
             }
 
             sector += diagZ;
-            probe.vz = actor->unk0.position.vz + offsetZ + diagX;
+            probe.vz = actor->unk0.position.vz + offsetZ + axisDiag;
             probe.vx = actor->unk0.position.vx + sideMove + sideDiag;
             zSteps[2] = func_800A8B34(&probe, sector);
 
@@ -3102,26 +3102,26 @@ int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
 
                     if (zSteps[0] < 2) {
                         sector += diagZ;
-                        offsetX = 0;
+                        axisOffset = 0;
                     z_slide_done:
                         motion->vz = offsetZ;
                         motion->vx = sideMove;
                         *step = zSteps[3];
                         actor->unk17FE = sector & 7;
                         actor->unk5AC_13 = 1;
-                        return offsetX;
+                        return axisOffset;
                     }
                 }
             } else if (zSteps[3] < 2) {
                 offsetZ = 0;
-                offsetX = 1;
+                axisOffset = 1;
                 goto z_slide_done;
             }
         } else if (zSteps[1] < 2) {
         z_slide_pos:
             sector -= 2;
-            sideOffset = offsetX;
-            sideDiag = -diagX;
+            sideOffset = axisOffset;
+            sideDiag = -axisDiag;
             sideMove = offsetZ;
             diagZ = -1;
             sectorTurn = 3;

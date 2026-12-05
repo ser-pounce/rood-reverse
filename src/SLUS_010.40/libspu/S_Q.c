@@ -1,3 +1,19 @@
-#include "common.h"
+#include "libspuInternal.h"
+#include <libapi.h>
 
-INCLUDE_ASM("build/src/SLUS_010.40/nonmatchings/libspu/S_Q", SpuQuit);
+void SpuQuit(void)
+{
+    if (_spu_isCalled == 1) {
+        _spu_isCalled = 0;
+
+        EnterCriticalSection();
+
+        _spu_transferCallback = NULL;
+        _spu_IRQCallback = NULL;
+
+        _SpuDataCallback(NULL);
+        CloseEvent(_spu_EVdma);
+        DisableEvent(_spu_EVdma);
+        ExitCriticalSection();
+    }
+}

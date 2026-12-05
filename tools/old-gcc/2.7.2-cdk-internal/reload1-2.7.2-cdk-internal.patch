@@ -1,0 +1,10 @@
+--- a/reload1.c
++++ b/reload1.c
+@@ -2137,8 +2137,4 @@
+     }
+ 
+-  /* Do a very simple CSE pass over just the hard registers.  */
+-  if (optimize > 0)
+-    reload_cse_regs (first);
+-
+ #ifdef PRESERVE_DEATH_INFO_REGNO_P

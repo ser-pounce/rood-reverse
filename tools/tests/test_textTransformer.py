@@ -101,6 +101,33 @@ class TextTransformerTests(unittest.TestCase):
         )
 
 
+class EmbedTests(unittest.TestCase):
+    def test_base64_embed_becomes_byte_list(self):
+        # GCC's own output for #embed of bytes 0..19: first/last bytes outside the directive.
+        source = (
+            'char a[] = {\n'
+            '0,\n'
+            '#embed "." __gnu__::__base64__( \\\n'
+            '"AQIDBAUGBwgJCgsMDQ4PEBES" \\\n'
+            '"")\n'
+            ',19\n'
+            '};\n'
+        )
+        self.assertEqual(
+            ''.join(process_lines(source.splitlines(keepends=True))),
+            'char a[] = {\n'
+            '0,\n'
+            '1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,\n'
+            '17,18\n'
+            ',19\n'
+            '};\n',
+        )
+
+    def test_other_embed_lines_pass_through(self):
+        source = '#embed "file.bin"\n'
+        self.assertEqual(''.join(process_lines([source])), source)
+
+
 class SjisTests(unittest.TestCase):
     def test_full_width_text(self):
         self.assertEqual(process_sjis_block('"ＶＡＧ　０"'), '{130, 117, 130, 96, 130, 102, 129, 64, 130, 79}')

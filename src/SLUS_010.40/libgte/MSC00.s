@@ -7,8 +7,8 @@ SAVERA:
 
 .text
 
-.word 0x00097350
-.word 0x00450000
+__ps_libinfo__:
+    .ascii "Ps\x09\0\0\0\x45\0"
 
 .macro ctc2w value, reg
     li         $t0, \value

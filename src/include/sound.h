@@ -481,14 +481,6 @@ typedef struct {
     u_short TimerLower;
     u_short TimerLowerCurrent;
     u_short TimerTopCurrent;
-    int unk80;
-    int unk84;
-    int unk88;
-    int unk8C;
-    int unk90;
-    int unk94;
-    int unk98;
-    int unk9C;
 } FSoundMusicContext;
 
 typedef struct {
@@ -542,9 +534,6 @@ typedef struct {
 
 // Sound API - IDK I'm just picking names right now....
 
-#define SPU_MALLOC_NUM_BLOCKS 4
-char g_SpuMallocRecTable[SPU_MALLOC_RECSIZ * (SPU_MALLOC_NUM_BLOCKS + 1)];
-
 typedef struct FAkaoHeader {
     /* 0x00 */ u_int Magic;
     /* 0x04 */ int unk_0x04; // -> StreamState.field8_0x20
@@ -593,5 +582,4 @@ typedef struct FSoundCutsceneStreamState {
     /* 0x50 */ int field23_0x50;
     /* 0x54 */ int field24_0x54;
     /* 0x58 */ int VoiceSampleRate;
-    /* 0x5C */ int ControlFlags;
-} FSoundCutsceneStreamState; /* size 0x60 */
+} FSoundCutsceneStreamState; /* size 0x5C */

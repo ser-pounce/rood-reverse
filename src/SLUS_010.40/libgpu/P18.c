@@ -1,4 +1,4 @@
-#include "common.h"
+#include <stddef.h>
 #include <libgte.h>
 #include <libgpu.h>
 

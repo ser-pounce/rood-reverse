@@ -9,6 +9,11 @@ ASPSX, so cc1's output goes straight to as with only these changes:
     .comm       `.comm sym,size` becomes a real definition in .bss, in place. GNU as would turn
                 it into a COMMON symbol and ld places those itself, but the layout of a PsyQ
                 library's uninitialised globals is reproduced by defining them in order.
+    divu/remu   The three-operand macros are expanded the way the old GNU as did it: the divide
+                comes first, then the zero check with a nop in its delay slot (binutils 2.7 and
+                2.8.1, gas/config/tc-mips.c, do_divu3). Current GNU as moves the divide into
+                the branch delay slot instead. Signed div/rem are not handled yet; old gas
+                adds an overflow check to those (do_div3).
 """
 import re
 import sys
@@ -16,6 +21,7 @@ from typing import List
 
 MOVE = re.compile(r'^\tmove\t([^,]+),(.+)$')
 COMM = re.compile(r'^\t\.comm\t([^,]+),(\d+)$')
+UNSIGNED_DIV = re.compile(r'^\t(divu|remu)\t([^,]+),([^,]+),(\$\w+)$')
 
 # Psylink never aligned a common beyond 8 bytes, and rounded smaller ones down to a power of two.
 MAX_COMM_ALIGNMENT = 3
@@ -40,6 +46,20 @@ def patch_line(line: str) -> List[str]:
             f'{symbol}:\n',
             f'\t.space\t{size}\n',
             '\t.popsection\n',
+        ]
+
+    if match := UNSIGNED_DIV.match(text):
+        op, dest, dividend, divisor = match.groups()
+        result = 'mflo' if op == 'divu' else 'mfhi'
+        return [
+            '\t.set\tnoreorder\n',
+            f'\tdivu\t$0,{dividend},{divisor}\n',
+            f'\tbnez\t{divisor},1f\n',
+            '\tnop\n',
+            '\tbreak\t7\n',
+            '1:\n',
+            '\t.set\treorder\n',
+            f'\t{result}\t{dest}\n',
         ]
 
     return [line]

@@ -314,7 +314,9 @@ typedef struct func_800E78F4_t {
     u_char unk15C;
     u_char unk15D;
     u_short unk15E;
-    char unk160[8];
+    u_short unk160;
+    u_short unk162;
+    char unk164[4];
     vs_TilePosition unk168;
     char unk16C[4];
     vs_TilePosition unk170;
@@ -324,7 +326,7 @@ typedef struct func_800E78F4_t {
     int unk184;
     short unk188;
     int unk18A : 16;
-    int unk18C;
+    struct func_800E78F4_t* unk18C;
     func_800E78F4_path_t unk190;
     int unk194;
     char unk198;

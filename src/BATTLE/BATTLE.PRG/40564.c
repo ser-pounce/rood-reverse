@@ -1703,7 +1703,292 @@ void func_800AB788(D_800F4538_t* actor, D_800F45E0_t* object, int arg2)
     }
 }
 
-INCLUDE_ASM("build/src/BATTLE/BATTLE.PRG/nonmatchings/40564", func_800AB9A4);
+void func_800AB9A4(void* entity)
+{
+    D_800F4538_t* actor = entity;
+    SVECTOR p0;
+    SVECTOR p1;
+    u_short* frames;
+    D_800F45E0_t* object;
+    u_short* colors;
+    int count;
+    vs_WepModels* wep;
+    u_short* reference;
+    int doubleClut;
+    int step;
+    int mode;
+    int changed;
+    int i;
+    int value;
+    int offset;
+    int n;
+    u_short* ref;
+
+    if (actor->unk0.unk9_0 < 6 && actor->unk0.unkA_0) {
+
+        int ref = rsin(ONE / 8) * actor->unk63C;
+
+        ref /= ONE;
+
+        func_800A70DC(actor, ref);
+        func_800A7524(actor, &actor->unk0.unk34);
+
+        actor->unk0.unk34.vx /= 2;
+        actor->unk0.unk34.vz /= 2;
+
+        func_800AC690(actor->unk0.unkF, actor);
+
+        if (actor->unk0.unkA_0 >= 4 && actor->unk0.unkF != 0) {
+
+            func_800AD494(actor, 0xAB, &frames);
+
+            if (frames != NULL) {
+                actor->inactive = 0;
+
+                vs_battle_setActorAnimation(actor->unk0.unkF, 0x47, 0, 8);
+
+                actor->inactive = 1;
+            }
+        }
+    }
+
+    step = vs_gametime_vblanksPerFrame / 2;
+
+    if (actor->unk0.unk8_7) {
+
+        if (actor->unk5AC_27) {
+            doubleClut = 1;
+            count = 0xA0;
+        } else {
+            doubleClut = 0;
+            count = 0x10;
+        }
+
+        colors = &actor->unk1424[0xA0 + doubleClut];
+        reference = &actor->unk1424[doubleClut];
+
+    } else {
+        object = (D_800F45E0_t*)actor;
+        doubleClut = 0;
+        count = 0x10;
+        colors = object->unk14C;
+        reference = object->unk12C;
+
+        if (actor->unk0.unk9_0 == 2) {
+            step *= 2;
+        }
+    }
+
+    switch (actor->unk0.unk9_0) {
+    case 2:
+        mode = 0;
+        changed = 0;
+    fade:
+        changed |= func_800AC168(colors, count - doubleClut, step, mode, reference);
+
+        if (actor->unk0.unk8_7) {
+            for (i = 0; i < 2; ++i) {
+
+                wep = vs_battle_wepModels[actor->unk0.unkF * 2 + i];
+
+                if (wep != NULL) {
+                    n = wep->nClutColors;
+                    ref = wep->unk440;
+                    changed |= func_800AC168(wep->unk500, n, step, mode, ref);
+                }
+            }
+        }
+
+        if (actor->unk0.unk9_0 == 3 && !changed) {
+
+            *(int*)&actor->unk0.unk54 = 0x404040;
+
+            func_800AC168(colors, count - doubleClut, step, 2, reference);
+
+            if (actor->unk0.unk8_7) {
+                for (i = 0; i < 2; ++i) {
+
+                    wep = vs_battle_wepModels[actor->unk0.unkF * 2 + i];
+
+                    if (wep != NULL) {
+                        n = wep->nClutColors;
+                        ref = wep->unk440;
+                        func_800AC168(wep->unk500, n, step, 2, ref);
+                    }
+                }
+            }
+        }
+
+    load:
+        if (actor->unk0.unk8_7) {
+
+            vs_main_loadClut(&actor->unk1424[0xA0], actor->unk0.unkF + 4, 0, count);
+
+            for (i = 0, offset = 0xA0; i < 2; ++i, offset += 0x30) {
+
+                wep = vs_battle_wepModels[actor->unk0.unkF * 2 + i];
+
+                if (wep != NULL) {
+                    wep->unk9_0 = actor->unk0.unk9_0;
+                    vs_main_loadClut(
+                        wep->unk500, actor->unk0.unkF + 4, offset, wep->nClutColors);
+                }
+            }
+        } else {
+            vs_main_loadClut(object->unk14C, 31, object->unk0.unkF * 16, 16);
+        }
+
+        if (!changed) {
+
+            ++actor->unk0.unk9_0;
+
+            if (actor->unk0.unk8_7) {
+                for (i = 0; i < 2; ++i) {
+
+                    wep = vs_battle_wepModels[actor->unk0.unkF * 2 + i];
+
+                    if (wep != NULL) {
+                        wep->unk9_0 = actor->unk0.unk9_0;
+                    }
+                }
+            }
+        }
+        break;
+
+    case 3:
+        changed = 0;
+        mode = 1;
+
+        goto fade;
+
+    case 4:
+        if (actor->unk5AC_3) {
+
+            object = D_800F45E0[actor->unk0.unk13];
+
+            getActorPoint(object->unk0.unk12, 0xF0, &p0, 1);
+            getActorPoint(object->unk0.unk12, 0xF1, &p1, 1);
+
+            object->unk0.position.vx = actor->unk0.position.vx;
+            object->unk0.position.vz = actor->unk0.position.vz;
+            object->unk0.position.vy = (p0.vy + p1.vy) / 2 + 60;
+            object->unk0.facing = (object->unk0.facing + actor->unk0.facing) & 0xFFF;
+            object->unk0.unk1A = 0xFC;
+            *(int*)&object->unk0.unk34 = 0;
+            object->unk0.unk12 = 0xFF;
+            actor->unk5AC_3 = 0;
+            D_800F4B19 = actor->unk0.unk13;
+        }
+
+        changed = 0;
+        value = actor->unk0.unk54.r - step * 4;
+
+        if (value < 0) {
+            value = 0;
+        }
+
+        if (value != 0) {
+            changed = 1;
+        }
+
+        i = actor->unk6F2;
+        i += step * 2;
+        actor->unk0.unk54.r = value;
+        actor->unk0.unk54.g = value;
+        actor->unk0.unk54.b = value;
+
+        if (i > 64) {
+            i = 64;
+        }
+
+        if (i != 64) {
+            changed = 1;
+        }
+
+        actor->unk6F2 = i;
+
+        goto load;
+
+    case 6:
+        mode = 3;
+        changed = ++actor->unk0.unk54.cd < 15;
+        i = actor->unk6F2;
+        i += step * 2;
+
+        if (i > 64) {
+            i = 64;
+        }
+
+        actor->unk6F2 = i;
+
+        goto fade;
+
+    case 7:
+        changed = 0;
+        mode = 1;
+        i = actor->unk6F2;
+        i += step * 2;
+
+        if (i > 64) {
+            i = 64;
+        }
+
+        actor->unk6F2 = i;
+
+        goto fade;
+
+    case 9:
+        changed = 0;
+        mode = 2;
+        actor->unk0.unk54.r = 0xFF;
+        actor->unk0.unk54.g = 0xFF;
+        actor->unk0.unk54.b = 0xFF;
+
+        goto fade;
+
+    case 10:
+        changed = 0;
+        i = actor->unk6F2;
+        i -= step * 2;
+        value = actor->unk6F1;
+        mode = 4;
+
+        if (i < value) {
+            i = value;
+        }
+
+        if (i != value) {
+            changed = 1;
+        }
+
+        actor->unk6F2 = i;
+        changed |= func_800AC0D4(&actor->unk0.unk54.r, &actor->unk0.unk58.r, -step * 8);
+
+        goto fade;
+
+    case 11:
+        actor->unk0.unk9_0 = 0;
+        break;
+
+    case 12:
+        changed = 0;
+        mode = 5;
+        goto fade;
+
+    case 14:
+        actor->unk6F2 = 64;
+        mode = 6;
+        changed = 0;
+        goto fade;
+
+    case 1:
+    case 5:
+    case 8:
+    case 13:
+    case 15:
+        break;
+    }
+}
 
 int func_800AC0D4(u_char* arg0, u_char* arg1, int arg2)
 {

@@ -83,6 +83,12 @@ VS_HIDDEN(func_800AB788);
 void func_800AB9A4(void*);
 VS_HIDDEN(func_800AB9A4);
 
+int func_800AC0D4(u_char* arg0, u_char* arg1, int arg2);
+VS_HIDDEN(func_800AC0D4);
+
+int func_800AC168(u_short* colors, int count, int amount, int mode, u_short* reference);
+VS_HIDDEN(func_800AC168);
+
 void fadeActor(int, int);
 VS_HIDDEN(fadeActor);
 

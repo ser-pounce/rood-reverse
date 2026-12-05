@@ -15,3 +15,4 @@ $(BUILD)/config/TITLE/TITLE.PRG/link.d: \
 $(BUILD)/src/TITLE/TITLE.PRG/22C.c.o: $(BUILD)/assets/TITLE/TITLE.PRG/titleScreenBg.rleRgb555.img.png.o
 
 $(BUILD)/src/TITLE/TITLE.PRG/libpress/%.c.o: PREPROCESS.s = $(PSYQ_PATCH)
+$(BUILD)/src/TITLE/TITLE.PRG/libpress/%.c.o: CC1VER := 2.7.2-cdk-internal

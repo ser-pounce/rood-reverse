@@ -10,20 +10,13 @@ RUN tar xzf b18.tar.gz
 WORKDIR /work/cdk-gcc-b18
 
 COPY patches /work/patches
-RUN patch -u -p1 Makefile.in -i ../patches/Makefile-2.7.2-cdk.in.patch
+RUN patch -u -p1 Makefile.in -i ../patches/Makefile-2.7.2-cdk-deps.in.patch
 RUN patch -u -p1 obstack.h -i ../patches/obstack-2.7.2-cdk.h.patch
-RUN patch -u -p1 config/mips/mips.h -i ../patches/mipsel-2.7-cdk.patch
-RUN patch -u -p1 reload1.c -i ../patches/cdk-961023.patch
-RUN patch -u -p1 function.c -i ../patches/cdk-961023-function.patch
-RUN sed -i s/cygnus-2.7.2-970404/cygnus-2.7.2-961023/ version.c
+RUN patch -u -p1 function.c -i ../patches/function-2.7.2-cdk-internal.patch
+RUN patch -u -p1 reload1.c -i ../patches/reload1-2.7.2-cdk-internal.patch
 
 RUN ./configure \
     --target=mipsel-ecoff \
-    --prefix=/opt/cross \
-    --with-endian-little \
-    --disable-gprof \
-    --disable-gdb \
-    --disable-werror \
     --host=i386-pc-linux \
     --build=i386-pc-linux
 
@@ -31,7 +24,6 @@ RUN make --jobs $(nproc) cpp cc1 xgcc cc1plus g++ CFLAGS="-std=gnu89 -m32 -stati
 
 COPY tests /work/tests
 RUN ./cc1 -quiet -O2 /work/tests/little_endian.c && grep -E 'lbu\s\$2,0\(\$4\)' /work/tests/little_endian.s
-RUN ./cc1 -quiet -O2 /work/tests/section_attribute.c
 RUN ./cc1 -quiet -O2 /work/tests/host_wide_int.c && grep -E '# 0x80000000$' /work/tests/host_wide_int.s
 
 RUN mv xgcc gcc

@@ -1817,7 +1817,7 @@ check_move:
             goto blocked;
         }
 
-        __builtin_memcpy(&savedDelta, &delta, sizeof savedDelta);
+        memcpy(&savedDelta, &delta, sizeof savedDelta);
         setVector(&delta, D_800F4B08.vx - actor->unk0.position.vx,
             D_800F4B08.vy - actor->unk0.position.vy,
             D_800F4B08.vz - actor->unk0.position.vz);

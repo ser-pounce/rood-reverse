@@ -28,8 +28,8 @@ typedef struct {
     u_char unk9;
     signed char unkA;
     char effect;
-    short unkC;
-    short unkE;
+    u_short unkC;
+    u_short unkE;
     int unk10;
     char unk14;
     char unk15;

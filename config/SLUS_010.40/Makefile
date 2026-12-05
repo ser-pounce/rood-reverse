@@ -3,12 +3,11 @@ $(BUILD)/data/SLUS_010.40.elf: $(SLUS_010_LDLIBS)
 $(BUILD)/data/SLUS_010.40.elf: private LDLIBS += $(SLUS_010_LDLIBS)
 $(BUILD)/data/SLUS_010.40.elf $(BUILD)/data/SLUS_010.40.sym.elf: private LDSCRIPT := link.ld
 $(BUILD)/data/SLUS_010.40.elf: private LDFLAGS += \
-	'--defsym=SLUS_TEXT_SIZE=ALIGN(_32568_ROM_END,0x800)-0x800' \
-	--defsym=.ctors=0x80010000 \
+	'--defsym=SLUS_TEXT_SIZE=ALIGN(_32568_ROM_END,0x800)-_800_ROM_START' \
+	--defsym=.ctors=_800_VRAM \
 	--defsym=__nCtors=0x00000000 \
-	--defsym=.dtors=0x80010000 \
+	--defsym=.dtors=_800_VRAM \
 	--defsym=__nDtors=0x00000000 \
-	--defsym=g_pActiveMusicConfig2=0x80037820\
 	--defsym=vs_scratch=0x1F800000
 
 # The executable image is a whole number of 2048-byte CD sectors

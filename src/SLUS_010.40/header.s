@@ -5,7 +5,7 @@ header:
     .word   0, 0
     .word   __SN_ENTRY_POINT
     .word   0
-    .word   0x80010000
+    .word   _800_VRAM
     .word   SLUS_TEXT_SIZE
     .word   0, 0
     .word   0, 0

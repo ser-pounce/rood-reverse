@@ -2,6 +2,9 @@
 #include "common.h"
 #include "44F14.h"
 
+extern signed char D_800E91AC[];
+VS_HIDDEN(D_800E91AC);
+
 extern u_char D_800E9278[];
 VS_HIDDEN(D_800E9278);
 

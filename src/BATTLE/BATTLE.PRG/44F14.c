@@ -38,7 +38,6 @@ void func_800AFDE8(int, SVECTOR*, int);
 int func_800B101C(D_800F45E0_t*);
 
 extern u_char D_800E91A4[];
-extern signed char D_800E91AC[];
 extern signed char D_800E91BC[];
 extern signed char D_800E91CC[];
 extern signed char D_800E91DC[];

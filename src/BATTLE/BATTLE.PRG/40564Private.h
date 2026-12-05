@@ -17,6 +17,9 @@ VS_HIDDEN(func_800A92B8);
 int func_800A9378(int, int, int, int);
 VS_HIDDEN(func_800A9378);
 
+int func_800A9530(D_800F4538_t*, SVECTOR*);
+VS_HIDDEN(func_800A9530);
+
 void moveActorToTile(int, vs_TilePosition*, int, int);
 VS_HIDDEN(moveActorToTile);
 
@@ -50,8 +53,14 @@ VS_HIDDEN(func_800A9FD0);
 void func_800AA454(int, vs_TilePosition*, int);
 VS_HIDDEN(func_800AA454);
 
+void func_800AA600(int, SVECTOR*, int);
+VS_HIDDEN(func_800AA600);
+
 void func_800AA620(int, SVECTOR*, int);
 VS_HIDDEN(func_800AA620);
+
+void func_800AA698(int, SVECTOR*, int);
+VS_HIDDEN(func_800AA698);
 
 void func_800AA850(int, short, int);
 VS_HIDDEN(func_800AA850);

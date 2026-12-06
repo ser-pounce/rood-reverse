@@ -68,6 +68,10 @@ void getBoneMatrix(int actorId, int bone, MATRIX* matrix, u_long* length);
 #define WEP_SZ(x) (VS_##x##_WEP_SIZE / (SECTOR_SIZE * 4))
 #define CCBT(x) (VS_00CCBT##x##_SEQ_LBA - VS_00CCBT1_SEQ_LBA)
 #define CCBT_SZ(x) (VS_00CCBT##x##_SEQ_SIZE / (SECTOR_SIZE * 4))
+#define BTB_LBA_OFFSET(x, y) (VS_00BT##x##B##y##_SEQ_LBA - VS_00BT1B00_SEQ_LBA)
+#define BTB_SECTOR_SIZE(x, y) (VS_00BT##x##B##y##_SEQ_SIZE / (SECTOR_SIZE * 4))
+#define BTB(x) { BTB_LBA_OFFSET(x, 00), BTB_LBA_OFFSET(x, 01), BTB_LBA_OFFSET(x, 02), BTB_LBA_OFFSET(x, 03) }
+#define BTB_SZ(x) { BTB_SECTOR_SIZE(x, 00), BTB_SECTOR_SIZE(x, 01), BTB_SECTOR_SIZE(x, 02), BTB_SECTOR_SIZE(x, 03) }
 
 static u_short shpLbaOffsets[] = { SHP(00), SHP(01), SHP(02), SHP(03), SHP(04), SHP(05),
     SHP(06), SHP(07), SHP(08), SHP(09), SHP(0A), SHP(0B), SHP(0C), SHP(0D), SHP(0E),
@@ -262,30 +266,30 @@ static u_short ccbtLbaOffsets[] = { CCBT(1), CCBT(2), CCBT(3), CCBT(4), CCBT(5),
 static u_char ccbtSectorSizes[] = { CCBT_SZ(1), CCBT_SZ(2), CCBT_SZ(3), CCBT_SZ(4),
     CCBT_SZ(5), CCBT_SZ(6), CCBT_SZ(7), CCBT_SZ(8), CCBT_SZ(9), CCBT_SZ(A) };
 
-static u_short D_800E8EA8[][4] = {
-    { 0x0000, 0x0002, 0x0004, 0x0007 },
-    { 0x0009, 0x000C, 0x000E, 0x0011 },
-    { 0x0014, 0x0016, 0x0019, 0x001C },
-    { 0x001F, 0x0023, 0x0027, 0x002B },
-    { 0x002E, 0x0032, 0x0035, 0x0039 },
-    { 0x003C, 0x003E, 0x0041, 0x0044 },
-    { 0x0047, 0x004B, 0x004F, 0x0053 },
-    { 0x0057, 0x0059, 0x005C, 0x005F },
-    { 0x0063, 0x0066, 0x0069, 0x006D },
-    { 0x0072, 0x0075, 0x0079, 0x007C },
+static u_short btbLbaOffsets[][4] = {
+    BTB(1),
+    BTB(2),
+    BTB(3),
+    BTB(4),
+    BTB(5),
+    BTB(6),
+    BTB(7),
+    BTB(8),
+    BTB(9),
+    BTB(A),
 };
 
-static u_char D_800E8F00[][4] = {
-    { 02, 02, 03, 02 },
-    { 03, 02, 03, 03 },
-    { 02, 03, 03, 03 },
-    { 04, 04, 04, 03 },
-    { 04, 03, 04, 03 },
-    { 02, 03, 03, 03 },
-    { 04, 04, 04, 04 },
-    { 02, 03, 03, 04 },
-    { 03, 03, 04, 05 },
-    { 03, 04, 03, 04 },
+static u_char btbSectorSizes[][4] = {
+    BTB_SZ(1),
+    BTB_SZ(2),
+    BTB_SZ(3),
+    BTB_SZ(4),
+    BTB_SZ(5),
+    BTB_SZ(6),
+    BTB_SZ(7),
+    BTB_SZ(8),
+    BTB_SZ(9),
+    BTB_SZ(A),
 };
 
 extern u_char loadShpState;
@@ -1759,10 +1763,10 @@ int func_8009BE5C(vs_ObjectData* object)
 
         case 4:
         special:
-            sectors = D_800E8F00[object->material - 1][object->modelId];
+            sectors = btbSectorSizes[object->material - 1][object->modelId];
 
             if (!sectors) {
-                sectors = D_800E8F00[1][0];
+                sectors = btbSectorSizes[1][0];
                 object->material = 2;
                 object->modelId = 0;
             }
@@ -1774,8 +1778,8 @@ int func_8009BE5C(vs_ObjectData* object)
                 return -2;
             }
 
-            D_800F22D8.lba =
-                D_800E8EA8[object->material - 1][object->modelId] + VS_00BT1B00_SEQ_LBA;
+            D_800F22D8.lba = btbLbaOffsets[object->material - 1][object->modelId]
+                           + VS_00BT1B00_SEQ_LBA;
             break;
 
         case 5:

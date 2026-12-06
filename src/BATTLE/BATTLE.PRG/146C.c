@@ -96,6 +96,7 @@ typedef struct {
     int count;
     GeometryObject object;
     MeshHeader mesh;
+    MpdQuad quad;
 } D_800E8548_t;
 
 typedef struct {
@@ -291,7 +292,6 @@ extern int D_800E8498;
 extern short D_800E849C[];
 extern char D_800E84AC[][4];
 extern D_800E8548_t D_800E8548;
-extern MpdQuad D_800E8594;
 extern RECT D_800E85BC;
 extern RECT D_800E85C4;
 extern int D_800F1858;
@@ -17197,29 +17197,28 @@ void func_8008DF14(void)
 
 void func_8008E19C(int arg0, int arg1, short arg2, u_int arg3)
 {
+    MpdQuad* quad;
+    CVECTOR* color;
     int i;
-    char (*var_t0)[4];
-    void* p;
 
-    D_800E8594.x0 = arg0 + 0x80;
-    D_800E8594.z0 = arg1 + 0x80;
-    D_800E8594.y0 = arg2;
+    quad = &D_800E8548.quad;
+    quad->x0 = arg0 + 0x80;
+    quad->z0 = arg1 + 0x80;
+    quad->y0 = arg2;
 
-    var_t0 = (char (*)[4]) & D_800E8594.r0;
-    for (i = 0; i < 3;) {
-        ++i;
-        (*var_t0)[0] = arg3;
-        (*var_t0)[1] = arg3;
-        (*var_t0)[2] = arg3;
-        ++var_t0;
+    color = quad->color;
+    for (i = 0; i < 3; ++i, ++color) {
+        color->r = arg3;
+        color->g = arg3;
+        color->b = arg3;
     }
-    var_t0 += 3;
 
-    (*var_t0)[0] = arg3;
-    (*var_t0)[1] = arg3;
-    (*var_t0)[2] = arg3;
-    p = &D_800E8594.r0;
-    func_8009723C(p - 0x58, firstPersonRendering);
+    // The fourth vertex color is not contiguous with the first three, 12 bytes past them.
+    color += 3;
+    color->r = arg3;
+    color->g = arg3;
+    color->b = arg3;
+    func_8009723C(&D_800E8548, firstPersonRendering);
 }
 
 /**
@@ -18579,11 +18578,12 @@ D_800E8548_t D_800E8548 = {
     { 0x40FF, -2, { 0, 0, 0 }, { 0, 0, 0 }, 0x44,
         { { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }, { 0, 0, 0 } } },
     { 0, 1 },
+    { 0x80, 0, 0x80, 0, 0, -16, -16, 0, 0,
+        { { 0x80, 0x80, 0x80, 0x3E }, { 0x80, 0x80, 0x80, 0 },
+            { 0x80, 0x80, 0x80, 0x9F } },
+        0, 0x80, 0x38B4, 0x1F, 0x80, 0x31, -16, 0, -16, 0x1F,
+        { 0x80, 0x80, 0x80, 0x9F } },
 };
-
-MpdQuad D_800E8594 = { 0x80, 0, 0x80, 0, 0, -16, -16, 0, 0, 0x80, 0x80, 0x80, 0x3E, 0x80,
-    0x80, 0x80, 0, 0x80, 0x80, 0x80, 0x9F, 0, 0x80, 0x38B4, 0x1F, 0x80, 0x31, -16, 0, -16,
-    0x1F, 0x80, 0x80, 0x80, 0x9F };
 
 RECT D_800E85BC = { 0x40, 0x180, 8, 0x20 };
 

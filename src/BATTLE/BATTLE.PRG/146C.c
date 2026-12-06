@@ -93,17 +93,10 @@ typedef struct {
 } D_800F1910_t;
 
 typedef struct {
-    short unk0;
-    short unk2;
-    short unk4;
-    short unk6;
-    int unk8;
-    char unkC[3][4];
-    int unk18;
-    int unk1C;
-    int unk20;
-    char unk24[4];
-} D_800E8594_t;
+    int count;
+    GeometryObject object;
+    MeshHeader mesh;
+} D_800E8548_t;
 
 typedef struct {
     int unk0[4];
@@ -290,16 +283,15 @@ extern int D_800E8204[];
 extern u_short D_800E82F4[];
 extern int (*hitFunctions[])(vs_Action*, HitEntity*, HitEntity*, int, int);
 extern int (*attackPrerequisiteFunctions[])(vs_Action*, u_char*);
-extern void (*actionEffectMediators[])(vs_Action*, HitEntity*, HitEntity*, int, int);
+extern int (*actionEffectMediators[])(vs_Action*, HitEntity*, HitEntity*, int, int);
 extern short (*statCalculators[])(vs_Action*, HitEntity*, HitEntity*, int, int);
 extern int D_800E8490;
 extern int D_800E8494;
 extern int D_800E8498;
 extern short D_800E849C[];
 extern char D_800E84AC[][4];
-extern MATRIX D_800E856C;
-extern D_800E8594_t D_800E8594;
-extern char D_800E85A0[];
+extern D_800E8548_t D_800E8548;
+extern MpdQuad D_800E8594;
 extern RECT D_800E85BC;
 extern RECT D_800E85C4;
 extern int D_800F1858;
@@ -11248,7 +11240,7 @@ int clearStatus(int arg0, HitEntity* entity)
     return ret;
 }
 
-void statCalculatorNop(UNUSED vs_Action* arg0, UNUSED HitEntity* arg1,
+short statCalculatorNop(UNUSED vs_Action* arg0, UNUSED HitEntity* arg1,
     UNUSED HitEntity* arg2, UNUSED int arg3, UNUSED int arg4)
 {
 }
@@ -17182,8 +17174,8 @@ void func_8008DF14(void)
 
             if ((var_s3->unkB != 0) && (var_s3->unk6 < 0x10)) {
                 if (var_s2 != 0) {
-                    vs_main_memcpy(
-                        &D_800E856C, &VS_SCRATCH->viewMatrix, sizeof D_800E856C);
+                    vs_main_memcpy(&D_800E8548.object.matrix, &VS_SCRATCH->viewMatrix,
+                        sizeof D_800E8548.object.matrix);
                     D_800F1D6C += vs_gametime_vblanksPerFrame;
                     if (D_800F1D6C >= 8) {
                         D_800F1D6C -= 8;
@@ -17209,11 +17201,11 @@ void func_8008E19C(int arg0, int arg1, short arg2, u_int arg3)
     char (*var_t0)[4];
     void* p;
 
-    D_800E8594.unk0 = arg0 + 0x80;
-    D_800E8594.unk4 = arg1 + 0x80;
-    D_800E8594.unk2 = arg2;
+    D_800E8594.x0 = arg0 + 0x80;
+    D_800E8594.z0 = arg1 + 0x80;
+    D_800E8594.y0 = arg2;
 
-    var_t0 = D_800E8594.unkC;
+    var_t0 = (char (*)[4]) & D_800E8594.r0;
     for (i = 0; i < 3;) {
         ++i;
         (*var_t0)[0] = arg3;
@@ -17226,7 +17218,7 @@ void func_8008E19C(int arg0, int arg1, short arg2, u_int arg3)
     (*var_t0)[0] = arg3;
     (*var_t0)[1] = arg3;
     (*var_t0)[2] = arg3;
-    p = D_800E85A0;
+    p = &D_800E8594.r0;
     func_8009723C(p - 0x58, firstPersonRendering);
 }
 
@@ -18348,3 +18340,251 @@ const Skybox skybox = {
         { 25, 24, 9, 0 },
     },
 };
+
+char D_800E8184[] = { 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0 };
+
+u_char D_800E8194[] = { 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+u_char D_800E81B4[] = { 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0 };
+
+u_char D_800E81C4[] = { 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0 };
+
+u_char D_800E81D4[] = { 0, 7, 7, 7, 7, 7, 7, 7, 7, 0x20, 0x80, 7, 7, 0, 0x17, 0 };
+
+char wepIdCategories[] = { 0, 0x0C, 0x18, 0x22, 0x32, 0x38, 0x3E, 0x46, 0x52, 0x5A, 0x8E,
+    0x38, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0 };
+
+u_char D_800E8200[] = { 1, 2, 0, 3 };
+
+int D_800E8204[] = { 2, 4, 1, 8 };
+
+u_int itemCategorySizes[] = { 0x60, 0x7F, 0xFE, 0x105, 0x134, 0x143, 0x1CA, 0x200 };
+
+int (*hitFunctions[])(vs_Action*, HitEntity*, HitEntity*, int, int) = {
+    invalidHitFunction,
+    func_8007E97C,
+    getHitGemModifier,
+    getAgilityDifference,
+    getIntelligenceDifference,
+    getAgilityDifference2,
+    getRiskModifier,
+    getChainEvasionModifier,
+};
+
+int (*attackPrerequisiteFunctions[])(vs_Action*, u_char*) = {
+    hitPrerequisiteNever0,
+    hitPrerequisiteAlways0,
+    hitPrerequisiteAlways1,
+    hitPrerequisiteAlways2,
+    hitPrerequisiteUndead,
+    hitPrerequisiteNotUndead,
+    hitPrerequisiteNever1,
+    hitPrerequisiteNever2,
+    hitPrerequisiteNever3,
+    hitPrerequisiteCanApplyStrDown,
+    hitPrerequisiteCanApplyIntDown,
+    hitPrerequisiteCanApplyAglDown,
+    hitPrerequisiteCanApplyEquipDown,
+    hitPrerequisiteCanApplyHalfMove,
+    hitPrerequisiteCanApplyStrUp,
+    hitPrerequisiteCanApplyIntUp,
+    hitPrerequisiteCanApplyAglUp,
+    hitPrerequisiteCanApplyEquipUp,
+    hitPrerequisiteCanApplyQuicken,
+    hitPrerequisiteCanApplySilence,
+    hitPrerequisiteCanApplyMagicWard,
+    hitPrerequisiteCanApplyRegen,
+    hitPrerequisiteCanApplyParalysis,
+    hitPrerequisiteCanApplyPoison,
+    hitPrerequisiteCanApplyNumbness,
+    hitPrerequisiteCanApplyCurse,
+    hitPrerequisiteCanApplyAirAttackUp,
+    hitPrerequisiteCanApplyFireAttackUp,
+    hitPrerequisiteCanApplyEarthAttackUp,
+    hitPrerequisiteCanApplyWaterAttackUp,
+    hitPrerequisiteCanApplyAirDefenseUp,
+    hitPrerequisiteCanApplyFireDefenseUp,
+    hitPrerequisiteCanApplyEarthDefenseUp,
+    hitPrerequisiteCanApplyWaterDefenseUp,
+    hitPrerequisiteCanApplyBanish,
+    hitPrerequisiteCanApplyExorcise,
+    hitPrerequisiteCanApplyDrain,
+    hitPrerequisiteUnused0,
+    hitPrerequisiteUnused1,
+    hitPrerequisiteUnused2,
+};
+
+u_short D_800E82F4[] = { 0x64, 0x64, 0x64, 0x64, 0x64, 0x64, 0x64, 0x64, 0x64, 0x32, 0x64,
+    0 };
+
+short (*statCalculators[])(vs_Action*, HitEntity*, HitEntity*, int, int) = {
+    statCalculatorNop,
+    getLastValue,
+    getPhysicalAttackDamageWithoutStatusModifiers,
+    getMagicAttackDamage,
+    previousHitFactor0,
+    hpLostFactor,
+    previousHitFactor1,
+    factorCurrentHp,
+    getWeaponPp,
+    factorMagicDamageReceived,
+    factorPhysicalDamageReceived0,
+    mpLostFactor,
+    damageFromTrapPanel,
+    calculateHpHealed,
+    hpHealedFromHealPanel,
+    itemRecovery,
+    getRecoverableHp,
+    getRecoverableMp,
+    previousHitFactor2,
+    factorMagicDamageReceivedOfType,
+    factorPhysicalDamageReceived1,
+    factorSpellCost,
+    factorDamageReceived,
+    getEquippedShieldDp,
+    factorLastValue,
+    getPhysicalAttackDamageWithStatusModifiers,
+    getRisk,
+};
+
+int (*actionEffectMediators[])(vs_Action*, HitEntity*, HitEntity*, int, int) = {
+    func_80083990,
+    func_80083998,
+    func_800839E8,
+    func_80083A38,
+    func_80083A88,
+    func_80083AD8,
+    func_80083B28,
+    func_80083B78,
+    func_80083BC8,
+    func_80083C18,
+    func_80083C68,
+    func_80083CB8,
+    func_80083D08,
+    func_80083D2C,
+    func_80083D7C,
+    func_80083DEC,
+    func_80083E3C,
+    func_80083E8C,
+    func_80083EDC,
+    func_80083F2C,
+    func_80083F50,
+    func_80083F74,
+    func_80083F98,
+    func_80083FBC,
+    func_80083FE0,
+    func_80084004,
+    func_80084028,
+    func_8008404C,
+    func_8008409C,
+    func_800840EC,
+    func_8008413C,
+    func_8008418C,
+    func_800841C8,
+    func_80084228,
+    func_80084248,
+    func_800842AC,
+    func_800842F0,
+    func_80084310,
+    func_80084340,
+    func_80084370,
+    func_80084390,
+    func_80084440,
+    func_800844F0,
+    func_80084570,
+    func_800845F0,
+    func_80084670,
+    func_800846F0,
+    func_80084770,
+    func_800847F0,
+    func_80084870,
+    increaseStrengthRand,
+    increaseIntelligenceRand,
+    increaseAgilityRand,
+    increaseMaxHpRand,
+    increaseMaxMpRand,
+    decreaseStrengthRand,
+    decreaseIntelligenceRand,
+    decreaseAglityRand,
+    func_80084B70,
+    func_80084CAC,
+    func_80084D44,
+    func_80084DA8,
+    func_80084E28,
+    func_80084EA0,
+    func_80084EEC,
+    func_80084F40,
+    func_80084F94,
+    func_80084FF0,
+    func_80084FF8,
+    func_80085000,
+};
+
+int D_800E8490 = 0;
+
+int D_800E8494 = 0;
+
+int D_800E8498 = 0;
+
+short D_800E849C[] = { 0, 2, 8, 0xF, 0x14, 0x15, 0x16, 0x17 };
+
+char D_800E84AC[][4] = {
+    { 32, 14, 51, 28 },
+    { 32, 20, 49, 1 },
+    { 48, 5, 53, 1 },
+    { 28, 14, 28, 15 },
+    { 48, 6, 48, 8 },
+    { 48, 14, 48, 15 },
+    { 49, 4, 49, 5 },
+    { 51, 5, 51, 6 },
+    { 52, 1, 52, 3 },
+    { 30, 3, 53, 20 },
+    { 30, 5, 30, 6 },
+    { 48, 3, 48, 11 },
+    { 48, 10, 48, 18 },
+    { 50, 16, 50, 17 },
+    { 53, 17, 53, 18 },
+    { 52, 1, 52, 2 },
+    { 29, 3, 54, 1 },
+    { 48, 19, 48, 26 },
+    { 48, 23, 48, 25 },
+    { 53, 15, 53, 16 },
+    { 55, 18, 55, 19 },
+    { 55, 17, 55, 18 },
+    { 28, 1, 32, 1 },
+};
+
+int vs_battle_mapCompletionFlags[] = {
+    0xFF3FFE00,
+    0xBEBFDFF7,
+    0xFFFFFDE8,
+    0xDFFFFE6F,
+    0xFFFFF807,
+    0xFFFBE87D,
+    0xF007FFFF,
+    0xFFFFFFFF,
+    0xFFFFFFFF,
+    0xFFFFFFFF,
+    0xFFDFFFFF,
+    0xFFFFFFFF,
+    0x0EFFFFFF,
+    0,
+    0,
+    0,
+};
+
+D_800E8548_t D_800E8548 = {
+    1,
+    { 0x40FF, -2, { 0, 0, 0 }, { 0, 0, 0 }, 0x44,
+        { { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }, { 0, 0, 0 } } },
+    { 0, 1 },
+};
+
+MpdQuad D_800E8594 = { 0x80, 0, 0x80, 0, 0, -16, -16, 0, 0, 0x80, 0x80, 0x80, 0x3E, 0x80,
+    0x80, 0x80, 0, 0x80, 0x80, 0x80, 0x9F, 0, 0x80, 0x38B4, 0x1F, 0x80, 0x31, -16, 0, -16,
+    0x1F, 0x80, 0x80, 0x80, 0x9F };
+
+RECT D_800E85BC = { 0x40, 0x180, 8, 0x20 };
+
+RECT D_800E85C4 = { 0, 0x140, 4, 0x10 };

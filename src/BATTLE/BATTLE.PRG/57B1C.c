@@ -16,7 +16,7 @@ void func_800C031C(void)
     int index;
     int x;
     int y;
-    short* edges;
+    u_short* edges;
 
     if (D_800EB9B8 == NULL) {
         D_800EB9B8 = vs_main_allocHeap(sizeof *D_800EB9B8);

@@ -102,6 +102,23 @@
     : "+r"( r1 ) \
     : "r"( r0 ) )
 
+// Read-only register loads for V0-V2: r0 = vx | vy << 16, r1 = vz
+#define gte_ldv0reg_ro(r0, r1) __asm__ volatile ( \
+    "mtc2 %0, $0;" \
+    "mtc2 %1, $1" \
+    : \
+    : "r"( r0 ), "r"( r1 ) )
+#define gte_ldv1reg_ro(r0, r1) __asm__ volatile ( \
+    "mtc2 %0, $2;" \
+    "mtc2 %1, $3" \
+    : \
+    : "r"( r0 ), "r"( r1 ) )
+#define gte_ldv2reg_ro(r0, r1) __asm__ volatile ( \
+    "mtc2 %0, $4;" \
+    "mtc2 %1, $5" \
+    : \
+    : "r"( r0 ), "r"( r1 ) )
+
 // Single-word vertex XY loads (no Z)
 #define gte_ldvxy0(r0) __asm__ volatile ( "lwc2 $0, 0( %0 )" : : "r"( r0 ) )
 #define gte_ldvxy1(r0) __asm__ volatile ( "lwc2 $2, 0( %0 )" : : "r"( r0 ) )

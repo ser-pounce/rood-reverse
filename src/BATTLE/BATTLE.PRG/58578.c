@@ -1216,33 +1216,50 @@ void func_800C2E24(SVECTOR* position, MATRIX* m, int scale)
     z = ((position->vz >> 7) - 4) << 7;
     edges = &D_800EB9B8->unk44B4[(((D_800EB9B8->unk22 - ONE / 8) >> 10) & 3) * 180];
 
+// Projects both ends of the tile edge packed in key (start x/z in bits 0-3/4-7, end x/z
+// in bits 8-11/12-15) at height vy. BEGIN leaves the start in fx0 (x << 16) and y0 and
+// the end's rtps in flight.
+#define PROJECT_EDGE_BEGIN(key, vy)                                                      \
+    fx0 = vs_getXY_2(x + (((key) & 0xF) << 7), vy);                                      \
+    __asm__ volatile("sll   $2, %2, 3;"                                                  \
+                     "andi  $2, $2, 0x780;"                                              \
+                     "addu  %1, %3, $2;"                                                 \
+                     "mtc2  %4, $0;"                                                     \
+                     "mtc2  %1, $1;"                                                     \
+                     "srl   %0, %2, 5;"                                                  \
+                     "andi  %0, %0, 0x780;"                                              \
+                     "rtps;"                                                             \
+                     "addu  %0, %0, %3"                                                  \
+        : "=&r"(y1), "=&r"(y0)                                                           \
+        : "r"(key), "r"(z), "r"(fx0)                                                     \
+        : "$2");                                                                         \
+    fx1 = vs_getXY_2(x + (((key) >> 1) & 0x780), vy);                                    \
+    __asm__ volatile("mfc2  %0, $14;"                                                    \
+                     "mtc2  %2, $0;"                                                     \
+                     "mtc2  %3, $1;"                                                     \
+                     "sra   %1, %0, 16;"                                                 \
+                     "sll   %0, %0, 16;"                                                 \
+                     "rtps"                                                              \
+        : "=&r"(fx0), "=&r"(y0)                                                          \
+        : "r"(fx1), "r"(y1))
+
+// Reads the end into fx1/y1 and rounds both x values to 16.16 + 0.5.
+#define PROJECT_EDGE_END()                                                               \
+    __asm__ volatile("mfc2  %0, $14;"                                                    \
+                     "addu  %1, %1, 0x8000;"                                             \
+                     "sra   %2, %0, 16"                                                  \
+        : "=&r"(fx1), "+r"(fx0), "=r"(y1));                                              \
+    fx1 = (fx1 << 16) + 32768
+
     for (i = 0; i < 180; ++i) {
         if (edgeFlags[i] == 0) {
             continue;
         }
 
         k = edges[i];
-        fx0 = vs_getXY_2(x + ((k & 0xF) << 7), posY);
-        y0 = z + ((k << 3) & 0x780);
-        gte_ldv0reg_ro(fx0, y0);
-        // Fills the 2-cycle mtc2-to-rtps delay slot; "+r"(k) keeps register order.
-        __asm__ volatile("srl %0, %1, 5;"
-                         "andi %0, %0, 0x780;"
-                         "rtps"
-            : "=r"(y1), "+r"(k));
-        y1 += z;
-        fx1 = vs_getXY_2(x + (((u_int)k >> 1) & 0x780), posY);
-        gte_stsxy2reg(fx0);
-        gte_ldv0reg_ro(fx1, y1);
-        y0 = fx0 >> 16;
-        fx0 <<= 16;
-        gte_rtps_b2();
+        PROJECT_EDGE_BEGIN((u_int)k, posY);
         edgeFlags[i] = 0;
-        gte_stsxy2reg(fx1);
-        // Fills the mfc2 load delay slot; gcc 2.8.1 rejects +0x8000 in plain C addition.
-        __asm__ volatile("addu %0, %0, 0x8000" : "+r"(fx0));
-        y1 = fx1 >> 16;
-        fx1 = (fx1 << 16) + 32768;
+        PROJECT_EDGE_END();
 
         if ((y0 - y1 >= -2) && (y0 - y1 <= 2)) {
             edgeFlags[i] = (fx1 < fx0) ? 0xFF : 0x7F;
@@ -1342,25 +1359,9 @@ void func_800C2E24(SVECTOR* position, MATRIX* m, int scale)
             k = ((k >> 8) | (k << 8)) & 0xFFFF;
         }
 
-        fx0 = vs_getXY_2(x + ((k & 0xF) << 7), posY - startX);
-        y0 = z + ((k << 3) & 0x780);
-        gte_ldv0reg_ro(fx0, y0);
-        __asm__ volatile("srl %0, %1, 5;"
-                         "andi %0, %0, 0x780;"
-                         "rtps"
-            : "=r"(y1), "+r"(k));
-        y1 += z;
-        fx1 = vs_getXY_2(x + ((k >> 1) & 0x780), posY - startX);
-        gte_stsxy2reg(fx0);
-        gte_ldv0reg_ro(fx1, y1);
-        y0 = fx0 >> 16;
-        fx0 <<= 16;
-        gte_rtps_b2();
+        PROJECT_EDGE_BEGIN(k, posY - startX);
         startX = fx0 >> 16;
-        gte_stsxy2reg(fx1);
-        __asm__ volatile("addu %0, %0, 0x8000" : "+r"(fx0));
-        y1 = fx1 >> 16;
-        fx1 = (fx1 << 16) + 32768;
+        PROJECT_EDGE_END();
 
         if (y1 <= 0) {
             continue;
@@ -1552,6 +1553,9 @@ void func_800C2E24(SVECTOR* position, MATRIX* m, int scale)
             }
         }
     }
+
+#undef PROJECT_EDGE_BEGIN
+#undef PROJECT_EDGE_END
 
     for (i = 0; i < 9; ++i) {
         for (k = 0; k < 9; ++k) {

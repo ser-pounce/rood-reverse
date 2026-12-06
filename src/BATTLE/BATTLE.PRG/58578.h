@@ -34,9 +34,9 @@ typedef struct {
     D_800F19CC_t5* unk44;
     MenuShapeVertex unk48[297];
     D_800EB9B8_unk990 unk990[24];
-    char unkB70[0x3800];
+    short unkB70[7168];
     int unk4370[81];
-    short unk44B4[720];
+    u_short unk44B4[720];
     char text[100];
     u_char unk4AB8[0x64];
 } D_800EB9B8_t;

@@ -33,6 +33,39 @@ typedef struct {
     } box;
 } LabelBoxPrim;
 
+typedef struct {
+    u_long tag;
+    struct {
+        u_long tpage;
+        u_long r0g0b0code;
+        u_long x0y0;
+        u_long x1y1;
+    } line;
+} TargetLinePrim;
+
+typedef union {
+    int raw;
+    DVECTOR vec;
+} TargetScreenXY;
+
+typedef struct {
+    short left;
+    short right;
+} TargetTriSpan;
+
+typedef struct {
+    TargetScreenXY verts[4];
+    TargetTriSpan spans[141];
+} TargetTriWork;
+
+typedef struct {
+    TargetScreenXY sxy;
+    union {
+        int raw;
+        short value;
+    } otz;
+} TargetRingVertex;
+
 int func_800C1034(func_800C1564_t* arg0, u_short* arg1);
 int func_800C123C(func_800C1564_t* arg0, u_short* arg1, int arg2);
 int func_800C1384(func_800C1564_t* arg0, u_short* arg1, int arg2);
@@ -41,6 +74,7 @@ void func_800C20B4(void);
 void func_800C253C(int type);
 int func_800FA188(int x, int z, int* offset);
 
+extern u_short D_800EA130[];
 extern short D_800EA234[];
 extern short D_800EA2C4[];
 extern u_char D_800EA438[];
@@ -49,6 +83,8 @@ extern int D_800EA670[];
 extern int D_800EA684[];
 extern int D_800EA698[];
 extern u_char D_800EA6AC;
+extern u_short D_800EA6B0[];
+extern short D_800EA818[];
 
 void func_800C0D78(void)
 {
@@ -1068,7 +1104,803 @@ void func_800C2B0C(SVECTOR* position, u_int row)
     }
 }
 
-INCLUDE_ASM("build/src/BATTLE/BATTLE.PRG/nonmatchings/58578", func_800C2E24);
+void func_800C2E24(SVECTOR* position, MATRIX* m, int scale)
+{
+    u_char* tileFlags = VS_SCRATCH_AT(u_char*, 0x88);
+    int* grid = D_800EB9B8->unk4370;
+    u_char* edgeFlags;
+    u_char* spanCounts;
+    short* spans;
+    u_short* edges;
+    int posY;
+    int i;
+    int x;
+    int z;
+    int k;
+    int j;
+    int y0;
+    int y1;
+    int fx0;
+    int fx1;
+    int startX;
+    TargetLinePrim* prim;
+    int fill = 0x01010101;
+
+    for (i = 20; i >= 0; --i) {
+        ((int*)tileFlags)[i] = fill;
+    }
+
+    tileFlags[83] = 0;
+
+    for (i = 21; i < 122; ++i) {
+        ((int*)tileFlags)[i] = 0;
+    }
+
+    posY = position->vy;
+    i = 0;
+
+#define SAMPLE_TILE(cellIndex, outIndex)                                                 \
+    k = grid[cellIndex];                                                                 \
+    fx0 = (k << 15) >> 17;                                                               \
+    fx1 = k >> 17;                                                                       \
+                                                                                         \
+    if (posY >= fx0) {                                                                   \
+        if (k & 1) {                                                                     \
+            int diff = posY - fx0;                                                       \
+                                                                                         \
+            if (diff > 48) {                                                             \
+                diff = 48;                                                               \
+            }                                                                            \
+                                                                                         \
+            tileFlags[outIndex] = diff;                                                  \
+        }                                                                                \
+    } else if ((fx1 == 0) || (fx1 < posY)) {                                             \
+        tileFlags[outIndex] = 0;                                                         \
+    }
+
+    switch (((D_800EB9B8->unk22 - ONE / 8) >> 10) & 3) {
+    case 0:
+        for (z = 0; z <= 72; z += 9) {
+            for (x = 0; x < 9; ++i, ++x) {
+                SAMPLE_TILE(x + z, i)
+            }
+        }
+        break;
+
+    case 1:
+        for (x = 0; x < 9; ++x) {
+            for (z = 72; z >= 0; ++i, z -= 9) {
+                SAMPLE_TILE(x + z, i)
+            }
+        }
+        break;
+
+    case 2:
+        for (z = 72; z >= 0; z -= 9) {
+            for (x = 8; x >= 0; ++i, --x) {
+                SAMPLE_TILE(x + z, i)
+            }
+        }
+        break;
+
+    case 3:
+        for (x = 8; x >= 0; --x) {
+            for (z = 0; z <= 72; ++i, z += 9) {
+                SAMPLE_TILE(x + z, i)
+            }
+        }
+        break;
+    }
+
+#undef SAMPLE_TILE
+
+    edgeFlags = tileFlags + 308;
+    i = 0;
+
+    for (z = 0; z <= 152; z += 19) {
+        for (x = 0; x < 9; ++x) {
+            if (tileFlags[i++] == 0) {
+                u_char* edge = &edgeFlags[x + z];
+
+                edge[0] = 1 - edge[0];
+                edge[9] = 1 - edge[9];
+                edge[10] = 1 - edge[10];
+                edge[19] = 1 - edge[19];
+            }
+        }
+    }
+
+    spanCounts = edgeFlags - 224;
+    spans = D_800EB9B8->unkB70;
+    x = ((position->vx >> 7) - 4) << 7;
+    z = ((position->vz >> 7) - 4) << 7;
+    edges = &D_800EB9B8->unk44B4[(((D_800EB9B8->unk22 - ONE / 8) >> 10) & 3) * 180];
+
+    for (i = 0; i < 180; ++i) {
+        if (edgeFlags[i] == 0) {
+            continue;
+        }
+
+        k = edges[i];
+        fx0 = vs_getXY_2(x + ((k & 0xF) << 7), posY);
+        y0 = z + ((k << 3) & 0x780);
+        gte_ldv0reg_ro(fx0, y0);
+        // Fills the 2-cycle mtc2-to-rtps delay slot; "+r"(k) keeps register order.
+        __asm__ volatile("srl %0, %1, 5;"
+                         "andi %0, %0, 0x780;"
+                         "rtps"
+            : "=r"(y1), "+r"(k));
+        y1 += z;
+        fx1 = vs_getXY_2(x + (((u_int)k >> 1) & 0x780), posY);
+        gte_stsxy2reg(fx0);
+        gte_ldv0reg_ro(fx1, y1);
+        y0 = fx0 >> 16;
+        fx0 <<= 16;
+        gte_rtps_b2();
+        edgeFlags[i] = 0;
+        gte_stsxy2reg(fx1);
+        // Fills the mfc2 load delay slot; gcc 2.8.1 rejects +0x8000 in plain C addition.
+        __asm__ volatile("addu %0, %0, 0x8000" : "+r"(fx0));
+        y1 = fx1 >> 16;
+        fx1 = (fx1 << 16) + 32768;
+
+        if ((y0 - y1 >= -2) && (y0 - y1 <= 2)) {
+            edgeFlags[i] = (fx1 < fx0) ? 0xFF : 0x7F;
+            edgeFlags[i + 180] = y0;
+        }
+
+        if (y0 < y1) {
+            if ((y1 <= 0) || (y0 >= 224)) {
+                continue;
+            }
+
+            k = (y0 >= 0) ? y0 : 0;
+
+            if (edgeFlags[i] == 0) {
+                int count = spanCounts[k];
+
+                if (((fx1 - fx0) >= 0) ? ((count + 1) & 1) : (count & 1)) {
+                    edgeFlags[i] = spanCounts[k] + 1;
+                }
+            }
+
+            fx1 = ((fx1 - fx0) >> 15) * D_800EA130[y1 - y0];
+
+            if (y1 > 224) {
+                y1 = 224;
+            }
+
+            edgeFlags[i + 180] = y1;
+
+            while (y0 < 0) {
+                ++y0;
+                fx0 += fx1;
+            }
+
+            do {
+                spans[y0 * 32 + spanCounts[y0]++] = fx0 >> 16;
+                ++y0;
+                fx0 += fx1;
+            } while (y0 < y1);
+        }
+
+        if (y1 >= y0) {
+            continue;
+        }
+
+        if ((y0 <= 0) || (y1 >= 224)) {
+            continue;
+        }
+
+        k = (y1 >= 0) ? y1 : 0;
+
+        if (edgeFlags[i] == 0) {
+            int count = spanCounts[k];
+
+            if (((fx0 - fx1) >= 0) ? ((count + 1) & 1) : (count & 1)) {
+                edgeFlags[i] = spanCounts[k] + 129;
+            }
+        }
+
+        fx0 = ((fx0 - fx1) >> 15) * D_800EA130[y0 - y1];
+
+        if (y0 > 224) {
+            y0 = 224;
+        }
+
+        edgeFlags[i + 180] = y0;
+
+        while (y1 < 0) {
+            ++y1;
+            fx1 += fx0;
+        }
+
+        do {
+            spans[y1 * 32 + spanCounts[y1]++] = fx1 >> 16;
+            ++y1;
+            fx1 += fx0;
+        } while (y1 < y0);
+    }
+
+    for (i = 10; i < 170; ++i) {
+        j = edgeFlags[i];
+
+        if (j == 0) {
+            continue;
+        }
+
+        k = D_800EA6B0[i];
+        startX = tileFlags[k & 0xFF] + tileFlags[k >> 8];
+
+        if (startX < 2) {
+            continue;
+        }
+
+        k = edges[i];
+
+        if (j & 0x80) {
+            k = ((k >> 8) | (k << 8)) & 0xFFFF;
+        }
+
+        fx0 = vs_getXY_2(x + ((k & 0xF) << 7), posY - startX);
+        y0 = z + ((k << 3) & 0x780);
+        gte_ldv0reg_ro(fx0, y0);
+        __asm__ volatile("srl %0, %1, 5;"
+                         "andi %0, %0, 0x780;"
+                         "rtps"
+            : "=r"(y1), "+r"(k));
+        y1 += z;
+        fx1 = vs_getXY_2(x + ((k >> 1) & 0x780), posY - startX);
+        gte_stsxy2reg(fx0);
+        gte_ldv0reg_ro(fx1, y1);
+        y0 = fx0 >> 16;
+        fx0 <<= 16;
+        gte_rtps_b2();
+        startX = fx0 >> 16;
+        gte_stsxy2reg(fx1);
+        __asm__ volatile("addu %0, %0, 0x8000" : "+r"(fx0));
+        y1 = fx1 >> 16;
+        fx1 = (fx1 << 16) + 32768;
+
+        if (y1 <= 0) {
+            continue;
+        }
+
+        if ((j & 0x7F) == 0x7F) {
+            fx0 = startX;
+            y1 = edgeFlags[i + 180];
+            fx1 >>= 16;
+
+            if (y1 >= 224) {
+                y1 = 224;
+            }
+
+            if (y0 < 0) {
+                y0 = 0;
+            }
+
+            for (; y0 < y1; ++y0) {
+                for (k = 0; k < spanCounts[y0]; k += 2) {
+                    int spanRight = spans[y0 * 32 + k + 1];
+                    int spanLeft;
+                    int mode;
+
+                    if (fx0 >= spanRight) {
+                        continue;
+                    }
+
+                    spanLeft = spans[y0 * 32 + k];
+
+                    if (spanLeft >= fx1) {
+                        break;
+                    }
+
+                    mode = spanLeft < fx0;
+
+                    if (fx1 < spanRight) {
+                        mode += 2;
+                    }
+
+                    switch (mode) {
+                    case 0:
+                        spanCounts[y0] -= 2;
+
+                        for (j = k; j < spanCounts[y0]; ++j) {
+                            spans[y0 * 32 + j] = spans[y0 * 32 + j + 2];
+                        }
+
+                        break;
+
+                    case 1:
+                        spans[y0 * 32 + k + 1] = fx0;
+                        break;
+
+                    case 2:
+                        spans[y0 * 32 + k] = fx1;
+                        break;
+
+                    case 3:
+                        for (j = spanCounts[y0] - 1; j > k; --j) {
+                            spans[y0 * 32 + j + 2] = spans[y0 * 32 + j];
+                        }
+
+                        spanCounts[y0] += 2;
+                        spans[y0 * 32 + j + 1] = fx0;
+                        spans[y0 * 32 + j + 2] = fx1;
+                        break;
+                    }
+
+                    break;
+                }
+            }
+        } else {
+            fx1 = ((fx1 - fx0) >> 15) * D_800EA130[y1 - y0];
+
+            if (y1 > 224) {
+                y1 = 224;
+            }
+
+            while (y0 < 0) {
+                ++y0;
+                fx0 += fx1;
+            }
+
+            if (j & 1) {
+                for (; y0 < y1; ++y0, fx0 += fx1) {
+                    for (k = 0; k < spanCounts[y0]; k += 2) {
+                        if (spans[y0 * 32 + k + 1] <= (fx0 >> 16)) {
+                            continue;
+                        }
+
+                        if (spans[y0 * 32 + k] < (fx0 >> 16)) {
+                            if (spans[y0 * 32 + k] < startX) {
+                                for (j = spanCounts[y0] - 1; j > k; --j) {
+                                    spans[y0 * 32 + j + 2] = spans[y0 * 32 + j];
+                                }
+
+                                spanCounts[y0] += 2;
+                                spans[y0 * 32 + j + 1] = startX;
+                                k += 2;
+                            }
+
+                            spans[y0 * 32 + k] = fx0 >> 16;
+                        }
+
+                        break;
+                    }
+                }
+
+                y0 = edgeFlags[i + 180];
+                fx0 >>= 16;
+
+                for (; y1 < y0; ++y1) {
+                    for (k = 0; k < spanCounts[y1]; k += 2) {
+                        if (fx0 >= spans[y1 * 32 + k + 1]) {
+                            continue;
+                        }
+
+                        if (spans[y1 * 32 + k] < fx0) {
+                            if (spans[y1 * 32 + k] < startX) {
+                                for (j = spanCounts[y1] - 1; j > k; --j) {
+                                    spans[y1 * 32 + j + 2] = spans[y1 * 32 + j];
+                                }
+
+                                spanCounts[y1] += 2;
+                                spans[y1 * 32 + j + 1] = startX;
+                                k += 2;
+                            }
+
+                            spans[y1 * 32 + k] = fx0;
+                        }
+
+                        break;
+                    }
+                }
+            } else {
+                for (; y0 < y1; ++y0, fx0 += fx1) {
+                    for (k = 0; k < spanCounts[y0]; k += 2) {
+                        int spanRight = spans[y0 * 32 + k + 1];
+
+                        if ((fx0 >> 16) >= spanRight) {
+                            continue;
+                        }
+
+                        if (spans[y0 * 32 + k] < (fx0 >> 16)) {
+                            if (startX < spanRight) {
+                                for (j = spanCounts[y0] - 1; j > k; --j) {
+                                    spans[y0 * 32 + j + 2] = spans[y0 * 32 + j];
+                                }
+
+                                spanCounts[y0] += 2;
+                                spans[y0 * 32 + j + 2] = startX;
+                            }
+
+                            spans[y0 * 32 + k + 1] = fx0 >> 16;
+                        }
+
+                        break;
+                    }
+                }
+
+                y0 = edgeFlags[i + 180];
+                fx0 >>= 16;
+
+                for (; y1 < y0; ++y1) {
+                    for (k = 0; k < spanCounts[y1]; k += 2) {
+                        int spanRight = spans[y1 * 32 + k + 1];
+
+                        if (fx0 >= spanRight) {
+                            continue;
+                        }
+
+                        if (fx0 >= spans[y1 * 32 + k]) {
+                            if (startX < spanRight) {
+                                for (j = spanCounts[y1] - 1; j > k; --j) {
+                                    spans[y1 * 32 + j + 2] = spans[y1 * 32 + j];
+                                }
+
+                                spanCounts[y1] += 2;
+                                spans[y1 * 32 + j + 2] = startX;
+                            }
+
+                            spans[y1 * 32 + k + 1] = fx0;
+                        }
+
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < 9; ++i) {
+        for (k = 0; k < 9; ++k) {
+            int vy;
+            int baseX;
+            int tileX;
+            int baseZ;
+            int tileZ;
+            TargetScreenXY* vert;
+
+            j = D_800EB9B8->unk4AB8[k + i * 9];
+
+            if (j == 0) {
+                continue;
+            }
+
+            startX = 0x38847780 >> j;
+            baseX = position->vx >> 7;
+            tileX = k - 4;
+            x = baseX + tileX;
+            baseZ = position->vz >> 7;
+            tileZ = i - 4;
+            z = baseZ + tileZ;
+
+            fx0 = vs_getXY_2((x + (startX & 1)) << 7, posY);
+            y0 = (z + ((startX >> 1) & 1)) << 7;
+            gte_ldv0reg_ro(fx0, y0);
+            fx0 = vs_getXY_2((x + ((startX >> 2) & 1)) << 7, posY);
+            y0 = (z + ((startX >> 3) & 1)) << 7;
+            gte_ldv1reg_ro(fx0, y0);
+            fx0 = vs_getXY_2((x + ((startX >> 4) & 1)) << 7, posY);
+            y0 = (z + ((startX >> 5) & 1)) << 7;
+            gte_ldv2reg_ro(fx0, y0);
+            gte_rtpt2();
+            gte_stsxy0(&((TargetTriWork*)edgeFlags)->verts[0].raw);
+            gte_stsxy1(&((TargetTriWork*)edgeFlags)->verts[1].raw);
+            gte_stsxy2(&((TargetTriWork*)edgeFlags)->verts[2].raw);
+
+            j = ((TargetTriWork*)edgeFlags)->verts[0].vec.vy;
+            startX = j;
+            ((TargetTriWork*)edgeFlags)->verts[3].raw =
+                ((TargetTriWork*)edgeFlags)->verts[0].raw;
+            vy = ((TargetTriWork*)edgeFlags)->verts[1].vec.vy;
+
+            if (vy < j) {
+                j = vy;
+            }
+
+            if (startX < vy) {
+                startX = vy;
+            }
+
+            vy = ((TargetTriWork*)edgeFlags)->verts[2].vec.vy;
+
+            if (vy < j) {
+                j = vy;
+            }
+
+            if (startX < vy) {
+                startX = vy;
+            }
+
+            if (j < 0) {
+                j = 0;
+            }
+
+            if (startX > 224) {
+                startX = 224;
+            }
+
+            for (z = 0, vert = ((TargetTriWork*)edgeFlags)->verts; z < 3; ++vert, ++z) {
+                x = vert[0].raw;
+                y0 = x >> 16;
+                fx0 = (x << 16) + 32768;
+                x = vert[1].raw;
+                fx1 = (x << 16) + 32768;
+                y1 = x >> 16;
+
+                if (y0 < y1) {
+                    fx1 = ((fx1 - fx0) >> 15) * D_800EA130[y1 - y0];
+
+                    if (y1 > 224) {
+                        y1 = 224;
+                    }
+
+                    while (y0 < 0) {
+                        ++y0;
+                        fx0 += fx1;
+                    }
+
+                    for (; y0 < y1; ++y0, fx0 += fx1) {
+                        ((TargetTriWork*)((y0 - j) * 4 + edgeFlags))->spans[0].right =
+                            fx0 >> 16;
+                    }
+                } else {
+                    fx0 = ((fx0 - fx1) >> 15) * D_800EA130[y0 - y1];
+
+                    if (y0 > 224) {
+                        y0 = 224;
+                    }
+
+                    while (y1 < 0) {
+                        ++y1;
+                        fx1 += fx0;
+                    }
+
+                    for (; y1 < y0; ++y1, fx1 += fx0) {
+                        ((TargetTriWork*)((y1 - j) * 4 + edgeFlags))->spans[0].left =
+                            fx1 >> 16;
+                    }
+                }
+            }
+
+            for (z = j; z < startX; ++z) {
+                fx0 = ((TargetTriWork*)((z - j) * 4 + edgeFlags))->spans[0].left;
+                fx1 = ((TargetTriWork*)((z - j) * 4 + edgeFlags))->spans[0].right;
+
+                for (x = 0; x < spanCounts[z]; x += 2) {
+                    int spanRight = spans[z * 32 + x + 1];
+                    int spanLeft;
+                    int mode;
+
+                    if (fx0 >= spanRight) {
+                        continue;
+                    }
+
+                    spanLeft = spans[z * 32 + x];
+
+                    if (spanLeft >= fx1) {
+                        break;
+                    }
+
+                    mode = spanLeft < fx0;
+
+                    if (fx1 < spanRight) {
+                        mode += 2;
+                    }
+
+                    switch (mode) {
+                    case 0:
+                        spanCounts[z] -= 2;
+
+                        for (y0 = x; y0 < spanCounts[z]; ++y0) {
+                            spans[z * 32 + y0] = spans[z * 32 + y0 + 2];
+                        }
+
+                        break;
+
+                    case 1:
+                        spans[z * 32 + x + 1] = fx0;
+                        break;
+
+                    case 2:
+                        spans[z * 32 + x] = fx1;
+                        break;
+
+                    case 3:
+                        for (y0 = spanCounts[z] - 1; y0 > x; --y0) {
+                            spans[z * 32 + y0 + 2] = spans[z * 32 + y0];
+                        }
+
+                        spanCounts[z] += 2;
+                        spans[z * 32 + y0 + 1] = fx0;
+                        spans[z * 32 + y0 + 2] = fx1;
+                        break;
+                    }
+
+                    break;
+                }
+            }
+        }
+    }
+
+    fx0 = (m->m[0][0] * scale + ONE / 2) >> 12;
+    y0 = (m->m[2][0] * scale + ONE / 2) >> 12;
+    fx1 = (m->m[0][2] * scale + ONE / 2) >> 12;
+    y1 = (m->m[2][2] * scale + ONE / 2) >> 12;
+    k = 224;
+    posY <<= 16;
+
+    for (scale = 0; scale < 32; ++scale) {
+        j = D_800EA818[scale + 8];
+        startX = D_800EA818[scale];
+        x = ((position->vx + ((fx0 * j + y0 * startX + ONE / 2) >> 12)) & 0xFFFF) | posY;
+        z = position->vz + ((fx1 * j + y1 * startX + ONE / 2) >> 12);
+
+        gte_ldv0reg_ro(x, z);
+        gte_rtps2();
+        gte_stsxy(&((TargetRingVertex*)edgeFlags)[scale].sxy.raw);
+        gte_stszotz(&((TargetRingVertex*)edgeFlags)[scale].otz.raw);
+
+        if (((TargetRingVertex*)edgeFlags)[scale].sxy.vec.vy < k) {
+            k = ((TargetRingVertex*)edgeFlags)[scale].sxy.vec.vy;
+            i = scale;
+        }
+    }
+
+    scale = i;
+
+    while (1) {
+        i = (i - 1) & 0x1F;
+        fx0 = ((TargetRingVertex*)edgeFlags)[(i + 1) & 0x1F].sxy.raw;
+        fx1 = ((TargetRingVertex*)edgeFlags)[i].sxy.raw;
+        y0 = fx0 >> 16;
+        y1 = fx1 >> 16;
+
+        if ((y0 == y1) || (y1 < 0)) {
+            if (i == scale) {
+                break;
+            }
+
+            continue;
+        }
+
+        if ((y1 < y0) || (y0 >= 224)) {
+            break;
+        }
+
+        fx0 = (fx0 << 16) + 32768;
+        fx1 = (fx1 << 16) + 32768;
+        fx1 = ((fx1 - fx0) >> 15) * D_800EA130[y1 - y0];
+
+        if (y1 > 224) {
+            y1 = 224;
+        }
+
+        // BUG: Advances only one row, so the span index can remain negative.
+        if (y0 < 0) {
+            ++y0;
+            fx0 += fx1;
+        }
+
+        do {
+            z = fx0 >> 16;
+            x = spanCounts[y0];
+
+            for (; x > 0; x -= 2) {
+                if (spans[y0 * 32 + x - 2] < z) {
+                    if (z < spans[y0 * 32 + x - 1]) {
+                        spans[y0 * 32 + x - 1] = z;
+                    }
+
+                    break;
+                }
+            }
+
+            spanCounts[y0] = x;
+            ++y0;
+            fx0 += fx1;
+        } while (y0 < y1);
+    }
+
+    i = scale;
+    prim = vs_scratch.nextPrim;
+
+    while (1) {
+        i = (i + 1) & 0x1F;
+        fx0 = ((TargetRingVertex*)edgeFlags)[(i - 1) & 0x1F].sxy.raw;
+        fx1 = ((TargetRingVertex*)edgeFlags)[i].sxy.raw;
+        y0 = fx0 >> 16;
+        y1 = fx1 >> 16;
+
+        if ((y0 == y1) || (y1 < 0)) {
+            if (i == scale) {
+                break;
+            }
+
+            continue;
+        }
+
+        if ((y1 < y0) || (y0 >= 224)) {
+            break;
+        }
+
+        j = (((TargetRingVertex*)edgeFlags)[(i - 1) & 0x1F].otz.value << 16) + 32768;
+        startX = (((TargetRingVertex*)edgeFlags)[i].otz.value << 16) + 32768;
+        startX = ((startX - j) >> 15) * D_800EA130[y1 - y0];
+        fx0 = (fx0 << 16) + 32768;
+        fx1 = (fx1 << 16) + 32768;
+        fx1 = ((fx1 - fx0) >> 15) * D_800EA130[y1 - y0];
+
+        if (y1 > 224) {
+            y1 = 224;
+        }
+
+        while (y0 < 0) {
+            ++y0;
+            fx0 += fx1;
+            j += startX;
+        }
+
+        do {
+            z = j >> 16;
+
+            if ((u_int)z < 2048) {
+                u_long* ot;
+
+                posY = vs_getRGB0Raw(primLineF2SemiTrans, (y0 >> 1) << 8);
+                ot = (u_long*)vs_scratch.depthOt + z;
+                z = fx0 >> 16;
+                x = spanCounts[y0];
+
+                for (; x > 0; x -= 2) {
+                    int left;
+                    int right;
+
+                    k = *(int*)&spans[y0 * 32 + x - 2];
+                    left = spans[y0 * 32 + x - 2];
+                    right = k >> 16;
+
+                    if (left >= right) {
+                        continue;
+                    }
+
+                    if (left < z) {
+                        if (z >= right) {
+                            break;
+                        }
+
+                        prim->tag = vs_getTag(prim->line, *ot);
+                        prim->line.tpage = vs_getTpage(
+                            0, 0, clut4Bit, semiTransparencyFull, ditheringOn);
+                        prim->line.r0g0b0code = posY;
+                        prim->line.x0y0 = vs_getXY_2(z, y0);
+                        prim->line.x1y1 = ((u_int)k >> 16) | (y0 << 16);
+                        *ot = ((u_long)prim << 8) >> 8;
+                        ++prim;
+                        break;
+                    }
+
+                    prim->tag = vs_getTag(prim->line, *ot);
+                    prim->line.tpage =
+                        vs_getTpage(0, 0, clut4Bit, semiTransparencyFull, ditheringOn);
+                    prim->line.r0g0b0code = posY;
+                    prim->line.x0y0 = vs_getXY_2(k, y0);
+                    prim->line.x1y1 = ((u_int)k >> 16) | (y0 << 16);
+                    *ot = ((u_long)prim << 8) >> 8;
+                    ++prim;
+                }
+            }
+
+            ++y0;
+            fx0 += fx1;
+            j += startX;
+        } while (y0 < y1);
+    }
+
+    vs_scratch.nextPrim = prim;
+}
 
 void func_800C4650(D_800F19CC_t5* arg0, int arg1)
 {

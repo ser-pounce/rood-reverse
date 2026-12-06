@@ -99,9 +99,11 @@ void func_800DCBD8(func_800DCAA0_t* arg0)
     arg0->unkC_19 = threshold + (threshold >> 2) + (threshold >> 5);
 }
 
-INCLUDE_RODATA("build/src/BATTLE/BATTLE.PRG/nonmatchings/74088", D_80069B68);
+// RCS id of the original source file, followed by two stray padding bytes.
+const char D_80069B68[84] =
+    "$Header: /dfs/c/vs/routine/RCS/kashitan.lib,v 4.4 2000/02/17 05:24:45 ktani Exp $\0#\x12";
 
-INCLUDE_RODATA("build/src/BATTLE/BATTLE.PRG/nonmatchings/74088", D_80069BBC);
+const u_int D_80069BBC[] = { 0x7E0, 0x810, 0x1FF80000, 0x2000, 0x8000 };
 
 static inline int getStatusScore(func_800DC888_t* stats)
 {

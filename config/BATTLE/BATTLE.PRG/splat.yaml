@@ -71,6 +71,8 @@ segments:
       - [0x7DDDC, hasm]
       - [0x7EE98, c]
       - [0x7F984, data]
+      - [0x81E20, .data, 58578]
+      - [0x81E70, data]
       - [0x82068, vsStringTable, statusStrings]
       - [0x823AC, databin]
       - [0x82DC8, .data, menuLbas]

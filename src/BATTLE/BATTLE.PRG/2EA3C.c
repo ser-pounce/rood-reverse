@@ -120,21 +120,9 @@ typedef struct {
 } SubdivContext;
 
 typedef struct {
-    SVECTOR pos;
-    CVECTOR color;
-} SkyboxVertex;
-
-typedef struct {
     VECTOR pos;
     CVECTOR color;
 } TransformedSkyboxVertex;
-
-typedef struct {
-    u_char v0;
-    u_char v1;
-    u_char v2;
-    u_char pad;
-} SkyboxTri;
 
 typedef struct {
     DVECTOR min;
@@ -871,10 +859,10 @@ void func_800981B8(int minX, int minY, int maxX, int maxY)
     clipMaxY = maxY;
 }
 
-void func_8009820C(void* arg0)
+void func_8009820C(const Skybox* skybox)
 {
-    const SkyboxVertex* srcVerts = arg0;
-    const SkyboxTri* tris = (const SkyboxTri*)(srcVerts + 34);
+    const SkyboxVertex* srcVerts = skybox->vertices;
+    const SkyboxTri* tris = skybox->tris;
     TransformedSkyboxVertex verts[34];
     u_long* ot = VS_SCRATCH->depthOt;
     POLY_G3* poly = VS_SCRATCH->nextPrim;

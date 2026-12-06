@@ -293,15 +293,25 @@ static u_char btbSectorSizes[][4] = {
 };
 
 u_char vs_battle_loadObjectDataState = 0;
-static u_char D_800E8F29;
-static u_char loadShpState;
-static u_char D_800E8F2B;
+static u_char D_800E8F29 = 0;
+static u_char loadShpState = 0;
+static u_char D_800E8F2B = 0;
+u_char D_800E8F2C = 0;
+u_char loadEtmState = 0;
 
-extern u_char loadEtmState;
-extern u_char D_800E8FA8[];
+short D_800E8F30[] = { 0, 1, 0, 1, 2, 1, 2, 1, 10, 0, 10, 0, 10, 0, 10, 0, 11, 0, 11, 0,
+    11, 0, 11, 0, 13, 1, 13, 1, 13, 1, 13, 1, 14, 1, 14, 1, 14, 1, 14, 1, 15, 1, 15, 1,
+    15, 1, 15, 1 };
+
+u_char D_800E8F90[] = { 2, 3, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1,
+    2, 3 };
+
+static u_char D_800E8FA8[] = { 0, 0, 64, 0, 128, 0, 0, 32, 64, 32, 128, 32 };
+
 extern void* D_800E8FB4[];
 extern int D_800E8FC4;
 extern u_char weaponMaterialPaletteMap[];
+
 extern u_char D_800E9030[];
 extern u_char weaponCategorySfx[];
 extern u_char D_800E919C[];
@@ -342,8 +352,6 @@ extern u_int D_800F49E0;
 
 extern u_char D_800F2450[];
 extern u_char D_800E909C[];
-extern short D_800E8F30[];
-extern u_char D_800E8F2C;
 
 int vs_battle_getEmptyObjectDataSlot(void)
 {

@@ -5,6 +5,7 @@
 #include "30DB0Private.h"
 #include "40564Private.h"
 #include "573B8.h"
+#include "battleUi.h"
 #include "579C0.h"
 #include "57B1C.h"
 #include "5BF94Private.h"
@@ -1945,4 +1946,9 @@ int func_800C4734(void)
     return 2;
 }
 
-INCLUDE_RODATA("build/src/BATTLE/BATTLE.PRG/nonmatchings/58578", D_80069860);
+char* vs_battle_limbNames[] = { "", "#HEAD", "#R.ARM", "#L.ARM", "#LEGS", "#TAIL",
+    "#BODY", "#CHEST", "#ABDOMEN", "#R.LEG", "#L.LEG", "#MOUTH", "#NECK", "#WINGS",
+    "#R.ARM", "#L.ARM", "#TARGET", "#WEAPON", "#SHIELD", "#ACCESSORY" };
+
+// Unreferenced empty string that follows the pooled literals.
+const char D_800698F4[] = "";

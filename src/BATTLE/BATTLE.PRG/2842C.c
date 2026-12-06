@@ -225,8 +225,8 @@ void func_8009651C(SVECTOR*, int);
 void func_8009695C(int, int, D_800F1BAC_t*);
 void func_800970BC(void);
 
-extern int (*D_800E85CC[])(D_800F1DD8_t2*);
-extern int (*D_800E85E8[])(func_80092B04_t*, func_80092B04_t2*);
+extern int (*D_800E85CC[])(void*);
+extern int (*D_800E85E8[])(func_80092F74_t*, func_80092F74_t2*);
 extern int D_800E861C[];
 extern short D_800E8634[];
 extern RECT D_800E8640[];
@@ -632,8 +632,9 @@ void func_80091B04(void)
     }
 }
 
-int func_80091C6C(func_80091C6C_t* arg0)
+int func_80091C6C(void* data)
 {
+    func_80091C6C_t* arg0 = data;
     func_80091C6C_t* quad = arg0;
     void* base = vs_battle_roomData.geometrySection;
 
@@ -674,8 +675,9 @@ int func_80091C6C(func_80091C6C_t* arg0)
     return 1;
 }
 
-int func_80091E10(func_80091E10_t* arg0)
+int func_80091E10(void* data)
 {
+    func_80091E10_t* arg0 = data;
     func_80091E10_t* quad = arg0;
     void* base = vs_battle_roomData.geometrySection;
 
@@ -730,8 +732,9 @@ int func_80091E10(func_80091E10_t* arg0)
     return 1;
 }
 
-int func_80091FE8(func_80091FE8_t* arg0)
+int func_80091FE8(void* data)
 {
+    func_80091FE8_t* arg0 = data;
     RECT source;
     RECT halfSource;
 
@@ -793,8 +796,9 @@ int func_80091FE8(func_80091FE8_t* arg0)
     return 1;
 }
 
-int func_800923F8(D_800F1DD8_t2* arg0)
+int func_800923F8(void* data)
 {
+    D_800F1DD8_t2* arg0 = data;
     int* base = vs_battle_roomData.geometrySection;
     int* p;
     int delta;
@@ -847,7 +851,7 @@ int func_800923F8(D_800F1DD8_t2* arg0)
     return 0;
 }
 
-int func_80092540(void) { return 0; }
+int func_80092540(UNUSED void* arg0) { return 0; }
 
 void func_80092548(void)
 {
@@ -1045,8 +1049,12 @@ int func_80092B04(func_80092B04_t* arg0, int arg1, D_800F1DD8_t* arg2)
                         if (temp_s0->unk2 == 0xB) {
                             break;
                         }
-                        while (D_800E85E8[temp_s0->unk2](arg0, temp_s0) != 0) { }
-                    } else if (D_800E85E8[temp_s0->unk2](arg0, temp_s0) != 0) {
+                        while (D_800E85E8[temp_s0->unk2](
+                                   (func_80092F74_t*)arg0, (func_80092F74_t2*)temp_s0)
+                               != 0) { }
+                    } else if (D_800E85E8[temp_s0->unk2](
+                                   (func_80092F74_t*)arg0, (func_80092F74_t2*)temp_s0)
+                               != 0) {
                         break;
                     }
                     arg0->unk4 = (char*)arg0->unk4 + temp_s0->unk0;
@@ -1161,7 +1169,7 @@ int func_80092F74(func_80092F74_t* arg0, UNUSED func_80092F74_t2* arg1)
     return 0;
 }
 
-int func_80092F98(func_80092F74_t* arg0, func_80092F74_t2* arg1)
+int func_80092F98(UNUSED func_80092F74_t* arg0, func_80092F74_t2* arg1)
 {
     showGeometryObject(arg1->unk4[0].s32);
     return 0;
@@ -1260,7 +1268,7 @@ int func_80093364(func_80092F74_t* arg0)
     return 0;
 }
 
-int func_8009352C(func_80092F74_t* arg0, func_80092F74_t2* arg1)
+int func_8009352C(UNUSED func_80092F74_t* arg0, func_80092F74_t2* arg1)
 {
     if (vs_battle_roomData.section14 != NULL) {
         if ((arg1->unk4[0].u16[0] == 0) || (D_800F1D00 != 0)) {
@@ -1275,7 +1283,7 @@ int func_8009352C(func_80092F74_t* arg0, func_80092F74_t2* arg1)
     return 0;
 }
 
-int func_800935B8(func_80092F74_t* arg0, func_80092F74_t2* arg1)
+int func_800935B8(UNUSED func_80092F74_t* arg0, func_80092F74_t2* arg1)
 {
     if (vs_battle_roomData.section14 != NULL) {
         vs_main_evictBankSfx(0x200, vs_battle_roomData.section14, arg1->unk4[0].u16[1]);
@@ -1290,13 +1298,13 @@ int func_800935F8(UNUSED func_80092F74_t* arg0, func_80092F74_t2* arg1)
     return 0;
 }
 
-int func_8009361C(UNUSED func_80092F74_t* unk0, func_80092F74_t2* arg1)
+int func_8009361C(UNUSED func_80092F74_t* arg0, func_80092F74_t2* arg1)
 {
     hideGeometryObject(arg1->unk4[0].s32);
     return 0;
 }
 
-int func_80093640(func_80092F74_t* arg0, func_80092F74_t2* arg1)
+int func_80093640(UNUSED func_80092F74_t* arg0, func_80092F74_t2* arg1)
 {
     if (D_800F1DD8[arg1->unk4[0].s32 + 0x40].unk0 != 0) {
         vs_main_freeHeap(D_800F1DD8[arg1->unk4[0].s32 + 0x40].unk4);
@@ -1483,60 +1491,7 @@ int func_80093B04(SVECTOR* arg0)
     return 0;
 }
 
-static int const D_80068F04[][4] = { { vs_getXY(-6, -22), vs_getXY(18, -22),
-                                         vs_getXY(-6, 1), vs_getXY(18, 1) },
-    { vs_getXY(-17, -22), vs_getXY(7, -22), vs_getXY(-17, 1), vs_getXY(7, 1) },
-    { vs_getXY(-10, -29), vs_getXY(20, -29), vs_getXY(-10, 1), vs_getXY(20, 1) },
-    { vs_getXY(-19, -29), vs_getXY(9, -29), vs_getXY(-19, 1), vs_getXY(9, 1) },
-    { vs_getXY(-9, -16), vs_getXY(11, -16), vs_getXY(-9, -3), vs_getXY(11, -3) },
-    { vs_getXY(-10, -16), vs_getXY(10, -16), vs_getXY(-10, -3), vs_getXY(10, -3) } };
-
-static u_short const D_80068F64[][4] = { { vs_getUV(64, 16), vs_getUV(88, 16),
-                                             vs_getUV(64, 39), vs_getUV(88, 39) },
-    { vs_getUV(87, 16), vs_getUV(63, 16), vs_getUV(87, 39), vs_getUV(63, 39) },
-    { vs_getUV(121, 17), vs_getUV(151, 17), vs_getUV(121, 47), vs_getUV(151, 47) },
-    { vs_getUV(150, 17), vs_getUV(120, 17), vs_getUV(150, 47), vs_getUV(120, 47) },
-    { vs_getUV(160, 17), vs_getUV(180, 17), vs_getUV(160, 30), vs_getUV(180, 30) },
-    { vs_getUV(179, 17), vs_getUV(159, 17), vs_getUV(179, 30), vs_getUV(159, 30) } };
-
-static int const D_80068F94[] = { vs_getXY(-2, -16), vs_getXY(-14, -16), vs_getXY(0, -21),
-    vs_getXY(-7, -21), vs_getXY(3, -11), vs_getXY(3, -11) };
-
-static RECT const D_80068FAC[] = { { 0, 64, 36, 12 }, { 0, 64, 24, 12 },
-    { 24, 64, 20, 12 }, { 44, 64, 24, 12 }, { 224, 64, 16, 12 }, { 212, 76, 32, 12 },
-    { 150, 64, 26, 12 }, { 68, 64, 40, 12 }, { 108, 64, 30, 12 }, { 138, 64, 50, 12 },
-    { 188, 64, 36, 12 }, { 0, 76, 52, 12 }, { 52, 76, 30, 12 }, { 144, 88, 58, 12 },
-    { 120, 76, 60, 12 }, { 180, 76, 30, 12 }, { 136, 88, 8, 12 }, { 104, 88, 32, 12 },
-    { 76, 88, 40, 12 }, { 0, 88, 16, 12 }, { 20, 88, 20, 12 }, { 40, 88, 30, 12 },
-    { 72, 88, 32, 12 }, { 102, 76, 16, 12 }, { 220, 100, 18, 12 }, { 152, 52, 26, 12 },
-    { 182, 40, 30, 12 }, { 214, 40, 24, 12 }, { 152, 52, 28, 12 }, { 180, 52, 40, 12 },
-    { 220, 52, 30, 12 }, { 108, 64, 30, 12 }, { 216, 28, 28, 12 } };
-
-struct {
-    u_char count;
-    u_char labels[2];
-    u_char color;
-} const D_800690B4[] = { { 1, { 31, 0 }, 0 }, { 2, { 29, 27 }, 0 }, { 2, { 30, 27 }, 0 },
-    { 2, { 28, 26 }, 0 }, { 2, { 32, 27 }, 0 }, { 2, { 1, 5 }, 0 }, { 2, { 1, 4 }, 1 },
-    { 2, { 2, 5 }, 0 }, { 2, { 2, 4 }, 1 }, { 2, { 3, 5 }, 0 }, { 2, { 3, 4 }, 1 },
-    { 1, { 7, 0 }, 2 }, { 1, { 8, 0 }, 2 }, { 1, { 9, 0 }, 2 }, { 1, { 10, 0 }, 2 },
-    { 1, { 11, 0 }, 2 }, { 1, { 12, 0 }, 2 }, { 1, { 13, 0 }, 3 }, { 1, { 14, 0 }, 3 },
-    { 2, { 15, 5 }, 0 }, { 2, { 15, 4 }, 1 }, { 2, { 16, 19 }, 2 }, { 2, { 16, 20 }, 2 },
-    { 2, { 16, 21 }, 2 }, { 2, { 16, 22 }, 2 }, { 2, { 17, 19 }, 2 },
-    { 2, { 17, 20 }, 2 }, { 2, { 17, 21 }, 2 }, { 2, { 17, 22 }, 2 }, { 0, { 0, 0 }, 0 },
-    { 0, { 0, 0 }, 0 }, { 0, { 0, 0 }, 0 } };
-
-static CVECTOR const D_80069134[] = { { 208, 208, 208 }, { 64, 192, 255 },
-    { 255, 208, 48 }, { 160, 224, 96 } };
-
-static RECT const D_80069144[] = { { 72, 160, 32, 8 }, { 76, 168, 28, 8 },
-    { 78, 176, 26, 8 }, { 78, 184, 26, 8 }, { 82, 192, 22, 8 }, { 82, 200, 22, 8 },
-    { 82, 208, 22, 8 } };
-
-static RECT const D_8006917C[] = { { 104, 160, 28, 8 }, { 104, 168, 26, 8 },
-    { 104, 176, 30, 8 }, { 104, 184, 36, 8 }, { 104, 192, 32, 8 }, { 104, 200, 18, 8 },
-    { 144, 160, 30, 8 }, { 144, 168, 14, 8 }, { 144, 176, 18, 8 }, { 144, 184, 26, 8 },
-    { 144, 192, 26, 8 }, { 144, 200, 22, 8 }, { 144, 208, 36, 8 } };
+#include "battleUiTables.h"
 
 int func_80093B68(int arg0, int arg1, u_int arg2, int arg3)
 {
@@ -2888,3 +2843,36 @@ void func_800971D4(void)
 }
 
 void func_8009722C(void) { D_800F227A = 1; }
+
+int (*D_800E85CC[])(void*) = {
+    func_80091C6C,
+    func_80091FE8,
+    func_80091E10,
+    func_80092540,
+    func_80092540,
+    func_80092540,
+    func_800923F8,
+};
+int (*D_800E85E8[])(func_80092F74_t*, func_80092F74_t2*) = {
+    func_80092C68,
+    func_80092E14,
+    func_80092F6C,
+    func_80092F74,
+    func_80092F98,
+    func_80092FBC,
+    func_8009352C,
+    func_800935B8,
+    func_80092E7C,
+    func_800935F8,
+    func_8009361C,
+    func_800936F0,
+    func_80093640,
+};
+int D_800E861C[] = { 0x17, 0x18, 1, 2, 3, 0x19 };
+short D_800E8634[] = { 1, 2, 4, 5, 5, 0 };
+RECT D_800E8640[] = {
+    { 100, 86, 11, 10 },
+    { 70, 86, 4, 10 },
+    { 160, 86, 9, 10 },
+    { 160, 86, 9, 10 },
+};

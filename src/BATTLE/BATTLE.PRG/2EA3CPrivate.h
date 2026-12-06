@@ -2,7 +2,7 @@
 #include "common.h"
 #include "2EA3C.h"
 
-void func_8009820C(void*);
+void func_8009820C(const Skybox*);
 VS_HIDDEN(func_8009820C);
 
 void func_800985AC(VECTOR*, VECTOR*, MATRIX*);

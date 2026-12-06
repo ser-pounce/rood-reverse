@@ -3,7 +3,6 @@
 #include "146CPrivate.h"
 #include "2842C.h"
 #include "38C1C.h"
-#include "3A1A0.h"
 #include "40564Private.h"
 #include "44F14Private.h"
 #include "4DEA8Private.h"
@@ -23,6 +22,7 @@
 #include "tilePosition.h"
 #include <libgte.h>
 #include <libetc.h>
+#include <libds.h>
 #include <memory.h>
 
 typedef struct {
@@ -57,20 +57,241 @@ void func_8009FD38(D_800F4538_t* arg0);
 void func_800A06B8(D_800F4538_t*, int);
 void getBoneMatrix(int actorId, int bone, MATRIX* matrix, u_long* length);
 
-extern u_short shpLbaOffsets[];
-extern u_char shpFileSectorSizes[];
-extern u_char D_800E8960[];
-extern u_short D_800E8A60[];
-extern u_char D_800E8B40[];
-extern u_short etmLbaOffsets[];
-extern u_char etmFileSectorSizes[];
-extern u_char wepFileSectorOffsets[];
-extern u_short D_800E8D00[];
-extern u_char D_800E8E80[];
-extern u_short D_800E8E8E[];
-extern u_char D_800E8EA3[];
-extern u_short D_800E8EA8[][4];
-extern u_char D_800E8EFC[][4];
+#define SHP(x) (VS_##x##_SHP_LBA - VS_00_SHP_LBA)
+#define SHP_SZ(x) (VS_##x##_SHP_SIZE / (SECTOR_SIZE * 4))
+#define NONE 0x0000
+#define ESQ(x) (VS_E##x##_ESQ_LBA - VS_E001_ESQ_LBA)
+#define ESQ_SZ(x) (VS_E##x##_ESQ_SIZE / (SECTOR_SIZE * 4))
+#define ETM(x) (VS_E##x##_ETM_LBA - VS_E001_ETM_LBA)
+#define ETM_SZ(x) (VS_E##x##_ETM_SIZE / (SECTOR_SIZE * 4))
+#define WEP(x) (VS_##x##_WEP_LBA - VS_01_WEP_LBA)
+#define WEP_SZ(x) (VS_##x##_WEP_SIZE / (SECTOR_SIZE * 4))
+#define CCBT(x) (VS_00CCBT##x##_SEQ_LBA - VS_00CCBT1_SEQ_LBA)
+#define CCBT_SZ(x) (VS_00CCBT##x##_SEQ_SIZE / (SECTOR_SIZE * 4))
+#define BTB_LBA_OFFSET(x, y) (VS_00BT##x##B##y##_SEQ_LBA - VS_00BT1B00_SEQ_LBA)
+#define BTB_SECTOR_SIZE(x, y) (VS_00BT##x##B##y##_SEQ_SIZE / (SECTOR_SIZE * 4))
+#define BTB(x) { BTB_LBA_OFFSET(x, 00), BTB_LBA_OFFSET(x, 01), BTB_LBA_OFFSET(x, 02), BTB_LBA_OFFSET(x, 03) }
+#define BTB_SZ(x) { BTB_SECTOR_SIZE(x, 00), BTB_SECTOR_SIZE(x, 01), BTB_SECTOR_SIZE(x, 02), BTB_SECTOR_SIZE(x, 03) }
+
+static u_short shpLbaOffsets[] = { SHP(00), SHP(01), SHP(02), SHP(03), SHP(04), SHP(05),
+    SHP(06), SHP(07), SHP(08), SHP(09), SHP(0A), SHP(0B), SHP(0C), SHP(0D), SHP(0E),
+    SHP(0F), SHP(10), SHP(11), SHP(12), SHP(13), SHP(14), SHP(15), SHP(16), SHP(17),
+    SHP(18), SHP(19), SHP(1A), SHP(1B), SHP(1C), SHP(1D), SHP(1E), SHP(1F), SHP(20),
+    SHP(21), SHP(22), SHP(23), SHP(24), SHP(25), SHP(26), SHP(27), SHP(28), SHP(29),
+    SHP(2A), SHP(2B), SHP(2C), SHP(2D), SHP(2E), SHP(2F), SHP(30), SHP(31), SHP(32),
+    SHP(33), SHP(34), SHP(35), SHP(36), SHP(37), SHP(38), SHP(39), SHP(3A), SHP(3B),
+    SHP(3C), SHP(3D), SHP(3E), SHP(3F), SHP(40), SHP(41), SHP(42), SHP(43), SHP(44),
+    SHP(45), NONE, SHP(47), SHP(48), SHP(49), SHP(4A), SHP(4B), SHP(4C), NONE, SHP(4E),
+    SHP(4F), SHP(50), SHP(51), SHP(52), NONE, SHP(54), NONE, NONE, NONE, SHP(58), SHP(59),
+    SHP(5A), SHP(5B), SHP(5C), SHP(5D), SHP(5E), SHP(5F), SHP(60), SHP(61), SHP(62),
+    SHP(63), SHP(64), SHP(65), SHP(66), SHP(67), SHP(68), SHP(69), SHP(6A), SHP(6B),
+    SHP(6C), SHP(6D), SHP(6E), SHP(6F), SHP(70), SHP(71), SHP(72), SHP(73), SHP(74),
+    SHP(75), SHP(76), SHP(77), SHP(78), SHP(79), SHP(7A), SHP(7B), SHP(7C), SHP(7D),
+    SHP(7E), NONE, SHP(80), SHP(81), SHP(82), SHP(83), SHP(84), SHP(85), SHP(86), SHP(87),
+    SHP(88), SHP(89), SHP(8A), SHP(8B), SHP(8C), SHP(8D), SHP(8E), SHP(8F), SHP(90),
+    SHP(91), SHP(92), SHP(93), SHP(94), SHP(95), SHP(96), SHP(97), SHP(98), SHP(99),
+    SHP(9A), SHP(9B), SHP(9C), SHP(9D), SHP(9E), SHP(9F), SHP(A0), SHP(A1), SHP(A2),
+    SHP(A3), SHP(A4), SHP(A5), SHP(A6), SHP(A7), SHP(A8), SHP(A9), SHP(AA), SHP(AB),
+    SHP(AC), SHP(AD), SHP(AE), SHP(AF), SHP(B0), SHP(B1), SHP(B2), SHP(B3), SHP(B4),
+    SHP(B5), SHP(B6), SHP(B7), SHP(B8), SHP(B9), SHP(BA), SHP(BB), SHP(BC), SHP(BD),
+    SHP(BE), SHP(BF), SHP(C0), SHP(C1), SHP(C2), SHP(C3), SHP(C4), SHP(C5), SHP(C6),
+    SHP(C7), SHP(C8), SHP(C9), SHP(CA), SHP(CB), SHP(CC), SHP(CD), SHP(CE), SHP(CF),
+    SHP(D0), NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE,
+    NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE,
+    NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE,
+    NONE, NONE, NONE, NONE, NONE, NONE };
+
+static u_char shpSectorSizes[] = { SHP_SZ(00), SHP_SZ(01), SHP_SZ(02), SHP_SZ(03),
+    SHP_SZ(04), SHP_SZ(05), SHP_SZ(06), SHP_SZ(07), SHP_SZ(08), SHP_SZ(09), SHP_SZ(0A),
+    SHP_SZ(0B), SHP_SZ(0C), SHP_SZ(0D), SHP_SZ(0E), SHP_SZ(0F), SHP_SZ(10), SHP_SZ(11),
+    SHP_SZ(12), SHP_SZ(13), SHP_SZ(14), SHP_SZ(15), SHP_SZ(16), SHP_SZ(17), SHP_SZ(18),
+    SHP_SZ(19), SHP_SZ(1A), SHP_SZ(1B), SHP_SZ(1C), SHP_SZ(1D), SHP_SZ(1E), NONE,
+    SHP_SZ(20), SHP_SZ(21), SHP_SZ(22), SHP_SZ(23), SHP_SZ(24), SHP_SZ(25), SHP_SZ(26),
+    SHP_SZ(27), SHP_SZ(28), SHP_SZ(29), SHP_SZ(2A), SHP_SZ(2B), SHP_SZ(2C), SHP_SZ(2D),
+    SHP_SZ(2E), SHP_SZ(2F), SHP_SZ(30), SHP_SZ(31), SHP_SZ(32), SHP_SZ(33), SHP_SZ(34),
+    SHP_SZ(35), SHP_SZ(36), SHP_SZ(37), SHP_SZ(38), SHP_SZ(39), SHP_SZ(3A), SHP_SZ(3B),
+    SHP_SZ(3C), SHP_SZ(3D), SHP_SZ(3E), SHP_SZ(3F), SHP_SZ(40), SHP_SZ(41), SHP_SZ(42),
+    SHP_SZ(43), SHP_SZ(44), SHP_SZ(45), NONE, SHP_SZ(47), SHP_SZ(48), SHP_SZ(49),
+    SHP_SZ(4A), SHP_SZ(4B), SHP_SZ(4C), NONE, SHP_SZ(4E), SHP_SZ(4F), SHP_SZ(50),
+    SHP_SZ(51), SHP_SZ(52), NONE, SHP_SZ(54), NONE, NONE, NONE, SHP_SZ(58), SHP_SZ(59),
+    SHP_SZ(5A), SHP_SZ(5B), SHP_SZ(5C), SHP_SZ(5D), SHP_SZ(5E), SHP_SZ(5F), SHP_SZ(60),
+    SHP_SZ(61), SHP_SZ(62), SHP_SZ(63), SHP_SZ(64), SHP_SZ(65), SHP_SZ(66), SHP_SZ(67),
+    SHP_SZ(68), SHP_SZ(69), SHP_SZ(6A), SHP_SZ(6B), SHP_SZ(6C), SHP_SZ(6D), SHP_SZ(6E),
+    SHP_SZ(6F), SHP_SZ(70), SHP_SZ(71), SHP_SZ(72), SHP_SZ(73), SHP_SZ(74), SHP_SZ(75),
+    SHP_SZ(76), SHP_SZ(77), SHP_SZ(78), SHP_SZ(79), SHP_SZ(7A), SHP_SZ(7B), SHP_SZ(7C),
+    SHP_SZ(7D), SHP_SZ(7E), NONE, SHP_SZ(80), SHP_SZ(81), SHP_SZ(82), SHP_SZ(83),
+    SHP_SZ(84), SHP_SZ(85), SHP_SZ(86), SHP_SZ(87), SHP_SZ(88), SHP_SZ(89), SHP_SZ(8A),
+    SHP_SZ(8B), SHP_SZ(8C), SHP_SZ(8D), SHP_SZ(8E), SHP_SZ(8F), SHP_SZ(90), SHP_SZ(91),
+    SHP_SZ(92), SHP_SZ(93), SHP_SZ(94), SHP_SZ(95), SHP_SZ(96), SHP_SZ(97), SHP_SZ(98),
+    SHP_SZ(99), SHP_SZ(9A), SHP_SZ(9B), SHP_SZ(9C), SHP_SZ(9D), SHP_SZ(9E), SHP_SZ(9F),
+    SHP_SZ(A0), SHP_SZ(A1), SHP_SZ(A2), SHP_SZ(A3), SHP_SZ(A4), SHP_SZ(A5), SHP_SZ(A6),
+    SHP_SZ(A7), SHP_SZ(A8), SHP_SZ(A9), SHP_SZ(AA), SHP_SZ(AB), SHP_SZ(AC), SHP_SZ(AD),
+    SHP_SZ(AE), SHP_SZ(AF), SHP_SZ(B0), SHP_SZ(B1), SHP_SZ(B2), SHP_SZ(B3), SHP_SZ(B4),
+    SHP_SZ(B5), SHP_SZ(B6), SHP_SZ(B7), SHP_SZ(B8), SHP_SZ(B9), SHP_SZ(BA), SHP_SZ(BB),
+    SHP_SZ(BC), SHP_SZ(BD), SHP_SZ(BE), SHP_SZ(BF), SHP_SZ(C0), SHP_SZ(C1), SHP_SZ(C2),
+    SHP_SZ(C3), SHP_SZ(C4), SHP_SZ(C5), SHP_SZ(C6), SHP_SZ(C7), SHP_SZ(C8), SHP_SZ(C9),
+    SHP_SZ(CA), SHP_SZ(CB), SHP_SZ(CC), SHP_SZ(CD), SHP_SZ(CE), SHP_SZ(CF), SHP_SZ(D0),
+    NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE,
+    NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE,
+    NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE,
+    NONE, NONE, NONE, NONE, NONE };
+
+static u_char D_800E8960[] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09,
+    0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17,
+    0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25,
+    0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 0x30, 0x31, 0x32, 0x33,
+    0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3A, 0x3A, 0x3C, 0x3D, 0x3E, 0x3F, 0x40, 0x41,
+    0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4A, 0x4B, 0x4C, 0x4D, 0x4E, 0x4F,
+    0x50, 0x51, 0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5A, 0x5B, 0x5C, 0x5D,
+    0x5E, 0x5F, 0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x6B,
+    0x6C, 0x6D, 0x6E, 0x6F, 0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78, 0x79,
+    0x7A, 0x7B, 0x7C, 0x7D, 0x7E, 0x7F, 0x80, 0x81, 0x82, 0x83, 0x84, 0x81, 0x81, 0x81,
+    0x81, 0x81, 0x81, 0x8B, 0x8C, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95,
+    0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xA3,
+    0xA4, 0xA5, 0xA6, 0xA7, 0xA8, 0xA9, 0xAA, 0xAB, 0xAC, 0xAD, 0xAE, 0xAF, 0xB0, 0xB1,
+    0xB2, 0xB3, 0xB4, 0xB5, 0xB6, 0xB7, 0xB8, 0xB9, 0xBA, 0xBB, 0xBC, 0xBD, 0xBE, 0xBF,
+    0xC0, 0xC1, 0xC2, 0xC3, 0xC4, 0xC5, 0xC6, 0xC7, 0xC8, 0xC9, 0xCA, 0xCB, 0xCC, 0xCD,
+    0xCE, 0xCF, 0xD0, 0xD1, 0xD2, 0xD3, 0xD4, 0xD5, 0xD6, 0xD7, 0xD8, 0xD9, 0xDA, 0xDB,
+    0xDC, 0xDD, 0xDE, 0xDF, 0xE0, 0xE1, 0xE2, 0xE3, 0xE4, 0xE5, 0xE6, 0xE7, 0xE8, 0xE9,
+    0xEA, 0xEB, 0xEC, 0xED, 0xEE, 0xEF, 0xF0, 0xF1, 0xF2, 0xF3, 0xF4, 0xF5, 0xF6, 0xF7,
+    0xF8, 0xF9, 0xFA, 0xFB, 0xFC, 0xFD, 0xFE, 0xFF };
+
+static u_short esqLbaOffsets[] = { NONE, ESQ(001), ESQ(002), ESQ(003), ESQ(004), ESQ(005),
+    ESQ(006), ESQ(007), ESQ(008), ESQ(009), ESQ(00A), ESQ(00B), ESQ(00C), ESQ(00D),
+    ESQ(00E), ESQ(00F), ESQ(010), ESQ(011), ESQ(012), ESQ(013), ESQ(014), ESQ(015),
+    ESQ(016), ESQ(017), ESQ(018), ESQ(019), ESQ(01A), ESQ(01B), ESQ(01C), ESQ(01D),
+    ESQ(01E), ESQ(01F), ESQ(020), ESQ(021), ESQ(022), ESQ(023), ESQ(024), ESQ(025),
+    ESQ(026), ESQ(027), ESQ(028), ESQ(029), ESQ(02A), ESQ(02B), ESQ(02C), ESQ(02D),
+    ESQ(02E), ESQ(02F), ESQ(030), ESQ(031), ESQ(032), ESQ(033), ESQ(034), ESQ(035),
+    ESQ(036), ESQ(037), ESQ(038), ESQ(039), ESQ(03A), ESQ(03B), ESQ(03C), ESQ(03D),
+    ESQ(03E), ESQ(03F), ESQ(040), ESQ(041), ESQ(042), ESQ(043), ESQ(044), ESQ(045),
+    ESQ(046), ESQ(047), ESQ(048), ESQ(049), ESQ(04A), ESQ(04B), ESQ(04C), ESQ(04D),
+    ESQ(04E), ESQ(04F), ESQ(050), ESQ(051), ESQ(052), ESQ(053), ESQ(054), ESQ(055),
+    ESQ(056), ESQ(057), ESQ(058), ESQ(059), ESQ(05A), ESQ(05B), ESQ(05C), ESQ(05D),
+    ESQ(05E), ESQ(05F), ESQ(060), ESQ(061), NONE, NONE, NONE, NONE, NONE, NONE, NONE,
+    NONE, NONE, NONE, NONE, NONE, NONE, NONE };
+
+static u_char esqSectorSizes[] = { NONE, ESQ_SZ(001), ESQ_SZ(002), ESQ_SZ(003),
+    ESQ_SZ(004), ESQ_SZ(005), ESQ_SZ(006), ESQ_SZ(007), ESQ_SZ(008), ESQ_SZ(009),
+    ESQ_SZ(00A), ESQ_SZ(00B), ESQ_SZ(00C), ESQ_SZ(00D), ESQ_SZ(00E), ESQ_SZ(00F),
+    ESQ_SZ(010), ESQ_SZ(011), ESQ_SZ(012), ESQ_SZ(013), ESQ_SZ(014), ESQ_SZ(015),
+    ESQ_SZ(016), ESQ_SZ(017), ESQ_SZ(018), ESQ_SZ(019), ESQ_SZ(01A), ESQ_SZ(01B),
+    ESQ_SZ(01C), ESQ_SZ(01D), ESQ_SZ(01E), ESQ_SZ(01F), ESQ_SZ(020), ESQ_SZ(021),
+    ESQ_SZ(022), ESQ_SZ(023), ESQ_SZ(024), ESQ_SZ(025), ESQ_SZ(026), ESQ_SZ(027),
+    ESQ_SZ(028), ESQ_SZ(029), ESQ_SZ(02A), ESQ_SZ(02B), ESQ_SZ(02C), ESQ_SZ(02D),
+    ESQ_SZ(02E), ESQ_SZ(02F), ESQ_SZ(030), ESQ_SZ(031), ESQ_SZ(032), ESQ_SZ(033),
+    ESQ_SZ(034), ESQ_SZ(035), ESQ_SZ(036), ESQ_SZ(037), ESQ_SZ(038), ESQ_SZ(039),
+    ESQ_SZ(03A), ESQ_SZ(03B), ESQ_SZ(03C), ESQ_SZ(03D), ESQ_SZ(03E), ESQ_SZ(03F),
+    ESQ_SZ(040), ESQ_SZ(041), ESQ_SZ(042), ESQ_SZ(043), ESQ_SZ(044), ESQ_SZ(045),
+    ESQ_SZ(046), ESQ_SZ(047), ESQ_SZ(048), ESQ_SZ(049), ESQ_SZ(04A), ESQ_SZ(04B),
+    ESQ_SZ(04C), ESQ_SZ(04D), ESQ_SZ(04E), ESQ_SZ(04F), ESQ_SZ(050), ESQ_SZ(051),
+    ESQ_SZ(052), ESQ_SZ(053), ESQ_SZ(054), ESQ_SZ(055), ESQ_SZ(056), ESQ_SZ(057),
+    ESQ_SZ(058), ESQ_SZ(059), ESQ_SZ(05A), ESQ_SZ(05B), ESQ_SZ(05C), ESQ_SZ(05D),
+    ESQ_SZ(05E), ESQ_SZ(05F), ESQ_SZ(060), ESQ_SZ(061), NONE, NONE, NONE, NONE, NONE,
+    NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE };
+
+static u_short etmLbaOffsets[] = { NONE, ETM(001), ETM(002), ETM(003), ETM(004), ETM(005),
+    ETM(006), ETM(007), ETM(008), ETM(009), ETM(00A), ETM(00B), ETM(00C), NONE, ETM(00E),
+    ETM(00F), ETM(010), ETM(011), ETM(012), ETM(013), ETM(014), ETM(015), ETM(016),
+    ETM(017), NONE, NONE, ETM(01A), ETM(01B), NONE, ETM(01D), ETM(01E), ETM(01F), NONE,
+    ETM(021), NONE, NONE, ETM(024), NONE, NONE, ETM(027), ETM(028), ETM(029), ETM(02A),
+    NONE, NONE, NONE, ETM(02E), ETM(02F), ETM(030), ETM(031), ETM(032), ETM(033),
+    ETM(034), ETM(035), ETM(036), ETM(037), ETM(038), NONE, ETM(03A), ETM(03B), NONE,
+    NONE, ETM(03E), ETM(03F), NONE, ETM(041), ETM(042), ETM(043), ETM(044), ETM(045),
+    ETM(046), ETM(047), ETM(048), ETM(049), ETM(04A), ETM(04B), ETM(04C), ETM(04D),
+    ETM(04E), ETM(04F), ETM(050), ETM(051), ETM(052), ETM(053), ETM(054), ETM(055),
+    ETM(056), ETM(057), ETM(058), ETM(059), ETM(05A), ETM(05B), ETM(05C), ETM(05D),
+    ETM(05E), NONE, ETM(060), ETM(061), NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE,
+    NONE, NONE, NONE, NONE, NONE, NONE };
+
+static u_char etmSectorSizes[] = { NONE, ETM_SZ(001), ETM_SZ(002), ETM_SZ(003),
+    ETM_SZ(004), ETM_SZ(005), ETM_SZ(006), ETM_SZ(007), ETM_SZ(008), ETM_SZ(009),
+    ETM_SZ(00A), ETM_SZ(00B), ETM_SZ(00C), NONE, ETM_SZ(00E), ETM_SZ(00F), ETM_SZ(010),
+    ETM_SZ(011), ETM_SZ(012), ETM_SZ(013), ETM_SZ(014), ETM_SZ(015), ETM_SZ(016),
+    ETM_SZ(017), NONE, NONE, ETM_SZ(01A), ETM_SZ(01B), NONE, ETM_SZ(01D), ETM_SZ(01E),
+    ETM_SZ(01F), NONE, ETM_SZ(021), NONE, NONE, ETM_SZ(024), NONE, NONE, ETM_SZ(027),
+    ETM_SZ(028), ETM_SZ(029), ETM_SZ(02A), NONE, NONE, NONE, ETM_SZ(02E), ETM_SZ(02F),
+    ETM_SZ(030), ETM_SZ(031), ETM_SZ(032), ETM_SZ(033), ETM_SZ(034), ETM_SZ(035),
+    ETM_SZ(036), ETM_SZ(037), ETM_SZ(038), NONE, ETM_SZ(03A), ETM_SZ(03B), NONE, NONE,
+    ETM_SZ(03E), ETM_SZ(03F), NONE, ETM_SZ(041), ETM_SZ(042), ETM_SZ(043), ETM_SZ(044),
+    ETM_SZ(045), ETM_SZ(046), ETM_SZ(047), ETM_SZ(048), ETM_SZ(049), ETM_SZ(04A),
+    ETM_SZ(04B), ETM_SZ(04C), ETM_SZ(04D), ETM_SZ(04E), ETM_SZ(04F), ETM_SZ(050),
+    ETM_SZ(051), ETM_SZ(052), ETM_SZ(053), ETM_SZ(054), ETM_SZ(055), ETM_SZ(056),
+    ETM_SZ(057), ETM_SZ(058), ETM_SZ(059), ETM_SZ(05A), ETM_SZ(05B), ETM_SZ(05C),
+    ETM_SZ(05D), ETM_SZ(05E), NONE, ETM_SZ(060), ETM_SZ(061), NONE, NONE, NONE, NONE,
+    NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE, NONE };
+
+static u_short wepLbaOffsets[] = { NONE, WEP(01), WEP(02), WEP(03), WEP(04), WEP(05),
+    WEP(06), WEP(07), WEP(08), WEP(09), WEP(0A), WEP(0B), WEP(0C), WEP(0D), WEP(0E),
+    WEP(0F), WEP(10), WEP(11), WEP(12), WEP(13), WEP(14), WEP(15), WEP(16), WEP(17),
+    WEP(18), WEP(19), WEP(1A), WEP(1B), WEP(1C), WEP(1D), WEP(1E), WEP(1F), WEP(20),
+    WEP(21), WEP(22), WEP(23), WEP(24), WEP(25), WEP(26), WEP(27), WEP(28), WEP(29),
+    WEP(2A), WEP(2B), WEP(2C), WEP(2D), WEP(2E), WEP(2F), WEP(30), WEP(31), WEP(32),
+    WEP(33), WEP(34), WEP(35), WEP(36), WEP(37), WEP(38), WEP(39), WEP(3A), WEP(3B),
+    WEP(3C), WEP(3D), WEP(3E), WEP(3F), WEP(40), WEP(41), WEP(42), WEP(43), WEP(44),
+    WEP(45), WEP(46), WEP(47), WEP(48), WEP(49), WEP(4A), WEP(4B), WEP(4C), WEP(4D),
+    WEP(4E), WEP(4F), WEP(50), WEP(51), WEP(52), WEP(53), WEP(54), WEP(55), WEP(56),
+    WEP(57), WEP(58), WEP(59), WEP(5A), WEP(5B), WEP(5C), WEP(5D), WEP(5E), WEP(5F),
+    WEP(60), WEP(61), WEP(62), WEP(63), WEP(64), WEP(65), WEP(66), WEP(67), WEP(68),
+    WEP(69), WEP(6A), WEP(6B), WEP(6C), WEP(6D), WEP(6E), WEP(6F), WEP(70), WEP(71),
+    WEP(72), WEP(73), WEP(74), WEP(75), WEP(76), WEP(77), WEP(78), WEP(79), WEP(7A),
+    WEP(7B), WEP(7C), WEP(7D), WEP(7E), WEP(7F) };
+
+static u_char wepSectorSizes[] = { NONE, WEP_SZ(01), WEP_SZ(02), WEP_SZ(03), WEP_SZ(04),
+    WEP_SZ(05), WEP_SZ(06), WEP_SZ(07), WEP_SZ(08), WEP_SZ(09), WEP_SZ(0A), WEP_SZ(0B),
+    WEP_SZ(0C), WEP_SZ(0D), WEP_SZ(0E), WEP_SZ(0F), WEP_SZ(10), WEP_SZ(11), WEP_SZ(12),
+    WEP_SZ(13), WEP_SZ(14), WEP_SZ(15), WEP_SZ(16), WEP_SZ(17), WEP_SZ(18), WEP_SZ(19),
+    WEP_SZ(1A), WEP_SZ(1B), WEP_SZ(1C), WEP_SZ(1D), WEP_SZ(1E), WEP_SZ(1F), WEP_SZ(20),
+    WEP_SZ(21), WEP_SZ(22), WEP_SZ(23), WEP_SZ(24), WEP_SZ(25), WEP_SZ(26), WEP_SZ(27),
+    WEP_SZ(28), WEP_SZ(29), WEP_SZ(2A), WEP_SZ(2B), WEP_SZ(2C), WEP_SZ(2D), WEP_SZ(2E),
+    WEP_SZ(2F), WEP_SZ(30), WEP_SZ(31), WEP_SZ(32), WEP_SZ(33), WEP_SZ(34), WEP_SZ(35),
+    WEP_SZ(36), WEP_SZ(37), WEP_SZ(38), WEP_SZ(39), WEP_SZ(3A), WEP_SZ(3B), WEP_SZ(3C),
+    WEP_SZ(3D), WEP_SZ(3E), WEP_SZ(3F), WEP_SZ(40), WEP_SZ(41), WEP_SZ(42), WEP_SZ(43),
+    WEP_SZ(44), WEP_SZ(45), WEP_SZ(46), WEP_SZ(47), WEP_SZ(48), WEP_SZ(49), WEP_SZ(4A),
+    WEP_SZ(4B), WEP_SZ(4C), WEP_SZ(4D), WEP_SZ(4E), WEP_SZ(4F), WEP_SZ(50), WEP_SZ(51),
+    WEP_SZ(52), WEP_SZ(53), WEP_SZ(54), WEP_SZ(55), WEP_SZ(56), WEP_SZ(57), WEP_SZ(58),
+    WEP_SZ(59), WEP_SZ(5A), WEP_SZ(5B), WEP_SZ(5C), WEP_SZ(5D), WEP_SZ(5E), WEP_SZ(5F),
+    WEP_SZ(60), WEP_SZ(61), WEP_SZ(62), WEP_SZ(63), WEP_SZ(64), WEP_SZ(65), WEP_SZ(66),
+    WEP_SZ(67), WEP_SZ(68), WEP_SZ(69), WEP_SZ(6A), WEP_SZ(6B), WEP_SZ(6C), WEP_SZ(6D),
+    WEP_SZ(6E), WEP_SZ(6F), WEP_SZ(70), WEP_SZ(71), WEP_SZ(72), WEP_SZ(73), WEP_SZ(74),
+    WEP_SZ(75), WEP_SZ(76), WEP_SZ(77), WEP_SZ(78), WEP_SZ(79), WEP_SZ(7A), WEP_SZ(7B),
+    WEP_SZ(7C), WEP_SZ(7D), WEP_SZ(7E), WEP_SZ(7F) };
+
+static u_char D_800E8E80[] = { 0x01, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x01, 0x00, 0x01,
+    0x02, 0x02, 0x02, 0x02, 0x02, 0x02 };
+
+static u_short ccbtLbaOffsets[] = { CCBT(1), CCBT(2), CCBT(3), CCBT(4), CCBT(5), CCBT(6),
+    CCBT(7), CCBT(8), CCBT(9), CCBT(A) };
+
+static u_char ccbtSectorSizes[] = { CCBT_SZ(1), CCBT_SZ(2), CCBT_SZ(3), CCBT_SZ(4),
+    CCBT_SZ(5), CCBT_SZ(6), CCBT_SZ(7), CCBT_SZ(8), CCBT_SZ(9), CCBT_SZ(A) };
+
+static u_short btbLbaOffsets[][4] = {
+    BTB(1),
+    BTB(2),
+    BTB(3),
+    BTB(4),
+    BTB(5),
+    BTB(6),
+    BTB(7),
+    BTB(8),
+    BTB(9),
+    BTB(A),
+};
+
+static u_char btbSectorSizes[][4] = {
+    BTB_SZ(1),
+    BTB_SZ(2),
+    BTB_SZ(3),
+    BTB_SZ(4),
+    BTB_SZ(5),
+    BTB_SZ(6),
+    BTB_SZ(7),
+    BTB_SZ(8),
+    BTB_SZ(9),
+    BTB_SZ(A),
+};
+
 extern u_char loadShpState;
 extern u_char D_800E8F29;
 extern u_char D_800E8F2B;
@@ -542,7 +763,7 @@ int loadWep(vs_ObjectData* arg0)
         // Fallthrough
 
     default:
-        wepFileSize = wepFileSectorOffsets[arg0->modelId];
+        wepFileSize = wepSectorSizes[arg0->modelId];
         wepFileSize <<= 0xB;
         wepFileData = vs_main_allocHeapR(wepFileSize);
         arg0->dataAddr = (u_long)wepFileData;
@@ -552,7 +773,7 @@ int loadWep(vs_ObjectData* arg0)
         }
 
         loadShpState = 1;
-        wepFile.lba = D_800E8D00[arg0->modelId] + VS_01_WEP_LBA;
+        wepFile.lba = wepLbaOffsets[arg0->modelId] + VS_01_WEP_LBA;
         wepFile.size = wepFileSize;
         wepCdSlot = vs_main_allocateCdQueueSlot(&wepFile);
         vs_main_cdEnqueue(wepCdSlot, (void*)arg0->dataAddr);
@@ -962,11 +1183,11 @@ int loadShp(vs_ObjectData* arg0)
         // Fallthrough
 
     default:
-        shpFileSize = shpFileSectorSizes[arg0->modelId];
+        shpFileSize = shpSectorSizes[arg0->modelId];
 
         if (shpFileSize == 0) {
             arg0->modelId = 0;
-            shpFileSize = shpFileSectorSizes[0];
+            shpFileSize = shpSectorSizes[0];
         }
 
         shpFileSize <<= 0xB;
@@ -1512,7 +1733,7 @@ int func_8009BE5C(vs_ObjectData* object)
 
         case 1:
         case 2:
-            sectors = D_800E8B40[object->modelId];
+            sectors = esqSectorSizes[object->modelId];
 
             if (!sectors) {
                 return -2;
@@ -1525,11 +1746,11 @@ int func_8009BE5C(vs_ObjectData* object)
                 return -2;
             }
 
-            D_800F22D8.lba = D_800E8A60[object->modelId] + 0x19797;
+            D_800F22D8.lba = esqLbaOffsets[object->modelId] + VS_E001_ESQ_LBA;
             break;
 
         case 3:
-            sectors = D_800E8EA3[object->material];
+            sectors = ccbtSectorSizes[object->material - 1];
             D_800F22C8 = vs_main_allocHeapR(sectors << 11);
             object->dataAddr = (u_long)D_800F22C8;
 
@@ -1537,15 +1758,15 @@ int func_8009BE5C(vs_ObjectData* object)
                 return -2;
             }
 
-            D_800F22D8.lba = D_800E8E8E[object->material] + 0x18043;
+            D_800F22D8.lba = ccbtLbaOffsets[object->material - 1] + VS_00CCBT1_SEQ_LBA;
             break;
 
         case 4:
         special:
-            sectors = D_800E8EFC[object->material][object->modelId];
+            sectors = btbSectorSizes[object->material - 1][object->modelId];
 
             if (!sectors) {
-                sectors = D_800E8EFC[2][0];
+                sectors = btbSectorSizes[1][0];
                 object->material = 2;
                 object->modelId = 0;
             }
@@ -1557,7 +1778,8 @@ int func_8009BE5C(vs_ObjectData* object)
                 return -2;
             }
 
-            D_800F22D8.lba = D_800E8EA8[object->material][object->modelId] + 0x1943E;
+            D_800F22D8.lba = btbLbaOffsets[object->material - 1][object->modelId]
+                           + VS_00BT1B00_SEQ_LBA;
             break;
 
         case 5:
@@ -2076,7 +2298,7 @@ int loadEtm(vs_ObjectData* objdata)
     switch (loadEtmState) {
     default:
         loadEtmState = 1;
-        sectorSize = etmFileSectorSizes[objdata->modelId];
+        sectorSize = etmSectorSizes[objdata->modelId];
         if (sectorSize == 0) {
             loadEtmState = 0;
             return -2;

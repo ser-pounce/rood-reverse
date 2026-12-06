@@ -375,7 +375,9 @@ int vs_menu5_exec(u_char* state)
     return 0;
 }
 
-#include "src/MENU/unused_vertices.h"
+#ifndef NON_MATCHING
+#include "src/BATTLE/BATTLE.PRG/battleUiTables.h"
+#endif
 
 static vs_CdFile const sceneArmFiles[] = { { VS_DUMMY_ARM_LBA, VS_DUMMY_ARM_SIZE },
     { VS_SCEN001_ARM_LBA, VS_SCEN001_ARM_SIZE },

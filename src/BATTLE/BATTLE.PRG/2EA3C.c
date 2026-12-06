@@ -15,93 +15,6 @@
 #ifdef NON_MATCHING
 
 typedef struct {
-    u_short flags;
-    short depthOffset;
-    int pos[3];
-    int rot[3];
-    u_int meshOffset;
-    MATRIX matrix;
-} GeometryObject;
-
-typedef struct {
-    int count;
-    GeometryObject objects[0];
-} GeometrySection;
-
-typedef struct {
-    u_int triCount;
-    u_int quadCount;
-} MeshHeader;
-
-typedef struct {
-    short x0;
-    short y0;
-    short z0;
-    signed char dx1;
-    signed char dy1;
-    signed char dz1;
-    signed char dx2;
-    signed char dy2;
-    signed char dz2;
-    u_char r0;
-    u_char g0;
-    u_char b0;
-    u_char code;
-    u_char r1;
-    u_char g1;
-    u_char b1;
-    u_char u2;
-    u_char r2;
-    u_char g2;
-    u_char b2;
-    u_char v2;
-    u_char u0;
-    u_char v0;
-    u_short clut;
-    u_char u1;
-    u_char v1;
-    u_short tpage;
-} MpdTriangle;
-
-typedef struct {
-    short x0;
-    short y0;
-    short z0;
-    signed char dx1;
-    signed char dy1;
-    signed char dz1;
-    signed char dx2;
-    signed char dy2;
-    signed char dz2;
-    u_char r0;
-    u_char g0;
-    u_char b0;
-    u_char code;
-    u_char r1;
-    u_char g1;
-    u_char b1;
-    u_char u2;
-    u_char r2;
-    u_char g2;
-    u_char b2;
-    u_char v2;
-    u_char u0;
-    u_char v0;
-    u_short clut;
-    u_char u1;
-    u_char v1;
-    u_short tpage;
-    signed char dx3;
-    signed char dy3;
-    signed char dz3;
-    u_char u3;
-    u_char r3;
-    u_char g3;
-    u_char b3;
-    u_char v3;
-} MpdQuad;
-
-typedef struct {
     SVECTOR pos;
     u_char u;
     u_char v;
@@ -120,21 +33,9 @@ typedef struct {
 } SubdivContext;
 
 typedef struct {
-    SVECTOR pos;
-    CVECTOR color;
-} SkyboxVertex;
-
-typedef struct {
     VECTOR pos;
     CVECTOR color;
 } TransformedSkyboxVertex;
-
-typedef struct {
-    u_char v0;
-    u_char v1;
-    u_char v2;
-    u_char pad;
-} SkyboxTri;
 
 typedef struct {
     DVECTOR min;
@@ -507,7 +408,7 @@ static void func_80097388(SubdivContext* ctx, const MeshHeader* mesh, int vertex
         area = NormalClip(packSxy(sxy0), packSxy(sxy1), packSxy(sxy2));
 
         if (area < 0) {
-            if (!(tri->code & 1)) {
+            if (!(tri->color[0].cd & 1)) {
                 continue;
             }
 
@@ -540,9 +441,9 @@ static void func_80097388(SubdivContext* ctx, const MeshHeader* mesh, int vertex
             v0.pos = p0;
             v0.u = tri->u0;
             v0.v = tri->v0;
-            v0.color.r = tri->r0;
-            v0.color.g = tri->g0;
-            v0.color.b = tri->b0;
+            v0.color.r = tri->color[0].r;
+            v0.color.g = tri->color[0].g;
+            v0.color.b = tri->color[0].b;
             v0.color.cd = 1;
             v0.sxy = sxy0;
             v0.sz = sz0;
@@ -550,24 +451,24 @@ static void func_80097388(SubdivContext* ctx, const MeshHeader* mesh, int vertex
             v1.pos = p1;
             v1.u = tri->u1;
             v1.v = tri->v1;
-            v1.color.r = tri->r1;
-            v1.color.g = tri->g1;
-            v1.color.b = tri->b1;
+            v1.color.r = tri->color[1].r;
+            v1.color.g = tri->color[1].g;
+            v1.color.b = tri->color[1].b;
             v1.color.cd = 1;
             v1.sxy = sxy1;
             v1.sz = sz1;
 
             v2.pos = p2;
-            v2.u = tri->u2;
-            v2.v = tri->v2;
-            v2.color.r = tri->r2;
-            v2.color.g = tri->g2;
-            v2.color.b = tri->b2;
+            v2.u = tri->color[1].cd;
+            v2.v = tri->color[2].cd;
+            v2.color.r = tri->color[2].r;
+            v2.color.g = tri->color[2].g;
+            v2.color.b = tri->color[2].b;
             v2.color.cd = 1;
             v2.sxy = sxy2;
             v2.sz = sz2;
 
-            ctx->code = tri->code & ~1;
+            ctx->code = tri->color[0].cd & ~1;
             ctx->clut = tri->clut;
             ctx->tpage = tri->tpage;
             func_80097AEC(ctx, subdivDepth, &v0, &v1, &v2);
@@ -590,19 +491,19 @@ static void func_80097388(SubdivContext* ctx, const MeshHeader* mesh, int vertex
                 continue;
             }
 
-            setRGB0(poly, tri->r0, tri->g0, tri->b0);
-            poly->code = tri->code & ~1;
-            setRGB1(poly, tri->r1, tri->g1, tri->b1);
-            poly->p1 = tri->u2;
-            setRGB2(poly, tri->r2, tri->g2, tri->b2);
-            poly->p2 = tri->v2;
+            setRGB0(poly, tri->color[0].r, tri->color[0].g, tri->color[0].b);
+            poly->code = tri->color[0].cd & ~1;
+            setRGB1(poly, tri->color[1].r, tri->color[1].g, tri->color[1].b);
+            poly->p1 = tri->color[1].cd;
+            setRGB2(poly, tri->color[2].r, tri->color[2].g, tri->color[2].b);
+            poly->p2 = tri->color[2].cd;
 
             u0 = tri->u0;
             v0 = tri->v0;
             u1 = tri->u1;
             v1 = tri->v1;
-            u2 = tri->u2;
-            v2 = tri->v2;
+            u2 = tri->color[1].cd;
+            v2 = tri->color[2].cd;
             tpage = tri->tpage;
             otzU = otz;
 
@@ -656,7 +557,7 @@ static void func_80097388(SubdivContext* ctx, const MeshHeader* mesh, int vertex
 
         projectPoints3(&p0, &p1, &p2, &sxy0, &sxy1, &sxy2, &sz0, &sz1, &sz2);
         area = NormalClip(packSxy(sxy0), packSxy(sxy1), packSxy(sxy2));
-        visible = (quad->code & 1) || (area >= 0);
+        visible = (quad->color[0].cd & 1) || (area >= 0);
 
         projectPoint(&p3, &sxy3, &sz3);
 
@@ -698,9 +599,9 @@ static void func_80097388(SubdivContext* ctx, const MeshHeader* mesh, int vertex
             v0.pos = p0;
             v0.u = quad->u0;
             v0.v = quad->v0;
-            v0.color.r = quad->r0;
-            v0.color.g = quad->g0;
-            v0.color.b = quad->b0;
+            v0.color.r = quad->color[0].r;
+            v0.color.g = quad->color[0].g;
+            v0.color.b = quad->color[0].b;
             v0.color.cd = 1;
             v0.sxy = sxy0;
             v0.sz = sz0;
@@ -708,34 +609,34 @@ static void func_80097388(SubdivContext* ctx, const MeshHeader* mesh, int vertex
             v1.pos = p1;
             v1.u = quad->u1;
             v1.v = quad->v1;
-            v1.color.r = quad->r1;
-            v1.color.g = quad->g1;
-            v1.color.b = quad->b1;
+            v1.color.r = quad->color[1].r;
+            v1.color.g = quad->color[1].g;
+            v1.color.b = quad->color[1].b;
             v1.color.cd = 1;
             v1.sxy = sxy1;
             v1.sz = sz1;
 
             v2.pos = p2;
-            v2.u = quad->u2;
-            v2.v = quad->v2;
-            v2.color.r = quad->r2;
-            v2.color.g = quad->g2;
-            v2.color.b = quad->b2;
+            v2.u = quad->color[1].cd;
+            v2.v = quad->color[2].cd;
+            v2.color.r = quad->color[2].r;
+            v2.color.g = quad->color[2].g;
+            v2.color.b = quad->color[2].b;
             v2.color.cd = 1;
             v2.sxy = sxy2;
             v2.sz = sz2;
 
             v3.pos = p3;
             v3.u = quad->u3;
-            v3.v = quad->v3;
-            v3.color.r = quad->r3;
-            v3.color.g = quad->g3;
-            v3.color.b = quad->b3;
+            v3.v = quad->color3.cd;
+            v3.color.r = quad->color3.r;
+            v3.color.g = quad->color3.g;
+            v3.color.b = quad->color3.b;
             v3.color.cd = 1;
             v3.sxy = sxy3;
             v3.sz = sz3;
 
-            ctx->code = quad->code & ~1;
+            ctx->code = quad->color[0].cd & ~1;
             ctx->clut = quad->clut;
             ctx->tpage = quad->tpage;
             func_80097CF0(ctx, subdivDepth, &v0, &v1, &v2, &v3);
@@ -767,23 +668,23 @@ static void func_80097388(SubdivContext* ctx, const MeshHeader* mesh, int vertex
 
             poly->x3 = sxy3.vx;
             poly->y3 = sxy3.vy;
-            setRGB0(poly, quad->r0, quad->g0, quad->b0);
-            poly->code = quad->code & ~1;
-            setRGB1(poly, quad->r1, quad->g1, quad->b1);
-            poly->p1 = quad->u2;
-            setRGB2(poly, quad->r2, quad->g2, quad->b2);
-            poly->p2 = quad->v2;
-            setRGB3(poly, quad->r3, quad->g3, quad->b3);
-            poly->p3 = quad->v3;
+            setRGB0(poly, quad->color[0].r, quad->color[0].g, quad->color[0].b);
+            poly->code = quad->color[0].cd & ~1;
+            setRGB1(poly, quad->color[1].r, quad->color[1].g, quad->color[1].b);
+            poly->p1 = quad->color[1].cd;
+            setRGB2(poly, quad->color[2].r, quad->color[2].g, quad->color[2].b);
+            poly->p2 = quad->color[2].cd;
+            setRGB3(poly, quad->color3.r, quad->color3.g, quad->color3.b);
+            poly->p3 = quad->color3.cd;
 
             u0 = quad->u0;
             v0 = quad->v0;
             u1 = quad->u1;
             v1 = quad->v1;
-            u2 = quad->u2;
-            v2 = quad->v2;
+            u2 = quad->color[1].cd;
+            v2 = quad->color[2].cd;
             u3 = quad->u3;
-            v3 = quad->v3;
+            v3 = quad->color3.cd;
             tpage = quad->tpage;
             otzU = otz;
 
@@ -871,10 +772,10 @@ void func_800981B8(int minX, int minY, int maxX, int maxY)
     clipMaxY = maxY;
 }
 
-void func_8009820C(void* arg0)
+void func_8009820C(const Skybox* skybox)
 {
-    const SkyboxVertex* srcVerts = arg0;
-    const SkyboxTri* tris = (const SkyboxTri*)(srcVerts + 34);
+    const SkyboxVertex* srcVerts = skybox->vertices;
+    const SkyboxTri* tris = skybox->tris;
     TransformedSkyboxVertex verts[34];
     u_long* ot = VS_SCRATCH->depthOt;
     POLY_G3* poly = VS_SCRATCH->nextPrim;

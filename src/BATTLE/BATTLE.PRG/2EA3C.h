@@ -15,6 +15,85 @@ typedef struct {
     int y;
 } vs_GeomOffset;
 
+typedef struct {
+    SVECTOR pos;
+    CVECTOR color;
+} SkyboxVertex;
+
+typedef struct {
+    u_char v0;
+    u_char v1;
+    u_char v2;
+    u_char pad;
+} SkyboxTri;
+
+typedef struct {
+    SkyboxVertex vertices[34];
+    SkyboxTri tris[64];
+} Skybox;
+
 vs_RoomName* vs_battle_initSceneAndGetRoomNames(void*);
 void vs_battle_getGeomOffset(vs_GeomOffset*);
 void vs_battle_setGeomOffset(vs_GeomOffset*);
+
+typedef struct {
+    u_short flags;
+    short depthOffset;
+    int pos[3];
+    int rot[3];
+    u_int meshOffset;
+    MATRIX matrix;
+} GeometryObject;
+
+typedef struct {
+    int count;
+    GeometryObject objects[0];
+} GeometrySection;
+
+typedef struct {
+    u_int triCount;
+    u_int quadCount;
+} MeshHeader;
+
+typedef struct {
+    short x0;
+    short y0;
+    short z0;
+    signed char dx1;
+    signed char dy1;
+    signed char dz1;
+    signed char dx2;
+    signed char dy2;
+    signed char dz2;
+    CVECTOR color[3];
+    u_char u0;
+    u_char v0;
+    u_short clut;
+    u_char u1;
+    u_char v1;
+    u_short tpage;
+} MpdTriangle;
+
+typedef struct {
+    short x0;
+    short y0;
+    short z0;
+    signed char dx1;
+    signed char dy1;
+    signed char dz1;
+    signed char dx2;
+    signed char dy2;
+    signed char dz2;
+    CVECTOR color[3];
+    u_char u0;
+    u_char v0;
+    u_short clut;
+    u_char u1;
+    u_char v1;
+    u_short tpage;
+    signed char dx3;
+    signed char dy3;
+    signed char dz3;
+    u_char u3;
+    CVECTOR color3;
+} MpdQuad;

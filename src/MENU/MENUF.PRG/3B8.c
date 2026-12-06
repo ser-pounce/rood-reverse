@@ -54,7 +54,9 @@ int vs_menuF_exec(u_char* state)
     return 0;
 }
 
-#include "src/MENU/unused_vertices.h"
+#ifndef NON_MATCHING
+#include "src/BATTLE/BATTLE.PRG/battleUiTables.h"
+#endif
 
 enum disFileIndices { rankDis, timeDis, attackDis, iqDis, escDis };
 

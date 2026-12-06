@@ -333,8 +333,11 @@ int func_800E7F8C(func_800E78F4_t* arg0)
     return 1;
 }
 
-INCLUDE_RODATA("build/src/BATTLE/BATTLE.PRG/nonmatchings/7EE98", D_80069C18);
+const u_char D_80069C18[] = { 4, 5, 5, 7 };
 
-INCLUDE_RODATA("build/src/BATTLE/BATTLE.PRG/nonmatchings/7EE98", D_80069C1C);
+const u_int D_80069C1C[] = { 0x24000, 0x40000, 0x90000, 0xC4000, 0x100000, 0x240000,
+    0x310000, 0x4000000 };
 
-INCLUDE_RODATA("build/src/BATTLE/BATTLE.PRG/nonmatchings/7EE98", D_80069C3C);
+const D_80069C3C_t D_80069C3C[] = { { 0x28, 0x1518, 6 }, { 0x28, 0x1E, 6 },
+    { 0xF0, 0x3C, 7 }, { 0x5A, 0xF, 0xA }, { 0x12C, 0x12C, 7 }, { 0, 0, 0 },
+    { 0x46, 0x47, 0x48 }, { 0, 1, 0x46 } };

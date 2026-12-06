@@ -531,10 +531,10 @@ void parsePfileBlock12(void*);
 void parsePfileBlock13(void*);
 void func_800D6E44(func_800D2904_t*);
 
-extern u_int D_80069BBC[];
-extern u_char D_80069C18[];
-extern u_int D_80069C1C[];
-extern D_80069C3C_t D_80069C3C[];
+extern const u_int D_80069BBC[];
+extern const u_char D_80069C18[];
+extern const u_int D_80069C1C[];
+extern const D_80069C3C_t D_80069C3C[];
 extern PFile D_800EC4BC;
 extern D_800F16EC_t D_800F16EC[8];
 extern int D_800F5630;

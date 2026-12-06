@@ -38,6 +38,7 @@ typedef struct {
     u_char refCount;
 } TexInfo;
 
+extern u_char vs_battle_loadObjectDataState;
 extern WepModelOffsets* vs_battle_commonWepBuffs[];
 extern TexInfo D_800F46A8[];
 extern TexInfo vs_battle_wepTextures[20];

@@ -292,9 +292,11 @@ static u_char btbSectorSizes[][4] = {
     BTB_SZ(A),
 };
 
-extern u_char loadShpState;
-extern u_char D_800E8F29;
-extern u_char D_800E8F2B;
+u_char vs_battle_loadObjectDataState = 0;
+static u_char D_800E8F29;
+static u_char loadShpState;
+static u_char D_800E8F2B;
+
 extern u_char loadEtmState;
 extern u_char D_800E8FA8[];
 extern void* D_800E8FB4[];

@@ -43,9 +43,10 @@ D_800F4538_t* func_800A3C34(int, int, int, int);
 int func_800A3BC4(int, int);
 int func_800A76BC(D_800F4538_t*, SVECTOR*, int*, int);
 void func_800A2FBC(D_800F4538_t*);
-int func_800A3310(int, SVECTOR*);
+inline int func_800A3310(int, SVECTOR*);
 void func_800A3394(int, SVECTOR*);
 int func_800A46A4(D_800F4538_t*);
+inline SVECTOR* func_800A4A24(int);
 void func_800A4A88(D_800F4538_t*, int);
 int func_800A51A0(int, SVECTOR*);
 int func_800A5280(int, int, int, SVECTOR*);
@@ -760,9 +761,6 @@ void func_800A291C(D_800F4538_t* arg0)
 
     func_800AA850(arg0->unk0.unkF, arg0->unk1848.unk6, 12);
 }
-
-inline int func_800A3310(int, SVECTOR*);
-inline SVECTOR* func_800A4A24(int);
 
 static inline int vs_battleRelativeSampleHeight(
     D_1F8003BC_t* samples, int sector, int offset, int y)

@@ -225,8 +225,8 @@ void func_8009651C(SVECTOR*, int);
 void func_8009695C(int, int, D_800F1BAC_t*);
 void func_800970BC(void);
 
-extern int (*D_800E85CC[])(D_800F1DD8_t2*);
-extern int (*D_800E85E8[])(func_80092B04_t*, func_80092B04_t2*);
+extern int (*D_800E85CC[])(void*);
+extern int (*D_800E85E8[])(func_80092F74_t*, func_80092F74_t2*);
 extern int D_800E861C[];
 extern short D_800E8634[];
 extern RECT D_800E8640[];
@@ -632,8 +632,9 @@ void func_80091B04(void)
     }
 }
 
-int func_80091C6C(func_80091C6C_t* arg0)
+int func_80091C6C(void* data)
 {
+    func_80091C6C_t* arg0 = data;
     func_80091C6C_t* quad = arg0;
     void* base = vs_battle_roomData.geometrySection;
 
@@ -674,8 +675,9 @@ int func_80091C6C(func_80091C6C_t* arg0)
     return 1;
 }
 
-int func_80091E10(func_80091E10_t* arg0)
+int func_80091E10(void* data)
 {
+    func_80091E10_t* arg0 = data;
     func_80091E10_t* quad = arg0;
     void* base = vs_battle_roomData.geometrySection;
 
@@ -730,8 +732,9 @@ int func_80091E10(func_80091E10_t* arg0)
     return 1;
 }
 
-int func_80091FE8(func_80091FE8_t* arg0)
+int func_80091FE8(void* data)
 {
+    func_80091FE8_t* arg0 = data;
     RECT source;
     RECT halfSource;
 
@@ -793,8 +796,9 @@ int func_80091FE8(func_80091FE8_t* arg0)
     return 1;
 }
 
-int func_800923F8(D_800F1DD8_t2* arg0)
+int func_800923F8(void* data)
 {
+    D_800F1DD8_t2* arg0 = data;
     int* base = vs_battle_roomData.geometrySection;
     int* p;
     int delta;
@@ -847,7 +851,7 @@ int func_800923F8(D_800F1DD8_t2* arg0)
     return 0;
 }
 
-int func_80092540(void) { return 0; }
+int func_80092540(UNUSED void* arg0) { return 0; }
 
 void func_80092548(void)
 {
@@ -1045,8 +1049,12 @@ int func_80092B04(func_80092B04_t* arg0, int arg1, D_800F1DD8_t* arg2)
                         if (temp_s0->unk2 == 0xB) {
                             break;
                         }
-                        while (D_800E85E8[temp_s0->unk2](arg0, temp_s0) != 0) { }
-                    } else if (D_800E85E8[temp_s0->unk2](arg0, temp_s0) != 0) {
+                        while (D_800E85E8[temp_s0->unk2](
+                                   (func_80092F74_t*)arg0, (func_80092F74_t2*)temp_s0)
+                               != 0) { }
+                    } else if (D_800E85E8[temp_s0->unk2](
+                                   (func_80092F74_t*)arg0, (func_80092F74_t2*)temp_s0)
+                               != 0) {
                         break;
                     }
                     arg0->unk4 = (char*)arg0->unk4 + temp_s0->unk0;
@@ -1161,7 +1169,7 @@ int func_80092F74(func_80092F74_t* arg0, UNUSED func_80092F74_t2* arg1)
     return 0;
 }
 
-int func_80092F98(func_80092F74_t* arg0, func_80092F74_t2* arg1)
+int func_80092F98(UNUSED func_80092F74_t* arg0, func_80092F74_t2* arg1)
 {
     showGeometryObject(arg1->unk4[0].s32);
     return 0;
@@ -1260,7 +1268,7 @@ int func_80093364(func_80092F74_t* arg0)
     return 0;
 }
 
-int func_8009352C(func_80092F74_t* arg0, func_80092F74_t2* arg1)
+int func_8009352C(UNUSED func_80092F74_t* arg0, func_80092F74_t2* arg1)
 {
     if (vs_battle_roomData.section14 != NULL) {
         if ((arg1->unk4[0].u16[0] == 0) || (D_800F1D00 != 0)) {
@@ -1275,7 +1283,7 @@ int func_8009352C(func_80092F74_t* arg0, func_80092F74_t2* arg1)
     return 0;
 }
 
-int func_800935B8(func_80092F74_t* arg0, func_80092F74_t2* arg1)
+int func_800935B8(UNUSED func_80092F74_t* arg0, func_80092F74_t2* arg1)
 {
     if (vs_battle_roomData.section14 != NULL) {
         vs_main_evictBankSfx(0x200, vs_battle_roomData.section14, arg1->unk4[0].u16[1]);
@@ -1290,13 +1298,13 @@ int func_800935F8(UNUSED func_80092F74_t* arg0, func_80092F74_t2* arg1)
     return 0;
 }
 
-int func_8009361C(UNUSED func_80092F74_t* unk0, func_80092F74_t2* arg1)
+int func_8009361C(UNUSED func_80092F74_t* arg0, func_80092F74_t2* arg1)
 {
     hideGeometryObject(arg1->unk4[0].s32);
     return 0;
 }
 
-int func_80093640(func_80092F74_t* arg0, func_80092F74_t2* arg1)
+int func_80093640(UNUSED func_80092F74_t* arg0, func_80092F74_t2* arg1)
 {
     if (D_800F1DD8[arg1->unk4[0].s32 + 0x40].unk0 != 0) {
         vs_main_freeHeap(D_800F1DD8[arg1->unk4[0].s32 + 0x40].unk4);
@@ -2835,3 +2843,36 @@ void func_800971D4(void)
 }
 
 void func_8009722C(void) { D_800F227A = 1; }
+
+int (*D_800E85CC[])(void*) = {
+    func_80091C6C,
+    func_80091FE8,
+    func_80091E10,
+    func_80092540,
+    func_80092540,
+    func_80092540,
+    func_800923F8,
+};
+int (*D_800E85E8[])(func_80092F74_t*, func_80092F74_t2*) = {
+    func_80092C68,
+    func_80092E14,
+    func_80092F6C,
+    func_80092F74,
+    func_80092F98,
+    func_80092FBC,
+    func_8009352C,
+    func_800935B8,
+    func_80092E7C,
+    func_800935F8,
+    func_8009361C,
+    func_800936F0,
+    func_80093640,
+};
+int D_800E861C[] = { 0x17, 0x18, 1, 2, 3, 0x19 };
+short D_800E8634[] = { 1, 2, 4, 5, 5, 0 };
+RECT D_800E8640[] = {
+    { 100, 86, 11, 10 },
+    { 70, 86, 4, 10 },
+    { 160, 86, 9, 10 },
+    { 160, 86, 9, 10 },
+};

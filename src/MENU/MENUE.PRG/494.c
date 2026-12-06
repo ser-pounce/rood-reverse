@@ -237,7 +237,9 @@ static int initMenuState(void)
     return 1;
 }
 
-#include "src/MENU/unused_vertices.h"
+#ifndef NON_MATCHING
+#include "src/BATTLE/BATTLE.PRG/battleUiTables.h"
+#endif
 
 static vs_CdFile const helpFileCdFiles[] = { mkHfoPair(HELP01), mkHfoPair(HELP02),
     mkHfoPair(HELP03), mkHfoPair(HELP04), mkHfoPair(HELP05), mkHfoPair(HELP06),

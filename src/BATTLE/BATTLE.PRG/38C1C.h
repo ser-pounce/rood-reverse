@@ -17,6 +17,8 @@ int func_800A1720(int, int, MATRIX*, int*);
 int func_800A1AF8(int, int, SVECTOR*, int);
 int getActorPoint(int actorId, int point, SVECTOR* position, int mode);
 int func_800A1B9C(int arg0, int arg1, SVECTOR* arg2, int arg3);
+void func_800A208C(D_800F4538_t*, vs_TilePosition*, int, short);
+void func_800A249C(int, int);
 void func_800A2574(int arg0, short arg1);
 void func_800A25EC(D_800F4538_t*);
 void func_800A2790(D_800F4538_t*);

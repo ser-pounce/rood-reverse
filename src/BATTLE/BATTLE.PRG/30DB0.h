@@ -4,7 +4,8 @@
 #include <libgte.h>
 
 typedef struct {
-    u_char unk0[0x1800];
+    u_long vertexSxy[0x300];
+    u_long vertexSz[0x300];
     MATRIX bones[42];
     VECTOR boneScale[41];
     int unk1FD0[3];

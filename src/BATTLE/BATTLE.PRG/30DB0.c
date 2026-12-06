@@ -66,6 +66,8 @@ void getBoneMatrix(int actorId, int bone, MATRIX* matrix, u_long* length);
 #define ETM_SZ(x) (VS_E##x##_ETM_SIZE / (SECTOR_SIZE * 4))
 #define WEP(x) (VS_##x##_WEP_LBA - VS_01_WEP_LBA)
 #define WEP_SZ(x) (VS_##x##_WEP_SIZE / (SECTOR_SIZE * 4))
+#define CCBT(x) (VS_00CCBT##x##_SEQ_LBA - VS_00CCBT1_SEQ_LBA)
+#define CCBT_SZ(x) (VS_00CCBT##x##_SEQ_SIZE / (SECTOR_SIZE * 4))
 
 static u_short shpLbaOffsets[] = { SHP(00), SHP(01), SHP(02), SHP(03), SHP(04), SHP(05),
     SHP(06), SHP(07), SHP(08), SHP(09), SHP(0A), SHP(0B), SHP(0C), SHP(0D), SHP(0E),
@@ -254,13 +256,13 @@ static u_char wepSectorSizes[] = { NONE, WEP_SZ(01), WEP_SZ(02), WEP_SZ(03), WEP
 static u_char D_800E8E80[] = { 0x01, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x01, 0x00, 0x01,
     0x02, 0x02, 0x02, 0x02, 0x02, 0x02 };
 
-static u_short D_800E8E90[] = { 0x00, 0x17, 0x2C, 0x40, 0x57, 0x6F, 0x85, 0x9D, 0xB4,
-    0xC9 };
+static u_short ccbtLbaOffsets[] = { CCBT(1), CCBT(2), CCBT(3), CCBT(4), CCBT(5), CCBT(6),
+    CCBT(7), CCBT(8), CCBT(9), CCBT(A) };
 
-static u_char D_800E8EA4[] = { 8, 8, 5, 8 };
+static u_char ccbtSectorSizes[] = { CCBT_SZ(1), CCBT_SZ(2), CCBT_SZ(3), CCBT_SZ(4),
+    CCBT_SZ(5), CCBT_SZ(6), CCBT_SZ(7), CCBT_SZ(8), CCBT_SZ(9), CCBT_SZ(A) };
 
 static u_short D_800E8EA8[][4] = {
-    { 0x0709, 0x0809, 0x0907, 0x0000 },
     { 0x0000, 0x0002, 0x0004, 0x0007 },
     { 0x0009, 0x000C, 0x000E, 0x0011 },
     { 0x0014, 0x0016, 0x0019, 0x001C },
@@ -1744,7 +1746,7 @@ int func_8009BE5C(vs_ObjectData* object)
             break;
 
         case 3:
-            sectors = D_800E8EA4[object->material - 1];
+            sectors = ccbtSectorSizes[object->material - 1];
             D_800F22C8 = vs_main_allocHeapR(sectors << 11);
             object->dataAddr = (u_long)D_800F22C8;
 
@@ -1752,7 +1754,7 @@ int func_8009BE5C(vs_ObjectData* object)
                 return -2;
             }
 
-            D_800F22D8.lba = D_800E8E90[object->material - 1] + VS_00CCBT1_SEQ_LBA;
+            D_800F22D8.lba = ccbtLbaOffsets[object->material - 1] + VS_00CCBT1_SEQ_LBA;
             break;
 
         case 4:
@@ -1773,7 +1775,7 @@ int func_8009BE5C(vs_ObjectData* object)
             }
 
             D_800F22D8.lba =
-                D_800E8EA8[object->material][object->modelId] + VS_00BT1B00_SEQ_LBA;
+                D_800E8EA8[object->material - 1][object->modelId] + VS_00BT1B00_SEQ_LBA;
             break;
 
         case 5:

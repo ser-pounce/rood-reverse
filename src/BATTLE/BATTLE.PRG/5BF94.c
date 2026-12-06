@@ -39,7 +39,9 @@
 #include "gpu.h"
 #include "menuLbas.h"
 #include "scratch.h"
+#include "vs_inline_c.h"
 #include "vs_string.h"
+#include <inline_c.h>
 #include <memory.h>
 #include <libetc.h>
 #include <libgte.h>
@@ -375,6 +377,7 @@ extern u_char D_800EC2E4;
 extern CVECTOR D_800EC2E8[];
 extern CVECTOR D_800EC308[];
 extern effectExec D_800EC324[];
+extern int D_800EC328;
 extern char D_800EC32C[];
 extern u_char D_800EC330[][2][4];
 extern u_char D_800EC368[][5][4];
@@ -6850,7 +6853,615 @@ void func_800D2A38(func_800FA098_arg1* arg0, func_800D2904_t* arg1)
         arg0->unk98.vy + arg0->unk34.vy * ONE, arg0->unk98.vz + arg0->unk34.vz * ONE);
 }
 
-INCLUDE_ASM("build/src/BATTLE/BATTLE.PRG/nonmatchings/5BF94", func_800D2ADC);
+static inline void sampleSpherePoint(func_800FA098_arg1* scratch)
+{
+    int angle = rand();
+
+    scratch->unk170 = rsin(angle);
+    scratch->unk178 = rcos(angle);
+    angle = rand();
+    scratch->unk174 = rsin(angle);
+    scratch->unk17C = rcos(angle);
+
+    switch (scratch->flags & 0x1800) {
+    case 0:
+        setVector(&scratch->unk2C,
+            vs_battle_randUniformInt(scratch->unkA8.vx, scratch->unkD8.vx),
+            vs_battle_randUniformInt(scratch->unkA8.vy, scratch->unkD8.vy),
+            vs_battle_randUniformInt(scratch->unkA8.vz, scratch->unkD8.vz));
+        break;
+
+    case 0x800:
+    case 0x1000:
+        vs_battle_vecToSvec(&scratch->unkA8, &scratch->unk2C);
+        break;
+
+    default:
+        return;
+    }
+
+    setVector(&scratch->unk2C,
+        (((scratch->unk2C.vx * scratch->unk178) >> 12) * scratch->unk17C) >> 12,
+        (((scratch->unk2C.vy * scratch->unk178) >> 12) * scratch->unk174) >> 12,
+        (scratch->unk2C.vz * scratch->unk170) >> 12);
+}
+
+#define RAND_UNIFORM_32(a, b)                                                            \
+    ((a) == (b) ? (a)                                                                    \
+                : ((b) < (a) ? (rand() + (rand() << 16)) % ((a) - (b) + 1) + (b)         \
+                             : (rand() + (rand() << 16)) % ((b) - (a) + 1) + (a)))
+
+static inline void sampleConePoint(func_800FA098_arg1* scratch)
+{
+    int angle = rand();
+
+    scratch->unk170 = rsin(angle);
+    scratch->unk178 = rcos(angle);
+
+    switch (scratch->flags & 0x1800) {
+    case 0:
+        scratch->unk2C.vx =
+            vs_battle_randUniformInt(scratch->unkA8.vx, scratch->unkD8.vx);
+        scratch->unk2C.vz =
+            vs_battle_randUniformInt(scratch->unkA8.vz, scratch->unkD8.vz);
+        break;
+
+    case 0x800:
+    case 0x1000:
+        scratch->unk2C.vx = scratch->unkA8.vx;
+        scratch->unk2C.vz = scratch->unkA8.vz;
+        break;
+
+    default:
+        return;
+    }
+
+    scratch->unk2C.vy =
+        SquareRoot0(RAND_UNIFORM_32(scratch->unkA8.vy * scratch->unkA8.vy, 0));
+    scratch->unk2C.vx =
+        (((scratch->unk2C.vx * scratch->unk178) >> 12) * scratch->unk2C.vy)
+        / scratch->unkA8.vy;
+    scratch->unk2C.vz =
+        (((scratch->unk2C.vz * scratch->unk170) >> 12) * scratch->unk2C.vy)
+        / scratch->unkA8.vy;
+}
+
+static inline void sampleRadialPoint(func_800FA098_arg1* scratch, int randomY)
+{
+    int angle = rand();
+
+    scratch->unk170 = rsin(angle);
+    scratch->unk178 = rcos(angle);
+
+    switch (scratch->flags & 0x1800) {
+    case 0:
+        scratch->unk2C.vx =
+            SquareRoot0(RAND_UNIFORM_32(scratch->unkA8.vx * scratch->unkA8.vx,
+                scratch->unkD8.vx * scratch->unkD8.vx));
+        scratch->unk2C.vz =
+            SquareRoot0(RAND_UNIFORM_32(scratch->unkA8.vz * scratch->unkA8.vz,
+                scratch->unkD8.vz * scratch->unkD8.vz));
+        break;
+
+    case 0x800:
+    case 0x1000:
+        scratch->unk2C.vx = scratch->unkA8.vx;
+        scratch->unk2C.vz = scratch->unkA8.vz;
+        break;
+
+    default:
+        return;
+    }
+
+    setVector(&scratch->unk2C, (scratch->unk2C.vx * scratch->unk178) >> 12,
+        (randomY != 0) ? vs_battle_randUniformInt(scratch->unkA8.vy, 0) : 0,
+        (scratch->unk2C.vz * scratch->unk170) >> 12);
+}
+
+#undef RAND_UNIFORM_32
+
+void func_800D2ADC(
+    D_800F53B8_t* arg0, int arg1, int arg2, int arg3, func_800D2904_t* arg4)
+{
+    UNUSED int _[4];
+    func_800FA098_arg1* scratch = VS_SCRATCH_AT(func_800FA098_arg1*, 0x1D0);
+    func_800FA098_arg0* effect = &D_800F569C->block5Data->unk4[arg1];
+    func_800D2904_t* firstNode;
+    func_800D2904_t* node;
+    MATRIX* world;
+    int count;
+    int i;
+    int curve;
+    int angle;
+    int sign;
+    int step;
+    int startX;
+    int startZ;
+    int frame;
+
+    scratch->flags = effect->flags;
+    scratch->unk28 = scratch->flags;
+    scratch->unk168 = effect->unkC8;
+    scratch->unk16C = effect->unkC9;
+
+    if (arg2 != 0) {
+        scratch->unk180 = arg2;
+    } else if (effect->transparencyCurve != 0) {
+        scratch->unk180 = effect->transparencyCurve;
+    } else if (arg4 != NULL) {
+        scratch->unk180 = arg4->unk60;
+    } else {
+        scratch->unk180 = 4;
+    }
+
+    if ((arg4 != NULL) && (arg3 == 0)) {
+        int mode = arg4->unk60_8;
+
+        arg3 = mode;
+    }
+
+    curve = effect->unk16;
+    frame = arg0->unk14_16;
+
+    if (frame % func_800CFE1C(effect->unkC0, D_800F5330[curve]) != 0) {
+        return;
+    }
+
+    gte_zrtr();
+    world = &arg0->unk1C[scratch->unk168].world;
+    curve = effect->unk15;
+    count = func_800CFE1C(effect->unkBC, D_800F5330[curve]);
+
+    if (count + D_800F55F8 >= D_800F55F0) {
+        count = D_800F55F0 - D_800F55F8;
+    }
+
+    for (i = 0; i < count; ++i) {
+        node = func_800D27F0(arg0);
+        node->unk6A[0] = scratch->unk168;
+        node->unk6A[1] = scratch->unk16C;
+        func_800D6CF0(&node->unk3C, effect->unk1, effect->unk0);
+    }
+
+    curve = effect->unk8;
+    vs_battle_lerpVector(effect->unk18, D_800F5330[curve], &scratch->unk98);
+    firstNode = node;
+
+    switch (scratch->flags & 7) {
+    case 0:
+        break;
+
+    case 1:
+        vs_battle_addVecToSvec(&scratch->unk98, D_800F5310, &scratch->unk98);
+        break;
+
+    case 2:
+        applyVector(&scratch->unk98, world->t[0], world->t[1], world->t[2], +=);
+        break;
+
+    case 4:
+        if (arg4 != NULL) {
+            applyVector(&scratch->unk98, arg4->motion.position.vx >> 12,
+                arg4->motion.position.vy >> 12, arg4->motion.position.vz >> 12, +=);
+        }
+        break;
+    }
+
+    applyVector(&scratch->unk98, ONE, ONE, ONE, *=);
+
+    curve = effect->unk9;
+    vs_battle_lerpVector(effect->unk24, D_800F5330[curve], &scratch->unkA8);
+    curve = effect->unk17;
+    curve = func_800CFE1C(effect->unk30, D_800F5330[curve]);
+    node = firstNode;
+    SetRotMatrix(world);
+    gte_zrtr();
+
+    switch (scratch->flags & 0x38) {
+    case 0:
+        setVector(&scratch->unkD8, (scratch->unkA8.vx * curve) >> 12,
+            (scratch->unkA8.vy * curve) >> 12, (scratch->unkA8.vz * curve) >> 12);
+
+        for (i = 0; i < count; ++i) {
+            sampleSpherePoint(scratch);
+            func_800D2A38(scratch, node);
+            node = node->next;
+        }
+        break;
+
+    case 8:
+        setVector(&scratch->unkD8, (scratch->unkA8.vx * curve) >> 12,
+            (scratch->unkA8.vy * curve) >> 12, (scratch->unkA8.vz * curve) >> 12);
+
+        for (i = 0; i < count; ++i) {
+            switch (scratch->flags & 0x1800) {
+            case 0:
+                sign = rand();
+                setVector(&scratch->unk2C,
+                    (sign & 1)
+                        ? vs_battle_randUniformInt(scratch->unkA8.vx, scratch->unkD8.vx)
+                        : vs_battle_randUniformInt(
+                              -scratch->unkA8.vx, -scratch->unkD8.vx),
+                    (sign & 2)
+                        ? vs_battle_randUniformInt(scratch->unkA8.vy, scratch->unkD8.vy)
+                        : vs_battle_randUniformInt(
+                              -scratch->unkA8.vy, -scratch->unkD8.vy),
+                    (sign & 4)
+                        ? vs_battle_randUniformInt(scratch->unkA8.vz, scratch->unkD8.vz)
+                        : vs_battle_randUniformInt(
+                              -scratch->unkA8.vz, -scratch->unkD8.vz));
+                break;
+
+            case 0x800:
+                switch (rand() % 6) {
+                case 0:
+                    scratch->unk2C.vx = scratch->unkA8.vx;
+                    goto randomYZ;
+
+                case 1:
+                    scratch->unk2C.vx = -scratch->unkA8.vx;
+                randomYZ:
+                    scratch->unk2C.vy =
+                        vs_battle_randUniformInt(scratch->unkA8.vy, -scratch->unkA8.vy);
+                    scratch->unk2C.vz =
+                        vs_battle_randUniformInt(scratch->unkA8.vz, -scratch->unkA8.vz);
+                    break;
+
+                case 2:
+                    scratch->unk2C.vy = scratch->unkA8.vy;
+                    goto randomXZ;
+
+                case 3:
+                    scratch->unk2C.vy = -scratch->unkA8.vy;
+                randomXZ:
+                    scratch->unk2C.vx =
+                        vs_battle_randUniformInt(scratch->unkA8.vx, -scratch->unkA8.vx);
+                    scratch->unk2C.vz =
+                        vs_battle_randUniformInt(scratch->unkA8.vz, -scratch->unkA8.vz);
+                    break;
+
+                case 4:
+                    scratch->unk2C.vz = scratch->unkA8.vz;
+                    goto randomXY;
+
+                case 5:
+                    scratch->unk2C.vz = -scratch->unkA8.vz;
+                randomXY:
+                    scratch->unk2C.vx =
+                        vs_battle_randUniformInt(scratch->unkA8.vx, -scratch->unkA8.vx);
+                    scratch->unk2C.vy =
+                        vs_battle_randUniformInt(scratch->unkA8.vy, -scratch->unkA8.vy);
+                    break;
+                }
+                break;
+
+            case 0x1000:
+                D_800EC328 = (D_800EC328 + 1) & 7;
+                setVector(&scratch->unk2C,
+                    (D_800EC328 & 1) ? scratch->unkA8.vx : -scratch->unkA8.vx,
+                    (D_800EC328 & 2) ? scratch->unkA8.vy : -scratch->unkA8.vy,
+                    (D_800EC328 & 4) ? scratch->unkA8.vz : -scratch->unkA8.vz);
+                break;
+            }
+
+            func_800D2A38(scratch, node);
+            node = node->next;
+        }
+        break;
+
+    case 16:
+        setVector(&scratch->unkD8, (scratch->unkA8.vx * curve) >> 12, scratch->unkA8.vy,
+            (scratch->unkA8.vz * curve) >> 12);
+
+        for (i = 0; i < count; ++i) {
+            sampleConePoint(scratch);
+            func_800D2A38(scratch, node);
+            node = node->next;
+        }
+        break;
+
+    case 24:
+        scratch->unkD8.vx = (scratch->unkA8.vx * curve) >> 12;
+        scratch->unkD8.vz = (scratch->unkA8.vz * curve) >> 12;
+
+        for (i = 0; i < count; ++i) {
+            sampleRadialPoint(scratch, 1);
+            func_800D2A38(scratch, node);
+            node = node->next;
+        }
+        break;
+
+    case 32:
+        scratch->unkD8.vx = (scratch->unkA8.vx * curve) >> 12;
+        scratch->unkD8.vz = (scratch->unkA8.vz * curve) >> 12;
+
+        for (i = 0; i < count; ++i) {
+            sampleRadialPoint(scratch, 0);
+            func_800D2A38(scratch, node);
+            node = node->next;
+        }
+        break;
+
+    case 40:
+        scratch->unk184 = 4;
+        scratch->unk188 = 4;
+        goto polygon;
+
+    case 48:
+        scratch->unk184 = effect->unkCA;
+
+        if (scratch->unk184 == 0) {
+            scratch->unk184 = 1;
+        }
+
+        scratch->unk188 = effect->unkCB;
+
+        if (scratch->unk188 == 0) {
+            scratch->unk188 = scratch->unk184;
+        }
+
+    polygon:
+        step = ONE / scratch->unk184;
+
+        if ((scratch->flags & 0x1800) != 0x1000) {
+            D_800EC328 %= scratch->unk188;
+            angle = D_800EC328 * step + ONE / 8;
+            startX = (rcos(angle) * scratch->unkA8.vx) >> 12;
+            startZ = (rsin(angle) * scratch->unkA8.vz) >> 12;
+        }
+
+        for (i = 0; i < count; ++i) {
+            int vertexX;
+            int vertexZ;
+
+            D_800EC328 = (D_800EC328 + 1) % scratch->unk188;
+            angle = D_800EC328 * step + ONE / 8;
+            vertexX = (rcos(angle) * scratch->unkA8.vx) >> 12;
+            vertexZ = (rsin(angle) * scratch->unkA8.vz) >> 12;
+
+            if ((scratch->flags & 0x1800) == 0x1000) {
+                scratch->unk2C.vx = vertexX;
+                scratch->unk2C.vz = vertexZ;
+            } else {
+                int blend = rand() >> 3;
+
+                scratch->unk2C.vx = (((vertexX - startX) * blend) >> 12) + startX;
+                scratch->unk2C.vz = (((vertexZ - startZ) * blend) >> 12) + startZ;
+                startX = vertexX;
+                startZ = vertexZ;
+
+                if ((scratch->flags & 0x1800) != 0x800) {
+                    blend = SquareRoot12(((rand() * (4500 - curve)) >> 15) + curve);
+
+                    if (blend > ONE) {
+                        blend = ONE;
+                    }
+
+                    scratch->unk2C.vx = (scratch->unk2C.vx * blend) >> 12;
+                    scratch->unk2C.vz = (scratch->unk2C.vz * blend) >> 12;
+                }
+            }
+
+            scratch->unk2C.vy = 0;
+            func_800D2A38(scratch, node);
+            node = node->next;
+        }
+        break;
+    }
+
+    curve = effect->unkC;
+    vs_battle_lerp2DVector(effect->unk94[2], D_800F5330[curve], scratch->unk118);
+    scratch->unk118[0] *= 32;
+    scratch->unk118[1] *= 32;
+    curve = effect->unkB;
+    vs_battle_lerpVector(effect->unk34[1], D_800F5330[curve], &scratch->unkC8);
+    curve = effect->unkA;
+    vs_battle_lerpVector(effect->unk34[0], D_800F5330[curve], &scratch->unkE8);
+    node = firstNode;
+
+    switch (scratch->flags & 0xE000) {
+    case 0x4000:
+    case 0x6000:
+        if ((scratch->flags & 0xE000) == 0x4000) {
+            if (arg0->unkD1C.unkC.type == 4) {
+                func_800A1AF8(arg0->unkD1C.unkC.value.actor.actor,
+                    arg0->unkD1C.unkC.value.actor.part, &scratch->unk2C, 0);
+            } else {
+                scratch->unk2C = arg0->unkD1C.unkC.value.position;
+            }
+        } else if (arg0->unkD1C.unk24.type == 4) {
+            func_800A1AF8(arg0->unkD1C.unk24.value.actor.actor,
+                arg0->unkD1C.unk24.value.actor.part, &scratch->unk2C, 0);
+        } else {
+            scratch->unk2C = arg0->unkD1C.unk24.value.position;
+        }
+
+        vs_battle_svecToVec(&scratch->unk2C, &scratch->unk34);
+        setVector(&scratch->unk44, scratch->unk98.vx >> 12, scratch->unk98.vy >> 12,
+            scratch->unk98.vz >> 12);
+        vs_battle_lookAt(&scratch->unk44, &scratch->unk34, &scratch->unk64);
+        world = &scratch->unk64;
+        /* fallthrough */
+
+    case 0:
+        for (i = 0; i < count; ++i) {
+            setVector(&scratch->unk2C,
+                scratch->unkE8.vx
+                    + vs_battle_randUniformInt(scratch->unkC8.vx, -scratch->unkC8.vx),
+                scratch->unkE8.vy
+                    + vs_battle_randUniformInt(scratch->unkC8.vy, -scratch->unkC8.vy),
+                scratch->unkE8.vz
+                    + vs_battle_randUniformInt(scratch->unkC8.vz, -scratch->unkC8.vz));
+            RotMatrix_gte(&scratch->unk2C, &scratch->unk0);
+            gte_SetRotMatrix(&scratch->unk0);
+            *(int*)&scratch->unk2C.vx = 0;
+            scratch->unk2C.vz = ONE;
+            RotTrans(&scratch->unk2C, &scratch->unkB8, &scratch->unkB8.pad);
+
+            if (scratch->flags & 0x40000) {
+                vs_battle_vecToSvec(&scratch->unkB8, &scratch->unk2C);
+                gte_SetRotMatrix(world);
+                ApplyRotMatrix(&scratch->unk2C, &scratch->unkB8);
+            }
+
+            scratch->unk120 =
+                vs_battle_randUniformInt(scratch->unk118[0], scratch->unk118[1]);
+            setVector(&node->motion.velocity, (scratch->unkB8.vx * scratch->unk120) >> 12,
+                (scratch->unkB8.vy * scratch->unk120) >> 12,
+                (scratch->unkB8.vz * scratch->unk120) >> 12);
+            node = node->next;
+        }
+        break;
+
+    case 0x8000:
+        for (i = 0; i < count; ++i) {
+            setVector(&scratch->unk2C,
+                scratch->unkE8.vx
+                    + vs_battle_randUniformInt(scratch->unkC8.vx, -scratch->unkC8.vx),
+                scratch->unkE8.vy
+                    + vs_battle_randUniformInt(scratch->unkC8.vy, -scratch->unkC8.vy),
+                scratch->unkE8.vz
+                    + vs_battle_randUniformInt(scratch->unkC8.vz, -scratch->unkC8.vz));
+            RotMatrix_gte(&scratch->unk2C, &scratch->unk0);
+            gte_SetRotMatrix(&scratch->unk0);
+            *(int*)&scratch->unk2C.vx = 0;
+            scratch->unk2C.vz = ONE;
+            RotTrans(&scratch->unk2C, &scratch->unkB8, &scratch->unkB8.pad);
+            gte_SetRotMatrix(world);
+            vs_battle_vecToSvec(&scratch->unkB8, &scratch->unk2C);
+            RotTrans(&scratch->unk2C, &scratch->unkB8, &scratch->unkB8.pad);
+            scratch->unk120 =
+                vs_battle_randUniformInt(scratch->unk118[0], scratch->unk118[1]);
+            setVector(&node->motion.velocity, (scratch->unkB8.vx * scratch->unk120) >> 12,
+                (scratch->unkB8.vy * scratch->unk120) >> 12,
+                (scratch->unkB8.vz * scratch->unk120) >> 12);
+            node = node->next;
+        }
+        break;
+
+    case 0x2000:
+        for (i = 0; i < count; ++i) {
+            setVector(&scratch->unkB8,
+                (scratch->unk98.vx - node->motion.position.vx) >> 12,
+                (scratch->unk98.vy - node->motion.position.vy) >> 12,
+                (scratch->unk98.vz - node->motion.position.vz) >> 12);
+            scratch->unk120 =
+                vs_battle_randUniformInt(scratch->unk118[0], scratch->unk118[1]);
+
+            if ((scratch->unkB8.vx != 0) || (scratch->unkB8.vy != 0)
+                || (scratch->unkB8.vz != 0)) {
+                VectorNormal(&scratch->unkB8, &scratch->unkB8);
+                setVector(&node->motion.velocity,
+                    (scratch->unkB8.vx * scratch->unk120) >> 12,
+                    (scratch->unkB8.vy * scratch->unk120) >> 12,
+                    (scratch->unkB8.vz * scratch->unk120) >> 12);
+            } else {
+                node->motion.velocity.vy = scratch->unk120;
+                node->motion.velocity.vz = 0;
+                node->motion.velocity.vx = 0;
+            }
+
+            node = node->next;
+        }
+        break;
+    }
+
+    curve = effect->unkD;
+    vs_battle_lerpSvector(effect->unk34[2], D_800F5330[curve], &scratch->unkF8);
+    vs_battle_lerpSvector(effect->unk34[3], D_800F5330[curve], &scratch->unk100);
+    curve = effect->unkE;
+    vs_battle_lerpSvector(effect->unk34[4], D_800F5330[curve], &scratch->unk108);
+    vs_battle_lerpSvector(effect->unk34[5], D_800F5330[curve], &scratch->unk110);
+    node = firstNode;
+
+    for (i = 0; i < count; ++i) {
+        setVector(&node->motion.force,
+            vs_battle_randUniformInt(scratch->unkF8.vx, scratch->unk100.vx),
+            vs_battle_randUniformInt(scratch->unkF8.vy, scratch->unk100.vy),
+            vs_battle_randUniformInt(scratch->unkF8.vz, scratch->unk100.vz));
+        setVector(&node->motion.acceleration,
+            vs_battle_randUniformInt(scratch->unk108.vx, scratch->unk110.vx),
+            vs_battle_randUniformInt(scratch->unk108.vy, scratch->unk110.vy),
+            vs_battle_randUniformInt(scratch->unk108.vz, scratch->unk110.vz));
+        node = node->next;
+    }
+
+    curve = effect->unk12;
+    vs_battle_lerp2DVector(effect->unk94[0], D_800F5330[curve], scratch->unk124);
+    curve = effect->unk13;
+    vs_battle_lerp2DVector(effect->unk94[1], D_800F5330[curve], scratch->unk12C);
+    curve = effect->unk14;
+    vs_battle_lerp2DVector(effect->unk94[4], D_800F5330[curve], scratch->unk134);
+    node = firstNode;
+
+    for (i = 0; i < count; ++i) {
+        node->motion.mass =
+            vs_battle_randUniformInt(scratch->unk124[0], scratch->unk124[1]);
+        node->motion.gravityScale =
+            vs_battle_randUniformInt(scratch->unk12C[0], scratch->unk12C[1]);
+        node->lifetime = vs_battle_randUniformInt(scratch->unk134[0], scratch->unk134[1]);
+        node = node->next;
+    }
+
+    curve = effect->unkF;
+    vs_battle_lerpSvector(effect->unk34[6], D_800F5330[curve], &scratch->unk13C);
+    curve = effect->unk10;
+    vs_battle_lerpSvector(effect->unk34[7], D_800F5330[curve], &scratch->unk144);
+    node = firstNode;
+
+    switch (scratch->flags & 0x1C0) {
+    case 0:
+    case 0x40:
+        for (i = 0; i < count; ++i) {
+            node->unk62[0] = scratch->unk13C.vx;
+            node->unk62[1] = scratch->unk13C.vy;
+            node->unk62[2] = scratch->unk13C.vz;
+            node = node->next;
+        }
+        break;
+
+    case 0xC0:
+        for (i = 0; i < count; ++i) {
+            node->unk62[0] =
+                arg0->unk1C[scratch->unk16C].world.t[0] + scratch->unk13C.vx
+                + vs_battle_randUniformInt(scratch->unk144.vx, -scratch->unk144.vy);
+            node->unk62[1] =
+                arg0->unk1C[scratch->unk16C].world.t[1] + scratch->unk13C.vy
+                + vs_battle_randUniformInt(scratch->unk144.vy, -scratch->unk144.vy);
+            node->unk62[2] =
+                arg0->unk1C[scratch->unk16C].world.t[2] + scratch->unk13C.vz
+                + vs_battle_randUniformInt(scratch->unk144.vz, -scratch->unk144.vz);
+            node = node->next;
+        }
+        break;
+
+    case 0x80:
+    case 0x140:
+        for (i = 0; i < count; ++i) {
+            node->unk62[2] = 0;
+            node->unk62[1] = 0;
+            node->unk62[0] = 0;
+            node = node->next;
+        }
+        break;
+    }
+
+    curve = effect->unk11;
+    vs_battle_lerp2DVector(effect->unk94[3], D_800F5330[curve], scratch->unk14C);
+    node = firstNode;
+    memcpy(scratch->unk154, &effect->rCurve, sizeof scratch->unk154);
+    scratch->unk154[3] = node->unk77;
+
+    for (i = 0; i < count; ++i) {
+        node->flags = scratch->flags;
+        node->unk70 = vs_battle_randUniformInt(scratch->unk14C[0], scratch->unk14C[1]);
+        *(int*)node->unk74 = *(int*)scratch->unk154;
+        memcpy(&node->endEvent, &effect->unk2, sizeof(u_short));
+        node->unk60 = scratch->unk180;
+        node->unk60_8 = arg3;
+        node = node->next;
+    }
+}
 
 void func_800D46DC(int arg0, D_800F53B8_t* arg1)
 {

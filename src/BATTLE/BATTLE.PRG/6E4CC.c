@@ -145,8 +145,8 @@ void func_800D6E44(func_800D2904_t* node)
         z = node->motion.position.vz >> 12;
         xy = (x & 0xFFFF) + (y << 16);
 
-        if (node->unk5C_17) {
-            if (node->unk5C_19) {
+        if (node->flags & 0x20000) {
+            if (node->flags & 0x80000) {
                 gte_SetRotMatrix(&effect->unk1C[node->unk6A[0]].world);
                 gte_SetTransMatrix(&effect->unk1C[node->unk6A[0]].world);
 
@@ -165,7 +165,7 @@ void func_800D6E44(func_800D2904_t* node)
             gte_SetTransMatrix(&effect->unk1C[node->unk6A[0]].view);
 
         } else {
-            if (node->unk5C_19 && y > 0) {
+            if ((node->flags & 0x80000) && (y > 0)) {
                 continue;
             }
 
@@ -238,7 +238,7 @@ void func_800D6E44(func_800D2904_t* node)
         prim->code[0] = vs_getTpage(0, 0, clut4Bit, semiTransparencyHalf, ditheringOn);
         prim->code[1] = 0;
 
-        if (node->unk5C_16) {
+        if (node->flags & 0x10000) {
             int angle;
             int shift;
 

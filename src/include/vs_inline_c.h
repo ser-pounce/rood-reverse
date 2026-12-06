@@ -37,6 +37,11 @@
     "nop;" \
     "nclip")
 
+#define gte_avsz3_2() __asm__ volatile ( \
+    "nop;" \
+    "nop;" \
+    "avsz3")
+
 #define gte_ldir1ir2(r0, r1) __asm__ volatile ( \
     "mtc2 %0, $9;" \
     "mtc2 %1, $10" \

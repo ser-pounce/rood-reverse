@@ -68,6 +68,9 @@ VS_HIDDEN(func_800AA698);
 void func_800AA850(int, short, int);
 VS_HIDDEN(func_800AA850);
 
+void func_800AA8D0(int, short, int);
+VS_HIDDEN(func_800AA8D0);
+
 void setActorScale(int, SVECTOR*, int);
 VS_HIDDEN(setActorScale);
 

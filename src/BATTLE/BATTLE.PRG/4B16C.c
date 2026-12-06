@@ -1,8 +1,7 @@
 #include "common.h"
 #include "4B16C.h"
 #include "30DB0Private.h"
-#include "38C1C.h"
-#include "3A1A0.h"
+#include "38C1CPrivate.h"
 #include "40564Private.h"
 #include "48C7C.h"
 #include "actor.h"
@@ -143,10 +142,10 @@ static u_short getBlendBits(u_int mode)
     }
 
     if (mode < 7) {
-        return 0x40;
+        return semiTransparencySubtract << 5;
     }
 
-    return 0x20;
+    return semiTransparencyFull << 5;
 }
 
 static u_char* emitFlatTri(POLY_FT3* poly, u_long* ot, u_int otz, u_char code,
@@ -760,6 +759,20 @@ static int getShadowTiltAngle(
     return 1;
 }
 
+static void computeShadowScale(D_800F4538_t* actor, u_int baseScale, VECTOR* scale)
+{
+    // The original sign-extends unkC and unkE before a logical right shift by 1.
+    u_int scaleZFactor = logicalHalfOfSigned16(actor->unk1864.unkC);
+    u_int scaleXFactor = logicalHalfOfSigned16(actor->unk1864.unkE);
+    u_int rawX = actor->unk0.unk2C & 0xFFFF;
+    u_int rawY = actor->unk0.unk2E & 0xFFFF;
+    u_int rawZ = actor->unk0.unk30 & 0xFFFF;
+    u_int rawPad = actor->unk0.unk32 & 0xFFFF;
+
+    setVector(scale, (((baseScale * rawY) >> 12) * scaleXFactor) >> 12,
+        rawZ | (rawPad << 16), (((baseScale * rawX) >> 12) * scaleZFactor) >> 12);
+}
+
 static void setMotionMode(D_800F4538_t* actor, u_char mode)
 {
     actor->unk1848.unk0 = mode;
@@ -801,8 +814,8 @@ int func_800B3A68(void* entity, MATRIX* bones, UNUSED int nearClip, void* model)
     EntityBase* base = entity;
     D_800F4538_unk68* header = model;
     u_int groupCount = base->nVertexGroups;
-    VertexGroup* groups = (VertexGroup*)header->groupOffset;
-    SVECTOR* verts = (SVECTOR*)header->vertexOffset;
+    VertexGroup* groups = header->groupOffset;
+    SVECTOR* verts = header->vertexOffset;
     int vertexIndex = 0;
     u_long visibleMask = 0;
 
@@ -962,7 +975,6 @@ void func_800B4B14(D_800F4538_t* actor)
     int radius = actor->shadowRadius;
     int size;
     u_int baseScale;
-    int tilted = 0;
     SVECTOR rotation;
     MATRIX slopeMatrix;
     MATRIX shadowMatrix;
@@ -992,23 +1004,17 @@ void func_800B4B14(D_800F4538_t* actor)
 
     baseScale = size * 128;
 
-    if ((signed char)D_800F49F4 <= 0) {
-        rotation.pad = 0;
-
-        if (getShadowTiltAngle(
+    if (((signed char)D_800F49F4 <= 0)
+        && (getShadowTiltAngle(
                 &actor->unk0.position, groundY, radius, radius, 0, &rotation.vz)
-            != 0) {
-            if (getShadowTiltAngle(
-                    &actor->unk0.position, groundY, radius, 0, -radius, &rotation.vx)
-                != 0) {
-                rotation.vy = 0;
-                RotMatrixYXZ_gte(&rotation, &slopeMatrix);
-                tilted = 1;
-            }
-        }
-    }
-
-    if (tilted == 0) {
+            != 0)
+        && (getShadowTiltAngle(
+                &actor->unk0.position, groundY, radius, 0, -radius, &rotation.vx)
+            != 0)) {
+        rotation.vy = 0;
+        rotation.pad = 0;
+        RotMatrixYXZ_gte(&rotation, &slopeMatrix);
+    } else {
         memset(slopeMatrix.m, 0, sizeof slopeMatrix.m);
         slopeMatrix.m[0][0] = ONE;
         slopeMatrix.m[1][1] = ONE;
@@ -1021,20 +1027,7 @@ void func_800B4B14(D_800F4538_t* actor)
     rotation.pad = actor->unk0.unk2A;
     RotMatrixYXZ_gte(&rotation, &shadowMatrix);
     func_800B196C(&slopeMatrix, &shadowMatrix);
-
-    {
-        // The original sign-extends unkC and unkE before a logical right shift by 1.
-        u_int scaleZFactor = logicalHalfOfSigned16(actor->unk1864.unkC);
-        u_int scaleXFactor = logicalHalfOfSigned16(actor->unk1864.unkE);
-        u_int rawX = actor->unk0.unk2C & 0xFFFF;
-        u_int rawY = actor->unk0.unk2E & 0xFFFF;
-        u_int rawZ = actor->unk0.unk30 & 0xFFFF;
-        u_int rawPad = actor->unk0.unk32 & 0xFFFF;
-
-        setVector(&scale, (((baseScale * rawY) >> 12) * scaleXFactor) >> 12,
-            rawZ | (rawPad << 16), (((baseScale * rawX) >> 12) * scaleZFactor) >> 12);
-    }
-
+    computeShadowScale(actor, baseScale, &scale);
     func_800B396C(&shadowMatrix, &scale);
 
     gte_SetRotMatrix(&VS_SCRATCH->viewMatrix);
@@ -1111,7 +1104,8 @@ void func_800B4B14(D_800F4538_t* actor)
                 ShadowPrim* prim = (ShadowPrim*)nextPrim;
 
                 prim->tag = vs_getTag(prim->body, ot[otz]);
-                prim->body.tpage = _get_mode(1, 1, getTPage(0, 2, 0, 0));
+                prim->body.tpage =
+                    _get_mode(1, 1, getTPage(clut4Bit, semiTransparencySubtract, 0, 0));
                 setRGB0(&prim->body, color0.r, color0.g, color0.b);
                 prim->body.code = color0.cd;
                 setRGB1(&prim->body, color1.r, color1.g, color1.b);

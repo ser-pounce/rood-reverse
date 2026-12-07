@@ -42,7 +42,7 @@ extern u_char vs_battle_loadObjectDataState;
 extern WepModelOffsets* vs_battle_commonWepBuffs[];
 extern TexInfo D_800F46A8[];
 extern TexInfo vs_battle_wepTextures[20];
-extern char D_800E8FC0;
+extern u_char D_800E8FC0;
 extern void* D_800F4768;
 extern void* D_800F4930;
 void func_8009FB64(VECTOR*);

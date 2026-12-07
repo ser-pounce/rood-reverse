@@ -308,8 +308,14 @@ u_char D_800E8F90[] = { 2, 3, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2,
 
 static u_char D_800E8FA8[] = { 0, 0, 64, 0, 128, 0, 0, 32, 64, 32, 128, 32 };
 
-extern void* D_800E8FB4[];
-extern int D_800E8FC4;
+extern D_800E8FB4_t D_800E930C[];
+extern D_800E8FB4_t D_800E9740[];
+extern D_800E8FB4_t D_800E98B4[];
+
+static D_800E8FB4_t* D_800E8FB4[] = { D_800E930C, D_800E9740, D_800E98B4 };
+u_char D_800E8FC0 = 0;
+static int D_800E8FC4 = 0;
+
 extern u_char weaponMaterialPaletteMap[];
 
 extern u_char D_800E9030[];

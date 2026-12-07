@@ -11,7 +11,6 @@ extern char D_800E8F2B;
 extern char D_800E8F2C;
 extern char loadEtmState;
 extern short D_800E8F30[][2];
-extern char D_800E8FC0;
 extern char D_800F2450[];
 extern int D_800F4528[];
 extern void* D_800F4768;

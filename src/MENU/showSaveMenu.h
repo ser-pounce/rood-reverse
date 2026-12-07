@@ -44,7 +44,6 @@ static int showSaveMenu(int initState)
 
     static char state;
     static u_char selectedFile;
-    static UNUSED char _[3];
 
     u_short clear = vs_char_terminator | (vs_char_terminator << 8);
     vs_FileMenuElements* element;

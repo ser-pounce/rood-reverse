@@ -20,6 +20,7 @@ segments:
     align: 4
     subsegments:
       - [0x238, c]
+      - [0x9BC, c]
       - [0x57BC, c]
       - [0x592C, c]
       - {start: 0x5D20, type: vsStringTable, name: menuText, linker_entry: false}

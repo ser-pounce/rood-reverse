@@ -42,20 +42,19 @@ VS_HIDDEN(D_80102490);
 short D_80102498[4];
 VS_HIDDEN(D_80102498);
 
-static char menuActionsPageOffset;
+char menuActionsPageOffset;
 char vs_mainMenu_currentStatusViewItem;
-static UNUSED char bss_7[2];
 u_short* vs_mainMenu_menu12Text;
 short vs_mainMenu_strIntAgi[8];
 u_char vs_mainMenu_selectedStatusViewElement;
 char vs_mainMenu_itemStatPage;
-static UNUSED char bss_3[6];
 short vs_mainMenu_equipmentStats[64];
 u_short* vs_mainMenu_itemHelp;
 char vs_mainMenu_enabledStatPages;
 char vs_mainMenu_equipmentSubtype;
-static UNUSED char bss_4[18]; // Garbage, patched in MAINMENU_PRG.py
-static TextHeader textHeaders[2];
+char D_80102548[16];
+VS_HIDDEN(D_80102548);
+TextHeader textHeaders[2];
 char vs_mainMenu_containerEmptyBackup;
 
 void vs_mainMenu_addMenuActions(

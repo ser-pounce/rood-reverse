@@ -54,17 +54,15 @@ static u_int getRandBits(int value)
     memset(&vs_main_inventoryIndices.misc, 0, sizeof vs_main_inventoryIndices.misc); \
     memset(&savedata2->containerData.misc, 0, \
         sizeof savedata2->containerData.misc / 4) /* Why / 4? */
-#define MEMCARD_MASKED_HANDLER_PAD 1
 #include "src/MENU/memcard.h"
 
 #include "src/MENU/showLoadFilesMenu.h"
 
 #include "src/MENU/selectLoadMemoryCard.h"
 
-#define LOAD_FILE_MENU_PAD 5
+#define LOAD_FILE_MENU_PAD
 #include "src/MENU/loadFileMenu.h"
 
-#define PROMPT_FORMAT_PAD 4
 #include "src/MENU/promptConfirm.h"
 
 #define PLAY_INVALID_SFX() vs_main_playSfxDefault(0x7E, VS_SFX_INVALID)
@@ -75,7 +73,6 @@ static u_int getRandBits(int value)
 #include "src/MENU/showSaveMenu.h"
 
 static char frameBuf;
-static UNUSED char _3;
 
 static void initSaveScreen(void)
 {
@@ -246,7 +243,6 @@ static int saveScreenConfirmation(int init)
 
     static char state;
     static u_char confirm;
-    static UNUSED char _[5];
 
     vs_FileMenuElements* elem;
     int i;
@@ -328,7 +324,6 @@ static void gameSaveScreen(void)
     static RECT rect;
     static char state;
     static char fadeTimer;
-    static UNUSED char _[6];
 
     int val;
 
@@ -431,10 +426,11 @@ static int introMoviePlaying;
 static int dslMode;
 static UNUSED char _4[4];
 static DslLOC introMovieLoc;
-static UNUSED char _5[28];
+static UNUSED char _5[4];
+static UNUSED char _6[8];
+static UNUSED char _7[16];
 static MovieData movieData;
 static u_long* movieRingBuf;
-static UNUSED char _6[4];
 static DECDCTTAB vlcTable;
 static void* encodedDataBuf0;
 static void* encodedDataBuf1;
@@ -1089,7 +1085,6 @@ typedef struct {
 static void drawTitleMenuItems(void)
 {
     static MenuItemPrim primBuf[341];
-    static UNUSED char _[8];
 
     int textUv;
     int j;
@@ -1502,7 +1497,6 @@ int vs_title_exec(void)
     } fileBuf;
     static int buttonsLastPressed;
     static int introMovieLastPlayed;
-    static UNUSED char _[8];
 
     RECT rect;
     int i;

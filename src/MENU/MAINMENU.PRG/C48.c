@@ -40,14 +40,6 @@
 #include <libetc.h>
 #include <limits.h>
 
-vs_InventoryGem* vs_mainMenu_gems;
-vs_InventoryStorage* vs_menu_inventoryStorage;
-vs_InventoryGrip* vs_mainMenu_grips;
-vs_InventoryBlade* vs_mainMenu_blades;
-vs_InventoryArmor* vs_mainMenu_armor;
-vs_InventoryShield* vs_mainMenu_shields;
-vs_InventoryWeapon* vs_mainMenu_weapons;
-
 void vs_mainMenu_initInventory(void)
 {
     int i;
@@ -477,13 +469,11 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
     static char misc[] = "MISC\00000|0xF8|";
 #pragma vsstring(end)
 
-    static UNUSED int _0; // Garbage, patched in MAINMENU_PRG.py
     static char actions[64];
     static int selectedRow;
     static char state;
     static char noItems;
     static char noForceCursorMemory;
-    static UNUSED char _1;
 
     int j;
     int i;

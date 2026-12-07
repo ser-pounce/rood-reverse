@@ -18,8 +18,9 @@
  *    PACKAGE_SAVE_UPDATE_SAVE_COUNT, PACKAGE_SAVE_SET_LOCATION: save data packaging
  *  - MEMCARD_INIT_HOOK, MEMCARD_SHUTDOWN_HOOK: extra work when starting and stopping
  *    card support (default: nothing)
- *  - MEMCARD_MASKED_HANDLER_PAD: size of the alignment filler after the masked handler
- *    state, since the data that follows differs between overlays
+ *  - MEMCARD_MASKED_HANDLER_PAD: defined when two statics of unknown use (1 and 4
+ *    bytes) follow the masked handler state, since the data that follows differs
+ *    between overlays
  *  - FIND_SAVE_ACCESSING_HOOK: extra work when starting to access a card (default:
  *    nothing) */
 
@@ -160,7 +161,6 @@ static char* memcardMakeTempFilename(int port, int fileNo)
 static char* mcImageBuf;
 static vs_Mcdata* mcData;
 static u_short* textTable;
-static UNUSED char _0[4];
 static struct DIRENTRY* memcardFiles[15];
 static struct DIRENTRY* dirEntBuf;
 /* Memorycard save helpers shared by the title and menu overlays. The including file
@@ -754,7 +754,6 @@ static void packageGameSaveData(int targetFile)
 }
 
 static char loadSaveDataErrorOffset;
-static UNUSED char _1[1];
 static u_short fileProgressTarget;
 static u_short filePreviousProgressCounter;
 static u_short fileProgressPosition;
@@ -777,7 +776,6 @@ static int loadSaveData(int portFileno)
     static char file;
     static char isTempSave;
     static char errors;
-    static UNUSED short _;
     static int fd;
 
     void* temp_s2 = (vs_Savedata*)mcImageBuf + 1;
@@ -872,7 +870,6 @@ static int saveFile(int portFile)
     static char port;
     static char errors;
     static char renameErrors;
-    static UNUSED char _[3];
     static int fd;
 
     int temp_v1_2;
@@ -987,7 +984,6 @@ static int initMemcard(int init)
 
     static u_short eventSpecs[] = { EvSpIOE, EvSpERROR, EvSpTIMOUT, EvSpNEW };
     static char initMemcardState;
-    static UNUSED char _[3];
     static vs_CdQueueSlot* initMemcardCdQueueSlot;
 
     vs_CdFile cdFile;
@@ -1080,7 +1076,6 @@ static void shutdownMemcard(void)
 }
 
 static vs_FileMenuElements fileMenuElements[10];
-static UNUSED char _2[8];
 static vs_PrimBuf sharedPrimBuf;
 
 /**
@@ -1542,7 +1537,10 @@ enum memcardMaskedHandler_e {
 static enum memcardMaskedHandler_e memcardMaskedHandler(int portMask)
 {
     static char mask;
-    static UNUSED char _[MEMCARD_MASKED_HANDLER_PAD];
+#ifdef MEMCARD_MASKED_HANDLER_PAD
+    static UNUSED char _[1];
+    static UNUSED char _0[4];
+#endif
 
     int event;
 

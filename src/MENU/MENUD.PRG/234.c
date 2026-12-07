@@ -1705,7 +1705,6 @@ static int discardMenu(int arg0)
     static u_char discardStep;
     static char discardCount;
     static char maxAmount;
-    static UNUSED char _[3];
 
     char* discardOneText[4];
     int discardOneRowTypes[2];
@@ -2334,7 +2333,6 @@ static int func_801072B0(int arg0)
 {
     static int D_80109A58;
     static char D_80109A5C;
-    static UNUSED char _[3];
 
     char* sp10[4];
     int sp20[2];
@@ -2397,7 +2395,6 @@ static int func_80107490(int arg0)
     static char D_80109A68;
     static char D_80109A69;
     static char D_80109A6A;
-    static UNUSED char _;
     static int D_80109A6C;
 
     u_short* sp10[8];
@@ -3045,7 +3042,6 @@ static int func_801089BC(int arg0)
     static UNUSED char _0 = 1;
 
     static char D_80109A70;
-    static UNUSED char _1[3];
 
     int i;
     int var_s1;

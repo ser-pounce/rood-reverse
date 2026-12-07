@@ -105,7 +105,6 @@ static void renderPhantomPain(CreditsElement* element)
 
     static int wavePhase;
     static int rippleAge;
-    static UNUSED int _[2];
     static u_char rippleDist[4][16];
 
     SVECTOR rot;
@@ -290,14 +289,12 @@ static CreditsElement creditsElements[32];
 static u_char creditsComplete;
 static u_char isFadedOut;
 static u_char skipInvoked;
-static UNUSED u_char _0;
 static int currentCreditsFrame;
 static int textStreamDelay;
 static u_char const* creditsBytestreamHead;
 static short scrollSpeed;
 static short frameStartVsync;
 static u_short masterBrightness;
-static UNUSED u_short _1;
 
 /**
  * Renders the game title.
@@ -499,7 +496,6 @@ static void renderllustration(CreditsElement* element)
     static short brightness;
     static short tpageX;
     static u_short clutY;
-    static UNUSED u_short _;
 
     SPRT* sprt;
     vs_Scratch* p;
@@ -1351,7 +1347,6 @@ static int decompressTim(void)
     static u_char rleByte1;
     static u_short byteCount;
     static u_short backReferencePos;
-    static UNUSED u_char _[6];
 
     short i;
 

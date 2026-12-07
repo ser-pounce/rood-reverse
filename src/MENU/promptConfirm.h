@@ -22,7 +22,6 @@ static int promptConfirm(int arg0)
 
     static char state;
     static char cancelled;
-    static UNUSED char _[2];
 
     vs_FileMenuElements* temp_v0;
     int i;
@@ -122,7 +121,6 @@ static int promptFormat(int initPort)
 
     static char state;
     static char port;
-    static UNUSED char _[PROMPT_FORMAT_PAD];
 
     int val;
 

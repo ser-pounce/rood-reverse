@@ -1230,7 +1230,7 @@ void func_800C2E24(SVECTOR* position, MATRIX* m, int scale)
                      "srl   %0, %2, 5;"                                                  \
                      "andi  %0, %0, 0x780;"                                              \
                      "rtps;"                                                             \
-                     "addu  %0, %0, %3"                                                  \
+                     "addu  %0, %0, %3 # maspsx-keep"                                    \
         : "=&r"(y1), "=&r"(y0)                                                           \
         : "r"(key), "r"(z), "r"(fx0)                                                     \
         : "$2");                                                                         \
@@ -1240,7 +1240,7 @@ void func_800C2E24(SVECTOR* position, MATRIX* m, int scale)
                      "mtc2  %3, $1;"                                                     \
                      "sra   %1, %0, 16;"                                                 \
                      "sll   %0, %0, 16;"                                                 \
-                     "rtps"                                                              \
+                     "rtps # maspsx-keep"                                                \
         : "=&r"(fx0), "=&r"(y0)                                                          \
         : "r"(fx1), "r"(y1))
 

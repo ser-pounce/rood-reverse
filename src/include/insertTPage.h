@@ -1,32 +1,30 @@
 #pragma once
 
 #define insertTPage(after, arg1)                                                        \
-    __asm__("scratch = $t3;"                                                             \
-            "tpageOp = $t4;"                                                             \
-            "li         scratch, 0x1F800000;"                                            \
-            "sll        $t0, %0, 2;"                                                     \
-            "lw         $t4, 4(scratch);"                                                \
-            "lw         $t7, 0(scratch);"                                                \
-            "addu       $t0, $t4;"                                                       \
-            "lw         $t1, 0($t0);"                                                    \
-            "li         tpageOp, 0xE1000000;"                                            \
-            "and        $t6, %1, 0x1FF;"                                                 \
-            "or         tpageOp, 0x200;"                                                 \
-            "or         tpageOp, $t6;"                                                   \
-            "sw         tpageOp, 4($t7);"                                                \
-            "sw         $zero, 8($t7);"                                                  \
-            "li         $t5, 0xFFFFFF;"                                                  \
-            "li         $t4, 0x2000000;"                                                 \
-            "li         $t6, 0xFF000000;"                                                \
-            "and        $t2, $t1, $t5;"                                                  \
-            "or         $t4, $t2;"                                                       \
-            "sw         $t4, 0($t7);"                                                    \
-            "and        $t2, $t1, $t6;"                                                  \
-            "and        $t4, $t7, $t5;"                                                  \
-            "or         $t4, $t2;"                                                       \
-            "sw         $t4, 0($t0);"                                                    \
-            "addu       $t2, $t7, 0xC;"                                                  \
-            "sw         $t2, 0(scratch);"                                                \
+    __asm__("li         $11, 0x1F800000;"                                                \
+            "sll        $8, %0, 2;"                                                      \
+            "lw         $12, 4($11);"                                                    \
+            "lw         $15, 0($11);"                                                    \
+            "addu       $8, $8, $12;"                                                    \
+            "lw         $9, 0($8);"                                                      \
+            "li         $12, 0xE1000000;"                                                \
+            "and        $14, %1, 0x1FF;"                                                 \
+            "or         $12, $12, 0x200;"                                                \
+            "or         $12, $12, $14;"                                                  \
+            "sw         $12, 4($15);"                                                    \
+            "sw         $0, 8($15);"                                                     \
+            "li         $13, 0xFFFFFF;"                                                  \
+            "li         $12, 0x2000000;"                                                 \
+            "li         $14, 0xFF000000;"                                                \
+            "and        $10, $9, $13;"                                                   \
+            "or         $12, $12, $10;"                                                  \
+            "sw         $12, 0($15);"                                                    \
+            "and        $10, $9, $14;"                                                   \
+            "and        $12, $15, $13;"                                                  \
+            "or         $12, $12, $10;"                                                  \
+            "sw         $12, 0($8);"                                                     \
+            "addu       $10, $15, 0xC;"                                                  \
+            "sw         $10, 0($11);"                                                    \
             :                                                                            \
             : "r"(after), "r"(arg1)                                                      \
             : "t0", "t1", "t2", "t3", "t4", "t5", "t6", "t7")

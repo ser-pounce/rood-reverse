@@ -8,6 +8,7 @@ $(BINTARGETS:=.sym.elf): private LDFLAGS += --unresolved-symbols=ignore-all
 $(BINTARGETS:=.sym.elf): private OBJCOPYFLAGS = --localize-hidden
 $(BINTARGETS:=.sym.elf): $(BUILD)/data/%.sym.elf: | $$(@D)/
 	$(ECHO) Linking $@
+	$(VPYTHON) tools/etc/bssAlign.py $(BUILD)/config/$*/link.ld
 	$(LD) $(LDFLAGS) $(OUTPUT_OPTION)
 	$(OBJCOPY) $(OBJCOPYFLAGS) $@
 	$(OBJCOPY) --discard-all $@

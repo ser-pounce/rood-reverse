@@ -4,9 +4,9 @@
 #include "src/SLUS_010.40/sound.h"
 
 /* Load menu shared by the title and menu overlays. The including file defines
- * LOAD_FILE_MENU_PAD, the size of the alignment filler after the menu state, and
- * FILE_MENU_RESTORE_CURSOR and FILE_MENU_STORE_CURSOR (cursor memory, using
- * selectedFile), which default to doing nothing. */
+ * LOAD_FILE_MENU_PAD when two statics of unknown use (1 and 4 bytes) follow the menu
+ * state, and FILE_MENU_RESTORE_CURSOR and FILE_MENU_STORE_CURSOR (cursor memory,
+ * using selectedFile), which default to doing nothing. */
 
 #ifndef FILE_MENU_RESTORE_CURSOR
 #define FILE_MENU_RESTORE_CURSOR()
@@ -39,7 +39,10 @@ static int loadFileMenu(int initFadeout)
     static char state;
     static u_char selectedFile;
     static char fadeout;
-    static UNUSED char _[LOAD_FILE_MENU_PAD];
+#ifdef LOAD_FILE_MENU_PAD
+    static UNUSED char _[1];
+    static UNUSED char _0[4];
+#endif
 
     vs_FileMenuElements* element;
     int i;

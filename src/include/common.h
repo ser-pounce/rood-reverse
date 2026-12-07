@@ -8,10 +8,10 @@
             ".set noreorder;"                                                            \
             ".include \"" FOLDER "/" #NAME ".s\";"                                       \
             ".set pop;"                                                                  \
-            ".popsection")
+            ".popsection # maspsx-keep")
 
 #ifdef LEGACY_GCC
-#define VS_HIDDEN(name) __asm__(".hidden " #name)
+#define VS_HIDDEN(name) __asm__(".hidden " #name " # maspsx-keep")
 #else
 #define VS_HIDDEN(name)                                                                  \
     extern __typeof__(name) name __attribute__((visibility("hidden")))

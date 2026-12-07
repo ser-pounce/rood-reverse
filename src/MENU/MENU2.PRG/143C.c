@@ -31,7 +31,6 @@ static u_short battleAbilityMenuStrings[] = {
 static int breakArtUnlocked(int init)
 {
     static char messageTimeout;
-    static UNUSED char _[15];
 
     if (init != 0) {
         int actionId;

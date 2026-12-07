@@ -20,9 +20,7 @@ static u_char weaponId;
 static UNUSED char _1;
 static char showRenameInterface;
 static u_char animStep;
-static UNUSED char _2[2];
 static char* charTable;
-static UNUSED char _3[8];
 static char nameInputBuf[20];
 
 // Purpose unclear.
@@ -374,7 +372,6 @@ static int confirmationScreen(int init)
 
     static char state;
     static char selectedRow;
-    static UNUSED char _1[14];
 
     int i;
 

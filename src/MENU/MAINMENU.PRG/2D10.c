@@ -16,6 +16,14 @@
 #include "vs_string.h"
 #include <libetc.h>
 
+vs_InventoryGem* vs_mainMenu_gems;
+vs_InventoryStorage* vs_menu_inventoryStorage;
+vs_InventoryGrip* vs_mainMenu_grips;
+vs_InventoryBlade* vs_mainMenu_blades;
+vs_InventoryArmor* vs_mainMenu_armor;
+vs_InventoryShield* vs_mainMenu_shields;
+vs_InventoryWeapon* vs_mainMenu_weapons;
+
 vs_MenuItem* vs_mainMenu_initWeaponDetailsRow(int row, int weaponIndex, int slide)
 {
     char* menuText[2];
@@ -1118,11 +1126,12 @@ void vs_mainMenu_initItem(int itemCategory, int index)
     }
 }
 
+int bss_2;
+vs_CdQueueSlot* itemNamesCdQueueSlot;
+char itemNamesLoading;
+
 int vs_mainMenu_loadItemText(int load)
 {
-    static UNUSED int bss_2; // Garbage, patched in MAINMENU_PRG.py
-    static vs_CdQueueSlot* itemNamesCdQueueSlot;
-    static char itemNamesLoading;
 
     vs_CdFile cdFile;
 

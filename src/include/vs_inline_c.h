@@ -14,17 +14,17 @@
 #define gte_rtv0tr2() __asm__ volatile ( \
     "nop;" \
     "nop;" \
-    "rtv0tr")
+    "rtv0tr # maspsx-keep")
 
 #define gte_rtps2() __asm__ volatile ( \
     "nop;" \
     "nop;" \
-    "rtps")
+    "rtps # maspsx-keep")
 
 #define gte_rtpt2() __asm__ volatile ( \
     "nop;" \
     "nop;" \
-    "rtpt")
+    "rtpt # maspsx-keep")
 
 #define gte_zrtr() __asm__ volatile (		\
 	"ctc2	$0, $5;"					\
@@ -35,12 +35,12 @@
 #define gte_nclip2() __asm__ volatile ( \
     "nop;" \
     "nop;" \
-    "nclip")
+    "nclip # maspsx-keep")
 
 #define gte_avsz3_2() __asm__ volatile ( \
     "nop;" \
     "nop;" \
-    "avsz3")
+    "avsz3 # maspsx-keep")
 
 #define gte_ldir1ir2(r0, r1) __asm__ volatile ( \
     "mtc2 %0, $9;" \
@@ -61,7 +61,7 @@
 
 #define gte_sqr0_1nop() __asm__ volatile ( \
     "nop;" \
-    "sqr 0")
+    "sqr 0 # maspsx-keep")
 
 // Loads the light matrix control registers (L11L12-L33) from registers
 #define gte_ldlm2(r0, r1, r2, r3, r4) __asm__ volatile ( \
@@ -94,11 +94,11 @@
     : \
     : "$2", "$3" )
 
-#define gte_rtps_b2() __asm__ volatile ( "rtps" )
+#define gte_rtps_b2() __asm__ volatile ( "rtps # maspsx-keep" )
 
-#define gte_llv0bk_b2() __asm__ volatile ( "llv0bk" )
-#define gte_llv1bk_b2() __asm__ volatile ( "llv1bk" )
-#define gte_llv2bk_b2() __asm__ volatile ( "llv2bk" )
+#define gte_llv0bk_b2() __asm__ volatile ( "llv0bk # maspsx-keep" )
+#define gte_llv1bk_b2() __asm__ volatile ( "llv1bk # maspsx-keep" )
+#define gte_llv2bk_b2() __asm__ volatile ( "llv2bk # maspsx-keep" )
 
 // Loads V0 from registers: r0 = vx | vy << 16, r1 = vz (read-write so a copy is kept)
 #define gte_ldv0reg(r0, r1) __asm__ volatile ( \

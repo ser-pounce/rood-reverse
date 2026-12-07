@@ -34,9 +34,7 @@ static void renderAshley(int mode)
 
     static int projectionDistance;
 #ifdef ITEMMENU
-    static UNUSED int _[3];
 #else
-    static UNUSED int _;
 #endif
     static MATRIX viewMatrixBackup;
     static vs_Camera cameraBackup;

@@ -303,7 +303,7 @@ void func_800D6E44(func_800D2904_t* node)
         // C but some asm will always necessarily remain, and this is the most legible
         // variant of that.
 
-        __asm__ volatile("div $zero,%1,%2;"
+        __asm__ volatile("div %1,%2;"
                          "sll $2,%0,16;"
                          "sra $3,$2,16;"
                          "ctc2 $3,$13;"

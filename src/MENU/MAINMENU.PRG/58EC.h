@@ -290,8 +290,6 @@ extern char menuActionsPageOffset;
  */
 extern char vs_mainMenu_currentStatusViewItem;
 
-extern char bss_7[2];
-
 /**
  * For whatever reason the text for MENUC is loaded with ITEMNAME and
  * ITEMHELP and is available to all modules.
@@ -333,7 +331,6 @@ enum vs_mainMenu_statPage {
  */
 extern char vs_mainMenu_itemStatPage;
 
-extern char bss_3[6];
 
 /**
  * Holds the values for class / affinity / type
@@ -365,7 +362,7 @@ extern char vs_mainMenu_enabledStatPages;
  */
 extern char vs_mainMenu_equipmentSubtype;
 
-extern char bss_4[18];
+extern char D_80102548[16];
 extern struct TextHeader textHeaders[];
 
 /**

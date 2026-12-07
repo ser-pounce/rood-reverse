@@ -14,7 +14,7 @@ $(BUILD)/data/SLUS_010.40.elf: private LDFLAGS += \
 $(BUILD)/data/SLUS_010.40: FIXUP = $(TRUNCATE) -s %2048 $@
 
 $(BUILD)/src/SLUS_010.40/main.c.o: CC1FLAGS += -Wno-return-type
-$(BUILD)/src/SLUS_010.40/25AC.c.o: MASFLAGS += --expand-div
+$(BUILD)/src/SLUS_010.40/25AC.c.o: ASPSXDIV :=
 SLUS_010_SDK_OBJS := $(patsubst %,$(BUILD)/src/SLUS_010.40/%/%.c.o,libc libcd libapi libgpu libds libcard libetc libpad libspu)
 $(SLUS_010_SDK_OBJS): CC1VER := 2.7.2-cdk-internal
 $(BUILD)/src/SLUS_010.40/libc/MEMCMP.c.o: CC1FLAGS += -fno-builtin

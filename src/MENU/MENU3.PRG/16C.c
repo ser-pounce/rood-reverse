@@ -342,7 +342,6 @@ static int equipAccessoryMenu(int initialize)
     static int selectedAccessory;
     static char state;
     static char equippedAccessory;
-    static UNUSED char _[2];
 
     int i;
     int index;
@@ -683,7 +682,6 @@ static int equipShieldMenu(int initialize)
     static char state;
     static char wepId;
     static char material;
-    static UNUSED char _;
 
     int i;
     int index;
@@ -1054,7 +1052,6 @@ static int equipMenu(int initialize)
 
     static int selectedRow;
     static char state;
-    static UNUSED char _[3];
 
     char* rowStrings[16];
     int rowTypes[8];

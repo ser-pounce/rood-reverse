@@ -163,7 +163,6 @@ VS_HIDDEN(getTeleportCost);
 
 static char availableWarlockSpells[18];
 static u_char D_8010694A;
-static UNUSED char _0[5];
 
 /**
  * Displays and manages Warlock magic menu.
@@ -511,7 +510,6 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 VS_HIDDEN(warlockMagicMenu);
 
 static char availableShamanSpells[6];
-static char _1[2];
 
 /**
  * Displays and manages Shaman magic menu.
@@ -614,7 +612,6 @@ int shamanMagicMenu(u_int initShortcutInvoked)
 VS_HIDDEN(shamanMagicMenu);
 
 static char availableSorcererSpells[18];
-static char _3[6];
 
 /**
  * Displays and manages Sorcerer magic menu.

@@ -116,7 +116,8 @@ static int weaponArtsMenu(int typeCursorMem)
     static u_char animationIndex;
     static char artsLearned;
     static char remainingRows;
-    static char _[12];
+    static char _[4];
+    static char _0[8];
     static u_short actionIds[4];
 
     int i;

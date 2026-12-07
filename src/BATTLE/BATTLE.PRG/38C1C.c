@@ -58,7 +58,6 @@ int func_800A8B34(SVECTOR*, int);
 void func_800E4BE0(int);
 int func_800E75EC(void);
 
-extern u_char D_800E8FD0[];
 extern int D_800E90A8;
 extern int D_800E90BC;
 extern u_char D_800E90C4[];

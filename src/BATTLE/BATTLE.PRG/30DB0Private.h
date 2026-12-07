@@ -166,3 +166,6 @@ VS_HIDDEN(getActorScreenPoint);
 
 void func_8009E614(int arg0);
 VS_HIDDEN(func_8009E614);
+
+extern u_char D_800E8FD0[];
+VS_HIDDEN(D_800E8FD0);

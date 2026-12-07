@@ -177,3 +177,24 @@ typedef struct func_800AAE9C {
 
 extern func_800AAE9C_t D_800E90D4[][28];
 VS_HIDDEN(D_800E90D4);
+
+extern int D_800E90A8;
+VS_HIDDEN(D_800E90A8);
+
+extern u_char D_800E90AC[];
+VS_HIDDEN(D_800E90AC);
+
+extern u_char D_800E90B4[];
+VS_HIDDEN(D_800E90B4);
+
+extern int D_800E90BC;
+VS_HIDDEN(D_800E90BC);
+
+extern u_char D_800E90C4[];
+VS_HIDDEN(D_800E90C4);
+
+extern u_char D_800E90CC[];
+VS_HIDDEN(D_800E90CC);
+
+extern u_char D_800E90D0[];
+VS_HIDDEN(D_800E90D0);

@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <libgte.h>
 
-void func_80041C68(MATRIX* pitchMatrix, MATRIX* cameraMatrix);
+MATRIX* func_80041C68(MATRIX* pitchMatrix, MATRIX* cameraMatrix);
 
 extern u_short const _trig_table[];
 extern u_char const D_80040A14[];

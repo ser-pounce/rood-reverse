@@ -1,6 +1,7 @@
 #pragma once
 #include "common.h"
 #include "5BF94.h"
+#include "gim.h"
 
 int func_800C4794(SVECTOR*);
 VS_HIDDEN(func_800C4794);
@@ -137,14 +138,119 @@ VS_HIDDEN(func_800D5260);
 void func_800D5294(int* arg0);
 VS_HIDDEN(func_800D5294);
 
+extern u_char D_800EB708[];
+VS_HIDDEN(D_800EB708);
+
+extern u_char D_800EB7B4[];
+VS_HIDDEN(D_800EB7B4);
+
+extern u_char D_800EB7D4[];
+VS_HIDDEN(D_800EB7D4);
+
+extern u_short D_800EB98C[];
+VS_HIDDEN(D_800EB98C);
+
+extern u_char D_800EB9AC;
+VS_HIDDEN(D_800EB9AC);
+
+extern signed char loadedSubMenu;
+VS_HIDDEN(loadedSubMenu);
+
+extern Gim* gims;
+VS_HIDDEN(gims);
+
+extern char D_800EB9CC;
+VS_HIDDEN(D_800EB9CC);
+
+extern char D_800EB9CD;
+VS_HIDDEN(D_800EB9CD);
+
+extern char D_800EB9CE;
+VS_HIDDEN(D_800EB9CE);
+
+extern u_char D_800EB9D0[];
+VS_HIDDEN(D_800EB9D0);
+
+extern u_int* menuBgUnpackedBuf;
+VS_HIDDEN(menuBgUnpackedBuf);
+
+extern int* D_800EB9D8;
+VS_HIDDEN(D_800EB9D8);
+
+extern u_int D_800EBBB8[];
+VS_HIDDEN(D_800EBBB8);
+
+extern u_int D_800EBBC0[];
+VS_HIDDEN(D_800EBBC0);
+
+extern int D_800EBBDC[];
+VS_HIDDEN(D_800EBBDC);
+
+extern int D_800EBC04[];
+VS_HIDDEN(D_800EBC04);
+
+extern u_short D_800EBC68[];
+VS_HIDDEN(D_800EBC68);
+
+extern char D_800EBC78;
+VS_HIDDEN(D_800EBC78);
+
+extern int D_800EBC88[];
+VS_HIDDEN(D_800EBC88);
+
+extern u_char D_800EBC98[];
+VS_HIDDEN(D_800EBC98);
+
+extern u_char D_800EBCA0[];
+VS_HIDDEN(D_800EBCA0);
+
+extern int D_800EBCA8[];
+VS_HIDDEN(D_800EBCA8);
+
+extern u_short D_800EBCB8[];
+VS_HIDDEN(D_800EBCB8);
+
+extern u_char D_800EBCC0[];
+VS_HIDDEN(D_800EBCC0);
+
+extern u_char D_800EBCC8[];
+VS_HIDDEN(D_800EBCC8);
+
+extern int D_800EBCD0[];
+VS_HIDDEN(D_800EBCD0);
+
+extern u_short D_800EBCE0[];
+VS_HIDDEN(D_800EBCE0);
+
+extern u_char D_800EBCE8;
+VS_HIDDEN(D_800EBCE8);
+
+extern int D_800EBCEC[];
+VS_HIDDEN(D_800EBCEC);
+
+extern int D_800EBD14[];
+VS_HIDDEN(D_800EBD14);
+
+extern int D_800EBD3C[];
+VS_HIDDEN(D_800EBD3C);
+
+extern u_short D_800EBD64;
+VS_HIDDEN(D_800EBD64);
+
+extern u_char D_800EBD68[];
+VS_HIDDEN(D_800EBD68);
+
+extern u_char spellClassCounts[];
+VS_HIDDEN(spellClassCounts);
+
+extern u_char* spellIds[];
+VS_HIDDEN(spellIds);
+
 extern effectExec effectRenderers[];
 VS_HIDDEN(effectRenderers);
 
 extern int D_800F5330[];
 VS_HIDDEN(D_800F5330);
-
-extern u_char D_800EB9AC;
-VS_HIDDEN(D_800EB9AC);
 
 extern u_char D_800F4CB4;
 VS_HIDDEN(D_800F4CB4);

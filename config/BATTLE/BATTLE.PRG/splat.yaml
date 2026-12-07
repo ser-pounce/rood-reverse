@@ -74,14 +74,12 @@ segments:
       - [0x7FE60, .data, 30DB0]
       - [0x80728, data]
       - [0x81E20, .data, 58578]
-      - [0x81E70, data]
       - [0x82068, vsStringTable, statusStrings]
       - [0x823AC, databin]
       - [0x82DC8, .data, menuLbas]
       - [0x82E08, .data, gimLbas]
-      - [0x82F08, data]
-      - [0x831DC, vsStringTable, menuStrings]
-      - [0x833B8, data]
+      - [0x82F08, .data, battleUi]
+      - { start: 0x831DC, type: vsStringTable, name: menuStrings, linker_entry: false }
       - [0x835DC, vsStringTable, doorStrings]
       - { start: 0x83758, type: vsStringFixedLengthTable, name: keyStrings, length: 24 }
       - [0x83A58, data]

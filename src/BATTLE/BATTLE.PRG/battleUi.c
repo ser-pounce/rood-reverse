@@ -1,0 +1,181 @@
+#include "common.h"
+#include "58578Private.h"
+#include "5BF94Private.h"
+#include "battleUi.h"
+#include "src/GIM/SCREFF2.PRG/0.h"
+#include "src/SLUS_010.40/actions.h"
+#include "gpu.h"
+
+u_char D_800EB708[] = { 0x10, 0x11, 0x90, 0x55, 0xD5, 0x69, 0x12, 0x15, 0x41, 0x59, 0x51,
+    0x55, 0x55, 0x55, 0x15, 0x90, 0x15, 0x50, 0x45, 0x64, 0x55, 0x41, 0x59, 0x55, 0x55,
+    0x59, 0x51, 0x15, 0x90, 0x55, 0x51, 0x40, 0x64, 0x56, 0xD5, 0x5D, 0x55, 0x55, 0x55,
+    0x65, 0x55, 0xD5, 0x59, 0x95, 0x55, 0x55, 0x55, 0x41, 0x9D, 0x55, 0x55, 0x59, 0x55,
+    0x55, 0x94, 0x55, 0x95, 0x95, 0x09, 0x00, 0x40, 0x48, 0x00, 0x00, 0x04, 0x60, 0x15,
+    0x84, 0x14, 0x01, 0x40, 0x50, 0x55, 0x55, 0x9D, 0x55, 0x9D, 0x6A, 0x55, 0x55, 0xD4,
+    0x59, 0x55, 0x95, 0x05, 0x11, 0x41, 0x59, 0x01, 0x04, 0x04, 0x11, 0x00, 0x84, 0x04,
+    0x40, 0x94, 0x65, 0x55, 0xC5, 0x5D, 0x55, 0x55, 0x59, 0x01, 0x00, 0x80, 0x04, 0x40,
+    0x54, 0x01, 0x15, 0x01, 0x58, 0x11, 0x54, 0x55, 0x65, 0x66, 0xD5, 0x5A, 0xA5, 0x95,
+    0x75, 0xA6, 0xC6, 0x99, 0x55, 0x55, 0x55, 0x56, 0x55, 0xD4, 0x55, 0x55, 0x55, 0x25,
+    0x51, 0x81, 0x58, 0x11, 0x05, 0x04, 0x66, 0x55, 0xE8, 0x6A, 0x55, 0x95, 0x55, 0x16,
+    0x41, 0x5D, 0x55, 0x55, 0x45, 0x12, 0x15, 0x88, 0x14, 0x11, 0x40, 0x60, 0x55, 0x45,
+    0xAD, 0x55, 0x55, 0x55 };
+
+u_char D_800EB7B4[] = { 0x41, 0x05, 0xA0, 0x00, 0x55, 0x88, 0x74, 0x64, 0x99, 0x99, 0x99,
+    0x99, 0x99, 0x04, 0x88, 0x88, 0x90, 0x88, 0x89, 0x98, 0x48, 0x87, 0xB9, 0x99, 0x99,
+    0x98, 0x99, 0xD9, 0x89, 0x09 };
+
+u_char D_800EB7D4[] = { 0x20, 0x24, 0xC4, 0x00, 0x00, 0xAA, 0x00, 0x00, 0xD2, 0xD8, 0xE8,
+    0xA2, 0xF7, 0x9A, 0xF3, 0x30, 0x36, 0x40, 0x4A, 0x54, 0x5E, 0x68, 0x72, 0x7C, 0x86,
+    0x90, 0xE0, 0x00, 0xB4, 0xCA, 0xBC, 0x28, 0x00, 0x01, 0x0B, 0x13, 0x1B, 0x25, 0x2D,
+    0x35, 0x3F, 0x47, 0x4B, 0x53, 0x5B, 0x65, 0x71, 0x7B, 0x85, 0x8F, 0x99, 0xA1, 0xAB,
+    0xB5, 0xBF, 0xC9, 0xD7, 0xE1, 0xE9, 0x00 };
+
+char vs_battle_characterWidths[] = { 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 12, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 12, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
+    12, 12, 12, 8, 5, 7, 8, 7, 7, 7, 6, 6, 6, 7, 7, 7, 9, 7, 7, 7, 7, 6, 7, 7, 6, 8, 7, 8,
+    8, 9, 8, 8, 4, 7, 5, 7, 7, 6, 8, 7, 7, 7, 6, 8, 6, 8, 8, 7, 6, 7, 6, 8, 8, 7, 7, 8, 7,
+    5, 6, 7, 6, 7, 7, 7, 8, 12, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 12, 7, 7, 7, 7, 7, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 12, 12,
+    12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
+    12, 12, 12, 12, 6, 12, 12, 12, 12, 12, 12, 8, 12, 6, 5, 4, 12, 12, 12, 12, 4, 6, 6,
+    12, 12, 6, 6, 3, 3, 3, 4, 6, 12, 6, 6, 6, 12, 5, 6, 12, 12, 12, 12, 12, 12, 12, 12,
+    12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12 };
+
+u_short D_800EB98C[] = { vs_getRGB5551(0, 0, 0, 0), vs_getRGB5551(5, 5, 5, 0),
+    vs_getRGB5551(6, 6, 6, 0), vs_getRGB5551(7, 7, 7, 0), vs_getRGB5551(8, 8, 8, 0),
+    vs_getRGB5551(9, 9, 9, 0), vs_getRGB5551(9, 9, 9, 0), vs_getRGB5551(10, 10, 10, 0),
+    vs_getRGB5551(11, 11, 11, 0), vs_getRGB5551(12, 12, 12, 0),
+    vs_getRGB5551(13, 13, 13, 0), vs_getRGB5551(15, 15, 15, 0),
+    vs_getRGB5551(16, 16, 16, 0), vs_getRGB5551(18, 18, 18, 0),
+    vs_getRGB5551(20, 20, 20, 0), vs_getRGB5551(21, 21, 21, 0) };
+
+u_char D_800EB9AC = 0;
+signed char loadedSubMenu = 0;
+char D_800EB9AE = 0;
+char D_800EB9AF = 0;
+int D_800EB9B0 = 0;
+ScreenEffects* screenEffects = NULL;
+D_800EB9B8_t* D_800EB9B8 = NULL;
+Gim* gims = NULL;
+vs_MenuItem* vs_battle_menuItems = NULL;
+vs_LootListNode* D_800EB9C4 = NULL;
+vs_Loot* D_800EB9C8 = NULL;
+char D_800EB9CC = 0;
+char D_800EB9CD = 0;
+char D_800EB9CE = 0;
+u_char D_800EB9D0[] = { 0xFF, 0xFF, 0xFF, 0 };
+u_int* menuBgUnpackedBuf = NULL;
+int* D_800EB9D8 = NULL;
+
+u_short vs_battle_menuStrings[] = {
+#include "build/assets/BATTLE/BATTLE.PRG/menuStrings.vsString"
+};
+
+u_int D_800EBBB8[] = { vs_getRGB888(64, 48, 102), vs_getRGB888(64, 56, 32) };
+
+u_int D_800EBBC0[] = { vs_getRGB888(8, 8, 32), vs_getRGB888(16, 16, 8) };
+
+u_char vs_battle_rowAnimationSteps[] = { 0, 1, 2, 4, 8, 16, 32, 56, 80, 104, 128, 152,
+    176, 200, 224, 248, 0xFF, 0xFF, 0xFF, 0xFF };
+
+int D_800EBBDC[] = { vs_getXY(10, 18), vs_getXY(80, 18), vs_getXY(10, 22),
+    vs_getXY(80, 22) };
+
+int D_800EBBEC[] = { vs_getXY(10, 10), vs_getXY(80, 10), vs_getXY(10, 26),
+    vs_getXY(80, 26) };
+
+char D_800EBBFC[] = { 16, 18, 26, 19 };
+
+u_char D_800EBC00[] = { 144, 160, 180, 208 };
+
+int D_800EBC04[] = { vs_getRGB888(45, 224, 207), vs_getRGB888(220, 120, 159),
+    vs_getRGB888(66, 207, 52), vs_getRGB888(166, 122, 179) };
+
+u_short vs_battle_statusIconTexOffsets[] = { vs_getUV(16, 16), vs_getUV(32, 16),
+    vs_getUV(48, 16), vs_getUV(64, 16), vs_getUV(80, 16), vs_getUV(96, 16),
+    vs_getUV(128, 16), vs_getUV(144, 16), vs_getUV(160, 16), vs_getUV(176, 16),
+    vs_getUV(192, 16), vs_getUV(208, 16), vs_getUV(224, 16), vs_getUV(240, 16),
+    vs_getUV(0, 32), vs_getUV(16, 32), vs_getUV(184, 48), vs_getUV(184, 48),
+    vs_getUV(184, 48), vs_getUV(184, 48), vs_getUV(152, 48), vs_getUV(152, 48),
+    vs_getUV(152, 48), vs_getUV(152, 48), vs_getUV(200, 48), vs_getUV(200, 48),
+    vs_getUV(200, 48), vs_getUV(200, 48), vs_getUV(168, 48), vs_getUV(168, 48),
+    vs_getUV(168, 48), vs_getUV(168, 48) };
+
+u_int D_800EBC54[] = { vs_getRGB888(88, 0, 24), vs_getRGB888(112, 64, 0),
+    vs_getRGB888(120, 112, 8), vs_getRGB888(32, 104, 24), vs_getRGB888(24, 112, 104) };
+
+u_short D_800EBC68[] = { 0x0041, 0x0082, 0x0014, 0x0028, 0x4100, 0x8200, 0x1400, 0x2800 };
+
+char D_800EBC78 = 0;
+
+char vs_battle_animationIndices[] = { 6, 6, 6, 6, 6, 6, 8, 8, 10, 10, 10 };
+
+int D_800EBC88[] = { vs_getXY(65, 100), vs_getXY(56, 109), vs_getXY(74, 109),
+    vs_getXY(65, 118) };
+
+u_char D_800EBC98[] = { 89, 70, 98, 80, 101, 115, 113, 127 };
+
+u_char D_800EBCA0[] = { 94, 27, 103, 16, 99, 112, 111, 124 };
+
+int D_800EBCA8[] = { vs_getWH(34, 9), vs_getWH(57, 9), vs_getWH(45, 9), vs_getWH(67, 9) };
+
+u_short D_800EBCB8[] = { vs_getUV(0, 113), vs_getUV(152, 113), vs_getUV(104, 113),
+    vs_getUV(36, 113) };
+
+u_char D_800EBCC0[] = { 77, 53, 87, 63, 101, 115, 113, 127 };
+
+u_char D_800EBCC8[] = { 84, 0, 94, 9, 99, 113, 111, 125 };
+
+int D_800EBCD0[] = { vs_getWH(47, 9), vs_getWH(58, 9), vs_getWH(52, 9), vs_getWH(58, 9) };
+
+u_short D_800EBCE0[] = { vs_getUV(52, 101), vs_getUV(100, 101), vs_getUV(0, 101),
+    vs_getUV(160, 101) };
+
+u_char D_800EBCE8 = 10;
+
+int D_800EBCEC[] = { vs_getXY(8, 8), vs_getXY(24, 8), vs_getXY(16, 0), vs_getXY(16, 8),
+    vs_getXY(8, 16), vs_getXY(0, 8), vs_getXY(24, 8), vs_getXY(16, 0), vs_getXY(16, 8),
+    vs_getXY(8, 16) };
+
+int D_800EBD14[] = { vs_getWH(12, 20), vs_getWH(12, 18), vs_getWH(12, 12),
+    vs_getWH(12, 14), vs_getWH(28, 24), vs_getWH(18, 20), vs_getWH(16, 22),
+    vs_getWH(12, 12), vs_getWH(12, 14), vs_getWH(28, 24) };
+
+int D_800EBD3C[] = { vs_getUV0Clut(16, 184, 832, 223), vs_getUV0Clut(32, 160, 832, 223),
+    vs_getUV0Clut(0, 160, 832, 223), vs_getUV0Clut(0, 172, 832, 223),
+    vs_getUV0Clut(44, 160, 832, 223), vs_getUV0Clut(12, 160, 832, 223),
+    vs_getUV0Clut(32, 184, 832, 223), vs_getUV0Clut(0, 160, 832, 223),
+    vs_getUV0Clut(0, 172, 832, 223), vs_getUV0Clut(44, 160, 832, 223) };
+
+u_short D_800EBD64 = 0;
+
+u_char D_800EBD68[] = { 0x36, 0x86, actions_daggerArt1, 0xE0, 0x16, 0x36 };
+
+u_char vs_battle_warlockSpellIds[] = { spell_solidShock, spell_lightningBolt,
+    spell_fireball, spell_vulcanLance, spell_aquaBlast, spell_spiritSurge,
+    spell_darkChant, spell_exorcism, spell_banish, spell_explosion, spell_thunderburst,
+    spell_flameSphere, spell_gaeaStrike, spell_avalanche, spell_radialSurge, spell_meteor,
+    spell_drainHeart, spell_drainMind };
+
+u_char vs_battle_shamanSpellIds[] = { 0x60, 0x57, 0x58, 0x5A, 0x5B, 0x4D };
+
+u_char vs_battle_sorcererSpellIds[] = { 0x3C, 0x36, 0x3D, 0x37, 0x3E, 0x38, 0x3F, 0x39,
+    0x4B, 0x4C, 0x52, 0x53, 0x55, 0x4F, 0x50, 0x5C, 0x5D, 0x3A };
+
+u_char vs_battle_enchanterSpellIds[] = { 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49 };
+
+u_char spellClassCounts[] = { 18, 6, 18, 8 };
+
+u_char* spellIds[] = { vs_battle_warlockSpellIds, vs_battle_shamanSpellIds,
+    vs_battle_sorcererSpellIds, vs_battle_enchanterSpellIds };
+
+char vs_battle_chainAbilityOffsets[] = { 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D,
+    0x1E, 0x1F, 0x20, 0x22, 0x23, 0x25 };
+
+char vs_battle_defenseAbilityOffsets[] = { 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F,
+    0x30, 0x31, 0x32, 0x33, 0x34, 0x35 };

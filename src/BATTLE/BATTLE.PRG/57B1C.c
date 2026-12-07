@@ -1,7 +1,7 @@
 #include "common.h"
 #include "579C0.h"
 #include "57B1C.h"
-#include "58578.h"
+#include "58578Private.h"
 #include "5BF94Private.h"
 #include "battleUi.h"
 #include "gpu.h"

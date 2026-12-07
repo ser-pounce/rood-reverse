@@ -316,7 +316,6 @@ extern u_char scriptMusicSlot;
 extern u_char fogDepthOverridden;
 
 extern u_char actorMoved[];
-extern Gim* gims;
 
 /**
  * Handler for opcode values that are not defined.

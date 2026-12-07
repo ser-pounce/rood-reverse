@@ -9,7 +9,7 @@
 #include "573B8.h"
 #include "579C0.h"
 #include "57B1C.h"
-#include "58578.h"
+#include "58578Private.h"
 #include "6E4CCPrivate.h"
 #include "6E4CCShared.h"
 #include "battleEffect.h"
@@ -329,41 +329,6 @@ void func_800D1EF0(int, int, int, int, int, int, int);
 void func_800D6AEC(D_800F53B8_t*, int);
 void vs_effpurge_exec(void);
 
-extern u_char D_800EB708[];
-extern u_char D_800EB7B4[];
-extern u_char D_800EB7D4[];
-extern u_short D_800EB98C[16];
-extern signed char loadedSubMenu;
-extern char D_800EB9CC;
-extern char D_800EB9CD;
-extern char D_800EB9CE;
-extern u_char D_800EB9D0[];
-extern u_int* menuBgUnpackedBuf;
-extern int* D_800EB9D8;
-extern char D_800EBA78[];
-extern u_int D_800EBBB8[];
-extern u_int D_800EBBC0[];
-extern int D_800EBBDC[];
-extern int D_800EBC04[];
-extern u_short D_800EBC68[];
-extern char D_800EBC78;
-extern int D_800EBC88[];
-extern u_char D_800EBC98[];
-extern u_char D_800EBCA0[];
-extern int D_800EBCA8[];
-extern u_short D_800EBCB8[];
-extern u_char D_800EBCC0[];
-extern u_char D_800EBCC8[];
-extern int D_800EBCD0[];
-extern u_short D_800EBCE0[];
-extern u_char D_800EBCE8;
-extern int D_800EBCEC[];
-extern int D_800EBD14[];
-extern int D_800EBD3C[];
-extern u_short D_800EBD64;
-extern u_char spellClassCounts[];
-extern u_char* spellIds[];
-extern char D_800EBD68[];
 extern u_short D_800EBDDC[];
 extern u_char D_800EABAA;
 extern u_int randState;
@@ -431,9 +396,6 @@ extern int D_800F5610;
 extern int D_800F5618;
 extern VECTOR D_800F5620;
 extern func_800D2904_t* D_800F55FC;
-
-extern Gim* gims;
-VS_HIDDEN(gims);
 
 int func_800C4794(SVECTOR* arg0)
 {
@@ -2825,7 +2787,8 @@ int func_800C930C(int mode)
 
         vs_battle_initInformationTextBox(1);
         vs_battle_textBoxes[7].state = 11;
-        vs_battle_setTextBox(7, D_800EBA78);
+        vs_battle_setTextBox(
+            7, (char*)&vs_battle_menuStrings[VS_menuStrings_OFFSET_commandDisabled]);
         mask = 0;
 
         if (selected == 0) {

@@ -17,11 +17,6 @@
 #include <abs.h>
 
 typedef struct {
-    u_char unk0;
-    u_char unk1;
-} func_800AAE9C_t;
-
-typedef struct {
     u_char* unk0;
     u_char* unk4;
     u_short unk8[0];
@@ -38,7 +33,6 @@ extern func_800AAE9C_t D_800E916C[][8];
 extern short D_800F4B00;
 
 extern u_char D_800F2450[];
-extern func_800AAE9C_t D_800E909C[][28];
 extern short D_800E8F30[];
 extern u_char D_800E8F2C;
 extern u_char D_800E92E8[];
@@ -1317,7 +1311,7 @@ int func_800AAE9C(D_800F4538_t* actor)
             // Fallthrough
         case 1:
             if (i == 0) {
-                p = &D_800E909C[slot->unk0_0][slot->unk2];
+                p = &D_800E90D4[slot->unk0_0 - 1][slot->unk2];
             } else {
                 p = &D_800E916C[slot->unk0_0][slot->unk2];
             }
@@ -1331,7 +1325,8 @@ int func_800AAE9C(D_800F4538_t* actor)
 
                 if (p->unk0 == 0) {
                     slot->unk2 = 0;
-                    p = (i == 0) ? D_800E909C[slot->unk0_0] : D_800E916C[slot->unk0_0];
+                    p = (i == 0) ? D_800E90D4[slot->unk0_0 - 1]
+                                 : D_800E916C[slot->unk0_0];
                 }
             }
 

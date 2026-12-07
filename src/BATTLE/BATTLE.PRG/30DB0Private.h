@@ -169,3 +169,11 @@ VS_HIDDEN(func_8009E614);
 
 extern u_char D_800E8FD0[];
 VS_HIDDEN(D_800E8FD0);
+
+typedef struct func_800AAE9C {
+    u_char unk0;
+    u_char unk1;
+} func_800AAE9C_t;
+
+extern func_800AAE9C_t D_800E90D4[][28];
+VS_HIDDEN(D_800E90D4);

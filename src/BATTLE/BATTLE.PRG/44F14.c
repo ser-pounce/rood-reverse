@@ -36,9 +36,6 @@ void func_800AF844(SVECTOR*, SVECTOR*, int);
 void func_800AFDE8(int, SVECTOR*, int);
 int func_800B101C(D_800F45E0_t*);
 
-extern u_char D_800E9298[];
-extern u_char D_800E92DC[];
-extern int D_800E9308;
 extern u_short D_800E9A28[][4];
 extern MATRIX D_800F4910;
 

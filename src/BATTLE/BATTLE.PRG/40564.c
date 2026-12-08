@@ -33,10 +33,6 @@ extern short D_800F4B00;
 
 extern u_char D_800F2450[];
 extern u_char D_800E8F2C;
-extern u_char D_800E92E8[];
-extern u_char D_800E92F0[];
-extern u_char D_800E92F8[];
-extern u_char D_800E9300[];
 extern MpdTile* D_800F49F0;
 
 static inline DR_MOVE* vs_battlePacketBegin(void) { return VS_SCRATCH->nextPrim; }

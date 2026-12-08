@@ -2,9 +2,6 @@
 #include "common.h"
 #include "44F14.h"
 
-extern u_char D_800E9278[];
-VS_HIDDEN(D_800E9278);
-
 int func_800AD714(D_800F4538_t* actor, D_800F4538_unkC54* state, int mode);
 VS_HIDDEN(func_800AD714);
 

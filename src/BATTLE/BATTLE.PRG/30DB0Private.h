@@ -207,3 +207,42 @@ VS_HIDDEN(D_800E91A4);
 
 extern signed char D_800E91AC[];
 VS_HIDDEN(D_800E91AC);
+
+extern signed char D_800E91BC[];
+VS_HIDDEN(D_800E91BC);
+
+extern signed char D_800E91CC[];
+VS_HIDDEN(D_800E91CC);
+
+extern signed char D_800E91DC[];
+VS_HIDDEN(D_800E91DC);
+
+extern signed char D_800E91EC[];
+VS_HIDDEN(D_800E91EC);
+
+extern signed char D_800E91F0[];
+VS_HIDDEN(D_800E91F0);
+
+extern signed char D_800E91FC[];
+VS_HIDDEN(D_800E91FC);
+
+extern signed char D_800E9208[];
+VS_HIDDEN(D_800E9208);
+
+extern signed char D_800E9218[];
+VS_HIDDEN(D_800E9218);
+
+extern u_char D_800E9228[];
+VS_HIDDEN(D_800E9228);
+
+extern signed char D_800E9238[];
+VS_HIDDEN(D_800E9238);
+
+extern signed char D_800E9248[];
+VS_HIDDEN(D_800E9248);
+
+extern signed char D_800E9258[];
+VS_HIDDEN(D_800E9258);
+
+extern signed char D_800E9268[];
+VS_HIDDEN(D_800E9268);

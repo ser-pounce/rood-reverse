@@ -370,7 +370,9 @@ func_800AAE9C_t D_800E917C[][8] = {
     { { 1, 50 }, { 2, 1 }, { 3, 1 }, { 4, 1 }, { 5, 50 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
 };
 
-extern u_char D_800E919C[];
+u_char D_800E919C[] = { 0, 0, 1, 2, 1, 2, 2, 0 };
+u_char D_800E91A4[] = { 13, 13, 14, 13, 14, 13, 13, 0 };
+
 extern void* wepFileData;
 extern int wepFileLoaded;
 extern vs_CdFile wepFile;

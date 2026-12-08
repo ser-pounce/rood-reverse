@@ -72,7 +72,7 @@ segments:
       - [0x7F984, .data, 146C]
       - [0x7FDCC, .data, 2842C]
       - [0x7FE60, .data, 30DB0]
-      - [0x8097C, data]
+      - [0x8099C, data]
       - [0x81334, .data, 4DEA8]
       - [0x81930, .data, 58578]
       - [0x82068, vsStringTable, statusStrings]

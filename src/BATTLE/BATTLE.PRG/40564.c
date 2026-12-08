@@ -29,7 +29,6 @@ void func_800AA490(int, vs_TilePosition*, int, int);
 void func_800E6764(int);
 void func_800E6EB0(int);
 
-extern func_800AAE9C_t D_800E917C[][8];
 extern short D_800F4B00;
 
 extern u_char D_800F2450[];

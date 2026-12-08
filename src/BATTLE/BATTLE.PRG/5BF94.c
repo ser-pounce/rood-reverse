@@ -3728,6 +3728,7 @@ void renderTimer(vs_Gametime* value)
 
     for (i = 0; i < 3; ++i) {
         int bcd = vs_battle_toBCD(sp10[i]);
+        // BUG: invalid write to .rodata
         timerText[6 - i * 3] = (bcd >> 4) + '0';
         timerText[7 - i * 3] = (bcd & 0xF) + '0';
     }

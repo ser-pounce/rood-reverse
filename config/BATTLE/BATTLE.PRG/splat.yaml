@@ -82,6 +82,7 @@ segments:
       - { start: 0x831DC, type: vsStringTable, name: menuStrings, linker_entry: false }
       - [0x835DC, vsStringTable, doorStrings]
       - { start: 0x83758, type: vsStringFixedLengthTable, name: keyStrings, length: 24 }
-      - [0x83A58, data]
+      - [0x83A58, .data, 5BF94]
+      - [0x83CBC, data]
       - [0x89058, bss]
   - [0x8D124]

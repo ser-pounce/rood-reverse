@@ -331,23 +331,23 @@ void vs_effpurge_exec(void);
 
 extern u_short D_800EBDDC[];
 extern u_char D_800EABAA;
-extern u_int randState;
 extern char D_800EBF58[][12];
-extern char* D_800EC258;
-extern void (*D_800EC25C[])(Gim*, int, u_long*);
-extern TextOffset D_800EC284[][2];
-extern int D_800EC2CC[];
-extern int D_800EC2D8[];
-extern u_char D_800EC2E4;
-extern CVECTOR D_800EC2E8[];
-extern CVECTOR D_800EC308[];
-extern effectExec D_800EC324[];
-extern int D_800EC328;
-extern char D_800EC32C[];
-extern u_char D_800EC330[][2][4];
-extern u_char D_800EC368[][5][4];
-extern int (*D_800EC3F4[])(void*);
-extern u_char D_800EC4B8;
+static void (*D_800EC25C[])(Gim*, int, u_long*);
+static u_int randState;
+static int D_800EC280;
+static TextOffset D_800EC284[][2];
+static int D_800EC2CC[];
+static int D_800EC2D8[];
+static u_char D_800EC2E4;
+static CVECTOR D_800EC2E8[];
+static CVECTOR D_800EC308[];
+static effectExec D_800EC324[];
+static int D_800EC328;
+static char D_800EC32C[];
+static u_char D_800EC330[][2][4];
+static u_char D_800EC368[][5][4];
+static int (*D_800EC3F4[])(D_800F53B8_t*);
+static u_char D_800EC4B8;
 extern u_char D_800F522C;
 extern u_char D_800F4C70[2][16];
 extern u_char D_800F4CB0;
@@ -3711,10 +3711,9 @@ void func_800CB550(void) { vs_battle_lowerScreenUiState = 1; }
 
 void func_800CB560(void) { vs_battle_lowerScreenUiState = 0; }
 
-char const D_80069998[] = "00:00:00";
-
 void renderTimer(vs_Gametime* value)
 {
+    static char* timerText = "00:00:00";
     char sp10[4];
     int i;
 
@@ -3729,11 +3728,12 @@ void renderTimer(vs_Gametime* value)
 
     for (i = 0; i < 3; ++i) {
         int bcd = vs_battle_toBCD(sp10[i]);
-        D_800EC258[6 - i * 3] = (bcd >> 4) + '0';
-        D_800EC258[7 - i * 3] = (bcd & 0xF) + '0';
+        // BUG: invalid write to .rodata
+        timerText[6 - i * 3] = (bcd >> 4) + '0';
+        timerText[7 - i * 3] = (bcd & 0xF) + '0';
     }
 
-    vs_battle_renderTextRaw(D_800EC258, vs_getXY(128, 200), vs_scratch.depthOt - 4);
+    vs_battle_renderTextRaw(timerText, vs_getXY(128, 200), vs_scratch.depthOt - 4);
 }
 
 void func_800CB654(int arg0) { D_800EB9AF = arg0; }
@@ -4406,7 +4406,6 @@ int vs_battle_drawCursor(int animStep, int position)
 
 void vs_battle_renderImage(int xy, void* buffer, int wh)
 {
-    extern int D_800EC280;
     extern RECT D_800F51D0[];
     RECT* rect;
 
@@ -8423,3 +8422,73 @@ void func_800D6AEC(D_800F53B8_t* arg0, int arg1)
         arg0->unkD1C.unk30->unk2++;
     }
 }
+
+static void (*D_800EC25C[])(
+    Gim*, int, u_long*) = { func_800CBBCC, func_800CC128, func_800CC204, func_800CC600 };
+
+static u_int randState = 1;
+
+char vs_battle_cursorBrightnessAnimation[] = { 0x80, 0xB8, 0xF0, 0xE8, 0xE0, 0xD8, 0xD0,
+    0xC8, 0xC0, 0xB8, 0xB0, 0xA8, 0xA0, 0x98, 0x90, 0x88 };
+
+static int D_800EC280 = 0;
+
+static TextOffset D_800EC284[][2] = { { { 60, -40, 0, 0 }, { -40, 85, 3, 0 } },
+    { { 65, -40, 0, 3 }, { -40, 85, 3, 1 } }, { { 40, -40, 0, 2 }, { -27, 80, 3, 2 } },
+    { { 60, -35, 0, 2 }, { -40, 85, 3, 1 } }, { { 50, -40, 0, 2 }, { -45, 85, 3, 2 } },
+    { { 70, -30, 0, 3 }, { -27, 80, 3, 2 } }, { { 45, -40, 0, 1 }, { -35, 80, 3, 1 } },
+    { { 65, -35, 0, 3 }, { -22, 80, 3, 2 } }, { { 45, -40, 0, 1 }, { -40, 90, 3, 1 } } };
+
+static int D_800EC2CC[] = { vs_getWH(33, 7), vs_getWH(50, 7), vs_getWH(26, 7) };
+
+static int D_800EC2D8[] = { vs_getUV0Clut(64, 145, 848, 223),
+    vs_getUV0Clut(96, 153, 848, 223), vs_getUV0Clut(64, 153, 848, 223) };
+
+static u_char D_800EC2E4 = 1;
+
+static CVECTOR D_800EC2E8[] = { { 144, 112, 96, 0 }, { 32, 128, 32, 0 },
+    { 96, 16, 16, 0 }, { 128, 80, 0, 0 }, { 48, 48, 192, 0 }, { 0, 128, 128, 0 },
+    { 96, 0, 160, 0 }, { 176, 176, 176, 0 } };
+
+static CVECTOR D_800EC308[] = { { 10, 10, 10, 0 }, { 6, 18, 6, 0 }, { 18, 0, 0, 0 },
+    { 12, 12, 0, 0 }, { 6, 6, 18, 0 }, { 6, 6, 18, 0 }, { 238, 238, 238, 0 } };
+
+static effectExec D_800EC324[] = { func_800CE174 };
+
+static int D_800EC328 = 0;
+
+static char D_800EC32C[] = { 0, 0x2B, 0x2C, 0x2D };
+
+static u_char D_800EC330[][2][4] = { { { 1, 2, 3, 0 }, { 4, 3, 3, 0 } },
+    { { 3, 1, 2, 0 }, { 3, 4, 3, 0 } }, { { 6, 4, 3, 0 }, { 6, 4, 3, 0 } },
+    { { 1, 1, 3, 0 }, { 4, 1, 3, 0 } }, { { 3, 2, 27, 0 }, { 3, 3, 4, 0 } },
+    { { 2, 4, 4, 0 }, { 3, 1, 1, 0 } }, { { 4, 3, 6, 0 }, { 4, 3, 6, 0 } } };
+
+static u_char D_800EC368[][5][4] = {
+    { { 4, 2, 2, 1 }, { 1, 2, 3, 2 }, { 4, 4, 4, 3 }, { 1, 2, 3, 33 }, { 6, 4, 4, 36 } },
+    { { 2, 4, 4, 1 }, { 2, 1, 3, 2 }, { 4, 4, 4, 3 }, { 2, 1, 3, 33 }, { 4, 6, 4, 36 } },
+    { { 6, 4, 2, 1 }, { 27, 1, 3, 2 }, { 4, 4, 4, 3 }, { 27, 1, 3, 33 },
+        { 6, 4, 2, 36 } },
+    { { 4, 4, 2, 1 }, { 4, 4, 2, 2 }, { 4, 4, 4, 3 }, { 27, 27, 3, 33 },
+        { 27, 27, 3, 36 } },
+    { { 4, 4, 6, 1 }, { 4, 4, 6, 2 }, { 4, 4, 4, 3 }, { 3, 2, 1, 33 }, { 4, 4, 6, 36 } },
+    { { 4, 6, 6, 1 }, { 3, 4, 4, 2 }, { 4, 4, 4, 3 }, { 3, 4, 4, 33 }, { 4, 6, 6, 36 } },
+    { { 6, 3, 6, 1 }, { 4, 3, 6, 2 }, { 4, 4, 4, 3 }, { 4, 3, 27, 33 }, { 6, 3, 6, 36 } }
+};
+
+static int (*D_800EC3F4[])(D_800F53B8_t*) = { func_800D4720, func_800D474C, func_800D4778,
+    func_800D47C0, func_800D47C8, func_800D47F4, func_800D487C, func_800D48A4,
+    func_800D48E4, func_800D5150, func_800D5150, func_800D4910, func_800D4984,
+    func_800D49A4, func_800D4A94, func_800D4AB4, func_800D4AEC, func_800D4B34,
+    func_800D5150, func_800D5150, func_800D5150, func_800D5150, func_800D4B90,
+    func_800D5150, func_800D5150, func_800D5150, func_800D5150, func_800D5150,
+    func_800D5150, func_800D5150, func_800D5150, func_800D5150, func_800D4BD0,
+    func_800D4C18, func_800D4D44, func_800D4D64, func_800D4D98, func_800D5150,
+    func_800D5150, func_800D5150, func_800D4DA8, func_800D4DB0, func_800D4E5C,
+    func_800D4E90, func_800D4EC0, func_800D4F00, func_800D4FB4, func_800D5048,
+    func_800D5088 };
+
+static u_char D_800EC4B8 = 0;
+static UNUSED u_char _0 = 0;
+static UNUSED u_char _1 = 0;
+static UNUSED u_char _2 = 0xE0;

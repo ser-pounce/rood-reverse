@@ -33,7 +33,6 @@ extern func_800AAE9C_t D_800E917C[][8];
 extern short D_800F4B00;
 
 extern u_char D_800F2450[];
-extern short D_800E8F30[];
 extern u_char D_800E8F2C;
 extern u_char D_800E92E8[];
 extern u_char D_800E92F0[];

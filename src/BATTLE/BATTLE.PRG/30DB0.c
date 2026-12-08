@@ -293,9 +293,9 @@ static u_char btbSectorSizes[][4] = {
 };
 
 u_char vs_battle_loadObjectDataState = 0;
-static u_char D_800E8F29 = 0;
-static u_char loadShpState = 0;
-static u_char D_800E8F2B = 0;
+u_char D_800E8F29 = 0;
+u_char loadShpState = 0;
+u_char D_800E8F2B = 0;
 u_char D_800E8F2C = 0;
 u_char loadEtmState = 0;
 

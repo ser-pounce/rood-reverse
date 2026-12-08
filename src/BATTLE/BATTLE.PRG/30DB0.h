@@ -40,9 +40,16 @@ typedef struct {
 
 extern u_char vs_battle_loadObjectDataState;
 extern WepModelOffsets* vs_battle_commonWepBuffs[];
+extern u_char D_800E8F29;
+extern u_char loadShpState;
+extern u_char D_800E8F2B;
+extern u_char D_800E8F2C;
+extern u_char loadEtmState;
+extern short D_800E8F30[];
+extern u_char D_800E8FC0;
 extern TexInfo D_800F46A8[];
 extern TexInfo vs_battle_wepTextures[20];
-extern u_char D_800E8FC0;
 extern void* D_800F4768;
 extern void* D_800F4930;
+
 void func_8009FB64(VECTOR*);

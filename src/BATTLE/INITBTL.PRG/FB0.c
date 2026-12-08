@@ -5,12 +5,6 @@
 #include "src/BATTLE/BATTLE.PRG/entity.h"
 #include <libgte.h>
 
-extern char D_800E8F29;
-extern char loadShpState;
-extern char D_800E8F2B;
-extern char D_800E8F2C;
-extern char loadEtmState;
-extern short D_800E8F30[][2];
 extern char D_800F2450[];
 extern int D_800F4528[];
 extern void* D_800F4768;
@@ -30,9 +24,8 @@ void func_800FA7B0(void)
     }
 
     for (i = 0; i < 12; ++i) {
-        short (*new_var)[2];
         D_800F46A8[i].tpage =
-            GetTPage(0, 0, D_800E8F30[i][0] << 6, (new_var = D_800E8F30)[i][1] << 8);
+            GetTPage(0, 0, D_800E8F30[i * 2] << 6, D_800E8F30[i * 2 + 1] << 8);
         D_800F46A8[i].clut0 = GetClut(768, i + 228);
         D_800F46A8[i].clut1 = GetClut(768, i + 246);
         D_800F46A8[i].refCount = 0;
@@ -41,7 +34,7 @@ void func_800FA7B0(void)
     for (; i < 24; ++i) {
         short (*new_var)[2];
         D_800F46A8[i].tpage =
-            GetTPage(0, 0, D_800E8F30[i][0] << 6, (new_var = D_800E8F30)[i][1] << 8);
+            GetTPage(0, 0, D_800E8F30[i * 2] << 6, D_800E8F30[i * 2 + 1] << 8);
         D_800F46A8[i].clut0 = GetClut(768, 229);
         D_800F46A8[i].clut1 = GetClut(768, 247);
         D_800F46A8[i].refCount = 0;

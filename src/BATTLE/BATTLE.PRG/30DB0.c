@@ -372,6 +372,8 @@ func_800AAE9C_t D_800E917C[][8] = {
 
 u_char D_800E919C[] = { 0, 0, 1, 2, 1, 2, 2, 0 };
 u_char D_800E91A4[] = { 13, 13, 14, 13, 14, 13, 13, 0 };
+signed char D_800E91AC[] = { 0x00, 0x03, 0xF2, 0xAC, 0xE6, 0xF4, 0xFD, 0x01, 0x05, 0x05,
+    0x03, 0xFF, 0xFE, 0xFE, 0xFF, 0x00 };
 
 extern void* wepFileData;
 extern int wepFileLoaded;

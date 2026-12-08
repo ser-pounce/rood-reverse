@@ -204,3 +204,6 @@ VS_HIDDEN(D_800E917C);
 
 extern u_char D_800E91A4[];
 VS_HIDDEN(D_800E91A4);
+
+extern signed char D_800E91AC[];
+VS_HIDDEN(D_800E91AC);

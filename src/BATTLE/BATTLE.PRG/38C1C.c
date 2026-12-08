@@ -30,9 +30,6 @@ int func_800A17BC(int, int, void*, int*);
 int func_800A1C10(int arg0, int arg1, SVECTOR* arg2, int arg3);
 MATRIX* func_800A1DE8(int, int, MATRIX*);
 
-extern u_char D_800E90AC[];
-extern u_char D_800E90B4[];
-
 SVECTOR* func_800A4A24(int);
 
 typedef struct {
@@ -58,12 +55,6 @@ int func_800A8B34(SVECTOR*, int);
 void func_800E4BE0(int);
 int func_800E75EC(void);
 
-extern u_char D_800E8FD0[];
-extern int D_800E90A8;
-extern int D_800E90BC;
-extern u_char D_800E90C4[];
-extern u_char D_800E90CC[];
-extern u_char D_800E90D0[];
 extern int D_800F49E8;
 extern MpdTile* D_800F49F0;
 extern SVECTOR D_800F4B08;

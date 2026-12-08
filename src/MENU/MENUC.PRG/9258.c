@@ -1,6 +1,7 @@
 #include "common.h"
 #include "9258.h"
 #include "src/BATTLE/BATTLE.PRG/2842C.h"
+#include "src/BATTLE/BATTLE.PRG/30DB0.h"
 #include "src/BATTLE/BATTLE.PRG/actor.h"
 #include "src/BATTLE/BATTLE.PRG/entity.h"
 #include "src/BATTLE/BATTLE.PRG/objectData.h"

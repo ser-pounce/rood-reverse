@@ -16,8 +16,6 @@ typedef struct {
     u_char variant;
 } vs_ObjectData;
 
-extern char vs_battle_loadObjectDataState;
-
 int vs_battle_getEmptyObjectDataSlot(void);
 int vs_battle_populateDataSlot(vs_ObjectData*);
 int vs_battle_processObjectDataQueue(void);

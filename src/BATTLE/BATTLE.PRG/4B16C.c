@@ -52,18 +52,6 @@ typedef struct {
 } FlatQuad;
 
 typedef struct {
-    short x;
-    short z;
-} ShadowVertex;
-
-typedef struct {
-    u_char v0;
-    u_char v1;
-    u_char v2;
-    u_char pad;
-} ShadowTri;
-
-typedef struct {
     u_long tpage;
     u_char r0;
     u_char g0;
@@ -89,9 +77,6 @@ typedef struct {
     u_long tag;
     ShadowPrimBody body;
 } ShadowPrim;
-
-extern ShadowVertex D_800E9A68[];
-extern ShadowTri D_800E9AD4[];
 
 static u_int averageZ3(u_long sz0, u_long sz1, u_long sz2)
 {

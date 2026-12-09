@@ -22,3 +22,18 @@ void func_800B65E8(int, int*, int);
 void func_800B65F4(int, int*, int);
 void func_800B6634(int, int);
 void func_800B668C(int arg0, short arg1, int arg2);
+
+typedef struct {
+    short x;
+    short z;
+} ShadowVertex;
+
+typedef struct {
+    u_char v0;
+    u_char v1;
+    u_char v2;
+    u_char pad;
+} ShadowTri;
+
+extern ShadowVertex D_800E9A68[];
+extern ShadowTri D_800E9AD4[];

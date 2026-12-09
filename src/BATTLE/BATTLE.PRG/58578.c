@@ -1996,8 +1996,8 @@ static u_char D_800EA438[] = { 0, 9, 18, 27, 36, 45, 54, 63, 72, 80, 87, 93, 98,
     190, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209,
     213, 217 };
 
-#define SHAPE_ARC(entry, plane, phase, segments) \
-    ((entry) | ((plane) << 5) | ((phase) << 8) | ((segments) << 11))
+#define SHAPE_ARC(entry, plane, phaseEighths, arcEighths) \
+    ((entry) | ((plane) << 5) | ((phaseEighths) << 8) | ((arcEighths) << 11))
 #define SHAPE_SPIRAL(step, radius) (0x4000 | (((radius) - 1) << 10) | (step))
 #define SHAPE_POLY(offset, count) (0x8000 | (((count) - 2) << 10) | (offset))
 

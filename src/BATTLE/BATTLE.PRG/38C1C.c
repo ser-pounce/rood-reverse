@@ -58,15 +58,6 @@ int func_800E75EC(void);
 extern int D_800F49E8;
 extern MpdTile* D_800F49F0;
 extern SVECTOR D_800F4B08;
-
-/**
- * Gets the position on the screen of a point along one of an actor's bones.
- * @param actorId Actor id.
- * @param bone Bone index, see findBoneIndex.
- * @param screenXyz Receives the screen x and y as two shorts, then the depth.
- * @param point 0 for the start of the bone, 1 for its end, anything else for the middle.
- * @return 0, or -1 if there is no such actor.
- */
 static int D_800E90A8 = 0xFFFFFFFF;
 static u_char D_800E90AC[] = { 5, 5, 5, 10, 12, 12, 0, 0 };
 static u_char D_800E90B4[] = { 0x3F, 0x3F, 0x3F, 0x1E, 0x2A, 0x2A, 0, 6 };
@@ -76,6 +67,14 @@ static u_char D_800E90C4[] = { 0xD, 0x24, 0x27, 0x29, 0xFF, 0xFF, 0xFF, 0xFF };
 static u_char D_800E90CC[] = { 0x20, 0x16, 0x14, 0x15 };
 static u_char D_800E90D0[] = { 0x29, 0x1A, 0x18, 0x19 };
 
+/**
+ * Gets the position on the screen of a point along one of an actor's bones.
+ * @param actorId Actor id.
+ * @param bone Bone index, see findBoneIndex.
+ * @param screenXyz Receives the screen x and y as two shorts, then the depth.
+ * @param point 0 for the start of the bone, 1 for its end, anything else for the middle.
+ * @return 0, or -1 if there is no such actor.
+ */
 int getBoneScreenPosition(int actorId, int bone, int* screenXyz, int point)
 {
     SVECTOR offset;

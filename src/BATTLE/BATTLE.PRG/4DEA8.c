@@ -6573,15 +6573,17 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
 static void initEvent(u_char* data)
 {
     short i;
-    u_char* shapes;
+    u_short* shapeOffsets;
     u_char* vibration;
 
     scriptStrings = (u_short*)(data + *(u_short*)(data + 2));
-    shapes = data + *(u_short*)(data + 4);
+    shapeOffsets = (u_short*)(data + *(u_short*)(data + 4));
 
     for (i = 9; i < 16; ++i) {
         textBoxShapes[i] =
-            ((u_short*)shapes)[i - 8] ? shapes + ((u_short*)shapes)[i - 8] : 0;
+            shapeOffsets[i - 8]
+                ? (TextBoxShape*)((u_char*)shapeOffsets + shapeOffsets[i - 8])
+                : 0;
     }
 
     vibration = data + *(u_short*)(data + 6);

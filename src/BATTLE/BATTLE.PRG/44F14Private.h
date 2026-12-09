@@ -2,12 +2,6 @@
 #include "common.h"
 #include "44F14.h"
 
-extern signed char D_800E91AC[];
-VS_HIDDEN(D_800E91AC);
-
-extern u_char D_800E9278[];
-VS_HIDDEN(D_800E9278);
-
 int func_800AD714(D_800F4538_t* actor, D_800F4538_unkC54* state, int mode);
 VS_HIDDEN(func_800AD714);
 
@@ -40,3 +34,58 @@ VS_HIDDEN(func_800B13CC);
 
 void func_800AEF94(MATRIX*);
 VS_HIDDEN(func_800AEF94);
+
+typedef struct {
+    ModelCounts counts;
+    int polyCount;
+    int size;
+} ModelBlobHeader;
+
+typedef struct {
+    ModelBlobHeader header;
+    D_800F4538_unk68 model;
+    Bone skeleton[2];
+    VertexGroup groups[1];
+    SVECTOR vertices[24];
+    GouraudTri triangles[8];
+    GouraudQuad quads[18];
+} D_800E930C_t;
+
+typedef struct {
+    ModelBlobHeader header;
+    D_800F4538_unk68 model;
+    Bone skeleton[2];
+    VertexGroup groups[1];
+    SVECTOR vertices[8];
+    GouraudQuad quads[6];
+} D_800E9740_t;
+
+extern D_800E930C_t D_800E930C;
+VS_HIDDEN(D_800E930C);
+
+extern D_800E9740_t D_800E9740;
+VS_HIDDEN(D_800E9740);
+
+extern D_800E9740_t D_800E98B4;
+VS_HIDDEN(D_800E98B4);
+
+extern u_char D_800E919C[];
+VS_HIDDEN(D_800E919C);
+
+extern signed char D_800E91AC[];
+VS_HIDDEN(D_800E91AC);
+
+extern u_char D_800E9278[];
+VS_HIDDEN(D_800E9278);
+
+extern u_char D_800E92E8[];
+VS_HIDDEN(D_800E92E8);
+
+extern u_char D_800E92F0[];
+VS_HIDDEN(D_800E92F0);
+
+extern u_char D_800E92F8[];
+VS_HIDDEN(D_800E92F8);
+
+extern u_char D_800E9300[];
+VS_HIDDEN(D_800E9300);

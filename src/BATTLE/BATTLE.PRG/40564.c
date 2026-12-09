@@ -29,19 +29,34 @@ void func_800AA490(int, vs_TilePosition*, int, int);
 void func_800E6764(int);
 void func_800E6EB0(int);
 
-extern func_800AAE9C_t D_800E917C[][8];
 extern short D_800F4B00;
 
 extern u_char D_800F2450[];
 extern u_char D_800E8F2C;
-extern u_char D_800E92E8[];
-extern u_char D_800E92F0[];
-extern u_char D_800E92F8[];
-extern u_char D_800E9300[];
 extern MpdTile* D_800F49F0;
 
 static inline DR_MOVE* vs_battlePacketBegin(void) { return VS_SCRATCH->nextPrim; }
 static inline void vs_battlePacketEnd(DR_MOVE* p) { VS_SCRATCH->nextPrim = p + 1; }
+
+static func_800AAE9C_t D_800E90D4[][28] = {
+    { { 1, 2 }, { 3, 2 }, { 4, 1 }, { 5, 2 }, { 4, 1 }, { 3, 1 }, { 1, 1 }, { 2, 1 },
+        { 3, 1 }, { 4, 1 }, { 6, 2 }, { 4, 1 }, { 1, 1 }, { 3, 1 }, { 4, 1 }, { 5, 2 },
+        { 4, 1 }, { 3, 1 }, { 4, 1 }, { 5, 2 }, { 4, 1 }, { 3, 1 }, { 1, 1 }, { 5, 2 },
+        { 4, 1 }, { 3, 1 }, { 2, 1 }, { 0, 0 } },
+    { { 1, 1 }, { 2, 1 }, { 3, 1 }, { 4, 1 }, { 5, 2 }, { 4, 1 }, { 3, 1 }, { 9, 2 },
+        { 3, 1 }, { 8, 1 }, { 6, 2 }, { 8, 2 }, { 4, 2 }, { 8, 1 }, { 9, 2 }, { 4, 1 },
+        { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
+        { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 1, 2 }, { 4, 1 }, { 5, 1 }, { 3, 1 }, { 8, 1 }, { 9, 1 }, { 8, 1 }, { 5, 1 },
+        { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
+        { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
+        { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } }
+};
+
+static func_800AAE9C_t D_800E917C[][8] = {
+    { { 1, 100 }, { 2, 1 }, { 3, 2 }, { 2, 1 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+    { { 1, 50 }, { 2, 1 }, { 3, 1 }, { 4, 1 }, { 5, 50 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+};
 
 // Inlined copy of 3A1A0 func_800A4A24
 static inline SVECTOR* func_800A4A24(int id)
@@ -2182,7 +2197,7 @@ void func_800AC440(D_800F4538_t* arg0, int arg1, int arg2)
 {
     int sp10;
     int i;
-    Armature* temp_s2 = &arg0->unk0.unk68->armatures[arg1];
+    Bone* temp_s2 = &arg0->unk0.unk68->skeleton[arg1];
 
     for (i = 0; i < 2; ++i) {
         if (arg2 == 0) {
@@ -2208,7 +2223,7 @@ void func_800AC500(D_800F4538_t* arg0)
     arg0->unk18D0[1] = 0;
 
     for (i = 0; i < arg0->unk0.nBones; ++i) {
-        arg0->unk0.unk68->armatures[i].unkC = 0;
+        arg0->unk0.unk68->skeleton[i].unkC = 0;
     }
 }
 

@@ -7,7 +7,6 @@ OBJDIFFFLAGS    ?= report generate
 SKIPSPLAT += objdiff
 
 objdiff: progress.json
-	$(VPYTHON) tools/dev/progress.py
 
 progress.json: $(OBJDIFF) objdiff.json
 	$(OBJDIFF) $(OBJDIFFFLAGS) $(OUTPUT_OPTION)

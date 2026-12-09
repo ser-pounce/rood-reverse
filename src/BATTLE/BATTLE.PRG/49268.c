@@ -163,12 +163,12 @@ void func_800B217C(vs_WepModels* weapon, MATRIX* source)
     scratch->position.vx = scratch->position.vy = 0;
 
     for (i = 1; i < weapon->nBones; ++i) {
-        int parentBone = scratch->model->armatures[i].unk4;
+        int parentBone = scratch->model->skeleton[i].parent;
 
         scratch->parent = &weapon->unk20[parentBone];
         gte_SetRotMatrix(scratch->parent);
         gte_SetTransMatrix(scratch->parent);
-        setVector(&scratch->position, -scratch->model->armatures[parentBone].unk0, 0, 0);
+        setVector(&scratch->position, -scratch->model->skeleton[parentBone].length, 0, 0);
         gte_ldv0(&scratch->position);
         gte_rtv0tr2();
         scratch->rotation.vx = weapon->unkBoneInfo[i].vx;

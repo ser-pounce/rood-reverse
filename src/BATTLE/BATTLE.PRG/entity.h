@@ -60,8 +60,8 @@ typedef struct {
 } D_800F4538_unkC54;
 
 typedef struct {
-    int unk0;
-    u_char unk4;
+    int length;
+    u_char parent;
     u_char unk5;
     u_char unk6;
     u_char unk7;
@@ -72,7 +72,7 @@ typedef struct {
     u_char unkD;
     u_char unkE;
     u_char unkF;
-} Armature;
+} Bone;
 
 typedef struct {
     u_char unk0[48];
@@ -80,8 +80,48 @@ typedef struct {
     void* groupOffset;
     void* vertexOffset;
     void* polyOffset;
-    Armature armatures[0];
+    Bone skeleton[0];
 } D_800F4538_unk68;
+
+typedef struct {
+    u_char nBones;
+    u_char nVertexGroups;
+    u_short nTriangles;
+    u_short nQuads;
+    u_short nOther;
+} ModelCounts;
+
+typedef struct {
+    u_short boneIndex;
+    u_short endVertex;
+} VertexGroup;
+
+typedef struct {
+    u_short v0;
+    u_short v1;
+    u_short v2;
+    u_short uv2;
+    CVECTOR c0;
+    CVECTOR c1;
+    CVECTOR c2;
+    u_short uv0;
+    u_short uv1;
+} GouraudTri;
+
+typedef struct {
+    u_short v0;
+    u_short v1;
+    u_short v2;
+    u_short v3;
+    CVECTOR c0;
+    CVECTOR c1;
+    CVECTOR c2;
+    CVECTOR c3;
+    u_short uv0;
+    u_short uv1;
+    u_short uv2;
+    u_short uv3;
+} GouraudQuad;
 
 typedef struct {
     u_char unk0;

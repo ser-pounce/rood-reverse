@@ -30,13 +30,6 @@ typedef struct {
     int* unk30;
 } func_8004644C_t;
 
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-} D_800E8FB4_t;
-
 int func_8009998C(vs_ObjectData*);
 void func_80099E7C(void*, int, int, int, int);
 void* func_8009A028(int* arg0, void* arg1, int arg2);
@@ -308,11 +301,10 @@ u_char D_800E8F90[] = { 2, 3, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2,
 
 static u_char D_800E8FA8[] = { 0, 0, 64, 0, 128, 0, 0, 32, 64, 32, 128, 32 };
 
-extern D_800E8FB4_t D_800E930C[];
-extern D_800E8FB4_t D_800E9740[];
-extern D_800E8FB4_t D_800E98B4[];
+// Cube model lookup
+static ModelBlobHeader* D_800E8FB4[] = { &D_800E930C.header, &D_800E9740.header,
+    &D_800E98B4.header };
 
-static D_800E8FB4_t* D_800E8FB4[] = { D_800E930C, D_800E9740, D_800E98B4 };
 u_char D_800E8FC0 = 0;
 static int D_800E8FC4 = 0;
 static u_char weaponMaterialPaletteMap[] = { 0, 5, 6, 1, 0, 2, 3, 4 };
@@ -341,31 +333,6 @@ static u_char weaponCategorySfx[] = { 0x00, 0x5D, 0x39, 0x39, 0x5F, 0x5F, 0x5F, 
 static u_char D_800E909C[] = { 0x00, 0x6B, 0x6F, 0x6F, 0x5F, 0x5F, 0x5F, 0x5F, 0x5F, 0x6D,
     0x63, 0xFE };
 
-int D_800E90A8 = 0xFFFFFFFF;
-u_char D_800E90AC[] = { 5, 5, 5, 10, 12, 12, 0, 0 };
-u_char D_800E90B4[] = { 0x3F, 0x3F, 0x3F, 0x1E, 0x2A, 0x2A, 0, 6 };
-int D_800E90BC = 0;
-static UNUSED int _ = 0;
-u_char D_800E90C4[] = { 0xD, 0x24, 0x27, 0x29, 0xFF, 0xFF, 0xFF, 0xFF };
-u_char D_800E90CC[] = { 0x20, 0x16, 0x14, 0x15 };
-u_char D_800E90D0[] = { 0x29, 0x1A, 0x18, 0x19 };
-
-func_800AAE9C_t D_800E90D4[][28] = {
-    { { 1, 2 }, { 3, 2 }, { 4, 1 }, { 5, 2 }, { 4, 1 }, { 3, 1 }, { 1, 1 }, { 2, 1 },
-        { 3, 1 }, { 4, 1 }, { 6, 2 }, { 4, 1 }, { 1, 1 }, { 3, 1 }, { 4, 1 }, { 5, 2 },
-        { 4, 1 }, { 3, 1 }, { 4, 1 }, { 5, 2 }, { 4, 1 }, { 3, 1 }, { 1, 1 }, { 5, 2 },
-        { 4, 1 }, { 3, 1 }, { 2, 1 }, { 0, 0 } },
-    { { 1, 1 }, { 2, 1 }, { 3, 1 }, { 4, 1 }, { 5, 2 }, { 4, 1 }, { 3, 1 }, { 9, 2 },
-        { 3, 1 }, { 8, 1 }, { 6, 2 }, { 8, 2 }, { 4, 2 }, { 8, 1 }, { 9, 2 }, { 4, 1 },
-        { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
-        { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
-    { { 1, 2 }, { 4, 1 }, { 5, 1 }, { 3, 1 }, { 8, 1 }, { 9, 1 }, { 8, 1 }, { 5, 1 },
-        { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
-        { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
-        { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } }
-};
-
-extern u_char D_800E919C[];
 extern void* wepFileData;
 extern int wepFileLoaded;
 extern vs_CdFile wepFile;
@@ -564,7 +531,7 @@ int func_8009998C(vs_ObjectData* arg0)
     u_short* var_s0;
     int i;
     D_800F45E0_t* s1;
-    D_800E8FB4_t* temp_v1_2;
+    ModelBlobHeader* blob;
 
     if (D_800F45E0[arg0->index] != NULL) {
         return -3;
@@ -591,24 +558,24 @@ exit:
     if (var_v0_2 != 0) {
         vs_main_memcpy(s1, D_800F45E0[arg0->dataAddr], 0x178);
     } else {
-        temp_v1_2 = D_800E8FB4[D_800E919C[arg0->actorId]];
-        *(int*)&s1->unk0 = temp_v1_2->unk0;
-        *(int*)&s1->unk0.nQuads = temp_v1_2->unk4;
-        temp_s0 = temp_v1_2->unk8;
-        s1->unk0.unk68 = func_8009A028(NULL, temp_v1_2 + 1, temp_v1_2->unkC);
+        blob = D_800E8FB4[D_800E919C[arg0->actorId]];
+        *(int*)&s1->unk0 = *(int*)&blob->counts;
+        *(int*)&s1->unk0.nQuads = *(int*)&blob->counts.nQuads;
+        temp_s0 = blob->polyCount;
+        s1->unk0.unk68 = func_8009A028(NULL, blob + 1, blob->size);
 
         if (s1->unk0.unk68 == NULL) {
             return -2;
         }
 
-        temp_v1_2 = s1->unk0.unk68->polyOffset;
+        blob = s1->unk0.unk68->polyOffset;
         j = arg0->actorId;
 
         if (j >= 6) {
             j = 5;
         }
 
-        func_80099E7C(temp_v1_2, temp_s0, 1, D_800E8FA8[j * 2], D_800E8FA8[j * 2 + 1]);
+        func_80099E7C(blob, temp_s0, 1, D_800E8FA8[j * 2], D_800E8FA8[j * 2 + 1]);
     }
 
     var_s0 = s1->unk12C;
@@ -1654,13 +1621,13 @@ setupPalettes:
     actor->unk183C = D_800F4438.vx;
 
     for (i = 0; i < actor->unk0.nBones; ++i) {
-        Armature* armature = &actor->unk0.unk68->armatures[i];
+        Bone* bone = &actor->unk0.unk68->skeleton[i];
 
-        if (armature->unk8 >= 3 && armature->unk8 < 7) {
-            u_short* joint = actor->unk1880[armature->unk8 - 3];
+        if (bone->unk8 >= 3 && bone->unk8 < 7) {
+            u_short* joint = actor->unk1880[bone->unk8 - 3];
 
             joint[1] = 0;
-            joint[0] = armature->unkA;
+            joint[0] = bone->unkA;
         }
     }
 
@@ -4642,7 +4609,7 @@ void getBoneMatrix(int actorId, int bone, MATRIX* matrix, u_long* length)
     }
 
     *matrix = getEntityBones(actor)[bone];
-    *length = actor->unk68->armatures[bone].unk0;
+    *length = actor->unk68->skeleton[bone].length;
 }
 
 /**

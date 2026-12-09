@@ -120,21 +120,21 @@ void func_800B28A8(D_800F4538_t* actor, MATRIX* camera, int mode)
     scratch->position.vx = scratch->position.vy = 0;
 
     for (i = 1; i < actor->unk0.nBones; ++i) {
-        temp = scratch->model->armatures[i].unkC;
+        temp = scratch->model->skeleton[i].unkC;
 
         if (temp != 0) {
             func_800B26B8(actor, camera, i, temp);
         } else {
-            int parent = scratch->model->armatures[i].unk4;
+            int parent = scratch->model->skeleton[i].parent;
             scratch->parent = &actor->bones[parent];
             gte_SetRotMatrix(scratch->parent);
             gte_SetTransMatrix(scratch->parent);
-            setVector(&scratch->position, -scratch->model->armatures[parent].unk0, 0, 0);
+            setVector(&scratch->position, -scratch->model->skeleton[parent].length, 0, 0);
             gte_ldv0(&scratch->position);
             gte_rtv0tr2();
             setVector(&scratch->rotation, actor->unk704.unk0[i].vx >> 1,
                 actor->unk704.unk0[i].vy >> 1, actor->unk704.unk0[i].vz >> 1);
-            temp = (scratch->model->armatures + i)->unk8;
+            temp = (scratch->model->skeleton + i)->unk8;
 
             switch (temp) {
             case 0:

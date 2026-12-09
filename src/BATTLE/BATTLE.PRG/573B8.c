@@ -11,7 +11,6 @@
 #include "build/src/include/lbas.h"
 #include <libetc.h>
 
-extern int (*normalOpcodeTable[])(u_char*, short);
 extern vs_CdFile D_800F4BF0;
 
 int getOpcodeLength(u_char*);

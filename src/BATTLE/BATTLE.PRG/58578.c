@@ -75,11 +75,11 @@ void func_800C20B4(void);
 void func_800C253C(int type);
 int func_800FA188(int x, int z, int* offset);
 
-extern u_short D_800EA130[];
-extern short D_800EA234[];
-extern short D_800EA2C4[];
-extern u_char D_800EA438[];
-extern u_short D_800EA46C[];
+static u_short D_800EA130[];
+static short D_800EA234[];
+static short D_800EA2C4[];
+static u_char D_800EA438[];
+static u_short D_800EA46C[];
 static int D_800EA670[];
 static int D_800EA684[];
 static int D_800EA698[];
@@ -1945,6 +1945,134 @@ int func_800C4734(void)
     }
     return 2;
 }
+
+#define RECIP(n) (0x8000 / (n))
+
+static u_short D_800EA130[] = { 0xFFFF, RECIP(1), RECIP(2), RECIP(3), RECIP(4), RECIP(5),
+    RECIP(6), RECIP(7), RECIP(8), RECIP(9), RECIP(10), RECIP(11), RECIP(12), RECIP(13),
+    RECIP(14), RECIP(15), RECIP(16), RECIP(17), RECIP(18), RECIP(19), RECIP(20),
+    RECIP(21), RECIP(22), RECIP(23), RECIP(24), RECIP(25), RECIP(26), RECIP(27),
+    RECIP(28), RECIP(29), RECIP(30), RECIP(31), RECIP(32), RECIP(33), RECIP(34),
+    RECIP(35), RECIP(36), RECIP(37), RECIP(38), RECIP(39), RECIP(40), RECIP(41),
+    RECIP(42), RECIP(43), RECIP(44), RECIP(45), RECIP(46), RECIP(47), RECIP(48),
+    RECIP(49), RECIP(50), RECIP(51), RECIP(52), RECIP(53), RECIP(54), RECIP(55),
+    RECIP(56), RECIP(57), RECIP(58), RECIP(59), RECIP(60), RECIP(61), RECIP(62),
+    RECIP(63), RECIP(64), RECIP(65), RECIP(66), RECIP(67), RECIP(68), RECIP(69),
+    RECIP(70), RECIP(71), RECIP(72), RECIP(73), RECIP(74), RECIP(75), RECIP(76),
+    RECIP(77), RECIP(78), RECIP(79), RECIP(80), RECIP(81), RECIP(82), RECIP(83),
+    RECIP(84), RECIP(85), RECIP(86), RECIP(87), RECIP(88), RECIP(89), RECIP(90),
+    RECIP(91), RECIP(92), RECIP(93), RECIP(94), RECIP(95), RECIP(96), RECIP(97),
+    RECIP(98), RECIP(99), RECIP(100), RECIP(101), RECIP(102), RECIP(103), RECIP(104),
+    RECIP(105), RECIP(106), RECIP(107), RECIP(108), RECIP(109), RECIP(110), RECIP(111),
+    RECIP(112), RECIP(113), RECIP(114), RECIP(115), RECIP(116), RECIP(117), RECIP(118),
+    RECIP(119), RECIP(120), RECIP(121), RECIP(122), RECIP(123), RECIP(124), RECIP(125),
+    RECIP(126), RECIP(127), RECIP(128) };
+
+#undef RECIP
+
+static short D_800EA234[] = { 0, 0, 0, ONE, ONE / 2, 0, 0, 3547, -ONE / 2, 0, 0, 3547, 0,
+    ONE / 2, 0, 3547, 0, -ONE / 2, 0, 3547, 0, 0, ONE / 2, 3547, 0, 0, -ONE / 2, 3547, 0,
+    0, 0, ONE / 2, 0, 0, 0, 2731, 0, 0, 0, ONE * 5 / 6, 0, -ONE, 0, ONE / 2, 0, -ONE, 0,
+    2731, 0, -ONE, 0, ONE * 5 / 6, 0, -ONE, 0, ONE, 0, -ONE / 3, 0, ONE, 0, -2731, 0, ONE,
+    0, -ONE / 2, 0, ONE / 2, 0, -ONE, 0, ONE };
+
+static short D_800EA2C4[] = { ONE / 2, 0, 0, ONE, 0, 0, ONE, -ONE / 3, 0, ONE, -2731, 0,
+    ONE, -ONE, 0, ONE / 2, -ONE, 0, 0, -ONE, ONE / 2, 0, -ONE, ONE, 0, -2731, ONE, 0,
+    -ONE / 3, ONE, 0, 0, ONE, 0, 0, ONE / 2, 0, 0, 0, ONE / 8, -ONE / 8, 0, ONE / 4,
+    -ONE / 4, 0, ONE * 3 / 8, -ONE * 3 / 8, 0, ONE / 2, -ONE / 2, 0, ONE * 5 / 8,
+    -ONE * 5 / 8, 0, ONE * 3 / 4, -ONE * 3 / 4, 0, ONE * 7 / 8, -ONE * 7 / 8, 0, ONE,
+    -ONE, 0, 0, 0, 0, 0, -ONE / 8, ONE / 8, 0, -ONE / 4, ONE / 4, 0, -ONE * 3 / 8,
+    ONE * 3 / 8, 0, -ONE / 2, ONE / 2, 0, -ONE * 5 / 8, ONE * 5 / 8, 0, -ONE * 3 / 4,
+    ONE * 3 / 4, 0, -ONE * 7 / 8, ONE * 7 / 8, 0, -ONE, ONE, ONE, 0, ONE, ONE, 0, -ONE,
+    -ONE, 0, -ONE, -ONE, 0, ONE, ONE, 0, -ONE, ONE, -ONE, -ONE, -ONE, -ONE, -ONE, -ONE, 0,
+    -ONE, ONE, -ONE, -ONE, ONE, -ONE, ONE, -ONE, -ONE, ONE, -ONE, -ONE, -ONE, ONE, -ONE,
+    ONE, ONE, 0, ONE, -ONE, 0, ONE, -ONE, -ONE, ONE, ONE, 0, 0, 0, 0, -ONE, -ONE, 0, 0, 0,
+    0, ONE, 0, 0, -ONE, 0, -ONE, -ONE, -ONE, -ONE, 0, -ONE, 0, 0, 0, -ONE, -ONE, ONE,
+    -ONE, 0, 0, -ONE, ONE, -ONE, -ONE, 0, ONE, -ONE, 0, ONE, 0, 0, 0, 0, ONE, 0, -ONE,
+    ONE };
+
+static u_char D_800EA438[] = { 0, 9, 18, 27, 36, 45, 54, 63, 72, 80, 87, 93, 98, 102, 105,
+    107, 108, 116, 124, 132, 140, 146, 152, 158, 164, 170, 174, 178, 182, 184, 186, 188,
+    190, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209,
+    213, 217 };
+
+#define SHAPE_ARC(entry, plane, phase, segments) \
+    ((entry) | ((plane) << 5) | ((phase) << 8) | ((segments) << 11))
+#define SHAPE_SPIRAL(step, radius) (0x4000 | (((radius) - 1) << 10) | (step))
+#define SHAPE_POLY(offset, count) (0x8000 | (((count) - 2) << 10) | (offset))
+
+static u_short D_800EA46C[] = { SHAPE_ARC(0, 1, 0, 0), SHAPE_ARC(0, 5, 4, 0),
+    SHAPE_ARC(0, 3, 6, 0), SHAPE_ARC(3, 4, 4, 0), SHAPE_ARC(5, 2, 0, 0),
+    SHAPE_ARC(2, 0, 6, 0), SHAPE_ARC(4, 4, 4, 0), SHAPE_ARC(6, 2, 0, 0),
+    SHAPE_ARC(1, 0, 6, 0), SHAPE_ARC(0, 1, 0, 0), SHAPE_ARC(0, 5, 4, 0),
+    SHAPE_ARC(0, 3, 6, 0), SHAPE_ARC(3, 4, 4, 0), SHAPE_ARC(5, 2, 0, 0),
+    SHAPE_ARC(2, 0, 6, 0), SHAPE_ARC(4, 4, 4, 0), SHAPE_ARC(6, 2, 0, 0),
+    SHAPE_ARC(1, 0, 6, 7), SHAPE_ARC(0, 1, 0, 0), SHAPE_ARC(0, 5, 4, 0),
+    SHAPE_ARC(0, 3, 6, 0), SHAPE_ARC(3, 4, 4, 0), SHAPE_ARC(5, 2, 0, 0),
+    SHAPE_ARC(2, 0, 6, 0), SHAPE_ARC(4, 4, 4, 0), SHAPE_ARC(6, 2, 0, 7),
+    SHAPE_ARC(1, 0, 6, 6), SHAPE_ARC(0, 1, 0, 0), SHAPE_ARC(0, 5, 4, 0),
+    SHAPE_ARC(0, 3, 6, 0), SHAPE_ARC(3, 4, 4, 0), SHAPE_ARC(5, 2, 0, 0),
+    SHAPE_ARC(2, 0, 6, 0), SHAPE_ARC(4, 4, 4, 7), SHAPE_ARC(6, 2, 0, 6),
+    SHAPE_ARC(1, 0, 6, 5), SHAPE_ARC(0, 1, 0, 0), SHAPE_ARC(0, 5, 4, 0),
+    SHAPE_ARC(0, 3, 6, 0), SHAPE_ARC(3, 4, 4, 0), SHAPE_ARC(5, 2, 0, 0),
+    SHAPE_ARC(2, 0, 6, 7), SHAPE_ARC(4, 4, 4, 6), SHAPE_ARC(6, 2, 0, 5),
+    SHAPE_ARC(1, 0, 6, 4), SHAPE_ARC(0, 1, 0, 0), SHAPE_ARC(0, 5, 4, 0),
+    SHAPE_ARC(0, 3, 6, 0), SHAPE_ARC(3, 4, 4, 0), SHAPE_ARC(5, 2, 0, 7),
+    SHAPE_ARC(2, 0, 6, 6), SHAPE_ARC(4, 4, 4, 5), SHAPE_ARC(6, 2, 0, 4),
+    SHAPE_ARC(1, 0, 6, 3), SHAPE_ARC(0, 1, 0, 0), SHAPE_ARC(0, 5, 4, 0),
+    SHAPE_ARC(0, 3, 6, 0), SHAPE_ARC(3, 4, 4, 7), SHAPE_ARC(5, 2, 0, 6),
+    SHAPE_ARC(2, 0, 6, 5), SHAPE_ARC(4, 4, 4, 4), SHAPE_ARC(6, 2, 0, 3),
+    SHAPE_ARC(1, 0, 6, 2), SHAPE_ARC(0, 1, 0, 0), SHAPE_ARC(0, 5, 4, 0),
+    SHAPE_ARC(0, 3, 6, 7), SHAPE_ARC(3, 4, 4, 6), SHAPE_ARC(5, 2, 0, 5),
+    SHAPE_ARC(2, 0, 6, 4), SHAPE_ARC(4, 4, 4, 3), SHAPE_ARC(6, 2, 0, 2),
+    SHAPE_ARC(1, 0, 6, 1), SHAPE_ARC(0, 1, 0, 0), SHAPE_ARC(0, 5, 4, 7),
+    SHAPE_ARC(0, 3, 6, 6), SHAPE_ARC(3, 4, 4, 5), SHAPE_ARC(5, 2, 0, 4),
+    SHAPE_ARC(2, 0, 6, 3), SHAPE_ARC(4, 4, 4, 2), SHAPE_ARC(6, 2, 0, 1),
+    SHAPE_ARC(0, 1, 0, 7), SHAPE_ARC(0, 5, 4, 6), SHAPE_ARC(0, 3, 6, 5),
+    SHAPE_ARC(3, 4, 4, 4), SHAPE_ARC(5, 2, 0, 3), SHAPE_ARC(2, 0, 6, 2),
+    SHAPE_ARC(4, 4, 4, 1), SHAPE_ARC(0, 1, 0, 6), SHAPE_ARC(0, 5, 4, 5),
+    SHAPE_ARC(0, 3, 6, 4), SHAPE_ARC(3, 4, 4, 3), SHAPE_ARC(5, 2, 0, 2),
+    SHAPE_ARC(2, 0, 6, 1), SHAPE_ARC(0, 1, 0, 5), SHAPE_ARC(0, 5, 4, 4),
+    SHAPE_ARC(0, 3, 6, 3), SHAPE_ARC(3, 4, 4, 2), SHAPE_ARC(5, 2, 0, 1),
+    SHAPE_ARC(0, 1, 0, 4), SHAPE_ARC(0, 5, 4, 3), SHAPE_ARC(0, 3, 6, 2),
+    SHAPE_ARC(3, 4, 4, 1), SHAPE_ARC(0, 1, 0, 3), SHAPE_ARC(0, 5, 4, 2),
+    SHAPE_ARC(0, 3, 6, 1), SHAPE_ARC(0, 1, 0, 2), SHAPE_ARC(0, 5, 4, 1),
+    SHAPE_ARC(0, 1, 0, 1), SHAPE_ARC(7, 4, 2, 0), SHAPE_ARC(0, 4, 2, 0),
+    SHAPE_ARC(10, 1, 0, 0), SHAPE_ARC(13, 1, 0, 0), SHAPE_POLY(0, 6), SHAPE_POLY(18, 6),
+    SHAPE_ARC(14, 4, 2, 0), SHAPE_ARC(15, 1, 0, 0), SHAPE_ARC(7, 4, 2, 0),
+    SHAPE_ARC(0, 4, 2, 0), SHAPE_ARC(10, 1, 0, 0), SHAPE_ARC(13, 1, 0, 0),
+    SHAPE_POLY(0, 6), SHAPE_POLY(18, 6), SHAPE_ARC(14, 4, 2, 6), SHAPE_ARC(15, 1, 0, 6),
+    SHAPE_ARC(7, 4, 2, 0), SHAPE_ARC(0, 4, 2, 0), SHAPE_ARC(10, 1, 0, 0),
+    SHAPE_ARC(13, 1, 0, 0), SHAPE_POLY(0, 6), SHAPE_POLY(18, 6), SHAPE_ARC(14, 4, 2, 4),
+    SHAPE_ARC(15, 1, 0, 4), SHAPE_ARC(7, 4, 2, 0), SHAPE_ARC(0, 4, 2, 0),
+    SHAPE_ARC(10, 1, 0, 0), SHAPE_ARC(13, 1, 0, 0), SHAPE_POLY(0, 6), SHAPE_POLY(18, 6),
+    SHAPE_ARC(14, 4, 2, 2), SHAPE_ARC(15, 1, 0, 2), SHAPE_ARC(7, 4, 2, 0),
+    SHAPE_ARC(0, 4, 2, 0), SHAPE_ARC(10, 1, 0, 0), SHAPE_ARC(13, 1, 0, 0),
+    SHAPE_POLY(0, 6), SHAPE_POLY(18, 6), SHAPE_ARC(7, 4, 2, 0), SHAPE_ARC(0, 4, 2, 0),
+    SHAPE_ARC(10, 1, 0, 0), SHAPE_ARC(13, 1, 0, 0), SHAPE_POLY(0, 5), SHAPE_POLY(18, 5),
+    SHAPE_ARC(7, 4, 2, 0), SHAPE_ARC(0, 4, 2, 0), SHAPE_ARC(10, 1, 0, 0),
+    SHAPE_ARC(13, 1, 0, 0), SHAPE_POLY(0, 4), SHAPE_POLY(18, 4), SHAPE_ARC(7, 4, 2, 0),
+    SHAPE_ARC(0, 4, 2, 0), SHAPE_ARC(10, 1, 0, 0), SHAPE_ARC(13, 1, 0, 0),
+    SHAPE_POLY(0, 3), SHAPE_POLY(18, 3), SHAPE_ARC(7, 4, 2, 0), SHAPE_ARC(0, 4, 2, 0),
+    SHAPE_ARC(10, 1, 0, 0), SHAPE_ARC(13, 1, 0, 0), SHAPE_POLY(0, 2), SHAPE_POLY(18, 2),
+    SHAPE_ARC(7, 4, 2, 0), SHAPE_ARC(0, 4, 2, 0), SHAPE_ARC(10, 1, 0, 0),
+    SHAPE_ARC(13, 1, 0, 0), SHAPE_ARC(7, 4, 2, 0), SHAPE_ARC(9, 4, 2, 0),
+    SHAPE_ARC(10, 1, 0, 0), SHAPE_ARC(12, 1, 0, 0), SHAPE_ARC(7, 4, 2, 0),
+    SHAPE_ARC(8, 4, 2, 0), SHAPE_ARC(10, 1, 0, 0), SHAPE_ARC(11, 1, 0, 0),
+    SHAPE_ARC(7, 4, 2, 0), SHAPE_ARC(10, 1, 0, 0), SHAPE_ARC(7, 4, 2, 6),
+    SHAPE_ARC(10, 1, 0, 6), SHAPE_ARC(7, 4, 2, 4), SHAPE_ARC(10, 1, 0, 4),
+    SHAPE_ARC(7, 4, 2, 2), SHAPE_ARC(10, 1, 0, 2), SHAPE_ARC(16, 1, 0, 0),
+    SHAPE_ARC(17, 1, 0, 0), SHAPE_POLY(36, 9), SHAPE_POLY(63, 9), SHAPE_SPIRAL(16, 8),
+    SHAPE_SPIRAL(32, 8), SHAPE_SPIRAL(48, 8), SHAPE_SPIRAL(64, 8), SHAPE_SPIRAL(80, 8),
+    SHAPE_SPIRAL(96, 8), SHAPE_SPIRAL(112, 8), SHAPE_SPIRAL(128, 8), SHAPE_SPIRAL(128, 7),
+    SHAPE_SPIRAL(128, 6), SHAPE_SPIRAL(128, 5), SHAPE_SPIRAL(128, 4),
+    SHAPE_SPIRAL(128, 3), SHAPE_SPIRAL(128, 2), SHAPE_SPIRAL(128, 1), SHAPE_POLY(90, 4),
+    SHAPE_POLY(102, 4), SHAPE_POLY(114, 4), SHAPE_POLY(126, 4), SHAPE_POLY(138, 4),
+    SHAPE_POLY(150, 4), SHAPE_POLY(162, 4), SHAPE_POLY(174, 4) };
+
+#undef SHAPE_ARC
+#undef SHAPE_SPIRAL
+#undef SHAPE_POLY
 
 char* vs_battle_limbNames[] = { "", "#HEAD", "#R.ARM", "#L.ARM", "#LEGS", "#TAIL",
     "#BODY", "#CHEST", "#ABDOMEN", "#R.LEG", "#L.LEG", "#MOUTH", "#NECK", "#WINGS",

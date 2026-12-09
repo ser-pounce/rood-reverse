@@ -30,10 +30,10 @@ glabel func_800E65DC
     lw         $t3, D_800F58C0
     lw         $t4, D_800F58C4
     lw         $t5, D_800F16E0
-    lw         $t6, D_800F16E4
-    lw         $t7, D_800F16E8
+    lw         $t6, D_800F16E0 + 4
+    lw         $t7, D_800F16E0 + 8
     lw         $t8, D_800F16EC
-    lw         $t9, D_800F16F0
+    lw         $t9, D_800F16EC + 4
     lw         $v0, 0x4($v0)
     sw         $t0, (0x1F8003BC & 0xFFFF)($a3)
     sw         $t1, (0x1F8003C0 & 0xFFFF)($a3)

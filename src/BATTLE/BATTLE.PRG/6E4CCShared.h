@@ -1,4 +1,5 @@
 #pragma once
+#include "common.h"
 #include "5BF94.h"
 #include "6E4CC.h"
 #include "hitEntity.h"
@@ -351,6 +352,8 @@ typedef struct func_800E78F4_t {
     u_char unk481;
 } func_800E78F4_t;
 
+typedef int (*func_800E3D5C_t)(func_800E78F4_t*, int);
+
 typedef struct {
     u_char unk0;
     u_char unk1;
@@ -424,6 +427,8 @@ void func_800D820C(int, int);
 void func_800D821C(func_800E78F4_t*);
 void func_800D8280(func_800E78F4_t*);
 void func_800D82A8(int);
+void func_800D8EF4(void);
+void func_800D9538(void);
 int func_800D954C(func_800E78F4_t*, vs_TilePosition);
 int func_800D96C8(func_800E78F4_t*, vs_TilePosition, vs_TilePosition, int);
 int func_800D98E8(func_800E78F4_t*, int);
@@ -431,8 +436,13 @@ int func_800D9B6C(func_800E78F4_t*, int);
 void func_800D9DD8(func_800E78F4_t*);
 int func_800D9E18(func_800E78F4_t*, func_800DCAA0_t*);
 int func_800DA1D4(func_800E78F4_t*);
+int func_800DA5CC(func_800E78F4_t*);
+int func_800DA6A4(func_800E78F4_t*);
+int func_800DA738(func_800E78F4_t*);
 int func_800DAA6C(func_800E78F4_t*);
+int func_800DAAD8(func_800E78F4_t*);
 int func_800DAD9C(func_800E78F4_t*);
+void func_800DAED0(void);
 int func_800DB0BC(func_800E78F4_t*);
 int func_800DB370(func_800E78F4_t*, int, int, int);
 int func_800DB4AC(func_800E78F4_t*, int);
@@ -446,12 +456,16 @@ void func_800DB7B4(func_800E78F4_t*);
 void func_800DB820(func_800E78F4_t*);
 int func_800DB8AC(func_800E78F4_t*, func_800DCAA0_t*);
 u_int func_800DB93C(func_800E78F4_t*, vs_TilePosition, int, vs_TilePosition);
+int func_800DBA4C(func_800E78F4_t*);
+int func_800DBA88(func_800E78F4_t*);
 int func_800DBB2C(func_800E78F4_t*, vs_TilePosition*, int);
+int func_800DBB98(func_800E78F4_t*);
 int D_800DBC0C(func_800E78F4_t*);
 int func_800DBC60(func_800E78F4_t*, func_800DCAA0_t*);
 int func_800DBD80(func_800E78F4_t*, func_800DCAA0_t*);
 void func_800DBF00(func_800E78F4_t*);
 void func_800DBFE4(func_800E78F4_t*);
+void func_800DC0D0(void);
 void func_800DC19C(func_800E78F4_t*);
 void func_800DC210(func_800E78F4_t*, int);
 int func_800DC284(int, int, int, int);
@@ -476,7 +490,11 @@ void func_800DFA54(int, int, int, vs_TilePosition*);
 int func_800DFBCC(func_800E78F4_t*, int, int);
 int func_800E0678(func_800E78F4_t*, int);
 int func_800E0918(func_800E78F4_t*, int, int);
+void func_800E0A68(func_800E78F4_t*, int);
+void func_800E1238(func_800E78F4_t*, int);
 void func_800E1388(func_800E78F4_t*, vs_TilePosition, int, u_int);
+void func_800E153C(func_800E78F4_t*, int);
+void func_800E1764(func_800E78F4_t*, int);
 int func_800E1BB8(func_800E78F4_t*, vs_TilePosition, u_int, int);
 void func_800E1EAC(func_800E78F4_t*, vs_TilePosition, u_int);
 void func_800E23AC(func_800E78F4_t*);
@@ -484,7 +502,13 @@ int func_800E24EC(func_800E78F4_t*, int);
 int func_800E2B2C(func_800E78F4_t*, int);
 u_int func_800D8400(func_800E78F4_t*, int, int, int);
 void func_800E3600(func_800E78F4_t*, u_int, int);
-int func_800E3D5C(func_800E78F4_t*, int (*)(func_800E78F4_t*, int));
+int func_800E3C30(func_800E78F4_t*, int, int, func_800E3D5C_t);
+int func_800E3C3C(func_800E78F4_t*, int, int, func_800E3D5C_t);
+int func_800E3C48(func_800E78F4_t*, int, func_800E3D5C_t);
+int func_800E3D5C(func_800E78F4_t*, func_800E3D5C_t);
+int func_800E3EAC(func_800E78F4_t*, int, int, func_800E3D5C_t);
+int func_800E3FF4(func_800E78F4_t*, int, int, func_800E3D5C_t);
+int func_800E40F0(func_800E78F4_t*, int, func_800E3D5C_t);
 int func_800E4180(func_800E78F4_t*, int, int, int);
 int func_800E42D4(int, int);
 int func_800E42E0(vs_TilePosition);
@@ -519,8 +543,12 @@ int func_800E4FB0(func_800E78F4_t*, int, int);
 void func_800E4FE0(func_800E78F4_t*, int);
 void func_800E5030(func_800E78F4_t*, int);
 void func_800E50A0(func_800E78F4_t*, int, int);
+void func_800E50C8(void);
+void func_800E5100(void);
+void func_800E5110(void);
 void func_800E5240(int);
 void func_800E6098(void);
+void func_800E65DC(void);
 void func_800E678C(func_800E78F4_t*);
 void func_800E6828(func_800E78F4_t*);
 void func_800E6958(func_800DCAA0_t**, int, int);
@@ -536,7 +564,19 @@ extern const u_char D_80069C18[];
 extern const u_int D_80069C1C[];
 extern const D_80069C3C_t D_80069C3C[];
 extern PFile D_800EC4BC;
+
+extern void (*D_800F16BC[])(void);
+VS_HIDDEN(D_800F16BC);
+
+extern signed char D_800F16E0[3][4];
+VS_HIDDEN(D_800F16E0);
+
 extern D_800F16EC_t D_800F16EC[8];
+VS_HIDDEN(D_800F16EC);
+
+extern int D_800F16F4;
+VS_HIDDEN(D_800F16F4);
+
 extern int D_800F5630;
 extern D_800F5638_t D_800F5638;
 extern u_int D_800F5680;

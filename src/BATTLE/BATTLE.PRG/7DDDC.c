@@ -15,9 +15,6 @@ static void func_800E6974(func_800DCAA0_t** list, int lo, int hi);
 static int func_800E71DC(int x, int z);
 
 extern u_char D_80069C0C[];
-extern int D_800F16E0;
-extern int D_800F16E4;
-extern int D_800F16E8;
 extern u_char* D_800F58CC;
 extern u_int* D_800F5908;
 
@@ -31,9 +28,7 @@ void func_800E65DC(void)
     *VS_SCRATCH_AT(u_char**, 0x3C4) = D_800F58CC;
     *VS_SCRATCH_AT(u_int**, 0x3F4) = D_800F58C0;
     *VS_SCRATCH_AT(int*, 0x3F8) = D_800F58C4;
-    *VS_SCRATCH_AT(int*, 0x3E0) = D_800F16E0;
-    *VS_SCRATCH_AT(int*, 0x3E4) = D_800F16E4;
-    *VS_SCRATCH_AT(int*, 0x3E8) = D_800F16E8;
+    memcpy(VS_SCRATCH_AT(signed char (*)[4], 0x3E0), D_800F16E0, sizeof D_800F16E0);
     memcpy(VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC), D_800F16EC, sizeof D_800F16EC);
     memcpy(VS_SCRATCH_AT(char*, 0x3DC), D_800F58BC->unk4, sizeof D_800F58BC->unk4);
 }

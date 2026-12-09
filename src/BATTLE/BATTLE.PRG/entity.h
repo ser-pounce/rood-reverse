@@ -84,6 +84,46 @@ typedef struct {
 } D_800F4538_unk68;
 
 typedef struct {
+    u_char nBones;
+    u_char nVertexGroups;
+    u_short nTriangles;
+    u_short nQuads;
+    u_short nOther;
+} ModelCounts;
+
+typedef struct {
+    u_short boneIndex;
+    u_short endVertex;
+} VertexGroup;
+
+typedef struct {
+    u_short v0;
+    u_short v1;
+    u_short v2;
+    u_short uv2;
+    CVECTOR c0;
+    CVECTOR c1;
+    CVECTOR c2;
+    u_short uv0;
+    u_short uv1;
+} GouraudTri;
+
+typedef struct {
+    u_short v0;
+    u_short v1;
+    u_short v2;
+    u_short v3;
+    CVECTOR c0;
+    CVECTOR c1;
+    CVECTOR c2;
+    CVECTOR c3;
+    u_short uv0;
+    u_short uv1;
+    u_short uv2;
+    u_short uv3;
+} GouraudQuad;
+
+typedef struct {
     u_char unk0;
     u_char unk1;
     u_char unk2;

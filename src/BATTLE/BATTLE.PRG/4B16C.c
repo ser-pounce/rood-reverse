@@ -24,11 +24,6 @@
 #define SHADOW_POLY_CODE (0x30 | primSemiTrans)
 
 typedef struct {
-    u_short boneIndex;
-    u_short endVertex;
-} VertexGroup;
-
-typedef struct {
     u_char code;
     u_char size;
     u_char flags;
@@ -55,33 +50,6 @@ typedef struct {
     u_short uv2;
     u_short uv3;
 } FlatQuad;
-
-typedef struct {
-    u_short v0;
-    u_short v1;
-    u_short v2;
-    u_short uv2;
-    CVECTOR c0;
-    CVECTOR c1;
-    CVECTOR c2;
-    u_short uv0;
-    u_short uv1;
-} GouraudTri;
-
-typedef struct {
-    u_short v0;
-    u_short v1;
-    u_short v2;
-    u_short v3;
-    CVECTOR c0;
-    CVECTOR c1;
-    CVECTOR c2;
-    CVECTOR c3;
-    u_short uv0;
-    u_short uv1;
-    u_short uv2;
-    u_short uv3;
-} GouraudQuad;
 
 typedef struct {
     short x;

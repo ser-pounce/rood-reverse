@@ -1,6 +1,7 @@
 #pragma once
 #include "common.h"
 #include "4DEA8.h"
+#include "textBoxShape.h"
 
 enum ScriptSkipMode {
     scriptSkipOff = 0,
@@ -147,7 +148,7 @@ VS_HIDDEN(opcodeLengths);
 extern int (*normalOpcodeTable[])(u_char*, short);
 VS_HIDDEN(normalOpcodeTable);
 
-extern u_char* textBoxShapes[];
+extern TextBoxShape* textBoxShapes[];
 VS_HIDDEN(textBoxShapes);
 
 extern vs_CdQueueSlot* evtCdSlot;

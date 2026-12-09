@@ -267,21 +267,23 @@ static VECTOR* vectorCopy(VECTOR* destination, VECTOR* source);
 static VECTOR* sVectorToFixedPointVector(VECTOR* result, SVECTOR* integer);
 static void normalizeVector(VECTOR* vector, VECTOR* result);
 
-extern int scriptSfxGroups[];
-extern int weaponDrawnModes[];
-extern u_char animationBankBase[];
-extern u_char skipResetPaletteOp[];
-extern u_char skipTailMarkerOp[];
-extern u_char textBoxPlacementDirections[];
-extern u_char cubePuzzleSubmenus[];
-extern short battleTimerModes[];
-extern short battleTimerLifetimes[];
-extern void sceneResetScript;
-extern short cameraPitchPresets[];
-extern u_char returnCameraScripts[];
-extern short sweepHeightOffsets[];
-extern u_char sweepEyeScript[];
-extern u_char sweepLookAtScript[];
+static int scriptSfxGroups[];
+static int weaponDrawnModes[];
+static u_char animationBankBase[];
+static u_char sceneResetScript[];
+static u_char skipResetPaletteOp[];
+static u_char skipTailMarkerOp[];
+static u_char textBoxPlacementDirections[];
+static u_char cubePuzzleSubmenus[];
+static short battleTimerModes[];
+static short battleTimerLifetimes[];
+static short cameraPitchPresets[];
+static CVECTOR neutralTint;
+static VECTOR oneVector;
+static u_char returnCameraScripts[];
+static short sweepHeightOffsets[];
+static u_char sweepEyeScript[];
+static u_char sweepLookAtScript[];
 extern u_short scanlinePhase;
 extern GimTween gimTweens[];
 extern ParticleTween particleTween;
@@ -4377,9 +4379,6 @@ static void updateParticleTween(void)
     }
 }
 
-extern CVECTOR neutralTint;
-extern VECTOR oneVector;
-
 /** Allocates the scripted camera, starting from the current view. */
 static void initScriptCamera(void)
 {
@@ -6716,3 +6715,196 @@ int updateEvent(void)
 
     return eventRequestBusy;
 }
+
+static int scriptSfxGroups[] = { 0x1, 0x7E, 0x200, 0xFF000, 0xF00000, 0xFFFFFF };
+
+static int weaponDrawnModes[] = { 0, 1, 2 };
+
+static u_char animationBankBase[] = { 0, 220, 100, 0 };
+
+static u_char sceneResetScript[] = { 0x23, 0x00, 0x00, 0x47, 0x0A, 0x31, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x3E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x2E, 0x00,
+    0x00, 0x00, 0x10, 0x00, 0x10, 0x00, 0x10, 0x00, 0x38, 0x00, 0x00, 0x00, 0x20, 0x00,
+    0x24, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x5D, 0x00, 0x00, 0x00, 0x22, 0x00, 0x00,
+    0x06, 0x00, 0x00, 0x5C, 0x00, 0x00, 0xFE, 0x00, 0xFF, 0x00, 0x3B, 0x3C, 0x01, 0x3C,
+    0x02, 0x3C, 0x03, 0x87, 0x01, 0x87, 0x02, 0x91, 0x01, 0x91, 0x02, 0x19, 0xA2, 0x00,
+    0xA3, 0xEF, 0x01, 0x00, 0x57, 0x00, 0x01, 0xEF, 0x01, 0x00, 0x57, 0x00, 0x01, 0xE9,
+    0xFF, 0x00, 0xC1, 0xD1, 0xEA, 0x80, 0x00, 0x00, 0xEB, 0x40, 0x00, 0x00, 0xEC, 0x20,
+    0x00, 0x00, 0xE2, 0x00, 0x00, 0x10, 0x00, 0x00, 0xF0, 0x05, 0x6D, 0x15, 0x6A, 0x02,
+    0x10, 0xF4, 0x72, 0x01, 0x00, 0x58, 0x01, 0x6E, 0x48, 0xFF, 0x00 };
+
+static u_char skipResetPaletteOp[] = { 0x70, 0x08, 0x01, 0x20, 0x00, 0x00, 0x00, 0x00 };
+
+static u_char skipTailMarkerOp[] = { 0x50, 0x72, 0xA8, 0x01 };
+
+static u_char textBoxPlacementDirections[] = { 0, 3, 1, 2 };
+
+static u_char cubePuzzleSubmenus[] = { menuFCubePuzzleQuit, menuFCubePuzzleStart,
+    menuFCubePuzzleEnd };
+
+static short battleTimerModes[] = { battleTimerCountUp, battleTimerCountDown };
+
+static short battleTimerLifetimes[] = { battleTimerClearOnMapLoad,
+    battleTimerClearOnZoneLoad, battleTimerClearOnSceneChange, battleTimerNeverClear };
+
+static short cameraPitchPresets[] = { 0, -0x80, -0x300 };
+
+static UNUSED short _ = 0x66;
+
+static CVECTOR neutralTint = { 0x80, 0x80, 0x80, 0 };
+
+static VECTOR oneVector = { ONE, ONE, ONE, 0 };
+
+static u_char returnCameraScripts[] = { 0xC2, 0x02, 0x00, 0xD4, 0x20, 0x22, 0x00, 0x00 };
+
+static short sweepHeightOffsets[] = { -600, -700 };
+
+static u_char sweepEyeScript[] = { 0xD4, 0x10, 0x10, 0x55 };
+
+static u_char sweepLookAtScript[] = { 0xC2, 0x01, 0x55, 0x02 };
+
+u_char opcodeLengths[] = { 1, 10, 3, 3, 4, 18, 11, 11, 38, 0, 1, 1, 1, 3, 3, 1, 11, 4, 2,
+    9, 2, 2, 4, 6, 7, 1, 1, 4, 2, 2, 4, 5, 9, 6, 6, 5, 7, 9, 12, 7, 10, 7, 7, 6, 6, 7, 10,
+    3, 6, 6, 6, 11, 8, 7, 7, 5, 6, 10, 4, 1, 2, 2, 10, 4, 6, 6, 3, 1, 2, 3, 3, 4, 1, 3, 4,
+    3, 3, 2, 1, 1, 4, 4, 5, 3, 4, 2, 3, 4, 2, 4, 7, 4, 7, 4, 3, 2, 3, 3, 2, 1, 2, 2, 3, 5,
+    10, 4, 4, 2, 4, 2, 1, 2, 8, 4, 3, 2, 2, 1, 1, 5, 2, 3, 2, 5, 2, 3, 4, 1, 5, 4, 5, 1,
+    3, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 5, 3, 2, 4, 3, 3, 3, 1, 2, 1, 2, 3, 5, 5, 2, 1, 2, 5,
+    2, 2, 1, 1, 1, 2, 0, 2, 2, 5, 0, 0, 0, 0, 0, 0, 2, 8, 4, 7, 3, 7, 6, 1, 3, 2, 3, 1, 2,
+    1, 3, 7, 1, 3, 3, 4, 9, 0, 10, 11, 2, 10, 3, 0, 0, 0, 0, 7, 1, 3, 3, 4, 9, 0, 10, 11,
+    2, 10, 3, 0, 0, 2, 2, 2, 2, 6, 6, 5, 6, 5, 2, 3, 3, 4, 4, 4, 5, 0, 6, 2, 2, 5, 2, 2,
+    4, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1 };
+
+int (*normalOpcodeTable[])(u_char*, short) = { vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_0A_waitEvtLoad,
+    vs_battle_script_invalidOpcode, vs_battle_script_0C_waitGimLoad,
+    vs_battle_script_0D_beginSkippable, vs_battle_script_0E_endSkippableBody,
+    vs_battle_script_0F_endSkipHandler, vs_battle_script_10_initTextBox,
+    vs_battle_script_11_showTextBox, vs_battle_script_12_dismissTextBox,
+    vs_battle_script_13_initTextBoxNearActor, vs_battle_script_14_dismissTextBoxAndWait,
+    vs_battle_script_15_waitButtonPressed, vs_battle_script_16_loadGim,
+    vs_battle_script_17_showGimImage, vs_battle_script_18_tweenGimImage,
+    vs_battle_script_19_unloadGim, vs_battle_script_1A_waitGimTweens,
+    vs_battle_script_1B_setPrintfArgInt, vs_battle_script_1C_selectTextBox,
+    vs_battle_script_1D_setTextBoxAnimationDuration, vs_battle_script_1E_actorDeath,
+    vs_battle_script_1F_getActorTile, vs_battle_script_20_spawnActor,
+    vs_battle_script_21_walkActorToTile, vs_battle_script_22_playAnimation,
+    vs_battle_script_23_setActorFlags, vs_battle_script_24_setActorSfxPanVolume,
+    vs_battle_script_25_moveActorToTile, vs_battle_script_26_moveActorToCoordinate,
+    vs_battle_script_27_slideActorToTile, vs_battle_script_28_slideActorToCoordinate,
+    vs_battle_script_29_attachActor, vs_battle_script_2A_walkActorToCoordinate,
+    vs_battle_script_2B_turnActorToFacing, vs_battle_script_2C_turnActorToFaceActor,
+    vs_battle_script_2D_turnActorToFaceTile, vs_battle_script_2E_setActorScale,
+    vs_battle_script_2F_despawnActor, vs_battle_script_30_waitActorActivity,
+    vs_battle_script_31_setActorLightColor, vs_battle_script_32_queueAnimation,
+    vs_battle_script_33_rotateActor, vs_battle_script_34_setActorLookAngles,
+    vs_battle_script_35_playAnimationFromFrame,
+    vs_battle_script_36_queueAnimationFromFrame,
+    vs_battle_script_37_setActorMoveAnimation, vs_battle_script_38_setActorLookTarget,
+    vs_battle_script_39_setActorLookPosition, vs_battle_script_3A_enqueueEventData,
+    vs_battle_script_3B_waitDataQueueEmpty, vs_battle_script_3C_unloadEventData,
+    vs_battle_script_3D_selectEventData, vs_battle_script_3E_setActorEdgeHighlight,
+    vs_battle_script_3F_setWeaponDrawn, vs_battle_script_40_jumpFwdUnlessFlagImm,
+    vs_battle_script_41_jumpFwdUnlessFlag, vs_battle_script_42_jumpFwdElse,
+    vs_battle_script_nop, vs_battle_script_nop, vs_battle_script_45_jumpFwd,
+    vs_battle_script_46_switchOnFlag, vs_battle_script_47_jumpFwdCase,
+    vs_battle_script_48_endSceneReset, vs_battle_script_49_setLoopCounter,
+    vs_battle_script_4A_loopCondition, vs_battle_script_4B_break,
+    vs_battle_script_4C_jumpFwdUnused, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_50_modifyFlagImm, vs_battle_script_51_modifyFlag,
+    vs_battle_script_52_setFlagToItemCount, vs_battle_script_53_forgetZoneEnemies,
+    vs_battle_script_54_playWeaponSfx, vs_battle_script_55_setActorsAwake,
+    vs_battle_script_56_setFlagToButtons, vs_battle_script_57_fullyRestoreActor,
+    vs_battle_script_58_setUiVisible, vs_battle_script_59_openMenu,
+    vs_battle_script_5A_setBattleTimer, vs_battle_script_5B_setTextBoxSpeaker,
+    vs_battle_script_5C_setActorWeaponModels, vs_battle_script_5D_setActorSway,
+    vs_battle_script_5E_waitFramesOrButton, vs_battle_script_5F_defineEasing,
+    vs_battle_script_60_setCloudstoneMoving, vs_battle_script_61_overrideFogDepth,
+    vs_battle_script_62_setFirstPersonRendering, vs_battle_script_63_statusUnk,
+    vs_battle_script_64_showGeometry, vs_battle_script_65_hideGeometry,
+    vs_battle_script_66_swapGeometryFlags, vs_battle_script_67_setTileBlocked,
+    vs_battle_script_68_warp, vs_battle_script_69_screenTransitionOut,
+    vs_battle_script_6A_screenTransitionIn,
+    vs_battle_script_6B_setScreenTransitionWipeAngle,
+    vs_battle_script_6C_setScreenTransition, vs_battle_script_6D_setSceneVisibility,
+    vs_battle_script_6E_waitForScreenTransition, vs_battle_script_6F_setUnk,
+    vs_battle_script_70_transformColors, vs_battle_script_71_fadeActor,
+    vs_battle_script_72_drawSheatheAshleyWeapon, vs_battle_script_73_setBackgroundVisible,
+    vs_battle_script_74_loadBackground, vs_battle_script_75_waitBackgroundLoad,
+    vs_battle_script_76_unloadBackground, vs_battle_script_77_setParticleEffect,
+    vs_battle_script_78_freezeParticleEffect, vs_battle_script_79_controlRoomTask,
+    vs_battle_script_7A_setParticleEffectSoundScripted,
+    vs_battle_script_7B_setBackgroundOffset, vs_battle_script_7C_cullOccludingGeometry,
+    vs_battle_script_7D_adjustGeometryDepth, vs_battle_script_7E_setBackgroundParallax,
+    vs_battle_script_invalidOpcode, vs_battle_script_80_playSfx,
+    vs_battle_script_81_playActorSfx, vs_battle_script_82_fadeSfxVolume,
+    vs_battle_script_83_stopAllSfx, vs_battle_script_84_stopSfx,
+    vs_battle_script_85_loadSfxSlot, vs_battle_script_86_waitSfxLoad,
+    vs_battle_script_87_freeSfx, vs_battle_script_88_setCurrentSfx,
+    vs_battle_script_89_loadAreaMusic, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_8F_crossfadeMusic, vs_battle_script_90_loadMusicSlot,
+    vs_battle_script_91_freeMusic, vs_battle_script_92_playMusic,
+    vs_battle_script_93_fadeMusicVolume, vs_battle_script_94_rampMusicTempo,
+    vs_battle_script_95_rampMusicPitch, vs_battle_script_96_stopMusic,
+    vs_battle_script_97_waitMusicSilent, vs_battle_script_98_pushMusicState,
+    vs_battle_script_99_waitMusicLoad, vs_battle_script_9A_waitMusicBar,
+    vs_battle_script_9B_rampSfxPitch, vs_battle_script_9C_rampSfxPan,
+    vs_battle_script_9D_loadInstrumentBank, vs_battle_script_9E_waitInstrumentBankLoad,
+    vs_battle_script_9F_queueMusic, vs_battle_script_A0_startEffect,
+    vs_battle_script_A1_triggerEffectStage, vs_battle_script_A2_waitEffectState,
+    vs_battle_script_A3_yieldIfSkipping, vs_battle_script_A4_waitEffectStageReady,
+    vs_battle_script_A5_cancelEffect, vs_battle_script_A6_rearmEffectStage,
+    vs_battle_script_invalidOpcode, vs_battle_script_A8_setMusicTargetCue,
+    vs_battle_script_A9_playVibration, vs_battle_script_AA_setActorTrail,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_B1_setEnteredDoor,
+    vs_battle_script_B2_setFlagsToActorDistanceAndAngle,
+    vs_battle_script_B3_setActorAwake, vs_battle_script_B4_showMiscLoot,
+    vs_battle_script_B5_removeMiscItem, vs_battle_script_B6_setFlagToActorDistance,
+    vs_battle_script_B7_specialOp, vs_battle_script_B8_waitScreenEffectsLoaded,
+    vs_battle_script_framebufferEffectParams, vs_battle_script_framebufferEffectParams,
+    vs_battle_script_BB_setScreenBlur, vs_battle_script_BC_loadScreenEffects,
+    vs_battle_script_BD_nop, vs_battle_script_BE_unloadScreenEffects,
+    vs_battle_script_framebufferEffectParams, vs_battle_script_controlCameraChannel,
+    vs_battle_script_controlCameraChannel, vs_battle_script_controlCameraChannel,
+    vs_battle_script_controlCameraChannel, vs_battle_script_controlCameraChannel,
+    vs_battle_script_controlCameraChannel, vs_battle_script_invalidOpcode,
+    vs_battle_script_controlCameraChannel, vs_battle_script_controlCameraChannel,
+    vs_battle_script_controlCameraChannel, vs_battle_script_controlCameraChannel,
+    vs_battle_script_controlCameraChannel, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_controlCameraChannel,
+    vs_battle_script_controlCameraChannel, vs_battle_script_controlCameraChannel,
+    vs_battle_script_controlCameraChannel, vs_battle_script_controlCameraChannel,
+    vs_battle_script_controlCameraChannel, vs_battle_script_invalidOpcode,
+    vs_battle_script_controlCameraChannel, vs_battle_script_controlCameraChannel,
+    vs_battle_script_controlCameraChannel, vs_battle_script_controlCameraChannel,
+    vs_battle_script_controlCameraChannel, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_DE_stopCamera,
+    vs_battle_script_DF_setCameraMomentum, vs_battle_script_E0_waitCameraIdle,
+    vs_battle_script_E1_setFramebufferEffect, vs_battle_script_tweenAngle,
+    vs_battle_script_tweenAngle, vs_battle_script_framebufferEffectParams,
+    vs_battle_script_framebufferEffectParams, vs_battle_script_framebufferEffectParams,
+    vs_battle_script_framebufferEffectParams, vs_battle_script_E8_attachCameraToActor,
+    vs_battle_script_E9_returnToGameplayCamera,
+    vs_battle_script_setProjectionClipAndShake,
+    vs_battle_script_setProjectionClipAndShake,
+    vs_battle_script_setProjectionClipAndShake, vs_battle_script_framebufferEffectParams,
+    vs_battle_script_setProjectionClipAndShake,
+    vs_battle_script_setProjectionClipAndShake, vs_battle_script_F0_waitFrames,
+    vs_battle_script_F1_setFrameRate, vs_battle_script_F2_playMenuSelectSfx,
+    vs_battle_script_F3_setScanlines, vs_battle_script_F4_joinScript,
+    vs_battle_script_F5_forkAndJump, vs_battle_script_F6_endScript,
+    vs_battle_script_F7_queueNextEvt, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
+    vs_battle_script_invalidOpcode, vs_battle_script_endScene,
+    vs_battle_script_endScene };

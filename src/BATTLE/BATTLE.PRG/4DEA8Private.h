@@ -144,6 +144,9 @@ VS_HIDDEN(skipRequested);
 extern u_char opcodeLengths[];
 VS_HIDDEN(opcodeLengths);
 
+extern int (*normalOpcodeTable[])(u_char*, short);
+VS_HIDDEN(normalOpcodeTable);
+
 extern u_char* textBoxShapes[];
 VS_HIDDEN(textBoxShapes);
 

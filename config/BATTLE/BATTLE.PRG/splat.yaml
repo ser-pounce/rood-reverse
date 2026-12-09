@@ -75,7 +75,7 @@ segments:
       - [0x808A8, .data, 38C1C]
       - [0x808D4, .data, 40564]
       - [0x8099C, .data, 44F14]
-      - [0x81334, data]
+      - [0x81334, .data, 4DEA8]
       - [0x81930, .data, 58578]
       - [0x82068, vsStringTable, statusStrings]
       - [0x823AC, databin]

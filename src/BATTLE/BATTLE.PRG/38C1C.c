@@ -88,9 +88,9 @@ int getBoneScreenPosition(int actorId, int bone, int* screenXyz, int point)
         offset.vx = 0;
     } else {
         if (point == 1) {
-            offset.vx = -(u_short)model->armatures[bone].unk0;
+            offset.vx = -(u_short)model->skeleton[bone].length;
         } else {
-            offset.vx = -model->armatures[bone].unk0 / 2;
+            offset.vx = -model->skeleton[bone].length / 2;
         }
     }
 
@@ -140,26 +140,26 @@ int findBoneIndex(int actorId, int id, int lookup)
     for (i = 0; i < nBones; ++i) {
         switch (lookup) {
         case 0:
-            if (model->armatures[i].unk6 == (id & 0xFF)) {
+            if (model->skeleton[i].unk6 == (id & 0xFF)) {
                 return i;
             }
             break;
 
         case 1:
-            matches = (model->armatures[i].unk7 >> 4) == ((id & 0xFF) + 1);
+            matches = (model->skeleton[i].unk7 >> 4) == ((id & 0xFF) + 1);
             if (matches) {
                 return i;
             }
             break;
 
         case 2:
-            if ((model->armatures[i].unk7 & 0xF) == ((id & 0xFF) + 1)) {
+            if ((model->skeleton[i].unk7 & 0xF) == ((id & 0xFF) + 1)) {
                 return i;
             }
             break;
 
         case 3:
-            if (model->armatures[i].unk8 == (id & 0xFF)) {
+            if (model->skeleton[i].unk8 == (id & 0xFF)) {
                 return i;
             }
             break;
@@ -182,16 +182,16 @@ int func_800A1648(int arg0, int arg1, int arg2)
     model = actor->unk68;
     switch (arg2) {
     case 0:
-        v = model->armatures[arg1].unk6;
+        v = model->skeleton[arg1].unk6;
         break;
     case 1:
-        v = model->armatures[arg1].unk7 >> 4;
+        v = model->skeleton[arg1].unk7 >> 4;
         if (v == 0) {
             return -3;
         }
         break;
     case 2:
-        v = model->armatures[arg1].unk7 & 0xF;
+        v = model->skeleton[arg1].unk7 & 0xF;
         if (v == 0) {
             return -3;
         }
@@ -236,7 +236,7 @@ int func_800A17BC(int arg0, int arg1, void* arg2, int* arg3)
         if (obj == NULL) {
             return 0;
         }
-        *arg3 = obj->unk0.unk68->armatures[arg1].unk0;
+        *arg3 = obj->unk0.unk68->skeleton[arg1].length;
     } else if (arg1 == 0xFF) {
         *arg3 = 0;
     } else if ((arg1 & 0xF0) == 0x40) {
@@ -244,9 +244,9 @@ int func_800A17BC(int arg0, int arg1, void* arg2, int* arg3)
         if (model == NULL) {
             return 0;
         }
-        *arg3 = ((D_800F4538_unk68*)model->offsets)->armatures[arg1 - 0x3F].unk0;
+        *arg3 = ((D_800F4538_unk68*)model->offsets)->skeleton[arg1 - 0x3F].length;
     } else {
-        *arg3 = actor->unk0.unk68->armatures[arg1].unk0;
+        *arg3 = actor->unk0.unk68->skeleton[arg1].length;
     }
     return 0;
 }
@@ -399,9 +399,9 @@ int func_800A1C10(int actorId, int bone, SVECTOR* result, int endpoint)
     }
 
     if (endpoint == 1) {
-        local.vx = -model->armatures[bone].unk0;
+        local.vx = -model->skeleton[bone].length;
     } else {
-        local.vx = -model->armatures[bone].unk0 / 2;
+        local.vx = -model->skeleton[bone].length / 2;
     }
 
     gte_SetRotMatrix(matrix);

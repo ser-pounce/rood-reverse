@@ -42,7 +42,7 @@ typedef struct {
 typedef struct {
     ModelBlobHeader header;
     D_800F4538_unk68 model;
-    Armature armatures[2];
+    Bone skeleton[2];
     VertexGroup groups[1];
     SVECTOR vertices[24];
     GouraudTri triangles[8];
@@ -52,7 +52,7 @@ typedef struct {
 typedef struct {
     ModelBlobHeader header;
     D_800F4538_unk68 model;
-    Armature armatures[2];
+    Bone skeleton[2];
     VertexGroup groups[1];
     SVECTOR vertices[8];
     GouraudQuad quads[6];
@@ -452,8 +452,8 @@ D_800E930C_t D_800E930C = { .header = { .counts = { .nBones = 2,
         .groupOffset = MODEL_OFFSET(D_800E930C_t, groups),
         .vertexOffset = MODEL_OFFSET(D_800E930C_t, vertices),
         .polyOffset = MODEL_OFFSET(D_800E930C_t, triangles) },
-    .armatures = { { .unk4 = 0x2F, .unk5 = 0xFF, .unk6 = 0x10, .unk7 = 0x01 },
-        { .unk0 = -137 } },
+    .skeleton = { { .parent = 0x2F, .unk5 = 0xFF, .unk6 = 0x10, .unk7 = 0x01 },
+        { .length = -137 } },
     .groups = { { .boneIndex = 1, .endVertex = 24 } },
     .vertices = { { -132, 88, -88 }, { -132, -88, -88 }, { -132, 88, 88 },
         { -132, -88, 88 }, { -88, 88, -132 }, { -88, -88, 132 }, { -88, -88, -132 },
@@ -552,8 +552,8 @@ D_800E9740_t D_800E9740 = { .header = { .counts = { .nBones = 2,
         .groupOffset = MODEL_OFFSET(D_800E9740_t, groups),
         .vertexOffset = MODEL_OFFSET(D_800E9740_t, vertices),
         .polyOffset = MODEL_OFFSET(D_800E9740_t, quads) },
-    .armatures = { { .unk4 = 0x2F, .unk5 = 0xFF, .unk6 = 0x10, .unk7 = 0x01 },
-        { .unk0 = -137 } },
+    .skeleton = { { .parent = 0x2F, .unk5 = 0xFF, .unk6 = 0x10, .unk7 = 0x01 },
+        { .length = -137 } },
     .groups = { { .boneIndex = 1, .endVertex = 8 } },
     .vertices = { { -132, 132, -132 }, { -132, -132, 132 }, { -132, -132, -132 },
         { -132, 132, 132 }, { 132, 132, -132 }, { 132, -132, 132 }, { 132, -132, -132 },
@@ -588,8 +588,8 @@ D_800E9740_t D_800E98B4 = { .header = { .counts = { .nBones = 2,
         .groupOffset = MODEL_OFFSET(D_800E9740_t, groups),
         .vertexOffset = MODEL_OFFSET(D_800E9740_t, vertices),
         .polyOffset = MODEL_OFFSET(D_800E9740_t, quads) },
-    .armatures = { { .unk4 = 0x2F, .unk5 = 0xFF, .unk6 = 0x10, .unk7 = 0x01 },
-        { .unk0 = -137 } },
+    .skeleton = { { .parent = 0x2F, .unk5 = 0xFF, .unk6 = 0x10, .unk7 = 0x01 },
+        { .length = -137 } },
     .groups = { { .boneIndex = 1, .endVertex = 8 } },
     .vertices = { { -132, 132, -132 }, { -132, -132, 132 }, { -132, -132, -132 },
         { -132, 132, 132 }, { 132, 132, -132 }, { 132, -132, 132 }, { 132, -132, -132 },
@@ -1901,13 +1901,13 @@ setupPalettes:
     actor->unk183C = D_800F4438.vx;
 
     for (i = 0; i < actor->unk0.nBones; ++i) {
-        Armature* armature = &actor->unk0.unk68->armatures[i];
+        Bone* bone = &actor->unk0.unk68->skeleton[i];
 
-        if (armature->unk8 >= 3 && armature->unk8 < 7) {
-            u_short* joint = actor->unk1880[armature->unk8 - 3];
+        if (bone->unk8 >= 3 && bone->unk8 < 7) {
+            u_short* joint = actor->unk1880[bone->unk8 - 3];
 
             joint[1] = 0;
-            joint[0] = armature->unkA;
+            joint[0] = bone->unkA;
         }
     }
 
@@ -4889,7 +4889,7 @@ void getBoneMatrix(int actorId, int bone, MATRIX* matrix, u_long* length)
     }
 
     *matrix = getEntityBones(actor)[bone];
-    *length = actor->unk68->armatures[bone].unk0;
+    *length = actor->unk68->skeleton[bone].length;
 }
 
 /**

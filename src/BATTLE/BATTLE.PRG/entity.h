@@ -60,8 +60,8 @@ typedef struct {
 } D_800F4538_unkC54;
 
 typedef struct {
-    int unk0;
-    u_char unk4;
+    int length;
+    u_char parent;
     u_char unk5;
     u_char unk6;
     u_char unk7;
@@ -72,7 +72,7 @@ typedef struct {
     u_char unkD;
     u_char unkE;
     u_char unkF;
-} Armature;
+} Bone;
 
 typedef struct {
     u_char unk0[48];
@@ -80,7 +80,7 @@ typedef struct {
     void* groupOffset;
     void* vertexOffset;
     void* polyOffset;
-    Armature armatures[0];
+    Bone skeleton[0];
 } D_800F4538_unk68;
 
 typedef struct {

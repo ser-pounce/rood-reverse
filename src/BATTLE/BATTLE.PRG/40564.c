@@ -2177,7 +2177,7 @@ void func_800AC440(D_800F4538_t* arg0, int arg1, int arg2)
 {
     int sp10;
     int i;
-    Armature* temp_s2 = &arg0->unk0.unk68->armatures[arg1];
+    Bone* temp_s2 = &arg0->unk0.unk68->skeleton[arg1];
 
     for (i = 0; i < 2; ++i) {
         if (arg2 == 0) {
@@ -2203,7 +2203,7 @@ void func_800AC500(D_800F4538_t* arg0)
     arg0->unk18D0[1] = 0;
 
     for (i = 0; i < arg0->unk0.nBones; ++i) {
-        arg0->unk0.unk68->armatures[i].unkC = 0;
+        arg0->unk0.unk68->skeleton[i].unkC = 0;
     }
 }
 

@@ -1027,7 +1027,7 @@ void func_800AEF94(MATRIX* camera)
 
         position = *(int*)&object->unk0.position.vx;
         scratch->offset.vz = object->unk0.position.vz;
-        height = object->unk0.unk68->armatures[1].unk0;
+        height = object->unk0.unk68->skeleton[1].length;
         *(int*)&scratch->offset = position;
         scratch->offset.vy += height / 2;
 

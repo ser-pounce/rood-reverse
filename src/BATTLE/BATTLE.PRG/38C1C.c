@@ -67,6 +67,15 @@ extern SVECTOR D_800F4B08;
  * @param point 0 for the start of the bone, 1 for its end, anything else for the middle.
  * @return 0, or -1 if there is no such actor.
  */
+static int D_800E90A8 = 0xFFFFFFFF;
+static u_char D_800E90AC[] = { 5, 5, 5, 10, 12, 12, 0, 0 };
+static u_char D_800E90B4[] = { 0x3F, 0x3F, 0x3F, 0x1E, 0x2A, 0x2A, 0, 6 };
+static int D_800E90BC = 0;
+static UNUSED int _ = 0;
+static u_char D_800E90C4[] = { 0xD, 0x24, 0x27, 0x29, 0xFF, 0xFF, 0xFF, 0xFF };
+static u_char D_800E90CC[] = { 0x20, 0x16, 0x14, 0x15 };
+static u_char D_800E90D0[] = { 0x29, 0x1A, 0x18, 0x19 };
+
 int getBoneScreenPosition(int actorId, int bone, int* screenXyz, int point)
 {
     SVECTOR offset;

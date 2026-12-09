@@ -124,3 +124,8 @@ VS_HIDDEN(func_800ACF54);
 
 void func_800AD62C(int actorId, int* pan, int* volume, UNUSED int arg3);
 VS_HIDDEN(func_800AD62C);
+
+typedef struct func_800AAE9C {
+    u_char unk0;
+    u_char unk1;
+} func_800AAE9C_t;

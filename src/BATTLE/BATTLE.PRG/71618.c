@@ -12,6 +12,9 @@
 #include <abs.h>
 #include <rand.h>
 
+int D_800F58E0;
+static UNUSED int D_800F58E4;
+
 int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 {
     int id;

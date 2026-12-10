@@ -4,7 +4,6 @@
 #include "6E4CC.h"
 #include "hitEntity.h"
 #include "src/SLUS_010.40/actions.h"
-#include "src/SLUS_010.40/cd.h"
 #include "tilePosition.h"
 
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
@@ -15,13 +14,6 @@ typedef struct {
     u_short unk0_5 : 5;
     u_short unk0_10 : 6;
 } D_800F5910_t;
-
-typedef struct {
-    int unk0;
-    vs_LoadFileContext loadContexts[8];
-    u_short slots[8];
-    u_short isClut[8];
-} D_800F5638_t;
 
 typedef struct {
     u_int unk0_0 : 4;
@@ -577,33 +569,62 @@ VS_HIDDEN(D_800F16EC);
 extern int D_800F16F4;
 VS_HIDDEN(D_800F16F4);
 
-extern int D_800F5630;
-extern D_800F5638_t D_800F5638;
-extern u_int D_800F5680;
-extern vs_CdQueueSlot* D_800F568C;
-extern u_long* D_800F56A0;
-extern ActionEffectRequest* D_800F5798;
-extern D_800F569C_t D_800F57A0;
-extern int D_800F5874;
-extern func_800E78F4_t* D_800F5878[];
+extern func_800E78F4_t* D_800F5878[16];
+VS_HIDDEN(D_800F5878);
+
 extern u_short (*D_800F58B8)[32];
+VS_HIDDEN(D_800F58B8);
+
 extern D_800F58BC_t* D_800F58BC;
+VS_HIDDEN(D_800F58BC);
+
 extern u_int* D_800F58C0;
+VS_HIDDEN(D_800F58C0);
+
 extern int D_800F58C4;
+VS_HIDDEN(D_800F58C4);
+
 extern D_800F58C8_t* D_800F58C8;
+VS_HIDDEN(D_800F58C8);
+
+extern u_char* D_800F58CC;
+VS_HIDDEN(D_800F58CC);
+
 extern u_short (*D_800F58D0)[32];
+VS_HIDDEN(D_800F58D0);
+
+extern int D_800F58D4;
+VS_HIDDEN(D_800F58D4);
+
 extern D_800F58C8_t* D_800F58D8;
+VS_HIDDEN(D_800F58D8);
+
 extern int D_800F58E0;
-extern vs_ActorStats* D_800F58E8;
-extern func_800DCAA0_t (*D_800F58EC)[16];
+VS_HIDDEN(D_800F58E0);
+
+// Avoids breaking .bss order
+#ifndef VS_74088_INCLUDE
 extern int D_800F58F0;
+VS_HIDDEN(D_800F58F0);
+
 extern int D_800F58F4;
+VS_HIDDEN(D_800F58F4);
+
 extern func_800DCAA0_t* D_800F58F8;
-extern D_800F19CC_t2* D_800F5900;
+VS_HIDDEN(D_800F58F8);
+
 extern u_char (*D_800F5904)[256];
+VS_HIDDEN(D_800F5904);
+#endif
+
 extern int D_800F590C;
+VS_HIDDEN(D_800F590C);
+
 extern D_800F5910_t* D_800F5910;
+VS_HIDDEN(D_800F5910);
+
+// Avoids breaking .bss order
+#ifndef VS_7EE98_INCLUDE
 extern D_800F5920_t* D_800F5920;
-extern u_int plgLoadState;
-extern vs_LoadFileContext plgLoadContext;
-extern int plgEntryPointCount;
+VS_HIDDEN(D_800F5920);
+#endif

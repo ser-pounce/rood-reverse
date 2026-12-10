@@ -12,8 +12,6 @@
 #include <abs.h>
 #include <rand.h>
 
-extern int D_800F58D4;
-
 void (*D_800F16BC[])(void) = {
     func_800E65DC,
     func_800E50C8,
@@ -44,6 +42,18 @@ D_800F16EC_t D_800F16EC[8] = {
 };
 
 int D_800F16F4 = 490;
+
+func_800E78F4_t* D_800F5878[16];
+u_short (*D_800F58B8)[32];
+D_800F58BC_t* D_800F58BC;
+u_int* D_800F58C0;
+int D_800F58C4;
+D_800F58C8_t* D_800F58C8;
+u_char* D_800F58CC;
+u_short (*D_800F58D0)[32];
+int D_800F58D4;
+D_800F58C8_t* D_800F58D8;
+static UNUSED int D_800F58DC;
 
 static inline int historyRepeats(func_800E78F4_t* state)
 {

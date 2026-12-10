@@ -25,9 +25,6 @@ static u_int func_800E4604(int x, int z, vs_TilePosition tile);
 static int func_800E5158(int id);
 
 extern volatile int D_80030FE4;
-extern u_short (*D_800F58B8)[32];
-extern int D_800F58D4;
-extern int D_800F590C;
 
 static void (*jtbl_800F1740[])(func_800E78F4_t*, int) = {
     func_800E4B2C,

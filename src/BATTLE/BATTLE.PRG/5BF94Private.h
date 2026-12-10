@@ -246,9 +246,6 @@ VS_HIDDEN(spellClassCounts);
 extern u_char* spellIds[];
 VS_HIDDEN(spellIds);
 
-extern effectExec effectRenderers[];
-VS_HIDDEN(effectRenderers);
-
 extern int D_800F5330[];
 VS_HIDDEN(D_800F5330);
 

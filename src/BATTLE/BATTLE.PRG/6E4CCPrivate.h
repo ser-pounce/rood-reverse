@@ -113,8 +113,14 @@ VS_HIDDEN(func_800E68A0);
 void func_800E4BD8(int);
 VS_HIDDEN(func_800E4BD8);
 
+// Avoids breaking .bss order
+#ifndef VS_6E4CC_INCLUDE
+extern void* pfileBuf;
+VS_HIDDEN(pfileBuf);
+
 extern int D_800F5684;
 VS_HIDDEN(D_800F5684);
 
-extern void* pfileBuf;
-VS_HIDDEN(pfileBuf);
+extern effectExec effectRenderers[8];
+VS_HIDDEN(effectRenderers);
+#endif

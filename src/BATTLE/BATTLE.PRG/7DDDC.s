@@ -9,6 +9,24 @@ dlabel D_80069C0C
     .byte 0x03, 0x02, 0x01, 0x01, 0x01, 0x02, 0x02, 0x03, 0xB4, 0x5A, 0x0F, 0x00
 enddlabel D_80069C0C
 
+.section .bss
+
+dlabel D_800F5908, local
+    .space 4
+enddlabel D_800F5908
+
+.hidden D_800F590C
+dlabel D_800F590C
+    .space 4
+enddlabel D_800F590C
+
+.hidden D_800F5910
+dlabel D_800F5910
+    .space 4
+enddlabel D_800F5910
+
+    .space 4
+
 .section .text
 
 glabel func_800E65DC

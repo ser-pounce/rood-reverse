@@ -15,8 +15,10 @@ static void func_800E6974(func_800DCAA0_t** list, int lo, int hi);
 static int func_800E71DC(int x, int z);
 
 extern u_char D_80069C0C[];
-extern u_char* D_800F58CC;
-extern u_int* D_800F5908;
+
+static u_int* D_800F5908;
+int D_800F590C;
+D_800F5910_t* D_800F5910;
 
 void func_800E65DC(void)
 {

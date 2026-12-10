@@ -1,6 +1,8 @@
 #include "common.h"
 #include "6E4CCPrivate.h"
+#define VS_74088_INCLUDE
 #include "6E4CCShared.h"
+#undef VS_74088_INCLUDE
 #include "146CPrivate.h"
 #include "4DEA8Private.h"
 #include "battleUnk.h"
@@ -14,6 +16,24 @@
 #include "tilePosition.h"
 #include <abs.h>
 #include <rand.h>
+
+static vs_ActorStats* D_800F58E8;
+static func_800DCAA0_t (*D_800F58EC)[16];
+
+int D_800F58F0;
+VS_HIDDEN(D_800F58F0);
+
+int D_800F58F4;
+VS_HIDDEN(D_800F58F4);
+
+func_800DCAA0_t* D_800F58F8;
+VS_HIDDEN(D_800F58F8);
+
+static UNUSED int D_800F58FC;
+static D_800F19CC_t2* D_800F5900;
+
+u_char (*D_800F5904)[256];
+VS_HIDDEN(D_800F5904);
 
 void func_800DC888(func_800DC888_t* arg0)
 {

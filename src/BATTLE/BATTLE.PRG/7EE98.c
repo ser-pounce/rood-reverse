@@ -1,6 +1,8 @@
 #include "common.h"
 #include "6E4CC.h"
+#define VS_7EE98_INCLUDE
 #include "6E4CCShared.h"
+#undef VS_7EE98_INCLUDE
 #include "4DEA8Private.h"
 #include "src/SLUS_010.40/32154.h"
 #include <abs.h>
@@ -8,9 +10,6 @@
 
 int func_800E7698(func_800E78F4_t*);
 void func_800E7960(func_800E78F4_t*);
-
-extern int D_800F5918;
-extern int D_800F591C;
 
 static short D_800F17DC[][2] = {
     { 8, 21 },
@@ -45,6 +44,12 @@ static short D_800F17DC[][2] = {
     { 0, 0 },
     { 0, -ONE },
 };
+
+static int D_800F5918;
+static int D_800F591C;
+
+D_800F5920_t* D_800F5920;
+VS_HIDDEN(D_800F5920);
 
 int func_800E7698(func_800E78F4_t* arg0)
 {

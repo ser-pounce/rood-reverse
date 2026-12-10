@@ -1,6 +1,8 @@
 #include "common.h"
+#define VS_6E4CC_INCLUDE
 #include "5BF94Private.h"
 #include "6E4CCPrivate.h"
+#undef VS_6E4CC_INCLUDE
 #include "6E4CCShared.h"
 #include "146CPrivate.h"
 #include "4DEA8.h"
@@ -19,6 +21,42 @@
 #include "src/SLUS_010.40/31724.h"
 #include "vs_inline_c.h"
 #include <inline_c.h>
+
+typedef struct {
+    int unk0;
+    vs_LoadFileContext loadContexts[8];
+    u_short slots[8];
+    u_short isClut[8];
+} D_800F5638_t;
+
+static int D_800F5630;
+static UNUSED int D_800F5634;
+static D_800F5638_t D_800F5638;
+
+void* pfileBuf;
+VS_HIDDEN(pfileBuf);
+
+static u_int D_800F5680;
+
+int D_800F5684;
+VS_HIDDEN(D_800F5684);
+
+vs_LoadFileContext vs_battle_pFileLoadContext;
+static vs_CdQueueSlot* D_800F568C;
+static u_int plgLoadState;
+static vs_LoadFileContext plgLoadContext;
+static D_800F569C_t* D_800F5698;
+D_800F569C_t* D_800F569C;
+static u_long* D_800F56A0;
+static int plgEntryPointCount;
+
+effectExec effectRenderers[8];
+VS_HIDDEN(effectRenderers);
+
+D_800F569C_t D_800F56C8;
+static UNUSED int D_800F579C;
+static D_800F569C_t D_800F57A0;
+static int D_800F5874;
 
 void func_800D6CCC(int* arg0)
 {
@@ -469,7 +507,7 @@ void func_800D7814(void)
     D_800F5684 = 0;
     D_800F57A0.curveBlock = NULL;
     D_800F57A0.unkD0 = &D_800F53C0;
-    D_800F5798 = &D_800F5230;
+    D_800F56C8.unkD0 = &D_800F5230;
     func_800D7890(0);
     func_800D8060(&D_800EC4BC);
 }
@@ -482,8 +520,6 @@ void func_800D7890(int arg0)
         D_800F569C = &D_800F56C8;
     }
 }
-
-extern D_800F569C_t* D_800F5698;
 
 void func_800D78B8(void) { D_800F5698 = D_800F569C; }
 

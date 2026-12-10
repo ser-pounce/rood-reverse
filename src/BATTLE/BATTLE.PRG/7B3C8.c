@@ -13,17 +13,9 @@
 
 #ifdef NON_MATCHING
 
-typedef int (*func_800E3D5C_t)(func_800E78F4_t*, int);
-
-void func_800D9538(void);
 void func_800DF8A4(func_800E78F4_t*);
 void func_800E1908(func_800E78F4_t*);
 void func_800E19FC(func_800E78F4_t*);
-int func_800E3EAC(
-    func_800E78F4_t* state, int clockwise, int counter, func_800E3D5C_t test);
-int func_800E3FF4(func_800E78F4_t* state, int direction, int side, func_800E3D5C_t test);
-int func_800E40F0(func_800E78F4_t* state, int direction, func_800E3D5C_t test);
-void func_800E65DC(void);
 static int func_800E3C54(func_800E78F4_t* state);
 static int func_800E3FB4(
     func_800E78F4_t* state, func_800E78F4_path_t* path, int boundX, int boundZ);
@@ -33,12 +25,20 @@ static u_int func_800E4604(int x, int z, vs_TilePosition tile);
 static int func_800E5158(int id);
 
 extern volatile int D_80030FE4;
-extern void (*D_800F16BC[])(void);
-extern void (*jtbl_800F1740[])(func_800E78F4_t*, int);
-extern u_char D_800F1758[];
 extern u_short (*D_800F58B8)[32];
 extern int D_800F58D4;
 extern int D_800F590C;
+
+static void (*jtbl_800F1740[])(func_800E78F4_t*, int) = {
+    func_800E4B2C,
+    func_800E4B70,
+    func_800E0A68,
+    func_800E1238,
+    func_800E153C,
+    func_800E1764,
+};
+
+static u_char D_800F1758[] = { 20, 70, 24, 1 };
 
 static void func_800E3BC8(func_800E78F4_t* state)
 {

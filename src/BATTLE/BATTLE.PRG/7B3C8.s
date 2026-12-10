@@ -3,6 +3,23 @@
 .set noat
 .set noreorder
 
+.section .data
+
+dlabel jtbl_800F1740, local
+    .word func_800E4B2C
+    .word func_800E4B70
+    .word func_800E0A68
+    .word func_800E1238
+    .word func_800E153C
+    .word func_800E1764
+enddlabel jtbl_800F1740
+
+dlabel D_800F1758, local
+    .byte 20, 70, 24, 1
+enddlabel D_800F1758
+
+.section .text
+
 glabel func_800E3BC8
     lw         $t0, 0x168($a0)
     li         $t8, 0x3FFFFF
@@ -37,9 +54,11 @@ glabel func_800E3C30
     lui        $v1, (0x800E3EAC >> 16)
     bgez       $zero, 0f
      or        $v1, (0x800E3EAC & 0xFFFF)
+alabel func_800E3C3C
     lui        $v1, (0x800E3FF4 >> 16)
     bgez       $zero, 0f
      or        $v1, (0x800E3FF4 & 0xFFFF)
+alabel func_800E3C48
     lui        $v1, (0x800E40F0 >> 16)
     bgez       $zero, 0f
      or        $v1, (0x800E40F0 & 0xFFFF)
@@ -371,6 +390,7 @@ glabel func_800E3FF4
     sll        $v0, $a0, 22
     bgez       $zero, .L800E3FB4
      sll       $v1, $a1, 27
+alabel func_800E40F0
     addu       $sp, -0x1C
     sw         $s0, 0x0($sp)
     sw         $s1, 0x4($sp)
@@ -1478,6 +1498,7 @@ alabel func_800E50A0
     lw         $t0, 0x0($t0)
     addu       $a1, $a2, $zero
     jr         $t0
+alabel func_800E50C8
      lui       $t1, %hi(D_800F58D4)
     addiu      $t1, %lo(D_800F58D4)
     lw         $a3, 0x0($t1)
@@ -1492,10 +1513,12 @@ alabel func_800E50A0
      li        $v1, 0x1
     jr         $ra
      sw        $a3, 0x0($t1)
+alabel func_800E5100
     lui        $a3, (0x1F800374 >> 16)
     sw         $sp, (0x1F800378 & 0xFFFF)($a3)
     jr         $ra
      or        $sp, $a3, (0x1F800374 & 0xFFFF)
+alabel func_800E5110
     lui        $a3, (0x1F800378 >> 16)
     lw         $sp, (0x1F800378 & 0xFFFF)($a3)
     jr         $ra

@@ -21,16 +21,19 @@ typedef struct {
     u_short unk0_15 : 1;
 } Route;
 
-extern u_char D_800F175C[];
+static u_char D_800F175C[] = { 2, 6, 4, 0 };
 
-extern struct {
-    int (*unk0[4])(func_800E78F4_t*, int, int, int (*)(func_800E78F4_t*, int));
-    int (*unk10[4])(func_800E78F4_t*, int, int, int (*)(func_800E78F4_t*, int));
-    int (*unk20[4])(func_800E78F4_t*, int, int (*)(func_800E78F4_t*, int));
-} D_800F1760;
+static struct {
+    int (*unk0[4])(func_800E78F4_t*, int, int, func_800E3D5C_t);
+    int (*unk10[4])(func_800E78F4_t*, int, int, func_800E3D5C_t);
+    int (*unk20[4])(func_800E78F4_t*, int, func_800E3D5C_t);
+} D_800F1760 = {
+    { func_800E3EAC, func_800E3C30, func_800E3EAC, func_800E3C30 },
+    { func_800E3FF4, func_800E3C3C, func_800E3FF4, func_800E3C3C },
+    { func_800E40F0, func_800E3C48, func_800E40F0, func_800E3C48 },
+};
 
 int func_800DFAF8(func_800E78F4_t* arg0, vs_TilePosition arg1, int arg2);
-void func_800E1238(func_800E78F4_t*, int);
 
 void func_800DF8A4(func_800E78F4_t* arg0)
 {

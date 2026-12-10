@@ -61,10 +61,34 @@ void func_800E5EC0(int, int, int);
 void func_800E72D0(void);
 void func_800E7660(func_800E78F4_t*);
 
-extern int (*D_800F1790[])(func_800E78F4_t*);
-extern u_short D_800F17B8[][2];
-extern u_short D_800F17C8[][2];
-extern u_char D_800F17D8[];
+static int (*D_800F1790[])(func_800E78F4_t*) = {
+    func_800DBA4C,
+    func_800DBA88,
+    func_800DBB98,
+    func_800DA5CC,
+    func_800DA6A4,
+    func_800DA738,
+    func_800DAA6C,
+    func_800DAAD8,
+    D_800DBC0C,
+    NULL,
+};
+
+static u_short D_800F17B8[][2] = {
+    { 360, 0 },
+    { 190, 0 },
+    { 85, 0 },
+    { 40, 0 },
+};
+
+static u_short D_800F17C8[][2] = {
+    { 0, 0 },
+    { 130, 0 },
+    { 258, 0 },
+    { 514, 0 },
+};
+
+static u_char D_800F17D8[] = { 0, 4, 8, 16 };
 
 int func_800E5568(func_800E5568_t* arg0)
 {

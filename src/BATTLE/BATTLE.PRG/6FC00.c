@@ -12,8 +12,38 @@
 #include <abs.h>
 #include <rand.h>
 
-extern int D_800F16F4;
 extern int D_800F58D4;
+
+void (*D_800F16BC[])(void) = {
+    func_800E65DC,
+    func_800E50C8,
+    func_800E5100,
+    func_800D8EF4,
+    func_800DAED0,
+    func_800DC0D0,
+    func_800E5110,
+    func_800D9538,
+    NULL,
+};
+
+signed char D_800F16E0[3][4] = {
+    { 1, 0, 7, 0 },
+    { 2, -1, 6, 0 },
+    { 3, 4, 5, 0 },
+};
+
+D_800F16EC_t D_800F16EC[8] = {
+    { 0, 0, -1, 0 },
+    { -1, 0, -1, 0 },
+    { -1, 0, 0, 0 },
+    { -1, 0, 1, 0 },
+    { 0, 0, 1, 0 },
+    { 1, 0, 1, 0 },
+    { 1, 0, 0, 0 },
+    { 1, 0, -1, 0 },
+};
+
+int D_800F16F4 = 490;
 
 static inline int historyRepeats(func_800E78F4_t* state)
 {

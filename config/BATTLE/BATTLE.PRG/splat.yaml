@@ -87,5 +87,11 @@ segments:
       - { start: 0x83758, type: vsStringFixedLengthTable, name: keyStrings, length: 24 }
       - [0x83A58, .data, 5BF94]
       - [0x83CBC, data]
+      - [0x88EBC, .data, 6FC00]
+      - [0x88EF8, .data, 766FC]
+      - [0x88F40, .data, 7B3C8]
+      - [0x88F5C, .data, 770A4]
+      - [0x88F90, .data, 7CD68]
+      - [0x88FDC, .data, 7EE98]
       - [0x89058, bss]
   - [0x8D124]

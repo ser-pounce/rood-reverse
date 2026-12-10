@@ -3,6 +3,31 @@
 .set noat
 .set noreorder
 
+.section .data
+
+dlabel jtbl_800F16F8, local
+    .word func_800DF44C
+    .word func_800DF440
+    .word func_800DF434
+    .word .L800DF4C8
+    .word .L800DF720
+    .word .L800DEF80
+    .word .L800DEF30
+    .word .L800DEF7C
+    .word .L800DF574
+    .word .L800DF598
+    .word .L800DF5A0
+    .word func_800DF458
+    .word .L800DF478
+    .word .L800DF4EC
+    .word .L800DF5F0
+    .word .L800DF7F4
+    .word .L800DF5CC
+    .word .L800DF714
+enddlabel jtbl_800F16F8
+
+.section .text
+
 glabel func_800DEEFC
     sll        $a3, $a1, 2
     lui        $a2, (0x1F8003C8 >> 16)
@@ -16,6 +41,7 @@ glabel func_800DEEFC
     sb         $v0, 0x8($a1)
     jr         $a2
      sb        $a3, 0xA($a1)
+  .L800DEF30:
     addu       $t9, $ra, $zero
     addu       $t8, $a0, $zero
     addu       $t7, $a1, $zero
@@ -35,7 +61,9 @@ glabel func_800DEEFC
     addu       $a1, $t7, $zero
     bgez       $zero, 0f
      addu      $a2, $v0, $zero
+  .L800DEF7C:
     bgez       $zero, 0f
+  .L800DEF80:
      lh        $a2, 0x188($a0)
     bgez       $zero, 0f
      sll       $a2, 9
@@ -376,6 +404,7 @@ glabel func_800DEEFC
     sll        $a1, $a3, 8
     bgez       $zero, func_800E4C1C
      srl       $a1, 24
+  .L800DF478:
     lw         $a3, 0x170($a0)
     li         $a2, 0x16
     addu       $t9, $ra, $zero
@@ -396,6 +425,7 @@ glabel func_800DEEFC
     or         $v0, $t6
     jr         $ra
      sw        $v0, 0xC($t7)
+  .L800DF4C8:
     lhu        $a3, 0xBA($a0)
     lhu        $a0, 0x188($a0)
     sll        $a3, 16
@@ -406,6 +436,7 @@ glabel func_800DEEFC
     jr         $ra
      sw        $a3, 0xC($a1)
   19:
+  .L800DF4EC:
     li         $a2, 0x17
     sb         $a2, 0x9($a1)
     addu       $t5, $ra, $zero
@@ -440,6 +471,7 @@ glabel func_800DEEFC
     sll        $a1, $a2, 8
     bgez       $zero, func_800E4C1C
      srl       $a1, 24
+  .L800DF574:
     lw         $t7, 0x17C($a0)
     lw         $t8, 0x184($a0)
     lw         $t9, 0x180($a0)
@@ -449,8 +481,10 @@ glabel func_800DEEFC
     sw         $t8, 0x14($a1)
     jr         $ra
      sw        $t9, 0x10($a1)
+  .L800DF598:
     bgez       $zero, 20f
      li        $a2, 0x10
+  .L800DF5A0:
     li         $a2, 0x11
   20:
     lw         $t7, 0x17C($a0)
@@ -463,6 +497,7 @@ glabel func_800DEEFC
     sw         $t8, 0xC($a1)
     jr         $ra
      sh        $t9, 0x10($a1)
+  .L800DF5CC:
     lhu        $a3, 0x188($a0)
     li         $a2, 0x6
     lhu        $t9, 0x13A($a0)
@@ -472,6 +507,7 @@ glabel func_800DEEFC
     sb         $a2, 0x9($a1)
     jr         $ra
      sw        $a3, 0xC($a1)
+  .L800DF5F0:
     addu       $t5, $ra, $zero
     addu       $t7, $a0, $zero
     addu       $t8, $a1, $zero
@@ -551,9 +587,11 @@ glabel func_800DEEFC
   26:
     jr         $ra
      nop
+  .L800DF714:
     li         $a2, 0x8
     jr         $ra
      sb        $a2, 0x9($a1)
+  .L800DF720:
     lw         $t9, 0x58($a0)
     lhu        $a3, 0x18A($a0)
     lh         $v0, 0x26($t9)
@@ -612,6 +650,7 @@ glabel func_800DEEFC
     or         $a0, $t4
     jr         $ra
      sw        $a0, 0xC($a1)
+  .L800DF7F4:
     lw         $t0, 0x22C($a0)
     la         $v1, D_800F4538
     lw         $t1, 0x4($t0)

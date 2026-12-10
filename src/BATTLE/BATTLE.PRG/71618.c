@@ -12,8 +12,6 @@
 #include <abs.h>
 #include <rand.h>
 
-extern int D_800F16F4;
-
 int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 {
     int id;

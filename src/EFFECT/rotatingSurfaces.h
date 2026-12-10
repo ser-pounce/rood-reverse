@@ -69,7 +69,7 @@ int VS_ROTATING_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     int speed;
     int oldAngle;
     MATRIX* actorMatrix;
-    vs_PFileTexture* texture;
+    vs_PFileTextureRect* texture;
 
     switch (arg1) {
     case 1:
@@ -234,7 +234,7 @@ int VS_ROTATING_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         func_800D6D24(&state->texture);
-        texture = &D_800F569C->textures[state->texture.textureInfo->dataIndex];
+        texture = &D_800F569C->textureRects[state->texture.textureFrame->firstRect];
 
         for (sample = 0; sample < VS_ROTATING_SURFACE_TEXTURE_COLUMNS + 1; ++sample) {
             u[sample] =

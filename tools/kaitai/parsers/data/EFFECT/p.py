@@ -12,7 +12,7 @@ if getattr(kaitaistruct, 'API_VERSION', (0, 9)) < (0, 11):
 class P(KaitaiStruct):
 
     class BlockType(IntEnum):
-        type0 = 0
+        end = 0
         textures = 1
         type2 = 2
         type3 = 3
@@ -118,11 +118,6 @@ class P(KaitaiStruct):
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
                     self.body = P.Textures(_io__raw_body, self, self._root)
-                elif _on == P.BlockType.type0:
-                    pass
-                    self._raw_body = self._io.read_bytes(self.size - 4)
-                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
-                    self.body = P.RawBody(_io__raw_body, self, self._root)
                 elif _on == P.BlockType.type10:
                     pass
                     self._raw_body = self._io.read_bytes(self.size - 4)
@@ -183,9 +178,6 @@ class P(KaitaiStruct):
                     pass
                     self.body._fetch_instances()
                 elif _on == P.BlockType.textures:
-                    pass
-                    self.body._fetch_instances()
-                elif _on == P.BlockType.type0:
                     pass
                     self.body._fetch_instances()
                 elif _on == P.BlockType.type10:
@@ -371,9 +363,64 @@ class P(KaitaiStruct):
             return getattr(self, '_m_section', None)
 
 
-    class TextureData(KaitaiStruct):
+    class TextureAnimation(KaitaiStruct):
+        def __init__(self, start, end, _io, _parent=None, _root=None):
+            super(P.TextureAnimation, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self.start = start
+            self.end = end
+            self._read()
+
+        def _read(self):
+            pass
+
+
+        def _fetch_instances(self):
+            pass
+            _ = self.frames
+            if hasattr(self, '_m_frames'):
+                pass
+                for i in range(len(self._m_frames)):
+                    pass
+                    self._m_frames[i]._fetch_instances()
+
+
+
+        @property
+        def frames(self):
+            if hasattr(self, '_m_frames'):
+                return self._m_frames
+
+            _pos = self._io.pos()
+            self._io.seek(self.start)
+            self._m_frames = []
+            for i in range((self.end - self.start) // 4):
+                self._m_frames.append(P.TextureFrame(self._io, self, self._root))
+
+            self._io.seek(_pos)
+            return getattr(self, '_m_frames', None)
+
+
+    class TextureFrame(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
-            super(P.TextureData, self).__init__(_io)
+            super(P.TextureFrame, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.num_rects = self._io.read_u2le()
+            self.first_rect = self._io.read_u2le()
+
+
+        def _fetch_instances(self):
+            pass
+
+
+    class TextureRect(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.TextureRect, self).__init__(_io)
             self._parent = _parent
             self._root = _root
             self._read()
@@ -406,22 +453,6 @@ class P(KaitaiStruct):
             pass
 
 
-    class TextureTable(KaitaiStruct):
-        def __init__(self, _io, _parent=None, _root=None):
-            super(P.TextureTable, self).__init__(_io)
-            self._parent = _parent
-            self._root = _root
-            self._read()
-
-        def _read(self):
-            self.unk0 = self._io.read_u2le()
-            self.data_index = self._io.read_u2le()
-
-
-        def _fetch_instances(self):
-            pass
-
-
     class Textures(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(P.Textures, self).__init__(_io)
@@ -430,43 +461,62 @@ class P(KaitaiStruct):
             self._read()
 
         def _read(self):
-            self.num_table_offsets = self._io.read_u2le()
+            self.num_animations = self._io.read_u2le()
             self.data_offset = self._io.read_u2le()
-            self.table_offsets = []
-            for i in range(self.num_table_offsets):
-                self.table_offsets.append(self._io.read_u4le())
+            self.animation_offsets = []
+            for i in range(self.num_animations):
+                self.animation_offsets.append(self._io.read_u4le())
 
 
 
         def _fetch_instances(self):
             pass
-            for i in range(len(self.table_offsets)):
+            for i in range(len(self.animation_offsets)):
                 pass
 
-            _ = self.data
-            if hasattr(self, '_m_data'):
+            _ = self.animations
+            if hasattr(self, '_m_animations'):
                 pass
-                for i in range(len(self._m_data)):
+                for i in range(len(self._m_animations)):
                     pass
-                    self._m_data[i]._fetch_instances()
+                    self._m_animations[i]._fetch_instances()
+
+
+            _ = self.rects
+            if hasattr(self, '_m_rects'):
+                pass
+                for i in range(len(self._m_rects)):
+                    pass
+                    self._m_rects[i]._fetch_instances()
 
 
 
         @property
-        def data(self):
-            if hasattr(self, '_m_data'):
-                return self._m_data
+        def animations(self):
+            if hasattr(self, '_m_animations'):
+                return self._m_animations
+
+            self._m_animations = []
+            for i in range(self.num_animations):
+                self._m_animations.append(P.TextureAnimation(self.animation_offsets[i], (self.animation_offsets[i + 1] if i + 1 < self.num_animations else self.data_offset), self._io, self, self._root))
+
+            return getattr(self, '_m_animations', None)
+
+        @property
+        def rects(self):
+            if hasattr(self, '_m_rects'):
+                return self._m_rects
 
             _pos = self._io.pos()
             self._io.seek(self.data_offset)
-            self._m_data = []
+            self._m_rects = []
             i = 0
             while not self._io.is_eof():
-                self._m_data.append(P.TextureData(self._io, self, self._root))
+                self._m_rects.append(P.TextureRect(self._io, self, self._root))
                 i += 1
 
             self._io.seek(_pos)
-            return getattr(self, '_m_data', None)
+            return getattr(self, '_m_rects', None)
 
 
     class Type11Body(KaitaiStruct):

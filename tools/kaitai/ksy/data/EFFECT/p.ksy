@@ -14,7 +14,7 @@ seq:
 
 enums:
   block_type:
-    0: type0
+    0: end
     1: textures
     2: type2
     3: type3
@@ -41,7 +41,6 @@ types:
         type:
           switch-on: type
           cases:
-            'block_type::type0': raw_body
             'block_type::textures': textures
             'block_type::type2': type2_body
             'block_type::type3': type3_body
@@ -62,28 +61,47 @@ types:
 
   textures:
     seq:
-      - id: num_table_offsets
+      - id: num_animations
         type: u2
       - id: data_offset
         type: u2
-      - id: table_offsets
+      - id: animation_offsets
         type: u4
         repeat: expr
-        repeat-expr: num_table_offsets
+        repeat-expr: num_animations.as<u2>
     instances:
-      data:
+      animations:
+        type: >-
+          texture_animation(animation_offsets[_index],
+          _index + 1 < num_animations ? animation_offsets[_index + 1] : data_offset)
+        repeat: expr
+        repeat-expr: num_animations.as<u2>
+      rects:
         pos: data_offset
-        type: texture_data
+        type: texture_rect
         repeat: eos
-        
-  texture_table:
+
+  texture_animation:
+    params:
+      - id: start
+        type: u4
+      - id: end
+        type: u4
+    instances:
+      frames:
+        pos: start
+        type: texture_frame
+        repeat: expr
+        repeat-expr: (end - start) / 4
+
+  texture_frame:
     seq:
-      - id: unk0
+      - id: num_rects
         type: u2
-      - id: data_index
+      - id: first_rect
         type: u2
         
-  texture_data:
+  texture_rect:
     seq:
       - id: clut_x
         type: b6

@@ -91,8 +91,8 @@ void func_800D6D24(func_800D6CF_t* arg0)
 
         switch (w & 0xF0000000) {
         case 0:
-            arg0->textureInfo =
-                D_800F569C->textureInfoTable[arg0->textureIndex] + (w & 0xFFFF);
+            arg0->textureFrame =
+                D_800F569C->textureAnimations[arg0->textureIndex] + (w & 0xFFFF);
             *(short*)&arg0->unk6 = (w >> 16) & 0x3FFF;
             arg0->unkE += 4;
             return;
@@ -135,8 +135,8 @@ void func_800D6E44(func_800D2904_t* node)
         int color;
         int i;
         int c;
-        PFileTextureInfo* info;
-        vs_PFileTexture* texture;
+        PFileTextureFrame* info;
+        vs_PFileTextureRect* texture;
         DR_MODE* prim;
 
         if (node->unk3C.unk6 != 0) {
@@ -149,8 +149,8 @@ void func_800D6E44(func_800D2904_t* node)
 
                 switch (c & 0xF0000000) {
                 case 0:
-                    node->unk3C.textureInfo =
-                        D_800F569C->textureInfoTable[node->unk3C.textureIndex]
+                    node->unk3C.textureFrame =
+                        D_800F569C->textureAnimations[node->unk3C.textureIndex]
                         + (c & 0xFFFF);
                     *(short*)&node->unk3C.unk6 = (c >> 16) & 0x3FFF;
                     node->unk3C.unkE += 4;
@@ -351,8 +351,8 @@ void func_800D6E44(func_800D2904_t* node)
             : "r"(projection), "r"(sz)
             : "$2", "$3");
 
-        info = node->unk3C.textureInfo;
-        texture = &D_800F569C->textures[info->dataIndex];
+        info = node->unk3C.textureFrame;
+        texture = &D_800F569C->textureRects[info->firstRect];
 
         __asm__ volatile("mflo %0" : "=r"(xy));
 
@@ -421,7 +421,7 @@ void func_800D6E44(func_800D2904_t* node)
             color |= 0x800000;
         }
 
-        for (c = 0; c < info->unk0; ++c) {
+        for (c = 0; c < info->rectCount; ++c) {
             u_long* poly = vs_scratch.nextPrim;
             int wh;
 
@@ -565,11 +565,11 @@ void parsePfileBlock1(PFileBlock1* block)
 {
     int i;
 
-    D_800F569C->block1TableCount = block->tableCount;
-    D_800F569C->textures = (void*)block + block->dataOffset;
+    D_800F569C->textureAnimationCount = block->animationCount;
+    D_800F569C->textureRects = (void*)block + block->dataOffset;
 
-    for (i = 0; i < D_800F569C->block1TableCount; ++i) {
-        D_800F569C->textureInfoTable[i] = (void*)block + block->tableOffsets[i];
+    for (i = 0; i < D_800F569C->textureAnimationCount; ++i) {
+        D_800F569C->textureAnimations[i] = (void*)block + block->animationOffsets[i];
     }
 }
 

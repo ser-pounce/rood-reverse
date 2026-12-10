@@ -30,7 +30,7 @@ void VS_PARTICLE_RENDER_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
     DVECTOR* screenStart;
     int particle;
     int segment;
-    vs_PFileTexture* texture;
+    vs_PFileTextureRect* texture;
     int width =
         func_800CFE1C(effect->unk30, vs_battle_sampleCurve(effect->unk17, state->unkC));
 
@@ -73,7 +73,7 @@ void VS_PARTICLE_RENDER_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
     }
 
     func_800D6D24(&state->unk10);
-    texture = &D_800F569C->textures[state->unk10.textureInfo->dataIndex];
+    texture = &D_800F569C->textureRects[state->unk10.textureFrame->firstRect];
 
     for (particle = 0; particle < state->unk2; ++particle) {
         int topV;

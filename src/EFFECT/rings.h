@@ -47,7 +47,7 @@ int VS_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     int column;
     int drawRow;
     int drawColumn;
-    vs_PFileTexture* texture;
+    vs_PFileTextureRect* texture;
 
     switch (arg1) {
     case 1:
@@ -201,7 +201,7 @@ int VS_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         func_800D6D24(&state->texture);
-        texture = &D_800F569C->textures[state->texture.textureInfo->dataIndex];
+        texture = &D_800F569C->textureRects[state->texture.textureFrame->firstRect];
 
 #ifdef VS_RING_TRANSPOSED
         for (column = 0; column < 9; ++column) {

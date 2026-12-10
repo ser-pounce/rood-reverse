@@ -504,7 +504,7 @@ static void VS_TRAIL_RENDER_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
     DVECTOR* points;
     int i;
     int j;
-    vs_PFileTexture* texture;
+    vs_PFileTextureRect* texture;
 
     vs_battle_lerpSvector(arg0->unk34[4],
         vs_battle_sampleCurve(arg0->unkE, arg3->curveSampleDistance), &arg1->unk108);
@@ -542,7 +542,7 @@ static void VS_TRAIL_RENDER_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
 
     func_800D6D24(&arg3->unkC);
 
-    texture = &D_800F569C->textures[arg3->unkC.textureInfo->dataIndex];
+    texture = &D_800F569C->textureRects[arg3->unkC.textureFrame->firstRect];
 
     for (i = 0; i < arg3->trailcount; ++i) {
         VS_TRAIL_T* trail = &arg3->trails[i];

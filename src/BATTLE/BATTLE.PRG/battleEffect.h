@@ -82,9 +82,9 @@ typedef struct {
 } PFileCurveBlock;
 
 typedef struct {
-    u_short unk0;
-    u_short dataIndex;
-} PFileTextureInfo;
+    u_short rectCount;
+    u_short firstRect;
+} PFileTextureFrame;
 
 typedef struct {
     int unk0;
@@ -100,7 +100,7 @@ typedef struct {
     u_char textureIndex;
     u_char unk17;
     u_char* unk18;
-    PFileTextureInfo* textureInfo;
+    PFileTextureFrame* textureFrame;
 } func_800D6CF_t;
 
 typedef struct {
@@ -218,7 +218,7 @@ typedef struct {
     short y2;
     short x3;
     short y3;
-} vs_PFileTexture;
+} vs_PFileTextureRect;
 
 typedef struct {
     int unk0;
@@ -227,9 +227,9 @@ typedef struct {
     u_char* curves[32];
     PFileCurveBlock* curveBlock;
     char* block8Data;
-    int block1TableCount;
-    PFileTextureInfo* textureInfoTable[4];
-    vs_PFileTexture* textures;
+    int textureAnimationCount;
+    PFileTextureFrame* textureAnimations[4];
+    vs_PFileTextureRect* textureRects;
     int block2Count;
     u_short* block2Data;
     PFileBlock9* block9Data;

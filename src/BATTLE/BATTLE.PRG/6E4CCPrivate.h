@@ -30,9 +30,9 @@ typedef struct {
 } func_800DC888_t;
 
 typedef struct {
-    short tableCount;
+    short animationCount;
     u_short dataOffset;
-    int tableOffsets[0];
+    int animationOffsets[0];
 } PFileBlock1;
 
 typedef struct {

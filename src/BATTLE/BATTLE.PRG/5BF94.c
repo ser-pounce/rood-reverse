@@ -202,13 +202,13 @@ typedef struct {
 } func_800D6310_t;
 
 typedef struct {
-    u_int unk0_0 : 9;
-    u_int unk0_9 : 9;
-    u_int effectRenderer : 3;
-    u_int unk0_21 : 6;
-    u_int unk0_27 : 5;
-    u_short unk4;
-} func_800D5D74_t;
+    u_int frame : 9;
+    u_int lifetime : 9;
+    u_int renderer : 3;
+    u_int definition : 6;
+    u_int unk27 : 5;
+    u_short param;
+} PFileRenderEvent;
 
 typedef struct {
     u_short unk0_0 : 9;
@@ -311,7 +311,7 @@ int func_800D5780(func_800D5780_t*);
 int updateParticleTrack(EffectInstance*, func_800D5780_t*);
 int updateSfxTrack(EffectInstance*, func_800D5780_t*);
 int updateImpactTrack(EffectInstance*, ImpactTrackState*, int);
-int func_800D5D74(EffectInstance*, func_800D5780_t*);
+int updateRenderTrack(EffectInstance*, func_800D5780_t*);
 int func_800D5E00(EffectInstance*, func_800D5780_t*);
 int func_800D5F8C(EffectInstance*, func_800D5780_t*);
 int func_800D6048(EffectInstance*, func_800D5780_t*, int);
@@ -7987,14 +7987,14 @@ int updateImpactTrack(EffectInstance* instance, ImpactTrackState* track, int ent
     return result;
 }
 
-int func_800D5D74(EffectInstance* arg0, func_800D5780_t* arg1)
+int updateRenderTrack(EffectInstance* instance, func_800D5780_t* track)
 {
-    func_800D5D74_t* temp_a3 = (func_800D5D74_t*)(arg1->unk6 * 8 + (u_int)arg1->unk0);
+    PFileRenderEvent* event = (PFileRenderEvent*)(track->unk6 * 8 + (u_int)track->unk0);
 
-    if (temp_a3->unk0_0 == arg0->unkD1C.unk30->unk2) {
-        func_800CF694(arg0, effectRenderers[temp_a3->effectRenderer],
-            (temp_a3->unk0_9 + temp_a3->unk0_21 * 256) | (temp_a3->unk4 << 0x10));
-        return func_800D5780(arg1);
+    if (event->frame == instance->unkD1C.unk30->unk2) {
+        func_800CF694(instance, effectRenderers[event->renderer],
+            (event->lifetime + event->definition * 256) | (event->param << 0x10));
+        return func_800D5780(track);
     }
     return 1;
 }
@@ -8384,7 +8384,7 @@ void func_800D6AEC(EffectInstance* arg0, int arg1)
                 temp = updateImpactTrack(arg0, (ImpactTrackState*)temp_a1, arg1);
                 break;
             case 4:
-                temp = func_800D5D74(arg0, temp_a1);
+                temp = updateRenderTrack(arg0, temp_a1);
                 break;
             case 5:
                 temp = func_800D5E00(arg0, temp_a1);

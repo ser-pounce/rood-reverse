@@ -52,7 +52,6 @@ int func_800A6798(D_800F4538_t*, SVECTOR*, SVECTOR*);
 int func_800A69B4(D_800F4538_t*);
 int func_800A6AA0(D_800F4538_t*, int, UNUSED int);
 int func_800A8B34(SVECTOR*, int);
-void func_800E4BE0(int);
 int func_800E75EC(void);
 
 extern int D_800F49E8;

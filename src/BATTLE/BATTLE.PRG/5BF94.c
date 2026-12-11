@@ -11,7 +11,6 @@
 #include "57B1C.h"
 #include "58578Private.h"
 #include "6E4CCPrivate.h"
-#include "6E4CCShared.h"
 #include "battleEffect.h"
 #include "battleUnk.h"
 #include "cameraPrivate.h"

@@ -1,6 +1,5 @@
 #include "common.h"
 #include "6E4CCPrivate.h"
-#include "6E4CCShared.h"
 #include "146C.h"
 #include "actor.h"
 #include "entity.h"

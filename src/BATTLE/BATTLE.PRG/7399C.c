@@ -1,6 +1,6 @@
 #include "common.h"
 #include "6E4CCPrivate.h"
-#include "6E4CCShared.h"
+#include "74088Private.h"
 #include "146CPrivate.h"
 #include "src/SLUS_010.40/memory.h"
 #include <rand.h>

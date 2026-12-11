@@ -3,7 +3,6 @@
 #include "5BF94Private.h"
 #include "6E4CCPrivate.h"
 #undef VS_6E4CC_INCLUDE
-#include "6E4CCShared.h"
 #include "146CPrivate.h"
 #include "4DEA8.h"
 #include "battleUnk.h"

@@ -1,6 +1,5 @@
 #include "common.h"
 #include "6E4CCPrivate.h"
-#include "6E4CCShared.h"
 #include "entity.h"
 #include <abs.h>
 

@@ -1,8 +1,8 @@
 #include "common.h"
-#include "6E4CC.h"
 #define VS_7EE98_INCLUDE
-#include "6E4CCShared.h"
+#include "7EE98Private.h"
 #undef VS_7EE98_INCLUDE
+#include "6E4CCPrivate.h"
 #include "4DEA8Private.h"
 #include "src/SLUS_010.40/32154.h"
 #include <abs.h>

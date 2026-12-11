@@ -17,10 +17,10 @@ enums:
     0: end
     1: texture_animations
     2: texture_scripts
-    3: effect_scripts
+    3: effect_timelines
     4: curves
     5: effect_definitions
-    8: type8
+    8: effect_scripts
     9: type9
     10: type10
     11: type11
@@ -43,10 +43,10 @@ types:
           cases:
             'block_type::texture_animations': texture_animations
             'block_type::texture_scripts': texture_scripts
-            'block_type::effect_scripts': effect_scripts
+            'block_type::effect_timelines': effect_timelines
             'block_type::curves': curves
             'block_type::effect_definitions': effect_definitions
-            'block_type::type8': raw_body
+            'block_type::effect_scripts': effect_scripts
             'block_type::type9': raw_body
             'block_type::type10': raw_body
             'block_type::type11': type11_body
@@ -217,21 +217,21 @@ types:
   no_operand:
     seq: []
 
-  effect_scripts:
+  effect_timelines:
     seq:
-      - id: num_scripts
+      - id: num_timelines
         type: u4
-      - id: script_offsets
+      - id: timeline_offsets
         type: u2
         repeat: expr
-        repeat-expr: num_scripts.as<u4>
+        repeat-expr: num_timelines.as<u4>
     instances:
-      scripts:
-        type: effect_script(script_offsets[_index])
+      timelines:
+        type: effect_timeline(timeline_offsets[_index])
         repeat: expr
-        repeat-expr: num_scripts.as<u4>
+        repeat-expr: num_timelines.as<u4>
 
-  effect_script:
+  effect_timeline:
     params:
       - id: start
         type: u4
@@ -328,7 +328,7 @@ types:
 
   impact_event:
     seq:
-      - id: scripts
+      - id: timelines
         type: u1
         repeat: expr
         repeat-expr: 7
@@ -504,6 +504,142 @@ types:
         type: u1
         repeat: expr
         repeat-expr: num_samples
+
+  effect_scripts:
+    seq:
+      - id: ops
+        type: op
+        repeat: until
+        repeat-until: _.opcode == op::opcode::end and _io.size - _io.pos < 4
+      - id: reserved
+        size-eos: true
+        doc: align4. Never executed, and often junk.
+
+  op:
+    seq:
+      - id: opcode
+        type: u1
+        enum: opcode
+      - id: operands
+        type:
+          switch-on: opcode
+          cases:
+            'opcode::yield_jump': jump_target
+            'opcode::jump': jump_target
+            'opcode::spawn_child': jump_target
+            'opcode::set_unused_global': unused_global_operand
+            'opcode::start_renderer': start_renderer
+            'opcode::jump_if_no_renderers': jump_target
+            'opcode::load_timeline_and_restart': timeline_operand
+            'opcode::jump_if_mode_zero': jump_target
+            'opcode::set_var': set_var
+            'opcode::jump_if_var_equals': jump_if_var_equals
+            'opcode::jump_if_particle_count_equals': jump_if_particle_count_equals
+            'opcode::spawn_particles': var_operand
+            'opcode::load_timeline_from_var': var_operand
+            'opcode::update_tracks': update_tracks
+            'opcode::jump_if_tracks_done': jump_target
+            'opcode::set_definition_colors': set_definition_colors
+    enums:
+      opcode:
+        0x00: yield_jump
+        0x01: jump
+        0x02: spawn_child
+        0x03: end
+        0x04: set_unused_global
+        0x05: start_renderer
+        0x06: jump_if_no_renderers
+        0x07: load_timeline_and_restart
+        0x08: jump_if_mode_zero
+        0x0b: update_renderers
+        0x0c: update_slots
+        0x0d: set_slot_y
+        0x0e: init_slots
+        0x0f: set_var3_from_mode
+        0x10: set_var
+        0x11: jump_if_var_equals
+        0x16: jump_if_particle_count_equals
+        0x20: spawn_particles
+        0x21: update_particles
+        0x22: set_physics
+        0x23: signal_source_actor
+        0x24: reset_mode
+        0x28: nop
+        0x29: load_timeline_from_var
+        0x2a: update_tracks
+        0x2b: jump_if_tracks_done
+        0x2c: free_tracks
+        0x2d: set_definition_colors
+        0x2e: set_preset_colors_2
+        0x2f: signal_parent_done
+        0x30: set_preset_colors_5
+
+  jump_target:
+    seq:
+      - id: target
+        type: u2
+
+  unused_global_operand:
+    seq:
+      - id: value
+        type: u1
+        valid: 0
+
+  timeline_operand:
+    seq:
+      - id: timeline
+        type: u1
+
+  var_operand:
+    seq:
+      - id: var
+        type: u1
+
+  start_renderer:
+    seq:
+      - id: renderer
+        type: u1
+      - id: param
+        type: u4
+
+  set_var:
+    seq:
+      - id: var
+        type: u1
+      - id: value
+        type: u2
+
+  jump_if_var_equals:
+    seq:
+      - id: var
+        type: u1
+      - id: value
+        type: u2
+      - id: target
+        type: u2
+
+  jump_if_particle_count_equals:
+    seq:
+      - id: count
+        type: u1
+      - id: target
+        type: u2
+
+  update_tracks:
+    seq:
+      - id: child_entry
+        type: u2
+
+  set_definition_colors:
+    seq:
+      - id: definition
+        type: b6
+      - id: r_curve
+        type: b6
+      - id: g_curve
+        type: b6
+      - id: b_curve
+        type: b6
 
   effect_definitions:
     seq:

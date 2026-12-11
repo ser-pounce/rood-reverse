@@ -15,10 +15,10 @@ class P(KaitaiStruct):
         end = 0
         texture_animations = 1
         texture_scripts = 2
-        effect_scripts = 3
+        effect_timelines = 3
         curves = 4
         effect_definitions = 5
-        type8 = 8
+        effect_scripts = 8
         type9 = 9
         type10 = 10
         type11 = 11
@@ -113,6 +113,11 @@ class P(KaitaiStruct):
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
                     self.body = P.EffectScripts(_io__raw_body, self, self._root)
+                elif _on == P.BlockType.effect_timelines:
+                    pass
+                    self._raw_body = self._io.read_bytes(self.size - 4)
+                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
+                    self.body = P.EffectTimelines(_io__raw_body, self, self._root)
                 elif _on == P.BlockType.texture_animations:
                     pass
                     self._raw_body = self._io.read_bytes(self.size - 4)
@@ -143,11 +148,6 @@ class P(KaitaiStruct):
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
                     self.body = P.RawBody(_io__raw_body, self, self._root)
-                elif _on == P.BlockType.type8:
-                    pass
-                    self._raw_body = self._io.read_bytes(self.size - 4)
-                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
-                    self.body = P.RawBody(_io__raw_body, self, self._root)
                 elif _on == P.BlockType.type9:
                     pass
                     self._raw_body = self._io.read_bytes(self.size - 4)
@@ -173,6 +173,9 @@ class P(KaitaiStruct):
                 elif _on == P.BlockType.effect_scripts:
                     pass
                     self.body._fetch_instances()
+                elif _on == P.BlockType.effect_timelines:
+                    pass
+                    self.body._fetch_instances()
                 elif _on == P.BlockType.texture_animations:
                     pass
                     self.body._fetch_instances()
@@ -189,9 +192,6 @@ class P(KaitaiStruct):
                     pass
                     self.body._fetch_instances()
                 elif _on == P.BlockType.type13:
-                    pass
-                    self.body._fetch_instances()
-                elif _on == P.BlockType.type8:
                     pass
                     self.body._fetch_instances()
                 elif _on == P.BlockType.type9:
@@ -478,9 +478,36 @@ class P(KaitaiStruct):
 
 
 
-    class EffectScript(KaitaiStruct):
+    class EffectScripts(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.EffectScripts, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.ops = []
+            i = 0
+            while True:
+                _ = P.Op(self._io, self, self._root)
+                self.ops.append(_)
+                if  ((_.opcode == P.Op.Opcode.end) and (self._io.size() - self._io.pos() < 4)) :
+                    break
+                i += 1
+            self.reserved = self._io.read_bytes_full()
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.ops)):
+                pass
+                self.ops[i]._fetch_instances()
+
+
+
+    class EffectTimeline(KaitaiStruct):
         def __init__(self, start, _io, _parent=None, _root=None):
-            super(P.EffectScript, self).__init__(_io)
+            super(P.EffectTimeline, self).__init__(_io)
             self._parent = _parent
             self._root = _root
             self.start = start
@@ -531,45 +558,45 @@ class P(KaitaiStruct):
             return getattr(self, '_m_tracks', None)
 
 
-    class EffectScripts(KaitaiStruct):
+    class EffectTimelines(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
-            super(P.EffectScripts, self).__init__(_io)
+            super(P.EffectTimelines, self).__init__(_io)
             self._parent = _parent
             self._root = _root
             self._read()
 
         def _read(self):
-            self.num_scripts = self._io.read_u4le()
-            self.script_offsets = []
-            for i in range(self.num_scripts):
-                self.script_offsets.append(self._io.read_u2le())
+            self.num_timelines = self._io.read_u4le()
+            self.timeline_offsets = []
+            for i in range(self.num_timelines):
+                self.timeline_offsets.append(self._io.read_u2le())
 
 
 
         def _fetch_instances(self):
             pass
-            for i in range(len(self.script_offsets)):
+            for i in range(len(self.timeline_offsets)):
                 pass
 
-            _ = self.scripts
-            if hasattr(self, '_m_scripts'):
+            _ = self.timelines
+            if hasattr(self, '_m_timelines'):
                 pass
-                for i in range(len(self._m_scripts)):
+                for i in range(len(self._m_timelines)):
                     pass
-                    self._m_scripts[i]._fetch_instances()
+                    self._m_timelines[i]._fetch_instances()
 
 
 
         @property
-        def scripts(self):
-            if hasattr(self, '_m_scripts'):
-                return self._m_scripts
+        def timelines(self):
+            if hasattr(self, '_m_timelines'):
+                return self._m_timelines
 
-            self._m_scripts = []
-            for i in range(self.num_scripts):
-                self._m_scripts.append(P.EffectScript(self.script_offsets[i], self._io, self, self._root))
+            self._m_timelines = []
+            for i in range(self.num_timelines):
+                self._m_timelines.append(P.EffectTimeline(self.timeline_offsets[i], self._io, self, self._root))
 
-            return getattr(self, '_m_scripts', None)
+            return getattr(self, '_m_timelines', None)
 
 
     class ImpactEvent(KaitaiStruct):
@@ -580,9 +607,9 @@ class P(KaitaiStruct):
             self._read()
 
         def _read(self):
-            self.scripts = []
+            self.timelines = []
             for i in range(7):
-                self.scripts.append(self._io.read_u1())
+                self.timelines.append(self._io.read_u1())
 
             self.frame = self._io.read_u1()
             self.delay = self._io.read_u1()
@@ -591,9 +618,57 @@ class P(KaitaiStruct):
 
         def _fetch_instances(self):
             pass
-            for i in range(len(self.scripts)):
+            for i in range(len(self.timelines)):
                 pass
 
+
+
+    class JumpIfParticleCountEquals(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.JumpIfParticleCountEquals, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.count = self._io.read_u1()
+            self.target = self._io.read_u2le()
+
+
+        def _fetch_instances(self):
+            pass
+
+
+    class JumpIfVarEquals(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.JumpIfVarEquals, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.var = self._io.read_u1()
+            self.value = self._io.read_u2le()
+            self.target = self._io.read_u2le()
+
+
+        def _fetch_instances(self):
+            pass
+
+
+    class JumpTarget(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.JumpTarget, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.target = self._io.read_u2le()
+
+
+        def _fetch_instances(self):
+            pass
 
 
     class Lerp(KaitaiStruct):
@@ -625,6 +700,152 @@ class P(KaitaiStruct):
 
         def _fetch_instances(self):
             pass
+
+
+    class Op(KaitaiStruct):
+
+        class Opcode(IntEnum):
+            yield_jump = 0
+            jump = 1
+            spawn_child = 2
+            end = 3
+            set_unused_global = 4
+            start_renderer = 5
+            jump_if_no_renderers = 6
+            load_timeline_and_restart = 7
+            jump_if_mode_zero = 8
+            update_renderers = 11
+            update_slots = 12
+            set_slot_y = 13
+            init_slots = 14
+            set_var3_from_mode = 15
+            set_var = 16
+            jump_if_var_equals = 17
+            jump_if_particle_count_equals = 22
+            spawn_particles = 32
+            update_particles = 33
+            set_physics = 34
+            signal_source_actor = 35
+            reset_mode = 36
+            nop = 40
+            load_timeline_from_var = 41
+            update_tracks = 42
+            jump_if_tracks_done = 43
+            free_tracks = 44
+            set_definition_colors = 45
+            set_preset_colors_2 = 46
+            signal_parent_done = 47
+            set_preset_colors_5 = 48
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.Op, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.opcode = KaitaiStream.resolve_enum(P.Op.Opcode, self._io.read_u1())
+            _on = self.opcode
+            if _on == P.Op.Opcode.jump:
+                pass
+                self.operands = P.JumpTarget(self._io, self, self._root)
+            elif _on == P.Op.Opcode.jump_if_mode_zero:
+                pass
+                self.operands = P.JumpTarget(self._io, self, self._root)
+            elif _on == P.Op.Opcode.jump_if_no_renderers:
+                pass
+                self.operands = P.JumpTarget(self._io, self, self._root)
+            elif _on == P.Op.Opcode.jump_if_particle_count_equals:
+                pass
+                self.operands = P.JumpIfParticleCountEquals(self._io, self, self._root)
+            elif _on == P.Op.Opcode.jump_if_tracks_done:
+                pass
+                self.operands = P.JumpTarget(self._io, self, self._root)
+            elif _on == P.Op.Opcode.jump_if_var_equals:
+                pass
+                self.operands = P.JumpIfVarEquals(self._io, self, self._root)
+            elif _on == P.Op.Opcode.load_timeline_and_restart:
+                pass
+                self.operands = P.TimelineOperand(self._io, self, self._root)
+            elif _on == P.Op.Opcode.load_timeline_from_var:
+                pass
+                self.operands = P.VarOperand(self._io, self, self._root)
+            elif _on == P.Op.Opcode.set_definition_colors:
+                pass
+                self.operands = P.SetDefinitionColors(self._io, self, self._root)
+            elif _on == P.Op.Opcode.set_unused_global:
+                pass
+                self.operands = P.UnusedGlobalOperand(self._io, self, self._root)
+            elif _on == P.Op.Opcode.set_var:
+                pass
+                self.operands = P.SetVar(self._io, self, self._root)
+            elif _on == P.Op.Opcode.spawn_child:
+                pass
+                self.operands = P.JumpTarget(self._io, self, self._root)
+            elif _on == P.Op.Opcode.spawn_particles:
+                pass
+                self.operands = P.VarOperand(self._io, self, self._root)
+            elif _on == P.Op.Opcode.start_renderer:
+                pass
+                self.operands = P.StartRenderer(self._io, self, self._root)
+            elif _on == P.Op.Opcode.update_tracks:
+                pass
+                self.operands = P.UpdateTracks(self._io, self, self._root)
+            elif _on == P.Op.Opcode.yield_jump:
+                pass
+                self.operands = P.JumpTarget(self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            _on = self.opcode
+            if _on == P.Op.Opcode.jump:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.jump_if_mode_zero:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.jump_if_no_renderers:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.jump_if_particle_count_equals:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.jump_if_tracks_done:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.jump_if_var_equals:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.load_timeline_and_restart:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.load_timeline_from_var:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.set_definition_colors:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.set_unused_global:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.set_var:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.spawn_child:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.spawn_particles:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.start_renderer:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.update_tracks:
+                pass
+                self.operands._fetch_instances()
+            elif _on == P.Op.Opcode.yield_jump:
+                pass
+                self.operands._fetch_instances()
 
 
     class ParticleEvent(KaitaiStruct):
@@ -714,6 +935,24 @@ class P(KaitaiStruct):
             pass
 
 
+    class SetDefinitionColors(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.SetDefinitionColors, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.definition = self._io.read_bits_int_le(6)
+            self.r_curve = self._io.read_bits_int_le(6)
+            self.g_curve = self._io.read_bits_int_le(6)
+            self.b_curve = self._io.read_bits_int_le(6)
+
+
+        def _fetch_instances(self):
+            pass
+
+
     class SetFrame(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(P.SetFrame, self).__init__(_io)
@@ -747,6 +986,22 @@ class P(KaitaiStruct):
             pass
 
 
+    class SetVar(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.SetVar, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.var = self._io.read_u1()
+            self.value = self._io.read_u2le()
+
+
+        def _fetch_instances(self):
+            pass
+
+
     class SoundEvent(KaitaiStruct):
 
         class Source(IntEnum):
@@ -767,6 +1022,22 @@ class P(KaitaiStruct):
             self.positional = self._io.read_bits_int_le(2)
             self.anchor = self._io.read_bits_int_le(6)
             self.unk28 = self._io.read_bits_int_le(4)
+
+
+        def _fetch_instances(self):
+            pass
+
+
+    class StartRenderer(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.StartRenderer, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.renderer = self._io.read_u1()
+            self.param = self._io.read_u4le()
 
 
         def _fetch_instances(self):
@@ -1083,6 +1354,21 @@ class P(KaitaiStruct):
             return getattr(self, '_m_scripts', None)
 
 
+    class TimelineOperand(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.TimelineOperand, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.timeline = self._io.read_u1()
+
+
+        def _fetch_instances(self):
+            pass
+
+
     class Track(KaitaiStruct):
 
         class TrackType(IntEnum):
@@ -1236,6 +1522,53 @@ class P(KaitaiStruct):
             for i in range(len(self.offsets)):
                 pass
 
+
+
+    class UnusedGlobalOperand(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.UnusedGlobalOperand, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.value = self._io.read_u1()
+            if not self.value == 0:
+                raise kaitaistruct.ValidationNotEqualError(0, self.value, self._io, u"/types/unused_global_operand/seq/0")
+
+
+        def _fetch_instances(self):
+            pass
+
+
+    class UpdateTracks(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.UpdateTracks, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.child_entry = self._io.read_u2le()
+
+
+        def _fetch_instances(self):
+            pass
+
+
+    class VarOperand(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.VarOperand, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.var = self._io.read_u1()
+
+
+        def _fetch_instances(self):
+            pass
 
 
     class Vector(KaitaiStruct):

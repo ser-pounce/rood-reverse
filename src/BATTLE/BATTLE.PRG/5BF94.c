@@ -310,7 +310,7 @@ void func_800D5700(func_800D5780_t*);
 void func_800D5738(func_800D5780_t*);
 int func_800D5780(func_800D5780_t*);
 int updateParticleTrack(EffectInstance*, func_800D5780_t*);
-int func_800D5904(EffectInstance*, func_800D5780_t*);
+int updateSfxTrack(EffectInstance*, func_800D5780_t*);
 int func_800D5A98(EffectInstance*, func_800D5A98_t2*, int);
 int func_800D5D74(EffectInstance*, func_800D5780_t*);
 int func_800D5E00(EffectInstance*, func_800D5780_t*);
@@ -7893,35 +7893,35 @@ int updateParticleTrack(EffectInstance* arg0, func_800D5780_t* arg1)
     return ret;
 }
 
-int func_800D5904(EffectInstance* arg0, func_800D5780_t* arg1)
+int updateSfxTrack(EffectInstance* instance, func_800D5780_t* track)
 {
     SVECTOR position;
-    u_long* commands = arg1->unk0;
-    u_long command = commands[arg1->unk6];
+    u_long* events = track->unk0;
+    u_long event = events[track->unk6];
 
-    if ((command & 0x1FF) != arg0->unkD1C.unk30->unk2) {
+    if ((event & 0x1FF) != instance->unkD1C.unk30->unk2) {
         return 1;
     }
 
-    if (((command >> 18) & 3) == 2) {
+    if (((event >> 18) & 3) == 2) {
         if (D_800F569C->unkCC != 0) {
             vs_main_startCutsceneStreamDefault(D_800F569C->unkCC);
         }
     } else {
-        int bank = ((command >> 18) & 3) == 0 ? 0x7E : 0xF00000;
+        int group = ((event >> 18) & 3) == 0 ? 0x7E : 0xF00000;
 
-        if (((command >> 20) & 3) == 0) {
-            vs_main_playSfxDefault(bank, (command >> 9) & 0x1FF);
+        if (((event >> 20) & 3) == 0) {
+            vs_main_playSfxDefault(group, (event >> 9) & 0x1FF);
         } else {
             setVector(&position,
-                arg0->unk1C[(commands[arg1->unk6] >> 22) & 63].world.t[0],
-                arg0->unk1C[(commands[arg1->unk6] >> 22) & 63].world.t[1],
-                arg0->unk1C[(commands[arg1->unk6] >> 22) & 63].world.t[2]);
-            vs_main_panSfx(bank, (commands[arg1->unk6] >> 9) & 0x1FF, &position);
+                instance->unk1C[(events[track->unk6] >> 22) & 63].world.t[0],
+                instance->unk1C[(events[track->unk6] >> 22) & 63].world.t[1],
+                instance->unk1C[(events[track->unk6] >> 22) & 63].world.t[2]);
+            vs_main_panSfx(group, (events[track->unk6] >> 9) & 0x1FF, &position);
         }
     }
 
-    return func_800D5780(arg1);
+    return func_800D5780(track);
 }
 
 int func_800D5A98(EffectInstance* arg0, func_800D5A98_t2* arg1, int arg2)
@@ -8379,7 +8379,7 @@ void func_800D6AEC(EffectInstance* arg0, int arg1)
                 temp = updateParticleTrack(arg0, temp_a1);
                 break;
             case 2:
-                temp = func_800D5904(arg0, temp_a1);
+                temp = updateSfxTrack(arg0, temp_a1);
                 break;
             case 3:
                 temp = func_800D5A98(arg0, (func_800D5A98_t2*)temp_a1, arg1);

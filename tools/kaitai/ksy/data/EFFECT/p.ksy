@@ -23,7 +23,7 @@ enums:
     8: effect_scripts
     9: effect_settings
     10: effect_locators
-    11: type11
+    11: vibration_patterns
     12: type12
     13: type13
     14: type14
@@ -49,7 +49,7 @@ types:
             'block_type::effect_scripts': effect_scripts
             'block_type::effect_settings': effect_settings
             'block_type::effect_locators': effect_locators
-            'block_type::type11': type11_body
+            'block_type::vibration_patterns': vibration_patterns
             'block_type::type12': raw_body
             'block_type::type13': raw_body
         if: size != 0
@@ -833,18 +833,6 @@ types:
         size-eos: true
         doc: Never read by the game.
 
-  type11_body:
-    seq:
-      - id: num_offsets
-        type: u4
-      - id: offsets
-        type: u2
-        repeat: expr
-        repeat-expr: num_offsets
-      - id: data
-        size-eos: true
-        
-
   effect_locators:
     seq:
       - id: locators
@@ -946,6 +934,45 @@ types:
         0: linear
         1: smooth
         2: curve
+
+  vibration_patterns:
+    seq:
+      - id: num_patterns
+        type: u4
+      - id: offsets
+        type: u2
+        repeat: expr
+        repeat-expr: num_patterns.as<u4>
+      - id: padding
+        size: (4 - _io.pos % 4) % 4
+        doc: align4. Often junk.
+      - id: patterns
+        type: vibration_pattern
+        repeat: expr
+        repeat-expr: num_patterns.as<u4>
+
+  vibration_pattern:
+    seq:
+      - id: large_motor_offset
+        type: u1
+      - id: small_motor
+        type: keyframe
+        repeat: until
+        repeat-until: _.frames == 0
+      - id: large_motor
+        type: keyframe
+        repeat: until
+        repeat-until: _.frames == 0
+      - id: padding
+        size: (4 - _io.pos % 4) % 4
+        doc: align4. Often junk.
+
+  keyframe:
+    seq:
+      - id: frames
+        type: u1
+      - id: value
+        type: u1
 
   lerp:
     seq:

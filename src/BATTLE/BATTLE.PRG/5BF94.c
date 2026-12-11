@@ -238,7 +238,7 @@ typedef struct {
 typedef struct {
     int count;
     short offsets[0];
-} PFileBlock11;
+} PFileVibrationPatterns;
 
 typedef struct {
     u_char scripts[7];
@@ -6225,8 +6225,8 @@ int vs_battle_sampleCurve(int curveId, int distance)
 
 int samplePattern(int arg0, int arg1)
 {
-    u_char* buf = D_800F569C->block11Data;
-    PFileBlock11* table = (PFileBlock11*)buf;
+    u_char* buf = D_800F569C->vibrationPatterns;
+    PFileVibrationPatterns* table = (PFileVibrationPatterns*)buf;
     int offset;
     int v;
 
@@ -6255,7 +6255,7 @@ int samplePattern(int arg0, int arg1)
 
 int getPatternDuration(int arg0)
 {
-    u_char* table = D_800F569C->block11Data;
+    u_char* table = D_800F569C->vibrationPatterns;
     int sum = 0;
 
     if (arg0 < *(int*)table) {
@@ -8042,10 +8042,10 @@ int updateVibrationTrack(EffectInstance* instance, func_800D5780_t* track)
     }
 
     if (play) {
-        u_char* patterns = D_800F569C->block11Data;
+        u_char* patterns = D_800F569C->vibrationPatterns;
         vs_main_setVibrationBank(patterns
                                      + *(((events[track->unk6] >> 9) & 31)
-                                         + ((PFileBlock11*)patterns)->offsets),
+                                         + ((PFileVibrationPatterns*)patterns)->offsets),
             255, 1);
     }
 

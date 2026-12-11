@@ -264,7 +264,7 @@ typedef struct {
     PFileEffectSettings* effectSettings;
     PFileLocator* locators;
     PFileBlock3* block3Data;
-    u_char* block11Data;
+    u_char* vibrationPatterns;
     void* block12Data;
     void* block13Data;
     int unkCC;

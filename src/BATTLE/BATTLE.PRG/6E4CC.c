@@ -590,7 +590,7 @@ void* getTextureScript(int scriptIndex)
     return (u_char*)D_800F569C->scripts + D_800F569C->scripts[scriptIndex + 2];
 }
 
-void parsePfileBlock11(u_char* arg0) { D_800F569C->block11Data = arg0; }
+void parsePfileVibrationPatterns(u_char* arg0) { D_800F569C->vibrationPatterns = arg0; }
 
 void parsePfileBlock12(void* arg0)
 {
@@ -843,7 +843,7 @@ void func_800D8060(PFile* arg0)
             break;
 
         case 0xB0000:
-            parsePfileBlock11(arg0->data);
+            parsePfileVibrationPatterns(arg0->data);
             break;
 
         case 0xC0000:

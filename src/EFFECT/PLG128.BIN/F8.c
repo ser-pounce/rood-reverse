@@ -98,11 +98,11 @@ static void func_800FDC80(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
     arg0->unk98.vy = arg1->unk98.vy;
     arg0->unk98.vz = arg1->unk98.vz;
     arg0->unk88.vx =
-        arg1->unk98.vx +
-        ((-arg1->unk144.vx * rsin(arg2->unk1C[arg3->anchorSlot].saved.pad)) >> 12);
+        arg1->unk98.vx
+        + ((-arg1->unk144.vx * rsin(arg2->unk1C[arg3->anchorSlot].saved.pad)) >> 12);
     arg0->unk88.vz =
-        arg1->unk98.vz +
-        ((-arg1->unk144.vx * rcos(arg2->unk1C[arg3->anchorSlot].saved.pad)) >> 12);
+        arg1->unk98.vz
+        + ((-arg1->unk144.vx * rcos(arg2->unk1C[arg3->anchorSlot].saved.pad)) >> 12);
     arg0->unk88.vy = arg1->unk98.vy;
 }
 
@@ -152,17 +152,13 @@ int VS_ENTRY_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
             effect->center, vs_battle_sampleCurve(curve, state->age), &scratch->unk98);
         vs_battle_lerpVector(
             effect->extent, vs_battle_sampleCurve(curve, state->age), &scratch->unkA8);
-        vs_battle_lerpVector(
-            effect->direction, vs_battle_sampleCurve(effect->directionCurve, state->age),
-            &scratch->unkE8);
-        vs_battle_lerp2DVector(
-            effect->speed, vs_battle_sampleCurve(effect->speedCurve, state->age),
-            scratch->unk118);
-        vs_battle_lerpSvector(
-            effect->target, vs_battle_sampleCurve(effect->targetCurve, state->age),
-            &scratch->unk13C);
-        vs_battle_lerpSvector(
-            effect->targetSpread,
+        vs_battle_lerpVector(effect->direction,
+            vs_battle_sampleCurve(effect->directionCurve, state->age), &scratch->unkE8);
+        vs_battle_lerp2DVector(effect->speed,
+            vs_battle_sampleCurve(effect->speedCurve, state->age), scratch->unk118);
+        vs_battle_lerpSvector(effect->target,
+            vs_battle_sampleCurve(effect->targetCurve, state->age), &scratch->unk13C);
+        vs_battle_lerpSvector(effect->targetSpread,
             vs_battle_sampleCurve(effect->targetSpreadCurve, state->age),
             &scratch->unk144);
         state->nearClip = func_800CFE1C(

@@ -934,7 +934,7 @@ void vs_effpurge_exec(void)
     configurePlg();
     vs_battle_pFileLoadContext = pFiles[D_800F5230.effectId];
     func_800D2698(255);
-    D_800F569C->block9Data = NULL;
+    D_800F569C->effectSettings = NULL;
     D_800F56C8.curveBlock = NULL;
     D_800F56C8.block11Data = NULL;
     D_800F56C8.block12Data = NULL;

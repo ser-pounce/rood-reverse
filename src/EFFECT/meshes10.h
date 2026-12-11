@@ -85,17 +85,14 @@ int VS_MESH10_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         effect = &D_800F569C->effectDefinitions->definitions[state->effect];
         scratch->flags = effect->flags;
         actorMatrix = &instance->unk1C[effect->anchorSlot].world;
-        vs_battle_lerpVector(
-            effect->center, vs_battle_sampleCurve(effect->centerCurve, state->age),
-            &scratch->unk98);
+        vs_battle_lerpVector(effect->center,
+            vs_battle_sampleCurve(effect->centerCurve, state->age), &scratch->unk98);
 
         VS_APPLY_ANCHOR(scratch, actorMatrix)
 
-        vs_battle_lerpVector(
-            effect->extent, vs_battle_sampleCurve(effect->extentCurve, state->age),
-            &scratch->unkA8);
-        vs_battle_lerpSvector(
-            effect->targetSpread,
+        vs_battle_lerpVector(effect->extent,
+            vs_battle_sampleCurve(effect->extentCurve, state->age), &scratch->unkA8);
+        vs_battle_lerpSvector(effect->targetSpread,
             vs_battle_sampleCurve(effect->targetSpreadCurve, state->age),
             &scratch->unk144);
 
@@ -151,11 +148,9 @@ int VS_MESH10_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
                 (VS_MESH10_VERTICES[i].vz * scratch->unk144.vz) >> 12);
         }
 
-        vs_battle_lerpVector(
-            effect->direction, vs_battle_sampleCurve(effect->directionCurve, state->age),
-            &scratch->unkE8);
-        vs_battle_lerpVector(
-            effect->directionSpread,
+        vs_battle_lerpVector(effect->direction,
+            vs_battle_sampleCurve(effect->directionCurve, state->age), &scratch->unkE8);
+        vs_battle_lerpVector(effect->directionSpread,
             vs_battle_sampleCurve(effect->directionSpreadCurve, state->age),
             &scratch->unkC8);
         state->rotation.vx += scratch->unkC8.vx;

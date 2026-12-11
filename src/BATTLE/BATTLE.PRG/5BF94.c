@@ -5103,7 +5103,7 @@ int func_800CE9B0(void)
             func_800D8060(pfileBuf);
             func_800CF478(5);
 
-            D_800F5224 = D_800F569C->block9Data->unk14;
+            D_800F5224 = D_800F569C->effectSettings->stageCount;
             D_800F5228 = 0;
 
             for (i = 0; i < D_800F5224; ++i) {
@@ -5825,7 +5825,7 @@ void func_800CFEF0(EffectInstance* arg0)
 {
     int i;
 
-    for (i = 0; i < D_800F569C->block9Data->unk15; ++i) {
+    for (i = 0; i < D_800F569C->effectSettings->slotCount; ++i) {
         func_800D0B30_t* definition = &D_800F569C->block10Data[i];
         func_800D0548_arg1* state = &arg0->unk1C[i];
 
@@ -6118,7 +6118,7 @@ void func_800D0D08(EffectInstance* arg0)
     int i;
     func_800D0B30_t2* scratch = VS_SCRATCH_AT(func_800D0B30_t2*, 0x2C8);
 
-    for (i = 0; i < D_800F569C->block9Data->unk15; ++i) {
+    for (i = 0; i < D_800F569C->effectSettings->slotCount; ++i) {
         func_800D0B30_t* definition = &D_800F569C->block10Data[i];
         func_800D0548_arg1* state = &arg0->unk1C[i];
 
@@ -7526,11 +7526,11 @@ int func_800D49A4(EffectInstance* arg0)
 
     if (((u_short)(arg0->unkD1C.unk38 - 6) < 16) || (arg0->unkD1C.unk38 == 0x21)
         || (arg0->unkD1C.unk38 == 0x24)) {
-        for (i = 0; i < D_800F569C->block9Data->unk15; ++i) {
+        for (i = 0; i < D_800F569C->effectSettings->slotCount; ++i) {
             arg0->unk1C[i].position.vy = -128;
         }
     } else if ((arg0->unkD1C.unk38 == 0x38) && (arg0->unk10[3] == 0x2B)) {
-        for (i = 0; i < D_800F569C->block9Data->unk15; ++i) {
+        for (i = 0; i < D_800F569C->effectSettings->slotCount; ++i) {
             arg0->unk1C[i].position.vy = 128;
         }
     }
@@ -7638,7 +7638,7 @@ int func_800D4DB0(EffectInstance* arg0)
     u_char index = arg0->unk10[func_800D5170(arg0)];
 
     if (arg0->previous == NULL && index < 4) {
-        int id = D_800F569C->block9Data->unk16[index];
+        int id = D_800F569C->effectSettings->timelineIds[index];
         if (id != 0 && D_800F569C->block3Data != NULL
             && id < D_800F569C->block3Data->count) {
             index = id - 1;
@@ -7786,8 +7786,8 @@ void func_800D52A4(func_800D2904_t* node)
             }
 
             applyVector(&motion->force, motion->forceRate.vx + direction.vx,
-                motion->forceRate.vy + direction.vy,
-                motion->forceRate.vz + direction.vz, +=);
+                motion->forceRate.vy + direction.vy, motion->forceRate.vz + direction.vz,
+                +=);
         } else {
             addVector(&motion->force, &motion->forceRate);
         }

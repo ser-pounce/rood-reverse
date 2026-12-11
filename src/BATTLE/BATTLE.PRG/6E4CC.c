@@ -534,10 +534,10 @@ void func_800D78F0(void)
     VECTOR sp10;
     int sp20;
 
-    vs_battle_lerpVector(
-        D_800F569C->block9Data->unk0, D_800F5330[D_800F569C->block9Data->unk12], &sp10);
-    sp20 = func_800CFE1C(
-        D_800F569C->block9Data->unkC, D_800F5330[D_800F569C->block9Data->unk13]);
+    vs_battle_lerpVector(D_800F569C->effectSettings->gravity,
+        D_800F5330[D_800F569C->effectSettings->gravityCurve], &sp10);
+    sp20 = func_800CFE1C(D_800F569C->effectSettings->drag,
+        D_800F5330[D_800F569C->effectSettings->dragCurve]);
     func_800D5260(&sp10);
     func_800D5294(&sp20);
 }
@@ -560,7 +560,10 @@ void parsePfileCurveBlock(PFileCurveBlock* block)
 
 void parsePfileBlock8(void* block) { D_800F569C->block8Data = block; }
 
-void parsePfileBlock9(PFileBlock9* arg0) { D_800F569C->block9Data = arg0; }
+void parsePfileEffectSettings(PFileEffectSettings* block)
+{
+    D_800F569C->effectSettings = block;
+}
 
 void parsePfileBlock10(void* arg0) { D_800F569C->block10Data = arg0; }
 
@@ -832,7 +835,7 @@ void func_800D8060(PFile* arg0)
             break;
 
         case 0x90000:
-            parsePfileBlock9((PFileBlock9*)arg0->data);
+            parsePfileEffectSettings((PFileEffectSettings*)arg0->data);
             break;
 
         case 0xA0000:

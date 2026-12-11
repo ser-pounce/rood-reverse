@@ -38,9 +38,8 @@ void VS_PARTICLE_RENDER_FUNCTION(EffectDefinition* effect, func_800FA098_arg1* s
         width = 1;
     }
 
-    vs_battle_lerpSvector(
-        effect->forceRateMin, vs_battle_sampleCurve(effect->forceRateCurve, state->unkC),
-        &scratch->unk108);
+    vs_battle_lerpSvector(effect->forceRateMin,
+        vs_battle_sampleCurve(effect->forceRateCurve, state->unkC), &scratch->unk108);
 
     if (effect->rCurve != 0) {
         segment = vs_battle_sampleCurve(effect->rCurve, state->unkC) * 2;

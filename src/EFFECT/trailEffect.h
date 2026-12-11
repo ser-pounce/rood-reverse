@@ -84,16 +84,16 @@ static void VS_TRAIL_ORIGIN_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1*
     u_short cornerY;
     u_short cornerZ;
 
-    vs_battle_lerpVector(
-        arg0->center, vs_battle_sampleCurve(arg0->centerCurve, arg3->curveSampleDistance),
+    vs_battle_lerpVector(arg0->center,
+        vs_battle_sampleCurve(arg0->centerCurve, arg3->curveSampleDistance),
         &arg1->unk98);
 
     matrix = &arg2->unk1C[arg0->anchorSlot].world;
 
     VS_APPLY_ANCHOR(arg1, matrix)
 
-    vs_battle_lerpVector(
-        arg0->extent, vs_battle_sampleCurve(arg0->extentCurve, arg3->curveSampleDistance),
+    vs_battle_lerpVector(arg0->extent,
+        vs_battle_sampleCurve(arg0->extentCurve, arg3->curveSampleDistance),
         &arg1->unkA8);
     SetRotMatrix(matrix);
     gte_zrtr();
@@ -292,12 +292,10 @@ static void VS_TRAIL_TARGET_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1*
 {
     int i;
 
-    vs_battle_lerpSvector(
-        arg0->target,
+    vs_battle_lerpSvector(arg0->target,
         vs_battle_sampleCurve(arg0->targetCurve, arg3->curveSampleDistance),
         &arg1->unk13C);
-    vs_battle_lerpSvector(
-        arg0->targetSpread,
+    vs_battle_lerpSvector(arg0->targetSpread,
         vs_battle_sampleCurve(arg0->targetSpreadCurve, arg3->curveSampleDistance),
         &arg1->unk144);
 
@@ -306,8 +304,7 @@ static void VS_TRAIL_TARGET_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1*
         break;
 
     case 0xC0:
-        applyVector(
-            &arg1->unk13C, arg2->unk1C[arg0->targetSlot].world.t[0],
+        applyVector(&arg1->unk13C, arg2->unk1C[arg0->targetSlot].world.t[0],
             arg2->unk1C[arg0->targetSlot].world.t[1],
             arg2->unk1C[arg0->targetSlot].world.t[2], +=);
         break;
@@ -351,27 +348,22 @@ static void VS_TRAIL_CONTROL_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1
                              + (arg1->unk34.vy * arg1->unk34.vy)
                              + (arg1->unk34.vz * arg1->unk34.vz));
 
-        vs_battle_lerp2DVector(
-            arg0->mass, vs_battle_sampleCurve(arg0->massCurve, arg3->curveSampleDistance),
+        vs_battle_lerp2DVector(arg0->mass,
+            vs_battle_sampleCurve(arg0->massCurve, arg3->curveSampleDistance),
             arg1->unk124);
-        vs_battle_lerp2DVector(
-            arg0->gravity,
+        vs_battle_lerp2DVector(arg0->gravity,
             vs_battle_sampleCurve(arg0->gravityCurve, arg3->curveSampleDistance),
             arg1->unk12C);
-        vs_battle_lerp2DVector(
-            arg0->speed,
+        vs_battle_lerp2DVector(arg0->speed,
             vs_battle_sampleCurve(arg0->speedCurve, arg3->curveSampleDistance),
             arg1->unk118);
-        vs_battle_lerpVector(
-            arg0->directionSpread,
+        vs_battle_lerpVector(arg0->directionSpread,
             vs_battle_sampleCurve(arg0->directionSpreadCurve, arg3->curveSampleDistance),
             &arg1->unkC8);
-        vs_battle_lerpVector(
-            arg0->direction,
+        vs_battle_lerpVector(arg0->direction,
             vs_battle_sampleCurve(arg0->directionCurve, arg3->curveSampleDistance),
             &arg1->unkE8);
-        vs_battle_lerpSvector(
-            arg0->forceMin,
+        vs_battle_lerpSvector(arg0->forceMin,
             vs_battle_sampleCurve(arg0->forceCurve, arg3->curveSampleDistance),
             &arg1->unkF8);
 
@@ -525,8 +517,7 @@ static void VS_TRAIL_RENDER_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1*
     int j;
     vs_PFileTextureRect* texture;
 
-    vs_battle_lerpSvector(
-        arg0->forceRateMin,
+    vs_battle_lerpSvector(arg0->forceRateMin,
         vs_battle_sampleCurve(arg0->forceRateCurve, arg3->curveSampleDistance),
         &arg1->unk108);
 

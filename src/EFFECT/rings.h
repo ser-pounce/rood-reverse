@@ -79,27 +79,23 @@ int VS_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         factors[0] = factorBytes->r;
         factors[1] = factorBytes->g;
         factors[2] = factorBytes->b;
-        vs_battle_lerpVector(
-            effect->center, vs_battle_sampleCurve(effect->centerCurve, state->age),
-            &scratch->unk98);
+        vs_battle_lerpVector(effect->center,
+            vs_battle_sampleCurve(effect->centerCurve, state->age), &scratch->unk98);
 
         VS_APPLY_ANCHOR(scratch, actorMatrix)
 
-        vs_battle_lerpVector(
-            effect->extent, vs_battle_sampleCurve(effect->extentCurve, state->age),
-            &scratch->unkA8);
+        vs_battle_lerpVector(effect->extent,
+            vs_battle_sampleCurve(effect->extentCurve, state->age), &scratch->unkA8);
         column = vs_battle_sampleCurve(effect->forceCurve, state->age);
         vs_battle_lerpSvector(effect->forceMin, column, &scratch->unkF8);
         vs_battle_lerpSvector(effect->forceMax, column, &scratch->unk100);
         column = vs_battle_sampleCurve(effect->forceRateCurve, state->age);
         vs_battle_lerpSvector(effect->forceRateMin, column, &scratch->unk108);
         vs_battle_lerpSvector(effect->forceRateMax, column, &scratch->unk110);
-        vs_battle_lerpVector(
-            effect->direction, vs_battle_sampleCurve(effect->directionCurve, state->age),
-            &scratch->unkE8);
-        vs_battle_lerp2DVector(
-            effect->speed, vs_battle_sampleCurve(effect->speedCurve, state->age),
-            scratch->unk118);
+        vs_battle_lerpVector(effect->direction,
+            vs_battle_sampleCurve(effect->directionCurve, state->age), &scratch->unkE8);
+        vs_battle_lerp2DVector(effect->speed,
+            vs_battle_sampleCurve(effect->speedCurve, state->age), scratch->unk118);
         state->radiusSpeed += scratch->unk108.vx;
 
         radiusValue = state->radius += scratch->unkF8.vx + state->radiusSpeed;
@@ -136,8 +132,7 @@ int VS_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
 
         maxSpeed = row + speed;
         baseAngle = state->angle = maxSpeed;
-        vs_battle_lerpVector(
-            effect->directionSpread,
+        vs_battle_lerpVector(effect->directionSpread,
             vs_battle_sampleCurve(effect->directionSpreadCurve, state->age),
             &scratch->unkC8);
 

@@ -117,28 +117,24 @@ int VS_ROTATING_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         effect = &D_800F569C->effectDefinitions->definitions[state->effect];
         scratch->flags = effect->flags;
         actorMatrix = &instance->unk1C[effect->anchorSlot].world;
-        vs_battle_lerpVector(
-            effect->center, vs_battle_sampleCurve(effect->centerCurve, state->age),
-            &scratch->unk98);
+        vs_battle_lerpVector(effect->center,
+            vs_battle_sampleCurve(effect->centerCurve, state->age), &scratch->unk98);
 
         VS_APPLY_ANCHOR(scratch, actorMatrix)
 
-        vs_battle_lerpVector(
-            effect->extent, vs_battle_sampleCurve(effect->extentCurve, state->age),
-            &scratch->unkA8);
+        vs_battle_lerpVector(effect->extent,
+            vs_battle_sampleCurve(effect->extentCurve, state->age), &scratch->unkA8);
         sample = vs_battle_sampleCurve(effect->forceCurve, state->age);
         vs_battle_lerpSvector(effect->forceMin, sample, &scratch->unkF8);
         vs_battle_lerpSvector(effect->forceMax, sample, &scratch->unk100);
         sample = vs_battle_sampleCurve(effect->forceRateCurve, state->age);
         vs_battle_lerpSvector(effect->forceRateMin, sample, &scratch->unk108);
         vs_battle_lerpSvector(effect->forceRateMax, sample, &scratch->unk110);
-        vs_battle_lerpVector(
-            effect->directionSpread,
+        vs_battle_lerpVector(effect->directionSpread,
             vs_battle_sampleCurve(effect->directionSpreadCurve, state->age),
             &scratch->unkC8);
-        vs_battle_lerp2DVector(
-            effect->speed, vs_battle_sampleCurve(effect->speedCurve, state->age),
-            scratch->unk118);
+        vs_battle_lerp2DVector(effect->speed,
+            vs_battle_sampleCurve(effect->speedCurve, state->age), scratch->unk118);
         state->heightSpeed += scratch->unk108.vy;
         state->height += scratch->unkF8.vy + state->heightSpeed;
         heightValue = state->height + scratch->unkA8.vy;

@@ -89,37 +89,30 @@ int VS_GRID_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         effect = &D_800F569C->effectDefinitions->definitions[state->effect];
         scratch->flags = effect->flags;
         matrix = &instance->unk1C[effect->anchorSlot].world;
-        vs_battle_lerpVector(
-            effect->center, vs_battle_sampleCurve(effect->centerCurve, state->age),
-            &scratch->unk98);
+        vs_battle_lerpVector(effect->center,
+            vs_battle_sampleCurve(effect->centerCurve, state->age), &scratch->unk98);
 
         VS_APPLY_ANCHOR(scratch, matrix)
 
-        vs_battle_lerpVector(
-            effect->extent, vs_battle_sampleCurve(effect->extentCurve, state->age),
-            &scratch->unkA8);
+        vs_battle_lerpVector(effect->extent,
+            vs_battle_sampleCurve(effect->extentCurve, state->age), &scratch->unkA8);
         sample = vs_battle_sampleCurve(effect->forceCurve, state->age);
         vs_battle_lerpSvector(effect->forceMin, sample, &scratch->unkF8);
         vs_battle_lerpSvector(effect->forceMax, sample, &scratch->unk100);
         sample = vs_battle_sampleCurve(effect->forceRateCurve, state->age);
         vs_battle_lerpSvector(effect->forceRateMin, sample, &scratch->unk108);
         vs_battle_lerpSvector(effect->forceRateMax, sample, &scratch->unk110);
-        vs_battle_lerpVector(
-            effect->direction, vs_battle_sampleCurve(effect->directionCurve, state->age),
-            &scratch->unkE8);
-        vs_battle_lerpVector(
-            effect->directionSpread,
+        vs_battle_lerpVector(effect->direction,
+            vs_battle_sampleCurve(effect->directionCurve, state->age), &scratch->unkE8);
+        vs_battle_lerpVector(effect->directionSpread,
             vs_battle_sampleCurve(effect->directionSpreadCurve, state->age),
             &scratch->unkC8);
-        vs_battle_lerp2DVector(
-            effect->speed, vs_battle_sampleCurve(effect->speedCurve, state->age),
-            scratch->unk118);
-        vs_battle_lerp2DVector(
-            effect->mass, vs_battle_sampleCurve(effect->massCurve, state->age),
-            scratch->unk124);
-        vs_battle_lerp2DVector(
-            effect->gravity, vs_battle_sampleCurve(effect->gravityCurve, state->age),
-            scratch->unk12C);
+        vs_battle_lerp2DVector(effect->speed,
+            vs_battle_sampleCurve(effect->speedCurve, state->age), scratch->unk118);
+        vs_battle_lerp2DVector(effect->mass,
+            vs_battle_sampleCurve(effect->massCurve, state->age), scratch->unk124);
+        vs_battle_lerp2DVector(effect->gravity,
+            vs_battle_sampleCurve(effect->gravityCurve, state->age), scratch->unk12C);
         depthMode = func_800CFE1C(
             effect->radius, vs_battle_sampleCurve(effect->radiusCurve, state->age));
         state->xSpeed += scratch->unk108.vx;

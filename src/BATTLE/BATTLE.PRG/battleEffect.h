@@ -43,16 +43,16 @@ struct func_800D4910_t {
 };
 
 typedef struct {
-    short unk0[6];
-    short unkC[2];
-    u_char unk10;
-    u_char unk11;
-    u_char unk12;
-    u_char unk13;
-    u_char unk14;
-    u_char unk15;
-    u_char unk16[4];
-} PFileBlock9;
+    short gravity[6];
+    short drag[2];
+    u_char definitionCount;
+    u_char reserved;
+    u_char gravityCurve;
+    u_char dragCurve;
+    u_char stageCount;
+    u_char slotCount;
+    u_char timelineIds[4];
+} PFileEffectSettings;
 
 typedef struct {
     u_short flags;
@@ -255,7 +255,7 @@ typedef struct {
     vs_PFileTextureRect* textureRects;
     int scriptCount;
     u_short* scripts;
-    PFileBlock9* block9Data;
+    PFileEffectSettings* effectSettings;
     func_800D0B30_t* block10Data;
     PFileBlock3* block3Data;
     u_char* block11Data;

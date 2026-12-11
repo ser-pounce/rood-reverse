@@ -565,7 +565,7 @@ void parsePfileEffectSettings(PFileEffectSettings* block)
     D_800F569C->effectSettings = block;
 }
 
-void parsePfileBlock10(void* arg0) { D_800F569C->block10Data = arg0; }
+void parsePfileLocators(void* arg0) { D_800F569C->locators = arg0; }
 
 void parsePfileBlock1(PFileBlock1* block)
 {
@@ -839,7 +839,7 @@ void func_800D8060(PFile* arg0)
             break;
 
         case 0xA0000:
-            parsePfileBlock10(arg0->data);
+            parsePfileLocators(arg0->data);
             break;
 
         case 0xB0000:

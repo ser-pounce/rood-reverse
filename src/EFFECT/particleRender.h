@@ -65,8 +65,8 @@ void VS_PARTICLE_RENDER_FUNCTION(EffectDefinition* effect, func_800FA098_arg1* s
     color.cd = primPolyGT4SemiTrans;
 
     if (scratch->flags & 0x20000) {
-        SetRotMatrix(&instance->unk1C[effect->anchorSlot].view);
-        SetTransMatrix(&instance->unk1C[effect->anchorSlot].view);
+        SetRotMatrix(&instance->unk1C[effect->anchorLocator].view);
+        SetTransMatrix(&instance->unk1C[effect->anchorLocator].view);
     } else {
         SetRotMatrix(&vs_scratch.viewMatrix);
         SetTransMatrix(&vs_scratch.viewMatrix);

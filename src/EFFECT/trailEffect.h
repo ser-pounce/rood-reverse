@@ -88,7 +88,7 @@ static void VS_TRAIL_ORIGIN_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1*
         vs_battle_sampleCurve(arg0->centerCurve, arg3->curveSampleDistance),
         &arg1->unk98);
 
-    matrix = &arg2->unk1C[arg0->anchorSlot].world;
+    matrix = &arg2->unk1C[arg0->anchorLocator].world;
 
     VS_APPLY_ANCHOR(arg1, matrix)
 
@@ -304,9 +304,9 @@ static void VS_TRAIL_TARGET_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1*
         break;
 
     case 0xC0:
-        applyVector(&arg1->unk13C, arg2->unk1C[arg0->targetSlot].world.t[0],
-            arg2->unk1C[arg0->targetSlot].world.t[1],
-            arg2->unk1C[arg0->targetSlot].world.t[2], +=);
+        applyVector(&arg1->unk13C, arg2->unk1C[arg0->targetLocator].world.t[0],
+            arg2->unk1C[arg0->targetLocator].world.t[1],
+            arg2->unk1C[arg0->targetLocator].world.t[2], +=);
         break;
 
     case 0x80:
@@ -545,8 +545,8 @@ static void VS_TRAIL_RENDER_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1*
     color.cd = primPolyGT4SemiTrans;
 
     if (arg1->flags & 0x20000) {
-        SetRotMatrix(&arg2->unk1C[arg0->anchorSlot].view);
-        SetTransMatrix(&arg2->unk1C[arg0->anchorSlot].view);
+        SetRotMatrix(&arg2->unk1C[arg0->anchorLocator].view);
+        SetTransMatrix(&arg2->unk1C[arg0->anchorLocator].view);
     } else {
         SetRotMatrix(&vs_scratch.viewMatrix);
         SetTransMatrix(&vs_scratch.viewMatrix);
@@ -793,8 +793,8 @@ int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
                 anchor.scale = 0;
 
                 if (effect->flags & 0x20000) {
-                    SetRotMatrix(&instance->unk1C[effect->anchorSlot].world);
-                    SetTransMatrix(&instance->unk1C[effect->anchorSlot].world);
+                    SetRotMatrix(&instance->unk1C[effect->anchorLocator].world);
+                    SetTransMatrix(&instance->unk1C[effect->anchorLocator].world);
                     setVector(&scratch->unk2C,
                         state->trails[trail]
                             .splineSamples[state->trails[trail].currentSplineSample]

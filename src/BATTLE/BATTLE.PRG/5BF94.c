@@ -320,7 +320,7 @@ int updateSceneColorTrack(EffectInstance*, func_800D5780_t*);
 void effectCommandStartTrail(EffectInstance*, u_char, u_char);
 void effectCommandSetWeaponGlow(EffectInstance*, u_char);
 void effectCommandPlayActorAnimation(EffectInstance*, u_char);
-void effectCommandCameraLookAtSlot(EffectInstance*, u_char, u_char);
+void effectCommandCameraLookAtLocator(EffectInstance*, u_char, u_char);
 void effectCommandCameraReset(EffectInstance*, u_char);
 int updateCameraShakeTrack(EffectInstance*, func_800D5780_t*);
 void startCameraShake(int, int, int, int, int, int, int);
@@ -5825,13 +5825,13 @@ void func_800CFEF0(EffectInstance* arg0)
 {
     int i;
 
-    for (i = 0; i < D_800F569C->effectSettings->slotCount; ++i) {
-        func_800D0B30_t* definition = &D_800F569C->block10Data[i];
+    for (i = 0; i < D_800F569C->effectSettings->locatorCount; ++i) {
+        PFileLocator* definition = &D_800F569C->locators[i];
         func_800D0548_arg1* state = &arg0->unk1C[i];
 
-        state->rotation[0] = definition->unk8;
-        state->rotation[1] = definition->unkC;
-        state->rotation[2] = definition->unk10;
+        state->rotation[0] = definition->rotationX;
+        state->rotation[1] = definition->rotationY;
+        state->rotation[2] = definition->rotationZ;
         setVector(&state->position, 0, 0, 0);
         func_800CFE7C(&state->facing);
         state->flags = 0;
@@ -5861,13 +5861,13 @@ void func_800CFEF0(EffectInstance* arg0)
                 break;
 
             case 0:
-                state->actor = definition->unk2;
+                state->actor = definition->anchorActor;
                 state->bone = 0;
                 break;
             }
 
             if (!(definition->flags & 4)) {
-                state->bone = definition->unk3;
+                state->bone = definition->anchorBone;
             }
         }
 
@@ -5894,67 +5894,67 @@ void func_800CFEF0(EffectInstance* arg0)
                 break;
 
             case 0:
-                state->targetActor = definition->mode & 31;
+                state->targetActor = definition->targetActor;
                 state->targetBone = 0;
                 break;
             }
 
             if (!(definition->flags & 0x200)) {
-                state->targetBone = ((u_char*)&definition->mode)[1];
+                state->targetBone = definition->targetBone;
             }
         }
     }
 }
 
-void func_800D01E4(func_800D0B30_t* arg0, func_800D0548_arg1* arg1)
+void func_800D01E4(PFileLocator* arg0, func_800D0548_arg1* arg1)
 {
     SVECTOR start;
     SVECTOR end;
     SVECTOR result;
-    if (arg0->mode & 0x80) {
+    if (arg0->reverse) {
         start = arg1->saved;
         setVector(&end, arg1->world.t[0], arg1->world.t[1], arg1->world.t[2]);
     } else {
         end = arg1->saved;
         setVector(&start, arg1->world.t[0], arg1->world.t[1], arg1->world.t[2]);
     }
-    switch ((arg0->mode >> 5) & 3) {
+    switch (arg0->ease) {
     case 0:
-        func_800D1778(&start, &end, arg0->limit + 1, arg1->frame, &result);
+        func_800D1778(&start, &end, arg0->lastFrame + 1, arg1->frame, &result);
         break;
     case 1:
-        func_800D1718(&start, &end, arg0->limit + 1, arg1->frame, &result);
+        func_800D1718(&start, &end, arg0->lastFrame + 1, arg1->frame, &result);
         break;
     case 2:
         func_800D1778(&start, &end, 128,
-            vs_battle_sampleCurve(arg0->curve + 1, arg1->frame), &result);
+            vs_battle_sampleCurve(arg0->motionCurve + 1, arg1->frame), &result);
         break;
     }
     setVector(&arg1->position, result.vx, result.vy, result.vz);
 }
 
-void func_800D037C(func_800D0B30_t* arg0, func_800D0548_arg1* arg1)
+void func_800D037C(PFileLocator* arg0, func_800D0548_arg1* arg1)
 {
     int t;
     SVECTOR start;
     SVECTOR end;
     SVECTOR result;
-    if (arg0->mode & 0x80) {
+    if (arg0->reverse) {
         start = arg1->saved;
         setVector(&end, arg1->world.t[0], arg1->world.t[1], arg1->world.t[2]);
     } else {
         end = arg1->saved;
         setVector(&start, arg1->world.t[0], arg1->world.t[1], arg1->world.t[2]);
     }
-    switch ((arg0->mode >> 5) & 3) {
+    switch (arg0->ease) {
     case 0:
-        t = (arg1->frame * 3 * ONE) / (arg0->limit + 1) - ONE;
+        t = (arg1->frame * 3 * ONE) / (arg0->lastFrame + 1) - ONE;
         break;
     case 1:
-        t = (-rcos((arg1->frame * (ONE / 2)) / (arg0->limit + 1)) * 3) / 2 + ONE / 2;
+        t = (-rcos((arg1->frame * (ONE / 2)) / (arg0->lastFrame + 1)) * 3) / 2 + ONE / 2;
         break;
     case 2:
-        t = vs_battle_sampleCurve(arg0->curve + 1, arg1->frame) * 96 - ONE;
+        t = vs_battle_sampleCurve(arg0->motionCurve + 1, arg1->frame) * 96 - ONE;
         break;
     }
     vs_battle_splineInterpolate(
@@ -5962,7 +5962,7 @@ void func_800D037C(func_800D0B30_t* arg0, func_800D0548_arg1* arg1)
     setVector(&arg1->position, result.vx, result.vy, result.vz);
 }
 
-void func_800D0548(func_800D0B30_t* arg0, func_800D0548_arg1* arg1)
+void func_800D0548(PFileLocator* arg0, func_800D0548_arg1* arg1)
 {
     switch (arg0->flags & 0x3000) {
     case 0:
@@ -5974,12 +5974,12 @@ void func_800D0548(func_800D0B30_t* arg0, func_800D0548_arg1* arg1)
         func_800D037C(arg0, arg1);
         break;
     }
-    if ((arg1->flags & 4) && arg0->limit >= arg1->frame) {
+    if ((arg1->flags & 4) && arg0->lastFrame >= arg1->frame) {
         ++arg1->frame;
     }
 }
 
-void func_800D05F4(func_800D0B30_t* arg0, func_800D0548_arg1* arg1)
+void func_800D05F4(PFileLocator* arg0, func_800D0548_arg1* arg1)
 {
     SVECTOR control0;
     SVECTOR control1;
@@ -5993,7 +5993,7 @@ void func_800D05F4(func_800D0B30_t* arg0, func_800D0548_arg1* arg1)
     int angle0;
     int angle1;
 
-    if (arg0->mode & 0x80) {
+    if (arg0->reverse) {
         setVector(&start, arg1->saved.vx, arg1->saved.vy, arg1->saved.vz);
         setVector(&end, arg1->world.t[0], arg1->world.t[1], arg1->world.t[2]);
     } else {
@@ -6004,22 +6004,22 @@ void func_800D05F4(func_800D0B30_t* arg0, func_800D0548_arg1* arg1)
     setVector(&delta, end.vx - start.vx, end.vy - start.vy, end.vz - start.vz);
     distance =
         SquareRoot0(delta.vx * delta.vx + delta.vy * delta.vy + delta.vz * delta.vz);
-    control0.vz = distance * (((arg0->shape12 >> 8) & 15) - 8) / 8;
-    control1.vz = distance + distance * ((arg0->shape12 >> 12) - 8) / 8;
-    radius1 = arg0->radius * 32;
+    control0.vz = distance * (arg0->control0Along - 8) / 8;
+    control1.vz = distance + distance * (arg0->control1Along - 8) / 8;
+    radius1 = arg0->controlRadius * 32;
     radius0 = radius1;
 
-    if (arg0->radiusJitter) {
-        radius0 = radius1 + rand() % (arg0->radiusJitter * 32);
-        radius1 += rand() % (arg0->radiusJitter * 32);
+    if (arg0->controlRadiusJitter) {
+        radius0 = radius1 + rand() % (arg0->controlRadiusJitter * 32);
+        radius1 += rand() % (arg0->controlRadiusJitter * 32);
     }
 
-    angle1 = ((u_char)arg0->shape12 & 15) << 8;
+    angle1 = arg0->controlAngle << 8;
     angle0 = angle1;
 
-    if (arg0->shape12 & 0xF0) {
-        angle0 = angle1 + rand() % ((arg0->shape12 * 16) & 0xF00);
-        angle1 += rand() % ((arg0->shape12 * 16) & 0xF00);
+    if (arg0->controlAngleJitter) {
+        angle0 = angle1 + rand() % (arg0->controlAngleJitter << 8);
+        angle1 += rand() % (arg0->controlAngleJitter << 8);
     }
 
     control0.vx = (rcos(angle0) * radius0) >> 12;
@@ -6070,17 +6070,19 @@ void func_800D0984(EffectInstance* arg0, func_800D0548_arg1* arg1, int arg2)
 
 void func_800D0B08(MATRIX* arg0) { func_800CFE98(D_800F5310, arg0); }
 
-void func_800D0B30(func_800D0B30_t* arg0, SVECTOR* arg1, func_800D0B30_t2* arg2)
+void func_800D0B30(PFileLocator* arg0, SVECTOR* arg1, func_800D0B30_t2* arg2)
 {
     if (arg0->flags & 1) {
-        vs_battle_lerpSvector(arg0->unk14, D_800F5330[arg0->unk6], &arg2->unk8);
+        vs_battle_lerpSvector(
+            arg0->rotationRate, D_800F5330[arg0->rotationCurve], &arg2->unk8);
         arg1->vx += arg2->unk8.vx;
         arg1->vy = arg1->vy + arg2->unk8.vy;
         arg1->vz += arg2->unk8.vz;
         RotMatrix_gte(arg1, &arg2->unk48);
-        vs_battle_lerpVector(arg0->unk20, D_800F5330[arg0->unk4], &arg2->unk10);
+        vs_battle_lerpVector(
+            arg0->translation, D_800F5330[arg0->translationCurve], &arg2->unk10);
         TransMatrix(&arg2->unk48, &arg2->unk10);
-        vs_battle_lerpVector(arg0->unk2C, D_800F5330[arg0->unk7], &arg2->unk20);
+        vs_battle_lerpVector(arg0->scale, D_800F5330[arg0->scaleCurve], &arg2->unk20);
         ScaleMatrix(&arg2->unk48, &arg2->unk20);
         return;
     }
@@ -6118,8 +6120,8 @@ void func_800D0D08(EffectInstance* arg0)
     int i;
     func_800D0B30_t2* scratch = VS_SCRATCH_AT(func_800D0B30_t2*, 0x2C8);
 
-    for (i = 0; i < D_800F569C->effectSettings->slotCount; ++i) {
-        func_800D0B30_t* definition = &D_800F569C->block10Data[i];
+    for (i = 0; i < D_800F569C->effectSettings->locatorCount; ++i) {
+        PFileLocator* definition = &D_800F569C->locators[i];
         func_800D0548_arg1* state = &arg0->unk1C[i];
 
         func_800D0B30(definition, (SVECTOR*)state->rotation, scratch);
@@ -6942,8 +6944,8 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
 
     scratch->flags = effect->flags;
     scratch->unk28 = scratch->flags;
-    scratch->unk168 = effect->anchorSlot;
-    scratch->unk16C = effect->targetSlot;
+    scratch->unk168 = effect->anchorLocator;
+    scratch->unk16C = effect->targetLocator;
 
     if (scale != 0) {
         scratch->unk180 = scale;
@@ -7526,11 +7528,11 @@ int func_800D49A4(EffectInstance* arg0)
 
     if (((u_short)(arg0->unkD1C.unk38 - 6) < 16) || (arg0->unkD1C.unk38 == 0x21)
         || (arg0->unkD1C.unk38 == 0x24)) {
-        for (i = 0; i < D_800F569C->effectSettings->slotCount; ++i) {
+        for (i = 0; i < D_800F569C->effectSettings->locatorCount; ++i) {
             arg0->unk1C[i].position.vy = -128;
         }
     } else if ((arg0->unkD1C.unk38 == 0x38) && (arg0->unk10[3] == 0x2B)) {
-        for (i = 0; i < D_800F569C->effectSettings->slotCount; ++i) {
+        for (i = 0; i < D_800F569C->effectSettings->locatorCount; ++i) {
             arg0->unk1C[i].position.vy = 128;
         }
     }
@@ -8167,19 +8169,19 @@ void effectCommandActivateMapTile(EffectInstance* instance)
     }
 }
 
-void effectCommandStartTrail(EffectInstance* instance, u_char slot, u_char style)
+void effectCommandStartTrail(EffectInstance* instance, u_char locator, u_char style)
 {
     func_800D78B8();
-    startTrailEffect(
-        instance->unk1C[slot].actor, instance->unk1C[slot].bone, style % 10, style / 10);
+    startTrailEffect(instance->unk1C[locator].actor, instance->unk1C[locator].bone,
+        style % 10, style / 10);
     func_800D78CC();
 }
 
 void effectCommandStopTrails(void) { fadeOutTrails(0, 0); }
 
-void effectCommandSetSlotFlag(func_800D6508_t* instance, char slot)
+void effectCommandSetLocatorFlag(func_800D6508_t* instance, char locator)
 {
-    instance += slot;
+    instance += locator;
     instance->unk22_2 = 1;
 }
 
@@ -8197,9 +8199,9 @@ void effectCommandEndSourceActorLoop(EffectInstance* instance)
     }
 }
 
-void effectCommandReattachSlot(func_800D6508_t* instance, char slot)
+void effectCommandReattachLocator(func_800D6508_t* instance, char locator)
 {
-    instance += slot;
+    instance += locator;
     instance->unk22_0 = 0;
 }
 
@@ -8239,13 +8241,14 @@ void effectCommandUnlockMapLock(EffectInstance* instance)
     }
 }
 
-void effectCommandCameraLookAtSlot(EffectInstance* instance, u_char slot, u_char duration)
+void effectCommandCameraLookAtLocator(
+    EffectInstance* instance, u_char locator, u_char duration)
 {
     func_800D1B18(D_800F5520);
     func_800D1B18(&D_800F5520[1]);
-    D_800F5520[1].lookAt.vx = instance->unk1C[slot].world.t[0] * ONE;
-    D_800F5520[1].lookAt.vy = instance->unk1C[slot].world.t[1] * ONE;
-    D_800F5520[1].lookAt.vz = instance->unk1C[slot].world.t[2] * ONE;
+    D_800F5520[1].lookAt.vx = instance->unk1C[locator].world.t[0] * ONE;
+    D_800F5520[1].lookAt.vy = instance->unk1C[locator].world.t[1] * ONE;
+    D_800F5520[1].lookAt.vz = instance->unk1C[locator].world.t[2] * ONE;
     D_800F54D0 = 0;
     if (duration == 0) {
         duration = 1;
@@ -8304,7 +8307,7 @@ int updateActorCommandTrack(EffectInstance* instance, func_800D5780_t* track)
             break;
 
         case 5:
-            effectCommandSetSlotFlag((func_800D6508_t*)instance, arg0);
+            effectCommandSetLocatorFlag((func_800D6508_t*)instance, arg0);
             break;
 
         case 6:
@@ -8320,7 +8323,7 @@ int updateActorCommandTrack(EffectInstance* instance, func_800D5780_t* track)
             break;
 
         case 9:
-            effectCommandReattachSlot((func_800D6508_t*)instance, arg0);
+            effectCommandReattachLocator((func_800D6508_t*)instance, arg0);
             break;
 
         case 10:
@@ -8336,7 +8339,7 @@ int updateActorCommandTrack(EffectInstance* instance, func_800D5780_t* track)
             break;
 
         case 13:
-            effectCommandCameraLookAtSlot(instance, arg0, arg1);
+            effectCommandCameraLookAtLocator(instance, arg0, arg1);
             break;
 
         case 14:

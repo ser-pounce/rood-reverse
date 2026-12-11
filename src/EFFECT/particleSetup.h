@@ -47,7 +47,7 @@ void VS_PARTICLE_ORIGIN_FUNCTION(EffectDefinition* effect, func_800FA098_arg1* s
 
     vs_battle_lerpVector(effect->center,
         vs_battle_sampleCurve(effect->centerCurve, state->unkC), &scratch->unk98);
-    world = &instance->unk1C[effect->anchorSlot].world;
+    world = &instance->unk1C[effect->anchorLocator].world;
 
     VS_APPLY_ANCHOR(scratch, world)
 
@@ -230,9 +230,9 @@ void VS_PARTICLE_TARGET_FUNCTION(EffectDefinition* effect, func_800FA098_arg1* s
 
     switch (scratch->flags & 0x1C0) {
     case 0xC0:
-        applyVector(&scratch->unk13C, instance->unk1C[effect->targetSlot].world.t[0],
-            instance->unk1C[effect->targetSlot].world.t[1],
-            instance->unk1C[effect->targetSlot].world.t[2], +=);
+        applyVector(&scratch->unk13C, instance->unk1C[effect->targetLocator].world.t[0],
+            instance->unk1C[effect->targetLocator].world.t[1],
+            instance->unk1C[effect->targetLocator].world.t[2], +=);
         break;
 
     case 0x80:

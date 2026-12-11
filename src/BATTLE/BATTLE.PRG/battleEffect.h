@@ -50,30 +50,36 @@ typedef struct {
     u_char gravityCurve;
     u_char dragCurve;
     u_char stageCount;
-    u_char slotCount;
+    u_char locatorCount;
     u_char timelineIds[4];
 } PFileEffectSettings;
 
 typedef struct {
     u_short flags;
-    u_char unk2;
-    u_char unk3;
-    u_char unk4;
-    u_char curve;
-    u_char unk6;
-    u_char unk7;
-    u_short unk8;
-    u_short mode;
-    u_short unkC;
-    u_short limit : 8;
-    u_short radius : 4;
-    u_short radiusJitter : 4;
-    u_short unk10;
-    u_short shape12;
-    short unk14[6];
-    short unk20[6];
-    short unk2C[6];
-} func_800D0B30_t;
+    u_char anchorActor;
+    u_char anchorBone;
+    u_char translationCurve;
+    u_char motionCurve;
+    u_char rotationCurve;
+    u_char scaleCurve;
+    short rotationX;
+    u_char targetActor : 5;
+    u_char ease : 2;
+    u_char reverse : 1;
+    u_char targetBone;
+    short rotationY;
+    u_short lastFrame : 8;
+    u_short controlRadius : 4;
+    u_short controlRadiusJitter : 4;
+    short rotationZ;
+    u_char controlAngle : 4;
+    u_char controlAngleJitter : 4;
+    u_char control0Along : 4;
+    u_char control1Along : 4;
+    short rotationRate[6];
+    short translation[6];
+    short scale[6];
+} PFileLocator;
 
 typedef struct {
     u_short count;
@@ -154,8 +160,8 @@ typedef struct {
     u_char gCurve;
     u_char bCurve;
     u_char reserved;
-    u_char anchorSlot;
-    u_char targetSlot;
+    u_char anchorLocator;
+    u_char targetLocator;
     union {
         struct {
             u_char sides;
@@ -256,7 +262,7 @@ typedef struct {
     int scriptCount;
     u_short* scripts;
     PFileEffectSettings* effectSettings;
-    func_800D0B30_t* block10Data;
+    PFileLocator* locators;
     PFileBlock3* block3Data;
     u_char* block11Data;
     void* block12Data;

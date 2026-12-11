@@ -70,7 +70,7 @@ int VS_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     case 2:
         effect = &D_800F569C->effectDefinitions->definitions[state->effect];
         scratch->flags = effect->flags;
-        actorMatrix = &instance->unk1C[effect->anchorSlot].world;
+        actorMatrix = &instance->unk1C[effect->anchorLocator].world;
         effect = &D_800F569C->effectDefinitions->definitions[state->effect];
         fraction = func_800CFE1C(
             effect->radius, vs_battle_sampleCurve(effect->radiusCurve, state->age));
@@ -186,8 +186,8 @@ int VS_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         if (scratch->flags & 0x20000) {
-            SetRotMatrix(&instance->unk1C[effect->anchorSlot].view);
-            SetTransMatrix(&instance->unk1C[effect->anchorSlot].view);
+            SetRotMatrix(&instance->unk1C[effect->anchorLocator].view);
+            SetTransMatrix(&instance->unk1C[effect->anchorLocator].view);
         } else {
             SetRotMatrix(&vs_scratch.viewMatrix);
             SetTransMatrix(&vs_scratch.viewMatrix);

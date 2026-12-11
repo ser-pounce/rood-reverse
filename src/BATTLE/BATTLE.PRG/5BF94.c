@@ -312,7 +312,7 @@ int updateParticleTrack(EffectInstance*, func_800D5780_t*);
 int updateSfxTrack(EffectInstance*, func_800D5780_t*);
 int updateImpactTrack(EffectInstance*, ImpactTrackState*, int);
 int updateRenderTrack(EffectInstance*, func_800D5780_t*);
-int func_800D5E00(EffectInstance*, func_800D5780_t*);
+int updateVibrationTrack(EffectInstance*, func_800D5780_t*);
 int func_800D5F8C(EffectInstance*, func_800D5780_t*);
 int func_800D6048(EffectInstance*, func_800D5780_t*, int);
 int func_800D61AC(EffectInstance*, func_800D5780_t*);
@@ -7999,25 +7999,27 @@ int updateRenderTrack(EffectInstance* instance, func_800D5780_t* track)
     return 1;
 }
 
-int func_800D5E00(EffectInstance* actor, func_800D5780_t* event)
+int updateVibrationTrack(EffectInstance* instance, func_800D5780_t* track)
 {
     int result = 1;
-    u_short* data = (u_short*)event->unk0;
+    u_short* events = (u_short*)track->unk0;
     int play = 0;
     int i;
 
-    if ((data[event->unk6] & 0x1FF) != actor->unkD1C.unk30->unk2) {
+    if ((events[track->unk6] & 0x1FF) != instance->unkD1C.unk30->unk2) {
         return result;
     }
 
-    switch (data[event->unk6] >> 14) {
+    switch (events[track->unk6] >> 14) {
     case 1:
-        if (actor->unkD1C.unk0.type == 4 && actor->unkD1C.unk0.value.actor.actor == 0) {
+        if (instance->unkD1C.unk0.type == 4
+            && instance->unkD1C.unk0.value.actor.actor == 0) {
             play = 1;
         }
         break;
     case 2:
-        if (actor->unkD1C.unk18.type == 4 && actor->unkD1C.unk18.value.actor.actor == 0) {
+        if (instance->unkD1C.unk18.type == 4
+            && instance->unkD1C.unk18.value.actor.actor == 0) {
             play = 1;
         }
         break;
@@ -8036,13 +8038,14 @@ int func_800D5E00(EffectInstance* actor, func_800D5780_t* event)
     }
 
     if (play) {
-        u_char* sound = D_800F569C->block11Data;
-        vs_main_setVibrationBank(
-            sound + *(((data[event->unk6] >> 9) & 31) + ((PFileBlock11*)sound)->offsets),
+        u_char* patterns = D_800F569C->block11Data;
+        vs_main_setVibrationBank(patterns
+                + *(((events[track->unk6] >> 9) & 31)
+                    + ((PFileBlock11*)patterns)->offsets),
             255, 1);
     }
 
-    result = func_800D5780(event);
+    result = func_800D5780(track);
     return result;
 }
 
@@ -8387,7 +8390,7 @@ void func_800D6AEC(EffectInstance* arg0, int arg1)
                 temp = updateRenderTrack(arg0, temp_a1);
                 break;
             case 5:
-                temp = func_800D5E00(arg0, temp_a1);
+                temp = updateVibrationTrack(arg0, temp_a1);
                 break;
             case 6:
                 temp = func_800D5F8C(arg0, temp_a1);

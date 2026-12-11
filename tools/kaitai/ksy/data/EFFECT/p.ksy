@@ -21,7 +21,7 @@ enums:
     4: curves
     5: effect_definitions
     8: effect_scripts
-    9: type9
+    9: effect_settings
     10: type10
     11: type11
     12: type12
@@ -47,7 +47,7 @@ types:
             'block_type::curves': curves
             'block_type::effect_definitions': effect_definitions
             'block_type::effect_scripts': effect_scripts
-            'block_type::type9': raw_body
+            'block_type::effect_settings': effect_settings
             'block_type::type10': raw_body
             'block_type::type11': type11_body
             'block_type::type12': raw_body
@@ -804,6 +804,34 @@ types:
         2: aim_point_a
         3: aim_point_b
         4: world
+        
+  effect_settings:
+    seq:
+      - id: gravity
+        type: vector
+      - id: drag
+        type: lerp
+      - id: definition_count
+        type: u1
+        doc: Matches num_definitions where that block exists. Never read by the game.
+      - id: reserved
+        type: u1
+        valid: 0
+      - id: gravity_curve
+        type: u1
+      - id: drag_curve
+        type: u1
+      - id: stage_count
+        type: u1
+      - id: slot_count
+        type: u1
+      - id: timeline_ids
+        type: u1
+        repeat: expr
+        repeat-expr: '_io.size >= 26 ? 4 : 2'
+      - id: unused
+        size-eos: true
+        doc: Never read by the game.
 
   type11_body:
     seq:

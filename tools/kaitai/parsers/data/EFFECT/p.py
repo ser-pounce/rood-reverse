@@ -19,7 +19,7 @@ class P(KaitaiStruct):
         curves = 4
         effect_definitions = 5
         effect_scripts = 8
-        type9 = 9
+        effect_settings = 9
         type10 = 10
         type11 = 11
         type12 = 12
@@ -113,6 +113,11 @@ class P(KaitaiStruct):
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
                     self.body = P.EffectScripts(_io__raw_body, self, self._root)
+                elif _on == P.BlockType.effect_settings:
+                    pass
+                    self._raw_body = self._io.read_bytes(self.size - 4)
+                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
+                    self.body = P.EffectSettings(_io__raw_body, self, self._root)
                 elif _on == P.BlockType.effect_timelines:
                     pass
                     self._raw_body = self._io.read_bytes(self.size - 4)
@@ -148,11 +153,6 @@ class P(KaitaiStruct):
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
                     self.body = P.RawBody(_io__raw_body, self, self._root)
-                elif _on == P.BlockType.type9:
-                    pass
-                    self._raw_body = self._io.read_bytes(self.size - 4)
-                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
-                    self.body = P.RawBody(_io__raw_body, self, self._root)
                 else:
                     pass
                     self.body = self._io.read_bytes(self.size - 4)
@@ -171,6 +171,9 @@ class P(KaitaiStruct):
                     pass
                     self.body._fetch_instances()
                 elif _on == P.BlockType.effect_scripts:
+                    pass
+                    self.body._fetch_instances()
+                elif _on == P.BlockType.effect_settings:
                     pass
                     self.body._fetch_instances()
                 elif _on == P.BlockType.effect_timelines:
@@ -192,9 +195,6 @@ class P(KaitaiStruct):
                     pass
                     self.body._fetch_instances()
                 elif _on == P.BlockType.type13:
-                    pass
-                    self.body._fetch_instances()
-                elif _on == P.BlockType.type9:
                     pass
                     self.body._fetch_instances()
                 else:
@@ -502,6 +502,40 @@ class P(KaitaiStruct):
             for i in range(len(self.ops)):
                 pass
                 self.ops[i]._fetch_instances()
+
+
+
+    class EffectSettings(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.EffectSettings, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.gravity = P.Vector(self._io, self, self._root)
+            self.drag = P.Lerp(self._io, self, self._root)
+            self.definition_count = self._io.read_u1()
+            self.reserved = self._io.read_u1()
+            if not self.reserved == 0:
+                raise kaitaistruct.ValidationNotEqualError(0, self.reserved, self._io, u"/types/effect_settings/seq/3")
+            self.gravity_curve = self._io.read_u1()
+            self.drag_curve = self._io.read_u1()
+            self.stage_count = self._io.read_u1()
+            self.slot_count = self._io.read_u1()
+            self.timeline_ids = []
+            for i in range((4 if self._io.size() >= 26 else 2)):
+                self.timeline_ids.append(self._io.read_u1())
+
+            self.unused = self._io.read_bytes_full()
+
+
+        def _fetch_instances(self):
+            pass
+            self.gravity._fetch_instances()
+            self.drag._fetch_instances()
+            for i in range(len(self.timeline_ids)):
+                pass
 
 
 

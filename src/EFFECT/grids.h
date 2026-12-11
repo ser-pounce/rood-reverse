@@ -47,7 +47,7 @@ int VS_GRID_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     CVECTOR color;
     u_char u[9];
     u_char v[9];
-    D_800F53B8_t* battle = D_800F53BC;
+    EffectInstance* instance = D_800F53BC;
     func_800FA098_arg1* scratch = VS_SCRATCH_AT(func_800FA098_arg1*, 0x1D0);
     int alive = 1;
     int depthMode;
@@ -87,7 +87,7 @@ int VS_GRID_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     case 2:
         effect = &D_800F569C->block5Data->unk4[state->effect];
         scratch->flags = effect->flags;
-        matrix = &battle->unk1C[effect->unkC8].world;
+        matrix = &instance->unk1C[effect->unkC8].world;
         vs_battle_lerpVector(effect->unk18,
             vs_battle_sampleCurve(effect->unk8, state->age), &scratch->unk98);
 
@@ -198,8 +198,8 @@ int VS_GRID_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         if (scratch->flags & 0x20000) {
-            SetRotMatrix(&battle->unk1C[effect->unkC8].view);
-            SetTransMatrix(&battle->unk1C[effect->unkC8].view);
+            SetRotMatrix(&instance->unk1C[effect->unkC8].view);
+            SetTransMatrix(&instance->unk1C[effect->unkC8].view);
         } else {
             SetRotMatrix(&vs_scratch.viewMatrix);
             SetTransMatrix(&vs_scratch.viewMatrix);

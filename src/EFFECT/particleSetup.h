@@ -35,7 +35,7 @@ typedef struct {
 static int VS_PARTICLE_CORNER_STATE = 0;
 
 void VS_PARTICLE_ORIGIN_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1* scratch,
-    D_800F53B8_t* battle, func_800FA098_arg3* state)
+    EffectInstance* instance, func_800FA098_arg3* state)
 {
     int startX;
     SVECTOR* point;
@@ -47,7 +47,7 @@ void VS_PARTICLE_ORIGIN_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
 
     vs_battle_lerpVector(
         effect->unk18, vs_battle_sampleCurve(effect->unk8, state->unkC), &scratch->unk98);
-    world = &battle->unk1C[effect->unkC8].world;
+    world = &instance->unk1C[effect->unkC8].world;
 
     VS_APPLY_ANCHOR(scratch, world)
 
@@ -219,7 +219,7 @@ void VS_PARTICLE_ORIGIN_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
 }
 
 void VS_PARTICLE_TARGET_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1* scratch,
-    D_800F53B8_t* battle, func_800FA098_arg3* state)
+    EffectInstance* instance, func_800FA098_arg3* state)
 {
     int i;
 
@@ -230,9 +230,9 @@ void VS_PARTICLE_TARGET_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
 
     switch (scratch->flags & 0x1C0) {
     case 0xC0:
-        applyVector(&scratch->unk13C, battle->unk1C[effect->unkC9].world.t[0],
-            battle->unk1C[effect->unkC9].world.t[1],
-            battle->unk1C[effect->unkC9].world.t[2], +=);
+        applyVector(&scratch->unk13C, instance->unk1C[effect->unkC9].world.t[0],
+            instance->unk1C[effect->unkC9].world.t[1],
+            instance->unk1C[effect->unkC9].world.t[2], +=);
         break;
 
     case 0x80:
@@ -258,7 +258,7 @@ void VS_PARTICLE_TARGET_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
 }
 
 void VS_PARTICLE_CONTROL_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1* scratch,
-    D_800F53B8_t* battle, func_800FA098_arg3* state)
+    EffectInstance* instance, func_800FA098_arg3* state)
 {
     int i;
 

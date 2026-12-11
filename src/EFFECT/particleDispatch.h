@@ -13,7 +13,7 @@ int VS_PARTICLE_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     short largest;
     func_800FA098_arg1* scratch = VS_SCRATCH_AT(func_800FA098_arg1*, 0x1D0);
     func_800FA098_arg3* state = arg0->unk8;
-    D_800F53B8_t* battle = D_800F53BC;
+    EffectInstance* instance = D_800F53BC;
     int alive = 1;
 
     switch (arg1) {
@@ -55,14 +55,14 @@ int VS_PARTICLE_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         if (state->unk8 <= 0) {
-            VS_PARTICLE_ORIGIN_FUNCTION(effect, scratch, battle, state);
-            VS_PARTICLE_TARGET_FUNCTION(effect, scratch, battle, state);
+            VS_PARTICLE_ORIGIN_FUNCTION(effect, scratch, instance, state);
+            VS_PARTICLE_TARGET_FUNCTION(effect, scratch, instance, state);
             state->unk8 = effect->unk34[5][2];
         }
 
         --state->unk8;
-        VS_PARTICLE_CONTROL_FUNCTION(effect, scratch, battle, state);
-        VS_PARTICLE_RENDER_FUNCTION(effect, scratch, battle, state);
+        VS_PARTICLE_CONTROL_FUNCTION(effect, scratch, instance, state);
+        VS_PARTICLE_RENDER_FUNCTION(effect, scratch, instance, state);
         ++state->unkC;
 
         if (state->unk0 != 0) {

@@ -19,7 +19,7 @@ typedef struct {
 } vs_ParticlePrim;
 
 void VS_PARTICLE_RENDER_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1* scratch,
-    D_800F53B8_t* battle, func_800FA098_arg3* state)
+    EffectInstance* instance, func_800FA098_arg3* state)
 {
     vs_ParticlePrim quad;
     DVECTOR screen[10];
@@ -65,8 +65,8 @@ void VS_PARTICLE_RENDER_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
     color.cd = primPolyGT4SemiTrans;
 
     if (scratch->flags & 0x20000) {
-        SetRotMatrix(&battle->unk1C[effect->unkC8].view);
-        SetTransMatrix(&battle->unk1C[effect->unkC8].view);
+        SetRotMatrix(&instance->unk1C[effect->unkC8].view);
+        SetTransMatrix(&instance->unk1C[effect->unkC8].view);
     } else {
         SetRotMatrix(&vs_scratch.viewMatrix);
         SetTransMatrix(&vs_scratch.viewMatrix);

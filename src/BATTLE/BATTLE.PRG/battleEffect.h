@@ -263,8 +263,8 @@ typedef struct func_800D2904_t {
     func_800D52A4_t motion;
     TextureScriptState unk3C;
     u_int flags;
-    u_char unk60;
-    u_int unk60_8 : 4;
+    u_char scale;
+    u_int depthMode : 4;
     u_int unk60_12 : 4;
     short unk62[3];
     short lifetime;
@@ -333,9 +333,9 @@ typedef struct {
     int unk3C;
 } D_800F53B8_t3;
 
-typedef struct D_800F53B8_t {
-    struct D_800F53B8_t* next;
-    struct D_800F53B8_t* previous;
+typedef struct EffectInstance {
+    struct EffectInstance* next;
+    struct EffectInstance* previous;
     char unk8;
     char unk9;
     u_short unkA;
@@ -348,7 +348,7 @@ typedef struct D_800F53B8_t {
     func_800D2904_t* unk18;
     func_800D0548_arg1 unk1C[16];
     D_800F53B8_t3 unkD1C;
-} D_800F53B8_t;
+} EffectInstance;
 
 void vs_battle_addVecToSvec(VECTOR* arg0, SVECTOR* arg1, VECTOR* arg2);
 void vs_battle_lerp2DVector(short* src, int t, int* vec);
@@ -382,7 +382,8 @@ void vs_battle_splineInterpolate(
     SVECTOR* p0, SVECTOR* p1, SVECTOR* p2, SVECTOR* p3, int t, SVECTOR* out);
 void vs_battle_svecToVec(SVECTOR* arg0, VECTOR* arg1);
 void vs_battle_vecToSvec(VECTOR* arg0, SVECTOR* arg1);
-void func_800D2ADC(D_800F53B8_t*, int, int, int, func_800D2904_t*);
+void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int depthMode,
+    func_800D2904_t* parent);
 void func_800D6CCC(int* arg0);
 void initTextureScript(TextureScriptState* state, int textureIndex, int scriptIndex);
 
@@ -402,7 +403,7 @@ typedef struct {
 void func_800D1B18(D_800F54D8_t*);
 void func_800D1E20(int);
 extern SVECTOR D_800F5310[];
-extern D_800F53B8_t* D_800F53BC;
+extern EffectInstance* D_800F53BC;
 extern short D_800F54D0;
 extern D_800F54D8_t D_800F5520[2];
 extern short D_800F55A0;

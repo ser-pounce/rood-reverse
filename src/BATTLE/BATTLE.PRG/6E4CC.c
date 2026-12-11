@@ -116,7 +116,7 @@ void func_800D6E44(func_800D2904_t* node)
 {
     u_char* curveSizes = D_800F569C->curveBlock->curveSizes;
     int projection = vs_main_projectionDistance << 10;
-    D_800F53B8_t* effect = D_800F53BC;
+    EffectInstance* effect = D_800F53BC;
 
     gte_ldcr(0, 11);
     gte_ldcr(ONE, 12);
@@ -217,7 +217,7 @@ void func_800D6E44(func_800D2904_t* node)
         gte_stsxy2reg(xy);
         gte_stsz3reg(sz);
 
-        flags = *(u_int*)&node->unk60;
+        flags = *(u_int*)&node->scale;
         sz >>= 2;
 
         if (flags & 0xF00) {
@@ -356,14 +356,14 @@ void func_800D6E44(func_800D2904_t* node)
 
         __asm__ volatile("mflo %0" : "=r"(xy));
 
-        cos = rcos(node->unk3C.angle) * node->unk60 / 4;
+        cos = rcos(node->unk3C.angle) * node->scale / 4;
 
         __asm__ volatile("mult %1,%2;"
                          "mflo %0"
             : "=r"(cos)
             : "r"(xy), "r"(cos));
 
-        sin = rsin(node->unk3C.angle) * node->unk60 / 4;
+        sin = rsin(node->unk3C.angle) * node->scale / 4;
 
         __asm__ volatile("sra %1,%1,12;"
                          "mult %2,%3;"

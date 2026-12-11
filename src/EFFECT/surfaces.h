@@ -39,7 +39,7 @@
         int heightSpeed;                                                                 \
         int age;                                                                         \
         int factors[rows];                                                               \
-        TextureScriptState texture;                                                          \
+        TextureScriptState texture;                                                      \
     } name;
 
 VS_SURFACE_STATE_TYPE(vs_SurfaceState, 5)
@@ -67,7 +67,7 @@ int VS_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     CVECTOR colors[VS_SURFACE_ROWS];
     u_char u[VS_SURFACE_TEXTURE_COLUMNS + 1];
     u_char v[VS_SURFACE_ROWS];
-    D_800F53B8_t* battle;
+    EffectInstance* instance;
     int alive;
     int heightStep;
     int row;
@@ -88,7 +88,7 @@ int VS_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
 
     alive = 1;
     state = arg0->unk8;
-    battle = D_800F53BC;
+    instance = D_800F53BC;
 
     switch (arg1) {
     case 1:
@@ -142,7 +142,7 @@ int VS_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     case 2:
         effect = &D_800F569C->block5Data->unk4[state->effect];
         scratch->flags = effect->flags;
-        actorMatrix = &battle->unk1C[effect->unkC8].world;
+        actorMatrix = &instance->unk1C[effect->unkC8].world;
         vs_battle_lerpVector(effect->unk18,
             vs_battle_sampleCurve(effect->unk8, state->age), &scratch->unk98);
 
@@ -249,8 +249,8 @@ int VS_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         if (scratch->flags & 0x20000) {
-            SetRotMatrix(&battle->unk1C[effect->unkC8].view);
-            SetTransMatrix(&battle->unk1C[effect->unkC8].view);
+            SetRotMatrix(&instance->unk1C[effect->unkC8].view);
+            SetTransMatrix(&instance->unk1C[effect->unkC8].view);
         } else {
             SetRotMatrix(&vs_scratch.viewMatrix);
             SetTransMatrix(&vs_scratch.viewMatrix);

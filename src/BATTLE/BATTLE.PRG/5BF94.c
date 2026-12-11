@@ -84,10 +84,11 @@ typedef struct {
 } func_800D55A4_t;
 
 typedef struct {
-    u_short unk0;
-    u_char unk2;
-    u_char unk3;
-} func_800D6894_t;
+    u_short frame : 9;
+    u_short command : 7;
+    u_char arg0;
+    u_char arg1;
+} PFileActorCommandEvent;
 
 typedef struct {
     ActionEffectTarget* unk0;
@@ -317,11 +318,11 @@ int updateSourceActorColorTrack(EffectInstance*, func_800D5780_t*);
 int updateTargetActorColorTrack(EffectInstance*, func_800D5780_t*, int);
 int updateOtherActorColorTrack(EffectInstance*, func_800D5780_t*);
 int updateSceneColorTrack(EffectInstance*, func_800D5780_t*);
-void func_800D6448(EffectInstance*, u_char, u_char);
-void func_800D65D8(EffectInstance*, u_char);
-void func_800D6628(EffectInstance*, u_char);
-void func_800D66FC(EffectInstance*, u_char, u_char);
-void func_800D67C4(EffectInstance*, u_char);
+void effectCommandStartTrail(EffectInstance*, u_char, u_char);
+void effectCommandSetWeaponGlow(EffectInstance*, u_char);
+void effectCommandPlayActorAnimation(EffectInstance*, u_char);
+void effectCommandCameraLookAtSlot(EffectInstance*, u_char, u_char);
+void effectCommandCameraReset(EffectInstance*, u_char);
 int func_800D6A18(EffectInstance*, func_800D5780_t*);
 void func_800D1EF0(int, int, int, int, int, int, int);
 void func_800D6AEC(EffectInstance*, int);
@@ -8138,211 +8139,215 @@ int updateBackgroundColorTrack(EffectInstance* instance, func_800D5780_t* track)
     return 1;
 }
 
-void func_800D6388(EffectInstance* arg0)
+void effectCommandApplyTargetEffect(EffectInstance* instance)
 {
-    if (arg0->unkD1C.unk18.type == 4) {
-        func_8006CB04(arg0->unkD1C.unk18.value.actor.actor, NULL);
+    if (instance->unkD1C.unk18.type == 4) {
+        func_8006CB04(instance->unkD1C.unk18.value.actor.actor, NULL);
     } else {
-        func_8006CB04(
-            arg0->unkD1C.unk18.value.position.pad, &arg0->unkD1C.unk18.value.position);
+        func_8006CB04(instance->unkD1C.unk18.value.position.pad,
+            &instance->unkD1C.unk18.value.position);
     }
 }
 
-void func_800D63D0(EffectInstance* arg0)
+void effectCommandApplySourceEffect(EffectInstance* instance)
 {
-    if (arg0->unkD1C.unk0.type == 4) {
-        func_8006CA20(arg0->unkD1C.unk0.value.actor.actor, NULL);
+    if (instance->unkD1C.unk0.type == 4) {
+        func_8006CA20(instance->unkD1C.unk0.value.actor.actor, NULL);
     } else {
-        func_8006CA20(
-            arg0->unkD1C.unk0.value.position.pad, &arg0->unkD1C.unk0.value.position);
+        func_8006CA20(instance->unkD1C.unk0.value.position.pad,
+            &instance->unkD1C.unk0.value.position);
     }
 }
 
-void func_800D6418(EffectInstance* arg0)
+void effectCommandActivateMapTile(EffectInstance* instance)
 {
-    if (arg0->unkD1C.unk18.type == 5) {
-        func_8006CDD8(&arg0->unkD1C.unk18.value.position);
+    if (instance->unkD1C.unk18.type == 5) {
+        func_8006CDD8(&instance->unkD1C.unk18.value.position);
     }
 }
 
-void func_800D6448(EffectInstance* arg0, u_char arg1, u_char arg2)
+void effectCommandStartTrail(EffectInstance* instance, u_char slot, u_char style)
 {
     func_800D78B8();
     startTrailEffect(
-        arg0->unk1C[arg1].actor, arg0->unk1C[arg1].bone, arg2 % 10, arg2 / 10);
+        instance->unk1C[slot].actor, instance->unk1C[slot].bone, style % 10, style / 10);
     func_800D78CC();
 }
 
-void func_800D64E4(void) { fadeOutTrails(0, 0); }
+void effectCommandStopTrails(void) { fadeOutTrails(0, 0); }
 
-void func_800D6508(func_800D6508_t* arg0, char arg1)
+void effectCommandSetSlotFlag(func_800D6508_t* instance, char slot)
 {
-    arg0 += arg1;
-    arg0->unk22_2 = 1;
+    instance += slot;
+    instance->unk22_2 = 1;
 }
 
-void func_800D6538(EffectInstance* arg0) { arg0->unkD1C.unk30->unk1 |= 1; }
-
-void func_800D6554(void) { func_8006CE50(); }
-
-void func_800D6574(EffectInstance* arg0)
+void effectCommandPauseScript(EffectInstance* instance)
 {
-    if (arg0->unkD1C.unk0.type == 4) {
-        func_8006CDB8(arg0->unkD1C.unk0.value.actor.actor);
+    instance->unkD1C.unk30->unk1 |= 1;
+}
+
+void effectCommandFreezeCloudstone(void) { func_8006CE50(); }
+
+void effectCommandEndSourceActorLoop(EffectInstance* instance)
+{
+    if (instance->unkD1C.unk0.type == 4) {
+        func_8006CDB8(instance->unkD1C.unk0.value.actor.actor);
     }
 }
 
-void func_800D65A8(func_800D6508_t* arg0, char arg1)
+void effectCommandReattachSlot(func_800D6508_t* instance, char slot)
 {
-    arg0 += arg1;
-    arg0->unk22_0 = 0;
+    instance += slot;
+    instance->unk22_0 = 0;
 }
 
-void func_800D65D8(EffectInstance* arg0, u_char arg1)
+void effectCommandSetWeaponGlow(EffectInstance* instance, u_char brightness)
 {
 
-    if (arg0->unkD1C.unkC.type == 4) {
-        if (arg1 != 0) {
-            func_8009F898(arg0->unkD1C.unkC.value.actor.actor, 1, arg1);
+    if (instance->unkD1C.unkC.type == 4) {
+        if (brightness != 0) {
+            func_8009F898(instance->unkD1C.unkC.value.actor.actor, 1, brightness);
 
         } else {
-            func_8009F898(arg0->unkD1C.unkC.value.actor.actor, 0, 0);
+            func_8009F898(instance->unkD1C.unkC.value.actor.actor, 0, 0);
         }
     }
 }
 
-void func_800D6628(EffectInstance* arg0, u_char arg1)
+void effectCommandPlayActorAnimation(EffectInstance* instance, u_char animation)
 {
     int var;
 
-    if (arg0->unkD1C.unkC.type == 4) {
-        if (arg1 < 4) {
-            func_800AE68C(arg0->unkD1C.unkC.value.actor.actor, arg1);
+    if (instance->unkD1C.unkC.type == 4) {
+        if (animation < 4) {
+            func_800AE68C(instance->unkD1C.unkC.value.actor.actor, animation);
         } else {
             do {
                 var = rand() % 3;
             } while (var == D_800EC4B8);
-            func_800AE68C(arg0->unkD1C.unkC.value.actor.actor, D_800EC4B8 = var);
+            func_800AE68C(instance->unkD1C.unkC.value.actor.actor, D_800EC4B8 = var);
         }
     }
 }
 
-void func_800D66CC(EffectInstance* arg0)
+void effectCommandUnlockMapLock(EffectInstance* instance)
 {
-    if (arg0->unkD1C.unk18.type == 5) {
-        func_8006CE70(&arg0->unkD1C.unk18.value.position);
+    if (instance->unkD1C.unk18.type == 5) {
+        func_8006CE70(&instance->unkD1C.unk18.value.position);
     }
 }
 
-void func_800D66FC(EffectInstance* arg0, u_char arg1, u_char arg2)
+void effectCommandCameraLookAtSlot(EffectInstance* instance, u_char slot, u_char duration)
 {
     func_800D1B18(D_800F5520);
     func_800D1B18(&D_800F5520[1]);
-    D_800F5520[1].lookAt.vx = arg0->unk1C[arg1].world.t[0] * ONE;
-    D_800F5520[1].lookAt.vy = arg0->unk1C[arg1].world.t[1] * ONE;
-    D_800F5520[1].lookAt.vz = arg0->unk1C[arg1].world.t[2] * ONE;
+    D_800F5520[1].lookAt.vx = instance->unk1C[slot].world.t[0] * ONE;
+    D_800F5520[1].lookAt.vy = instance->unk1C[slot].world.t[1] * ONE;
+    D_800F5520[1].lookAt.vz = instance->unk1C[slot].world.t[2] * ONE;
     D_800F54D0 = 0;
-    if (arg2 == 0) {
-        arg2 = 1;
+    if (duration == 0) {
+        duration = 1;
     }
-    D_800F55A0 = arg2;
+    D_800F55A0 = duration;
     func_800D1E20(2);
 }
 
-void func_800D67C4(EffectInstance* arg0, u_char arg1)
+void effectCommandCameraReset(EffectInstance* instance, u_char duration)
 {
     func_800D1B18(D_800F5520);
     D_800F5520[1] = D_800F55A8;
     D_800F54D0 = 0;
-    if (arg1 == 0) {
-        arg1 = 1;
+    if (duration == 0) {
+        duration = 1;
     }
-    D_800F55A0 = arg1;
+    D_800F55A0 = duration;
     func_800D1E20(2);
 }
 
-void func_800D6860(EffectInstance* arg0)
+void effectCommandOpenBattleAbilityWindow(EffectInstance* instance)
 {
-    if (arg0->unkD1C.unk24.type == 4) {
-        func_80069C6C(arg0->unkD1C.unk24.value.actor.actor);
+    if (instance->unkD1C.unk24.type == 4) {
+        func_80069C6C(instance->unkD1C.unk24.value.actor.actor);
     }
 }
 
-int func_800D6894(EffectInstance* arg0, func_800D5780_t* arg1)
+int updateActorCommandTrack(EffectInstance* instance, func_800D5780_t* track)
 {
-    func_800D6894_t* temp_a2 = (func_800D6894_t*)(arg1->unk0 - (-arg1->unk6));
+    PFileActorCommandEvent* event =
+        (PFileActorCommandEvent*)(track->unk0 - (-track->unk6));
 
-    if ((temp_a2->unk0 & 0x1FF) == arg0->unkD1C.unk30->unk2) {
-        u_char temp_a1_2 = temp_a2->unk2;
-        u_char temp_a2_2 = temp_a2->unk3;
+    if (event->frame == instance->unkD1C.unk30->unk2) {
+        u_char arg0 = event->arg0;
+        u_char arg1 = event->arg1;
 
-        switch (temp_a2->unk0 >> 9) {
+        switch (event->command) {
         case 0:
-            func_800D6388(arg0);
+            effectCommandApplyTargetEffect(instance);
             break;
 
         case 1:
-            func_800D63D0(arg0);
+            effectCommandApplySourceEffect(instance);
             break;
 
         case 2:
-            func_800D6418(arg0);
+            effectCommandActivateMapTile(instance);
             break;
 
         case 3:
-            func_800D6448(arg0, temp_a1_2, temp_a2_2);
+            effectCommandStartTrail(instance, arg0, arg1);
             break;
 
         case 4:
-            func_800D64E4();
+            effectCommandStopTrails();
             break;
 
         case 5:
-            func_800D6508((func_800D6508_t*)arg0, temp_a1_2);
+            effectCommandSetSlotFlag((func_800D6508_t*)instance, arg0);
             break;
 
         case 6:
-            func_800D6538(arg0);
+            effectCommandPauseScript(instance);
             break;
 
         case 7:
-            func_800D6554();
+            effectCommandFreezeCloudstone();
             break;
 
         case 8:
-            func_800D6574(arg0);
+            effectCommandEndSourceActorLoop(instance);
             break;
 
         case 9:
-            func_800D65A8((func_800D6508_t*)arg0, temp_a1_2);
+            effectCommandReattachSlot((func_800D6508_t*)instance, arg0);
             break;
 
         case 10:
-            func_800D65D8(arg0, temp_a1_2);
+            effectCommandSetWeaponGlow(instance, arg0);
             break;
 
         case 11:
-            func_800D6628(arg0, temp_a1_2);
+            effectCommandPlayActorAnimation(instance, arg0);
             break;
 
         case 12:
-            func_800D66CC(arg0);
+            effectCommandUnlockMapLock(instance);
             break;
 
         case 13:
-            func_800D66FC(arg0, temp_a1_2, temp_a2_2);
+            effectCommandCameraLookAtSlot(instance, arg0, arg1);
             break;
 
         case 14:
-            func_800D67C4(arg0, temp_a1_2);
+            effectCommandCameraReset(instance, arg0);
             break;
 
         case 15:
-            func_800D6860(arg0);
+            effectCommandOpenBattleAbilityWindow(instance);
             break;
         }
 
-        return func_800D5780(arg1);
+        return func_800D5780(track);
     }
 
     return 1;
@@ -8412,7 +8417,7 @@ void func_800D6AEC(EffectInstance* arg0, int arg1)
                 temp = updateBackgroundColorTrack(arg0, temp_a1);
                 break;
             case 12:
-                temp = func_800D6894(arg0, temp_a1);
+                temp = updateActorCommandTrack(arg0, temp_a1);
                 break;
             case 13:
                 temp = func_800D6A18(arg0, temp_a1);

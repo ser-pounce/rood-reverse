@@ -193,13 +193,13 @@ typedef struct {
 } func_800D0B30_t2;
 
 typedef struct {
-    short unk0;
-    short unk2;
-    unsigned char unk4;
-    unsigned char unk5;
-    unsigned char unk6;
-    unsigned char unk7;
-} func_800D6310_t;
+    short frame;
+    short duration;
+    unsigned char rOffset;
+    unsigned char gOffset;
+    unsigned char bOffset;
+    unsigned char mode;
+} PFileColorEvent;
 
 typedef struct {
     u_int frame : 9;
@@ -313,10 +313,10 @@ int updateSfxTrack(EffectInstance*, func_800D5780_t*);
 int updateImpactTrack(EffectInstance*, ImpactTrackState*, int);
 int updateRenderTrack(EffectInstance*, func_800D5780_t*);
 int updateVibrationTrack(EffectInstance*, func_800D5780_t*);
-int func_800D5F8C(EffectInstance*, func_800D5780_t*);
-int func_800D6048(EffectInstance*, func_800D5780_t*, int);
-int func_800D61AC(EffectInstance*, func_800D5780_t*);
-int func_800D6298(EffectInstance*, func_800D5780_t*);
+int updateSourceActorColorTrack(EffectInstance*, func_800D5780_t*);
+int updateTargetActorColorTrack(EffectInstance*, func_800D5780_t*, int);
+int updateOtherActorColorTrack(EffectInstance*, func_800D5780_t*);
+int updateSceneColorTrack(EffectInstance*, func_800D5780_t*);
 void func_800D6448(EffectInstance*, u_char, u_char);
 void func_800D65D8(EffectInstance*, u_char);
 void func_800D6628(EffectInstance*, u_char);
@@ -8040,8 +8040,8 @@ int updateVibrationTrack(EffectInstance* instance, func_800D5780_t* track)
     if (play) {
         u_char* patterns = D_800F569C->block11Data;
         vs_main_setVibrationBank(patterns
-                + *(((events[track->unk6] >> 9) & 31)
-                    + ((PFileBlock11*)patterns)->offsets),
+                                     + *(((events[track->unk6] >> 9) & 31)
+                                         + ((PFileBlock11*)patterns)->offsets),
             255, 1);
     }
 
@@ -8049,88 +8049,91 @@ int updateVibrationTrack(EffectInstance* instance, func_800D5780_t* track)
     return result;
 }
 
-int func_800D5F8C(EffectInstance* arg0, func_800D5780_t* arg1)
+int updateSourceActorColorTrack(EffectInstance* instance, func_800D5780_t* track)
 {
-    func_800D6310_t* temp_s0 = (func_800D6310_t*)arg1->unk0 + arg1->unk6;
+    PFileColorEvent* event = (PFileColorEvent*)track->unk0 + track->unk6;
 
-    if (temp_s0->unk0 == arg0->unkD1C.unk30->unk2) {
-        if ((arg0->unkD1C.unkC.type == 4)
-            && (vs_battle_getActorFlags(arg0->unkD1C.unkC.value.actor.actor) & 2)) {
-            transformActorColors(temp_s0->unk7, temp_s0->unk2,
-                arg0->unkD1C.unkC.value.actor.actor, temp_s0->unk4 - 0x80,
-                temp_s0->unk5 - 0x80, temp_s0->unk6 - 0x80);
+    if (event->frame == instance->unkD1C.unk30->unk2) {
+        if ((instance->unkD1C.unkC.type == 4)
+            && (vs_battle_getActorFlags(instance->unkD1C.unkC.value.actor.actor) & 2)) {
+            transformActorColors(event->mode, event->duration,
+                instance->unkD1C.unkC.value.actor.actor, event->rOffset - 0x80,
+                event->gOffset - 0x80, event->bOffset - 0x80);
         }
-        return func_800D5780(arg1);
+        return func_800D5780(track);
     }
     return 1;
 }
 
-int func_800D6048(EffectInstance* arg0, func_800D5780_t* arg1, int arg2)
+int updateTargetActorColorTrack(
+    EffectInstance* instance, func_800D5780_t* track, int allTargets)
 {
     int i;
-    func_800D6310_t* entry = (func_800D6310_t*)arg1->unk0 + arg1->unk6;
+    PFileColorEvent* event = (PFileColorEvent*)track->unk0 + track->unk6;
 
-    if (entry->unk0 != arg0->unkD1C.unk30->unk2) {
+    if (event->frame != instance->unkD1C.unk30->unk2) {
         return 1;
     }
 
-    if (arg2 != 0) {
+    if (allTargets != 0) {
         ActionEffectRequest* effect = &D_800F5230;
 
         for (i = 0; i < D_800F5230.count; ++i) {
             if ((effect->targets[i].type == 4)
                 && (vs_battle_getActorFlags(effect->targets[i].value.actor.actor) & 2)) {
-                transformActorColors(entry->unk7, entry->unk2,
-                    effect->targets[i].value.actor.actor, entry->unk4 - 128,
-                    entry->unk5 - 128, entry->unk6 - 128);
+                transformActorColors(event->mode, event->duration,
+                    effect->targets[i].value.actor.actor, event->rOffset - 128,
+                    event->gOffset - 128, event->bOffset - 128);
             }
         }
-    } else if ((arg0->unkD1C.unk24.type == 4)
-               && (vs_battle_getActorFlags(arg0->unkD1C.unk24.value.actor.actor) & 2)) {
-        transformActorColors(entry->unk7, entry->unk2,
-            arg0->unkD1C.unk24.value.actor.actor, entry->unk4 - 128, entry->unk5 - 128,
-            entry->unk6 - 128);
+    } else if ((instance->unkD1C.unk24.type == 4)
+               && (vs_battle_getActorFlags(instance->unkD1C.unk24.value.actor.actor)
+                   & 2)) {
+        transformActorColors(event->mode, event->duration,
+            instance->unkD1C.unk24.value.actor.actor, event->rOffset - 128,
+            event->gOffset - 128, event->bOffset - 128);
     }
-    return func_800D5780(arg1);
+    return func_800D5780(track);
 }
 
-int func_800D61AC(EffectInstance* arg0, func_800D5780_t* arg1)
+int updateOtherActorColorTrack(EffectInstance* instance, func_800D5780_t* track)
 {
     int i;
-    func_800D6310_t* temp_s2 = (func_800D6310_t*)(arg1->unk0 + (arg1->unk6 * 2));
+    PFileColorEvent* event = (PFileColorEvent*)(track->unk0 + (track->unk6 * 2));
 
-    if (temp_s2->unk0 == arg0->unkD1C.unk30->unk2) {
+    if (event->frame == instance->unkD1C.unk30->unk2) {
         for (i = 0; i < D_800F5230.otherCount; ++i) {
             if (vs_battle_getActorFlags(D_800F5230.others[i]) & 2) {
-                transformActorColors(temp_s2->unk7, temp_s2->unk2, D_800F5230.others[i],
-                    temp_s2->unk4 - 0x80, (temp_s2->unk5 - 0x80), (temp_s2->unk6 - 0x80));
+                transformActorColors(event->mode, event->duration, D_800F5230.others[i],
+                    event->rOffset - 0x80, (event->gOffset - 0x80),
+                    (event->bOffset - 0x80));
             }
         }
-        return func_800D5780(arg1);
+        return func_800D5780(track);
     }
     return 1;
 }
 
-int func_800D6298(EffectInstance* arg0, func_800D5780_t* arg1)
+int updateSceneColorTrack(EffectInstance* instance, func_800D5780_t* track)
 {
-    func_800D6310_t* temp_a3 = (func_800D6310_t*)arg1->unk0 + (arg1->unk6);
+    PFileColorEvent* event = (PFileColorEvent*)track->unk0 + (track->unk6);
 
-    if (temp_a3->unk0 == arg0->unkD1C.unk30->unk2) {
-        transformSceneColors(temp_a3->unk7, temp_a3->unk2, temp_a3->unk4 - 0x80,
-            temp_a3->unk5 - 0x80, (temp_a3->unk6 - 0x80));
-        return func_800D5780(arg1);
+    if (event->frame == instance->unkD1C.unk30->unk2) {
+        transformSceneColors(event->mode, event->duration, event->rOffset - 0x80,
+            event->gOffset - 0x80, (event->bOffset - 0x80));
+        return func_800D5780(track);
     }
     return 1;
 }
 
-int func_800D6310(EffectInstance* arg0, func_800D5780_t* arg1)
+int updateBackgroundColorTrack(EffectInstance* instance, func_800D5780_t* track)
 {
-    func_800D6310_t* temp_a3 = (func_800D6310_t*)(arg1->unk0 + arg1->unk6 * 2);
+    PFileColorEvent* event = (PFileColorEvent*)(track->unk0 + track->unk6 * 2);
 
-    if (temp_a3->unk0 == arg0->unkD1C.unk30->unk2) {
-        transformBackgroundColors(temp_a3->unk7, temp_a3->unk2, temp_a3->unk4 - 0x80,
-            temp_a3->unk5 - 0x80, temp_a3->unk6 - 0x80);
-        return func_800D5780(arg1);
+    if (event->frame == instance->unkD1C.unk30->unk2) {
+        transformBackgroundColors(event->mode, event->duration, event->rOffset - 0x80,
+            event->gOffset - 0x80, event->bOffset - 0x80);
+        return func_800D5780(track);
     }
     return 1;
 }
@@ -8393,19 +8396,20 @@ void func_800D6AEC(EffectInstance* arg0, int arg1)
                 temp = updateVibrationTrack(arg0, temp_a1);
                 break;
             case 6:
-                temp = func_800D5F8C(arg0, temp_a1);
+                temp = updateSourceActorColorTrack(arg0, temp_a1);
                 break;
             case 7:
-                temp = func_800D6048(arg0, temp_a1, arg0->unkD1C.unk30->unk1 & 2);
+                temp = updateTargetActorColorTrack(
+                    arg0, temp_a1, arg0->unkD1C.unk30->unk1 & 2);
                 break;
             case 8:
-                temp = func_800D61AC(arg0, temp_a1);
+                temp = updateOtherActorColorTrack(arg0, temp_a1);
                 break;
             case 9:
-                temp = func_800D6298(arg0, temp_a1);
+                temp = updateSceneColorTrack(arg0, temp_a1);
                 break;
             case 10:
-                temp = func_800D6310(arg0, temp_a1);
+                temp = updateBackgroundColorTrack(arg0, temp_a1);
                 break;
             case 12:
                 temp = func_800D6894(arg0, temp_a1);

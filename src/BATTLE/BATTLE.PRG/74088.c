@@ -1,8 +1,9 @@
 #include "common.h"
-#include "6E4CCPrivate.h"
 #define VS_74088_INCLUDE
-#include "6E4CCShared.h"
+#include "74088Private.h"
 #undef VS_74088_INCLUDE
+#include "6E4CCPrivate.h"
+#include "7EE98Private.h"
 #include "146CPrivate.h"
 #include "4DEA8Private.h"
 #include "battleUnk.h"

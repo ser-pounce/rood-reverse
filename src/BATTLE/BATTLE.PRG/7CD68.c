@@ -1,6 +1,7 @@
 #include "common.h"
 #include "6E4CCPrivate.h"
-#include "6E4CCShared.h"
+#include "74088Private.h"
+#include "7EE98Private.h"
 #include "146CPrivate.h"
 #include "38C1C.h"
 #include "src/SLUS_010.40/32154.h"

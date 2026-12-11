@@ -1,5 +1,5 @@
 #include "common.h"
-#include "6E4CCShared.h"
+#include "6E4CCPrivate.h"
 #include "2842CPrivate.h"
 
 #ifdef NON_MATCHING

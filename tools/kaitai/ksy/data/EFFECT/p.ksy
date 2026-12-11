@@ -22,7 +22,7 @@ enums:
     5: effect_definitions
     8: effect_scripts
     9: effect_settings
-    10: type10
+    10: effect_locators
     11: type11
     12: type12
     13: type13
@@ -48,7 +48,7 @@ types:
             'block_type::effect_definitions': effect_definitions
             'block_type::effect_scripts': effect_scripts
             'block_type::effect_settings': effect_settings
-            'block_type::type10': raw_body
+            'block_type::effect_locators': effect_locators
             'block_type::type11': type11_body
             'block_type::type12': raw_body
             'block_type::type13': raw_body
@@ -430,15 +430,15 @@ types:
         2: activate_map_tile
         3: start_trail
         4: stop_trails
-        5: set_slot_flag
+        5: set_locator_flag
         6: pause_script
         7: freeze_cloudstone
         8: end_source_actor_loop
-        9: reattach_slot
+        9: reattach_locator
         10: set_weapon_glow
         11: play_actor_animation
         12: unlock_map_lock
-        13: camera_look_at_slot
+        13: camera_look_at_locator
         14: camera_reset
         15: open_battle_ability_window
 
@@ -552,9 +552,9 @@ types:
         0x07: load_timeline_and_restart
         0x08: jump_if_mode_zero
         0x0b: update_renderers
-        0x0c: update_slots
-        0x0d: set_slot_y
-        0x0e: init_slots
+        0x0c: update_locators
+        0x0d: set_locator_y
+        0x0e: init_locators
         0x0f: set_var3_from_mode
         0x10: set_var
         0x11: jump_if_var_equals
@@ -767,9 +767,9 @@ types:
       - id: reserved
         type: u1
         valid: 0
-      - id: anchor_slot
+      - id: anchor_locator
         type: u1
-      - id: target_slot
+      - id: target_locator
         type: u1
       - id: polygon_sides
         type: u1
@@ -779,7 +779,7 @@ types:
       anchor:
         0: none
         1: global_position
-        2: anchor_slot
+        2: anchor_locator
         4: parent
       shape:
         0: sphere
@@ -793,7 +793,7 @@ types:
         0: absolute
         1: absolute_alt
         2: global_point
-        3: target_slot
+        3: target_locator
       distribution:
         0: volume
         1: surface
@@ -823,7 +823,7 @@ types:
         type: u1
       - id: stage_count
         type: u1
-      - id: slot_count
+      - id: locator_count
         type: u1
       - id: timeline_ids
         type: u1
@@ -844,6 +844,108 @@ types:
       - id: data
         size-eos: true
         
+
+  effect_locators:
+    seq:
+      - id: locators
+        type: locator
+        repeat: eos
+
+  locator:
+    seq:
+      - id: transform
+        type: b1
+      - id: attached
+        type: b1
+      - id: inherit_bone
+        type: b1
+      - id: anchor_source
+        type: b2
+        enum: actor_ref
+      - id: follow_anchor
+        type: b1
+      - id: absolute_position
+        type: b1
+      - id: has_target
+        type: b1
+      - id: follow_target
+        type: b1
+      - id: inherit_target_bone
+        type: b1
+      - id: target_source
+        type: b2
+        enum: actor_ref
+      - id: motion
+        type: b2
+        enum: motion_kind
+      - id: orientation
+        type: b2
+        enum: orientation
+      - id: anchor_actor
+        type: u1
+      - id: anchor_bone
+        type: u1
+      - id: translation_curve
+        type: u1
+      - id: motion_curve
+        type: u1
+      - id: rotation_curve
+        type: u1
+      - id: scale_curve
+        type: u1
+      - id: rotation_x
+        type: s2
+      - id: target_actor
+        type: b5
+      - id: ease
+        type: b2
+        enum: ease
+      - id: reverse
+        type: b1
+      - id: target_bone
+        type: b8
+      - id: rotation_y
+        type: s2
+      - id: last_frame
+        type: b8
+      - id: control_radius
+        type: b4
+      - id: control_radius_jitter
+        type: b4
+      - id: rotation_z
+        type: s2
+      - id: control_angle
+        type: b4
+      - id: control_angle_jitter
+        type: b4
+      - id: control0_along
+        type: b4
+      - id: control1_along
+        type: b4
+      - id: rotation_rate
+        type: vector
+      - id: translation
+        type: vector
+      - id: scale
+        type: vector
+    enums:
+      actor_ref:
+        0: fixed
+        1: source
+        2: target
+      motion_kind:
+        0: none
+        1: line
+        2: spline
+      orientation:
+        0: none
+        1: anchor_yaw
+        2: look_at_anchor
+        3: look_at_target
+      ease:
+        0: linear
+        1: smooth
+        2: curve
 
   lerp:
     seq:

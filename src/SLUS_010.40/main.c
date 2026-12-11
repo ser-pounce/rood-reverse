@@ -3374,9 +3374,9 @@ void vs_main_fadeBankSfxVolume(
     }
 }
 
-static UNUSED void stopCutsceneStream(void) { Sound_StopCutsceneStream(); }
+static UNUSED void stopSampleStream(void) { Sound_StopSampleStream(); }
 
-static int startCutsceneStream(int slot, int pan, int volume)
+static int startSampleStream(int slot, int pan, int volume)
 {
     if ((slot - 1u) >= 3) {
         return 0;
@@ -3386,18 +3386,15 @@ static int startCutsceneStream(int slot, int pan, int volume)
         return 0;
     }
 
-    Sound_FadeOutCutscene(0, volume);
-    Sound_StartCutsceneStream(vs_main_soundData.unk64[slot - 1], pan, 1);
+    Sound_FadeOutSampleStream(0, volume);
+    Sound_StartSampleStream(vs_main_soundData.unk64[slot - 1], pan, 1);
 
     return 1;
 }
 
-void vs_main_startCutsceneStreamDefault(int slot)
-{
-    startCutsceneStream(slot, 0x80, 0x7F);
-}
+void vs_main_startSampleStreamDefault(int slot) { startSampleStream(slot, 0x80, 0x7F); }
 
-static UNUSED int freeCutsceneStream(int slot)
+static UNUSED int freeSampleStream(int slot)
 {
     if ((slot - 1u) >= 3) {
         return 0;
@@ -3407,7 +3404,7 @@ static UNUSED int freeCutsceneStream(int slot)
         return 0;
     }
 
-    Sound_StopCutsceneStream();
+    Sound_StopSampleStream();
     vs_main_freeHeapR(vs_main_soundData.unk64[slot - 1]);
 
     vs_main_soundData.unk64[slot - 1] = 0;
@@ -3415,7 +3412,7 @@ static UNUSED int freeCutsceneStream(int slot)
     return 1;
 }
 
-int vs_main_setCutsceneStreamSlot3(void* stream)
+int vs_main_setSampleStreamSlot3(void* stream)
 {
     if (vs_main_soundData.unk64[2] == 0) {
         vs_main_soundData.unk64[2] = stream;
@@ -3425,12 +3422,12 @@ int vs_main_setCutsceneStreamSlot3(void* stream)
     return 0;
 }
 
-int vs_main_clearCutsceneStreamSlot3(void)
+int vs_main_clearSampleStreamSlot3(void)
 {
 
     if (vs_main_soundData.unk64[2] != 0) {
 
-        Sound_StopCutsceneStream();
+        Sound_StopSampleStream();
         vs_main_soundData.unk64[2] = 0;
 
         return 1;

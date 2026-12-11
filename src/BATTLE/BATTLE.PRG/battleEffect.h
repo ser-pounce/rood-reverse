@@ -266,8 +266,8 @@ typedef struct {
     PFileBlock3* block3Data;
     u_char* vibrationPatterns;
     void* sfxBank;
-    void* block13Data;
-    int unkCC;
+    void* sampleStream;
+    int sampleStreamSlot;
     ActionEffectRequest* unkD0;
 } D_800F569C_t;
 

@@ -5150,10 +5150,10 @@ int func_800CE9B0(void)
                 D_800F569C->sfxBank = NULL;
             }
 
-            if (D_800F569C->block13Data != NULL) {
-                vs_main_clearCutsceneStreamSlot3();
-                D_800F569C->block13Data = NULL;
-                D_800F569C->unkCC = 0;
+            if (D_800F569C->sampleStream != NULL) {
+                vs_main_clearSampleStreamSlot3();
+                D_800F569C->sampleStream = NULL;
+                D_800F569C->sampleStreamSlot = 0;
             }
 
             vs_main_stopVibration(0, 1);
@@ -7907,8 +7907,8 @@ int updateSfxTrack(EffectInstance* instance, func_800D5780_t* track)
     }
 
     if (((event >> 18) & 3) == 2) {
-        if (D_800F569C->unkCC != 0) {
-            vs_main_startCutsceneStreamDefault(D_800F569C->unkCC);
+        if (D_800F569C->sampleStreamSlot != 0) {
+            vs_main_startSampleStreamDefault(D_800F569C->sampleStreamSlot);
         }
     } else {
         int group = ((event >> 18) & 3) == 0 ? 0x7E : 0xF00000;

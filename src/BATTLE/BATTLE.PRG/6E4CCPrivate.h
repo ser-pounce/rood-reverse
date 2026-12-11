@@ -520,8 +520,8 @@ VS_HIDDEN(parsePfileBlock1);
 void parsePfileSfxBank(void*);
 VS_HIDDEN(parsePfileSfxBank);
 
-void parsePfileBlock13(void*);
-VS_HIDDEN(parsePfileBlock13);
+void parsePfileSampleStream(void*);
+VS_HIDDEN(parsePfileSampleStream);
 
 void func_800D820C(int, int);
 VS_HIDDEN(func_800D820C);

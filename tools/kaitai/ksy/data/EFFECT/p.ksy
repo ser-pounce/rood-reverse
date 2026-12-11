@@ -25,7 +25,7 @@ enums:
     10: effect_locators
     11: vibration_patterns
     12: sfx_bank
-    13: type13
+    13: sample_stream
     14: type14
 
 types:
@@ -51,7 +51,7 @@ types:
             'block_type::effect_locators': effect_locators
             'block_type::vibration_patterns': vibration_patterns
             'block_type::sfx_bank': sfx_bank
-            'block_type::type13': raw_body
+            'block_type::sample_stream': sample_stream
         if: size != 0
 
   raw_body:
@@ -323,7 +323,7 @@ types:
       source:
         0: global_sfx
         1: effect_sfx
-        2: cutscene
+        2: sample_stream
         3: effect_sfx_alias
 
   impact_event:
@@ -984,7 +984,8 @@ types:
         repeat-expr: num_sfx.as<u4>
       - id: sfx
         type: >-
-          akao_sfx(_index + 2 < num_sfx ? sfx_offsets[_index + 2] - sfx_offsets[_index + 1]
+          akao_sfx(_index + 2 < num_sfx
+          ? sfx_offsets[_index + 2] - sfx_offsets[_index + 1]
           : _io.size - sfx_offsets[_index + 1])
         repeat: expr
         repeat-expr: num_sfx.as<u4> - 1
@@ -1009,6 +1010,39 @@ types:
         contents: [0, 0, 0, 0, 0, 0]
       - id: data
         size: size - 16
+
+  sample_stream:
+    seq:
+      - id: magic
+        contents: AKAO
+      - id: reserved0
+        type: u4
+        repeat: expr
+        repeat-expr: 3
+        valid: 0
+      - id: data_size
+        type: u4
+      - id: loop_offset
+        type: u4
+      - id: stereo
+        type: b1
+      - id: loop
+        type: b1
+      - id: reserved_flags
+        type: b30
+        valid: 0
+      - id: sample_rate
+        type: u4
+      - id: unused
+        type: u4
+        doc: Never read by the game.
+      - id: reserved1
+        type: u4
+        repeat: expr
+        repeat-expr: 7
+        valid: 0
+      - id: data
+        size-eos: true
 
   lerp:
     seq:

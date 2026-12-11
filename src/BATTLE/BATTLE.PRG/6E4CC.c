@@ -598,10 +598,10 @@ void parsePfileSfxBank(void* arg0)
     vs_main_setSfxSlot3Data(arg0);
 }
 
-void parsePfileBlock13(void* arg0)
+void parsePfileSampleStream(void* arg0)
 {
-    D_800F569C->block13Data = arg0;
-    D_800F569C->unkCC = vs_main_setCutsceneStreamSlot3(arg0);
+    D_800F569C->sampleStream = arg0;
+    D_800F569C->sampleStreamSlot = vs_main_setSampleStreamSlot3(arg0);
 }
 
 static int loadfile(int lba, int size, void* buf)
@@ -851,7 +851,7 @@ void func_800D8060(PFile* arg0)
             break;
 
         case 0xD0000:
-            parsePfileBlock13(arg0->data);
+            parsePfileSampleStream(arg0->data);
             break;
         }
 

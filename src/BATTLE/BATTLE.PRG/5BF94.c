@@ -69,9 +69,9 @@ typedef struct {
 } PFileParticleEvent;
 
 typedef struct {
-    unsigned unk0_0 : 4;
-    unsigned unk0_4 : 5;
-} func_800D57FC_t2;
+    unsigned channels : 4;
+    unsigned pattern : 5;
+} PFileCameraShakeParams;
 
 typedef struct {
     func_800D5780_t2 unk0;
@@ -212,29 +212,28 @@ typedef struct {
 } PFileRenderEvent;
 
 typedef struct {
-    u_short unk0_0 : 9;
-    u_short unk0_9 : 7;
-    u_short unk2;
-    u_int unk4_0 : 4;
-    u_int unk4_4 : 5;
-    u_int unk4_9 : 7;
-    u_int unk4_16 : 1;
-    u_int unk4_17 : 7;
-    u_int unk4_24 : 1;
-    u_int unk4_25 : 7;
-} func_800D6A18_t;
+    u_short frame : 9;
+    u_short reserved0 : 7;
+    u_short reserved1;
+    u_int channels : 4;
+    u_int pattern : 5;
+    u_int amplitude : 7;
+    u_int frequencyIsCurve : 1;
+    u_int frequency : 7;
+    u_int jitterIsCurve : 1;
+    u_int jitter : 7;
+} PFileCameraShakeEvent;
 
 typedef struct {
-    u_char unk0;
-    u_char unk1_0 : 5;
-    u_char unk1_5 : 1;
-    u_char unk1_6 : 1;
-    u_char unk1_7 : 1;
-    u_char unk2;
-    u_char unk3;
-    u_char unk4;
-    u_char unk5;
-} D_800F54B8_t;
+    u_char time;
+    u_char pattern : 5;
+    u_char frequencyIsCurve : 1;
+    u_char jitterIsCurve : 1;
+    u_char frequency;
+    u_char jitter;
+    u_char amplitude;
+    u_char phase;
+} ShakeChannel;
 
 typedef struct {
     int count;
@@ -288,12 +287,12 @@ void func_800D0D08(EffectInstance*);
 void func_800D1104(int);
 void func_800D1718(SVECTOR*, SVECTOR*, int, int, SVECTOR*);
 void func_800D1778(SVECTOR*, SVECTOR*, int, int, SVECTOR*);
-int func_800D12D8(int);
+int getPatternDuration(int);
 void func_800D169C(SVECTOR*, SVECTOR*, int, SVECTOR*);
 void func_800D17A8(VECTOR*, VECTOR*, int, VECTOR*);
 void func_800D1930(void);
 void func_800D1B80(D_800F54D8_t*);
-void func_800D206C(void);
+void updateCameraShake(void);
 void func_800D21C0(void);
 void func_800D236C(void);
 void func_800D2560(void);
@@ -307,7 +306,7 @@ int func_800D51D8(EffectInstance* arg0);
 void func_800D52A4(func_800D2904_t*);
 void func_800D55A4(EffectInstance*, int, int);
 void func_800D5700(func_800D5780_t*);
-void func_800D5738(func_800D5780_t*);
+void initCameraShakeTrack(func_800D5780_t*);
 int func_800D5780(func_800D5780_t*);
 int updateParticleTrack(EffectInstance*, func_800D5780_t*);
 int updateSfxTrack(EffectInstance*, func_800D5780_t*);
@@ -323,8 +322,8 @@ void effectCommandSetWeaponGlow(EffectInstance*, u_char);
 void effectCommandPlayActorAnimation(EffectInstance*, u_char);
 void effectCommandCameraLookAtSlot(EffectInstance*, u_char, u_char);
 void effectCommandCameraReset(EffectInstance*, u_char);
-int func_800D6A18(EffectInstance*, func_800D5780_t*);
-void func_800D1EF0(int, int, int, int, int, int, int);
+int updateCameraShakeTrack(EffectInstance*, func_800D5780_t*);
+void startCameraShake(int, int, int, int, int, int, int);
 void func_800D6AEC(EffectInstance*, int);
 void vs_effpurge_exec(void);
 
@@ -381,7 +380,7 @@ extern EffectInstance* D_800F53B8;
 extern char D_800F54A8;
 extern char D_800F54A9;
 extern EffectInstance* D_800F54B0;
-extern D_800F54B8_t D_800F54B8[];
+extern ShakeChannel D_800F54B8[];
 extern D_800F54D8_t D_800F54D8;
 extern u_char D_800F4E80;
 extern char D_800F5518;
@@ -6222,7 +6221,7 @@ int vs_battle_sampleCurve(int curveId, int distance)
     return 0;
 }
 
-int func_800D11F4(int arg0, int arg1)
+int samplePattern(int arg0, int arg1)
 {
     u_char* buf = D_800F569C->block11Data;
     PFileBlock11* table = (PFileBlock11*)buf;
@@ -6252,7 +6251,7 @@ int func_800D11F4(int arg0, int arg1)
     return 0;
 }
 
-int func_800D12D8(int arg0)
+int getPatternDuration(int arg0)
 {
     u_char* table = D_800F569C->block11Data;
     int sum = 0;
@@ -6370,7 +6369,7 @@ void func_800D1930(void)
     D_800F55A0 = 0;
 
     for (i = 0; i < 4; ++i) {
-        D_800F54B8[i].unk0 = 0xFF;
+        D_800F54B8[i].time = 0xFF;
     }
 }
 
@@ -6449,9 +6448,9 @@ void func_800D1B80(D_800F54D8_t* camera)
     func_8007ACB0();
 }
 
-void func_800D1DE4(int arg0) { D_800F5518 |= arg0; }
+void enableShakeChannels(int arg0) { D_800F5518 |= arg0; }
 
-void func_800D1DFC(int arg0)
+void disableShakeChannels(int arg0)
 {
     if (arg0 != 0) {
         D_800F5518 &= ~arg0;
@@ -6462,26 +6461,26 @@ void func_800D1DFC(int arg0)
 
 void func_800D1E20(int arg0) { D_800F55E8 = arg0; }
 
-u_char func_800D1E2C(D_800F54B8_t* arg0)
+u_char getShakeFrequency(ShakeChannel* channel)
 {
     int var_v0;
 
-    if (arg0->unk1_5) {
-        var_v0 = vs_battle_sampleCurve(arg0->unk2, arg0->unk0);
+    if (channel->frequencyIsCurve) {
+        var_v0 = vs_battle_sampleCurve(channel->frequency, channel->time);
     } else {
-        var_v0 = arg0->unk2;
+        var_v0 = channel->frequency;
     }
     return var_v0;
 }
 
-u_char func_800D1E78(D_800F54B8_t* arg0)
+u_char rollShakeJitter(ShakeChannel* channel)
 {
     int var_s0;
 
-    if (arg0->unk1_6) {
-        var_s0 = vs_battle_sampleCurve(arg0->unk3, arg0->unk0);
+    if (channel->jitterIsCurve) {
+        var_s0 = vs_battle_sampleCurve(channel->jitter, channel->time);
     } else {
-        var_s0 = arg0->unk3;
+        var_s0 = channel->jitter;
     }
 
     if (var_s0 == 0) {
@@ -6491,39 +6490,40 @@ u_char func_800D1E78(D_800F54B8_t* arg0)
     return (rand() % var_s0);
 }
 
-void func_800D1EF0(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
+void startCameraShake(int channels, int pattern, int amplitude, int frequencyIsCurve,
+    int frequency, int jitterIsCurve, int jitter)
 {
     int i;
 
     for (i = 0; i < 4; ++i) {
-        if ((arg0 >> i) & 1) {
-            D_800F54B8_t* p = &D_800F54B8[i];
-            p->unk1_0 = arg1;
-            p->unk4 = arg2;
-            p->unk1_5 = arg3;
-            p->unk2 = arg4;
-            p->unk1_6 = arg5;
-            p->unk3 = arg6;
-            p->unk0 = 0;
-            p->unk5 = func_800D1E78(p);
-            func_800D1DE4(1 << i);
+        if ((channels >> i) & 1) {
+            ShakeChannel* channel = &D_800F54B8[i];
+            channel->pattern = pattern;
+            channel->amplitude = amplitude;
+            channel->frequencyIsCurve = frequencyIsCurve;
+            channel->frequency = frequency;
+            channel->jitterIsCurve = jitterIsCurve;
+            channel->jitter = jitter;
+            channel->time = 0;
+            channel->phase = rollShakeJitter(channel);
+            enableShakeChannels(1 << i);
         }
     }
 }
 
-void func_800D1FEC(int arg0)
+void stopCameraShake(int channels)
 {
     int i;
 
     for (i = 0; i < 4; ++i) {
-        if ((arg0 >> i) & 1) {
-            D_800F54B8[i].unk0 = 0xFF;
-            func_800D1DFC(1 << i);
+        if ((channels >> i) & 1) {
+            D_800F54B8[i].time = 0xFF;
+            disableShakeChannels(1 << i);
         }
     }
 }
 
-void func_800D206C(void)
+void updateCameraShake(void)
 {
     int i;
 
@@ -6534,10 +6534,10 @@ void func_800D206C(void)
             continue;
         }
 
-        v = func_800D11F4(D_800F54B8[i].unk1_0, D_800F54B8[i].unk0);
+        v = samplePattern(D_800F54B8[i].pattern, D_800F54B8[i].time);
 
         if (v >= 0) {
-            v = ((rsin(D_800F54B8[i].unk5 * 32) * v) * D_800F54B8[i].unk4) >> 8;
+            v = ((rsin(D_800F54B8[i].phase * 32) * v) * D_800F54B8[i].amplitude) >> 8;
 
             switch (i) {
             case 0:
@@ -6557,11 +6557,11 @@ void func_800D206C(void)
                 break;
             }
 
-            D_800F54B8[i].unk5 +=
-                func_800D1E2C(&D_800F54B8[i]) + func_800D1E78(&D_800F54B8[i]);
-            ++D_800F54B8[i].unk0;
+            D_800F54B8[i].phase +=
+                getShakeFrequency(&D_800F54B8[i]) + rollShakeJitter(&D_800F54B8[i]);
+            ++D_800F54B8[i].time;
         } else {
-            func_800D1FEC(1 << i);
+            stopCameraShake(1 << i);
         }
     }
 }
@@ -6650,7 +6650,7 @@ void func_800D2560(void)
         }
     }
     if (D_800F5518 != 0) {
-        func_800D206C();
+        updateCameraShake();
     } else {
         D_800F54D8.unk2C = 0;
         D_800F54D8.unk28 = 0;
@@ -7846,10 +7846,10 @@ void func_800D5700(func_800D5780_t* arg0)
     arg0->unkA = base[arg0->unk6].duration;
 }
 
-void func_800D5738(func_800D5780_t* arg0)
+void initCameraShakeTrack(func_800D5780_t* arg0)
 {
-    arg0->unkA =
-        func_800D12D8((((func_800D57FC_t2*)&arg0->unk0[arg0->unk6 * 2 + 1])->unk0_4));
+    arg0->unkA = getPatternDuration(
+        (((PFileCameraShakeParams*)&arg0->unk0[arg0->unk6 * 2 + 1])->pattern));
 }
 
 int func_800D5780(func_800D5780_t* arg0)
@@ -7863,7 +7863,7 @@ int func_800D5780(func_800D5780_t* arg0)
         func_800D5700(arg0);
         break;
     case 0xD:
-        func_800D5738(arg0);
+        initCameraShakeTrack(arg0);
         break;
     }
     return 1;
@@ -8353,22 +8353,23 @@ int updateActorCommandTrack(EffectInstance* instance, func_800D5780_t* track)
     return 1;
 }
 
-int func_800D6A18(EffectInstance* arg0, func_800D5780_t* arg1)
+int updateCameraShakeTrack(EffectInstance* instance, func_800D5780_t* track)
 {
-    func_800D6A18_t* e = (func_800D6A18_t*)arg1->unk0;
+    PFileCameraShakeEvent* events = (PFileCameraShakeEvent*)track->unk0;
     int ret = 1;
-    int key = e[arg1->unk6].unk0_0;
-    int cur = arg0->unkD1C.unk30->unk2;
+    int key = events[track->unk6].frame;
+    int cur = instance->unkD1C.unk30->unk2;
 
     if (cur < key) {
         return ret;
     }
     if (key == cur) {
-        func_800D1EF0(e->unk4_0, e->unk4_4, e->unk4_9, e->unk4_16, e->unk4_17, e->unk4_24,
-            e->unk4_25);
+        startCameraShake(events->channels, events->pattern, events->amplitude,
+            events->frequencyIsCurve, events->frequency, events->jitterIsCurve,
+            events->jitter);
     }
-    if (--arg1->unkA == 0) {
-        ret = func_800D5780(arg1);
+    if (--track->unkA == 0) {
+        ret = func_800D5780(track);
     }
     return ret;
 }
@@ -8420,7 +8421,7 @@ void func_800D6AEC(EffectInstance* arg0, int arg1)
                 temp = updateActorCommandTrack(arg0, temp_a1);
                 break;
             case 13:
-                temp = func_800D6A18(arg0, temp_a1);
+                temp = updateCameraShakeTrack(arg0, temp_a1);
                 break;
             }
             if (temp == 0) {

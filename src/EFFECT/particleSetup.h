@@ -34,7 +34,7 @@ typedef struct {
 #define VS_PARTICLE_CORNER_STATE VS_CAT(VS_PARTICLE_ORIGIN_FUNCTION, _state)
 static int VS_PARTICLE_CORNER_STATE = 0;
 
-void VS_PARTICLE_ORIGIN_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1* scratch,
+void VS_PARTICLE_ORIGIN_FUNCTION(EffectDefinition* effect, func_800FA098_arg1* scratch,
     EffectInstance* instance, func_800FA098_arg3* state)
 {
     int startX;
@@ -46,13 +46,15 @@ void VS_PARTICLE_ORIGIN_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
     MATRIX* world;
 
     vs_battle_lerpVector(
-        effect->unk18, vs_battle_sampleCurve(effect->unk8, state->unkC), &scratch->unk98);
-    world = &instance->unk1C[effect->unkC8].world;
+        effect->center, vs_battle_sampleCurve(effect->centerCurve, state->unkC),
+        &scratch->unk98);
+    world = &instance->unk1C[effect->anchorSlot].world;
 
     VS_APPLY_ANCHOR(scratch, world)
 
     vs_battle_lerpVector(
-        effect->unk24, vs_battle_sampleCurve(effect->unk9, state->unkC), &scratch->unkA8);
+        effect->extent, vs_battle_sampleCurve(effect->extentCurve, state->unkC),
+        &scratch->unkA8);
     SetRotMatrix(world);
     gte_zrtr();
 
@@ -161,13 +163,13 @@ void VS_PARTICLE_ORIGIN_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
         break;
 
     case 48:
-        scratch->unk184 = effect->unkCA;
+        scratch->unk184 = effect->extra.polygon.sides;
 
         if (scratch->unk184 == 0) {
             scratch->unk184 = 1;
         }
 
-        scratch->unk188 = effect->unkCB;
+        scratch->unk188 = effect->extra.polygon.cycle;
 
         if (scratch->unk188 == 0) {
             scratch->unk188 = scratch->unk184;
@@ -218,21 +220,25 @@ void VS_PARTICLE_ORIGIN_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
     }
 }
 
-void VS_PARTICLE_TARGET_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1* scratch,
+void VS_PARTICLE_TARGET_FUNCTION(EffectDefinition* effect, func_800FA098_arg1* scratch,
     EffectInstance* instance, func_800FA098_arg3* state)
 {
     int i;
 
-    vs_battle_lerpSvector(effect->unk34[6],
-        vs_battle_sampleCurve(effect->unkF, state->unkC), &scratch->unk13C);
-    vs_battle_lerpSvector(effect->unk34[7],
-        vs_battle_sampleCurve(effect->unk10, state->unkC), &scratch->unk144);
+    vs_battle_lerpSvector(
+        effect->target, vs_battle_sampleCurve(effect->targetCurve, state->unkC),
+        &scratch->unk13C);
+    vs_battle_lerpSvector(
+        effect->targetSpread,
+        vs_battle_sampleCurve(effect->targetSpreadCurve, state->unkC),
+        &scratch->unk144);
 
     switch (scratch->flags & 0x1C0) {
     case 0xC0:
-        applyVector(&scratch->unk13C, instance->unk1C[effect->unkC9].world.t[0],
-            instance->unk1C[effect->unkC9].world.t[1],
-            instance->unk1C[effect->unkC9].world.t[2], +=);
+        applyVector(
+            &scratch->unk13C, instance->unk1C[effect->targetSlot].world.t[0],
+            instance->unk1C[effect->targetSlot].world.t[1],
+            instance->unk1C[effect->targetSlot].world.t[2], +=);
         break;
 
     case 0x80:
@@ -257,7 +263,7 @@ void VS_PARTICLE_TARGET_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
     }
 }
 
-void VS_PARTICLE_CONTROL_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1* scratch,
+void VS_PARTICLE_CONTROL_FUNCTION(EffectDefinition* effect, func_800FA098_arg1* scratch,
     EffectInstance* instance, func_800FA098_arg3* state)
 {
     int i;
@@ -277,18 +283,25 @@ void VS_PARTICLE_CONTROL_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1
         distance = SquareRoot0(scratch->unk34.vx * scratch->unk34.vx
                                + scratch->unk34.vy * scratch->unk34.vy
                                + scratch->unk34.vz * scratch->unk34.vz);
-        vs_battle_lerp2DVector(effect->unk94[0],
-            vs_battle_sampleCurve(effect->unk12, state->unkC), scratch->unk124);
-        vs_battle_lerp2DVector(effect->unk94[1],
-            vs_battle_sampleCurve(effect->unk13, state->unkC), scratch->unk12C);
-        vs_battle_lerp2DVector(effect->unk94[2],
-            vs_battle_sampleCurve(effect->unkC, state->unkC), scratch->unk118);
-        vs_battle_lerpVector(effect->unk34[1],
-            vs_battle_sampleCurve(effect->unkB, state->unkC), &scratch->unkC8);
-        vs_battle_lerpVector(effect->unk34[0],
-            vs_battle_sampleCurve(effect->unkA, state->unkC), &scratch->unkE8);
-        vs_battle_lerpSvector(effect->unk34[2],
-            vs_battle_sampleCurve(effect->unkD, state->unkC), &scratch->unkF8);
+        vs_battle_lerp2DVector(
+            effect->mass, vs_battle_sampleCurve(effect->massCurve, state->unkC),
+            scratch->unk124);
+        vs_battle_lerp2DVector(
+            effect->gravity, vs_battle_sampleCurve(effect->gravityCurve, state->unkC),
+            scratch->unk12C);
+        vs_battle_lerp2DVector(
+            effect->speed, vs_battle_sampleCurve(effect->speedCurve, state->unkC),
+            scratch->unk118);
+        vs_battle_lerpVector(
+            effect->directionSpread,
+            vs_battle_sampleCurve(effect->directionSpreadCurve, state->unkC),
+            &scratch->unkC8);
+        vs_battle_lerpVector(
+            effect->direction, vs_battle_sampleCurve(effect->directionCurve, state->unkC),
+            &scratch->unkE8);
+        vs_battle_lerpSvector(
+            effect->forceMin,
+            vs_battle_sampleCurve(effect->forceCurve, state->unkC), &scratch->unkF8);
 
         if (scratch->unkF8.vx != 0) {
             int along =

@@ -69,7 +69,7 @@ VS_TRAIL_TYPES(9)
 #define VS_TRAIL_CORNER_STATE VS_CAT(VS_TRAIL_ORIGIN_FUNCTION, _state)
 static int VS_TRAIL_CORNER_STATE = 0;
 
-static void VS_TRAIL_ORIGIN_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg1* arg1,
+static void VS_TRAIL_ORIGIN_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1* arg1,
     EffectInstance* arg2, VS_TRAIL_STATE* arg3)
 {
     int startX;
@@ -84,15 +84,17 @@ static void VS_TRAIL_ORIGIN_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
     u_short cornerY;
     u_short cornerZ;
 
-    vs_battle_lerpVector(arg0->unk18,
-        vs_battle_sampleCurve(arg0->unk8, arg3->curveSampleDistance), &arg1->unk98);
+    vs_battle_lerpVector(
+        arg0->center, vs_battle_sampleCurve(arg0->centerCurve, arg3->curveSampleDistance),
+        &arg1->unk98);
 
-    matrix = &arg2->unk1C[arg0->unkC8].world;
+    matrix = &arg2->unk1C[arg0->anchorSlot].world;
 
     VS_APPLY_ANCHOR(arg1, matrix)
 
-    vs_battle_lerpVector(arg0->unk24,
-        vs_battle_sampleCurve(arg0->unk9, arg3->curveSampleDistance), &arg1->unkA8);
+    vs_battle_lerpVector(
+        arg0->extent, vs_battle_sampleCurve(arg0->extentCurve, arg3->curveSampleDistance),
+        &arg1->unkA8);
     SetRotMatrix(matrix);
     gte_zrtr();
 
@@ -228,13 +230,13 @@ static void VS_TRAIL_ORIGIN_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
         break;
 
     case 48:
-        arg1->unk184 = arg0->unkCA;
+        arg1->unk184 = arg0->extra.polygon.sides;
 
         if (arg1->unk184 == 0) {
             arg1->unk184 = 1;
         }
 
-        arg1->unk188 = arg0->unkCB;
+        arg1->unk188 = arg0->extra.polygon.cycle;
 
         if (arg1->unk188 == 0) {
             arg1->unk188 = arg1->unk184;
@@ -285,23 +287,29 @@ static void VS_TRAIL_ORIGIN_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
     }
 }
 
-static void VS_TRAIL_TARGET_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg1* arg1,
+static void VS_TRAIL_TARGET_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1* arg1,
     EffectInstance* arg2, VS_TRAIL_STATE* arg3)
 {
     int i;
 
-    vs_battle_lerpSvector(arg0->unk34[6],
-        vs_battle_sampleCurve(arg0->unkF, arg3->curveSampleDistance), &arg1->unk13C);
-    vs_battle_lerpSvector(arg0->unk34[7],
-        vs_battle_sampleCurve(arg0->unk10, arg3->curveSampleDistance), &arg1->unk144);
+    vs_battle_lerpSvector(
+        arg0->target,
+        vs_battle_sampleCurve(arg0->targetCurve, arg3->curveSampleDistance),
+        &arg1->unk13C);
+    vs_battle_lerpSvector(
+        arg0->targetSpread,
+        vs_battle_sampleCurve(arg0->targetSpreadCurve, arg3->curveSampleDistance),
+        &arg1->unk144);
 
     switch (arg1->flags & 0x1C0) {
     case 0:
         break;
 
     case 0xC0:
-        applyVector(&arg1->unk13C, arg2->unk1C[arg0->unkC9].world.t[0],
-            arg2->unk1C[arg0->unkC9].world.t[1], arg2->unk1C[arg0->unkC9].world.t[2], +=);
+        applyVector(
+            &arg1->unk13C, arg2->unk1C[arg0->targetSlot].world.t[0],
+            arg2->unk1C[arg0->targetSlot].world.t[1],
+            arg2->unk1C[arg0->targetSlot].world.t[2], +=);
         break;
 
     case 0x80:
@@ -321,7 +329,7 @@ static void VS_TRAIL_TARGET_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
     }
 }
 
-static void VS_TRAIL_CONTROL_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg1* arg1,
+static void VS_TRAIL_CONTROL_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1* arg1,
     UNUSED EffectInstance* arg2, VS_TRAIL_STATE* arg3)
 {
     SVECTOR control0;
@@ -343,18 +351,29 @@ static void VS_TRAIL_CONTROL_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_ar
                              + (arg1->unk34.vy * arg1->unk34.vy)
                              + (arg1->unk34.vz * arg1->unk34.vz));
 
-        vs_battle_lerp2DVector(arg0->unk94[0],
-            vs_battle_sampleCurve(arg0->unk12, arg3->curveSampleDistance), arg1->unk124);
-        vs_battle_lerp2DVector(arg0->unk94[1],
-            vs_battle_sampleCurve(arg0->unk13, arg3->curveSampleDistance), arg1->unk12C);
-        vs_battle_lerp2DVector(arg0->unk94[2],
-            vs_battle_sampleCurve(arg0->unkC, arg3->curveSampleDistance), arg1->unk118);
-        vs_battle_lerpVector(arg0->unk34[1],
-            vs_battle_sampleCurve(arg0->unkB, arg3->curveSampleDistance), &arg1->unkC8);
-        vs_battle_lerpVector(arg0->unk34[0],
-            vs_battle_sampleCurve(arg0->unkA, arg3->curveSampleDistance), &arg1->unkE8);
-        vs_battle_lerpSvector(arg0->unk34[2],
-            vs_battle_sampleCurve(arg0->unkD, arg3->curveSampleDistance), &arg1->unkF8);
+        vs_battle_lerp2DVector(
+            arg0->mass, vs_battle_sampleCurve(arg0->massCurve, arg3->curveSampleDistance),
+            arg1->unk124);
+        vs_battle_lerp2DVector(
+            arg0->gravity,
+            vs_battle_sampleCurve(arg0->gravityCurve, arg3->curveSampleDistance),
+            arg1->unk12C);
+        vs_battle_lerp2DVector(
+            arg0->speed,
+            vs_battle_sampleCurve(arg0->speedCurve, arg3->curveSampleDistance),
+            arg1->unk118);
+        vs_battle_lerpVector(
+            arg0->directionSpread,
+            vs_battle_sampleCurve(arg0->directionSpreadCurve, arg3->curveSampleDistance),
+            &arg1->unkC8);
+        vs_battle_lerpVector(
+            arg0->direction,
+            vs_battle_sampleCurve(arg0->directionCurve, arg3->curveSampleDistance),
+            &arg1->unkE8);
+        vs_battle_lerpSvector(
+            arg0->forceMin,
+            vs_battle_sampleCurve(arg0->forceCurve, arg3->curveSampleDistance),
+            &arg1->unkF8);
 
         if (arg1->unkF8.vx != 0) {
             int offset =
@@ -421,15 +440,15 @@ static void VS_TRAIL_CONTROL_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_ar
     }
 }
 
-static void VS_TRAIL_INIT_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg1* arg1,
+static void VS_TRAIL_INIT_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1* arg1,
     UNUSED EffectInstance* arg2, VS_TRAIL_STATE* arg3)
 {
     int speed;
     int i;
 
-    vs_battle_lerp2DVector(arg0->unk94[4], 0, arg1->unk134);
+    vs_battle_lerp2DVector(arg0->lifetime, 0, arg1->unk134);
 
-    speed = func_800CFE1C(arg0->unk30, 0) * ONE;
+    speed = func_800CFE1C(arg0->radius, 0) * ONE;
 
     for (i = 0; i < arg3->trailcount; ++i) {
         int stepCount = vs_battle_randUniformInt(arg1->unk134[0], arg1->unk134[1]);
@@ -450,7 +469,7 @@ static void VS_TRAIL_INIT_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg1*
     }
 }
 
-static void VS_TRAIL_UPDATE_FUNCTION(UNUSED func_800FA098_arg0* arg0,
+static void VS_TRAIL_UPDATE_FUNCTION(UNUSED EffectDefinition* arg0,
     UNUSED func_800FA098_arg1* arg1, UNUSED EffectInstance* arg2, VS_TRAIL_STATE* arg3)
 {
     int i;
@@ -492,7 +511,7 @@ static void VS_TRAIL_UPDATE_FUNCTION(UNUSED func_800FA098_arg0* arg0,
     }
 }
 
-static void VS_TRAIL_RENDER_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg1* arg1,
+static void VS_TRAIL_RENDER_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1* arg1,
     EffectInstance* arg2, VS_TRAIL_STATE* arg3)
 {
     vs_Gt4Prim quad;
@@ -506,8 +525,10 @@ static void VS_TRAIL_RENDER_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
     int j;
     vs_PFileTextureRect* texture;
 
-    vs_battle_lerpSvector(arg0->unk34[4],
-        vs_battle_sampleCurve(arg0->unkE, arg3->curveSampleDistance), &arg1->unk108);
+    vs_battle_lerpSvector(
+        arg0->forceRateMin,
+        vs_battle_sampleCurve(arg0->forceRateCurve, arg3->curveSampleDistance),
+        &arg1->unk108);
 
     if (arg0->rCurve != 0) {
         j = vs_battle_sampleCurve(arg0->rCurve, arg3->curveSampleDistance) * 2;
@@ -533,8 +554,8 @@ static void VS_TRAIL_RENDER_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
     color.cd = primPolyGT4SemiTrans;
 
     if (arg1->flags & 0x20000) {
-        SetRotMatrix(&arg2->unk1C[arg0->unkC8].view);
-        SetTransMatrix(&arg2->unk1C[arg0->unkC8].view);
+        SetRotMatrix(&arg2->unk1C[arg0->anchorSlot].view);
+        SetTransMatrix(&arg2->unk1C[arg0->anchorSlot].view);
     } else {
         SetRotMatrix(&vs_scratch.viewMatrix);
         SetTransMatrix(&vs_scratch.viewMatrix);
@@ -713,7 +734,7 @@ static void VS_TRAIL_RENDER_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
 int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
 {
     func_800D2904_t anchor;
-    func_800FA098_arg0* effect;
+    EffectDefinition* effect;
     int trail;
     int j;
     func_800FA098_arg1* scratch = VS_SCRATCH_AT(func_800FA098_arg1*, 0x1D0);
@@ -728,8 +749,8 @@ int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         state->unk1 = arg2 >> 8;
         state->unk0 = arg2;
         state->curveSampleDistance = 0;
-        effect = &D_800F569C->block5Data->unk4[state->unk1];
-        trail = effect->unkC0[0];
+        effect = &D_800F569C->effectDefinitions->definitions[state->unk1];
+        trail = effect->interval[0];
 
         if (trail > TRAIL_MAX_COUNT) {
             trail = TRAIL_MAX_COUNT;
@@ -739,8 +760,8 @@ int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         state->trailcount = trail;
         state->unk3 = 0;
 
-        if (effect->transparencyCurve != 0) {
-            trail = D_800F569C->curveBlock->curveSizes[effect->transparencyCurve];
+        if (effect->style != 0) {
+            trail = D_800F569C->curveBlock->curveSizes[effect->style];
 
             if (trail > 1) {
                 --trail;
@@ -748,8 +769,8 @@ int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
 
             for (j = 0; j < TRAIL_SAMPLE_COUNT; ++j) {
                 state->sampledTransparencyCurve[j] =
-                    D_800F569C->curves[effect->transparencyCurve]
-                                      [(j * trail) / (TRAIL_SAMPLE_COUNT - 1)];
+                    D_800F569C
+                        ->curves[effect->style][(j * trail) / (TRAIL_SAMPLE_COUNT - 1)];
             }
         } else {
             for (j = 0; j < TRAIL_SAMPLE_COUNT; ++j) {
@@ -758,11 +779,11 @@ int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         func_800D6CCC((int*)&state->unkC);
-        initTextureScript(&state->unkC, effect->unk1, effect->unk0);
+        initTextureScript(&state->unkC, effect->textureAnimation, effect->textureScript);
         break;
 
     case 2:
-        effect = &D_800F569C->block5Data->unk4[state->unk1];
+        effect = &D_800F569C->effectDefinitions->definitions[state->unk1];
         scratch->flags = effect->flags;
 
         if (state->unk3 == 0) {
@@ -776,13 +797,13 @@ int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         VS_TRAIL_UPDATE_FUNCTION(effect, scratch, instance, state);
         VS_TRAIL_RENDER_FUNCTION(effect, scratch, instance, state);
 
-        if (effect->unk3 != 0) {
+        if (effect->tickEffect != 0) {
             for (trail = 0; trail < state->trailcount; ++trail) {
                 anchor.scale = 0;
 
                 if (effect->flags & 0x20000) {
-                    SetRotMatrix(&instance->unk1C[effect->unkC8].world);
-                    SetTransMatrix(&instance->unk1C[effect->unkC8].world);
+                    SetRotMatrix(&instance->unk1C[effect->anchorSlot].world);
+                    SetTransMatrix(&instance->unk1C[effect->anchorSlot].world);
                     setVector(&scratch->unk2C,
                         state->trails[trail]
                             .splineSamples[state->trails[trail].currentSplineSample]
@@ -816,7 +837,7 @@ int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
                             * ONE);
                 }
 
-                spawnParticles(instance, effect->unk3 - 1, 0, 0, &anchor);
+                spawnParticles(instance, effect->tickEffect - 1, 0, 0, &anchor);
             }
         }
 

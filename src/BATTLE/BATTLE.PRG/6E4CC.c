@@ -524,7 +524,10 @@ void func_800D78B8(void) { D_800F5698 = D_800F569C; }
 
 void func_800D78CC(void) { D_800F569C = D_800F5698; }
 
-void parsePfileBlock5(PFileBlock5* block) { D_800F569C->block5Data = block; }
+void parsePfileEffectDefinitions(PFileEffectDefinitions* block)
+{
+    D_800F569C->effectDefinitions = block;
+}
 
 void func_800D78F0(void)
 {
@@ -821,7 +824,7 @@ void func_800D8060(PFile* arg0)
             break;
 
         case 0x50000:
-            parsePfileBlock5((PFileBlock5*)arg0->data);
+            parsePfileEffectDefinitions((PFileEffectDefinitions*)arg0->data);
             break;
 
         case 0x80000:

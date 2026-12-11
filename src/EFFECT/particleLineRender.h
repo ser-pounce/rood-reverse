@@ -12,17 +12,17 @@
 
 #define VS_PARTICLE_RENDER_FUNCTION VS_CAT(VS_PARTICLE_DISPATCH_FUNCTION, _render)
 
-void VS_PARTICLE_RENDER_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1* scratch,
+void VS_PARTICLE_RENDER_FUNCTION(EffectDefinition* effect, func_800FA098_arg1* scratch,
     EffectInstance* instance, func_800FA098_arg3* state)
 {
     int screen[10];
     int depths[10];
     CVECTOR color;
-    int blendMode = effect->transparencyCurve & 3;
+    int blendMode = effect->style & 3;
     int particle;
     int segment;
-    int width =
-        func_800CFE1C(effect->unk30, vs_battle_sampleCurve(effect->unk17, state->unkC));
+    int width = func_800CFE1C(
+        effect->radius, vs_battle_sampleCurve(effect->radiusCurve, state->unkC));
 
     if (width == 0) {
         width = 1;
@@ -52,8 +52,8 @@ void VS_PARTICLE_RENDER_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
     color.cd = primLineF2SemiTrans;
 
     if (scratch->flags & 0x20000) {
-        SetRotMatrix(&instance->unk1C[effect->unkC8].view);
-        SetTransMatrix(&instance->unk1C[effect->unkC8].view);
+        SetRotMatrix(&instance->unk1C[effect->anchorSlot].view);
+        SetTransMatrix(&instance->unk1C[effect->anchorSlot].view);
     } else {
         SetRotMatrix(&vs_scratch.viewMatrix);
         SetTransMatrix(&vs_scratch.viewMatrix);
@@ -90,7 +90,7 @@ void VS_PARTICLE_RENDER_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
                 continue;
             }
 
-            switch (effect->unk34[5][0]) {
+            switch (effect->forceRateMax[0]) {
             case 0:
                 break;
 

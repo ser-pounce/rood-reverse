@@ -110,44 +110,67 @@ typedef struct {
 } func_800CFAAC_t;
 
 typedef struct {
-    u_char unk0;
-    u_char unk1;
-    u_char unk2;
-    u_char unk3;
+    u_char textureScript;
+    u_char textureAnimation;
+    u_char endEffect;
+    u_char tickEffect;
     u_int flags : 26;
-    u_int transparencyCurve : 6;
-    u_char unk8;
-    u_char unk9;
-    u_char unkA;
-    u_char unkB;
-    u_char unkC;
-    u_char unkD;
-    u_char unkE;
-    u_char unkF;
-    u_char unk10;
-    u_char unk11;
-    u_char unk12;
-    u_char unk13;
-    u_char unk14;
-    u_char unk15;
-    u_char unk16;
-    u_char unk17;
-    short unk18[6];
-    short unk24[6];
-    short unk30[2];
-    short unk34[8][6];
-    short unk94[5][4];
-    short unkBC[2];
-    short unkC0[2];
+    u_int style : 6;
+    u_char centerCurve;
+    u_char extentCurve;
+    u_char directionCurve;
+    u_char directionSpreadCurve;
+    u_char speedCurve;
+    u_char forceCurve;
+    u_char forceRateCurve;
+    u_char targetCurve;
+    u_char targetSpreadCurve;
+    u_char homingCurve;
+    u_char massCurve;
+    u_char gravityCurve;
+    u_char lifetimeCurve;
+    u_char countCurve;
+    u_char intervalCurve;
+    u_char radiusCurve;
+    short center[6];
+    short extent[6];
+    short radius[2];
+    short direction[6];
+    short directionSpread[6];
+    short forceMin[6];
+    short forceMax[6];
+    short forceRateMin[6];
+    short forceRateMax[6];
+    short target[6];
+    short targetSpread[6];
+    short mass[4];
+    short gravity[4];
+    short speed[4];
+    short homing[4];
+    short lifetime[4];
+    short count[2];
+    short interval[2];
     u_char rCurve;
     u_char gCurve;
     u_char bCurve;
-    u_char unkC7;
-    u_char unkC8;
-    u_char unkC9;
-    u_char unkCA;
-    u_char unkCB;
-} func_800FA098_arg0;
+    u_char reserved;
+    u_char anchorSlot;
+    u_char targetSlot;
+    union {
+        struct {
+            u_char sides;
+            u_char cycle;
+        } polygon;
+        struct {
+            u_char index;
+            u_char script;
+        } texture;
+        struct {
+            u_char tpage;
+            u_char clut;
+        } page;
+    } extra;
+} EffectDefinition;
 
 typedef struct {
     MATRIX unk0;
@@ -194,9 +217,9 @@ typedef struct {
 } func_800FA098_arg1;
 
 typedef struct {
-    int count;
-    func_800FA098_arg0 unk4[0];
-} PFileBlock5;
+    int numDefinitions;
+    EffectDefinition definitions[0];
+} PFileEffectDefinitions;
 
 typedef struct {
     int count;
@@ -223,7 +246,7 @@ typedef struct {
 typedef struct {
     int unk0;
     int unk4;
-    PFileBlock5* block5Data;
+    PFileEffectDefinitions* effectDefinitions;
     u_char* curves[32];
     PFileCurveBlock* curveBlock;
     char* block8Data;
@@ -254,7 +277,7 @@ typedef struct {
     func_800D52A4_t2 position;
     func_800D52A4_t2 velocity;
     func_800D52A4_t2 force;
-    func_800D52A4_t2 acceleration;
+    func_800D52A4_t2 forceRate;
 } func_800D52A4_t;
 
 typedef struct func_800D2904_t {

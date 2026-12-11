@@ -6926,7 +6926,7 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
 {
     UNUSED int _[4];
     func_800FA098_arg1* scratch = VS_SCRATCH_AT(func_800FA098_arg1*, 0x1D0);
-    func_800FA098_arg0* effect = &D_800F569C->block5Data->unk4[particleIndex];
+    EffectDefinition* effect = &D_800F569C->effectDefinitions->definitions[particleIndex];
     func_800D2904_t* firstNode;
     func_800D2904_t* node;
     MATRIX* world;
@@ -6942,13 +6942,13 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
 
     scratch->flags = effect->flags;
     scratch->unk28 = scratch->flags;
-    scratch->unk168 = effect->unkC8;
-    scratch->unk16C = effect->unkC9;
+    scratch->unk168 = effect->anchorSlot;
+    scratch->unk16C = effect->targetSlot;
 
     if (scale != 0) {
         scratch->unk180 = scale;
-    } else if (effect->transparencyCurve != 0) {
-        scratch->unk180 = effect->transparencyCurve;
+    } else if (effect->style != 0) {
+        scratch->unk180 = effect->style;
     } else if (parent != NULL) {
         scratch->unk180 = parent->scale;
     } else {
@@ -6961,17 +6961,17 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
         depthMode = mode;
     }
 
-    curve = effect->unk16;
+    curve = effect->intervalCurve;
     frame = instance->unk14_16;
 
-    if (frame % func_800CFE1C(effect->unkC0, D_800F5330[curve]) != 0) {
+    if (frame % func_800CFE1C(effect->interval, D_800F5330[curve]) != 0) {
         return;
     }
 
     gte_zrtr();
     world = &instance->unk1C[scratch->unk168].world;
-    curve = effect->unk15;
-    count = func_800CFE1C(effect->unkBC, D_800F5330[curve]);
+    curve = effect->countCurve;
+    count = func_800CFE1C(effect->count, D_800F5330[curve]);
 
     if (count + D_800F55F8 >= D_800F55F0) {
         count = D_800F55F0 - D_800F55F8;
@@ -6981,11 +6981,11 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
         node = func_800D27F0(instance);
         node->unk6A[0] = scratch->unk168;
         node->unk6A[1] = scratch->unk16C;
-        initTextureScript(&node->unk3C, effect->unk1, effect->unk0);
+        initTextureScript(&node->unk3C, effect->textureAnimation, effect->textureScript);
     }
 
-    curve = effect->unk8;
-    vs_battle_lerpVector(effect->unk18, D_800F5330[curve], &scratch->unk98);
+    curve = effect->centerCurve;
+    vs_battle_lerpVector(effect->center, D_800F5330[curve], &scratch->unk98);
     firstNode = node;
 
     switch (scratch->flags & 7) {
@@ -7010,10 +7010,10 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
 
     applyVector(&scratch->unk98, ONE, ONE, ONE, *=);
 
-    curve = effect->unk9;
-    vs_battle_lerpVector(effect->unk24, D_800F5330[curve], &scratch->unkA8);
-    curve = effect->unk17;
-    curve = func_800CFE1C(effect->unk30, D_800F5330[curve]);
+    curve = effect->extentCurve;
+    vs_battle_lerpVector(effect->extent, D_800F5330[curve], &scratch->unkA8);
+    curve = effect->radiusCurve;
+    curve = func_800CFE1C(effect->radius, D_800F5330[curve]);
     node = firstNode;
     SetRotMatrix(world);
     gte_zrtr();
@@ -7149,13 +7149,13 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
         goto polygon;
 
     case 48:
-        scratch->unk184 = effect->unkCA;
+        scratch->unk184 = effect->extra.polygon.sides;
 
         if (scratch->unk184 == 0) {
             scratch->unk184 = 1;
         }
 
-        scratch->unk188 = effect->unkCB;
+        scratch->unk188 = effect->extra.polygon.cycle;
 
         if (scratch->unk188 == 0) {
             scratch->unk188 = scratch->unk184;
@@ -7210,14 +7210,14 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
         break;
     }
 
-    curve = effect->unkC;
-    vs_battle_lerp2DVector(effect->unk94[2], D_800F5330[curve], scratch->unk118);
+    curve = effect->speedCurve;
+    vs_battle_lerp2DVector(effect->speed, D_800F5330[curve], scratch->unk118);
     scratch->unk118[0] *= 32;
     scratch->unk118[1] *= 32;
-    curve = effect->unkB;
-    vs_battle_lerpVector(effect->unk34[1], D_800F5330[curve], &scratch->unkC8);
-    curve = effect->unkA;
-    vs_battle_lerpVector(effect->unk34[0], D_800F5330[curve], &scratch->unkE8);
+    curve = effect->directionSpreadCurve;
+    vs_battle_lerpVector(effect->directionSpread, D_800F5330[curve], &scratch->unkC8);
+    curve = effect->directionCurve;
+    vs_battle_lerpVector(effect->direction, D_800F5330[curve], &scratch->unkE8);
     node = firstNode;
 
     switch (scratch->flags & 0xE000) {
@@ -7327,12 +7327,12 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
         break;
     }
 
-    curve = effect->unkD;
-    vs_battle_lerpSvector(effect->unk34[2], D_800F5330[curve], &scratch->unkF8);
-    vs_battle_lerpSvector(effect->unk34[3], D_800F5330[curve], &scratch->unk100);
-    curve = effect->unkE;
-    vs_battle_lerpSvector(effect->unk34[4], D_800F5330[curve], &scratch->unk108);
-    vs_battle_lerpSvector(effect->unk34[5], D_800F5330[curve], &scratch->unk110);
+    curve = effect->forceCurve;
+    vs_battle_lerpSvector(effect->forceMin, D_800F5330[curve], &scratch->unkF8);
+    vs_battle_lerpSvector(effect->forceMax, D_800F5330[curve], &scratch->unk100);
+    curve = effect->forceRateCurve;
+    vs_battle_lerpSvector(effect->forceRateMin, D_800F5330[curve], &scratch->unk108);
+    vs_battle_lerpSvector(effect->forceRateMax, D_800F5330[curve], &scratch->unk110);
     node = firstNode;
 
     for (i = 0; i < count; ++i) {
@@ -7340,19 +7340,19 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
             vs_battle_randUniformInt(scratch->unkF8.vx, scratch->unk100.vx),
             vs_battle_randUniformInt(scratch->unkF8.vy, scratch->unk100.vy),
             vs_battle_randUniformInt(scratch->unkF8.vz, scratch->unk100.vz));
-        setVector(&node->motion.acceleration,
+        setVector(&node->motion.forceRate,
             vs_battle_randUniformInt(scratch->unk108.vx, scratch->unk110.vx),
             vs_battle_randUniformInt(scratch->unk108.vy, scratch->unk110.vy),
             vs_battle_randUniformInt(scratch->unk108.vz, scratch->unk110.vz));
         node = node->next;
     }
 
-    curve = effect->unk12;
-    vs_battle_lerp2DVector(effect->unk94[0], D_800F5330[curve], scratch->unk124);
-    curve = effect->unk13;
-    vs_battle_lerp2DVector(effect->unk94[1], D_800F5330[curve], scratch->unk12C);
-    curve = effect->unk14;
-    vs_battle_lerp2DVector(effect->unk94[4], D_800F5330[curve], scratch->unk134);
+    curve = effect->massCurve;
+    vs_battle_lerp2DVector(effect->mass, D_800F5330[curve], scratch->unk124);
+    curve = effect->gravityCurve;
+    vs_battle_lerp2DVector(effect->gravity, D_800F5330[curve], scratch->unk12C);
+    curve = effect->lifetimeCurve;
+    vs_battle_lerp2DVector(effect->lifetime, D_800F5330[curve], scratch->unk134);
     node = firstNode;
 
     for (i = 0; i < count; ++i) {
@@ -7364,10 +7364,10 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
         node = node->next;
     }
 
-    curve = effect->unkF;
-    vs_battle_lerpSvector(effect->unk34[6], D_800F5330[curve], &scratch->unk13C);
-    curve = effect->unk10;
-    vs_battle_lerpSvector(effect->unk34[7], D_800F5330[curve], &scratch->unk144);
+    curve = effect->targetCurve;
+    vs_battle_lerpSvector(effect->target, D_800F5330[curve], &scratch->unk13C);
+    curve = effect->targetSpreadCurve;
+    vs_battle_lerpSvector(effect->targetSpread, D_800F5330[curve], &scratch->unk144);
     node = firstNode;
 
     switch (scratch->flags & 0x1C0) {
@@ -7407,8 +7407,8 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
         break;
     }
 
-    curve = effect->unk11;
-    vs_battle_lerp2DVector(effect->unk94[3], D_800F5330[curve], scratch->unk14C);
+    curve = effect->homingCurve;
+    vs_battle_lerp2DVector(effect->homing, D_800F5330[curve], scratch->unk14C);
     node = firstNode;
     memcpy(scratch->unk154, &effect->rCurve, sizeof scratch->unk154);
     scratch->unk154[3] = node->unk77;
@@ -7417,7 +7417,7 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
         node->flags = scratch->flags;
         node->unk70 = vs_battle_randUniformInt(scratch->unk14C[0], scratch->unk14C[1]);
         *(int*)node->unk74 = *(int*)scratch->unk154;
-        memcpy(&node->endEvent, &effect->unk2, sizeof(u_short));
+        memcpy(&node->endEvent, &effect->endEffect, sizeof(u_short));
         node->scale = scratch->unk180;
         node->depthMode = depthMode;
         node = node->next;
@@ -7674,7 +7674,7 @@ int func_800D4F00(EffectInstance* arg0)
     u_char first = func_800D5170(arg0);
     u_char second = func_800D5170(arg0);
     u_char third = func_800D5170(arg0);
-    func_800FA098_arg0* dst = &D_800F569C->block5Data->unk4[first & 0x3F];
+    EffectDefinition* dst = &D_800F569C->effectDefinitions->definitions[first & 0x3F];
 
     dst->rCurve = (first >> 6) + ((second & 0xF) << 2);
     dst->gCurve = (second >> 4) + ((third & 3) << 4);
@@ -7687,7 +7687,7 @@ int func_800D4FB4(EffectInstance* arg0)
     int i;
 
     for (i = 0; i < 2; ++i) {
-        func_800FA098_arg0* dst = &D_800F569C->block5Data->unk4[i];
+        EffectDefinition* dst = &D_800F569C->effectDefinitions->definitions[i];
         dst->rCurve = D_800EC330[arg0->unkD1C.unk18.unk2][i][0];
         dst->gCurve = D_800EC330[arg0->unkD1C.unk18.unk2][i][1];
         dst->bCurve = D_800EC330[arg0->unkD1C.unk18.unk2][i][2];
@@ -7710,8 +7710,9 @@ int func_800D5088(EffectInstance* arg0)
     int i;
 
     for (i = 0; i < 5; i++) {
-        func_800FA098_arg0* dst =
-            &D_800F569C->block5Data->unk4[D_800EC368[arg0->unkD1C.unk18.unk2][i][3]];
+        EffectDefinition* dst =
+            &D_800F569C->effectDefinitions
+                 ->definitions[D_800EC368[arg0->unkD1C.unk18.unk2][i][3]];
         dst->rCurve = D_800EC368[arg0->unkD1C.unk18.unk2][i][0];
         dst->gCurve = D_800EC368[arg0->unkD1C.unk18.unk2][i][1];
         dst->bCurve = D_800EC368[arg0->unkD1C.unk18.unk2][i][2];
@@ -7784,11 +7785,11 @@ void func_800D52A4(func_800D2904_t* node)
                     (direction.vy * scale) >> 12, (direction.vz * scale) >> 12);
             }
 
-            applyVector(&motion->force, motion->acceleration.vx + direction.vx,
-                motion->acceleration.vy + direction.vy,
-                motion->acceleration.vz + direction.vz, +=);
+            applyVector(&motion->force, motion->forceRate.vx + direction.vx,
+                motion->forceRate.vy + direction.vy,
+                motion->forceRate.vz + direction.vz, +=);
         } else {
-            addVector(&motion->force, &motion->acceleration);
+            addVector(&motion->force, &motion->forceRate);
         }
     }
 }

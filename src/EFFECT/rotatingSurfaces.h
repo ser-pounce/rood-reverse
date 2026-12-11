@@ -50,7 +50,7 @@ int VS_ROTATING_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     u_char v[5];
     vs_RotatingSurfaceState* state = arg0->unk8;
     func_800FA098_arg1* scratch = VS_SCRATCH_AT(func_800FA098_arg1*, 0x1D0);
-    func_800FA098_arg0* effect;
+    EffectDefinition* effect;
     EffectInstance* instance = D_800F53BC;
     int alive = 1;
     int heightPosition;
@@ -83,10 +83,10 @@ int VS_ROTATING_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         state->height = 0;
         state->angle = 0;
         state->age = 0;
-        effect = &D_800F569C->block5Data->unk4[state->effect];
+        effect = &D_800F569C->effectDefinitions->definitions[state->effect];
 
-        if (effect->transparencyCurve) {
-            sample = D_800F569C->curveBlock->curveSizes[effect->transparencyCurve];
+        if (effect->style) {
+            sample = D_800F569C->curveBlock->curveSizes[effect->style];
 
             if (sample >= 2) {
                 --sample;
@@ -94,8 +94,7 @@ int VS_ROTATING_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
 
             for (initIndex = 0; initIndex < 5; ++initIndex) {
                 state->factors[initIndex] =
-                    D_800F569C->curves[effect->transparencyCurve][sample * initIndex / 4]
-                    * 2;
+                    D_800F569C->curves[effect->style][sample * initIndex / 4] * 2;
 
                 if (state->factors[initIndex] == 256) {
                     state->factors[initIndex] = 255;
@@ -110,30 +109,36 @@ int VS_ROTATING_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         func_800D6CCC((int*)&state->texture);
-        initTextureScript(&state->texture, effect->unkCA, effect->unkCB);
+        initTextureScript(
+            &state->texture, effect->extra.texture.index, effect->extra.texture.script);
         break;
 
     case 2:
-        effect = &D_800F569C->block5Data->unk4[state->effect];
+        effect = &D_800F569C->effectDefinitions->definitions[state->effect];
         scratch->flags = effect->flags;
-        actorMatrix = &instance->unk1C[effect->unkC8].world;
-        vs_battle_lerpVector(effect->unk18,
-            vs_battle_sampleCurve(effect->unk8, state->age), &scratch->unk98);
+        actorMatrix = &instance->unk1C[effect->anchorSlot].world;
+        vs_battle_lerpVector(
+            effect->center, vs_battle_sampleCurve(effect->centerCurve, state->age),
+            &scratch->unk98);
 
         VS_APPLY_ANCHOR(scratch, actorMatrix)
 
-        vs_battle_lerpVector(effect->unk24,
-            vs_battle_sampleCurve(effect->unk9, state->age), &scratch->unkA8);
-        sample = vs_battle_sampleCurve(effect->unkD, state->age);
-        vs_battle_lerpSvector(effect->unk34[2], sample, &scratch->unkF8);
-        vs_battle_lerpSvector(effect->unk34[3], sample, &scratch->unk100);
-        sample = vs_battle_sampleCurve(effect->unkE, state->age);
-        vs_battle_lerpSvector(effect->unk34[4], sample, &scratch->unk108);
-        vs_battle_lerpSvector(effect->unk34[5], sample, &scratch->unk110);
-        vs_battle_lerpVector(effect->unk34[1],
-            vs_battle_sampleCurve(effect->unkB, state->age), &scratch->unkC8);
-        vs_battle_lerp2DVector(effect->unk94[2],
-            vs_battle_sampleCurve(effect->unkC, state->age), scratch->unk118);
+        vs_battle_lerpVector(
+            effect->extent, vs_battle_sampleCurve(effect->extentCurve, state->age),
+            &scratch->unkA8);
+        sample = vs_battle_sampleCurve(effect->forceCurve, state->age);
+        vs_battle_lerpSvector(effect->forceMin, sample, &scratch->unkF8);
+        vs_battle_lerpSvector(effect->forceMax, sample, &scratch->unk100);
+        sample = vs_battle_sampleCurve(effect->forceRateCurve, state->age);
+        vs_battle_lerpSvector(effect->forceRateMin, sample, &scratch->unk108);
+        vs_battle_lerpSvector(effect->forceRateMax, sample, &scratch->unk110);
+        vs_battle_lerpVector(
+            effect->directionSpread,
+            vs_battle_sampleCurve(effect->directionSpreadCurve, state->age),
+            &scratch->unkC8);
+        vs_battle_lerp2DVector(
+            effect->speed, vs_battle_sampleCurve(effect->speedCurve, state->age),
+            scratch->unk118);
         state->heightSpeed += scratch->unk108.vy;
         state->height += scratch->unkF8.vy + state->heightSpeed;
         heightValue = state->height + scratch->unkA8.vy;
@@ -217,8 +222,8 @@ int VS_ROTATING_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         if (scratch->flags & 0x20000) {
-            SetRotMatrix(&instance->unk1C[effect->unkC8].view);
-            SetTransMatrix(&instance->unk1C[effect->unkC8].view);
+            SetRotMatrix(&instance->unk1C[effect->anchorSlot].view);
+            SetTransMatrix(&instance->unk1C[effect->anchorSlot].view);
         } else {
             SetRotMatrix(&vs_scratch.viewMatrix);
             SetTransMatrix(&vs_scratch.viewMatrix);

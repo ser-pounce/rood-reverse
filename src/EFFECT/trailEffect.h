@@ -45,7 +45,7 @@
         u_char unk3;                                                                     \
         vs_Trail##n* trails;                                                             \
         int curveSampleDistance;                                                         \
-        func_800D6CF_t unkC;                                                             \
+        TextureScriptState unkC;                                                             \
         u_char sampledTransparencyCurve[0];                                              \
     } vs_Trail##n##State;
 
@@ -540,7 +540,7 @@ static void VS_TRAIL_RENDER_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
         SetTransMatrix(&vs_scratch.viewMatrix);
     }
 
-    func_800D6D24(&arg3->unkC);
+    stepTextureScript(&arg3->unkC);
 
     texture = &D_800F569C->textureRects[arg3->unkC.textureFrame->firstRect];
 
@@ -758,7 +758,7 @@ int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         func_800D6CCC((int*)&state->unkC);
-        func_800D6CF0(&state->unkC, effect->unk1, effect->unk0);
+        initTextureScript(&state->unkC, effect->unk1, effect->unk0);
         break;
 
     case 2:

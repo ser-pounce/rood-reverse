@@ -39,7 +39,7 @@
         int heightSpeed;                                                                 \
         int age;                                                                         \
         int factors[rows];                                                               \
-        func_800D6CF_t texture;                                                          \
+        TextureScriptState texture;                                                          \
     } name;
 
 VS_SURFACE_STATE_TYPE(vs_SurfaceState, 5)
@@ -136,7 +136,7 @@ int VS_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         func_800D6CCC((int*)&state->texture);
-        func_800D6CF0(&state->texture, effect->unkCA, effect->unkCB);
+        initTextureScript(&state->texture, effect->unkCA, effect->unkCB);
         break;
 
     case 2:
@@ -265,7 +265,7 @@ int VS_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
             }
         }
 
-        func_800D6D24(&state->texture);
+        stepTextureScript(&state->texture);
         texture = &D_800F569C->textureRects[state->texture.textureFrame->firstRect];
 
         for (sample = 0; sample < VS_SURFACE_TEXTURE_COLUMNS + 1; ++sample) {

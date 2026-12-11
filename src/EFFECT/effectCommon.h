@@ -29,7 +29,7 @@ typedef struct {
     int heightSpeed;
     int angle;
     int age;
-    func_800D6CF_t texture;
+    TextureScriptState texture;
 } vs_RingState;
 
 /* Defines the table of the eight standard effect colors. */

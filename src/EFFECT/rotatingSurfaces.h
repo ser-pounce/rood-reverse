@@ -37,7 +37,7 @@ typedef struct {
     int angle;
     int age;
     int factors[5];
-    func_800D6CF_t texture;
+    TextureScriptState texture;
 } vs_RotatingSurfaceState;
 
 int VS_ROTATING_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
@@ -110,7 +110,7 @@ int VS_ROTATING_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         func_800D6CCC((int*)&state->texture);
-        func_800D6CF0(&state->texture, effect->unkCA, effect->unkCB);
+        initTextureScript(&state->texture, effect->unkCA, effect->unkCB);
         break;
 
     case 2:
@@ -233,7 +233,7 @@ int VS_ROTATING_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
             }
         }
 
-        func_800D6D24(&state->texture);
+        stepTextureScript(&state->texture);
         texture = &D_800F569C->textureRects[state->texture.textureFrame->firstRect];
 
         for (sample = 0; sample < VS_ROTATING_SURFACE_TEXTURE_COLUMNS + 1; ++sample) {

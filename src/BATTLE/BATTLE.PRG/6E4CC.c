@@ -69,40 +69,40 @@ void func_800D6CCC(int* arg0)
     arg0[7] = 0;
 }
 
-void func_800D6CF0(func_800D6CF_t* arg0, int textureIndex, int arg2)
+void initTextureScript(TextureScriptState* state, int textureIndex, int scriptIndex)
 {
-    arg0->textureIndex = textureIndex;
-    arg0->unk18 = (u_char*)D_800F569C->block2Data + D_800F569C->block2Data[arg2 + 2];
-    arg0->unkE = 0;
-    arg0->unk6 = 0;
+    state->textureIndex = textureIndex;
+    state->script = (u_char*)D_800F569C->scripts + D_800F569C->scripts[scriptIndex + 2];
+    state->commandOffset = 0;
+    state->duration = 0;
 }
 
-void func_800D6D24(func_800D6CF_t* arg0)
+void stepTextureScript(TextureScriptState* state)
 {
-    if (arg0->unk6 != 0) {
-        arg0->unk6 -= 2;
-        if (arg0->unk6 != 0) {
+    if (state->duration != 0) {
+        state->duration -= 2;
+        if (state->duration != 0) {
             return;
         }
     }
 
     while (1) {
-        int w = *(int*)(arg0->unk18 + arg0->unkE);
+        int w = *(int*)(state->script + state->commandOffset);
 
         switch (w & 0xF0000000) {
         case 0:
-            arg0->textureFrame =
-                D_800F569C->textureAnimations[arg0->textureIndex] + (w & 0xFFFF);
-            *(short*)&arg0->unk6 = (w >> 16) & 0x3FFF;
-            arg0->unkE += 4;
+            state->textureFrame =
+                D_800F569C->textureAnimations[state->textureIndex] + (w & 0xFFFF);
+            *(short*)&state->duration = (w >> 16) & 0x3FFF;
+            state->commandOffset += 4;
             return;
         case 0x10000000:
-            arg0->unk8 = (w << 18) >> 18;
-            arg0->unkA = (w << 4) >> 18;
-            arg0->unkE += 4;
+            state->offsetX = (w << 18) >> 18;
+            state->offsetY = (w << 4) >> 18;
+            state->commandOffset += 4;
             break;
         case 0x20000000:
-            arg0->unkE = 0;
+            state->commandOffset = 0;
             break;
         case 0x30000000:
             return;
@@ -139,31 +139,31 @@ void func_800D6E44(func_800D2904_t* node)
         vs_PFileTextureRect* texture;
         DR_MODE* prim;
 
-        if (node->unk3C.unk6 != 0) {
-            node->unk3C.unk6 -= 2;
+        if (node->unk3C.duration != 0) {
+            node->unk3C.duration -= 2;
         }
 
-        if (node->unk3C.unk6 == 0) {
+        if (node->unk3C.duration == 0) {
             while (1) {
-                c = *(int*)(node->unk3C.unk18 + node->unk3C.unkE);
+                c = *(int*)(node->unk3C.script + node->unk3C.commandOffset);
 
                 switch (c & 0xF0000000) {
                 case 0:
                     node->unk3C.textureFrame =
                         D_800F569C->textureAnimations[node->unk3C.textureIndex]
                         + (c & 0xFFFF);
-                    *(short*)&node->unk3C.unk6 = (c >> 16) & 0x3FFF;
-                    node->unk3C.unkE += 4;
+                    *(short*)&node->unk3C.duration = (c >> 16) & 0x3FFF;
+                    node->unk3C.commandOffset += 4;
                     break;
 
                 case 0x10000000:
-                    node->unk3C.unk8 = (c << 18) >> 18;
-                    node->unk3C.unkA = (c << 4) >> 18;
-                    node->unk3C.unkE += 4;
+                    node->unk3C.offsetX = (c << 18) >> 18;
+                    node->unk3C.offsetY = (c << 4) >> 18;
+                    node->unk3C.commandOffset += 4;
                     continue;
 
                 case 0x20000000:
-                    node->unk3C.unkE = 0;
+                    node->unk3C.commandOffset = 0;
                     continue;
 
                 case 0x30000000:
@@ -177,8 +177,8 @@ void func_800D6E44(func_800D2904_t* node)
             }
         }
 
-        x = (node->motion.position.vx >> 12) + node->unk3C.unk8;
-        y = (node->motion.position.vy >> 12) + node->unk3C.unkA;
+        x = (node->motion.position.vx >> 12) + node->unk3C.offsetX;
+        y = (node->motion.position.vy >> 12) + node->unk3C.offsetY;
         z = node->motion.position.vz >> 12;
         xy = (x & 0xFFFF) + (y << 16);
 
@@ -223,7 +223,7 @@ void func_800D6E44(func_800D2904_t* node)
         if (flags & 0xF00) {
             mode = (flags >> 8) & 0xF;
         } else {
-            mode = node->unk3C.unk7;
+            mode = node->unk3C.drawMode;
         }
 
         depth = sz;
@@ -332,7 +332,7 @@ void func_800D6E44(func_800D2904_t* node)
                 }
             }
 
-            node->unk3C.unk14 = angle;
+            node->unk3C.angle = angle;
         }
 
         // Hella cursed block: this is the only div outside of the sound library
@@ -356,14 +356,14 @@ void func_800D6E44(func_800D2904_t* node)
 
         __asm__ volatile("mflo %0" : "=r"(xy));
 
-        cos = rcos(node->unk3C.unk14) * node->unk60 / 4;
+        cos = rcos(node->unk3C.angle) * node->unk60 / 4;
 
         __asm__ volatile("mult %1,%2;"
                          "mflo %0"
             : "=r"(cos)
             : "r"(xy), "r"(cos));
 
-        sin = rsin(node->unk3C.unk14) * node->unk60 / 4;
+        sin = rsin(node->unk3C.angle) * node->unk60 / 4;
 
         __asm__ volatile("sra %1,%1,12;"
                          "mult %2,%3;"
@@ -575,13 +575,13 @@ void parsePfileBlock1(PFileBlock1* block)
 
 void parsePfileBlock2(PFileBlock2* block)
 {
-    D_800F569C->block2Count = block->unk0;
-    D_800F569C->block2Data = (void*)block;
+    D_800F569C->scriptCount = block->scriptCount;
+    D_800F569C->scripts = (void*)block;
 }
 
-void* func_800D7A90(int arg0)
+void* getTextureScript(int scriptIndex)
 {
-    return (u_char*)D_800F569C->block2Data + D_800F569C->block2Data[arg0 + 2];
+    return (u_char*)D_800F569C->scripts + D_800F569C->scripts[scriptIndex + 2];
 }
 
 void parsePfileBlock11(u_char* arg0) { D_800F569C->block11Data = arg0; }

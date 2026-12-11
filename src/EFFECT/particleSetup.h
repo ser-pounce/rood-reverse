@@ -23,7 +23,7 @@ typedef struct {
     SVECTOR* unk4;
     int unk8;
     int unkC;
-    func_800D6CF_t unk10;
+    TextureScriptState unk10;
 } func_800FA098_arg3;
 #endif
 

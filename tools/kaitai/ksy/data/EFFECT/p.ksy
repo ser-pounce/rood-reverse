@@ -16,7 +16,7 @@ enums:
   block_type:
     0: end
     1: textures
-    2: type2
+    2: texture_scripts
     3: type3
     4: curves
     5: type5
@@ -42,7 +42,7 @@ types:
           switch-on: type
           cases:
             'block_type::textures': textures
-            'block_type::type2': type2_body
+            'block_type::texture_scripts': texture_scripts
             'block_type::type3': type3_body
             'block_type::curves': curves
             'block_type::type5': type5_body
@@ -146,17 +146,76 @@ types:
       - id: y3
         type: s2
         
-  type2_body:
+  texture_scripts:
     seq:
-      - id: num_offsets
+      - id: num_scripts
         type: u4
-      - id: offsets
-        type: u2 
+      - id: script_offsets
+        type: u2
         repeat: expr
-        repeat-expr: num_offsets
-      - id: data
-        size-eos: true
-        
+        repeat-expr: num_scripts.as<u4>
+    instances:
+      scripts:
+        type: texture_script(script_offsets[_index])
+        repeat: expr
+        repeat-expr: num_scripts.as<u4>
+
+  texture_script:
+    params:
+      - id: start
+        type: u4
+    instances:
+      commands:
+        pos: start
+        type: texture_script_command
+        repeat: until
+        repeat-until: >-
+          _.op == texture_script_command::script_op::loop
+          or _.op == texture_script_command::script_op::stop
+
+  texture_script_command:
+    seq:
+      - id: body
+        size: 4
+        type:
+          switch-on: op
+          cases:
+            'script_op::set_frame': set_frame
+            'script_op::set_offset': set_offset
+            _: no_operand
+    instances:
+      op_byte:
+        pos: _io.pos + 3
+        type: u1
+      op:
+        value: op_byte >> 4
+        enum: script_op
+    enums:
+      script_op:
+        0: set_frame
+        1: set_offset
+        2: loop # restart the script from its first command
+        3: stop # hold the current frame
+
+  set_frame:
+    seq:
+      - id: frame_index
+        type: b16
+      - id: duration
+        type: b8
+      - id: draw_mode
+        type: b4
+
+  set_offset:
+    seq:
+      - id: x
+        type: b14
+      - id: y
+        type: b14
+
+  no_operand:
+    seq: []
+
   type3_body:
     seq:
       - id: num_offsets

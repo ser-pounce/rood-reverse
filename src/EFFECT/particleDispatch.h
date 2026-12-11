@@ -40,7 +40,7 @@ int VS_PARTICLE_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         state->unk4 = vs_main_allocHeapR(count * 32);
 #ifndef VS_PARTICLE_UNTEXTURED
         func_800D6CCC((int*)&state->unk10);
-        func_800D6CF0(&state->unk10, effect->unk1, effect->unk0);
+        initTextureScript(&state->unk10, effect->unk1, effect->unk0);
 #endif
         break;
 

@@ -36,8 +36,8 @@ typedef struct {
 } PFileBlock1;
 
 typedef struct {
-    int unk0;
-    u_char data[0];
+    int scriptCount;
+    u_short scriptOffsets[0];
 } PFileBlock2;
 
 typedef struct {

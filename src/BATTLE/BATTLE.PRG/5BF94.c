@@ -6981,7 +6981,7 @@ void func_800D2ADC(
         node = func_800D27F0(arg0);
         node->unk6A[0] = scratch->unk168;
         node->unk6A[1] = scratch->unk16C;
-        func_800D6CF0(&node->unk3C, effect->unk1, effect->unk0);
+        initTextureScript(&node->unk3C, effect->unk1, effect->unk0);
     }
 
     curve = effect->unk8;
@@ -7592,7 +7592,7 @@ int func_800D4C18(D_800F53B8_t* arg0)
         }
 
         if (node->lifetime == -1) {
-            if (node->unk3C.unk6 == 0) {
+            if (node->unk3C.duration == 0) {
                 if (node->endEvent != 0) {
                     func_800D2ADC(arg0, node->endEvent - 1, 0, 0, node);
                 }

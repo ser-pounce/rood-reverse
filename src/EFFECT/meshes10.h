@@ -20,7 +20,7 @@ typedef struct {
     u_char effect;
     short pad;
     int age;
-    func_800D6CF_t texture;
+    TextureScriptState texture;
     SVECTOR rotation;
 } vs_Mesh10State;
 typedef struct {
@@ -77,7 +77,7 @@ int VS_MESH10_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         state->age = 0;
         effect = &D_800F569C->block5Data->unk4[state->effect];
         func_800D6CCC((int*)&state->texture);
-        func_800D6CF0(&state->texture, effect->unk1, effect->unk0);
+        initTextureScript(&state->texture, effect->unk1, effect->unk0);
         break;
 
     case 2:
@@ -184,7 +184,7 @@ int VS_MESH10_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
             gte_stszotz(&depths[i]);
         }
 
-        func_800D6D24(&state->texture);
+        stepTextureScript(&state->texture);
         texture = &D_800F569C->textureRects[state->texture.textureFrame->firstRect];
         uv[1].u = texture->u + texture->w / 4;
         uv[2].u = texture->u + texture->w * 3 / 4;

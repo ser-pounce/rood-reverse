@@ -72,7 +72,7 @@ void VS_PARTICLE_RENDER_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
         SetTransMatrix(&vs_scratch.viewMatrix);
     }
 
-    func_800D6D24(&state->unk10);
+    stepTextureScript(&state->unk10);
     texture = &D_800F569C->textureRects[state->unk10.textureFrame->firstRect];
 
     for (particle = 0; particle < state->unk2; ++particle) {

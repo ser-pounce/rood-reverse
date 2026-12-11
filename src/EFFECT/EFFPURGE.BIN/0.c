@@ -937,7 +937,7 @@ void vs_effpurge_exec(void)
     D_800F569C->effectSettings = NULL;
     D_800F56C8.curveBlock = NULL;
     D_800F56C8.vibrationPatterns = NULL;
-    D_800F56C8.block12Data = NULL;
+    D_800F56C8.sfxBank = NULL;
     D_800F56C8.block13Data = NULL;
 }
 

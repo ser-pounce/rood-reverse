@@ -5145,9 +5145,9 @@ int func_800CE9B0(void)
 
         if (D_800F5224 <= D_800F5228) {
 
-            if (D_800F569C->block12Data != 0) {
+            if (D_800F569C->sfxBank != 0) {
                 vs_main_clearSfxSlot3();
-                D_800F569C->block12Data = NULL;
+                D_800F569C->sfxBank = NULL;
             }
 
             if (D_800F569C->block13Data != NULL) {

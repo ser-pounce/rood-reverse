@@ -517,8 +517,8 @@ VS_HIDDEN(func_800D6E44);
 void parsePfileBlock1(PFileBlock1*);
 VS_HIDDEN(parsePfileBlock1);
 
-void parsePfileBlock12(void*);
-VS_HIDDEN(parsePfileBlock12);
+void parsePfileSfxBank(void*);
+VS_HIDDEN(parsePfileSfxBank);
 
 void parsePfileBlock13(void*);
 VS_HIDDEN(parsePfileBlock13);

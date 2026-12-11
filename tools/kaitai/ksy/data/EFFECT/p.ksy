@@ -24,7 +24,7 @@ enums:
     9: effect_settings
     10: effect_locators
     11: vibration_patterns
-    12: type12
+    12: sfx_bank
     13: type13
     14: type14
 
@@ -50,7 +50,7 @@ types:
             'block_type::effect_settings': effect_settings
             'block_type::effect_locators': effect_locators
             'block_type::vibration_patterns': vibration_patterns
-            'block_type::type12': raw_body
+            'block_type::sfx_bank': sfx_bank
             'block_type::type13': raw_body
         if: size != 0
 
@@ -973,6 +973,42 @@ types:
         type: u1
       - id: value
         type: u1
+
+  sfx_bank:
+    seq:
+      - id: num_sfx
+        type: u4
+      - id: sfx_offsets
+        type: u4
+        repeat: expr
+        repeat-expr: num_sfx.as<u4>
+      - id: sfx
+        type: >-
+          akao_sfx(_index + 2 < num_sfx ? sfx_offsets[_index + 2] - sfx_offsets[_index + 1]
+          : _io.size - sfx_offsets[_index + 1])
+        repeat: expr
+        repeat-expr: num_sfx.as<u4> - 1
+
+  akao_sfx:
+    params:
+      - id: size
+        type: u4
+    seq:
+      - id: magic
+        contents: AKAO
+      - id: id
+        type: u2
+      - id: length
+        type: u2
+        valid: 0
+      - id: flags
+        type: b15
+      - id: multi_voice
+        type: b1
+      - id: timestamp
+        contents: [0, 0, 0, 0, 0, 0]
+      - id: data
+        size: size - 16
 
   lerp:
     seq:

@@ -13,11 +13,11 @@ class P(KaitaiStruct):
 
     class BlockType(IntEnum):
         end = 0
-        textures = 1
+        texture_animations = 1
         texture_scripts = 2
         effect_scripts = 3
         curves = 4
-        type5 = 5
+        effect_definitions = 5
         type8 = 8
         type9 = 9
         type10 = 10
@@ -85,52 +85,6 @@ class P(KaitaiStruct):
             pass
 
 
-    class Array1d(KaitaiStruct):
-        def __init__(self, num_value, _io, _parent=None, _root=None):
-            super(P.Array1d, self).__init__(_io)
-            self._parent = _parent
-            self._root = _root
-            self.num_value = num_value
-            self._read()
-
-        def _read(self):
-            self.value = []
-            for i in range(self.num_value):
-                self.value.append(self._io.read_s2le())
-
-
-
-        def _fetch_instances(self):
-            pass
-            for i in range(len(self.value)):
-                pass
-
-
-
-    class Array2d(KaitaiStruct):
-        def __init__(self, num_rows, cols, _io, _parent=None, _root=None):
-            super(P.Array2d, self).__init__(_io)
-            self._parent = _parent
-            self._root = _root
-            self.num_rows = num_rows
-            self.cols = cols
-            self._read()
-
-        def _read(self):
-            self.rows = []
-            for i in range(self.num_rows):
-                self.rows.append(P.Array1d(self.cols, self._io, self, self._root))
-
-
-
-        def _fetch_instances(self):
-            pass
-            for i in range(len(self.rows)):
-                pass
-                self.rows[i]._fetch_instances()
-
-
-
     class Block(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(P.Block, self).__init__(_io)
@@ -149,21 +103,26 @@ class P(KaitaiStruct):
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
                     self.body = P.Curves(_io__raw_body, self, self._root)
+                elif _on == P.BlockType.effect_definitions:
+                    pass
+                    self._raw_body = self._io.read_bytes(self.size - 4)
+                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
+                    self.body = P.EffectDefinitions(_io__raw_body, self, self._root)
                 elif _on == P.BlockType.effect_scripts:
                     pass
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
                     self.body = P.EffectScripts(_io__raw_body, self, self._root)
+                elif _on == P.BlockType.texture_animations:
+                    pass
+                    self._raw_body = self._io.read_bytes(self.size - 4)
+                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
+                    self.body = P.TextureAnimations(_io__raw_body, self, self._root)
                 elif _on == P.BlockType.texture_scripts:
                     pass
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
                     self.body = P.TextureScripts(_io__raw_body, self, self._root)
-                elif _on == P.BlockType.textures:
-                    pass
-                    self._raw_body = self._io.read_bytes(self.size - 4)
-                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
-                    self.body = P.Textures(_io__raw_body, self, self._root)
                 elif _on == P.BlockType.type10:
                     pass
                     self._raw_body = self._io.read_bytes(self.size - 4)
@@ -184,11 +143,6 @@ class P(KaitaiStruct):
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
                     self.body = P.RawBody(_io__raw_body, self, self._root)
-                elif _on == P.BlockType.type5:
-                    pass
-                    self._raw_body = self._io.read_bytes(self.size - 4)
-                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
-                    self.body = P.Type5Body(_io__raw_body, self, self._root)
                 elif _on == P.BlockType.type8:
                     pass
                     self._raw_body = self._io.read_bytes(self.size - 4)
@@ -213,13 +167,16 @@ class P(KaitaiStruct):
                 if _on == P.BlockType.curves:
                     pass
                     self.body._fetch_instances()
+                elif _on == P.BlockType.effect_definitions:
+                    pass
+                    self.body._fetch_instances()
                 elif _on == P.BlockType.effect_scripts:
                     pass
                     self.body._fetch_instances()
-                elif _on == P.BlockType.texture_scripts:
+                elif _on == P.BlockType.texture_animations:
                     pass
                     self.body._fetch_instances()
-                elif _on == P.BlockType.textures:
+                elif _on == P.BlockType.texture_scripts:
                     pass
                     self.body._fetch_instances()
                 elif _on == P.BlockType.type10:
@@ -232,9 +189,6 @@ class P(KaitaiStruct):
                     pass
                     self.body._fetch_instances()
                 elif _on == P.BlockType.type13:
-                    pass
-                    self.body._fetch_instances()
-                elif _on == P.BlockType.type5:
                     pass
                     self.body._fetch_instances()
                 elif _on == P.BlockType.type8:
@@ -374,6 +328,156 @@ class P(KaitaiStruct):
 
 
 
+    class EffectDefinition(KaitaiStruct):
+
+        class Anchor(IntEnum):
+            none = 0
+            global_position = 1
+            anchor_slot = 2
+            parent = 4
+
+        class Distribution(IntEnum):
+            volume = 0
+            surface = 1
+            corners = 2
+
+        class Shape(IntEnum):
+            sphere = 0
+            box = 1
+            cone = 2
+            cylinder = 3
+            disc = 4
+            square = 5
+            polygon = 6
+
+        class TargetSpace(IntEnum):
+            absolute = 0
+            absolute_alt = 1
+            global_point = 2
+            target_slot = 3
+
+        class VelocityMode(IntEnum):
+            direction = 0
+            inward = 1
+            aim_point_a = 2
+            aim_point_b = 3
+            world = 4
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.EffectDefinition, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.texture_script = self._io.read_u1()
+            self.texture_animation = self._io.read_u1()
+            self.end_effect = self._io.read_u1()
+            self.tick_effect = self._io.read_u1()
+            self.anchor = KaitaiStream.resolve_enum(P.EffectDefinition.Anchor, self._io.read_bits_int_le(3))
+            self.shape = KaitaiStream.resolve_enum(P.EffectDefinition.Shape, self._io.read_bits_int_le(3))
+            self.target_space = KaitaiStream.resolve_enum(P.EffectDefinition.TargetSpace, self._io.read_bits_int_le(3))
+            self.unk9 = self._io.read_bits_int_le(2)
+            self.distribution = KaitaiStream.resolve_enum(P.EffectDefinition.Distribution, self._io.read_bits_int_le(2))
+            self.velocity_mode = KaitaiStream.resolve_enum(P.EffectDefinition.VelocityMode, self._io.read_bits_int_le(3))
+            self.streak = self._io.read_bits_int_le(1) != 0
+            self.local_to_anchor = self._io.read_bits_int_le(1) != 0
+            self.rotate_by_anchor = self._io.read_bits_int_le(1) != 0
+            self.cull_behind = self._io.read_bits_int_le(1) != 0
+            self.reserved_flags = self._io.read_bits_int_le(6)
+            if not self.reserved_flags == 0:
+                raise kaitaistruct.ValidationNotEqualError(0, self.reserved_flags, self._io, u"/types/effect_definition/seq/14")
+            self.style = self._io.read_bits_int_le(6)
+            self.center_curve = self._io.read_u1()
+            self.extent_curve = self._io.read_u1()
+            self.direction_curve = self._io.read_u1()
+            self.direction_spread_curve = self._io.read_u1()
+            self.speed_curve = self._io.read_u1()
+            self.force_curve = self._io.read_u1()
+            self.force_rate_curve = self._io.read_u1()
+            self.target_curve = self._io.read_u1()
+            self.target_spread_curve = self._io.read_u1()
+            self.homing_curve = self._io.read_u1()
+            self.mass_curve = self._io.read_u1()
+            self.gravity_curve = self._io.read_u1()
+            self.lifetime_curve = self._io.read_u1()
+            self.count_curve = self._io.read_u1()
+            self.interval_curve = self._io.read_u1()
+            self.radius_curve = self._io.read_u1()
+            self.center = P.Vector(self._io, self, self._root)
+            self.extent = P.Vector(self._io, self, self._root)
+            self.radius = P.Lerp(self._io, self, self._root)
+            self.direction = P.Vector(self._io, self, self._root)
+            self.direction_spread = P.Vector(self._io, self, self._root)
+            self.force_min = P.Vector(self._io, self, self._root)
+            self.force_max = P.Vector(self._io, self, self._root)
+            self.force_rate_min = P.Vector(self._io, self, self._root)
+            self.force_rate_max = P.Vector(self._io, self, self._root)
+            self.target = P.Vector(self._io, self, self._root)
+            self.target_spread = P.Vector(self._io, self, self._root)
+            self.mass = P.Range(self._io, self, self._root)
+            self.gravity = P.Range(self._io, self, self._root)
+            self.speed = P.Range(self._io, self, self._root)
+            self.homing = P.Range(self._io, self, self._root)
+            self.lifetime = P.Range(self._io, self, self._root)
+            self.count = P.Lerp(self._io, self, self._root)
+            self.interval = P.Lerp(self._io, self, self._root)
+            self.r_curve = self._io.read_u1()
+            self.g_curve = self._io.read_u1()
+            self.b_curve = self._io.read_u1()
+            self.reserved = self._io.read_u1()
+            if not self.reserved == 0:
+                raise kaitaistruct.ValidationNotEqualError(0, self.reserved, self._io, u"/types/effect_definition/seq/53")
+            self.anchor_slot = self._io.read_u1()
+            self.target_slot = self._io.read_u1()
+            self.polygon_sides = self._io.read_u1()
+            self.polygon_cycle = self._io.read_u1()
+
+
+        def _fetch_instances(self):
+            pass
+            self.center._fetch_instances()
+            self.extent._fetch_instances()
+            self.radius._fetch_instances()
+            self.direction._fetch_instances()
+            self.direction_spread._fetch_instances()
+            self.force_min._fetch_instances()
+            self.force_max._fetch_instances()
+            self.force_rate_min._fetch_instances()
+            self.force_rate_max._fetch_instances()
+            self.target._fetch_instances()
+            self.target_spread._fetch_instances()
+            self.mass._fetch_instances()
+            self.gravity._fetch_instances()
+            self.speed._fetch_instances()
+            self.homing._fetch_instances()
+            self.lifetime._fetch_instances()
+            self.count._fetch_instances()
+            self.interval._fetch_instances()
+
+
+    class EffectDefinitions(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.EffectDefinitions, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.num_definitions = self._io.read_u4le()
+            self.definitions = []
+            for i in range(self.num_definitions):
+                self.definitions.append(P.EffectDefinition(self._io, self, self._root))
+
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.definitions)):
+                pass
+                self.definitions[i]._fetch_instances()
+
+
+
     class EffectScript(KaitaiStruct):
         def __init__(self, start, _io, _parent=None, _root=None):
             super(P.EffectScript, self).__init__(_io)
@@ -468,65 +572,6 @@ class P(KaitaiStruct):
             return getattr(self, '_m_scripts', None)
 
 
-    class Func800fa098Arg0(KaitaiStruct):
-        def __init__(self, _io, _parent=None, _root=None):
-            super(P.Func800fa098Arg0, self).__init__(_io)
-            self._parent = _parent
-            self._root = _root
-            self._read()
-
-        def _read(self):
-            self.unk0 = self._io.read_u1()
-            self.unk1 = self._io.read_u1()
-            self.unk2 = self._io.read_u1()
-            self.unk3 = self._io.read_u1()
-            self.flags = self._io.read_bits_int_le(26)
-            self.transparency_curve = self._io.read_bits_int_le(6)
-            self.unk8 = self._io.read_u1()
-            self.unk9 = self._io.read_u1()
-            self.unka = self._io.read_u1()
-            self.unkb = self._io.read_u1()
-            self.unkc = self._io.read_u1()
-            self.unkd = self._io.read_u1()
-            self.unke = self._io.read_u1()
-            self.unkf = self._io.read_u1()
-            self.unk10 = self._io.read_u1()
-            self.unk11 = self._io.read_u1()
-            self.unk12 = self._io.read_u1()
-            self.unk13 = self._io.read_u1()
-            self.unk14 = self._io.read_u1()
-            self.unk15 = self._io.read_u1()
-            self.unk16 = self._io.read_u1()
-            self.unk17 = self._io.read_u1()
-            self.unk18 = P.Array1d(6, self._io, self, self._root)
-            self.unk24 = P.Array1d(6, self._io, self, self._root)
-            self.unk30 = P.Array1d(2, self._io, self, self._root)
-            self.unk34 = P.Array2d(8, 6, self._io, self, self._root)
-            self.unk94 = P.Array2d(5, 4, self._io, self, self._root)
-            self.unkbc = self._io.read_s4le()
-            self.unkc0 = P.Array1d(2, self._io, self, self._root)
-            self.r_curve = self._io.read_u1()
-            self.g_curve = self._io.read_u1()
-            self.b_curve = self._io.read_u1()
-            self.reserved = self._io.read_u1()
-            if not self.reserved == 0:
-                raise kaitaistruct.ValidationNotEqualError(0, self.reserved, self._io, u"/types/func_800fa098_arg0/seq/32")
-            self.unkc8 = self._io.read_u1()
-            self.unkc9 = self._io.read_u1()
-            self.unkca = self._io.read_u1()
-            self.unkcb = self._io.read_u1()
-
-
-        def _fetch_instances(self):
-            pass
-            self.unk18._fetch_instances()
-            self.unk24._fetch_instances()
-            self.unk30._fetch_instances()
-            self.unk34._fetch_instances()
-            self.unk94._fetch_instances()
-            self.unkc0._fetch_instances()
-
-
     class ImpactEvent(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(P.ImpactEvent, self).__init__(_io)
@@ -549,6 +594,22 @@ class P(KaitaiStruct):
             for i in range(len(self.scripts)):
                 pass
 
+
+
+    class Lerp(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.Lerp, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.start = self._io.read_s2le()
+            self.end = self._io.read_s2le()
+
+
+        def _fetch_instances(self):
+            pass
 
 
     class NoOperand(KaitaiStruct):
@@ -583,6 +644,24 @@ class P(KaitaiStruct):
 
         def _fetch_instances(self):
             pass
+
+
+    class Range(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.Range, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.min = P.Lerp(self._io, self, self._root)
+            self.max = P.Lerp(self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.min._fetch_instances()
+            self.max._fetch_instances()
 
 
     class RawBody(KaitaiStruct):
@@ -731,6 +810,72 @@ class P(KaitaiStruct):
 
             self._io.seek(_pos)
             return getattr(self, '_m_frames', None)
+
+
+    class TextureAnimations(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.TextureAnimations, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.num_animations = self._io.read_u2le()
+            self.data_offset = self._io.read_u2le()
+            self.animation_offsets = []
+            for i in range(self.num_animations):
+                self.animation_offsets.append(self._io.read_u4le())
+
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.animation_offsets)):
+                pass
+
+            _ = self.animations
+            if hasattr(self, '_m_animations'):
+                pass
+                for i in range(len(self._m_animations)):
+                    pass
+                    self._m_animations[i]._fetch_instances()
+
+
+            _ = self.rects
+            if hasattr(self, '_m_rects'):
+                pass
+                for i in range(len(self._m_rects)):
+                    pass
+                    self._m_rects[i]._fetch_instances()
+
+
+
+        @property
+        def animations(self):
+            if hasattr(self, '_m_animations'):
+                return self._m_animations
+
+            self._m_animations = []
+            for i in range(self.num_animations):
+                self._m_animations.append(P.TextureAnimation(self.animation_offsets[i], (self.animation_offsets[i + 1] if i + 1 < self.num_animations else self.data_offset), self._io, self, self._root))
+
+            return getattr(self, '_m_animations', None)
+
+        @property
+        def rects(self):
+            if hasattr(self, '_m_rects'):
+                return self._m_rects
+
+            _pos = self._io.pos()
+            self._io.seek(self.data_offset)
+            self._m_rects = []
+            i = 0
+            while not self._io.is_eof():
+                self._m_rects.append(P.TextureRect(self._io, self, self._root))
+                i += 1
+
+            self._io.seek(_pos)
+            return getattr(self, '_m_rects', None)
 
 
     class TextureFrame(KaitaiStruct):
@@ -938,72 +1083,6 @@ class P(KaitaiStruct):
             return getattr(self, '_m_scripts', None)
 
 
-    class Textures(KaitaiStruct):
-        def __init__(self, _io, _parent=None, _root=None):
-            super(P.Textures, self).__init__(_io)
-            self._parent = _parent
-            self._root = _root
-            self._read()
-
-        def _read(self):
-            self.num_animations = self._io.read_u2le()
-            self.data_offset = self._io.read_u2le()
-            self.animation_offsets = []
-            for i in range(self.num_animations):
-                self.animation_offsets.append(self._io.read_u4le())
-
-
-
-        def _fetch_instances(self):
-            pass
-            for i in range(len(self.animation_offsets)):
-                pass
-
-            _ = self.animations
-            if hasattr(self, '_m_animations'):
-                pass
-                for i in range(len(self._m_animations)):
-                    pass
-                    self._m_animations[i]._fetch_instances()
-
-
-            _ = self.rects
-            if hasattr(self, '_m_rects'):
-                pass
-                for i in range(len(self._m_rects)):
-                    pass
-                    self._m_rects[i]._fetch_instances()
-
-
-
-        @property
-        def animations(self):
-            if hasattr(self, '_m_animations'):
-                return self._m_animations
-
-            self._m_animations = []
-            for i in range(self.num_animations):
-                self._m_animations.append(P.TextureAnimation(self.animation_offsets[i], (self.animation_offsets[i + 1] if i + 1 < self.num_animations else self.data_offset), self._io, self, self._root))
-
-            return getattr(self, '_m_animations', None)
-
-        @property
-        def rects(self):
-            if hasattr(self, '_m_rects'):
-                return self._m_rects
-
-            _pos = self._io.pos()
-            self._io.seek(self.data_offset)
-            self._m_rects = []
-            i = 0
-            while not self._io.is_eof():
-                self._m_rects.append(P.TextureRect(self._io, self, self._root))
-                i += 1
-
-            self._io.seek(_pos)
-            return getattr(self, '_m_rects', None)
-
-
     class Track(KaitaiStruct):
 
         class TrackType(IntEnum):
@@ -1159,27 +1238,24 @@ class P(KaitaiStruct):
 
 
 
-    class Type5Body(KaitaiStruct):
+    class Vector(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
-            super(P.Type5Body, self).__init__(_io)
+            super(P.Vector, self).__init__(_io)
             self._parent = _parent
             self._root = _root
             self._read()
 
         def _read(self):
-            self.num_data = self._io.read_u4le()
-            self.data = []
-            for i in range(self.num_data):
-                self.data.append(P.Func800fa098Arg0(self._io, self, self._root))
-
+            self.x = P.Lerp(self._io, self, self._root)
+            self.y = P.Lerp(self._io, self, self._root)
+            self.z = P.Lerp(self._io, self, self._root)
 
 
         def _fetch_instances(self):
             pass
-            for i in range(len(self.data)):
-                pass
-                self.data[i]._fetch_instances()
-
+            self.x._fetch_instances()
+            self.y._fetch_instances()
+            self.z._fetch_instances()
 
 
     class VibrationEvent(KaitaiStruct):

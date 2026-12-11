@@ -15,11 +15,11 @@ seq:
 enums:
   block_type:
     0: end
-    1: textures
+    1: texture_animations
     2: texture_scripts
     3: effect_scripts
     4: curves
-    5: type5
+    5: effect_definitions
     8: type8
     9: type9
     10: type10
@@ -41,11 +41,11 @@ types:
         type:
           switch-on: type
           cases:
-            'block_type::textures': textures
+            'block_type::texture_animations': texture_animations
             'block_type::texture_scripts': texture_scripts
             'block_type::effect_scripts': effect_scripts
             'block_type::curves': curves
-            'block_type::type5': type5_body
+            'block_type::effect_definitions': effect_definitions
             'block_type::type8': raw_body
             'block_type::type9': raw_body
             'block_type::type10': raw_body
@@ -59,7 +59,7 @@ types:
       - id: data
         size-eos: true
 
-  textures:
+  texture_animations:
     seq:
       - id: num_animations
         type: u2
@@ -505,75 +505,123 @@ types:
         repeat: expr
         repeat-expr: num_samples
 
-  type5_body:
+  effect_definitions:
     seq:
-      - id: num_data
+      - id: num_definitions
         type: u4
-      - id: data
-        type: func_800fa098_arg0
+      - id: definitions
+        type: effect_definition
         repeat: expr
-        repeat-expr: num_data
-        
-  func_800fa098_arg0:
+        repeat-expr: num_definitions
+
+  effect_definition:
     seq:
-      - id: unk0
+      - id: texture_script
         type: u1
-      - id: unk1
+      - id: texture_animation
         type: u1
-      - id: unk2
+      - id: end_effect
         type: u1
-      - id: unk3
+      - id: tick_effect
         type: u1
-      - id: flags
-        type: b26
-      - id: transparency_curve
-        type: b6
-      - id: unk8
-        type: u1
+      - id: anchor
+        type: b3
+        enum: anchor
+      - id: shape
+        type: b3
+        enum: shape
+      - id: target_space
+        type: b3
+        enum: target_space
       - id: unk9
+        type: b2
+      - id: distribution
+        type: b2
+        enum: distribution
+      - id: velocity_mode
+        type: b3
+        enum: velocity_mode
+      - id: streak
+        type: b1
+      - id: local_to_anchor
+        type: b1
+      - id: rotate_by_anchor
+        type: b1
+      - id: cull_behind
+        type: b1
+      - id: reserved_flags
+        type: b6
+        valid: 0
+      - id: style
+        type: b6
+      - id: center_curve
         type: u1
-      - id: unka
+      - id: extent_curve
         type: u1
-      - id: unkb
+      - id: direction_curve
         type: u1
-      - id: unkc
+      - id: direction_spread_curve
         type: u1
-      - id: unkd
+      - id: speed_curve
         type: u1
-      - id: unke
+      - id: force_curve
         type: u1
-      - id: unkf
+      - id: force_rate_curve
         type: u1
-      - id: unk10
+      - id: target_curve
         type: u1
-      - id: unk11
+      - id: target_spread_curve
         type: u1
-      - id: unk12
+      - id: homing_curve
         type: u1
-      - id: unk13
+      - id: mass_curve
         type: u1
-      - id: unk14
+      - id: gravity_curve
         type: u1
-      - id: unk15
+      - id: lifetime_curve
         type: u1
-      - id: unk16
+      - id: count_curve
         type: u1
-      - id: unk17
+      - id: interval_curve
         type: u1
-      - id: unk18
-        type: array1d(6)
-      - id: unk24
-        type: array1d(6)
-      - id: unk30
-        type: array1d(2)
-      - id: unk34
-        type: array2d(8, 6)
-      - id: unk94
-        type: array2d(5, 4)
-      - id: unkbc
-        type: s4
-      - id: unkc0
-        type: array1d(2)
+      - id: radius_curve
+        type: u1
+      - id: center
+        type: vector
+      - id: extent
+        type: vector
+      - id: radius
+        type: lerp
+      - id: direction
+        type: vector
+      - id: direction_spread
+        type: vector
+      - id: force_min
+        type: vector
+      - id: force_max
+        type: vector
+      - id: force_rate_min
+        type: vector
+      - id: force_rate_max
+        type: vector
+      - id: target
+        type: vector
+      - id: target_spread
+        type: vector
+      - id: mass
+        type: range
+      - id: gravity
+        type: range
+      - id: speed
+        type: range
+      - id: homing
+        type: range
+      - id: lifetime
+        type: range
+      - id: count
+        type: lerp
+      - id: interval
+        type: lerp
       - id: r_curve
         type: u1
       - id: g_curve
@@ -583,15 +631,44 @@ types:
       - id: reserved
         type: u1
         valid: 0
-      - id: unkc8
+      - id: anchor_slot
         type: u1
-      - id: unkc9
+      - id: target_slot
         type: u1
-      - id: unkca
+      - id: polygon_sides
         type: u1
-      - id: unkcb
+      - id: polygon_cycle
         type: u1
-        
+    enums:
+      anchor:
+        0: none
+        1: global_position
+        2: anchor_slot
+        4: parent
+      shape:
+        0: sphere
+        1: box
+        2: cone
+        3: cylinder
+        4: disc
+        5: square
+        6: polygon
+      target_space:
+        0: absolute
+        1: absolute_alt
+        2: global_point
+        3: target_slot
+      distribution:
+        0: volume
+        1: surface
+        2: corners
+      velocity_mode:
+        0: direction
+        1: inward
+        2: aim_point_a
+        3: aim_point_b
+        4: world
+
   type11_body:
     seq:
       - id: num_offsets
@@ -603,24 +680,26 @@ types:
       - id: data
         size-eos: true
         
-  array1d:
-    params:
-      - id: num_value
-        type: s4
-    seq:
-      - id: value
-        type: s2
-        repeat: expr
-        repeat-expr: num_value
 
-  array2d:
-    params:
-      - id: num_rows
-        type: s4
-      - id: cols
-        type: s4
+  lerp:
     seq:
-      - id: rows
-        type: array1d(cols)
-        repeat: expr
-        repeat-expr: num_rows
+      - id: start
+        type: s2
+      - id: end
+        type: s2
+
+  vector:
+    seq:
+      - id: x
+        type: lerp
+      - id: y
+        type: lerp
+      - id: z
+        type: lerp
+
+  range:
+    seq:
+      - id: min
+        type: lerp
+      - id: max
+        type: lerp

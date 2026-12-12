@@ -155,6 +155,11 @@ types:
         type: u2
         repeat: expr
         repeat-expr: num_scripts.as<u4>
+      - id: padding
+        size: (4 - _io.pos % 4) % 4
+        valid:
+          expr: _.length == 0 or (_[0] == 0 and _[1] == 0)
+        doc: align4. Zero in all files.
     instances:
       scripts:
         type: texture_script(script_offsets[_index])
@@ -225,6 +230,9 @@ types:
         type: u2
         repeat: expr
         repeat-expr: num_timelines.as<u4>
+      - id: unused
+        size: (4 - _io.pos % 4) % 4
+        doc: align4. Never read by the game. Nonzero in about a third of the files.
     instances:
       timelines:
         type: effect_timeline(timeline_offsets[_index])
@@ -332,13 +340,18 @@ types:
         type: u1
         repeat: expr
         repeat-expr: 7
+        doc: |
+          Timeline numbers. Each target spawns the timeline at array index 0 if it is not
+          an actor, otherwise at the array index given by the target's unk1. After the
+          last target, the timeline at array index 6 is spawned once.
       - id: frame
         type: u1
       - id: delay
         type: u1
-      - id: reserved
+        doc: Frames between the spawns for successive targets.
+      - id: unused
         size: 3
-        doc: Never read by the game. Usually zero, but looks like some events have junk.
+        doc: Never read by the game. Nonzero in a few events.
 
   render_event:
     seq:
@@ -354,6 +367,9 @@ types:
         type: b5
       - id: param
         type: u2
+      - id: unused
+        type: u2
+        doc: Events are 8 bytes apart. Not read by the game. Nonzero in most events.
 
   vibration_event:
     seq:
@@ -364,9 +380,9 @@ types:
       - id: condition
         type: b2
         enum: condition
-      - id: reserved
+      - id: unused
         type: u2
-        doc: Never read by the game. Usually zero, but looks like some events have junk.
+        doc: Never read by the game. Nonzero in a few events.
     enums:
       condition:
         0: always
@@ -421,8 +437,16 @@ types:
         enum: command
       - id: arg0
         type: u1
+        doc: |
+          start_trail, set_locator_flag, reattach_locator, camera_look_at_locator: locator.
+          set_weapon_glow: brightness, 0 off. play_actor_animation: animation, 4 and above
+          pick a random one of 3. camera_reset: duration in frames.
       - id: arg1
         type: u1
+        doc: |
+          start_trail: two decimal digits. The ones digit is the trail color and the tens
+          digit is the trail texture.
+          camera_look_at_locator: duration in frames.
     enums:
       command:
         0: apply_target_effect
@@ -491,9 +515,9 @@ types:
         type: curve(sample_counts[_index])
         repeat: expr
         repeat-expr: num_curves.as<u2>
-      - id: reserved
+      - id: unused
         size-eos: true
-        doc: Padding - align4(align4(4 + num_curves) + sum(sample_counts)). Often junk.
+        doc: Alignment tail - align4(align4(4 + num_curves) + sum(sample_counts)). Never read by the game.
 
   curve:
     params:
@@ -511,9 +535,11 @@ types:
         type: op
         repeat: until
         repeat-until: _.opcode == op::opcode::end and _io.size - _io.pos < 4
-      - id: reserved
+      - id: padding
         size-eos: true
-        doc: align4. Never executed, and often junk.
+        doc: |
+          align4. Junk: equals the previous effect file's bytes at the same
+          file offset.
 
   op:
     seq:
@@ -649,6 +675,10 @@ types:
         type: effect_definition
         repeat: expr
         repeat-expr: num_definitions
+      - id: unused
+        size-eos: true
+        doc: |
+          Never read by the game; 16 bytes in every file, nonzero in about half of them.
 
   effect_definition:
     seq:
@@ -658,8 +688,10 @@ types:
         type: u1
       - id: end_effect
         type: u1
+        doc: 1-based index of the definition spawned at this particle's position when it expires. 0 is none.
       - id: tick_effect
         type: u1
+        doc: 1-based index of the definition spawned from this particle every frame it lives. 0 is none.
       - id: anchor
         type: b3
         enum: anchor
@@ -683,8 +715,9 @@ types:
         type: b1
       - id: rotate_by_anchor
         type: b1
-      - id: cull_behind
+      - id: cull_below
         type: b1
+        doc: Skips drawing particles whose y is positive (below the anchor plane).
       - id: reserved_flags
         type: b6
         valid: 0
@@ -728,6 +761,9 @@ types:
         type: vector
       - id: radius
         type: lerp
+        doc: |
+          Fixed point (4096 is 1). Fraction of extent that sampling stays outside of in
+          volume mode.
       - id: direction
         type: vector
       - id: direction_spread
@@ -877,6 +913,7 @@ types:
         type: u1
       - id: motion_curve
         type: u1
+        doc: Zero-based curve index, unlike the other curve ids where 0 is none.
       - id: rotation_curve
         type: u1
       - id: scale_curve
@@ -943,9 +980,9 @@ types:
         type: u2
         repeat: expr
         repeat-expr: num_patterns.as<u4>
-      - id: padding
+      - id: unused
         size: (4 - _io.pos % 4) % 4
-        doc: align4. Often junk.
+        doc: align4. Never read by the game. Nonzero in about half of the files.
       - id: patterns
         type: vibration_pattern
         repeat: expr
@@ -963,9 +1000,9 @@ types:
         type: keyframe
         repeat: until
         repeat-until: _.frames == 0
-      - id: padding
+      - id: unused
         size: (4 - _io.pos % 4) % 4
-        doc: align4. Often junk.
+        doc: align4. Never read by the game. Nonzero in about half of the files.
 
   keyframe:
     seq:

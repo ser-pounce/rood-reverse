@@ -20,10 +20,10 @@ class P(KaitaiStruct):
         effect_definitions = 5
         effect_scripts = 8
         effect_settings = 9
-        type10 = 10
-        type11 = 11
-        type12 = 12
-        type13 = 13
+        effect_locators = 10
+        vibration_patterns = 11
+        sfx_bank = 12
+        sample_stream = 13
         type14 = 14
     def __init__(self, _io, _parent=None, _root=None):
         super(P, self).__init__(_io)
@@ -57,15 +57,15 @@ class P(KaitaiStruct):
             activate_map_tile = 2
             start_trail = 3
             stop_trails = 4
-            set_slot_flag = 5
+            set_locator_flag = 5
             pause_script = 6
             freeze_cloudstone = 7
             end_source_actor_loop = 8
-            reattach_slot = 9
+            reattach_locator = 9
             set_weapon_glow = 10
             play_actor_animation = 11
             unlock_map_lock = 12
-            camera_look_at_slot = 13
+            camera_look_at_locator = 13
             camera_reset = 14
             open_battle_ability_window = 15
         def __init__(self, _io, _parent=None, _root=None):
@@ -79,6 +79,34 @@ class P(KaitaiStruct):
             self.command = KaitaiStream.resolve_enum(P.ActorCommandEvent.Command, self._io.read_bits_int_le(7))
             self.arg0 = self._io.read_u1()
             self.arg1 = self._io.read_u1()
+
+
+        def _fetch_instances(self):
+            pass
+
+
+    class AkaoSfx(KaitaiStruct):
+        def __init__(self, size, _io, _parent=None, _root=None):
+            super(P.AkaoSfx, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self.size = size
+            self._read()
+
+        def _read(self):
+            self.magic = self._io.read_bytes(4)
+            if not self.magic == b"\x41\x4B\x41\x4F":
+                raise kaitaistruct.ValidationNotEqualError(b"\x41\x4B\x41\x4F", self.magic, self._io, u"/types/akao_sfx/seq/0")
+            self.id = self._io.read_u2le()
+            self.length = self._io.read_u2le()
+            if not self.length == 0:
+                raise kaitaistruct.ValidationNotEqualError(0, self.length, self._io, u"/types/akao_sfx/seq/2")
+            self.flags = self._io.read_bits_int_le(15)
+            self.multi_voice = self._io.read_bits_int_le(1) != 0
+            self.timestamp = self._io.read_bytes(6)
+            if not self.timestamp == b"\x00\x00\x00\x00\x00\x00":
+                raise kaitaistruct.ValidationNotEqualError(b"\x00\x00\x00\x00\x00\x00", self.timestamp, self._io, u"/types/akao_sfx/seq/5")
+            self.data = self._io.read_bytes(self.size - 16)
 
 
         def _fetch_instances(self):
@@ -108,6 +136,11 @@ class P(KaitaiStruct):
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
                     self.body = P.EffectDefinitions(_io__raw_body, self, self._root)
+                elif _on == P.BlockType.effect_locators:
+                    pass
+                    self._raw_body = self._io.read_bytes(self.size - 4)
+                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
+                    self.body = P.EffectLocators(_io__raw_body, self, self._root)
                 elif _on == P.BlockType.effect_scripts:
                     pass
                     self._raw_body = self._io.read_bytes(self.size - 4)
@@ -123,6 +156,16 @@ class P(KaitaiStruct):
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
                     self.body = P.EffectTimelines(_io__raw_body, self, self._root)
+                elif _on == P.BlockType.sample_stream:
+                    pass
+                    self._raw_body = self._io.read_bytes(self.size - 4)
+                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
+                    self.body = P.SampleStream(_io__raw_body, self, self._root)
+                elif _on == P.BlockType.sfx_bank:
+                    pass
+                    self._raw_body = self._io.read_bytes(self.size - 4)
+                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
+                    self.body = P.SfxBank(_io__raw_body, self, self._root)
                 elif _on == P.BlockType.texture_animations:
                     pass
                     self._raw_body = self._io.read_bytes(self.size - 4)
@@ -133,26 +176,11 @@ class P(KaitaiStruct):
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
                     self.body = P.TextureScripts(_io__raw_body, self, self._root)
-                elif _on == P.BlockType.type10:
+                elif _on == P.BlockType.vibration_patterns:
                     pass
                     self._raw_body = self._io.read_bytes(self.size - 4)
                     _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
-                    self.body = P.RawBody(_io__raw_body, self, self._root)
-                elif _on == P.BlockType.type11:
-                    pass
-                    self._raw_body = self._io.read_bytes(self.size - 4)
-                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
-                    self.body = P.Type11Body(_io__raw_body, self, self._root)
-                elif _on == P.BlockType.type12:
-                    pass
-                    self._raw_body = self._io.read_bytes(self.size - 4)
-                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
-                    self.body = P.RawBody(_io__raw_body, self, self._root)
-                elif _on == P.BlockType.type13:
-                    pass
-                    self._raw_body = self._io.read_bytes(self.size - 4)
-                    _io__raw_body = KaitaiStream(BytesIO(self._raw_body))
-                    self.body = P.RawBody(_io__raw_body, self, self._root)
+                    self.body = P.VibrationPatterns(_io__raw_body, self, self._root)
                 else:
                     pass
                     self.body = self._io.read_bytes(self.size - 4)
@@ -170,6 +198,9 @@ class P(KaitaiStruct):
                 elif _on == P.BlockType.effect_definitions:
                     pass
                     self.body._fetch_instances()
+                elif _on == P.BlockType.effect_locators:
+                    pass
+                    self.body._fetch_instances()
                 elif _on == P.BlockType.effect_scripts:
                     pass
                     self.body._fetch_instances()
@@ -179,22 +210,19 @@ class P(KaitaiStruct):
                 elif _on == P.BlockType.effect_timelines:
                     pass
                     self.body._fetch_instances()
+                elif _on == P.BlockType.sample_stream:
+                    pass
+                    self.body._fetch_instances()
+                elif _on == P.BlockType.sfx_bank:
+                    pass
+                    self.body._fetch_instances()
                 elif _on == P.BlockType.texture_animations:
                     pass
                     self.body._fetch_instances()
                 elif _on == P.BlockType.texture_scripts:
                     pass
                     self.body._fetch_instances()
-                elif _on == P.BlockType.type10:
-                    pass
-                    self.body._fetch_instances()
-                elif _on == P.BlockType.type11:
-                    pass
-                    self.body._fetch_instances()
-                elif _on == P.BlockType.type12:
-                    pass
-                    self.body._fetch_instances()
-                elif _on == P.BlockType.type13:
+                elif _on == P.BlockType.vibration_patterns:
                     pass
                     self.body._fetch_instances()
                 else:
@@ -314,7 +342,7 @@ class P(KaitaiStruct):
             for i in range(self.num_curves):
                 self.curves.append(P.Curve(self.sample_counts[i], self._io, self, self._root))
 
-            self.reserved = self._io.read_bytes_full()
+            self.unused = self._io.read_bytes_full()
 
 
         def _fetch_instances(self):
@@ -333,7 +361,7 @@ class P(KaitaiStruct):
         class Anchor(IntEnum):
             none = 0
             global_position = 1
-            anchor_slot = 2
+            anchor_locator = 2
             parent = 4
 
         class Distribution(IntEnum):
@@ -354,7 +382,7 @@ class P(KaitaiStruct):
             absolute = 0
             absolute_alt = 1
             global_point = 2
-            target_slot = 3
+            target_locator = 3
 
         class VelocityMode(IntEnum):
             direction = 0
@@ -382,7 +410,7 @@ class P(KaitaiStruct):
             self.streak = self._io.read_bits_int_le(1) != 0
             self.local_to_anchor = self._io.read_bits_int_le(1) != 0
             self.rotate_by_anchor = self._io.read_bits_int_le(1) != 0
-            self.cull_behind = self._io.read_bits_int_le(1) != 0
+            self.cull_below = self._io.read_bits_int_le(1) != 0
             self.reserved_flags = self._io.read_bits_int_le(6)
             if not self.reserved_flags == 0:
                 raise kaitaistruct.ValidationNotEqualError(0, self.reserved_flags, self._io, u"/types/effect_definition/seq/14")
@@ -427,8 +455,8 @@ class P(KaitaiStruct):
             self.reserved = self._io.read_u1()
             if not self.reserved == 0:
                 raise kaitaistruct.ValidationNotEqualError(0, self.reserved, self._io, u"/types/effect_definition/seq/53")
-            self.anchor_slot = self._io.read_u1()
-            self.target_slot = self._io.read_u1()
+            self.anchor_locator = self._io.read_u1()
+            self.target_locator = self._io.read_u1()
             self.polygon_sides = self._io.read_u1()
             self.polygon_cycle = self._io.read_u1()
 
@@ -468,6 +496,7 @@ class P(KaitaiStruct):
             for i in range(self.num_definitions):
                 self.definitions.append(P.EffectDefinition(self._io, self, self._root))
 
+            self.unused = self._io.read_bytes_full()
 
 
         def _fetch_instances(self):
@@ -475,6 +504,30 @@ class P(KaitaiStruct):
             for i in range(len(self.definitions)):
                 pass
                 self.definitions[i]._fetch_instances()
+
+
+
+    class EffectLocators(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.EffectLocators, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.locators = []
+            i = 0
+            while not self._io.is_eof():
+                self.locators.append(P.Locator(self._io, self, self._root))
+                i += 1
+
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.locators)):
+                pass
+                self.locators[i]._fetch_instances()
 
 
 
@@ -494,7 +547,7 @@ class P(KaitaiStruct):
                 if  ((_.opcode == P.Op.Opcode.end) and (self._io.size() - self._io.pos() < 4)) :
                     break
                 i += 1
-            self.reserved = self._io.read_bytes_full()
+            self.padding = self._io.read_bytes_full()
 
 
         def _fetch_instances(self):
@@ -522,7 +575,7 @@ class P(KaitaiStruct):
             self.gravity_curve = self._io.read_u1()
             self.drag_curve = self._io.read_u1()
             self.stage_count = self._io.read_u1()
-            self.slot_count = self._io.read_u1()
+            self.locator_count = self._io.read_u1()
             self.timeline_ids = []
             for i in range((4 if self._io.size() >= 26 else 2)):
                 self.timeline_ids.append(self._io.read_u1())
@@ -605,6 +658,7 @@ class P(KaitaiStruct):
             for i in range(self.num_timelines):
                 self.timeline_offsets.append(self._io.read_u2le())
 
+            self.unused = self._io.read_bytes((4 - self._io.pos() % 4) % 4)
 
 
         def _fetch_instances(self):
@@ -647,7 +701,7 @@ class P(KaitaiStruct):
 
             self.frame = self._io.read_u1()
             self.delay = self._io.read_u1()
-            self.reserved = self._io.read_bytes(3)
+            self.unused = self._io.read_bytes(3)
 
 
         def _fetch_instances(self):
@@ -705,6 +759,22 @@ class P(KaitaiStruct):
             pass
 
 
+    class Keyframe(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.Keyframe, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.frames = self._io.read_u1()
+            self.value = self._io.read_u1()
+
+
+        def _fetch_instances(self):
+            pass
+
+
     class Lerp(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(P.Lerp, self).__init__(_io)
@@ -719,6 +789,79 @@ class P(KaitaiStruct):
 
         def _fetch_instances(self):
             pass
+
+
+    class Locator(KaitaiStruct):
+
+        class ActorRef(IntEnum):
+            fixed = 0
+            source = 1
+            target = 2
+
+        class Ease(IntEnum):
+            linear = 0
+            smooth = 1
+            curve = 2
+
+        class MotionKind(IntEnum):
+            none = 0
+            line = 1
+            spline = 2
+
+        class Orientation(IntEnum):
+            none = 0
+            anchor_yaw = 1
+            look_at_anchor = 2
+            look_at_target = 3
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.Locator, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.transform = self._io.read_bits_int_le(1) != 0
+            self.attached = self._io.read_bits_int_le(1) != 0
+            self.inherit_bone = self._io.read_bits_int_le(1) != 0
+            self.anchor_source = KaitaiStream.resolve_enum(P.Locator.ActorRef, self._io.read_bits_int_le(2))
+            self.follow_anchor = self._io.read_bits_int_le(1) != 0
+            self.absolute_position = self._io.read_bits_int_le(1) != 0
+            self.has_target = self._io.read_bits_int_le(1) != 0
+            self.follow_target = self._io.read_bits_int_le(1) != 0
+            self.inherit_target_bone = self._io.read_bits_int_le(1) != 0
+            self.target_source = KaitaiStream.resolve_enum(P.Locator.ActorRef, self._io.read_bits_int_le(2))
+            self.motion = KaitaiStream.resolve_enum(P.Locator.MotionKind, self._io.read_bits_int_le(2))
+            self.orientation = KaitaiStream.resolve_enum(P.Locator.Orientation, self._io.read_bits_int_le(2))
+            self.anchor_actor = self._io.read_u1()
+            self.anchor_bone = self._io.read_u1()
+            self.translation_curve = self._io.read_u1()
+            self.motion_curve = self._io.read_u1()
+            self.rotation_curve = self._io.read_u1()
+            self.scale_curve = self._io.read_u1()
+            self.rotation_x = self._io.read_s2le()
+            self.target_actor = self._io.read_bits_int_le(5)
+            self.ease = KaitaiStream.resolve_enum(P.Locator.Ease, self._io.read_bits_int_le(2))
+            self.reverse = self._io.read_bits_int_le(1) != 0
+            self.target_bone = self._io.read_bits_int_le(8)
+            self.rotation_y = self._io.read_s2le()
+            self.last_frame = self._io.read_bits_int_le(8)
+            self.control_radius = self._io.read_bits_int_le(4)
+            self.control_radius_jitter = self._io.read_bits_int_le(4)
+            self.rotation_z = self._io.read_s2le()
+            self.control_angle = self._io.read_bits_int_le(4)
+            self.control_angle_jitter = self._io.read_bits_int_le(4)
+            self.control0_along = self._io.read_bits_int_le(4)
+            self.control1_along = self._io.read_bits_int_le(4)
+            self.rotation_rate = P.Vector(self._io, self, self._root)
+            self.translation = P.Vector(self._io, self, self._root)
+            self.scale = P.Vector(self._io, self, self._root)
+
+
+        def _fetch_instances(self):
+            pass
+            self.rotation_rate._fetch_instances()
+            self.translation._fetch_instances()
+            self.scale._fetch_instances()
 
 
     class NoOperand(KaitaiStruct):
@@ -749,9 +892,9 @@ class P(KaitaiStruct):
             load_timeline_and_restart = 7
             jump_if_mode_zero = 8
             update_renderers = 11
-            update_slots = 12
-            set_slot_y = 13
-            init_slots = 14
+            update_locators = 12
+            set_locator_y = 13
+            init_locators = 14
             set_var3_from_mode = 15
             set_var = 16
             jump_if_var_equals = 17
@@ -963,10 +1106,56 @@ class P(KaitaiStruct):
             self.definition = self._io.read_bits_int_le(6)
             self.unk27 = self._io.read_bits_int_le(5)
             self.param = self._io.read_u2le()
+            self.unused = self._io.read_u2le()
 
 
         def _fetch_instances(self):
             pass
+
+
+    class SampleStream(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.SampleStream, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.magic = self._io.read_bytes(4)
+            if not self.magic == b"\x41\x4B\x41\x4F":
+                raise kaitaistruct.ValidationNotEqualError(b"\x41\x4B\x41\x4F", self.magic, self._io, u"/types/sample_stream/seq/0")
+            self.reserved0 = []
+            for i in range(3):
+                self.reserved0.append(self._io.read_u4le())
+                if not self.reserved0[i] == 0:
+                    raise kaitaistruct.ValidationNotEqualError(0, self.reserved0[i], self._io, u"/types/sample_stream/seq/1")
+
+            self.data_size = self._io.read_u4le()
+            self.loop_offset = self._io.read_u4le()
+            self.stereo = self._io.read_bits_int_le(1) != 0
+            self.loop = self._io.read_bits_int_le(1) != 0
+            self.reserved_flags = self._io.read_bits_int_le(30)
+            if not self.reserved_flags == 0:
+                raise kaitaistruct.ValidationNotEqualError(0, self.reserved_flags, self._io, u"/types/sample_stream/seq/6")
+            self.sample_rate = self._io.read_u4le()
+            self.unused = self._io.read_u4le()
+            self.reserved1 = []
+            for i in range(7):
+                self.reserved1.append(self._io.read_u4le())
+                if not self.reserved1[i] == 0:
+                    raise kaitaistruct.ValidationNotEqualError(0, self.reserved1[i], self._io, u"/types/sample_stream/seq/9")
+
+            self.data = self._io.read_bytes_full()
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.reserved0)):
+                pass
+
+            for i in range(len(self.reserved1)):
+                pass
+
 
 
     class SetDefinitionColors(KaitaiStruct):
@@ -1036,12 +1225,42 @@ class P(KaitaiStruct):
             pass
 
 
+    class SfxBank(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.SfxBank, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.num_sfx = self._io.read_u4le()
+            self.sfx_offsets = []
+            for i in range(self.num_sfx):
+                self.sfx_offsets.append(self._io.read_u4le())
+
+            self.sfx = []
+            for i in range(self.num_sfx - 1):
+                self.sfx.append(P.AkaoSfx((self.sfx_offsets[i + 2] - self.sfx_offsets[i + 1] if i + 2 < self.num_sfx else self._io.size() - self.sfx_offsets[i + 1]), self._io, self, self._root))
+
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.sfx_offsets)):
+                pass
+
+            for i in range(len(self.sfx)):
+                pass
+                self.sfx[i]._fetch_instances()
+
+
+
     class SoundEvent(KaitaiStruct):
 
         class Source(IntEnum):
             global_sfx = 0
             effect_sfx = 1
-            cutscene = 2
+            sample_stream = 2
             effect_sfx_alias = 3
         def __init__(self, _io, _parent=None, _root=None):
             super(P.SoundEvent, self).__init__(_io)
@@ -1360,6 +1579,10 @@ class P(KaitaiStruct):
             for i in range(self.num_scripts):
                 self.script_offsets.append(self._io.read_u2le())
 
+            self.padding = self._io.read_bytes((4 - self._io.pos() % 4) % 4)
+            _ = self.padding
+            if not  ((len(_) == 0) or ( ((KaitaiStream.byte_array_index(_, 0) == 0) and (KaitaiStream.byte_array_index(_, 1) == 0)) )) :
+                raise kaitaistruct.ValidationExprError(self.padding, self._io, u"/types/texture_scripts/seq/2")
 
 
         def _fetch_instances(self):
@@ -1535,29 +1758,6 @@ class P(KaitaiStruct):
             return getattr(self, '_m_events', None)
 
 
-    class Type11Body(KaitaiStruct):
-        def __init__(self, _io, _parent=None, _root=None):
-            super(P.Type11Body, self).__init__(_io)
-            self._parent = _parent
-            self._root = _root
-            self._read()
-
-        def _read(self):
-            self.num_offsets = self._io.read_u4le()
-            self.offsets = []
-            for i in range(self.num_offsets):
-                self.offsets.append(self._io.read_u2le())
-
-            self.data = self._io.read_bytes_full()
-
-
-        def _fetch_instances(self):
-            pass
-            for i in range(len(self.offsets)):
-                pass
-
-
-
     class UnusedGlobalOperand(KaitaiStruct):
         def __init__(self, _io, _parent=None, _root=None):
             super(P.UnusedGlobalOperand, self).__init__(_io)
@@ -1642,11 +1842,82 @@ class P(KaitaiStruct):
             self.frame = self._io.read_bits_int_le(9)
             self.pattern = self._io.read_bits_int_le(5)
             self.condition = KaitaiStream.resolve_enum(P.VibrationEvent.Condition, self._io.read_bits_int_le(2))
-            self.reserved = self._io.read_u2le()
+            self.unused = self._io.read_u2le()
 
 
         def _fetch_instances(self):
             pass
+
+
+    class VibrationPattern(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.VibrationPattern, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.large_motor_offset = self._io.read_u1()
+            self.small_motor = []
+            i = 0
+            while True:
+                _ = P.Keyframe(self._io, self, self._root)
+                self.small_motor.append(_)
+                if _.frames == 0:
+                    break
+                i += 1
+            self.large_motor = []
+            i = 0
+            while True:
+                _ = P.Keyframe(self._io, self, self._root)
+                self.large_motor.append(_)
+                if _.frames == 0:
+                    break
+                i += 1
+            self.unused = self._io.read_bytes((4 - self._io.pos() % 4) % 4)
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.small_motor)):
+                pass
+                self.small_motor[i]._fetch_instances()
+
+            for i in range(len(self.large_motor)):
+                pass
+                self.large_motor[i]._fetch_instances()
+
+
+
+    class VibrationPatterns(KaitaiStruct):
+        def __init__(self, _io, _parent=None, _root=None):
+            super(P.VibrationPatterns, self).__init__(_io)
+            self._parent = _parent
+            self._root = _root
+            self._read()
+
+        def _read(self):
+            self.num_patterns = self._io.read_u4le()
+            self.offsets = []
+            for i in range(self.num_patterns):
+                self.offsets.append(self._io.read_u2le())
+
+            self.unused = self._io.read_bytes((4 - self._io.pos() % 4) % 4)
+            self.patterns = []
+            for i in range(self.num_patterns):
+                self.patterns.append(P.VibrationPattern(self._io, self, self._root))
+
+
+
+        def _fetch_instances(self):
+            pass
+            for i in range(len(self.offsets)):
+                pass
+
+            for i in range(len(self.patterns)):
+                pass
+                self.patterns[i]._fetch_instances()
+
 
 
 

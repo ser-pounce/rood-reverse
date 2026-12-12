@@ -62,7 +62,7 @@ int VS_GRID_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     int uvBase;
     int sample;
     vs_GridState* state = arg0->unk8;
-    func_800FA098_arg0* effect;
+    EffectDefinition* effect;
     MATRIX* matrix;
 
     switch (arg1) {
@@ -75,44 +75,46 @@ int VS_GRID_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         state->xSpacing = state->xSpeed = 0;
         state->zSpacing = state->zSpeed = 0;
         state->xPhase = state->zPhase = 0;
-        effect = &D_800F569C->block5Data->unk4[state->effect];
+        effect = &D_800F569C->effectDefinitions->definitions[state->effect];
         state->tpage =
-            ((effect->unkCA & 7) | ((effect->transparencyCurve & 7) << 5)) + 0x18;
-        state->clut = ((effect->unkCB & 7) << 6) | 0x3C30;
-        state->u = effect->unk94[3][0];
-        state->v = effect->unk94[3][2];
+            ((effect->extra.page.tpage & 7) | ((effect->style & 7) << 5)) + 0x18;
+        state->clut = ((effect->extra.page.clut & 7) << 6) | 0x3C30;
+        /* homing[0] and homing[2] hold the texture origin, not a homing range. */
+        state->u = effect->homing[0];
+        state->v = effect->homing[2];
         state->uScroll = state->vScroll = 0;
         break;
 
     case 2:
-        effect = &D_800F569C->block5Data->unk4[state->effect];
+        effect = &D_800F569C->effectDefinitions->definitions[state->effect];
         scratch->flags = effect->flags;
-        matrix = &instance->unk1C[effect->unkC8].world;
-        vs_battle_lerpVector(effect->unk18,
-            vs_battle_sampleCurve(effect->unk8, state->age), &scratch->unk98);
+        matrix = &instance->unk1C[effect->anchorLocator].world;
+        vs_battle_lerpVector(effect->center,
+            vs_battle_sampleCurve(effect->centerCurve, state->age), &scratch->unk98);
 
         VS_APPLY_ANCHOR(scratch, matrix)
 
-        vs_battle_lerpVector(effect->unk24,
-            vs_battle_sampleCurve(effect->unk9, state->age), &scratch->unkA8);
-        sample = vs_battle_sampleCurve(effect->unkD, state->age);
-        vs_battle_lerpSvector(effect->unk34[2], sample, &scratch->unkF8);
-        vs_battle_lerpSvector(effect->unk34[3], sample, &scratch->unk100);
-        sample = vs_battle_sampleCurve(effect->unkE, state->age);
-        vs_battle_lerpSvector(effect->unk34[4], sample, &scratch->unk108);
-        vs_battle_lerpSvector(effect->unk34[5], sample, &scratch->unk110);
-        vs_battle_lerpVector(effect->unk34[0],
-            vs_battle_sampleCurve(effect->unkA, state->age), &scratch->unkE8);
-        vs_battle_lerpVector(effect->unk34[1],
-            vs_battle_sampleCurve(effect->unkB, state->age), &scratch->unkC8);
-        vs_battle_lerp2DVector(effect->unk94[2],
-            vs_battle_sampleCurve(effect->unkC, state->age), scratch->unk118);
-        vs_battle_lerp2DVector(effect->unk94[0],
-            vs_battle_sampleCurve(effect->unk12, state->age), scratch->unk124);
-        vs_battle_lerp2DVector(effect->unk94[1],
-            vs_battle_sampleCurve(effect->unk13, state->age), scratch->unk12C);
+        vs_battle_lerpVector(effect->extent,
+            vs_battle_sampleCurve(effect->extentCurve, state->age), &scratch->unkA8);
+        sample = vs_battle_sampleCurve(effect->forceCurve, state->age);
+        vs_battle_lerpSvector(effect->forceMin, sample, &scratch->unkF8);
+        vs_battle_lerpSvector(effect->forceMax, sample, &scratch->unk100);
+        sample = vs_battle_sampleCurve(effect->forceRateCurve, state->age);
+        vs_battle_lerpSvector(effect->forceRateMin, sample, &scratch->unk108);
+        vs_battle_lerpSvector(effect->forceRateMax, sample, &scratch->unk110);
+        vs_battle_lerpVector(effect->direction,
+            vs_battle_sampleCurve(effect->directionCurve, state->age), &scratch->unkE8);
+        vs_battle_lerpVector(effect->directionSpread,
+            vs_battle_sampleCurve(effect->directionSpreadCurve, state->age),
+            &scratch->unkC8);
+        vs_battle_lerp2DVector(effect->speed,
+            vs_battle_sampleCurve(effect->speedCurve, state->age), scratch->unk118);
+        vs_battle_lerp2DVector(effect->mass,
+            vs_battle_sampleCurve(effect->massCurve, state->age), scratch->unk124);
+        vs_battle_lerp2DVector(effect->gravity,
+            vs_battle_sampleCurve(effect->gravityCurve, state->age), scratch->unk12C);
         depthMode = func_800CFE1C(
-            effect->unk30, vs_battle_sampleCurve(effect->unk17, state->age));
+            effect->radius, vs_battle_sampleCurve(effect->radiusCurve, state->age));
         state->xSpeed += scratch->unk108.vx;
         state->xSpacing += scratch->unkF8.vx + state->xSpeed;
         xSpacing = scratch->unkA8.vx + state->xSpacing;
@@ -184,22 +186,22 @@ int VS_GRID_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
 
         color.cd = primPolyFT4 | primSemiTrans;
         uvBase = state->u + state->uScroll;
-        state->uScroll = (state->uScroll + scratch->unk12C[0]) % effect->unk94[0][0];
+        state->uScroll = (state->uScroll + scratch->unk12C[0]) % effect->mass[0];
 
         for (sample = 0; sample < 9; ++sample) {
-            u[sample] = uvBase + effect->unk94[0][0] * sample / 8;
+            u[sample] = uvBase + effect->mass[0] * sample / 8;
         }
 
         uvBase = state->v + state->vScroll;
-        state->vScroll = (state->vScroll + scratch->unk12C[1]) % effect->unk94[0][2];
+        state->vScroll = (state->vScroll + scratch->unk12C[1]) % effect->mass[2];
 
         for (sample = 0; sample < 9; ++sample) {
-            v[sample] = uvBase + effect->unk94[0][2] * sample / 8;
+            v[sample] = uvBase + effect->mass[2] * sample / 8;
         }
 
         if (scratch->flags & 0x20000) {
-            SetRotMatrix(&instance->unk1C[effect->unkC8].view);
-            SetTransMatrix(&instance->unk1C[effect->unkC8].view);
+            SetRotMatrix(&instance->unk1C[effect->anchorLocator].view);
+            SetTransMatrix(&instance->unk1C[effect->anchorLocator].view);
         } else {
             SetRotMatrix(&vs_scratch.viewMatrix);
             SetTransMatrix(&vs_scratch.viewMatrix);

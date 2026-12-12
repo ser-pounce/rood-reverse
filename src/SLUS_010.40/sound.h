@@ -62,10 +62,10 @@ void vs_main_playBankSfxDefault(int group, int* bank, u_int index);
 void vs_main_evictBankSfx(int group, int const* bank, int index);
 void vs_main_fadeBankSfxVolume(
     int group, int const* bank, int index, int volume, int duration);
-void vs_main_startCutsceneStreamDefault(int slot);
+void vs_main_startSampleStreamDefault(int slot);
 void vs_main_setMonoSound(int set);
-int vs_main_setCutsceneStreamSlot3(void* stream);
-int vs_main_clearCutsceneStreamSlot3(void);
+int vs_main_setSampleStreamSlot3(void* stream);
+int vs_main_clearSampleStreamSlot3(void);
 void vs_main_loadInstrumentBank(int id);
 int vs_main_fadeMusicVolume(int slot, int volume, int duration);
 int vs_main_getCurrentMusicId(void);

@@ -104,11 +104,11 @@ VS_HIDDEN(Sound_LoadMusicBank);
 int Sound_LoadSfxBank(void*, int, int);
 VS_HIDDEN(Sound_LoadSfxBank);
 
-void Sound_StartCutsceneStream(void*, int, int);
-VS_HIDDEN(Sound_StartCutsceneStream);
+void Sound_StartSampleStream(void*, int, int);
+VS_HIDDEN(Sound_StartSampleStream);
 
-void Sound_StopCutsceneStream(void);
-VS_HIDDEN(Sound_StopCutsceneStream);
+void Sound_StopSampleStream(void);
+VS_HIDDEN(Sound_StopSampleStream);
 
-void Sound_FadeOutCutscene(int, int);
-VS_HIDDEN(Sound_FadeOutCutscene);
+void Sound_FadeOutSampleStream(int, int);
+VS_HIDDEN(Sound_FadeOutSampleStream);

@@ -58,7 +58,7 @@ typedef struct {
 /* Spawns the effect's secondary particles, positioned at the effect position in
  * `scratch`. */
 #define VS_SPAWN_ATTACHED_PARTICLES(effect, scratch, instance, actorMatrix, anchor)      \
-    if ((effect)->unk3) {                                                                \
+    if ((effect)->tickEffect) {                                                          \
         (anchor).scale = 0;                                                              \
         if ((effect)->flags & 0x20000) {                                                 \
             SetRotMatrix(actorMatrix);                                                   \
@@ -67,13 +67,15 @@ typedef struct {
             gte_ldv0(&(scratch)->unk2C);                                                 \
             gte_rtv0tr2();                                                               \
             gte_stlvnl(&(scratch)->unk34);                                               \
-            setVector(&(anchor).motion.position, (scratch)->unk34.vx * ONE,              \
+            setVector(                                                                   \
+                &(anchor).motion.position, (scratch)->unk34.vx * ONE,                    \
                 (scratch)->unk34.vy * ONE, (scratch)->unk34.vz * ONE);                   \
         } else {                                                                         \
-            setVector(&(anchor).motion.position, (scratch)->unk98.vx * ONE,              \
+            setVector(                                                                   \
+                &(anchor).motion.position, (scratch)->unk98.vx * ONE,                    \
                 (scratch)->unk98.vy * ONE, (scratch)->unk98.vz * ONE);                   \
         }                                                                                \
-        spawnParticles(instance, (effect)->unk3 - 1, 0, 0, &(anchor));                   \
+        spawnParticles(instance, (effect)->tickEffect - 1, 0, 0, &(anchor));             \
     }
 
 #endif

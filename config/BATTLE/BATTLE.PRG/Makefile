@@ -14,6 +14,10 @@ $(patsubst %,$(buildDir)/%.c.o,38C1C 40564 573B8 57B1C): CC1FLAGS += -Wno-return
 $(buildDir)/30DB0.c.o: CC1FLAGS += -Wno-return-type -Wno-sign-compare -Wno-uninitialized
 $(patsubst %,$(buildDir)/%.c.o,38C1C 40564 44F14 49268 6E4CC 6FC00 71618 73700 74088 770A4 7CD68 7EE98): CC1FLAGS += -Wno-uninitialized
 
+$(BUILD)/data/EFFECT/E000.P: data/EFFECT/E000.P | $$(@D)/
+	$(ECHO) Copying $<
+	cp $< $@
+
 $(BUILD)/config/$(battle.prg)/link.d: \
 	config/SLUS_010.40/symbol_addrs.txt
 

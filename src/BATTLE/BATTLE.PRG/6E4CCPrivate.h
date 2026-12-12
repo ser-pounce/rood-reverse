@@ -931,9 +931,6 @@ VS_HIDDEN(func_800E6A6C);
 void func_800E7370(func_800E78F4_t*);
 VS_HIDDEN(func_800E7370);
 
-extern PFile D_800EC4BC;
-VS_HIDDEN(D_800EC4BC);
-
 extern void (*D_800F16BC[])(void);
 VS_HIDDEN(D_800F16BC);
 

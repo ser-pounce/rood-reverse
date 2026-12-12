@@ -43,7 +43,7 @@ static void func_800FD9A4(func_800FD9A4_t* arg0, VECTOR* arg1)
 }
 
 static void func_800FDA04(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
-    EffectInstance* arg2, func_800FA098_arg0* arg3)
+    EffectInstance* arg2, EffectDefinition* arg3)
 {
     switch (arg1->flags & 7) {
     case 0:
@@ -52,9 +52,9 @@ static void func_800FDA04(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
         vs_battle_addVecToSvec(&arg1->unk98, D_800F5310, &arg1->unk98);
         break;
     case 2:
-        arg1->unk98.vx += arg2->unk1C[arg3->unkC8].world.t[0];
-        arg1->unk98.vy += arg2->unk1C[arg3->unkC8].world.t[1];
-        arg1->unk98.vz += arg2->unk1C[arg3->unkC8].world.t[2];
+        arg1->unk98.vx += arg2->unk1C[arg3->anchorLocator].world.t[0];
+        arg1->unk98.vy += arg2->unk1C[arg3->anchorLocator].world.t[1];
+        arg1->unk98.vz += arg2->unk1C[arg3->anchorLocator].world.t[2];
         break;
     }
     arg0->unk88.vx = arg1->unk98.vx;
@@ -64,9 +64,9 @@ static void func_800FDA04(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
     case 0:
         break;
     case 0xC0:
-        arg1->unk13C.vx += arg2->unk1C[arg3->unkC9].world.t[0];
-        arg1->unk13C.vy += arg2->unk1C[arg3->unkC9].world.t[1];
-        arg1->unk13C.vz += arg2->unk1C[arg3->unkC9].world.t[2];
+        arg1->unk13C.vx += arg2->unk1C[arg3->targetLocator].world.t[0];
+        arg1->unk13C.vy += arg2->unk1C[arg3->targetLocator].world.t[1];
+        arg1->unk13C.vz += arg2->unk1C[arg3->targetLocator].world.t[2];
         break;
     case 0x80:
         arg1->unk13C.vx += D_800F5230.position.vx;
@@ -80,7 +80,7 @@ static void func_800FDA04(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
 }
 
 static void func_800FDC80(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
-    EffectInstance* arg2, func_800FA098_arg0* arg3)
+    EffectInstance* arg2, EffectDefinition* arg3)
 {
     switch (arg1->flags & 7) {
     case 0:
@@ -89,9 +89,9 @@ static void func_800FDC80(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
         vs_battle_addVecToSvec(&arg1->unk98, D_800F5310, &arg1->unk98);
         break;
     case 2:
-        arg1->unk98.vx += arg2->unk1C[arg3->unkC8].world.t[0];
-        arg1->unk98.vy += arg2->unk1C[arg3->unkC8].world.t[1];
-        arg1->unk98.vz += arg2->unk1C[arg3->unkC8].world.t[2];
+        arg1->unk98.vx += arg2->unk1C[arg3->anchorLocator].world.t[0];
+        arg1->unk98.vy += arg2->unk1C[arg3->anchorLocator].world.t[1];
+        arg1->unk98.vz += arg2->unk1C[arg3->anchorLocator].world.t[2];
         break;
     }
     arg0->unk98.vx = arg1->unk98.vx;
@@ -99,10 +99,10 @@ static void func_800FDC80(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
     arg0->unk98.vz = arg1->unk98.vz;
     arg0->unk88.vx =
         arg1->unk98.vx
-        + ((-arg1->unk144.vx * rsin(arg2->unk1C[arg3->unkC8].saved.pad)) >> 12);
+        + ((-arg1->unk144.vx * rsin(arg2->unk1C[arg3->anchorLocator].saved.pad)) >> 12);
     arg0->unk88.vz =
         arg1->unk98.vz
-        + ((-arg1->unk144.vx * rcos(arg2->unk1C[arg3->unkC8].saved.pad)) >> 12);
+        + ((-arg1->unk144.vx * rcos(arg2->unk1C[arg3->anchorLocator].saved.pad)) >> 12);
     arg0->unk88.vy = arg1->unk98.vy;
 }
 
@@ -123,7 +123,7 @@ int VS_ENTRY_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     func_800FD9A4_t* state = arg0->unk8;
     EffectInstance* instance = D_800F53BC;
     func_800FA098_arg1* scratch = VS_SCRATCH_AT(void*, 0x1D0);
-    func_800FA098_arg0* effect;
+    EffectDefinition* effect;
     int alive = 1;
     int curve;
     switch (arg1) {
@@ -145,23 +145,24 @@ int VS_ENTRY_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
         break;
     case 2:
-        effect = &D_800F569C->block5Data->unk4[state->effect];
+        effect = &D_800F569C->effectDefinitions->definitions[state->effect];
         scratch->flags = effect->flags;
-        curve = effect->unk8;
+        curve = effect->centerCurve;
         vs_battle_lerpVector(
-            effect->unk18, vs_battle_sampleCurve(curve, state->age), &scratch->unk98);
+            effect->center, vs_battle_sampleCurve(curve, state->age), &scratch->unk98);
         vs_battle_lerpVector(
-            effect->unk24, vs_battle_sampleCurve(curve, state->age), &scratch->unkA8);
-        vs_battle_lerpVector(effect->unk34[0],
-            vs_battle_sampleCurve(effect->unkA, state->age), &scratch->unkE8);
-        vs_battle_lerp2DVector(effect->unk94[2],
-            vs_battle_sampleCurve(effect->unkC, state->age), scratch->unk118);
-        vs_battle_lerpSvector(effect->unk34[6],
-            vs_battle_sampleCurve(effect->unkF, state->age), &scratch->unk13C);
-        vs_battle_lerpSvector(effect->unk34[7],
-            vs_battle_sampleCurve(effect->unk10, state->age), &scratch->unk144);
+            effect->extent, vs_battle_sampleCurve(curve, state->age), &scratch->unkA8);
+        vs_battle_lerpVector(effect->direction,
+            vs_battle_sampleCurve(effect->directionCurve, state->age), &scratch->unkE8);
+        vs_battle_lerp2DVector(effect->speed,
+            vs_battle_sampleCurve(effect->speedCurve, state->age), scratch->unk118);
+        vs_battle_lerpSvector(effect->target,
+            vs_battle_sampleCurve(effect->targetCurve, state->age), &scratch->unk13C);
+        vs_battle_lerpSvector(effect->targetSpread,
+            vs_battle_sampleCurve(effect->targetSpreadCurve, state->age),
+            &scratch->unk144);
         state->nearClip = func_800CFE1C(
-            effect->unk30, vs_battle_sampleCurve(effect->unk17, state->age));
+            effect->radius, vs_battle_sampleCurve(effect->radiusCurve, state->age));
         switch (state->mode) {
         case 0:
             func_800FDA04(state, scratch, instance, effect);

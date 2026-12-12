@@ -524,17 +524,20 @@ void func_800D78B8(void) { D_800F5698 = D_800F569C; }
 
 void func_800D78CC(void) { D_800F569C = D_800F5698; }
 
-void parsePfileBlock5(PFileBlock5* block) { D_800F569C->block5Data = block; }
+void parsePfileEffectDefinitions(PFileEffectDefinitions* block)
+{
+    D_800F569C->effectDefinitions = block;
+}
 
 void func_800D78F0(void)
 {
     VECTOR sp10;
     int sp20;
 
-    vs_battle_lerpVector(
-        D_800F569C->block9Data->unk0, D_800F5330[D_800F569C->block9Data->unk12], &sp10);
-    sp20 = func_800CFE1C(
-        D_800F569C->block9Data->unkC, D_800F5330[D_800F569C->block9Data->unk13]);
+    vs_battle_lerpVector(D_800F569C->effectSettings->gravity,
+        D_800F5330[D_800F569C->effectSettings->gravityCurve], &sp10);
+    sp20 = func_800CFE1C(D_800F569C->effectSettings->drag,
+        D_800F5330[D_800F569C->effectSettings->dragCurve]);
     func_800D5260(&sp10);
     func_800D5294(&sp20);
 }
@@ -557,9 +560,12 @@ void parsePfileCurveBlock(PFileCurveBlock* block)
 
 void parsePfileBlock8(void* block) { D_800F569C->block8Data = block; }
 
-void parsePfileBlock9(PFileBlock9* arg0) { D_800F569C->block9Data = arg0; }
+void parsePfileEffectSettings(PFileEffectSettings* block)
+{
+    D_800F569C->effectSettings = block;
+}
 
-void parsePfileBlock10(void* arg0) { D_800F569C->block10Data = arg0; }
+void parsePfileLocators(void* arg0) { D_800F569C->locators = arg0; }
 
 void parsePfileBlock1(PFileBlock1* block)
 {
@@ -584,18 +590,18 @@ void* getTextureScript(int scriptIndex)
     return (u_char*)D_800F569C->scripts + D_800F569C->scripts[scriptIndex + 2];
 }
 
-void parsePfileBlock11(u_char* arg0) { D_800F569C->block11Data = arg0; }
+void parsePfileVibrationPatterns(u_char* arg0) { D_800F569C->vibrationPatterns = arg0; }
 
-void parsePfileBlock12(void* arg0)
+void parsePfileSfxBank(void* arg0)
 {
-    D_800F569C->block12Data = arg0;
+    D_800F569C->sfxBank = arg0;
     vs_main_setSfxSlot3Data(arg0);
 }
 
-void parsePfileBlock13(void* arg0)
+void parsePfileSampleStream(void* arg0)
 {
-    D_800F569C->block13Data = arg0;
-    D_800F569C->unkCC = vs_main_setCutsceneStreamSlot3(arg0);
+    D_800F569C->sampleStream = arg0;
+    D_800F569C->sampleStreamSlot = vs_main_setSampleStreamSlot3(arg0);
 }
 
 static int loadfile(int lba, int size, void* buf)
@@ -821,7 +827,7 @@ void func_800D8060(PFile* arg0)
             break;
 
         case 0x50000:
-            parsePfileBlock5((PFileBlock5*)arg0->data);
+            parsePfileEffectDefinitions((PFileEffectDefinitions*)arg0->data);
             break;
 
         case 0x80000:
@@ -829,23 +835,23 @@ void func_800D8060(PFile* arg0)
             break;
 
         case 0x90000:
-            parsePfileBlock9((PFileBlock9*)arg0->data);
+            parsePfileEffectSettings((PFileEffectSettings*)arg0->data);
             break;
 
         case 0xA0000:
-            parsePfileBlock10(arg0->data);
+            parsePfileLocators(arg0->data);
             break;
 
         case 0xB0000:
-            parsePfileBlock11(arg0->data);
+            parsePfileVibrationPatterns(arg0->data);
             break;
 
         case 0xC0000:
-            parsePfileBlock12(arg0->data);
+            parsePfileSfxBank(arg0->data);
             break;
 
         case 0xD0000:
-            parsePfileBlock13(arg0->data);
+            parsePfileSampleStream(arg0->data);
             break;
         }
 

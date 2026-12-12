@@ -374,11 +374,11 @@ int func_800DBB2C(func_800E78F4_t* arg0, vs_TilePosition* arg1, int arg2)
     Actor* actor = vs_battle_actors[0];
 
     do {
-        if (actor->id != arg0->unk88 && arg0->unk1A4[actor->id].unk0_6 == arg2) {
+        if ((actor->slot != arg0->unk88) && (arg0->unk1A4[actor->slot].unk0_6 == arg2)) {
             if (arg1 != NULL) {
-                *arg1 = actor->unk44->unk0.currentTile;
+                *arg1 = actor->unk44->currentTile;
             }
-            return actor->id;
+            return actor->slot;
         }
 
         actor = actor->next;

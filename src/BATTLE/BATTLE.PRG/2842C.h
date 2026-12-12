@@ -15,5 +15,3 @@ typedef struct {
     int unk8;
     BackgroundTile tiles[0];
 } BackgroundLayout;
-
-extern vs_ObjectData vs_battle_objectDataSlots[16];

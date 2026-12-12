@@ -1035,9 +1035,9 @@ void func_800AEAE8(D_800F4538_t* actor)
 {
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
 
-    D_800F2458.unk1FD0[0] = 64;
-    D_800F2458.unk1FD0[1] = 64;
-    D_800F2458.unk1FD0[2] = 64;
+    D_800F2458.boneScale[41].vx = 64;
+    D_800F2458.boneScale[41].vy = 64;
+    D_800F2458.boneScale[41].vz = 64;
 
     if (actor->unk0.unk2C == ONE && actor->unk0.unk2E == ONE
         && actor->unk0.unk30 == ONE) {

@@ -563,10 +563,6 @@ typedef struct {
     D_800F4538_t2 unk16C;
 } D_800F45E0_t;
 
-extern D_800F4538_t* D_800F4538[17];
-extern vs_WepModels* vs_battle_wepModels[20];
-extern D_800F45E0_t* D_800F45E0[16];
-
 /** Gets the start of the actor or object with the given id, or NULL if there is none. */
 #define getEntityBase(actorId)                                                         \
     (D_800F4538[actorId] ? &D_800F4538[actorId]->unk0                                  \

@@ -1,16 +1,15 @@
 #pragma once
 #include "entity.h"
 #include "actorPosition.h"
+#include "objectData.h"
 #include <libgte.h>
 
 typedef struct {
     u_long vertexSxy[0x300];
     u_long vertexSz[0x300];
     MATRIX bones[42];
-    VECTOR boneScale[41];
-    int unk1FD0[3];
-    int unk1FDC;
-    u_short unk1FE0;
+    VECTOR boneScale[42];
+    VECTOR scale;
 } D_800F2458_t;
 
 typedef struct {
@@ -39,7 +38,6 @@ typedef struct {
 } TexInfo;
 
 extern u_char vs_battle_loadObjectDataState;
-extern WepModelOffsets* vs_battle_commonWepBuffs[];
 extern u_char D_800E8F29;
 extern u_char loadShpState;
 extern u_char D_800E8F2B;
@@ -47,9 +45,19 @@ extern u_char D_800E8F2C;
 extern u_char loadEtmState;
 extern short D_800E8F30[];
 extern u_char D_800E8FC0;
+// Avoids breaking .bss order
+#ifndef VS_30DB0_INCLUDE
+extern vs_ObjectData vs_battle_objectDataSlots[16];
+extern MATRIX D_800F49B8;
+extern D_800F4538_t* D_800F4538[17];
+extern vs_WepModels* vs_battle_wepModels[20];
+extern D_800F45E0_t* D_800F45E0[16];
+extern char D_800F49DC;
+extern WepModelOffsets* vs_battle_commonWepBuffs[];
 extern TexInfo D_800F46A8[];
 extern TexInfo vs_battle_wepTextures[20];
 extern void* D_800F4768;
 extern void* D_800F4930;
+#endif
 
 void func_8009FB64(VECTOR*);

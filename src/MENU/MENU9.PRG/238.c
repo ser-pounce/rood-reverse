@@ -11,6 +11,7 @@
 #include "src/SLUS_010.40/pad.h"
 #include "src/SLUS_010.40/sfx.h"
 #include "src/SLUS_010.40/sound.h"
+#include "src/BATTLE/BATTLE.PRG/30DB0.h"
 #include "src/BATTLE/BATTLE.PRG/146C.h"
 #include "src/BATTLE/BATTLE.PRG/2EA3C.h"
 #include "src/BATTLE/BATTLE.PRG/40564.h"

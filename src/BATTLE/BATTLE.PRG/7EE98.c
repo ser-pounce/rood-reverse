@@ -1,5 +1,6 @@
 #include "common.h"
 #define VS_7EE98_INCLUDE
+#include "30DB0.h"
 #include "7EE98Private.h"
 #undef VS_7EE98_INCLUDE
 #include "6E4CCPrivate.h"

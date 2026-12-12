@@ -22,8 +22,6 @@ void func_800A25EC(D_800F4538_t*);
 void func_800A2790(D_800F4538_t*);
 void func_800A291C(D_800F4538_t*);
 
-extern MATRIX D_800F49B8;
-
 typedef struct {
     char unk0_0;
     char unk0_8;

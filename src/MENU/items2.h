@@ -7,6 +7,7 @@
 #include "src/SLUS_010.40/pad.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
 #include "src/MENU/MAINMENU.PRG/C48.h"
+#include "src/BATTLE/BATTLE.PRG/146C.h"
 
 /**
  * Finds the weapon from the specified blade, grip, or gem.

@@ -17,10 +17,12 @@
 #include "modifiers.h"
 #include "overlayPrivate.h"
 #include "zones.h"
+#include "src/BATTLE/BATTLE.PRG/146C.h"
 #include "src/BATTLE/BATTLE.PRG/actor.h"
 #include "src/BATTLE/BATTLE.PRG/camera.h"
 #include "src/BATTLE/BATTLE.PRG/entity.h"
 #include "src/BATTLE/BATTLE.PRG/mainInterface.h"
+#include "src/BATTLE/BATTLE.PRG/zone.h"
 #include "src/BATTLE/BATTLE.PRG/mpd.h"
 #include "src/TITLE/TITLE.PRG/22C.h"
 #include "src/ENDING/ENDING.PRG/D4.h"
@@ -1250,7 +1252,7 @@ void vs_main_captureSaveState(void)
     vs_main_spawnPoint.targetTile.arrivalSurface = position.unk0.unk0.surface;
     vs_main_spawnPoint.facing = position.unk0.unk0.extra >> 6;
     // On a saved spawn point this field holds the scene id, not an unlock flag.
-    vs_main_spawnPoint.unlockFlag = D_800F18E8.unk0_0;
+    vs_main_spawnPoint.unlockFlag = (u_short)zoneContext.unk68;
 
     for (actionByte = 0; actionByte < 256 / CHAR_BIT; ++actionByte) {
         u_char actionsLearned = 0;

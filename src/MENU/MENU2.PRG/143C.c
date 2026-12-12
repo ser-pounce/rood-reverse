@@ -4,6 +4,7 @@
 #include "src/SLUS_010.40/actions.h"
 #include "src/SLUS_010.40/gameState.h"
 #include "src/SLUS_010.40/pad.h"
+#include "src/BATTLE/BATTLE.PRG/146C.h"
 #include "src/BATTLE/BATTLE.PRG/actor.h"
 #include "src/BATTLE/BATTLE.PRG/battleUi.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"

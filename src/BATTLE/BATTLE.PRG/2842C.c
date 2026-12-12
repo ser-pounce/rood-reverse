@@ -230,8 +230,6 @@ extern int (*D_800E85E8[])(func_80092F74_t*, func_80092F74_t2*);
 extern int D_800E861C[];
 extern short D_800E8634[];
 extern RECT D_800E8640[];
-extern short D_800F1D00;
-extern short D_800F1DA4;
 extern D_800F1DD8_t D_800F1DD8[];
 extern short D_800F2258;
 extern char D_800F225A;

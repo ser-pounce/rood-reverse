@@ -192,8 +192,6 @@ typedef struct {
 
 void vs_battle_nop0(vs_ActorStats*);
 void func_80086FA8(int, vs_ActorStats*);
-extern Actor* vs_battle_actors[];
-extern Actor* vs_battle_characterState;
 
 /**
  * Retrieve action availability info.

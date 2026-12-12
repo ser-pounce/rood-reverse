@@ -8,6 +8,7 @@
 #include "build/assets/BATTLE/BATTLE.PRG/menuStrings.h"
 #include "build/assets/MENU/MENU0.PRG/magic.h"
 #include "build/assets/MENU/MENU0.PRG/teleportation.h"
+#include "src/BATTLE/BATTLE.PRG/146C.h"
 
 /**
  * Displays and manages Teleport menu.

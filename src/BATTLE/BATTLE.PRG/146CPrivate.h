@@ -376,44 +376,39 @@ VS_HIDDEN(func_80090434);
 void func_80090B28(void);
 VS_HIDDEN(func_80090B28);
 
+// Avoids breaking .bss order
+#ifndef VS_146C_INCLUDE
 extern int D_800F1868;
-VS_HIDDEN(D_800F1868);
-
 extern int firstPersonRendering;
-VS_HIDDEN(firstPersonRendering);
-
 extern u_short D_800F1CDC;
-VS_HIDDEN(D_800F1CDC);
-
+extern short D_800F1D00;
 extern u_char D_800F1D70[];
-VS_HIDDEN(D_800F1D70);
-
 extern short D_800F1D98[];
-VS_HIDDEN(D_800F1D98);
-
+extern short D_800F1DA4;
 extern short backgroundOffsetX;
-VS_HIDDEN(backgroundOffsetX);
-
 extern short backgroundOffsetY;
-VS_HIDDEN(backgroundOffsetY);
-
 extern short particleEffectSound;
-VS_HIDDEN(particleEffectSound);
-
 extern short D_800F1DC0;
-VS_HIDDEN(D_800F1DC0);
-
 extern short D_800F1DC2;
-VS_HIDDEN(D_800F1DC2);
-
 extern short D_800F1DC4;
-VS_HIDDEN(D_800F1DC4);
-
 extern char D_800F1DCA;
-VS_HIDDEN(D_800F1DCA);
-
 extern char particleEffectDrift;
-VS_HIDDEN(particleEffectDrift);
-
 extern D_800F1DD4_t* D_800F1DD4;
+#endif
+
+VS_HIDDEN(D_800F1868);
+VS_HIDDEN(firstPersonRendering);
+VS_HIDDEN(D_800F1CDC);
+VS_HIDDEN(D_800F1D00);
+VS_HIDDEN(D_800F1D70);
+VS_HIDDEN(D_800F1D98);
+VS_HIDDEN(D_800F1DA4);
+VS_HIDDEN(backgroundOffsetX);
+VS_HIDDEN(backgroundOffsetY);
+VS_HIDDEN(particleEffectSound);
+VS_HIDDEN(D_800F1DC0);
+VS_HIDDEN(D_800F1DC2);
+VS_HIDDEN(D_800F1DC4);
+VS_HIDDEN(D_800F1DCA);
+VS_HIDDEN(particleEffectDrift);
 VS_HIDDEN(D_800F1DD4);

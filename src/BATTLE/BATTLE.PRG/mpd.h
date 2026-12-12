@@ -257,13 +257,9 @@ typedef struct {
 int vs_battle_getCurrentRoomId(void);
 void vs_battle_setRoomsUnk0(vs_Scene*);
 int vs_battle_getCurrentSceneId(void);
-extern MpdRoomSection vs_battle_roomData;
 
 void vs_battle_setDoorEntered(void);
 int vs_battle_inWorkshop(void);
 int vs_battle_getMapCompletion(void);
 int func_8008E7BC(int, int, u_int);
 extern int vs_battle_mapCompletionFlags[];
-extern vs_Warp vs_battle_spawnPoint;
-extern short vs_battle_doorEntered;
-extern void* vs_battle_sceneBuffer;

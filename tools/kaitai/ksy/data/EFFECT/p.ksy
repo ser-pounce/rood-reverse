@@ -106,7 +106,9 @@ types:
       - id: clut_x
         type: b6
       - id: clut_y
-        type: b10
+        type: b9
+      - id: semi_transparent
+        type: b1
       - id: tpage_x
         type: b4
       - id: tpage_y

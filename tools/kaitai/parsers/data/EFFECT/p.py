@@ -1427,7 +1427,8 @@ class P(KaitaiStruct):
 
         def _read(self):
             self.clut_x = self._io.read_bits_int_le(6)
-            self.clut_y = self._io.read_bits_int_le(10)
+            self.clut_y = self._io.read_bits_int_le(9)
+            self.semi_transparent = self._io.read_bits_int_le(1) != 0
             self.tpage_x = self._io.read_bits_int_le(4)
             self.tpage_y = self._io.read_bits_int_le(1) != 0
             self.tpage_abr = self._io.read_bits_int_le(2)
@@ -1436,7 +1437,7 @@ class P(KaitaiStruct):
             self.tpage_dfe = self._io.read_bits_int_le(1) != 0
             self.reserved = self._io.read_bits_int_le(5)
             if not self.reserved == 0:
-                raise kaitaistruct.ValidationNotEqualError(0, self.reserved, self._io, u"/types/texture_rect/seq/8")
+                raise kaitaistruct.ValidationNotEqualError(0, self.reserved, self._io, u"/types/texture_rect/seq/9")
             self.u = self._io.read_u1()
             self.v = self._io.read_u1()
             self.w = self._io.read_u1()

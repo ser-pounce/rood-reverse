@@ -544,7 +544,7 @@ class P(KaitaiStruct):
             while True:
                 _ = P.Op(self._io, self, self._root)
                 self.ops.append(_)
-                if  ((_.opcode == P.Op.Opcode.end) and (self._io.size() - self._io.pos() < 4)) :
+                if  ((_.opcode == P.Op.Opcode.end) and ( ((self._io.size() - self._io.pos() < 3) or ( ((self._io.size() - self._io.pos() == 3) and (_.next_byte != int(P.Op.Opcode.end))) )) )) :
                     break
                 i += 1
             self.padding = self._io.read_bytes_full()
@@ -1023,6 +1023,21 @@ class P(KaitaiStruct):
             elif _on == P.Op.Opcode.yield_jump:
                 pass
                 self.operands._fetch_instances()
+            _ = self.next_byte
+            if hasattr(self, '_m_next_byte'):
+                pass
+
+
+        @property
+        def next_byte(self):
+            if hasattr(self, '_m_next_byte'):
+                return self._m_next_byte
+
+            _pos = self._io.pos()
+            self._io.seek(self._io.pos())
+            self._m_next_byte = self._io.read_u1()
+            self._io.seek(_pos)
+            return getattr(self, '_m_next_byte', None)
 
 
     class ParticleEvent(KaitaiStruct):
@@ -1138,7 +1153,7 @@ class P(KaitaiStruct):
             if not self.reserved_flags == 0:
                 raise kaitaistruct.ValidationNotEqualError(0, self.reserved_flags, self._io, u"/types/sample_stream/seq/6")
             self.sample_rate = self._io.read_u4le()
-            self.unused = self._io.read_u4le()
+            self.unknown = self._io.read_u4le()
             self.reserved1 = []
             for i in range(7):
                 self.reserved1.append(self._io.read_u4le())

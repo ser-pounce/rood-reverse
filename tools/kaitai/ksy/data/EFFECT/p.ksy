@@ -536,7 +536,13 @@ types:
       - id: ops
         type: op
         repeat: until
-        repeat-until: _.opcode == op::opcode::end and _io.size - _io.pos < 4
+        repeat-until: >-
+          _.opcode == op::opcode::end and (_io.size - _io.pos < 3
+          or (_io.size - _io.pos == 3 and _.next_byte != op::opcode::end.to_i))
+        doc: |
+          Accounts for E000 which has an additional used end op at the end of the data.
+          A bit hacky, but it works for the original data set and it would be
+          difficult to express in kaitai otherwise (if at all).
       - id: padding
         size-eos: true
         doc: |
@@ -568,6 +574,10 @@ types:
             'opcode::update_tracks': update_tracks
             'opcode::jump_if_tracks_done': jump_target
             'opcode::set_definition_colors': set_definition_colors
+    instances:
+      next_byte:
+        pos: _io.pos
+        type: u1
     enums:
       opcode:
         0x00: yield_jump
@@ -1072,9 +1082,9 @@ types:
         valid: 0
       - id: sample_rate
         type: u4
-      - id: unused
+      - id: unknown
         type: u4
-        doc: Never read by the game.
+        doc: copied into CurrentPage but doesn't seem used.
       - id: reserved1
         type: u4
         repeat: expr

@@ -61,17 +61,17 @@ enum limbStatus {
 };
 
 typedef struct {
-    u_int unk0_0 : 8;
-    u_int unk0_8 : 8;
-    u_int unk0_16 : 4;
-    u_int unk0_20 : 6;
-    u_int unk0_26 : 6;
-} func_800D57FC_t;
+    u_int frame : 8;
+    u_int duration : 8;
+    u_int depthMode : 4;
+    u_int particleIndex : 6;
+    u_int scale : 6;
+} PFileParticleEvent;
 
 typedef struct {
-    unsigned unk0_0 : 4;
-    unsigned unk0_4 : 5;
-} func_800D57FC_t2;
+    unsigned channels : 4;
+    unsigned pattern : 5;
+} PFileCameraShakeParams;
 
 typedef struct {
     func_800D5780_t2 unk0;
@@ -84,10 +84,11 @@ typedef struct {
 } func_800D55A4_t;
 
 typedef struct {
-    u_short unk0;
-    u_char unk2;
-    u_char unk3;
-} func_800D6894_t;
+    u_short frame : 9;
+    u_short command : 7;
+    u_char arg0;
+    u_char arg1;
+} PFileActorCommandEvent;
 
 typedef struct {
     ActionEffectTarget* unk0;
@@ -97,7 +98,7 @@ typedef struct {
     int unk10;
     char* unk14;
     int unk18;
-    D_800F53B8_t* unk1C;
+    EffectInstance* unk1C;
     u_char unk20;
     u_char unk21;
     u_char unk22;
@@ -193,47 +194,46 @@ typedef struct {
 } func_800D0B30_t2;
 
 typedef struct {
-    short unk0;
-    short unk2;
-    unsigned char unk4;
-    unsigned char unk5;
-    unsigned char unk6;
-    unsigned char unk7;
-} func_800D6310_t;
+    short frame;
+    short duration;
+    unsigned char rOffset;
+    unsigned char gOffset;
+    unsigned char bOffset;
+    unsigned char mode;
+} PFileColorEvent;
 
 typedef struct {
-    u_int unk0_0 : 9;
-    u_int unk0_9 : 9;
-    u_int effectRenderer : 3;
-    u_int unk0_21 : 6;
-    u_int unk0_27 : 5;
-    u_short unk4;
-} func_800D5D74_t;
+    u_int frame : 9;
+    u_int lifetime : 9;
+    u_int renderer : 3;
+    u_int definition : 6;
+    u_int unk27 : 5;
+    u_short param;
+} PFileRenderEvent;
 
 typedef struct {
-    u_short unk0_0 : 9;
-    u_short unk0_9 : 7;
-    u_short unk2;
-    u_int unk4_0 : 4;
-    u_int unk4_4 : 5;
-    u_int unk4_9 : 7;
-    u_int unk4_16 : 1;
-    u_int unk4_17 : 7;
-    u_int unk4_24 : 1;
-    u_int unk4_25 : 7;
-} func_800D6A18_t;
+    u_short frame : 9;
+    u_short reserved0 : 7;
+    u_short reserved1;
+    u_int channels : 4;
+    u_int pattern : 5;
+    u_int amplitude : 7;
+    u_int frequencyIsCurve : 1;
+    u_int frequency : 7;
+    u_int jitterIsCurve : 1;
+    u_int jitter : 7;
+} PFileCameraShakeEvent;
 
 typedef struct {
-    u_char unk0;
-    u_char unk1_0 : 5;
-    u_char unk1_5 : 1;
-    u_char unk1_6 : 1;
-    u_char unk1_7 : 1;
-    u_char unk2;
-    u_char unk3;
-    u_char unk4;
-    u_char unk5;
-} D_800F54B8_t;
+    u_char time;
+    u_char pattern : 5;
+    u_char frequencyIsCurve : 1;
+    u_char jitterIsCurve : 1;
+    u_char frequency;
+    u_char jitter;
+    u_char amplitude;
+    u_char phase;
+} ShakeChannel;
 
 typedef struct {
     int count;
@@ -241,21 +241,20 @@ typedef struct {
 } PFileBlock11;
 
 typedef struct {
-    u_char actors[6];
-    u_char final;
+    u_char scripts[7];
     u_char frame;
     u_char delay;
-} func_800D5A98_t;
+} PFileImpactEvent;
 
 typedef struct {
-    func_800D5A98_t* event;
+    PFileImpactEvent* event;
     func_800D5780_t2 unk4;
     short unk6;
     short unk8;
     short unkA;
     short delay;
     short index;
-} func_800D5A98_t2;
+} ImpactTrackState;
 
 void renderDigit(int, int, int, u_long*);
 void func_800C51B4(int);
@@ -269,63 +268,63 @@ void drawTextBoxShape(int);
 int breakArtsUnlocked(void);
 extern int func_800CE174(func_800D4910_t*, u_int, int);
 void func_800CE67C(void);
-D_800F53B8_t* func_800CE83C(D_800F53B8_t2*);
+EffectInstance* func_800CE83C(D_800F53B8_t2*);
 int func_800CE9B0(void);
 char func_800CF218(ActionEffectRequest* arg0, int arg1, int arg2);
 void func_800CF478(int arg0);
-void func_800CF484(int arg0, D_800F53B8_t* arg1);
+void func_800CF484(int arg0, EffectInstance* arg1);
 int func_800CF49C();
 void func_800CF514(int arg0);
-D_800F53B8_t* func_800CF55C(D_800F53B8_t2*);
-void func_800CF614(D_800F53B8_t*);
-func_800D4910_t* func_800CF694(D_800F53B8_t*, effectExec, int);
-void func_800CF70C(D_800F53B8_t*, func_800D4910_t*);
+EffectInstance* func_800CF55C(D_800F53B8_t2*);
+void func_800CF614(EffectInstance*);
+func_800D4910_t* func_800CF694(EffectInstance*, effectExec, int);
+void func_800CF70C(EffectInstance*, func_800D4910_t*);
 void func_800CF988(TrailPacket*, int, int, int);
-void func_800CFEF0(D_800F53B8_t*);
+void func_800CFEF0(EffectInstance*);
 void func_800CFE98(SVECTOR* arg0, MATRIX* arg1);
-void func_800D0984(D_800F53B8_t*, func_800D0548_arg1*, int);
-void func_800D0D08(D_800F53B8_t*);
+void func_800D0984(EffectInstance*, func_800D0548_arg1*, int);
+void func_800D0D08(EffectInstance*);
 void func_800D1104(int);
 void func_800D1718(SVECTOR*, SVECTOR*, int, int, SVECTOR*);
 void func_800D1778(SVECTOR*, SVECTOR*, int, int, SVECTOR*);
-int func_800D12D8(int);
+int getPatternDuration(int);
 void func_800D169C(SVECTOR*, SVECTOR*, int, SVECTOR*);
 void func_800D17A8(VECTOR*, VECTOR*, int, VECTOR*);
 void func_800D1930(void);
 void func_800D1B80(D_800F54D8_t*);
-void func_800D206C(void);
+void updateCameraShake(void);
 void func_800D21C0(void);
 void func_800D236C(void);
 void func_800D2560(void);
 void func_800D268C(void);
 void func_800D278C(void);
-void func_800D2904(D_800F53B8_t*);
-void func_800D46DC(int, D_800F53B8_t*);
-u_char func_800D5170(D_800F53B8_t*);
-u_short func_800D5198(D_800F53B8_t*);
-int func_800D51D8(D_800F53B8_t* arg0);
+void func_800D2904(EffectInstance*);
+void func_800D46DC(int, EffectInstance*);
+u_char func_800D5170(EffectInstance*);
+u_short func_800D5198(EffectInstance*);
+int func_800D51D8(EffectInstance* arg0);
 void func_800D52A4(func_800D2904_t*);
-void func_800D55A4(D_800F53B8_t*, int, int);
+void func_800D55A4(EffectInstance*, int, int);
 void func_800D5700(func_800D5780_t*);
-void func_800D5738(func_800D5780_t*);
+void initCameraShakeTrack(func_800D5780_t*);
 int func_800D5780(func_800D5780_t*);
-int func_800D57FC(D_800F53B8_t*, func_800D5780_t*);
-int func_800D5904(D_800F53B8_t*, func_800D5780_t*);
-int func_800D5A98(D_800F53B8_t*, func_800D5A98_t2*, int);
-int func_800D5D74(D_800F53B8_t*, func_800D5780_t*);
-int func_800D5E00(D_800F53B8_t*, func_800D5780_t*);
-int func_800D5F8C(D_800F53B8_t*, func_800D5780_t*);
-int func_800D6048(D_800F53B8_t*, func_800D5780_t*, int);
-int func_800D61AC(D_800F53B8_t*, func_800D5780_t*);
-int func_800D6298(D_800F53B8_t*, func_800D5780_t*);
-void func_800D6448(D_800F53B8_t*, u_char, u_char);
-void func_800D65D8(D_800F53B8_t*, u_char);
-void func_800D6628(D_800F53B8_t*, u_char);
-void func_800D66FC(D_800F53B8_t*, u_char, u_char);
-void func_800D67C4(D_800F53B8_t*, u_char);
-int func_800D6A18(D_800F53B8_t*, func_800D5780_t*);
-void func_800D1EF0(int, int, int, int, int, int, int);
-void func_800D6AEC(D_800F53B8_t*, int);
+int updateParticleTrack(EffectInstance*, func_800D5780_t*);
+int updateSfxTrack(EffectInstance*, func_800D5780_t*);
+int updateImpactTrack(EffectInstance*, ImpactTrackState*, int);
+int updateRenderTrack(EffectInstance*, func_800D5780_t*);
+int updateVibrationTrack(EffectInstance*, func_800D5780_t*);
+int updateSourceActorColorTrack(EffectInstance*, func_800D5780_t*);
+int updateTargetActorColorTrack(EffectInstance*, func_800D5780_t*, int);
+int updateOtherActorColorTrack(EffectInstance*, func_800D5780_t*);
+int updateSceneColorTrack(EffectInstance*, func_800D5780_t*);
+void effectCommandStartTrail(EffectInstance*, u_char, u_char);
+void effectCommandSetWeaponGlow(EffectInstance*, u_char);
+void effectCommandPlayActorAnimation(EffectInstance*, u_char);
+void effectCommandCameraLookAtSlot(EffectInstance*, u_char, u_char);
+void effectCommandCameraReset(EffectInstance*, u_char);
+int updateCameraShakeTrack(EffectInstance*, func_800D5780_t*);
+void startCameraShake(int, int, int, int, int, int, int);
+void func_800D6AEC(EffectInstance*, int);
 void vs_effpurge_exec(void);
 
 extern u_short D_800EBDDC[];
@@ -345,7 +344,7 @@ static int D_800EC328;
 static char D_800EC32C[];
 static u_char D_800EC330[][2][4];
 static u_char D_800EC368[][5][4];
-static int (*D_800EC3F4[])(D_800F53B8_t*);
+static int (*D_800EC3F4[])(EffectInstance*);
 static u_char D_800EC4B8;
 extern u_char D_800F522C;
 extern u_char D_800F4C70[2][16];
@@ -377,11 +376,11 @@ extern char D_800F5318;
 extern u_int D_800F531C;
 extern int D_800F5320[];
 extern int D_800F53B4;
-extern D_800F53B8_t* D_800F53B8;
+extern EffectInstance* D_800F53B8;
 extern char D_800F54A8;
 extern char D_800F54A9;
-extern D_800F53B8_t* D_800F54B0;
-extern D_800F54B8_t D_800F54B8[];
+extern EffectInstance* D_800F54B0;
+extern ShakeChannel D_800F54B8[];
 extern D_800F54D8_t D_800F54D8;
 extern u_char D_800F4E80;
 extern char D_800F5518;
@@ -4955,7 +4954,7 @@ void func_800CE67C(void)
     }
 }
 
-void func_800CE714(D_800F53B8_t2* arg0, D_800F53B8_t* arg1)
+void func_800CE714(D_800F53B8_t2* arg0, EffectInstance* arg1)
 {
     int i;
 
@@ -4995,10 +4994,10 @@ void func_800CE714(D_800F53B8_t2* arg0, D_800F53B8_t* arg1)
     arg1->unkD1C.unk3C = 0;
 }
 
-D_800F53B8_t* func_800CE83C(D_800F53B8_t2* arg0)
+EffectInstance* func_800CE83C(D_800F53B8_t2* arg0)
 {
-    D_800F53B8_t* currentNode;
-    D_800F53B8_t* newNode = vs_main_allocHeapR(sizeof *newNode);
+    EffectInstance* currentNode;
+    EffectInstance* newNode = vs_main_allocHeapR(sizeof *newNode);
 
     func_800CE714(arg0, newNode);
 
@@ -5020,10 +5019,10 @@ D_800F53B8_t* func_800CE83C(D_800F53B8_t2* arg0)
     return newNode;
 }
 
-void func_800CE8F4(D_800F53B8_t* arg0)
+void func_800CE8F4(EffectInstance* arg0)
 {
     func_800D4910_t* var_s1;
-    D_800F53B8_t* var_v1 = D_800F53B8;
+    EffectInstance* var_v1 = D_800F53B8;
 
     if (var_v1 == arg0) {
         D_800F53B8 = arg0->next;
@@ -5055,8 +5054,8 @@ int func_800CE9B0(void)
 {
     UNUSED int _[10];
     vs_CdFile sp38;
-    D_800F53B8_t* temp_s1;
-    D_800F53B8_t* var_s0;
+    EffectInstance* temp_s1;
+    EffectInstance* var_s0;
     int i;
     int var_s2;
 
@@ -5204,8 +5203,8 @@ int func_800CE9B0(void)
 
 int func_800CED60(void)
 {
-    D_800F53B8_t* temp_s4;
-    D_800F53B8_t* var_s1;
+    EffectInstance* temp_s4;
+    EffectInstance* var_s1;
     func_800D4910_t* var_s0;
     int var_s3;
 
@@ -5345,12 +5344,12 @@ int func_800CF0E8(ActionEffectRequest* arg0, int arg1, int arg2)
 
 void cancelEffects(void)
 {
-    D_800F53B8_t* var_s0 = D_800F53B8;
+    EffectInstance* var_s0 = D_800F53B8;
 
     vs_main_stopVibration(0U, 1);
 
     while (var_s0 != NULL) {
-        D_800F53B8_t* temp_s1 = var_s0->next;
+        EffectInstance* temp_s1 = var_s0->next;
         if (var_s0->unkD1C.unk30 != NULL) {
             vs_main_freeHeapR(var_s0->unkD1C.unk30);
             var_s0->unkD1C.unk30 = NULL;
@@ -5375,7 +5374,7 @@ char func_800CF218(ActionEffectRequest* arg0, int arg1, int arg2)
     D_800F53C0 = *arg0;
 
     for (i = 0; i < arg0->count; ++i) {
-        D_800F53B8_t* child;
+        EffectInstance* child;
         int id = arg0->effectId;
 
         if ((id >= 40 && id <= 41) || (id >= 44 && id <= 53)) {
@@ -5429,7 +5428,7 @@ int func_800CF458(ActionEffectRequest* arg0, int arg1, int arg2)
 
 void func_800CF478(int arg0) { D_800F531C = arg0; }
 
-void func_800CF484(int arg0, D_800F53B8_t* arg1) { arg1->unkD1C.unk3A = arg0; }
+void func_800CF484(int arg0, EffectInstance* arg1) { arg1->unkD1C.unk3A = arg0; }
 
 int func_800CF48C(void) { return D_800F531C; }
 
@@ -5474,10 +5473,10 @@ void func_800CF514(int arg0)
     ptr[var_v1] &= ~(1 << (arg0 - (var_v1 << 5)));
 }
 
-D_800F53B8_t* func_800CF55C(D_800F53B8_t2* arg0)
+EffectInstance* func_800CF55C(D_800F53B8_t2* arg0)
 {
-    D_800F53B8_t* var_a1;
-    D_800F53B8_t* temp_v0 = vs_main_allocHeapR(sizeof *temp_v0);
+    EffectInstance* var_a1;
+    EffectInstance* temp_v0 = vs_main_allocHeapR(sizeof *temp_v0);
     func_800CE714(arg0, temp_v0);
     var_a1 = D_800F54B0;
 
@@ -5486,7 +5485,7 @@ D_800F53B8_t* func_800CF55C(D_800F53B8_t2* arg0)
         D_800F54B0 = temp_v0;
     } else {
         while (1) {
-            D_800F53B8_t* temp_a0 = var_a1->next;
+            EffectInstance* temp_a0 = var_a1->next;
             if ((temp_a0 == NULL) || (arg0->unk10 < temp_a0->unk9)) {
                 temp_v0->next = temp_a0;
                 var_a1->next = temp_v0;
@@ -5498,9 +5497,9 @@ D_800F53B8_t* func_800CF55C(D_800F53B8_t2* arg0)
     return temp_v0;
 }
 
-void func_800CF614(D_800F53B8_t* arg0)
+void func_800CF614(EffectInstance* arg0)
 {
-    D_800F53B8_t* var_v1 = D_800F54B0;
+    EffectInstance* var_v1 = D_800F54B0;
     if (var_v1 == arg0) {
         D_800F54B0 = arg0->next;
     } else {
@@ -5517,7 +5516,7 @@ void func_800CF614(D_800F53B8_t* arg0)
     vs_main_freeHeapR(arg0);
 }
 
-func_800D4910_t* func_800CF694(D_800F53B8_t* arg0, effectExec renderer, int arg2)
+func_800D4910_t* func_800CF694(EffectInstance* arg0, effectExec renderer, int arg2)
 {
     func_800D4910_t* temp_v0 = vs_main_allocHeapR(sizeof *temp_v0);
     temp_v0->next = arg0->unkD1C.unk34;
@@ -5528,7 +5527,7 @@ func_800D4910_t* func_800CF694(D_800F53B8_t* arg0, effectExec renderer, int arg2
     return temp_v0;
 }
 
-void func_800CF70C(D_800F53B8_t* arg0, func_800D4910_t* arg1)
+void func_800CF70C(EffectInstance* arg0, func_800D4910_t* arg1)
 {
     if (arg1->unk8 != NULL) {
         vs_main_freeHeapR(arg1->unk8);
@@ -5565,7 +5564,7 @@ void startTrailEffect(int actor, int bone, int color, int texture)
 
 void fadeOutTrails(UNUSED int actor, UNUSED int bone)
 {
-    D_800F53B8_t* var_s1 = D_800F54B0;
+    EffectInstance* var_s1 = D_800F54B0;
 
     while (var_s1 != NULL) {
         func_800D4910_t* var_s0 = var_s1->unkD1C.unk34;
@@ -5822,7 +5821,7 @@ void func_800CFE98(SVECTOR* arg0, MATRIX* arg1)
     arg1->t[2] = arg0->vz;
 }
 
-void func_800CFEF0(D_800F53B8_t* arg0)
+void func_800CFEF0(EffectInstance* arg0)
 {
     int i;
 
@@ -6039,7 +6038,7 @@ void func_800D05F4(func_800D0B30_t* arg0, func_800D0548_arg1* arg1)
     setVector(&arg1->control1, end.vx, end.vy, end.vz);
 }
 
-void func_800D0984(D_800F53B8_t* arg0, func_800D0548_arg1* arg1, int arg2)
+void func_800D0984(EffectInstance* arg0, func_800D0548_arg1* arg1, int arg2)
 {
     VECTOR delta;
     VECTOR start;
@@ -6091,7 +6090,7 @@ void func_800D0B30(func_800D0B30_t* arg0, SVECTOR* arg1, func_800D0B30_t2* arg2)
     arg2->unk48.t[0] = 0;
 }
 
-void func_800D0C60(D_800F53B8_t* arg0, func_800D0548_arg1* arg1)
+void func_800D0C60(EffectInstance* arg0, func_800D0548_arg1* arg1)
 {
     vs_ActorPosition sp10;
     int sp20[2];
@@ -6114,7 +6113,7 @@ void func_800D0C60(D_800F53B8_t* arg0, func_800D0548_arg1* arg1)
     }
 }
 
-void func_800D0D08(D_800F53B8_t* arg0)
+void func_800D0D08(EffectInstance* arg0)
 {
     int i;
     func_800D0B30_t2* scratch = VS_SCRATCH_AT(func_800D0B30_t2*, 0x2C8);
@@ -6222,7 +6221,7 @@ int vs_battle_sampleCurve(int curveId, int distance)
     return 0;
 }
 
-int func_800D11F4(int arg0, int arg1)
+int samplePattern(int arg0, int arg1)
 {
     u_char* buf = D_800F569C->block11Data;
     PFileBlock11* table = (PFileBlock11*)buf;
@@ -6252,7 +6251,7 @@ int func_800D11F4(int arg0, int arg1)
     return 0;
 }
 
-int func_800D12D8(int arg0)
+int getPatternDuration(int arg0)
 {
     u_char* table = D_800F569C->block11Data;
     int sum = 0;
@@ -6370,7 +6369,7 @@ void func_800D1930(void)
     D_800F55A0 = 0;
 
     for (i = 0; i < 4; ++i) {
-        D_800F54B8[i].unk0 = 0xFF;
+        D_800F54B8[i].time = 0xFF;
     }
 }
 
@@ -6449,9 +6448,9 @@ void func_800D1B80(D_800F54D8_t* camera)
     func_8007ACB0();
 }
 
-void func_800D1DE4(int arg0) { D_800F5518 |= arg0; }
+void enableShakeChannels(int arg0) { D_800F5518 |= arg0; }
 
-void func_800D1DFC(int arg0)
+void disableShakeChannels(int arg0)
 {
     if (arg0 != 0) {
         D_800F5518 &= ~arg0;
@@ -6462,26 +6461,26 @@ void func_800D1DFC(int arg0)
 
 void func_800D1E20(int arg0) { D_800F55E8 = arg0; }
 
-u_char func_800D1E2C(D_800F54B8_t* arg0)
+u_char getShakeFrequency(ShakeChannel* channel)
 {
     int var_v0;
 
-    if (arg0->unk1_5) {
-        var_v0 = vs_battle_sampleCurve(arg0->unk2, arg0->unk0);
+    if (channel->frequencyIsCurve) {
+        var_v0 = vs_battle_sampleCurve(channel->frequency, channel->time);
     } else {
-        var_v0 = arg0->unk2;
+        var_v0 = channel->frequency;
     }
     return var_v0;
 }
 
-u_char func_800D1E78(D_800F54B8_t* arg0)
+u_char rollShakeJitter(ShakeChannel* channel)
 {
     int var_s0;
 
-    if (arg0->unk1_6) {
-        var_s0 = vs_battle_sampleCurve(arg0->unk3, arg0->unk0);
+    if (channel->jitterIsCurve) {
+        var_s0 = vs_battle_sampleCurve(channel->jitter, channel->time);
     } else {
-        var_s0 = arg0->unk3;
+        var_s0 = channel->jitter;
     }
 
     if (var_s0 == 0) {
@@ -6491,39 +6490,40 @@ u_char func_800D1E78(D_800F54B8_t* arg0)
     return (rand() % var_s0);
 }
 
-void func_800D1EF0(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6)
+void startCameraShake(int channels, int pattern, int amplitude, int frequencyIsCurve,
+    int frequency, int jitterIsCurve, int jitter)
 {
     int i;
 
     for (i = 0; i < 4; ++i) {
-        if ((arg0 >> i) & 1) {
-            D_800F54B8_t* p = &D_800F54B8[i];
-            p->unk1_0 = arg1;
-            p->unk4 = arg2;
-            p->unk1_5 = arg3;
-            p->unk2 = arg4;
-            p->unk1_6 = arg5;
-            p->unk3 = arg6;
-            p->unk0 = 0;
-            p->unk5 = func_800D1E78(p);
-            func_800D1DE4(1 << i);
+        if ((channels >> i) & 1) {
+            ShakeChannel* channel = &D_800F54B8[i];
+            channel->pattern = pattern;
+            channel->amplitude = amplitude;
+            channel->frequencyIsCurve = frequencyIsCurve;
+            channel->frequency = frequency;
+            channel->jitterIsCurve = jitterIsCurve;
+            channel->jitter = jitter;
+            channel->time = 0;
+            channel->phase = rollShakeJitter(channel);
+            enableShakeChannels(1 << i);
         }
     }
 }
 
-void func_800D1FEC(int arg0)
+void stopCameraShake(int channels)
 {
     int i;
 
     for (i = 0; i < 4; ++i) {
-        if ((arg0 >> i) & 1) {
-            D_800F54B8[i].unk0 = 0xFF;
-            func_800D1DFC(1 << i);
+        if ((channels >> i) & 1) {
+            D_800F54B8[i].time = 0xFF;
+            disableShakeChannels(1 << i);
         }
     }
 }
 
-void func_800D206C(void)
+void updateCameraShake(void)
 {
     int i;
 
@@ -6534,10 +6534,10 @@ void func_800D206C(void)
             continue;
         }
 
-        v = func_800D11F4(D_800F54B8[i].unk1_0, D_800F54B8[i].unk0);
+        v = samplePattern(D_800F54B8[i].pattern, D_800F54B8[i].time);
 
         if (v >= 0) {
-            v = ((rsin(D_800F54B8[i].unk5 * 32) * v) * D_800F54B8[i].unk4) >> 8;
+            v = ((rsin(D_800F54B8[i].phase * 32) * v) * D_800F54B8[i].amplitude) >> 8;
 
             switch (i) {
             case 0:
@@ -6557,11 +6557,11 @@ void func_800D206C(void)
                 break;
             }
 
-            D_800F54B8[i].unk5 +=
-                func_800D1E2C(&D_800F54B8[i]) + func_800D1E78(&D_800F54B8[i]);
-            ++D_800F54B8[i].unk0;
+            D_800F54B8[i].phase +=
+                getShakeFrequency(&D_800F54B8[i]) + rollShakeJitter(&D_800F54B8[i]);
+            ++D_800F54B8[i].time;
         } else {
-            func_800D1FEC(1 << i);
+            stopCameraShake(1 << i);
         }
     }
 }
@@ -6650,7 +6650,7 @@ void func_800D2560(void)
         }
     }
     if (D_800F5518 != 0) {
-        func_800D206C();
+        updateCameraShake();
     } else {
         D_800F54D8.unk2C = 0;
         D_800F54D8.unk28 = 0;
@@ -6703,7 +6703,7 @@ void func_800D278C(void)
     --D_800F5600;
 }
 
-func_800D2904_t* func_800D27F0(D_800F53B8_t* arg0)
+func_800D2904_t* func_800D27F0(EffectInstance* arg0)
 {
     func_800D2904_t* node = D_800F55F4;
 
@@ -6732,7 +6732,7 @@ func_800D2904_t* func_800D27F0(D_800F53B8_t* arg0)
     return node;
 }
 
-void func_800D2888(func_800D2904_t* arg0, D_800F53B8_t* arg1)
+void func_800D2888(func_800D2904_t* arg0, EffectInstance* arg1)
 {
     if (arg0->next != NULL) {
         arg0->next->previous = arg0->previous;
@@ -6750,7 +6750,7 @@ void func_800D2888(func_800D2904_t* arg0, D_800F53B8_t* arg1)
     --arg1->unk8;
 }
 
-void func_800D2904(D_800F53B8_t* arg0)
+void func_800D2904(EffectInstance* arg0)
 {
     func_800D2904_t* temp_a1;
     func_800D2904_t* var_a0;
@@ -6921,12 +6921,12 @@ static inline void sampleRadialPoint(func_800FA098_arg1* scratch, int randomY)
 
 #undef RAND_UNIFORM_32
 
-void func_800D2ADC(
-    D_800F53B8_t* arg0, int arg1, int arg2, int arg3, func_800D2904_t* arg4)
+void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int depthMode,
+    func_800D2904_t* parent)
 {
     UNUSED int _[4];
     func_800FA098_arg1* scratch = VS_SCRATCH_AT(func_800FA098_arg1*, 0x1D0);
-    func_800FA098_arg0* effect = &D_800F569C->block5Data->unk4[arg1];
+    func_800FA098_arg0* effect = &D_800F569C->block5Data->unk4[particleIndex];
     func_800D2904_t* firstNode;
     func_800D2904_t* node;
     MATRIX* world;
@@ -6945,31 +6945,31 @@ void func_800D2ADC(
     scratch->unk168 = effect->unkC8;
     scratch->unk16C = effect->unkC9;
 
-    if (arg2 != 0) {
-        scratch->unk180 = arg2;
+    if (scale != 0) {
+        scratch->unk180 = scale;
     } else if (effect->transparencyCurve != 0) {
         scratch->unk180 = effect->transparencyCurve;
-    } else if (arg4 != NULL) {
-        scratch->unk180 = arg4->unk60;
+    } else if (parent != NULL) {
+        scratch->unk180 = parent->scale;
     } else {
         scratch->unk180 = 4;
     }
 
-    if ((arg4 != NULL) && (arg3 == 0)) {
-        int mode = arg4->unk60_8;
+    if ((parent != NULL) && (depthMode == 0)) {
+        int mode = parent->depthMode;
 
-        arg3 = mode;
+        depthMode = mode;
     }
 
     curve = effect->unk16;
-    frame = arg0->unk14_16;
+    frame = instance->unk14_16;
 
     if (frame % func_800CFE1C(effect->unkC0, D_800F5330[curve]) != 0) {
         return;
     }
 
     gte_zrtr();
-    world = &arg0->unk1C[scratch->unk168].world;
+    world = &instance->unk1C[scratch->unk168].world;
     curve = effect->unk15;
     count = func_800CFE1C(effect->unkBC, D_800F5330[curve]);
 
@@ -6978,10 +6978,10 @@ void func_800D2ADC(
     }
 
     for (i = 0; i < count; ++i) {
-        node = func_800D27F0(arg0);
+        node = func_800D27F0(instance);
         node->unk6A[0] = scratch->unk168;
         node->unk6A[1] = scratch->unk16C;
-        func_800D6CF0(&node->unk3C, effect->unk1, effect->unk0);
+        initTextureScript(&node->unk3C, effect->unk1, effect->unk0);
     }
 
     curve = effect->unk8;
@@ -7001,9 +7001,9 @@ void func_800D2ADC(
         break;
 
     case 4:
-        if (arg4 != NULL) {
-            applyVector(&scratch->unk98, arg4->motion.position.vx >> 12,
-                arg4->motion.position.vy >> 12, arg4->motion.position.vz >> 12, +=);
+        if (parent != NULL) {
+            applyVector(&scratch->unk98, parent->motion.position.vx >> 12,
+                parent->motion.position.vy >> 12, parent->motion.position.vz >> 12, +=);
         }
         break;
     }
@@ -7224,17 +7224,17 @@ void func_800D2ADC(
     case 0x4000:
     case 0x6000:
         if ((scratch->flags & 0xE000) == 0x4000) {
-            if (arg0->unkD1C.unkC.type == 4) {
-                func_800A1AF8(arg0->unkD1C.unkC.value.actor.actor,
-                    arg0->unkD1C.unkC.value.actor.part, &scratch->unk2C, 0);
+            if (instance->unkD1C.unkC.type == 4) {
+                func_800A1AF8(instance->unkD1C.unkC.value.actor.actor,
+                    instance->unkD1C.unkC.value.actor.part, &scratch->unk2C, 0);
             } else {
-                scratch->unk2C = arg0->unkD1C.unkC.value.position;
+                scratch->unk2C = instance->unkD1C.unkC.value.position;
             }
-        } else if (arg0->unkD1C.unk24.type == 4) {
-            func_800A1AF8(arg0->unkD1C.unk24.value.actor.actor,
-                arg0->unkD1C.unk24.value.actor.part, &scratch->unk2C, 0);
+        } else if (instance->unkD1C.unk24.type == 4) {
+            func_800A1AF8(instance->unkD1C.unk24.value.actor.actor,
+                instance->unkD1C.unk24.value.actor.part, &scratch->unk2C, 0);
         } else {
-            scratch->unk2C = arg0->unkD1C.unk24.value.position;
+            scratch->unk2C = instance->unkD1C.unk24.value.position;
         }
 
         vs_battle_svecToVec(&scratch->unk2C, &scratch->unk34);
@@ -7384,13 +7384,13 @@ void func_800D2ADC(
     case 0xC0:
         for (i = 0; i < count; ++i) {
             node->unk62[0] =
-                arg0->unk1C[scratch->unk16C].world.t[0] + scratch->unk13C.vx
+                instance->unk1C[scratch->unk16C].world.t[0] + scratch->unk13C.vx
                 + vs_battle_randUniformInt(scratch->unk144.vx, -scratch->unk144.vy);
             node->unk62[1] =
-                arg0->unk1C[scratch->unk16C].world.t[1] + scratch->unk13C.vy
+                instance->unk1C[scratch->unk16C].world.t[1] + scratch->unk13C.vy
                 + vs_battle_randUniformInt(scratch->unk144.vy, -scratch->unk144.vy);
             node->unk62[2] =
-                arg0->unk1C[scratch->unk16C].world.t[2] + scratch->unk13C.vz
+                instance->unk1C[scratch->unk16C].world.t[2] + scratch->unk13C.vz
                 + vs_battle_randUniformInt(scratch->unk144.vz, -scratch->unk144.vz);
             node = node->next;
         }
@@ -7418,13 +7418,13 @@ void func_800D2ADC(
         node->unk70 = vs_battle_randUniformInt(scratch->unk14C[0], scratch->unk14C[1]);
         *(int*)node->unk74 = *(int*)scratch->unk154;
         memcpy(&node->endEvent, &effect->unk2, sizeof(u_short));
-        node->unk60 = scratch->unk180;
-        node->unk60_8 = arg3;
+        node->scale = scratch->unk180;
+        node->depthMode = depthMode;
         node = node->next;
     }
 }
 
-void func_800D46DC(int arg0, D_800F53B8_t* arg1)
+void func_800D46DC(int arg0, EffectInstance* arg1)
 {
     if (arg0) {
         arg1->unkA = func_800D5198(arg1);
@@ -7433,19 +7433,19 @@ void func_800D46DC(int arg0, D_800F53B8_t* arg1)
     }
 }
 
-int func_800D4720(D_800F53B8_t* arg0)
+int func_800D4720(EffectInstance* arg0)
 {
     arg0->unkA = func_800D5198(arg0);
     return 0;
 }
 
-int func_800D474C(D_800F53B8_t* arg0)
+int func_800D474C(EffectInstance* arg0)
 {
     arg0->unkA = func_800D5198(arg0);
     return 1;
 }
 
-int func_800D4778(D_800F53B8_t* arg0)
+int func_800D4778(EffectInstance* arg0)
 {
     D_800F53B8_t2 sp10;
 
@@ -7456,15 +7456,15 @@ int func_800D4778(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D47C0(UNUSED D_800F53B8_t* arg0) { return 2; }
+int func_800D47C0(UNUSED EffectInstance* arg0) { return 2; }
 
-int func_800D47C8(D_800F53B8_t* arg0)
+int func_800D47C8(EffectInstance* arg0)
 {
     D_800F5610 = func_800D5170(arg0);
     return 1;
 }
 
-int func_800D47F4(D_800F53B8_t* arg0)
+int func_800D47F4(EffectInstance* arg0)
 {
     int temp_s0;
     int temp_s2;
@@ -7481,26 +7481,26 @@ int func_800D47F4(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D487C(D_800F53B8_t* arg0)
+int func_800D487C(EffectInstance* arg0)
 {
     func_800D46DC(arg0->unkD1C.unk34 == 0, arg0);
     return 1;
 }
 
-int func_800D48A4(D_800F53B8_t* arg0)
+int func_800D48A4(EffectInstance* arg0)
 {
     func_800D55A4(arg0, func_800D5170(arg0) & 0xFF, 0);
     arg0->unkA = 0xB7;
     return 1;
 }
 
-int func_800D48E4(D_800F53B8_t* arg0)
+int func_800D48E4(EffectInstance* arg0)
 {
     func_800D46DC(D_800F522C == 0, arg0);
     return 1;
 }
 
-int func_800D4910(D_800F53B8_t* arg0)
+int func_800D4910(EffectInstance* arg0)
 {
     func_800D4910_t* var_s0 = arg0->unkD1C.unk34;
 
@@ -7514,13 +7514,13 @@ int func_800D4910(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D4984(D_800F53B8_t* arg0)
+int func_800D4984(EffectInstance* arg0)
 {
     func_800D0D08(arg0);
     return 1;
 }
 
-int func_800D49A4(D_800F53B8_t* arg0)
+int func_800D49A4(EffectInstance* arg0)
 {
     int i;
 
@@ -7537,13 +7537,13 @@ int func_800D49A4(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D4A94(D_800F53B8_t* arg0)
+int func_800D4A94(EffectInstance* arg0)
 {
     func_800CFEF0(arg0);
     return 1;
 }
 
-int func_800D4AB4(D_800F53B8_t* arg0)
+int func_800D4AB4(EffectInstance* arg0)
 {
     if (D_800F522C < 4) {
         arg0->unk10[3] = D_800EC32C[D_800F522C];
@@ -7551,31 +7551,31 @@ int func_800D4AB4(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D4AEC(D_800F53B8_t* arg0)
+int func_800D4AEC(EffectInstance* arg0)
 {
     arg0->unk10[func_800D5170(arg0)] = func_800D5198(arg0);
     return 1;
 }
 
-int func_800D4B34(D_800F53B8_t* arg0)
+int func_800D4B34(EffectInstance* arg0)
 {
     func_800D46DC(arg0->unk10[func_800D5170(arg0)] == (func_800D5198(arg0)), arg0);
     return 1;
 }
 
-int func_800D4B90(D_800F53B8_t* arg0)
+int func_800D4B90(EffectInstance* arg0)
 {
     func_800D46DC(arg0->unk8 == func_800D5170(arg0), arg0);
     return 1;
 }
 
-int func_800D4BD0(D_800F53B8_t* arg0)
+int func_800D4BD0(EffectInstance* arg0)
 {
-    func_800D2ADC(arg0, arg0->unk10[func_800D5170(arg0)], 0, 0, NULL);
+    spawnParticles(arg0, arg0->unk10[func_800D5170(arg0)], 0, 0, NULL);
     return 1;
 }
 
-int func_800D4C18(D_800F53B8_t* arg0)
+int func_800D4C18(EffectInstance* arg0)
 {
     func_800D2904_t* next = arg0->unk18;
     func_800D2904_t* node;
@@ -7588,20 +7588,20 @@ int func_800D4C18(D_800F53B8_t* arg0)
         ++node->unk77;
 
         if (node->tickEvent != 0) {
-            func_800D2ADC(arg0, node->tickEvent - 1, 0, 0, node);
+            spawnParticles(arg0, node->tickEvent - 1, 0, 0, node);
         }
 
         if (node->lifetime == -1) {
-            if (node->unk3C.unk6 == 0) {
+            if (node->unk3C.duration == 0) {
                 if (node->endEvent != 0) {
-                    func_800D2ADC(arg0, node->endEvent - 1, 0, 0, node);
+                    spawnParticles(arg0, node->endEvent - 1, 0, 0, node);
                 }
 
                 func_800D2888(node, arg0);
             }
         } else if (--node->lifetime == 0) {
             if (node->endEvent != 0) {
-                func_800D2ADC(arg0, node->endEvent - 1, 0, 0, node);
+                spawnParticles(arg0, node->endEvent - 1, 0, 0, node);
             }
 
             func_800D2888(node, arg0);
@@ -7611,13 +7611,13 @@ int func_800D4C18(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D4D44(UNUSED D_800F53B8_t* arg0)
+int func_800D4D44(UNUSED EffectInstance* arg0)
 {
     func_800D78F0();
     return 1;
 }
 
-int func_800D4D64(D_800F53B8_t* arg0)
+int func_800D4D64(EffectInstance* arg0)
 {
     if (arg0->unkD1C.unk0.type == 4) {
         func_8006CDB8(arg0->unkD1C.unk0.value.actor.actor);
@@ -7625,15 +7625,15 @@ int func_800D4D64(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D4D98(UNUSED D_800F53B8_t* arg0)
+int func_800D4D98(UNUSED EffectInstance* arg0)
 {
     D_800F522C = 0;
     return 1;
 }
 
-int func_800D4DA8(UNUSED D_800F53B8_t* arg0) { return 1; }
+int func_800D4DA8(UNUSED EffectInstance* arg0) { return 1; }
 
-int func_800D4DB0(D_800F53B8_t* arg0)
+int func_800D4DB0(EffectInstance* arg0)
 {
     u_char index = arg0->unk10[func_800D5170(arg0)];
 
@@ -7648,19 +7648,19 @@ int func_800D4DB0(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D4E5C(D_800F53B8_t* arg0)
+int func_800D4E5C(EffectInstance* arg0)
 {
     func_800D6AEC(arg0, func_800D5198(arg0));
     return 1;
 }
 
-int func_800D4E90(D_800F53B8_t* arg0)
+int func_800D4E90(EffectInstance* arg0)
 {
     func_800D46DC(arg0->unkD1C.unk30->unk4 == 0, arg0);
     return 1;
 }
 
-int func_800D4EC0(D_800F53B8_t* arg0)
+int func_800D4EC0(EffectInstance* arg0)
 {
     if (arg0->unkD1C.unk30 != NULL) {
         vs_main_freeHeapR(arg0->unkD1C.unk30);
@@ -7669,7 +7669,7 @@ int func_800D4EC0(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D4F00(D_800F53B8_t* arg0)
+int func_800D4F00(EffectInstance* arg0)
 {
     u_char first = func_800D5170(arg0);
     u_char second = func_800D5170(arg0);
@@ -7682,7 +7682,7 @@ int func_800D4F00(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D4FB4(D_800F53B8_t* arg0)
+int func_800D4FB4(EffectInstance* arg0)
 {
     int i;
 
@@ -7696,7 +7696,7 @@ int func_800D4FB4(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D5048(D_800F53B8_t* arg0)
+int func_800D5048(EffectInstance* arg0)
 {
     if (arg0->previous != 0) {
         --arg0->previous->unk14_11;
@@ -7704,8 +7704,8 @@ int func_800D5048(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D5088(D_800F53B8_t* arg0);
-int func_800D5088(D_800F53B8_t* arg0)
+int func_800D5088(EffectInstance* arg0);
+int func_800D5088(EffectInstance* arg0)
 {
     int i;
 
@@ -7719,18 +7719,18 @@ int func_800D5088(D_800F53B8_t* arg0)
     return 1;
 }
 
-int func_800D5150(UNUSED D_800F53B8_t* arg0) { return func_800CE644(0x1E); }
+int func_800D5150(UNUSED EffectInstance* arg0) { return func_800CE644(0x1E); }
 
-u_char func_800D5170(D_800F53B8_t* arg0) { return arg0->unkC[arg0->unkA++]; }
+u_char func_800D5170(EffectInstance* arg0) { return arg0->unkC[arg0->unkA++]; }
 
-u_short func_800D5198(D_800F53B8_t* arg0)
+u_short func_800D5198(EffectInstance* arg0)
 {
     u_char lo = func_800D5170(arg0);
     u_char hi = func_800D5170(arg0);
     return lo | (hi << 8);
 }
 
-int func_800D51D8(D_800F53B8_t* arg0)
+int func_800D51D8(EffectInstance* arg0)
 {
     int miscIndex;
 
@@ -7804,7 +7804,7 @@ void* func_800D5564(PFileBlock3* arg0, int arg1, int arg2)
     return (char*)arg0 + entry->unk4[arg2].unk2;
 }
 
-void func_800D55A4(D_800F53B8_t* arg0, int arg1, int arg2)
+void func_800D55A4(EffectInstance* arg0, int arg1, int arg2)
 {
     func_800D55A4_t* entry = getPFileBlock3section(D_800F569C->block3Data, arg1);
     D_800F53B8_t4* p;
@@ -7841,15 +7841,15 @@ void func_800D55A4(D_800F53B8_t* arg0, int arg1, int arg2)
 
 void func_800D5700(func_800D5780_t* arg0)
 {
-    func_800D57FC_t* base = (func_800D57FC_t*)arg0->unk0;
-    arg0->unkC = base[arg0->unk6].unk0_20;
-    arg0->unkA = base[arg0->unk6].unk0_8;
+    PFileParticleEvent* base = (PFileParticleEvent*)arg0->unk0;
+    arg0->unkC = base[arg0->unk6].particleIndex;
+    arg0->unkA = base[arg0->unk6].duration;
 }
 
-void func_800D5738(func_800D5780_t* arg0)
+void initCameraShakeTrack(func_800D5780_t* arg0)
 {
-    arg0->unkA =
-        func_800D12D8((((func_800D57FC_t2*)&arg0->unk0[arg0->unk6 * 2 + 1])->unk0_4));
+    arg0->unkA = getPatternDuration(
+        (((PFileCameraShakeParams*)&arg0->unk0[arg0->unk6 * 2 + 1])->pattern));
 }
 
 int func_800D5780(func_800D5780_t* arg0)
@@ -7863,25 +7863,25 @@ int func_800D5780(func_800D5780_t* arg0)
         func_800D5700(arg0);
         break;
     case 0xD:
-        func_800D5738(arg0);
+        initCameraShakeTrack(arg0);
         break;
     }
     return 1;
 }
 
-int func_800D57FC(D_800F53B8_t* arg0, func_800D5780_t* arg1)
+int updateParticleTrack(EffectInstance* arg0, func_800D5780_t* arg1)
 {
-    func_800D57FC_t* e = (func_800D57FC_t*)arg1->unk0;
+    PFileParticleEvent* e = (PFileParticleEvent*)arg1->unk0;
     int ret = 1;
-    int key = e[arg1->unk6].unk0_0;
+    int key = e[arg1->unk6].frame;
     int cur = arg0->unkD1C.unk30->unk2;
 
     if (cur < key) {
         return ret;
     }
     func_800D1104(arg1->unk8);
-    func_800D2ADC(
-        arg0, e[arg1->unk6].unk0_20, e[arg1->unk6].unk0_26, e[arg1->unk6].unk0_16, NULL);
+    spawnParticles(arg0, e[arg1->unk6].particleIndex, e[arg1->unk6].scale,
+        e[arg1->unk6].depthMode, NULL);
     ++arg1->unk8;
     if (!(arg0->unkD1C.unk30->unk1 & 1)) {
         --arg1->unkA;
@@ -7893,93 +7893,93 @@ int func_800D57FC(D_800F53B8_t* arg0, func_800D5780_t* arg1)
     return ret;
 }
 
-int func_800D5904(D_800F53B8_t* arg0, func_800D5780_t* arg1)
+int updateSfxTrack(EffectInstance* instance, func_800D5780_t* track)
 {
     SVECTOR position;
-    u_long* commands = arg1->unk0;
-    u_long command = commands[arg1->unk6];
+    u_long* events = track->unk0;
+    u_long event = events[track->unk6];
 
-    if ((command & 0x1FF) != arg0->unkD1C.unk30->unk2) {
+    if ((event & 0x1FF) != instance->unkD1C.unk30->unk2) {
         return 1;
     }
 
-    if (((command >> 18) & 3) == 2) {
+    if (((event >> 18) & 3) == 2) {
         if (D_800F569C->unkCC != 0) {
             vs_main_startCutsceneStreamDefault(D_800F569C->unkCC);
         }
     } else {
-        int bank = ((command >> 18) & 3) == 0 ? 0x7E : 0xF00000;
+        int group = ((event >> 18) & 3) == 0 ? 0x7E : 0xF00000;
 
-        if (((command >> 20) & 3) == 0) {
-            vs_main_playSfxDefault(bank, (command >> 9) & 0x1FF);
+        if (((event >> 20) & 3) == 0) {
+            vs_main_playSfxDefault(group, (event >> 9) & 0x1FF);
         } else {
             setVector(&position,
-                arg0->unk1C[(commands[arg1->unk6] >> 22) & 63].world.t[0],
-                arg0->unk1C[(commands[arg1->unk6] >> 22) & 63].world.t[1],
-                arg0->unk1C[(commands[arg1->unk6] >> 22) & 63].world.t[2]);
-            vs_main_panSfx(bank, (commands[arg1->unk6] >> 9) & 0x1FF, &position);
+                instance->unk1C[(events[track->unk6] >> 22) & 63].world.t[0],
+                instance->unk1C[(events[track->unk6] >> 22) & 63].world.t[1],
+                instance->unk1C[(events[track->unk6] >> 22) & 63].world.t[2]);
+            vs_main_panSfx(group, (events[track->unk6] >> 9) & 0x1FF, &position);
         }
     }
 
-    return func_800D5780(arg1);
+    return func_800D5780(track);
 }
 
-int func_800D5A98(D_800F53B8_t* arg0, func_800D5A98_t2* arg1, int arg2)
+int updateImpactTrack(EffectInstance* instance, ImpactTrackState* track, int entryOffset)
 {
     D_800F53B8_t2 spawn;
-    func_800D5A98_t* event = arg1->event;
-    D_800F53B8_t* child;
+    PFileImpactEvent* event = track->event;
+    EffectInstance* child;
     int result = 1;
 
-    if (event->frame > arg0->unkD1C.unk30->unk2) {
+    if (event->frame > instance->unkD1C.unk30->unk2) {
         return result;
     }
 
-    if (arg1->index < D_800F569C->unkD0->count) {
-        while (arg1->delay == 0) {
+    if (track->index < D_800F569C->unkD0->count) {
+        while (track->delay == 0) {
             spawn.unk14 = D_800F569C->block8Data;
-            spawn.unk18 = arg2;
+            spawn.unk18 = entryOffset;
             spawn.unk10 = 0;
             spawn.unk0 = &D_800F569C->unkD0->source;
             spawn.unk4 = &D_800F569C->unkD0->source;
-            spawn.unk8 = &D_800F569C->unkD0->targets[arg1->index];
-            spawn.unkC = &D_800F569C->unkD0->targets[arg1->index];
-            spawn.unk1C = arg0;
-            spawn.unk20 = arg0->unk14_0;
+            spawn.unk8 = &D_800F569C->unkD0->targets[track->index];
+            spawn.unkC = &D_800F569C->unkD0->targets[track->index];
+            spawn.unk1C = instance;
+            spawn.unk20 = instance->unk14_0;
             child = func_800CE83C(&spawn);
-            ++arg0->unk14_11;
+            ++instance->unk14_11;
 
             if (spawn.unk8->type == 4) {
-                child->unk10[1] = event->actors[spawn.unk8->value.actor.unk1];
+                child->unk10[1] = event->scripts[spawn.unk8->value.actor.unk1];
             } else {
-                child->unk10[1] = event->actors[0];
+                child->unk10[1] = event->scripts[0];
             }
 
-            if (++arg1->index == D_800F569C->unkD0->count) {
+            if (++track->index == D_800F569C->unkD0->count) {
                 break;
             }
 
-            arg1->delay += event->delay;
+            track->delay += event->delay;
         }
 
-        if (arg1->delay != 0) {
-            --arg1->delay;
+        if (track->delay != 0) {
+            --track->delay;
         }
-    } else if (arg1->index == D_800F569C->unkD0->count) {
-        if ((*(u_int*)((char*)arg0 + 0x14) & 0xF800) == 0) {
+    } else if (track->index == D_800F569C->unkD0->count) {
+        if ((*(u_int*)((char*)instance + 0x14) & 0xF800) == 0) {
             spawn.unk14 = D_800F569C->block8Data;
-            spawn.unk18 = arg2;
+            spawn.unk18 = entryOffset;
             spawn.unk10 = 0;
             spawn.unk0 = &D_800F569C->unkD0->source;
             spawn.unk4 = &D_800F569C->unkD0->source;
             spawn.unk8 = &D_800F569C->unkD0->targets[0];
             spawn.unkC = &D_800F569C->unkD0->targets[0];
-            spawn.unk1C = arg0;
-            spawn.unk20 = arg0->unk14_0;
+            spawn.unk1C = instance;
+            spawn.unk20 = instance->unk14_0;
             child = func_800CE83C(&spawn);
-            ++arg0->unk14_11;
-            child->unk10[1] = event->final;
-            ++arg1->index;
+            ++instance->unk14_11;
+            child->unk10[1] = event->scripts[6];
+            ++track->index;
         }
     } else {
         result = 0;
@@ -7988,37 +7988,39 @@ int func_800D5A98(D_800F53B8_t* arg0, func_800D5A98_t2* arg1, int arg2)
     return result;
 }
 
-int func_800D5D74(D_800F53B8_t* arg0, func_800D5780_t* arg1)
+int updateRenderTrack(EffectInstance* instance, func_800D5780_t* track)
 {
-    func_800D5D74_t* temp_a3 = (func_800D5D74_t*)(arg1->unk6 * 8 + (u_int)arg1->unk0);
+    PFileRenderEvent* event = (PFileRenderEvent*)(track->unk6 * 8 + (u_int)track->unk0);
 
-    if (temp_a3->unk0_0 == arg0->unkD1C.unk30->unk2) {
-        func_800CF694(arg0, effectRenderers[temp_a3->effectRenderer],
-            (temp_a3->unk0_9 + temp_a3->unk0_21 * 256) | (temp_a3->unk4 << 0x10));
-        return func_800D5780(arg1);
+    if (event->frame == instance->unkD1C.unk30->unk2) {
+        func_800CF694(instance, effectRenderers[event->renderer],
+            (event->lifetime + event->definition * 256) | (event->param << 0x10));
+        return func_800D5780(track);
     }
     return 1;
 }
 
-int func_800D5E00(D_800F53B8_t* actor, func_800D5780_t* event)
+int updateVibrationTrack(EffectInstance* instance, func_800D5780_t* track)
 {
     int result = 1;
-    u_short* data = (u_short*)event->unk0;
+    u_short* events = (u_short*)track->unk0;
     int play = 0;
     int i;
 
-    if ((data[event->unk6] & 0x1FF) != actor->unkD1C.unk30->unk2) {
+    if ((events[track->unk6] & 0x1FF) != instance->unkD1C.unk30->unk2) {
         return result;
     }
 
-    switch (data[event->unk6] >> 14) {
+    switch (events[track->unk6] >> 14) {
     case 1:
-        if (actor->unkD1C.unk0.type == 4 && actor->unkD1C.unk0.value.actor.actor == 0) {
+        if (instance->unkD1C.unk0.type == 4
+            && instance->unkD1C.unk0.value.actor.actor == 0) {
             play = 1;
         }
         break;
     case 2:
-        if (actor->unkD1C.unk18.type == 4 && actor->unkD1C.unk18.value.actor.actor == 0) {
+        if (instance->unkD1C.unk18.type == 4
+            && instance->unkD1C.unk18.value.actor.actor == 0) {
             play = 1;
         }
         break;
@@ -8037,333 +8039,342 @@ int func_800D5E00(D_800F53B8_t* actor, func_800D5780_t* event)
     }
 
     if (play) {
-        u_char* sound = D_800F569C->block11Data;
-        vs_main_setVibrationBank(
-            sound + *(((data[event->unk6] >> 9) & 31) + ((PFileBlock11*)sound)->offsets),
+        u_char* patterns = D_800F569C->block11Data;
+        vs_main_setVibrationBank(patterns
+                                     + *(((events[track->unk6] >> 9) & 31)
+                                         + ((PFileBlock11*)patterns)->offsets),
             255, 1);
     }
 
-    result = func_800D5780(event);
+    result = func_800D5780(track);
     return result;
 }
 
-int func_800D5F8C(D_800F53B8_t* arg0, func_800D5780_t* arg1)
+int updateSourceActorColorTrack(EffectInstance* instance, func_800D5780_t* track)
 {
-    func_800D6310_t* temp_s0 = (func_800D6310_t*)arg1->unk0 + arg1->unk6;
+    PFileColorEvent* event = (PFileColorEvent*)track->unk0 + track->unk6;
 
-    if (temp_s0->unk0 == arg0->unkD1C.unk30->unk2) {
-        if ((arg0->unkD1C.unkC.type == 4)
-            && (vs_battle_getActorFlags(arg0->unkD1C.unkC.value.actor.actor) & 2)) {
-            transformActorColors(temp_s0->unk7, temp_s0->unk2,
-                arg0->unkD1C.unkC.value.actor.actor, temp_s0->unk4 - 0x80,
-                temp_s0->unk5 - 0x80, temp_s0->unk6 - 0x80);
+    if (event->frame == instance->unkD1C.unk30->unk2) {
+        if ((instance->unkD1C.unkC.type == 4)
+            && (vs_battle_getActorFlags(instance->unkD1C.unkC.value.actor.actor) & 2)) {
+            transformActorColors(event->mode, event->duration,
+                instance->unkD1C.unkC.value.actor.actor, event->rOffset - 0x80,
+                event->gOffset - 0x80, event->bOffset - 0x80);
         }
-        return func_800D5780(arg1);
+        return func_800D5780(track);
     }
     return 1;
 }
 
-int func_800D6048(D_800F53B8_t* arg0, func_800D5780_t* arg1, int arg2)
+int updateTargetActorColorTrack(
+    EffectInstance* instance, func_800D5780_t* track, int allTargets)
 {
     int i;
-    func_800D6310_t* entry = (func_800D6310_t*)arg1->unk0 + arg1->unk6;
+    PFileColorEvent* event = (PFileColorEvent*)track->unk0 + track->unk6;
 
-    if (entry->unk0 != arg0->unkD1C.unk30->unk2) {
+    if (event->frame != instance->unkD1C.unk30->unk2) {
         return 1;
     }
 
-    if (arg2 != 0) {
+    if (allTargets != 0) {
         ActionEffectRequest* effect = &D_800F5230;
 
         for (i = 0; i < D_800F5230.count; ++i) {
             if ((effect->targets[i].type == 4)
                 && (vs_battle_getActorFlags(effect->targets[i].value.actor.actor) & 2)) {
-                transformActorColors(entry->unk7, entry->unk2,
-                    effect->targets[i].value.actor.actor, entry->unk4 - 128,
-                    entry->unk5 - 128, entry->unk6 - 128);
+                transformActorColors(event->mode, event->duration,
+                    effect->targets[i].value.actor.actor, event->rOffset - 128,
+                    event->gOffset - 128, event->bOffset - 128);
             }
         }
-    } else if ((arg0->unkD1C.unk24.type == 4)
-               && (vs_battle_getActorFlags(arg0->unkD1C.unk24.value.actor.actor) & 2)) {
-        transformActorColors(entry->unk7, entry->unk2,
-            arg0->unkD1C.unk24.value.actor.actor, entry->unk4 - 128, entry->unk5 - 128,
-            entry->unk6 - 128);
+    } else if ((instance->unkD1C.unk24.type == 4)
+               && (vs_battle_getActorFlags(instance->unkD1C.unk24.value.actor.actor)
+                   & 2)) {
+        transformActorColors(event->mode, event->duration,
+            instance->unkD1C.unk24.value.actor.actor, event->rOffset - 128,
+            event->gOffset - 128, event->bOffset - 128);
     }
-    return func_800D5780(arg1);
+    return func_800D5780(track);
 }
 
-int func_800D61AC(D_800F53B8_t* arg0, func_800D5780_t* arg1)
+int updateOtherActorColorTrack(EffectInstance* instance, func_800D5780_t* track)
 {
     int i;
-    func_800D6310_t* temp_s2 = (func_800D6310_t*)(arg1->unk0 + (arg1->unk6 * 2));
+    PFileColorEvent* event = (PFileColorEvent*)(track->unk0 + (track->unk6 * 2));
 
-    if (temp_s2->unk0 == arg0->unkD1C.unk30->unk2) {
+    if (event->frame == instance->unkD1C.unk30->unk2) {
         for (i = 0; i < D_800F5230.otherCount; ++i) {
             if (vs_battle_getActorFlags(D_800F5230.others[i]) & 2) {
-                transformActorColors(temp_s2->unk7, temp_s2->unk2, D_800F5230.others[i],
-                    temp_s2->unk4 - 0x80, (temp_s2->unk5 - 0x80), (temp_s2->unk6 - 0x80));
+                transformActorColors(event->mode, event->duration, D_800F5230.others[i],
+                    event->rOffset - 0x80, (event->gOffset - 0x80),
+                    (event->bOffset - 0x80));
             }
         }
-        return func_800D5780(arg1);
+        return func_800D5780(track);
     }
     return 1;
 }
 
-int func_800D6298(D_800F53B8_t* arg0, func_800D5780_t* arg1)
+int updateSceneColorTrack(EffectInstance* instance, func_800D5780_t* track)
 {
-    func_800D6310_t* temp_a3 = (func_800D6310_t*)arg1->unk0 + (arg1->unk6);
+    PFileColorEvent* event = (PFileColorEvent*)track->unk0 + (track->unk6);
 
-    if (temp_a3->unk0 == arg0->unkD1C.unk30->unk2) {
-        transformSceneColors(temp_a3->unk7, temp_a3->unk2, temp_a3->unk4 - 0x80,
-            temp_a3->unk5 - 0x80, (temp_a3->unk6 - 0x80));
-        return func_800D5780(arg1);
+    if (event->frame == instance->unkD1C.unk30->unk2) {
+        transformSceneColors(event->mode, event->duration, event->rOffset - 0x80,
+            event->gOffset - 0x80, (event->bOffset - 0x80));
+        return func_800D5780(track);
     }
     return 1;
 }
 
-int func_800D6310(D_800F53B8_t* arg0, func_800D5780_t* arg1)
+int updateBackgroundColorTrack(EffectInstance* instance, func_800D5780_t* track)
 {
-    func_800D6310_t* temp_a3 = (func_800D6310_t*)(arg1->unk0 + arg1->unk6 * 2);
+    PFileColorEvent* event = (PFileColorEvent*)(track->unk0 + track->unk6 * 2);
 
-    if (temp_a3->unk0 == arg0->unkD1C.unk30->unk2) {
-        transformBackgroundColors(temp_a3->unk7, temp_a3->unk2, temp_a3->unk4 - 0x80,
-            temp_a3->unk5 - 0x80, temp_a3->unk6 - 0x80);
-        return func_800D5780(arg1);
+    if (event->frame == instance->unkD1C.unk30->unk2) {
+        transformBackgroundColors(event->mode, event->duration, event->rOffset - 0x80,
+            event->gOffset - 0x80, event->bOffset - 0x80);
+        return func_800D5780(track);
     }
     return 1;
 }
 
-void func_800D6388(D_800F53B8_t* arg0)
+void effectCommandApplyTargetEffect(EffectInstance* instance)
 {
-    if (arg0->unkD1C.unk18.type == 4) {
-        func_8006CB04(arg0->unkD1C.unk18.value.actor.actor, NULL);
+    if (instance->unkD1C.unk18.type == 4) {
+        func_8006CB04(instance->unkD1C.unk18.value.actor.actor, NULL);
     } else {
-        func_8006CB04(
-            arg0->unkD1C.unk18.value.position.pad, &arg0->unkD1C.unk18.value.position);
+        func_8006CB04(instance->unkD1C.unk18.value.position.pad,
+            &instance->unkD1C.unk18.value.position);
     }
 }
 
-void func_800D63D0(D_800F53B8_t* arg0)
+void effectCommandApplySourceEffect(EffectInstance* instance)
 {
-    if (arg0->unkD1C.unk0.type == 4) {
-        func_8006CA20(arg0->unkD1C.unk0.value.actor.actor, NULL);
+    if (instance->unkD1C.unk0.type == 4) {
+        func_8006CA20(instance->unkD1C.unk0.value.actor.actor, NULL);
     } else {
-        func_8006CA20(
-            arg0->unkD1C.unk0.value.position.pad, &arg0->unkD1C.unk0.value.position);
+        func_8006CA20(instance->unkD1C.unk0.value.position.pad,
+            &instance->unkD1C.unk0.value.position);
     }
 }
 
-void func_800D6418(D_800F53B8_t* arg0)
+void effectCommandActivateMapTile(EffectInstance* instance)
 {
-    if (arg0->unkD1C.unk18.type == 5) {
-        func_8006CDD8(&arg0->unkD1C.unk18.value.position);
+    if (instance->unkD1C.unk18.type == 5) {
+        func_8006CDD8(&instance->unkD1C.unk18.value.position);
     }
 }
 
-void func_800D6448(D_800F53B8_t* arg0, u_char arg1, u_char arg2)
+void effectCommandStartTrail(EffectInstance* instance, u_char slot, u_char style)
 {
     func_800D78B8();
     startTrailEffect(
-        arg0->unk1C[arg1].actor, arg0->unk1C[arg1].bone, arg2 % 10, arg2 / 10);
+        instance->unk1C[slot].actor, instance->unk1C[slot].bone, style % 10, style / 10);
     func_800D78CC();
 }
 
-void func_800D64E4(void) { fadeOutTrails(0, 0); }
+void effectCommandStopTrails(void) { fadeOutTrails(0, 0); }
 
-void func_800D6508(func_800D6508_t* arg0, char arg1)
+void effectCommandSetSlotFlag(func_800D6508_t* instance, char slot)
 {
-    arg0 += arg1;
-    arg0->unk22_2 = 1;
+    instance += slot;
+    instance->unk22_2 = 1;
 }
 
-void func_800D6538(D_800F53B8_t* arg0) { arg0->unkD1C.unk30->unk1 |= 1; }
-
-void func_800D6554(void) { func_8006CE50(); }
-
-void func_800D6574(D_800F53B8_t* arg0)
+void effectCommandPauseScript(EffectInstance* instance)
 {
-    if (arg0->unkD1C.unk0.type == 4) {
-        func_8006CDB8(arg0->unkD1C.unk0.value.actor.actor);
+    instance->unkD1C.unk30->unk1 |= 1;
+}
+
+void effectCommandFreezeCloudstone(void) { func_8006CE50(); }
+
+void effectCommandEndSourceActorLoop(EffectInstance* instance)
+{
+    if (instance->unkD1C.unk0.type == 4) {
+        func_8006CDB8(instance->unkD1C.unk0.value.actor.actor);
     }
 }
 
-void func_800D65A8(func_800D6508_t* arg0, char arg1)
+void effectCommandReattachSlot(func_800D6508_t* instance, char slot)
 {
-    arg0 += arg1;
-    arg0->unk22_0 = 0;
+    instance += slot;
+    instance->unk22_0 = 0;
 }
 
-void func_800D65D8(D_800F53B8_t* arg0, u_char arg1)
+void effectCommandSetWeaponGlow(EffectInstance* instance, u_char brightness)
 {
 
-    if (arg0->unkD1C.unkC.type == 4) {
-        if (arg1 != 0) {
-            func_8009F898(arg0->unkD1C.unkC.value.actor.actor, 1, arg1);
+    if (instance->unkD1C.unkC.type == 4) {
+        if (brightness != 0) {
+            func_8009F898(instance->unkD1C.unkC.value.actor.actor, 1, brightness);
 
         } else {
-            func_8009F898(arg0->unkD1C.unkC.value.actor.actor, 0, 0);
+            func_8009F898(instance->unkD1C.unkC.value.actor.actor, 0, 0);
         }
     }
 }
 
-void func_800D6628(D_800F53B8_t* arg0, u_char arg1)
+void effectCommandPlayActorAnimation(EffectInstance* instance, u_char animation)
 {
     int var;
 
-    if (arg0->unkD1C.unkC.type == 4) {
-        if (arg1 < 4) {
-            func_800AE68C(arg0->unkD1C.unkC.value.actor.actor, arg1);
+    if (instance->unkD1C.unkC.type == 4) {
+        if (animation < 4) {
+            func_800AE68C(instance->unkD1C.unkC.value.actor.actor, animation);
         } else {
             do {
                 var = rand() % 3;
             } while (var == D_800EC4B8);
-            func_800AE68C(arg0->unkD1C.unkC.value.actor.actor, D_800EC4B8 = var);
+            func_800AE68C(instance->unkD1C.unkC.value.actor.actor, D_800EC4B8 = var);
         }
     }
 }
 
-void func_800D66CC(D_800F53B8_t* arg0)
+void effectCommandUnlockMapLock(EffectInstance* instance)
 {
-    if (arg0->unkD1C.unk18.type == 5) {
-        func_8006CE70(&arg0->unkD1C.unk18.value.position);
+    if (instance->unkD1C.unk18.type == 5) {
+        func_8006CE70(&instance->unkD1C.unk18.value.position);
     }
 }
 
-void func_800D66FC(D_800F53B8_t* arg0, u_char arg1, u_char arg2)
+void effectCommandCameraLookAtSlot(EffectInstance* instance, u_char slot, u_char duration)
 {
     func_800D1B18(D_800F5520);
     func_800D1B18(&D_800F5520[1]);
-    D_800F5520[1].lookAt.vx = arg0->unk1C[arg1].world.t[0] * ONE;
-    D_800F5520[1].lookAt.vy = arg0->unk1C[arg1].world.t[1] * ONE;
-    D_800F5520[1].lookAt.vz = arg0->unk1C[arg1].world.t[2] * ONE;
+    D_800F5520[1].lookAt.vx = instance->unk1C[slot].world.t[0] * ONE;
+    D_800F5520[1].lookAt.vy = instance->unk1C[slot].world.t[1] * ONE;
+    D_800F5520[1].lookAt.vz = instance->unk1C[slot].world.t[2] * ONE;
     D_800F54D0 = 0;
-    if (arg2 == 0) {
-        arg2 = 1;
+    if (duration == 0) {
+        duration = 1;
     }
-    D_800F55A0 = arg2;
+    D_800F55A0 = duration;
     func_800D1E20(2);
 }
 
-void func_800D67C4(D_800F53B8_t* arg0, u_char arg1)
+void effectCommandCameraReset(EffectInstance* instance, u_char duration)
 {
     func_800D1B18(D_800F5520);
     D_800F5520[1] = D_800F55A8;
     D_800F54D0 = 0;
-    if (arg1 == 0) {
-        arg1 = 1;
+    if (duration == 0) {
+        duration = 1;
     }
-    D_800F55A0 = arg1;
+    D_800F55A0 = duration;
     func_800D1E20(2);
 }
 
-void func_800D6860(D_800F53B8_t* arg0)
+void effectCommandOpenBattleAbilityWindow(EffectInstance* instance)
 {
-    if (arg0->unkD1C.unk24.type == 4) {
-        func_80069C6C(arg0->unkD1C.unk24.value.actor.actor);
+    if (instance->unkD1C.unk24.type == 4) {
+        func_80069C6C(instance->unkD1C.unk24.value.actor.actor);
     }
 }
 
-int func_800D6894(D_800F53B8_t* arg0, func_800D5780_t* arg1)
+int updateActorCommandTrack(EffectInstance* instance, func_800D5780_t* track)
 {
-    func_800D6894_t* temp_a2 = (func_800D6894_t*)(arg1->unk0 - (-arg1->unk6));
+    PFileActorCommandEvent* event =
+        (PFileActorCommandEvent*)(track->unk0 - (-track->unk6));
 
-    if ((temp_a2->unk0 & 0x1FF) == arg0->unkD1C.unk30->unk2) {
-        u_char temp_a1_2 = temp_a2->unk2;
-        u_char temp_a2_2 = temp_a2->unk3;
+    if (event->frame == instance->unkD1C.unk30->unk2) {
+        u_char arg0 = event->arg0;
+        u_char arg1 = event->arg1;
 
-        switch (temp_a2->unk0 >> 9) {
+        switch (event->command) {
         case 0:
-            func_800D6388(arg0);
+            effectCommandApplyTargetEffect(instance);
             break;
 
         case 1:
-            func_800D63D0(arg0);
+            effectCommandApplySourceEffect(instance);
             break;
 
         case 2:
-            func_800D6418(arg0);
+            effectCommandActivateMapTile(instance);
             break;
 
         case 3:
-            func_800D6448(arg0, temp_a1_2, temp_a2_2);
+            effectCommandStartTrail(instance, arg0, arg1);
             break;
 
         case 4:
-            func_800D64E4();
+            effectCommandStopTrails();
             break;
 
         case 5:
-            func_800D6508((func_800D6508_t*)arg0, temp_a1_2);
+            effectCommandSetSlotFlag((func_800D6508_t*)instance, arg0);
             break;
 
         case 6:
-            func_800D6538(arg0);
+            effectCommandPauseScript(instance);
             break;
 
         case 7:
-            func_800D6554();
+            effectCommandFreezeCloudstone();
             break;
 
         case 8:
-            func_800D6574(arg0);
+            effectCommandEndSourceActorLoop(instance);
             break;
 
         case 9:
-            func_800D65A8((func_800D6508_t*)arg0, temp_a1_2);
+            effectCommandReattachSlot((func_800D6508_t*)instance, arg0);
             break;
 
         case 10:
-            func_800D65D8(arg0, temp_a1_2);
+            effectCommandSetWeaponGlow(instance, arg0);
             break;
 
         case 11:
-            func_800D6628(arg0, temp_a1_2);
+            effectCommandPlayActorAnimation(instance, arg0);
             break;
 
         case 12:
-            func_800D66CC(arg0);
+            effectCommandUnlockMapLock(instance);
             break;
 
         case 13:
-            func_800D66FC(arg0, temp_a1_2, temp_a2_2);
+            effectCommandCameraLookAtSlot(instance, arg0, arg1);
             break;
 
         case 14:
-            func_800D67C4(arg0, temp_a1_2);
+            effectCommandCameraReset(instance, arg0);
             break;
 
         case 15:
-            func_800D6860(arg0);
+            effectCommandOpenBattleAbilityWindow(instance);
             break;
         }
 
-        return func_800D5780(arg1);
+        return func_800D5780(track);
     }
 
     return 1;
 }
 
-int func_800D6A18(D_800F53B8_t* arg0, func_800D5780_t* arg1)
+int updateCameraShakeTrack(EffectInstance* instance, func_800D5780_t* track)
 {
-    func_800D6A18_t* e = (func_800D6A18_t*)arg1->unk0;
+    PFileCameraShakeEvent* events = (PFileCameraShakeEvent*)track->unk0;
     int ret = 1;
-    int key = e[arg1->unk6].unk0_0;
-    int cur = arg0->unkD1C.unk30->unk2;
+    int key = events[track->unk6].frame;
+    int cur = instance->unkD1C.unk30->unk2;
 
     if (cur < key) {
         return ret;
     }
     if (key == cur) {
-        func_800D1EF0(e->unk4_0, e->unk4_4, e->unk4_9, e->unk4_16, e->unk4_17, e->unk4_24,
-            e->unk4_25);
+        startCameraShake(events->channels, events->pattern, events->amplitude,
+            events->frequencyIsCurve, events->frequency, events->jitterIsCurve,
+            events->jitter);
     }
-    if (--arg1->unkA == 0) {
-        ret = func_800D5780(arg1);
+    if (--track->unkA == 0) {
+        ret = func_800D5780(track);
     }
     return ret;
 }
 
-void func_800D6AEC(D_800F53B8_t* arg0, int arg1)
+void func_800D6AEC(EffectInstance* arg0, int arg1)
 {
     D_800F53B8_t4* temp_a0;
     func_800D5780_t* temp_a1;
@@ -8376,40 +8387,41 @@ void func_800D6AEC(D_800F53B8_t* arg0, int arg1)
                 (func_800D5780_t*)&arg0->unkD1C.unk30[var_s1 * 2 + 1];
             switch (temp_a1->unk4.unk0_0) {
             case 1:
-                temp = func_800D57FC(arg0, temp_a1);
+                temp = updateParticleTrack(arg0, temp_a1);
                 break;
             case 2:
-                temp = func_800D5904(arg0, temp_a1);
+                temp = updateSfxTrack(arg0, temp_a1);
                 break;
             case 3:
-                temp = func_800D5A98(arg0, (func_800D5A98_t2*)temp_a1, arg1);
+                temp = updateImpactTrack(arg0, (ImpactTrackState*)temp_a1, arg1);
                 break;
             case 4:
-                temp = func_800D5D74(arg0, temp_a1);
+                temp = updateRenderTrack(arg0, temp_a1);
                 break;
             case 5:
-                temp = func_800D5E00(arg0, temp_a1);
+                temp = updateVibrationTrack(arg0, temp_a1);
                 break;
             case 6:
-                temp = func_800D5F8C(arg0, temp_a1);
+                temp = updateSourceActorColorTrack(arg0, temp_a1);
                 break;
             case 7:
-                temp = func_800D6048(arg0, temp_a1, arg0->unkD1C.unk30->unk1 & 2);
+                temp = updateTargetActorColorTrack(
+                    arg0, temp_a1, arg0->unkD1C.unk30->unk1 & 2);
                 break;
             case 8:
-                temp = func_800D61AC(arg0, temp_a1);
+                temp = updateOtherActorColorTrack(arg0, temp_a1);
                 break;
             case 9:
-                temp = func_800D6298(arg0, temp_a1);
+                temp = updateSceneColorTrack(arg0, temp_a1);
                 break;
             case 10:
-                temp = func_800D6310(arg0, temp_a1);
+                temp = updateBackgroundColorTrack(arg0, temp_a1);
                 break;
             case 12:
-                temp = func_800D6894(arg0, temp_a1);
+                temp = updateActorCommandTrack(arg0, temp_a1);
                 break;
             case 13:
-                temp = func_800D6A18(arg0, temp_a1);
+                temp = updateCameraShakeTrack(arg0, temp_a1);
                 break;
             }
             if (temp == 0) {
@@ -8475,17 +8487,57 @@ static u_char D_800EC368[][5][4] = {
     { { 6, 3, 6, 1 }, { 4, 3, 6, 2 }, { 4, 4, 4, 3 }, { 4, 3, 27, 33 }, { 6, 3, 6, 36 } }
 };
 
-static int (*D_800EC3F4[])(D_800F53B8_t*) = { func_800D4720, func_800D474C, func_800D4778,
-    func_800D47C0, func_800D47C8, func_800D47F4, func_800D487C, func_800D48A4,
-    func_800D48E4, func_800D5150, func_800D5150, func_800D4910, func_800D4984,
-    func_800D49A4, func_800D4A94, func_800D4AB4, func_800D4AEC, func_800D4B34,
-    func_800D5150, func_800D5150, func_800D5150, func_800D5150, func_800D4B90,
-    func_800D5150, func_800D5150, func_800D5150, func_800D5150, func_800D5150,
-    func_800D5150, func_800D5150, func_800D5150, func_800D5150, func_800D4BD0,
-    func_800D4C18, func_800D4D44, func_800D4D64, func_800D4D98, func_800D5150,
-    func_800D5150, func_800D5150, func_800D4DA8, func_800D4DB0, func_800D4E5C,
-    func_800D4E90, func_800D4EC0, func_800D4F00, func_800D4FB4, func_800D5048,
-    func_800D5088 };
+static int (*D_800EC3F4[])(EffectInstance*) = {
+    func_800D4720,
+    func_800D474C,
+    func_800D4778,
+    func_800D47C0,
+    func_800D47C8,
+    func_800D47F4,
+    func_800D487C,
+    func_800D48A4,
+    func_800D48E4,
+    func_800D5150,
+    func_800D5150,
+    func_800D4910,
+    func_800D4984,
+    func_800D49A4,
+    func_800D4A94,
+    func_800D4AB4,
+    func_800D4AEC,
+    func_800D4B34,
+    func_800D5150,
+    func_800D5150,
+    func_800D5150,
+    func_800D5150,
+    func_800D4B90,
+    func_800D5150,
+    func_800D5150,
+    func_800D5150,
+    func_800D5150,
+    func_800D5150,
+    func_800D5150,
+    func_800D5150,
+    func_800D5150,
+    func_800D5150,
+    func_800D4BD0,
+    func_800D4C18,
+    func_800D4D44,
+    func_800D4D64,
+    func_800D4D98,
+    func_800D5150,
+    func_800D5150,
+    func_800D5150,
+    func_800D4DA8,
+    func_800D4DB0,
+    func_800D4E5C,
+    func_800D4E90,
+    func_800D4EC0,
+    func_800D4F00,
+    func_800D4FB4,
+    func_800D5048,
+    func_800D5088,
+};
 
 static u_char D_800EC4B8 = 0;
 static UNUSED u_char _0 = 0;

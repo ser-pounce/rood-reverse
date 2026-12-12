@@ -39,7 +39,7 @@
         int heightSpeed;                                                                 \
         int age;                                                                         \
         int factors[rows];                                                               \
-        func_800D6CF_t texture;                                                          \
+        TextureScriptState texture;                                                      \
     } name;
 
 VS_SURFACE_STATE_TYPE(vs_SurfaceState, 5)
@@ -67,7 +67,7 @@ int VS_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     CVECTOR colors[VS_SURFACE_ROWS];
     u_char u[VS_SURFACE_TEXTURE_COLUMNS + 1];
     u_char v[VS_SURFACE_ROWS];
-    D_800F53B8_t* battle;
+    EffectInstance* instance;
     int alive;
     int heightStep;
     int row;
@@ -84,11 +84,11 @@ int VS_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     func_800FA098_arg1* scratch = VS_SCRATCH_AT(func_800FA098_arg1*, 0x1D0);
     func_800FA098_arg0* effect;
     MATRIX* actorMatrix;
-    vs_PFileTexture* texture;
+    vs_PFileTextureRect* texture;
 
     alive = 1;
     state = arg0->unk8;
-    battle = D_800F53BC;
+    instance = D_800F53BC;
 
     switch (arg1) {
     case 1:
@@ -136,13 +136,13 @@ int VS_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         func_800D6CCC((int*)&state->texture);
-        func_800D6CF0(&state->texture, effect->unkCA, effect->unkCB);
+        initTextureScript(&state->texture, effect->unkCA, effect->unkCB);
         break;
 
     case 2:
         effect = &D_800F569C->block5Data->unk4[state->effect];
         scratch->flags = effect->flags;
-        actorMatrix = &battle->unk1C[effect->unkC8].world;
+        actorMatrix = &instance->unk1C[effect->unkC8].world;
         vs_battle_lerpVector(effect->unk18,
             vs_battle_sampleCurve(effect->unk8, state->age), &scratch->unk98);
 
@@ -249,8 +249,8 @@ int VS_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         if (scratch->flags & 0x20000) {
-            SetRotMatrix(&battle->unk1C[effect->unkC8].view);
-            SetTransMatrix(&battle->unk1C[effect->unkC8].view);
+            SetRotMatrix(&instance->unk1C[effect->unkC8].view);
+            SetTransMatrix(&instance->unk1C[effect->unkC8].view);
         } else {
             SetRotMatrix(&vs_scratch.viewMatrix);
             SetTransMatrix(&vs_scratch.viewMatrix);
@@ -265,8 +265,8 @@ int VS_SURFACE_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
             }
         }
 
-        func_800D6D24(&state->texture);
-        texture = &D_800F569C->textures[state->texture.textureInfo->dataIndex];
+        stepTextureScript(&state->texture);
+        texture = &D_800F569C->textureRects[state->texture.textureFrame->firstRect];
 
         for (sample = 0; sample < VS_SURFACE_TEXTURE_COLUMNS + 1; ++sample) {
             u[sample] = texture->u + texture->w * sample / VS_SURFACE_TEXTURE_COLUMNS;

@@ -43,7 +43,7 @@ static void func_800FD9A4(func_800FD9A4_t* arg0, VECTOR* arg1)
 }
 
 static void func_800FDA04(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
-    D_800F53B8_t* arg2, func_800FA098_arg0* arg3)
+    EffectInstance* arg2, func_800FA098_arg0* arg3)
 {
     switch (arg1->flags & 7) {
     case 0:
@@ -80,7 +80,7 @@ static void func_800FDA04(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
 }
 
 static void func_800FDC80(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
-    D_800F53B8_t* arg2, func_800FA098_arg0* arg3)
+    EffectInstance* arg2, func_800FA098_arg0* arg3)
 {
     switch (arg1->flags & 7) {
     case 0:
@@ -121,7 +121,7 @@ static void func_800FDE78(func_800FD9A4_t* arg0, func_800FA098_arg1* scratch)
 int VS_ENTRY_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
 {
     func_800FD9A4_t* state = arg0->unk8;
-    D_800F53B8_t* battle = D_800F53BC;
+    EffectInstance* instance = D_800F53BC;
     func_800FA098_arg1* scratch = VS_SCRATCH_AT(void*, 0x1D0);
     func_800FA098_arg0* effect;
     int alive = 1;
@@ -164,10 +164,10 @@ int VS_ENTRY_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
             effect->unk30, vs_battle_sampleCurve(effect->unk17, state->age));
         switch (state->mode) {
         case 0:
-            func_800FDA04(state, scratch, battle, effect);
+            func_800FDA04(state, scratch, instance, effect);
             break;
         case 1:
-            func_800FDC80(state, scratch, battle, effect);
+            func_800FDC80(state, scratch, instance, effect);
             break;
         }
         switch (scratch->flags & 0x38) {

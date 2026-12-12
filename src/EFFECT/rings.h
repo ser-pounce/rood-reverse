@@ -30,11 +30,11 @@ int VS_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     CVECTOR colors[3];
     u_char columnUV[9];
     u_char rowUV[3];
-    func_800D2904_t child;
+    func_800D2904_t anchor;
     vs_RingState* state = arg0->unk8;
     func_800FA098_arg1* scratch = VS_SCRATCH_AT(func_800FA098_arg1*, 0x1D0);
     func_800FA098_arg0* effect;
-    D_800F53B8_t* battle = D_800F53BC;
+    EffectInstance* instance = D_800F53BC;
     int alive = 1;
     MATRIX* actorMatrix;
     int fraction;
@@ -47,7 +47,7 @@ int VS_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
     int column;
     int drawRow;
     int drawColumn;
-    vs_PFileTexture* texture;
+    vs_PFileTextureRect* texture;
 
     switch (arg1) {
     case 1:
@@ -63,13 +63,13 @@ int VS_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         state->age = 0;
         effect = &D_800F569C->block5Data->unk4[state->effect];
         func_800D6CCC((int*)&state->texture);
-        func_800D6CF0(&state->texture, effect->unk1, effect->unk0);
+        initTextureScript(&state->texture, effect->unk1, effect->unk0);
         break;
 
     case 2:
         effect = &D_800F569C->block5Data->unk4[state->effect];
         scratch->flags = effect->flags;
-        actorMatrix = &battle->unk1C[effect->unkC8].world;
+        actorMatrix = &instance->unk1C[effect->unkC8].world;
         effect = &D_800F569C->block5Data->unk4[state->effect];
         fraction = func_800CFE1C(
             effect->unk30, vs_battle_sampleCurve(effect->unk17, state->age));
@@ -184,8 +184,8 @@ int VS_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         if (scratch->flags & 0x20000) {
-            SetRotMatrix(&battle->unk1C[effect->unkC8].view);
-            SetTransMatrix(&battle->unk1C[effect->unkC8].view);
+            SetRotMatrix(&instance->unk1C[effect->unkC8].view);
+            SetTransMatrix(&instance->unk1C[effect->unkC8].view);
         } else {
             SetRotMatrix(&vs_scratch.viewMatrix);
             SetTransMatrix(&vs_scratch.viewMatrix);
@@ -200,8 +200,8 @@ int VS_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
             }
         }
 
-        func_800D6D24(&state->texture);
-        texture = &D_800F569C->textures[state->texture.textureInfo->dataIndex];
+        stepTextureScript(&state->texture);
+        texture = &D_800F569C->textureRects[state->texture.textureFrame->firstRect];
 
 #ifdef VS_RING_TRANSPOSED
         for (column = 0; column < 9; ++column) {
@@ -271,7 +271,7 @@ int VS_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
             }
         }
 
-        VS_SPAWN_CHILD(effect, scratch, battle, actorMatrix, child)
+        VS_SPAWN_ATTACHED_PARTICLES(effect, scratch, instance, actorMatrix, anchor)
 
         ++state->age;
 

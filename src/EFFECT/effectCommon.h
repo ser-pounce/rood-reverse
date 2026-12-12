@@ -29,7 +29,7 @@ typedef struct {
     int heightSpeed;
     int angle;
     int age;
-    func_800D6CF_t texture;
+    TextureScriptState texture;
 } vs_RingState;
 
 /* Defines the table of the eight standard effect colors. */
@@ -55,10 +55,11 @@ typedef struct {
         break;                                                                           \
     }
 
-/* Spawns the effect's child effect, positioned at the effect position in `scratch`. */
-#define VS_SPAWN_CHILD(effect, scratch, battle, actorMatrix, child)                      \
+/* Spawns the effect's secondary particles, positioned at the effect position in
+ * `scratch`. */
+#define VS_SPAWN_ATTACHED_PARTICLES(effect, scratch, instance, actorMatrix, anchor)      \
     if ((effect)->unk3) {                                                                \
-        (child).unk60 = 0;                                                               \
+        (anchor).scale = 0;                                                              \
         if ((effect)->flags & 0x20000) {                                                 \
             SetRotMatrix(actorMatrix);                                                   \
             SetTransMatrix(actorMatrix);                                                 \
@@ -66,13 +67,13 @@ typedef struct {
             gte_ldv0(&(scratch)->unk2C);                                                 \
             gte_rtv0tr2();                                                               \
             gte_stlvnl(&(scratch)->unk34);                                               \
-            setVector(&(child).motion.position, (scratch)->unk34.vx * ONE,               \
+            setVector(&(anchor).motion.position, (scratch)->unk34.vx * ONE,              \
                 (scratch)->unk34.vy * ONE, (scratch)->unk34.vz * ONE);                   \
         } else {                                                                         \
-            setVector(&(child).motion.position, (scratch)->unk98.vx * ONE,               \
+            setVector(&(anchor).motion.position, (scratch)->unk98.vx * ONE,              \
                 (scratch)->unk98.vy * ONE, (scratch)->unk98.vz * ONE);                   \
         }                                                                                \
-        func_800D2ADC(battle, (effect)->unk3 - 1, 0, 0, &(child));                       \
+        spawnParticles(instance, (effect)->unk3 - 1, 0, 0, &(anchor));                   \
     }
 
 #endif

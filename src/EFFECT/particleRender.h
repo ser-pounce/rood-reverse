@@ -19,7 +19,7 @@ typedef struct {
 } vs_ParticlePrim;
 
 void VS_PARTICLE_RENDER_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1* scratch,
-    D_800F53B8_t* battle, func_800FA098_arg3* state)
+    EffectInstance* instance, func_800FA098_arg3* state)
 {
     vs_ParticlePrim quad;
     DVECTOR screen[10];
@@ -30,7 +30,7 @@ void VS_PARTICLE_RENDER_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
     DVECTOR* screenStart;
     int particle;
     int segment;
-    vs_PFileTexture* texture;
+    vs_PFileTextureRect* texture;
     int width =
         func_800CFE1C(effect->unk30, vs_battle_sampleCurve(effect->unk17, state->unkC));
 
@@ -65,15 +65,15 @@ void VS_PARTICLE_RENDER_FUNCTION(func_800FA098_arg0* effect, func_800FA098_arg1*
     color.cd = primPolyGT4SemiTrans;
 
     if (scratch->flags & 0x20000) {
-        SetRotMatrix(&battle->unk1C[effect->unkC8].view);
-        SetTransMatrix(&battle->unk1C[effect->unkC8].view);
+        SetRotMatrix(&instance->unk1C[effect->unkC8].view);
+        SetTransMatrix(&instance->unk1C[effect->unkC8].view);
     } else {
         SetRotMatrix(&vs_scratch.viewMatrix);
         SetTransMatrix(&vs_scratch.viewMatrix);
     }
 
-    func_800D6D24(&state->unk10);
-    texture = &D_800F569C->textures[state->unk10.textureInfo->dataIndex];
+    stepTextureScript(&state->unk10);
+    texture = &D_800F569C->textureRects[state->unk10.textureFrame->firstRect];
 
     for (particle = 0; particle < state->unk2; ++particle) {
         int topV;

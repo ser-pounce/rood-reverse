@@ -45,7 +45,7 @@
         u_char unk3;                                                                     \
         vs_Trail##n* trails;                                                             \
         int curveSampleDistance;                                                         \
-        func_800D6CF_t unkC;                                                             \
+        TextureScriptState unkC;                                                         \
         u_char sampledTransparencyCurve[0];                                              \
     } vs_Trail##n##State;
 
@@ -70,7 +70,7 @@ VS_TRAIL_TYPES(9)
 static int VS_TRAIL_CORNER_STATE = 0;
 
 static void VS_TRAIL_ORIGIN_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg1* arg1,
-    D_800F53B8_t* arg2, VS_TRAIL_STATE* arg3)
+    EffectInstance* arg2, VS_TRAIL_STATE* arg3)
 {
     int startX;
     int startZ;
@@ -286,7 +286,7 @@ static void VS_TRAIL_ORIGIN_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
 }
 
 static void VS_TRAIL_TARGET_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg1* arg1,
-    D_800F53B8_t* arg2, VS_TRAIL_STATE* arg3)
+    EffectInstance* arg2, VS_TRAIL_STATE* arg3)
 {
     int i;
 
@@ -322,7 +322,7 @@ static void VS_TRAIL_TARGET_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
 }
 
 static void VS_TRAIL_CONTROL_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg1* arg1,
-    UNUSED D_800F53B8_t* arg2, VS_TRAIL_STATE* arg3)
+    UNUSED EffectInstance* arg2, VS_TRAIL_STATE* arg3)
 {
     SVECTOR control0;
     SVECTOR control1;
@@ -422,7 +422,7 @@ static void VS_TRAIL_CONTROL_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_ar
 }
 
 static void VS_TRAIL_INIT_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg1* arg1,
-    UNUSED D_800F53B8_t* arg2, VS_TRAIL_STATE* arg3)
+    UNUSED EffectInstance* arg2, VS_TRAIL_STATE* arg3)
 {
     int speed;
     int i;
@@ -451,7 +451,7 @@ static void VS_TRAIL_INIT_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg1*
 }
 
 static void VS_TRAIL_UPDATE_FUNCTION(UNUSED func_800FA098_arg0* arg0,
-    UNUSED func_800FA098_arg1* arg1, UNUSED D_800F53B8_t* arg2, VS_TRAIL_STATE* arg3)
+    UNUSED func_800FA098_arg1* arg1, UNUSED EffectInstance* arg2, VS_TRAIL_STATE* arg3)
 {
     int i;
 
@@ -493,7 +493,7 @@ static void VS_TRAIL_UPDATE_FUNCTION(UNUSED func_800FA098_arg0* arg0,
 }
 
 static void VS_TRAIL_RENDER_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg1* arg1,
-    D_800F53B8_t* arg2, VS_TRAIL_STATE* arg3)
+    EffectInstance* arg2, VS_TRAIL_STATE* arg3)
 {
     vs_Gt4Prim quad;
     DVECTOR screen[TRAIL_SAMPLE_COUNT + 1];
@@ -504,7 +504,7 @@ static void VS_TRAIL_RENDER_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
     DVECTOR* points;
     int i;
     int j;
-    vs_PFileTexture* texture;
+    vs_PFileTextureRect* texture;
 
     vs_battle_lerpSvector(arg0->unk34[4],
         vs_battle_sampleCurve(arg0->unkE, arg3->curveSampleDistance), &arg1->unk108);
@@ -540,9 +540,9 @@ static void VS_TRAIL_RENDER_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
         SetTransMatrix(&vs_scratch.viewMatrix);
     }
 
-    func_800D6D24(&arg3->unkC);
+    stepTextureScript(&arg3->unkC);
 
-    texture = &D_800F569C->textures[arg3->unkC.textureInfo->dataIndex];
+    texture = &D_800F569C->textureRects[arg3->unkC.textureFrame->firstRect];
 
     for (i = 0; i < arg3->trailcount; ++i) {
         VS_TRAIL_T* trail = &arg3->trails[i];
@@ -712,13 +712,13 @@ static void VS_TRAIL_RENDER_FUNCTION(func_800FA098_arg0* arg0, func_800FA098_arg
 
 int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
 {
-    func_800D2904_t child;
+    func_800D2904_t anchor;
     func_800FA098_arg0* effect;
     int trail;
     int j;
     func_800FA098_arg1* scratch = VS_SCRATCH_AT(func_800FA098_arg1*, 0x1D0);
     VS_TRAIL_STATE* state = arg0->unk8;
-    D_800F53B8_t* battle = D_800F53BC;
+    EffectInstance* instance = D_800F53BC;
     int alive = 1;
 
     switch (arg1) {
@@ -758,7 +758,7 @@ int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         }
 
         func_800D6CCC((int*)&state->unkC);
-        func_800D6CF0(&state->unkC, effect->unk1, effect->unk0);
+        initTextureScript(&state->unkC, effect->unk1, effect->unk0);
         break;
 
     case 2:
@@ -766,23 +766,23 @@ int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
         scratch->flags = effect->flags;
 
         if (state->unk3 == 0) {
-            VS_TRAIL_ORIGIN_FUNCTION(effect, scratch, battle, state);
-            VS_TRAIL_TARGET_FUNCTION(effect, scratch, battle, state);
-            VS_TRAIL_CONTROL_FUNCTION(effect, scratch, battle, state);
-            VS_TRAIL_INIT_FUNCTION(effect, scratch, battle, state);
+            VS_TRAIL_ORIGIN_FUNCTION(effect, scratch, instance, state);
+            VS_TRAIL_TARGET_FUNCTION(effect, scratch, instance, state);
+            VS_TRAIL_CONTROL_FUNCTION(effect, scratch, instance, state);
+            VS_TRAIL_INIT_FUNCTION(effect, scratch, instance, state);
             state->unk3 = 1;
         }
 
-        VS_TRAIL_UPDATE_FUNCTION(effect, scratch, battle, state);
-        VS_TRAIL_RENDER_FUNCTION(effect, scratch, battle, state);
+        VS_TRAIL_UPDATE_FUNCTION(effect, scratch, instance, state);
+        VS_TRAIL_RENDER_FUNCTION(effect, scratch, instance, state);
 
         if (effect->unk3 != 0) {
             for (trail = 0; trail < state->trailcount; ++trail) {
-                child.unk60 = 0;
+                anchor.scale = 0;
 
                 if (effect->flags & 0x20000) {
-                    SetRotMatrix(&battle->unk1C[effect->unkC8].world);
-                    SetTransMatrix(&battle->unk1C[effect->unkC8].world);
+                    SetRotMatrix(&instance->unk1C[effect->unkC8].world);
+                    SetTransMatrix(&instance->unk1C[effect->unkC8].world);
                     setVector(&scratch->unk2C,
                         state->trails[trail]
                             .splineSamples[state->trails[trail].currentSplineSample]
@@ -798,10 +798,10 @@ int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
                     gte_rtv0tr2();
                     gte_stlvnl(&scratch->unk34);
 
-                    setVector(&child.motion.position, scratch->unk34.vx * ONE,
+                    setVector(&anchor.motion.position, scratch->unk34.vx * ONE,
                         scratch->unk34.vy * ONE, scratch->unk34.vz * ONE);
                 } else {
-                    setVector(&child.motion.position,
+                    setVector(&anchor.motion.position,
                         state->trails[trail]
                                 .splineSamples[state->trails[trail].currentSplineSample]
                                 .vx
@@ -816,7 +816,7 @@ int VS_TRAIL_DISPATCH_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
                             * ONE);
                 }
 
-                func_800D2ADC(battle, effect->unk3 - 1, 0, 0, &child);
+                spawnParticles(instance, effect->unk3 - 1, 0, 0, &anchor);
             }
         }
 

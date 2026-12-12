@@ -82,26 +82,26 @@ typedef struct {
 } PFileCurveBlock;
 
 typedef struct {
-    u_short unk0;
-    u_short dataIndex;
-} PFileTextureInfo;
+    u_short rectCount;
+    u_short firstRect;
+} PFileTextureFrame;
 
 typedef struct {
     int unk0;
     short unk4;
-    u_char unk6;
-    u_char unk7;
-    short unk8;
-    short unkA;
+    u_char duration;
+    u_char drawMode;
+    short offsetX;
+    short offsetY;
     short unkC;
-    u_short unkE;
+    u_short commandOffset;
     int unk10;
-    short unk14;
+    short angle;
     u_char textureIndex;
     u_char unk17;
-    u_char* unk18;
-    PFileTextureInfo* textureInfo;
-} func_800D6CF_t;
+    u_char* script;
+    PFileTextureFrame* textureFrame;
+} TextureScriptState;
 
 typedef struct {
     u_long tag;
@@ -218,7 +218,7 @@ typedef struct {
     short y2;
     short x3;
     short y3;
-} vs_PFileTexture;
+} vs_PFileTextureRect;
 
 typedef struct {
     int unk0;
@@ -227,11 +227,11 @@ typedef struct {
     u_char* curves[32];
     PFileCurveBlock* curveBlock;
     char* block8Data;
-    int block1TableCount;
-    PFileTextureInfo* textureInfoTable[4];
-    vs_PFileTexture* textures;
-    int block2Count;
-    u_short* block2Data;
+    int textureAnimationCount;
+    PFileTextureFrame* textureAnimations[4];
+    vs_PFileTextureRect* textureRects;
+    int scriptCount;
+    u_short* scripts;
     PFileBlock9* block9Data;
     func_800D0B30_t* block10Data;
     PFileBlock3* block3Data;
@@ -261,10 +261,10 @@ typedef struct func_800D2904_t {
     struct func_800D2904_t* previous;
     struct func_800D2904_t* next;
     func_800D52A4_t motion;
-    func_800D6CF_t unk3C;
+    TextureScriptState unk3C;
     u_int flags;
-    u_char unk60;
-    u_int unk60_8 : 4;
+    u_char scale;
+    u_int depthMode : 4;
     u_int unk60_12 : 4;
     short unk62[3];
     short lifetime;
@@ -333,9 +333,9 @@ typedef struct {
     int unk3C;
 } D_800F53B8_t3;
 
-typedef struct D_800F53B8_t {
-    struct D_800F53B8_t* next;
-    struct D_800F53B8_t* previous;
+typedef struct EffectInstance {
+    struct EffectInstance* next;
+    struct EffectInstance* previous;
     char unk8;
     char unk9;
     u_short unkA;
@@ -348,7 +348,7 @@ typedef struct D_800F53B8_t {
     func_800D2904_t* unk18;
     func_800D0548_arg1 unk1C[16];
     D_800F53B8_t3 unkD1C;
-} D_800F53B8_t;
+} EffectInstance;
 
 void vs_battle_addVecToSvec(VECTOR* arg0, SVECTOR* arg1, VECTOR* arg2);
 void vs_battle_lerp2DVector(short* src, int t, int* vec);
@@ -357,7 +357,7 @@ void vs_battle_lerpVector(short* src, int t, VECTOR* vec);
 int vs_battle_randUniformInt(int, int);
 void func_800CFAAC(func_800CFAAC_t* arg0);
 int func_800CFE1C(short* arg0, int arg1);
-void func_800D6D24(func_800D6CF_t* arg0);
+void stepTextureScript(TextureScriptState* state);
 /**
  * Samples a curve from the currently loaded .P file.
  *
@@ -382,9 +382,10 @@ void vs_battle_splineInterpolate(
     SVECTOR* p0, SVECTOR* p1, SVECTOR* p2, SVECTOR* p3, int t, SVECTOR* out);
 void vs_battle_svecToVec(SVECTOR* arg0, VECTOR* arg1);
 void vs_battle_vecToSvec(VECTOR* arg0, SVECTOR* arg1);
-void func_800D2ADC(D_800F53B8_t*, int, int, int, func_800D2904_t*);
+void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int depthMode,
+    func_800D2904_t* parent);
 void func_800D6CCC(int* arg0);
-void func_800D6CF0(func_800D6CF_t* arg0, int textureIndex, int arg2);
+void initTextureScript(TextureScriptState* state, int textureIndex, int scriptIndex);
 
 typedef struct {
     VECTOR position;
@@ -402,7 +403,7 @@ typedef struct {
 void func_800D1B18(D_800F54D8_t*);
 void func_800D1E20(int);
 extern SVECTOR D_800F5310[];
-extern D_800F53B8_t* D_800F53BC;
+extern EffectInstance* D_800F53BC;
 extern short D_800F54D0;
 extern D_800F54D8_t D_800F5520[2];
 extern short D_800F55A0;

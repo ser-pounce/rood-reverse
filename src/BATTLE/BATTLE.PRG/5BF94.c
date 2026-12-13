@@ -328,9 +328,7 @@ void startCameraShake(int, int, int, int, int, int, int);
 void func_800D6AEC(EffectInstance*, int);
 void vs_effpurge_exec(void);
 
-extern u_short D_800EBDDC[];
 extern u_char D_800EABAA;
-extern char D_800EBF58[][12];
 static void (*D_800EC25C[])(Gim*, int, u_long*);
 static u_int randState;
 static int D_800EC280;
@@ -947,7 +945,8 @@ int func_800C58F8(u_char* selection)
 
             vs_battle_textBoxes[7].unk0.shape = 1;
 
-            vs_battle_setTextBox(7, (char*)&D_800EBDDC[D_800EBDDC[0]]);
+            vs_battle_setTextBox(
+                7, (char*)&vs_battle_doorStrings[vs_battle_doorStrings[0]]);
 
             if (vs_main_buttonsPressed.all & (PADRdown | PADRright)) {
                 vs_battle_playMenuLeaveSfx();
@@ -3715,9 +3714,10 @@ void displaySceneMessage(int arg0, int arg1, int arg2)
                                                                 + 22]]);
     } else {
         if (arg1 != 0) {
-            vs_battle_printfArgs.strings[0] = D_800EBF58[(arg1 - 458) * 2];
+            vs_battle_printfArgs.strings[0] = vs_battle_keyStrings[(u_int)(arg1 - 458)];
         }
-        vs_battle_printf((char*)D_800EB9D8, (char*)&D_800EBDDC[D_800EBDDC[arg0]]);
+        vs_battle_printf((char*)D_800EB9D8,
+            (char*)&vs_battle_doorStrings[vs_battle_doorStrings[arg0]]);
     }
 
     vs_battle_setTextBox(7, (char*)D_800EB9D8);

@@ -1,8 +1,8 @@
 battle.prg := BATTLE/BATTLE.PRG
 buildDir   := $(BUILD)/src/$(battle.prg)
 
-$(BUILD)/data/$(battle.prg).elf $(BUILD)/data/$(battle.prg).sym.elf: LDFLAGS += \
-	--defsym=vs_scratch=0x1F800000
+$(BUILD)/data/$(battle.prg).elf: private LDFLAGS += --defsym=vs_scratch=0x1F800000
+$(BUILD)/data/$(battle.prg).elf $(BUILD)/data/$(battle.prg).sym.elf: private LDSCRIPT := link.ld
 
 $(buildDir)/%.c.o: CC1VER := 2.8.1-psx
 $(buildDir)/%.c.o: ASFLAGS += -no-pad-sections
@@ -18,21 +18,14 @@ $(BUILD)/data/EFFECT/E000.P: data/EFFECT/E000.P | $$(@D)/
 	$(ECHO) Copying $<
 	cp $< $@
 
-$(BUILD)/config/$(battle.prg)/link.d: \
-	config/SLUS_010.40/symbol_addrs.txt
-
 # Patch single byte in string table padding, seems it might actually be used though
 $(BUILD)/data/BATTLE/BATTLE.PRG: FIXUP = $(XDELTA) -dfans $@ tools/data/BATTLE/BATTLE.PRG.xdelta $@
 $(BUILD)/data/BATTLE/BATTLE.PRG: tools/data/BATTLE/BATTLE.PRG.xdelta
 
-$(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed.bin $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.h &: $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed.yaml | $$(@D)/
+$(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed.bin $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.h &: $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed.yaml | $$(@D)/
 	$(ECHO) Converting $<
-	$(VPYTHON) -m tools.etc.vsString_yamlToDataFixed $< $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed.bin 24 $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.h
+	$(VPYTHON) -m tools.etc.vsString_yamlToDataFixed $< $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed.bin 24
 
-$(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed.yaml.o: $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed.bin
-	$(ECHO) Converting $<
-	$(OBJCOPY) $(OBJCOPYFLAGS) $< $@
-
-BATTLE_LDLIBS := $(patsubst %,$(BUILD)/data/%.sym.elf,GIM/SCREFF2.PRG EFFECT/EFFPURGE.BIN MENU/MAINMENU.PRG SLUS_010.40)
+BATTLE_LDLIBS := $(patsubst %,$(BUILD)/data/%.sym.elf,GIM/SCREFF2.PRG EFFECT/EFFPURGE.BIN MENU/MAINMENU.PRG BATTLE/INITBTL.PRG SLUS_010.40)
 $(BUILD)/data/$(battle.prg).elf: $(BATTLE_LDLIBS)
 $(BUILD)/data/$(battle.prg).elf: private LDLIBS += $(BATTLE_LDLIBS)

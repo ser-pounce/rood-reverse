@@ -7,11 +7,8 @@ options:
   src_path: src/BATTLE/BATTLE.PRG
   asset_path: build/assets/BATTLE/BATTLE.PRG
   ld_script_path: build/config/BATTLE/BATTLE.PRG/link.ld
-  symbol_addrs_path: 
-    - config/BATTLE/BATTLE.PRG/symbol_addrs.txt
-    - config/SLUS_010.40/symbol_addrs.txt
-  undefined_funcs_auto_path: build/config/BATTLE/BATTLE.PRG/undefined_funcs_auto.txt
-  undefined_syms_auto_path: build/config/BATTLE/BATTLE.PRG/undefined_syms_auto.txt
+  create_undefined_funcs_auto: false
+  create_undefined_syms_auto: false
   subalign: 4
 
 segments:
@@ -77,14 +74,14 @@ segments:
       - [0x8099C, .data, 44F14]
       - [0x81334, .data, 4DEA8]
       - [0x81930, .data, 58578]
-      - [0x82068, vsStringTable, statusStrings]
+      - { start: 0x82068, type: vsStringTable, name: statusStrings, linker_entry: false }
       - [0x823AC, .data, textBoxShapes]
       - [0x82DC8, .data, menuLbas]
       - [0x82E08, .data, gimLbas]
       - [0x82F08, .data, battleUi]
       - { start: 0x831DC, type: vsStringTable, name: menuStrings, linker_entry: false }
-      - [0x835DC, vsStringTable, doorStrings]
-      - { start: 0x83758, type: vsStringFixedLengthTable, name: keyStrings, length: 24 }
+      - { start: 0x835DC, type: vsStringTable, name: doorStrings, linker_entry: false }
+      - { start: 0x83758, type: vsStringFixedLengthTable, name: keyStrings, length: 24, linker_entry: false }
       - [0x83A58, .data, 5BF94]
       - [0x83CBC, .data, 6E4CC]
       - [0x88EBC, .data, 6FC00]

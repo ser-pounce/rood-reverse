@@ -269,6 +269,8 @@ extern u_short vs_battle_menuStrings[];
 extern char* vs_battle_limbNames[];
 extern char vs_battle_characterWidths[];
 extern u_short vs_battle_statusStrings[];
+extern u_short vs_battle_doorStrings[];
+extern char vs_battle_keyStrings[][24];
 extern char D_800EB9AE;
 extern char D_800EB9AF;
 extern int D_800EB9B0;

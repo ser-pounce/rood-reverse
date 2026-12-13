@@ -1304,13 +1304,13 @@ glabel func_800B4B14
     j          14f
      sw        $v0, %lo(0x1F8003D0)($s7)
   13:
-    addiu      $a0, $s7, %lo(D_1F8003E0)
+    addiu      $a0, $s7, %lo(vs_scratch + 0x3E0)
     jal        RotMatrixYXZ_gte
-     addiu     $a1, $s7, %lo(D_1F8003C0)
+     addiu     $a1, $s7, %lo(vs_scratch + 0x3C0)
   14:
     addiu      $a0, $s7, %lo(vs_scratch + 0x14)
     jal        func_800B196C
-     addiu     $a1, $s7, %lo(D_1F8003C0)
+     addiu     $a1, $s7, %lo(vs_scratch + 0x3C0)
     lw         $v0, 0x24($s0)
     lw         $a0, 0x28($s0)
     lh         $a2, 0x186C($s0)
@@ -1319,14 +1319,14 @@ glabel func_800B4B14
     sra        $a1, $v0, 16
     add        $a1, $a2
     sh         $a1, %lo(0x1F8003E2)($s7)
-    addiu      $a0, $s7, %lo(D_1F8003E0)
+    addiu      $a0, $s7, %lo(vs_scratch + 0x3E0)
     jal        RotMatrixYXZ_gte
-     addiu     $a1, $s7, %lo(D_1F800350)
-    addiu      $a0, $s7, %lo(D_1F8003C0)
+     addiu     $a1, $s7, %lo(vs_scratch + 0x350)
+    addiu      $a0, $s7, %lo(vs_scratch + 0x3C0)
     jal        func_800B196C
-     addiu     $a1, $s7, %lo(D_1F800350)
-    addiu      $a0, $s7, %lo(D_1F8003C0)
-    addiu      $a1, $s7, %lo(D_1F800350)
+     addiu     $a1, $s7, %lo(vs_scratch + 0x350)
+    addiu      $a0, $s7, %lo(vs_scratch + 0x3C0)
+    addiu      $a1, $s7, %lo(vs_scratch + 0x350)
     jal        vs_main_memcpy
      or        $a2, $zero, 0x20
     lw         $t0, 0x2C($s0)
@@ -1356,9 +1356,9 @@ glabel func_800B4B14
     nop
     srl        $v1, 12
     sw         $v1, %lo(0x1F8003F0)($s7)
-    addiu      $a0, $s7, %lo(D_1F8003C0)
+    addiu      $a0, $s7, %lo(vs_scratch + 0x3C0)
     jal        func_800B396C
-     addiu     $a1, $s7, %lo(D_1F8003E8)
+     addiu     $a1, $s7, %lo(vs_scratch + 0x3E8)
     lw         $t0, %lo(0x1F800014)($s7)
     lw         $t1, %lo(0x1F800018)($s7)
     lw         $t2, %lo(0x1F80001C)($s7)
@@ -1387,8 +1387,8 @@ glabel func_800B4B14
     lw         $t4, %lo(0x1F8003C8)($s7)
     lw         $t5, %lo(0x1F8003CC)($s7)
     lw         $t6, %lo(0x1F8003D0)($s7)
-    addiu      $s3, $s7, %lo(D_1F800370)
-    addiu      $s4, $s7, %lo(D_1F8003B8)
+    addiu      $s3, $s7, %lo(vs_scratch + 0x370)
+    addiu      $s4, $s7, %lo(vs_scratch + 0x3B8)
     or         $s5, $zero, 0x5
     la         $s6, D_800E9A68
     mfc2       $t7, $25

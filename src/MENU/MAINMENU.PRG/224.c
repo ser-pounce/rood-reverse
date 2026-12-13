@@ -13,6 +13,9 @@
 #include "src/BATTLE/BATTLE.PRG/objectData.h"
 #include "scratch.h"
 
+// Thematically this module appears to be part of BATTLE.PRG and may have been
+// linked into MAINMENU.PRG by accident.
+
 void func_800F9A24(int arg0)
 {
     func_800F9A78(arg0);
@@ -257,7 +260,7 @@ int func_800F9EB8(MATRIX* arg0)
     return 0;
 }
 
-static int func_800FA188(u_int arg0, u_int arg1, int* arg2)
+int vs_mainMenu_getTileActorOffset(u_int arg0, u_int arg1, int* arg2)
 {
     int i;
     int var_t2 = 0;

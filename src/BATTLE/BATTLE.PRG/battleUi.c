@@ -180,6 +180,16 @@ char vs_battle_chainAbilityOffsets[] = { 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1
 char vs_battle_defenseAbilityOffsets[] = { 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F,
     0x30, 0x31, 0x32, 0x33, 0x34, 0x35 };
 
+u_short vs_battle_doorStrings[] = {
+#include "build/assets/BATTLE/BATTLE.PRG/doorStrings.vsString"
+};
+
+static UNUSED u_short D_800EBF56 = 0;
+
+char vs_battle_keyStrings[][24] = {
+#include "build/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed"
+};
+
 VS_HIDDEN(D_800EB708);
 VS_HIDDEN(D_800EB7B4);
 VS_HIDDEN(D_800EB7D4);

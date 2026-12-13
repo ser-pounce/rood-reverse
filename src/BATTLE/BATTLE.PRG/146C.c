@@ -1,4 +1,5 @@
 #include "common.h"
+#define VS_146C_INCLUDE
 #include "146CPrivate.h"
 #include "2842CPrivate.h"
 #include "2EA3CPrivate.h"
@@ -48,6 +49,7 @@
 #include <limits.h>
 #include <memory.h>
 #include <rand.h>
+#undef VS_146C_INCLUDE
 
 #define CAMERA_INPUT_LOCKED()                                                           \
     ((D_800F196C == 3) || ((D_800F196C == 2) && ((cameraMode == 4) || (cameraMode == 11))))
@@ -135,7 +137,7 @@ typedef struct {
 
 typedef struct {
     int count;
-    vs_Warp* values[0];
+    vs_Warp* values[7];
 } D_800F1D08_t;
 
 typedef struct {
@@ -153,18 +155,6 @@ typedef struct {
     SPRT sprite[10];
     DR_MODE drawModes[10];
 } D_800F1ABC_t;
-
-typedef struct {
-    short unk0;
-    short unk2;
-    short unk4;
-    short unk6;
-    short unk8;
-    short unkA;
-    int unkC;
-    int unk10;
-    int unk14;
-} D_800F18C8_t;
 
 typedef struct {
     int roomSectionOffset;
@@ -271,7 +261,6 @@ int func_8008EA90(int arg0);
 void func_8008FA14(D_800F1DD4_t*);
 void func_80090A1C(D_800F1DD4_t*);
 
-extern D_800F18EC_t* D_800F18EC;
 extern const Skybox skybox;
 extern char D_800E8184[];
 extern u_char D_800E8194[];
@@ -294,76 +283,133 @@ extern char D_800E84AC[][4];
 extern D_800E8548_t D_800E8548;
 extern RECT D_800E85BC;
 extern RECT D_800E85C4;
-extern int D_800F1858;
-extern int D_800F185C;
-extern int D_800F1860;
-extern int D_800F1864;
-extern void* D_800F1870;
-extern int renderAllGeometry;
-extern vs_CharInitData* D_800F188C;
-extern int D_800F18A8;
-extern int D_800F18AC;
-extern int switchZoneMusic;
-extern D_800F18C8_t D_800F18C8;
-extern int D_800F18E0;
-extern void* D_800F18E4;
-extern u_int cameraMode;
-extern char overlayBufferOwner;
-extern int D_800F18FC;
-extern int D_800F1908;
-extern D_800F1910_t D_800F1910;
-extern Actor* D_800F192C;
-extern int recordRoomSeen;
-extern u_char D_800F19A8[];
-extern D_800F19CC_t* D_800F19CC;
-extern int D_800F19D8;
-extern int D_800F19EC;
-extern u_int D_800F1A00;
-extern u_int D_800F1A04;
-extern u_int lastValue;
-extern int D_800F1A0C;
-extern short armorDpAdjustmentAmounts[];
-extern int D_800F1A20;
-extern SVECTOR D_800F1A28;
-extern short D_800F1A2C;
-extern VECTOR D_800F1A30;
-extern int framebufferEffectUsesPreviousFrame;
-extern u_int D_800F1A44;
-extern int D_800F1A50[];
-extern VECTOR D_800F1A68;
-extern CVECTOR D_800F1A78;
-extern char D_800F1A9C[];
-extern D_800F1ABC_t* D_800F1ABC;
-extern int D_800F1B98;
-extern int D_800F1B9C;
-extern int D_800F1BA0;
-extern D_800F1BB0_t D_800F1BB0;
-extern void* D_800F1BB8;
-extern char D_800F1BBC;
-extern u_short D_800F1CCA;
-extern void* D_800F1CC0;
-extern D_800F1D08_t D_800F1D08;
-extern D_800F1D28_t D_800F1D28[8];
-extern short D_800F1D6A;
-extern u_short D_800F1D6C;
-extern int D_800F1D78[5];
-extern char D_800F1DC7;
-extern short cloudstoneFreezeTimer;
-extern u_char cloudstonesPaused;
-extern char cloudstonesAltPalette;
-extern vs_CdQueueSlot* backgroundImageCdSlot;
-extern vs_CdQueueSlot* backgroundLayoutCdSlot;
-extern short backgroundParallaxX;
-extern short backgroundParallaxY;
-extern short backgroundTexturePageCount;
-extern char D_800F1DC6;
-extern char backgroundTexturePage;
-extern u_char backgroundVisible;
-extern BackgroundLayout* backgroundLayout;
-extern u_long* backgroundImageBuffer;
-extern short D_800F5160;
 
-extern u_int D_800F196C;
+static int D_800F1858;
+static int D_800F185C;
+static int D_800F1860;
+static int D_800F1864;
+int D_800F1868;
+static int renderAllGeometry;
+static void* D_800F1870;
+int D_800F1874;
+static UNUSED int D_800F1878[2];
+ZoneContext zoneContext;
+static D_800F18EC_t* D_800F18EC;
+static u_int cameraMode;
+int D_800F18F4;
+static char overlayBufferOwner;
+static UNUSED char D_800F18F9[3];
+static int D_800F18FC;
+vs_LootListNode* lootListHead;
+CameraTransition* vs_battle_cameraTransition;
+static int D_800F1908;
+int D_800F190C;
+static D_800F1910_t D_800F1910;
+static UNUSED int D_800F1924;
+Actor* vs_battle_actors[16];
+int D_800F1968;
+u_int D_800F196C;
+DR_STP D_800F1970[2];
+DR_STP D_800F1988[2];
+static int recordRoomSeen;
+static UNUSED int D_800F19A4;
+static u_char D_800F19A8[32];
+int firstPersonRendering;
+D_800F19CC_t* D_800F19CC;
+SphericalCamera vs_battle_cameraCurrentSpherical;
+Actor* vs_battle_characterState;
+static u_int D_800F1A00;
+static u_int D_800F1A04;
+static u_int lastValue;
+static int D_800F1A0C;
+static short armorDpAdjustmentAmounts[8];
+static int D_800F1A20;
+static UNUSED int D_800F1A24;
+static SVECTOR D_800F1A28;
+static VECTOR D_800F1A30;
+static int framebufferEffectUsesPreviousFrame;
+static u_int D_800F1A44;
+u_int vs_battle_screenTransitionStep;
+static UNUSED int D_800F1A4C;
+static int D_800F1A50[6];
+static VECTOR D_800F1A68;
+static CVECTOR D_800F1A78;
+static UNUSED int D_800F1A7C;
+DR_MODE vs_battle_screenTransitionDrMode[2];
+int vs_battle_screenTransitionEffect;
+static char D_800F1A9C[4];
+int vs_battle_screenTransitionAlpha;
+int vs_battle_screenTransitionWipeAngle;
+int vs_battle_screenTransitionSpeed;
+static UNUSED int D_800F1AAC;
+vs_Warp vs_battle_spawnPoint;
+static D_800F1ABC_t* D_800F1ABC;
+ScreenTransitionWipePoly vs_battle_screenTransitionWipePolyF4[2];
+POLY_G4 vs_battle_screenTransitionEdgePolyG4[2];
+POLY_F4 vs_battle_screenTransitionPolyF4[2];
+static int D_800F1B98;
+static int D_800F1B9C;
+static int D_800F1BA0;
+u_short D_800F1BA4;
+static UNUSED char D_800F1BA6[2];
+u_short* D_800F1BA8;
+D_800F1BAC_t (*D_800F1BAC)[32];
+D_800F1BB0_t D_800F1BB0;
+static void* D_800F1BB8;
+static char D_800F1BBC;
+static UNUSED char D_800F1BBD;
+short vs_battle_doorEntered;
+void* vs_battle_sceneBuffer;
+static UNUSED int D_800F1BC4;
+ManualDisplayState vs_battle_manualDisplayState;
+static UNUSED int D_800F1BEC;
+vs_Menu9CursorMemory vs_battle_menu9CursorMemory;
+MpdRoomSection vs_battle_roomData;
+DVECTOR* D_800F1CBC;
+static void* D_800F1CC0;
+static UNUSED int D_800F1CC4;
+vs_Warp D_800F1CC8;
+short D_800F1CD4;
+char D_800F1CD6;
+static UNUSED char D_800F1CD7;
+int vs_battle_submenuState;
+u_short D_800F1CDC;
+static UNUSED char D_800F1CDE[2];
+VECTOR D_800F1CE0[2];
+short D_800F1D00;
+static UNUSED char D_800F1D02[6];
+static D_800F1D08_t D_800F1D08;
+static D_800F1D28_t D_800F1D28[8];
+static short cloudstoneFreezeTimer;
+static short D_800F1D6A;
+static u_short D_800F1D6C;
+static u_char cloudstonesPaused;
+static char cloudstonesAltPalette;
+u_char D_800F1D70[8];
+static int D_800F1D78[5];
+static UNUSED int D_800F1D8C[3];
+short D_800F1D98[10];
+static vs_CdQueueSlot* backgroundImageCdSlot;
+static vs_CdQueueSlot* backgroundLayoutCdSlot;
+short backgroundOffsetX;
+short backgroundOffsetY;
+static short backgroundParallaxX;
+static short backgroundParallaxY;
+short particleEffectSound;
+static short backgroundTexturePageCount;
+short D_800F1DC0;
+short D_800F1DC2;
+short D_800F1DC4;
+static char D_800F1DC6;
+static char D_800F1DC7;
+static char backgroundTexturePage;
+static u_char backgroundVisible;
+char D_800F1DCA;
+char particleEffectDrift;
+static BackgroundLayout* backgroundLayout;
+static u_long* backgroundImageBuffer;
+D_800F1DD4_t* D_800F1DD4;
+extern short D_800F5160;
 
 void func_80069C6C(int arg0)
 {
@@ -4522,13 +4568,13 @@ void func_800738E4(void)
     setCameraRoll(0);
     setUiHidden(0);
     if (vs_main_soundData.currentMusicHandle == 0xFFFF) {
-        if (D_800F18AC != 0) {
-            vs_main_playMusicSlot(D_800F18AC, 0x7F, 0);
+        if (zoneContext.musicSlot != 0) {
+            vs_main_playMusicSlot(zoneContext.musicSlot, 0x7F, 0);
         }
-    } else if ((D_800F18AC != 0)
+    } else if ((zoneContext.musicSlot != 0)
                && (vs_main_soundData.currentMusicHandle
-                   == vs_main_soundData.musicHandleBySlot[D_800F18AC - 1])) {
-        vs_main_fadeMusicVolume(D_800F18AC, 0x7F, 0x3C);
+                   == vs_main_soundData.musicHandleBySlot[zoneContext.musicSlot - 1])) {
+        vs_main_fadeMusicVolume(zoneContext.musicSlot, 0x7F, 0x3C);
     }
     func_8006F5CC();
 }
@@ -6489,7 +6535,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
             if (vs_main_actorExtraShp[init->unk2]) {
                 object.dataType = 1;
                 object.index = id + 4;
-                object.modelId = D_800F188C[zudIndex].unk2 + 1;
+                object.modelId = zoneContext.zndEnemies[zudIndex].unk0[2] + 1;
                 object.unk4 = actor->unk48[0];
                 object.actorId = id;
                 object.unk11 = 0xFC;
@@ -7276,7 +7322,8 @@ void func_800793C0(void)
     int j;
     u_char actor;
 
-    if ((D_800F19EC == 1) || (D_800F19EC == 3)) {
+    if ((vs_battle_cameraCurrentSpherical.delta.mode == 1)
+        || (vs_battle_cameraCurrentSpherical.delta.mode == 3)) {
         if (vs_main_projectionDistance > 512) {
             vs_main_projectionDistance -= 64;
             if (vs_main_projectionDistance <= 512) {
@@ -7303,7 +7350,8 @@ void func_800793C0(void)
             }
         }
     }
-    if ((vs_main_projectionDistance != 512) || (D_800F19D8 != D_800F19CC->unk2C0C)
+    if ((vs_main_projectionDistance != 512)
+        || (vs_battle_cameraCurrentSpherical.values.distance != D_800F19CC->unk2C0C)
         || !isLookAtAtDestination()) {
         return;
     }
@@ -8513,7 +8561,7 @@ int cullOccludingGeometry(int cull)
  * it, otherwise the music keeps playing.
  * @param enable 1 to switch the music.
  */
-int setSwitchZoneMusic(int enable) { return switchZoneMusic = enable; }
+int setSwitchZoneMusic(int enable) { return zoneContext.switchMusic = enable; }
 
 void startEffect(int effectId, int actorId)
 {
@@ -9362,7 +9410,7 @@ void func_8007D734(void* arg0)
                 setRGB0(&D_800F1ABC->poly[(vs_main_frameBuf * 5) + i], D_800F1A78.r,
                     D_800F1A78.g, D_800F1A78.b);
 
-                if (!(D_800F1A2C & 0xFFF) && framebufferEffectUsesPreviousFrame) {
+                if (!(D_800F1A28.vz & 0xFFF) && framebufferEffectUsesPreviousFrame) {
                     D_800F1ABC->poly[(vs_main_frameBuf * 5) + i].tpage = GetTPage(
                         2, D_800F1B9C, i * 64 + ((vs_main_frameBuf ^ 1) * 320), 0);
                 } else {
@@ -9457,7 +9505,7 @@ void setFramebufferEffect(int enable)
 }
 
 /** Sets the rotation of the frame buffer effect, a full turn is ONE. */
-void vs_battle_setFramebufferEffectSpin(int angle) { D_800F1A2C = angle; }
+void vs_battle_setFramebufferEffectSpin(int angle) { D_800F1A28.vz = angle; }
 
 /** Sets the scale of the frame buffer effect, ONE is normal size. */
 void vs_battle_setFramebufferEffectScale(VECTOR* scale)
@@ -9499,7 +9547,7 @@ void vs_battle_setFramebufferEffectUsePreviousFrame(int usePreviousFrame)
 
 int getFramebufferEffectState(void) { return D_800F1B98; }
 
-short getFramebufferEffectSpin(void) { return D_800F1A2C; }
+short getFramebufferEffectSpin(void) { return D_800F1A28.vz; }
 
 void getFramebufferEffectScale(VECTOR* scale)
 {
@@ -14769,7 +14817,7 @@ static void loadZnd(int id)
     }
     zoneContext.zndData = vs_main_allocHeapR(cdFile.size);
     vs_main_cdEnqueuePriority(zoneContext.zndCdFile, zoneContext.zndData);
-    if (zoneContext.unk30 != 0) {
+    if (zoneContext.switchMusic != 0) {
         int temp_s0 = vs_main_zndMusicMap[id];
         if (vs_main_getCurrentMusicId() != temp_s0) {
             vs_main_fadeMusicVolume(vs_main_soundData.currentMusicSlot, 0, 0x78);
@@ -14817,7 +14865,7 @@ void finishLoadZnd(int id)
     }
 
     if (vs_main_getCurrentMusicId() != musicId) {
-        if (switchZoneMusic != 0) {
+        if (zoneContext.switchMusic != 0) {
             vs_main_stopMusic();
 
             for (i = 0; i < 4;) {
@@ -14833,7 +14881,7 @@ void finishLoadZnd(int id)
         }
     }
     zoneContext.musicId = musicId;
-    zoneContext.unk30 = 1;
+    zoneContext.switchMusic = 1;
     zoneContext.unk38 = 0;
 }
 
@@ -14850,7 +14898,7 @@ void func_80089098(void)
     vs_main_freeHeap(zoneContext.mpdLbas);
 }
 
-int func_80089104(void) { return D_800F18A8; }
+int func_80089104(void) { return zoneContext.musicId; }
 
 void func_80089114(void)
 {
@@ -14867,7 +14915,7 @@ void func_80089114(void)
     u_short slot;
     u_short id;
 
-    if (D_800F18E0 == 0) {
+    if (zoneContext.mpdEnemyCount == 0) {
         return;
     }
 
@@ -15211,15 +15259,15 @@ void loadMpd(int id)
     file.lba = zoneContext.mpdLbas[id].lba;
     file.size = zoneContext.mpdLbas[id].size;
 
-    if (zoneContext.mpdCdFile != NULL) {
+    if (zoneContext.mpd.cdFile != NULL) {
         vs_main_nop9(0x89, 0);
     }
-    zoneContext.mpdCdFile = vs_main_allocateCdQueueSlot(&file);
-    if (zoneContext.mpdData != NULL) {
+    zoneContext.mpd.cdFile = vs_main_allocateCdQueueSlot(&file);
+    if (zoneContext.mpd.data != NULL) {
         vs_main_nop9(0x8A, 0);
     }
-    zoneContext.mpdData = vs_main_allocHeapR(file.size);
-    vs_main_cdEnqueuePriority(zoneContext.mpdCdFile, zoneContext.mpdData);
+    zoneContext.mpd.data = vs_main_allocHeapR(file.size);
+    vs_main_cdEnqueuePriority(zoneContext.mpd.cdFile, zoneContext.mpd.data);
 }
 
 void func_80089DC0(int arg0)
@@ -15232,23 +15280,23 @@ void func_80089DC0(int arg0)
     char* mpdHeader;
     int v0;
 
-    if (zoneContext.mpdCdFile == NULL) {
+    if (zoneContext.mpd.cdFile == NULL) {
         loadMpd(arg0);
     }
 
-    while (zoneContext.mpdCdFile->state != CdQueueStateLoaded) {
+    while (zoneContext.mpd.cdFile->state != CdQueueStateLoaded) {
         vs_main_gametimeUpdate(0);
     }
 
-    vs_main_freeCdQueueSlot(zoneContext.mpdCdFile);
-    zoneContext.mpdCdFile = NULL;
+    vs_main_freeCdQueueSlot(zoneContext.mpd.cdFile);
+    zoneContext.mpd.cdFile = NULL;
 
     vs_main_prims[0] = vs_main_allocHeap(0x20000);
     vs_main_prims[1] = vs_main_allocHeap(0x20000);
 
     vs_main_clutInit();
 
-    mpdHeader = zoneContext.mpdData;
+    mpdHeader = zoneContext.mpd.data;
     v0 = ((MpdHeader*)mpdHeader)->roomSectionOffset;
 
     loadMpdRoomSection(0, (void*)(v0 + (int)mpdHeader));
@@ -15287,11 +15335,12 @@ void func_80089DC0(int arg0)
 
     {
         short* v0;
-        D_800F18C8.unk0 = 0;
-        v0 = &D_800F18C8.unk8;
-        D_800F18C8.unk2 = 0;
-        D_800F18C8.unk4 = 0;
-        D_800F18C8.unk8 = 0;
+        ZoneContextMpd* mpd = &zoneContext.mpd;
+        mpd->unk0 = 0;
+        v0 = &mpd->unk8;
+        mpd->unk2 = 0;
+        mpd->unk4 = 0;
+        mpd->unk8 = 0;
         v0[1] = 0;
         v0[2] = 0;
     }
@@ -15332,7 +15381,7 @@ void func_80089DC0(int arg0)
 
     vs_main_freeHeapR(mpdHeader);
 
-    D_800F18C8.unk14 = 0;
+    zoneContext.mpd.data = NULL;
 
     selectZoneEnemyCache();
     func_80089888();
@@ -15420,8 +15469,8 @@ void func_80089DC0(int arg0)
             func_80093A14();
             func_8006F5CC();
             func_800CB654(0);
-            if (D_800F18AC != 0) {
-                vs_main_playMusicSlot(D_800F18AC, 0x7F, 0);
+            if (zoneContext.musicSlot != 0) {
+                vs_main_playMusicSlot(zoneContext.musicSlot, 0x7F, 0);
             }
             vs_battle_screenTransitionStep = 4;
             enableDispMask();
@@ -15456,11 +15505,11 @@ void func_8008A3A0(void)
     unloadMpdEventSections();
     setRoomSeen();
     func_8008ABF0(0);
-    if (D_800F18E4 != NULL) {
-        vs_main_freeHeap(D_800F18E4);
+    if (zoneContext.mpdEnemies != NULL) {
+        vs_main_freeHeap(zoneContext.mpdEnemies);
     }
-    if (D_800F192C != NULL) {
-        func_800E7454(D_800F192C);
+    if (vs_battle_actors[1] != NULL) {
+        func_800E7454(vs_battle_actors[1]);
     }
     func_8008A364();
     func_800E6F1C();
@@ -15621,7 +15670,7 @@ int loadMpdRoomSection(int arg0, void* data)
     MpdRoomSectionE* sectionE;
     u_int dataSz;
 
-    D_800F1BB6 = 0;
+    D_800F1BB0.unk6 = 0;
 
     for (i = 0, dataSz = 0; i < 24; ++i) {
         dataSz += ((int*)data)[i];
@@ -15947,7 +15996,7 @@ void func_8008B390(int arg0, int* arg1)
 void func_8008B430(CVECTOR* arg0, int arg1)
 {
     if ((arg0->r == 0) && (arg0->g == 0) && (arg0->b == 0) && (arg1 == 0)) {
-        D_800F1BB6 = 0;
+        D_800F1BB0.unk6 = 0;
         return;
     }
     D_800F1BB0.unk6 = 1;
@@ -15957,7 +16006,7 @@ void func_8008B430(CVECTOR* arg0, int arg1)
     D_800F1BB0.unk2 = arg0->b;
 }
 
-void func_8008B4B0(void) { D_800F1BB6 = 0; }
+void func_8008B4B0(void) { D_800F1BB0.unk6 = 0; }
 
 void func_8008B4BC(int arg0) { D_800F1BA4 = arg0; }
 
@@ -16485,7 +16534,7 @@ void func_8008C538(void)
         }
     }
 
-    temp_a0 = D_800F1CCA >> 0xD;
+    temp_a0 = D_800F1CC8.targetTile.arrivalSurface;
     if (temp_a0 >= 2) {
         func_8008C6B4(temp_a0 - 2, -1);
     }

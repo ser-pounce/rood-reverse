@@ -1,4 +1,5 @@
 #include "common.h"
+#define VS_30DB0_INCLUDE
 #include "30DB0Private.h"
 #include "146CPrivate.h"
 #include "2842C.h"
@@ -20,6 +21,7 @@
 #include "gpu.h"
 #include "scratch.h"
 #include "tilePosition.h"
+#undef VS_30DB0_INCLUDE
 #include <libgte.h>
 #include <libetc.h>
 #include <libds.h>
@@ -333,42 +335,63 @@ static u_char weaponCategorySfx[] = { 0x00, 0x5D, 0x39, 0x39, 0x5F, 0x5F, 0x5F, 
 static u_char D_800E909C[] = { 0x00, 0x6B, 0x6F, 0x6F, 0x5F, 0x5F, 0x5F, 0x5F, 0x5F, 0x6D,
     0x63, 0xFE };
 
-extern void* wepFileData;
-extern int wepFileLoaded;
-extern vs_CdFile wepFile;
-extern vs_CdQueueSlot* wepCdSlot;
-extern void* shpDataBuf;
-extern int shpAllocated;
-extern vs_CdFile shpFile;
-extern vs_CdQueueSlot* shpCdSlot;
-extern u_short* etmData;
-extern vs_CdFile etmFile;
-extern vs_CdQueueSlot* etmFileCdSlot;
-extern void* wepFileEpilog;
-extern u_char* D_800F22B4;
-extern u_char D_800F22B8;
-extern int D_800F22BC;
-extern int D_800F22C0;
-extern int D_800F22C4;
-extern void* D_800F22C8;
-extern int D_800F22D0;
-extern vs_CdFile D_800F22D8;
-extern vs_CdQueueSlot* D_800F22E0;
-extern u_char* D_800F22E4;
-extern u_char D_800F244F[];
-extern VECTOR D_800F4438;
-extern char D_800F4448[];
-extern void* D_800F4528[];
-extern int D_800F457C;
-extern int D_800F4580;
-extern int D_800F45D8;
-extern short D_800F4628[4][16];
-extern char* D_800F4810[4][16];
-extern short D_800F4938[4][16];
-extern int D_800F49D8;
-extern u_int D_800F49E0;
-
-extern u_char D_800F2450[];
+static void* wepFileData;
+static int wepFileLoaded;
+static vs_CdFile wepFile;
+static vs_CdQueueSlot* wepCdSlot;
+static void* wepFileEpilog;
+static void* shpDataBuf;
+static int shpAllocated;
+static vs_CdFile shpFile;
+static vs_CdQueueSlot* shpCdSlot;
+static u_char* D_800F22B4;
+static u_char D_800F22B8;
+static UNUSED u_char D_800F22B9[3];
+static int D_800F22BC;
+static int D_800F22C0;
+static int D_800F22C4;
+static void* D_800F22C8;
+static UNUSED u_char D_800F22CC[4];
+static int D_800F22D0;
+static UNUSED u_char D_800F22D4[4];
+static vs_CdFile D_800F22D8;
+static vs_CdQueueSlot* D_800F22E0;
+static u_char* D_800F22E4;
+static UNUSED u_char D_800F22E8[20];
+static u_short* etmData;
+static vs_CdFile etmFile;
+static vs_CdQueueSlot* etmFileCdSlot;
+static UNUSED u_char D_800F230C[4];
+vs_ObjectData vs_battle_objectDataSlots[16];
+u_char D_800F2450[8];
+D_800F2458_t D_800F2458;
+static char D_800F4448[224];
+void* D_800F4528[4];
+D_800F4538_t* D_800F4538[17];
+static int D_800F457C;
+static int D_800F4580;
+static UNUSED u_char D_800F4584[4];
+vs_WepModels* vs_battle_wepModels[20];
+static int D_800F45D8;
+static UNUSED u_char D_800F45DC[4];
+D_800F45E0_t* D_800F45E0[16];
+WepModelOffsets* vs_battle_commonWepBuffs[2];
+static short D_800F4628[4][16];
+TexInfo D_800F46A8[24];
+void* D_800F4768;
+static UNUSED u_char D_800F476C[4];
+TexInfo vs_battle_wepTextures[20];
+static char* D_800F4810[4][16];
+MATRIX D_800F4910;
+void* D_800F4930;
+static UNUSED u_char D_800F4934[4];
+static short D_800F4938[4][16];
+MATRIX D_800F49B8;
+static int D_800F49D8;
+char D_800F49DC;
+static UNUSED u_char D_800F49DD[3];
+static u_int D_800F49E0;
+char D_800F49E4;
 
 int vs_battle_getEmptyObjectDataSlot(void)
 {
@@ -1618,7 +1641,7 @@ setupPalettes:
     actor->unk648_0 = 800;
     *(int*)&actor->unk0.unk54 = 0x808080;
     *(int*)&actor->unk0.unk58 = 0x404040;
-    actor->unk183C = D_800F4438.vx;
+    actor->unk183C = D_800F2458.scale.vx;
 
     for (i = 0; i < actor->unk0.nBones; ++i) {
         Bone* bone = &actor->unk0.unk68->skeleton[i];
@@ -2305,12 +2328,12 @@ int func_8009CFB0(int actorId)
 
 int func_8009D208(int arg0)
 {
-    if (D_800F244F[arg0] != 0) {
+    if (D_800F2450[arg0 - 1] != 0) {
         func_800AB2AC(arg0 - 1);
-        if (func_8007E0A8(D_800F244F[arg0], 1, 4) == 0) {
+        if (func_8007E0A8(D_800F2450[arg0 - 1], 1, 4) == 0) {
             return -3;
         }
-        D_800F244F[arg0] = 0;
+        D_800F2450[arg0 - 1] = 0;
     }
     return 0;
 }
@@ -2349,18 +2372,18 @@ int loadEtm(vs_ObjectData* objdata)
 
         vs_main_freeCdQueueSlot(etmFileCdSlot);
 
-        if (D_800F244F[objdata->index] != 0) {
-            if (func_8007E0A8(D_800F244F[objdata->index], 1, 4) == 0) {
+        if (D_800F2450[objdata->index - 1] != 0) {
+            if (func_8007E0A8(D_800F2450[objdata->index - 1], 1, 4) == 0) {
                 return -3;
             }
-            D_800F244F[objdata->index] = 0;
+            D_800F2450[objdata->index - 1] = 0;
         }
 
         if (func_8007DFF0(objdata->unk11, 1, 4) == 0) {
             return -2;
         }
 
-        D_800F244F[objdata->index] = objdata->unk11;
+        D_800F2450[objdata->index - 1] = objdata->unk11;
         ++etmData;
         h = *etmData;
         ++etmData;
@@ -3825,12 +3848,13 @@ void setActorSfxOverride(int arg0, SfxOverride* arg1)
 void func_8009FB64(VECTOR* arg0)
 {
     int i;
+    VECTOR* scale = &D_800F2458.scale;
 
-    D_800F4438 = *arg0;
+    *scale = *arg0;
 
     for (i = 0; i < 17; ++i) {
         if (D_800F4538[i] != NULL) {
-            D_800F4538[i]->unk183C = D_800F2458.unk1FE0;
+            D_800F4538[i]->unk183C = D_800F2458.scale.vx;
         }
     }
 }

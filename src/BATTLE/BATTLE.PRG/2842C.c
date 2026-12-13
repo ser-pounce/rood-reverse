@@ -230,21 +230,20 @@ extern int (*D_800E85E8[])(func_80092F74_t*, func_80092F74_t2*);
 extern int D_800E861C[];
 extern short D_800E8634[];
 extern RECT D_800E8640[];
-extern short D_800F1D00;
-extern short D_800F1DA4;
-extern D_800F1DD8_t D_800F1DD8[];
-extern short D_800F2258;
-extern char D_800F225A;
-extern char D_800F225B;
-extern char D_800F2260[];
-extern short D_800F2270;
-extern short D_800F2272;
-extern int D_800F2274;
-extern short D_800F2278;
-extern short D_800F227A;
-extern short D_800F227C;
-extern short D_800F227E;
-extern SVECTOR D_800F2280;
+static D_800F1DD8_t D_800F1DD8[96];
+static short D_800F2258;
+static char D_800F225A;
+static char D_800F225B;
+static UNUSED int D_800F225C;
+static char D_800F2260[16];
+static short D_800F2270;
+static short D_800F2272;
+static int D_800F2274;
+static short D_800F2278;
+static short D_800F227A;
+static short D_800F227C;
+static short D_800F227E;
+static SVECTOR D_800F2280;
 
 static char const D_80068EB4[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x40, 0x5E,
     0x67, 0x6E, 0x74, 0x79, 0x7C, 0x7E, 0x7F };
@@ -408,7 +407,7 @@ void func_8009121C(void)
         }
     }
     scale = clamp((D_800F1DC4 * 4) + (D_800F1DC4 * 2), 12, 90);
-    D_800F1DA4 = scale + (scale >> 1) + (scale >> 2);
+    D_800F1D98[6] = scale + (scale >> 1) + (scale >> 2);
 }
 
 void setParticleEffectDrift(int enabled) { particleEffectDrift = enabled; }

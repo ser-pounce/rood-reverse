@@ -6,6 +6,7 @@
 #include "src/SLUS_010.40/pad.h"
 #include "src/SLUS_010.40/sfx.h"
 #include "src/SLUS_010.40/sound.h"
+#include "src/BATTLE/BATTLE.PRG/146C.h"
 #include "src/BATTLE/BATTLE.PRG/battleUi.h"
 #include "src/BATTLE/BATTLE.PRG/battleUnk.h"
 #include "src/BATTLE/BATTLE.PRG/menuState.h"

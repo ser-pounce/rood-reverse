@@ -10,6 +10,7 @@
 #include "src/SLUS_010.40/memory.h"
 #include "src/SLUS_010.40/pad.h"
 #include "src/SLUS_010.40/sound.h"
+#include "src/BATTLE/BATTLE.PRG/146C.h"
 #include "src/BATTLE/BATTLE.PRG/2EA3C.h"
 #include "src/BATTLE/BATTLE.PRG/573B8.h"
 #include "src/BATTLE/BATTLE.PRG/battleUi.h"

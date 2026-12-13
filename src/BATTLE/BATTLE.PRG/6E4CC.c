@@ -497,6 +497,11 @@ void func_800D6E44(func_800D2904_t* node)
     }
 }
 
+// The resident effect file, identical to data/EFFECT/E000.P
+static u_char residentEffect[] = {
+#embed "build/data/EFFECT/E000.P"
+};
+
 void func_800D7814(void)
 {
     D_800F568C = NULL;
@@ -508,7 +513,7 @@ void func_800D7814(void)
     D_800F57A0.unkD0 = &D_800F53C0;
     D_800F56C8.unkD0 = &D_800F5230;
     func_800D7890(0);
-    func_800D8060(&D_800EC4BC);
+    func_800D8060((PFile*)residentEffect);
 }
 
 void func_800D7890(int arg0)

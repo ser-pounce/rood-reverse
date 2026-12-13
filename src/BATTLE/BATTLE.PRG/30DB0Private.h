@@ -2,13 +2,15 @@
 #include "common.h"
 #include "30DB0.h"
 
-extern D_800F2458_t D_800F2458;
-VS_HIDDEN(D_800F2458);
-
 extern u_char D_800E8F90[];
 VS_HIDDEN(D_800E8F90);
 
+// Avoids breaking .bss order
+#ifndef VS_30DB0_INCLUDE
+extern D_800F2458_t D_800F2458;
 extern char D_800F49E4;
+#endif
+VS_HIDDEN(D_800F2458);
 VS_HIDDEN(D_800F49E4);
 
 void func_80099960(void* arg0);

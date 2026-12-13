@@ -28,18 +28,6 @@ typedef struct {
     char unk8[0x78F8];
 } func_8009C378_t;
 
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    char unk10;
-    char unk11;
-} D_800F4590_t;
-
-extern D_800F4590_t* D_800F4590[];
-extern int D_800F4594;
-extern char D_800F49DC;
 void func_8009C378(func_8009C378_t*, func_8009C378_t*);
 
 void func_800B28A8(D_800F4538_t*, MATRIX*, int);

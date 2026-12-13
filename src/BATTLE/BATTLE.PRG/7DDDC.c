@@ -2,6 +2,7 @@
 #include "6E4CCPrivate.h"
 #include "7EE98Private.h"
 #include "146CPrivate.h"
+#include "30DB0.h"
 #include "entity.h"
 #include "mpdPrivate.h"
 #include "scratch.h"

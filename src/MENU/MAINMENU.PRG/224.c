@@ -2,6 +2,7 @@
 #include "224.h"
 #include "src/SLUS_010.40/gameState.h"
 #include "src/SLUS_010.40/memory.h"
+#include "src/BATTLE/BATTLE.PRG/30DB0.h"
 #include "src/BATTLE/BATTLE.PRG/2842C.h"
 #include "src/BATTLE/BATTLE.PRG/40564.h"
 #include "src/BATTLE/BATTLE.PRG/44F14.h"
@@ -105,8 +106,8 @@ void func_800F9CB0(void)
     temp_s0 = D_800F4538[1];
 
     for (i = 0; i < 2; ++i) {
-        if (D_800F4590[i] != NULL) {
-            D_800F4590[i]->unk8 |= 0x10;
+        if (vs_battle_wepModels[2 + i] != NULL) {
+            vs_battle_wepModels[2 + i]->unk8_4 = 1;
         }
     }
 

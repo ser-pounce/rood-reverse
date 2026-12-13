@@ -552,13 +552,13 @@ void func_800FA35C(UNUSED int startState)
     zoneContext.mapId = 0;
     zoneContext.zndId = 0;
     zoneContext.unk18 = 0;
-    zoneContext.mpdCdFile = NULL;
+    zoneContext.mpd.cdFile = NULL;
     zoneContext.zndCdFile = NULL;
-    zoneContext.mpdData = NULL;
+    zoneContext.mpd.data = NULL;
     zoneContext.zndData = NULL;
     zoneContext.musicSlot = 0;
     zoneContext.musicId = 0;
-    zoneContext.unk30 = 1;
+    zoneContext.switchMusic = 1;
     zoneContext.unk14 = 0;
     vs_battle_spawnPoint = vs_main_spawnPoint;
     vs_battle_screenTransitionEffect = 0;
@@ -618,7 +618,7 @@ static void func_800FA6B8(void)
     D_800F1CBC = vs_main_allocHeap(0x80);
     vs_battle_doorEntered = -1;
     D_800F1BA4 = 0;
-    D_800F1BB6 = 0;
+    D_800F1BB0.unk6 = 0;
     vs_battle_submenuState = 0;
     vs_battle_sceneBuffer = NULL;
     D_800F1CD6 = 1;

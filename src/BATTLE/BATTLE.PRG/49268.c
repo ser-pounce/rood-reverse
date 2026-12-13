@@ -11,8 +11,6 @@
 #include "vs_inline_c.h"
 #include <inline_c.h>
 
-extern MATRIX D_800F3C78;
-
 void func_800B1A68(D_800F45E0_t* object, MATRIX* camera)
 {
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
@@ -81,8 +79,8 @@ void func_800B1A68(D_800F45E0_t* object, MATRIX* camera)
 
     func_800B196C(camera, &scratch->matrix);
 composed:
-    func_800B396C(&scratch->matrix, &D_800F3C58.scale);
-    D_800F3C58.bones[0] = scratch->matrix;
+    func_800B396C(&scratch->matrix, &D_800F2458.scale);
+    D_800F2458.bones[0] = scratch->matrix;
     object->bones[0] = scratch->matrix;
 
     if (object->unk0.unk2C != 64 || object->unk0.unk2E != 64
@@ -91,11 +89,11 @@ composed:
             &scratch->scale, object->unk0.unk2C, object->unk0.unk2E, object->unk0.unk30);
         applyVector(&scratch->scale, 64, 64, 64, *=);
         func_800B396C(&scratch->matrix, &scratch->scale);
-        D_800F3C58.bones[0] = scratch->matrix;
+        D_800F2458.bones[0] = scratch->matrix;
         object->bones[0] = scratch->matrix;
     }
 
-    D_800F3C78 = scratch->matrix;
+    *(D_800F2458.bones + 1) = scratch->matrix;
     object->bones[1] = scratch->matrix;
 
     if (!object->unk0.visible
@@ -158,7 +156,7 @@ void func_800B217C(vs_WepModels* weapon, MATRIX* source)
         func_800B396C(&scratch->matrix, &scratch->scale);
     }
 
-    D_800F3C58.bones[0] = scratch->matrix;
+    *D_800F2458.bones = scratch->matrix;
     weapon->unk20[0] = scratch->matrix;
     scratch->position.vx = scratch->position.vy = 0;
 
@@ -178,8 +176,8 @@ void func_800B217C(vs_WepModels* weapon, MATRIX* source)
         *(int*)&scratch->rotation &= 0x0FFF0FFF;
         *(int*)&scratch->rotation.vz &= 0xFFF;
         func_800B17F0(&scratch->rotation, &scratch->matrix);
-        func_800B196C(&D_800F3C58.bones[parentBone], &scratch->matrix);
-        D_800F3C58.bones[i] = scratch->matrix;
+        func_800B196C(&D_800F2458.bones[parentBone], &scratch->matrix);
+        *(D_800F2458.bones + i) = scratch->matrix;
         weapon->unk20[i] = scratch->matrix;
     }
 

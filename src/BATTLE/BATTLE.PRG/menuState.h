@@ -34,9 +34,5 @@ void func_8008A4DC(int arg0);
 int func_8008A4FC(void);
 void func_8008A6FC(void);
 void vs_battle_parseTim(u_long*, TIM_IMAGE*);
-extern vs_LootListNode* lootListHead;
-extern ManualDisplayState vs_battle_manualDisplayState;
-extern vs_Menu9CursorMemory vs_battle_menu9CursorMemory;
-extern int vs_battle_submenuState;
 
 void vs_battle_setStateFlag(short id, char value);

@@ -104,9 +104,11 @@ void func_800B28A8(D_800F4538_t* actor, MATRIX* camera, int mode)
         setVector(
             &scratch->scale, actor->unk0.unk2E, actor->unk0.unk30, actor->unk0.unk2C);
         func_800B396C(&scratch->matrix, &scratch->scale);
+        *D_800F2458.bones = scratch->matrix;
+    } else {
+        *D_800F2458.bones = scratch->matrix;
     }
 
-    D_800F3C58.bones[0] = scratch->matrix;
     D_800F2458.boneScale[0].vx = scratch->scale.vx = actor->unk704.unk150[0].vx;
     D_800F2458.boneScale[0].vy = scratch->scale.vy = actor->unk704.unk150[0].vy;
     D_800F2458.boneScale[0].vz = scratch->scale.vz = actor->unk704.unk150[0].vz;

@@ -1,5 +1,6 @@
 #include "common.h"
 #include "src/SLUS_010.40/memory.h"
+#include "src/BATTLE/BATTLE.PRG/146C.h"
 #include "src/BATTLE/BATTLE.PRG/2842C.h"
 #include "src/BATTLE/BATTLE.PRG/30DB0.h"
 #include "src/BATTLE/BATTLE.PRG/44F14.h"
@@ -34,7 +35,7 @@ int loadObjectData(int category, int wepId, int material)
 
             func_8009AA84(0);
 
-            if (D_800F4594 && func_80109320(category)) {
+            if (vs_battle_wepModels[3] && func_80109320(category)) {
                 func_8009AA84(1);
             }
         }
@@ -65,8 +66,8 @@ int loadObjectData(int category, int wepId, int material)
         vs_main_memcpy(&temp_s1->unk704, &temp_s1->unkC54, sizeof temp_s1->unk704);
 
         for (i = 0; i < 2; ++i) {
-            if (D_800F4590[i] != NULL) {
-                D_800F4590[i]->unk11 = 0;
+            if (vs_battle_wepModels[2 + i] != NULL) {
+                vs_battle_wepModels[2 + i]->unk11 = 0;
             }
         }
 

@@ -43,6 +43,18 @@ typedef struct {
 } MpdEnemy;
 
 typedef struct {
+    short unk0;
+    short unk2;
+    short unk4;
+    short unk6;
+    short unk8;
+    short unkA;
+    int unkC;
+    vs_CdQueueSlot* cdFile;
+    void* data;
+} ZoneContextMpd;
+
+typedef struct {
     int zndId;
     vs_CdFile* mpdLbas;
     int zndEnemyCount;
@@ -55,21 +67,14 @@ typedef struct {
     void* zndData;
     int musicId;
     int musicSlot;
-    int unk30;
+    int switchMusic;
     int mapId;
     int unk38;
     short unk3C;
     short unk3E;
     ZoneContextBounds bounds;
-    int unk48;
-    int unk4C;
-    int unk50;
-    int unk54;
-    vs_CdQueueSlot* mpdCdFile;
-    void* mpdData;
+    ZoneContextMpd mpd;
     u_int mpdEnemyCount;
     MpdEnemy* mpdEnemies;
     int unk68;
 } ZoneContext;
-
-extern ZoneContext zoneContext;

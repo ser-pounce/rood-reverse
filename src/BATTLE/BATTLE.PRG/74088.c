@@ -1,5 +1,6 @@
 #include "common.h"
 #define VS_74088_INCLUDE
+#include "30DB0.h"
 #include "74088Private.h"
 #undef VS_74088_INCLUDE
 #include "6E4CCPrivate.h"

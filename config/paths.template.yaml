@@ -1,0 +1,8 @@
+options:
+  basename: @NAME@
+  target_path: data/@NAME@
+  elf_path: @BUILD@/data/@NAME@.sym.elf
+  asm_path: @BUILD@/src/@NAME@
+  src_path: src/@NAME@
+  asset_path: @BUILD@/assets/@NAME@
+  ld_script_path: @BUILD@/config/@NAME@/link.ld

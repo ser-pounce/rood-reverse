@@ -1,12 +1,4 @@
 sha1: fababcfd4325d42f350d95b3472874affeb0e48c
-options:
-  basename: SLUS_010.40
-  target_path: data/SLUS_010.40
-  elf_path: build/data/SLUS_010.40.sym.elf
-  asm_path: build/src/SLUS_010.40
-  src_path: src/SLUS_010.40
-  asset_path: build/assets/SLUS_010.40
-  ld_script_path: build/config/SLUS_010.40/link.ld
 
 segments:
   - {start: 0, type: header, extract: false}
@@ -186,21 +178,21 @@ segments:
     align: 4
     subsegments:
       - [0x31724, hasm, 31724]
-      - [0x31D08, hasm, libgte/MTX_005]  # |
-      - [0x31D34, hasm, libgte/REG13]    # |
-      - [0x31D40, hasm, libgte/REG12]    # |
-      - [0x31D58, hasm, libgte/REG11]    # |
-      - [0x31D78, hasm, libgte/MTX_12]   # |
-      - [0x31D98, hasm, libgte/MTX_09]   # |
-      - [0x31DC8, hasm, libgte/MTX_004]  # |
-      - [0x31F24, hasm, libgte/MTX_06]   # |- Presumably compiled as raw ASM 
-      - [0x31F7C, hasm, libgte/MTX_05]   # |
-      - [0x31FC8, hasm, libgte/SMP_05]   # |
-      - [0x31FEC, hasm, libgte/SMP_04]   # |
-      - [0x32014, hasm, libgte/SMP_02]   # |
-      - [0x32040, hasm, libgte/CMB_02]   # |
-      - [0x320BC, hasm, libgte/MTX_07]   # |
-      - [0x320DC, hasm, libgte/CMB_00]   # |
+      - [0x31D08, hasm, libgte/MTX_005]
+      - [0x31D34, hasm, libgte/REG13]
+      - [0x31D40, hasm, libgte/REG12]
+      - [0x31D58, hasm, libgte/REG11]
+      - [0x31D78, hasm, libgte/MTX_12]
+      - [0x31D98, hasm, libgte/MTX_09]
+      - [0x31DC8, hasm, libgte/MTX_004]
+      - [0x31F24, hasm, libgte/MTX_06]
+      - [0x31F7C, hasm, libgte/MTX_05]
+      - [0x31FC8, hasm, libgte/SMP_05]
+      - [0x31FEC, hasm, libgte/SMP_04]
+      - [0x32014, hasm, libgte/SMP_02]
+      - [0x32040, hasm, libgte/CMB_02]
+      - [0x320BC, hasm, libgte/MTX_07]
+      - [0x320DC, hasm, libgte/CMB_00]
       - [0x32154, hasm, 32154]
   - start: 0x32568
     type: code

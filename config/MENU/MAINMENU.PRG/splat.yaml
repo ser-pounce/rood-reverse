@@ -1,13 +1,4 @@
 sha1: 364de35cb5d94da6f3545951277acd89e8796e69
-options:
-  basename: MENU/MAINMENU.PRG
-  target_path: data/MENU/MAINMENU.PRG
-  elf_path: build/data/MENU/MAINMENU.PRG.sym.elf
-  asm_path: build/src/MENU/MAINMENU.PRG
-  src_path: src/MENU/MAINMENU.PRG
-  asset_path: build/assets/MENU/MAINMENU.PRG
-  ld_script_path: build/config/MENU/MAINMENU.PRG/link.ld
-  auto_link_sections: [.rodata, .data, .bss]
 
 segments:
   - name: MAINMENU.PRG

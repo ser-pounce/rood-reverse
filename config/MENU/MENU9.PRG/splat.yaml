@@ -9,7 +9,6 @@ options:
   ld_script_path: build/config/MENU/MENU9.PRG/link.ld
   create_undefined_funcs_auto: false
   create_undefined_syms_auto: false
-  subalign: 4
   auto_link_sections: [.rodata, .data, .bss]
 
 segments:

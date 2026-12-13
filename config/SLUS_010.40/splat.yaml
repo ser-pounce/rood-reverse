@@ -9,7 +9,6 @@ options:
   ld_script_path: build/config/SLUS_010.40/link.ld
   create_undefined_funcs_auto: false
   create_undefined_syms_auto: false
-  subalign: 4
   # TODO: drop once splat's default linker script generator stops discarding top-level pad segments
   ld_legacy_generation: true
 

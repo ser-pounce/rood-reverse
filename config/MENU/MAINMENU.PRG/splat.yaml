@@ -9,7 +9,6 @@ options:
   ld_script_path: build/config/MENU/MAINMENU.PRG/link.ld
   create_undefined_funcs_auto: false
   create_undefined_syms_auto: false
-  subalign: 4
   auto_link_sections: [.rodata, .data, .bss]
 
 segments:
@@ -17,7 +16,7 @@ segments:
     start: 0x0
     type: code
     vram: 0x800F9800
-    align: 1
+    align: 4
     subsegments:
       - [0x224, c]
       - [0xC48, c]

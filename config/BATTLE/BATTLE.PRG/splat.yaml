@@ -9,7 +9,6 @@ options:
   ld_script_path: build/config/BATTLE/BATTLE.PRG/link.ld
   create_undefined_funcs_auto: false
   create_undefined_syms_auto: false
-  subalign: 4
 
 segments:
   - name: BATTLE.PRG

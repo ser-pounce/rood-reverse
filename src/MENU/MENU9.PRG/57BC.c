@@ -40,16 +40,12 @@ int vs_menu9_loadZud(int zudIndex)
     return 1;
 }
 
-VS_HIDDEN(vs_menu9_loadZud);
-
 void vs_menu9_freeZud(void)
 {
     func_8009CFB0(1);
     func_8009CFB0(16);
     vs_menu9_freeZudFile();
 }
-
-VS_HIDDEN(vs_menu9_freeZud);
 
 void func_801080C8(void)
 {
@@ -63,4 +59,6 @@ void func_801080C8(void)
     vs_battle_setActorEdgeHighlight(1, 0, NULL, NULL);
 }
 
+VS_HIDDEN(vs_menu9_loadZud);
+VS_HIDDEN(vs_menu9_freeZud);
 VS_HIDDEN(func_801080C8);

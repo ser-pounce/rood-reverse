@@ -111,3 +111,7 @@ void func_800DC0D0(void)
         state = state->unk1A0;
     } while (state != NULL);
 }
+
+VS_HIDDEN(func_800DBF00);
+VS_HIDDEN(func_800DBFE4);
+VS_HIDDEN(func_800DC0D0);

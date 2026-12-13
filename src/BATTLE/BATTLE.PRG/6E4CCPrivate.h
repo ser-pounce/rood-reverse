@@ -404,592 +404,203 @@ typedef struct {
 } D_800F58C8_t;
 
 void func_800D7890(int arg0);
-VS_HIDDEN(func_800D7890);
-
 void func_800D78B8(void);
-VS_HIDDEN(func_800D78B8);
-
 void func_800D78CC(void);
-VS_HIDDEN(func_800D78CC);
-
 int func_800D7BF8(void);
-VS_HIDDEN(func_800D7BF8);
-
 void func_800D7C5C(void);
-VS_HIDDEN(func_800D7C5C);
-
 int func_800D7CFC(void);
-VS_HIDDEN(func_800D7CFC);
-
 int func_800D7EF4(void);
-VS_HIDDEN(func_800D7EF4);
-
 void func_800D8060(PFile* arg0);
-VS_HIDDEN(func_800D8060);
-
 void func_800D7814(void);
-VS_HIDDEN(func_800D7814);
-
 void func_800D78F0(void);
-VS_HIDDEN(func_800D78F0);
-
 void func_800DC638(void);
-VS_HIDDEN(func_800DC638);
-
 void func_800E527C(int, int, int);
-VS_HIDDEN(func_800E527C);
-
 void func_800E4C1C(int, int);
-VS_HIDDEN(func_800E4C1C);
-
 void func_800E4C28(int, int);
-VS_HIDDEN(func_800E4C28);
-
 int func_800E5154(int);
-VS_HIDDEN(func_800E5154);
-
 void func_800E5998(void);
-VS_HIDDEN(func_800E5998);
-
 void func_800E6158(void);
-VS_HIDDEN(func_800E6158);
-
 int func_800E6178(Actor*, short);
-VS_HIDDEN(func_800E6178);
-
 short func_800E6694(int actorId);
-VS_HIDDEN(func_800E6694);
-
 void func_800E6700(int);
-VS_HIDDEN(func_800E6700);
-
 void func_800E68EC(int, int);
-VS_HIDDEN(func_800E68EC);
-
 void func_800E6B24(int);
-VS_HIDDEN(func_800E6B24);
-
 int func_800E6C34(SVECTOR*, SVECTOR*, SVECTOR*, int);
-VS_HIDDEN(func_800E6C34);
-
 void func_800E6F1C(void);
-VS_HIDDEN(func_800E6F1C);
-
 void func_800E7454(Actor*);
-VS_HIDDEN(func_800E7454);
-
 void func_800E7608(int);
-VS_HIDDEN(func_800E7608);
-
 int func_800E45B4(void);
-VS_HIDDEN(func_800E45B4);
-
 void func_800E511C(void);
-VS_HIDDEN(func_800E511C);
-
 void func_800E5308(void);
-VS_HIDDEN(func_800E5308);
-
 int getMainMenuLba(void);
-VS_HIDDEN(getMainMenuLba);
-
 int loadEffPurge(void);
-VS_HIDDEN(loadEffPurge);
-
 void func_800E685C(int, int, int);
-VS_HIDDEN(func_800E685C);
-
 void func_800E6898(D_800F45E0_t*);
-VS_HIDDEN(func_800E6898);
-
 void func_800E68A0(D_800F45E0_t*);
-VS_HIDDEN(func_800E68A0);
-
 void func_800E4BD8(int);
-VS_HIDDEN(func_800E4BD8);
-
 void func_800D6E24(func_800D2904_t*, void*);
-VS_HIDDEN(func_800D6E24);
-
 void func_800D6E44(func_800D2904_t*);
-VS_HIDDEN(func_800D6E44);
-
 void parsePfileBlock1(PFileBlock1*);
-VS_HIDDEN(parsePfileBlock1);
-
 void parsePfileSfxBank(void*);
-VS_HIDDEN(parsePfileSfxBank);
-
 void parsePfileSampleStream(void*);
-VS_HIDDEN(parsePfileSampleStream);
-
 void func_800D820C(int, int);
-VS_HIDDEN(func_800D820C);
-
 void func_800D821C(func_800E78F4_t*);
-VS_HIDDEN(func_800D821C);
-
 void func_800D8260(func_800E78F4_t*, int, int);
-VS_HIDDEN(func_800D8260);
-
 int func_800D826C(func_800E78F4_t*);
-VS_HIDDEN(func_800D826C);
-
 void func_800D8280(func_800E78F4_t*);
-VS_HIDDEN(func_800D8280);
-
 void func_800D82A8(int);
-VS_HIDDEN(func_800D82A8);
-
 void func_800D82CC(func_800E78F4_t*);
-VS_HIDDEN(func_800D82CC);
-
 int func_800D836C(func_800E78F4_t*);
-VS_HIDDEN(func_800D836C);
-
 u_int func_800D8400(func_800E78F4_t*, int, int, int);
-VS_HIDDEN(func_800D8400);
-
 int func_800D85D8(func_800E78F4_t*);
-VS_HIDDEN(func_800D85D8);
-
 void func_800D8EF4(void);
-VS_HIDDEN(func_800D8EF4);
-
 void func_800D9538(void);
-VS_HIDDEN(func_800D9538);
-
 int func_800D954C(func_800E78F4_t*, vs_TilePosition);
-VS_HIDDEN(func_800D954C);
-
 int func_800D96C8(func_800E78F4_t*, vs_TilePosition, vs_TilePosition, int);
-VS_HIDDEN(func_800D96C8);
-
 int func_800D98E8(func_800E78F4_t*, int);
-VS_HIDDEN(func_800D98E8);
-
 int func_800D9B6C(func_800E78F4_t*, int);
-VS_HIDDEN(func_800D9B6C);
-
 void func_800D9DD8(func_800E78F4_t*);
-VS_HIDDEN(func_800D9DD8);
-
 int func_800D9E18(func_800E78F4_t*, func_800DCAA0_t*);
-VS_HIDDEN(func_800D9E18);
-
 int func_800DA1D4(func_800E78F4_t*);
-VS_HIDDEN(func_800DA1D4);
-
 int func_800DA5CC(func_800E78F4_t*);
-VS_HIDDEN(func_800DA5CC);
-
 int func_800DA6A4(func_800E78F4_t*);
-VS_HIDDEN(func_800DA6A4);
-
 int func_800DA738(func_800E78F4_t*);
-VS_HIDDEN(func_800DA738);
-
 int func_800DAA6C(func_800E78F4_t*);
-VS_HIDDEN(func_800DAA6C);
-
 int func_800DAAD8(func_800E78F4_t*);
-VS_HIDDEN(func_800DAAD8);
-
 int func_800DAD9C(func_800E78F4_t*);
-VS_HIDDEN(func_800DAD9C);
-
 void func_800DAED0(void);
-VS_HIDDEN(func_800DAED0);
-
 int func_800DB0BC(func_800E78F4_t*);
-VS_HIDDEN(func_800DB0BC);
-
 int func_800DB370(func_800E78F4_t*, int, int, int);
-VS_HIDDEN(func_800DB370);
-
 int func_800DB4AC(func_800E78F4_t*, int);
-VS_HIDDEN(func_800DB4AC);
-
 void func_800DB5B0(func_800E78F4_t*);
-VS_HIDDEN(func_800DB5B0);
-
 void func_800DB5B8(func_800E78F4_t*, vs_TilePosition, int);
-VS_HIDDEN(func_800DB5B8);
-
 void func_800DB5DC(func_800E78F4_t*, vs_TilePosition, int);
-VS_HIDDEN(func_800DB5DC);
-
 void func_800DB5FC(func_800E78F4_t*);
-VS_HIDDEN(func_800DB5FC);
-
 int func_800DB61C(func_800E78F4_t*, int);
-VS_HIDDEN(func_800DB61C);
-
 int func_800DB74C(func_800E78F4_t*, int);
-VS_HIDDEN(func_800DB74C);
-
 void func_800DB7B4(func_800E78F4_t*);
-VS_HIDDEN(func_800DB7B4);
-
 void func_800DB820(func_800E78F4_t*);
-VS_HIDDEN(func_800DB820);
-
 int func_800DB8AC(func_800E78F4_t*, func_800DCAA0_t*);
-VS_HIDDEN(func_800DB8AC);
-
 u_int func_800DB93C(func_800E78F4_t*, vs_TilePosition, int, vs_TilePosition);
-VS_HIDDEN(func_800DB93C);
-
 int func_800DBA4C(func_800E78F4_t*);
-VS_HIDDEN(func_800DBA4C);
-
 int func_800DBA88(func_800E78F4_t*);
-VS_HIDDEN(func_800DBA88);
-
 int func_800DBB2C(func_800E78F4_t*, vs_TilePosition*, int);
-VS_HIDDEN(func_800DBB2C);
-
 int func_800DBB98(func_800E78F4_t*);
-VS_HIDDEN(func_800DBB98);
-
 int D_800DBC0C(func_800E78F4_t*);
-VS_HIDDEN(D_800DBC0C);
-
 int func_800DBC60(func_800E78F4_t*, func_800DCAA0_t*);
-VS_HIDDEN(func_800DBC60);
-
 int func_800DBCB4(func_800E78F4_t*, func_800DCAA0_t*);
-VS_HIDDEN(func_800DBCB4);
-
 int func_800DBD80(func_800E78F4_t*, func_800DCAA0_t*);
-VS_HIDDEN(func_800DBD80);
-
 void func_800DBF00(func_800E78F4_t*);
-VS_HIDDEN(func_800DBF00);
-
 void func_800DBFE4(func_800E78F4_t*);
-VS_HIDDEN(func_800DBFE4);
-
 void func_800DC0D0(void);
-VS_HIDDEN(func_800DC0D0);
-
 void func_800DC19C(func_800E78F4_t*);
-VS_HIDDEN(func_800DC19C);
-
 void func_800DC210(func_800E78F4_t*, int);
-VS_HIDDEN(func_800DC210);
-
 int func_800DC284(int, int, int, int);
-VS_HIDDEN(func_800DC284);
-
 void func_800DC2E0(func_800DCAA0_t*, func_800DCAA0_t*);
-VS_HIDDEN(func_800DC2E0);
-
 void func_800DC30C(short*, short*, int, int);
-VS_HIDDEN(func_800DC30C);
-
 void func_800DC344(func_800E78F4_t*, func_800DCAA0_t*);
-VS_HIDDEN(func_800DC344);
-
 void func_800DC3CC(func_800E78F4_t*);
-VS_HIDDEN(func_800DC3CC);
-
 void func_800DC3E8(vs_ActorStats*, vs_ActorStats*);
-VS_HIDDEN(func_800DC3E8);
-
 void func_800DC424(func_800DC888_t*);
-VS_HIDDEN(func_800DC424);
-
 int func_800DC484(int, int);
-VS_HIDDEN(func_800DC484);
-
 int func_800DC48C(int, int);
-VS_HIDDEN(func_800DC48C);
-
 void func_800DC4F0(func_800DCAA0_t*, vs_Action*);
-VS_HIDDEN(func_800DC4F0);
-
 void func_800DC574(func_800E78F4_t*, int);
-VS_HIDDEN(func_800DC574);
-
 void func_800DC784(func_800E78F4_t*, int);
-VS_HIDDEN(func_800DC784);
-
 void func_800DC810(D_800F19CC_t2*);
-VS_HIDDEN(func_800DC810);
-
 void func_800DEEFC(func_800E78F4_t*, int);
-VS_HIDDEN(func_800DEEFC);
-
 void func_800DFA54(int, int, int, vs_TilePosition*);
-VS_HIDDEN(func_800DFA54);
-
 int func_800DFBCC(func_800E78F4_t*, int, int);
-VS_HIDDEN(func_800DFBCC);
-
 int func_800E0678(func_800E78F4_t*, int);
-VS_HIDDEN(func_800E0678);
-
 int func_800E0918(func_800E78F4_t*, int, int);
-VS_HIDDEN(func_800E0918);
-
 void func_800E0A68(func_800E78F4_t*, int);
-VS_HIDDEN(func_800E0A68);
-
 void func_800E1238(func_800E78F4_t*, int);
-VS_HIDDEN(func_800E1238);
-
 void func_800E1388(func_800E78F4_t*, vs_TilePosition, int, u_int);
-VS_HIDDEN(func_800E1388);
-
 void func_800E153C(func_800E78F4_t*, int);
-VS_HIDDEN(func_800E153C);
-
 void func_800E1764(func_800E78F4_t*, int);
-VS_HIDDEN(func_800E1764);
-
 int func_800E1BB8(func_800E78F4_t*, vs_TilePosition, u_int, int);
-VS_HIDDEN(func_800E1BB8);
-
 void func_800E1EAC(func_800E78F4_t*, vs_TilePosition, u_int);
-VS_HIDDEN(func_800E1EAC);
-
 void func_800E23AC(func_800E78F4_t*);
-VS_HIDDEN(func_800E23AC);
-
 int func_800E24EC(func_800E78F4_t*, int);
-VS_HIDDEN(func_800E24EC);
-
 int func_800E2B2C(func_800E78F4_t*, int);
-VS_HIDDEN(func_800E2B2C);
-
 void func_800E2CCC(func_800E78F4_t*);
-VS_HIDDEN(func_800E2CCC);
-
 void func_800E3600(func_800E78F4_t*, u_int, int);
-VS_HIDDEN(func_800E3600);
-
 int func_800E3C30(func_800E78F4_t*, int, int, func_800E3D5C_t);
-VS_HIDDEN(func_800E3C30);
-
 int func_800E3C3C(func_800E78F4_t*, int, int, func_800E3D5C_t);
-VS_HIDDEN(func_800E3C3C);
-
 int func_800E3C48(func_800E78F4_t*, int, func_800E3D5C_t);
-VS_HIDDEN(func_800E3C48);
-
 int func_800E3D5C(func_800E78F4_t*, func_800E3D5C_t);
-VS_HIDDEN(func_800E3D5C);
-
 int func_800E3EAC(func_800E78F4_t*, int, int, func_800E3D5C_t);
-VS_HIDDEN(func_800E3EAC);
-
 int func_800E3FF4(func_800E78F4_t*, int, int, func_800E3D5C_t);
-VS_HIDDEN(func_800E3FF4);
-
 int func_800E40F0(func_800E78F4_t*, int, func_800E3D5C_t);
-VS_HIDDEN(func_800E40F0);
-
 int func_800E4180(func_800E78F4_t*, int, int, int);
-VS_HIDDEN(func_800E4180);
-
 void func_800E4288(void*, int);
-VS_HIDDEN(func_800E4288);
-
 int func_800E42D4(int, int);
-VS_HIDDEN(func_800E42D4);
-
 int func_800E42E0(vs_TilePosition);
-VS_HIDDEN(func_800E42E0);
-
 int func_800E42EC(int, int);
-VS_HIDDEN(func_800E42EC);
-
 int func_800E4318(int, int);
-VS_HIDDEN(func_800E4318);
-
 int func_800E4320(int, int);
-VS_HIDDEN(func_800E4320);
-
 void func_800E4358(func_800E78F4_t*);
-VS_HIDDEN(func_800E4358);
-
 int func_800E437C(SVECTOR*, SVECTOR*, int, u_int);
-VS_HIDDEN(func_800E437C);
-
 int func_800E44E8(SVECTOR*, SVECTOR*, int, int);
-VS_HIDDEN(func_800E44E8);
-
 int func_800E45D4(int);
-VS_HIDDEN(func_800E45D4);
-
 u_int func_800E45F4(vs_TilePosition, vs_TilePosition);
-VS_HIDDEN(func_800E45F4);
-
 int func_800E4624(SVECTOR*, SVECTOR*, int, int);
-VS_HIDDEN(func_800E4624);
-
 u_int func_800E4660(int, int, int);
-VS_HIDDEN(func_800E4660);
-
 int func_800E4690(vs_TilePosition, int);
-VS_HIDDEN(func_800E4690);
-
 int func_800E4764(func_800E78F4_t*, int*, int*);
-VS_HIDDEN(func_800E4764);
-
 int func_800E47E4(func_800E78F4_t*, u_int);
-VS_HIDDEN(func_800E47E4);
-
 void func_800E48A8(func_800E78F4_t*, int, int);
-VS_HIDDEN(func_800E48A8);
-
 void func_800E48F8(func_800E78F4_t*);
-VS_HIDDEN(func_800E48F8);
-
 void func_800E4904(func_800E78F4_t*);
-VS_HIDDEN(func_800E4904);
-
 u_int func_800E49D8(func_800E78F4_t*, u_int, int, int);
-VS_HIDDEN(func_800E49D8);
-
 void func_800E4B10(func_800E78F4_t*);
-VS_HIDDEN(func_800E4B10);
-
 void func_800E4B18(func_800E78F4_t*);
-VS_HIDDEN(func_800E4B18);
-
 void func_800E4B2C(func_800E78F4_t*, int);
-VS_HIDDEN(func_800E4B2C);
-
 void func_800E4B70(func_800E78F4_t*, int);
-VS_HIDDEN(func_800E4B70);
-
 void func_800E4BB8(func_800E78F4_t*);
-VS_HIDDEN(func_800E4BB8);
-
 void func_800E4BE0(int);
-VS_HIDDEN(func_800E4BE0);
-
 void func_800E4C8C(func_800E78F4_t*);
-VS_HIDDEN(func_800E4C8C);
-
 void func_800E4CE8(func_800E78F4_t*);
-VS_HIDDEN(func_800E4CE8);
-
 int func_800E4CF4(func_800E78F4_t*, func_800DCAA0_t*, int);
-VS_HIDDEN(func_800E4CF4);
-
 int func_800E4DF8(func_800E78F4_t*, int, int);
-VS_HIDDEN(func_800E4DF8);
-
 void func_800E4F14(func_800E78F4_t*);
-VS_HIDDEN(func_800E4F14);
-
 int func_800E4FB0(func_800E78F4_t*, int, int);
-VS_HIDDEN(func_800E4FB0);
-
 void func_800E4FE0(func_800E78F4_t*, int);
-VS_HIDDEN(func_800E4FE0);
-
 void func_800E5030(func_800E78F4_t*, int);
-VS_HIDDEN(func_800E5030);
-
 void func_800E50A0(func_800E78F4_t*, int, int);
-VS_HIDDEN(func_800E50A0);
-
 void func_800E50C8(void);
-VS_HIDDEN(func_800E50C8);
-
 void func_800E5100(void);
-VS_HIDDEN(func_800E5100);
-
 void func_800E5110(void);
-VS_HIDDEN(func_800E5110);
-
 void func_800E5240(int);
-VS_HIDDEN(func_800E5240);
-
 void func_800E6098(void);
-VS_HIDDEN(func_800E6098);
-
 void func_800E65DC(void);
-VS_HIDDEN(func_800E65DC);
-
 void func_800E678C(func_800E78F4_t*);
-VS_HIDDEN(func_800E678C);
-
 void func_800E6828(func_800E78F4_t*);
-VS_HIDDEN(func_800E6828);
-
 void func_800E6958(func_800DCAA0_t**, int, int);
-VS_HIDDEN(func_800E6958);
-
 int func_800E6A6C(int, int, int, int);
-VS_HIDDEN(func_800E6A6C);
-
 void func_800E7370(func_800E78F4_t*);
-VS_HIDDEN(func_800E7370);
-
 extern void (*D_800F16BC[])(void);
-VS_HIDDEN(D_800F16BC);
-
 extern signed char D_800F16E0[3][4];
-VS_HIDDEN(D_800F16E0);
-
 extern D_800F16EC_t D_800F16EC[8];
-VS_HIDDEN(D_800F16EC);
-
 extern int D_800F16F4;
-VS_HIDDEN(D_800F16F4);
 
 // Avoids breaking .bss order
 #ifndef VS_6E4CC_INCLUDE
 extern void* pfileBuf;
-VS_HIDDEN(pfileBuf);
-
 extern int D_800F5684;
-VS_HIDDEN(D_800F5684);
-
 extern effectExec effectRenderers[8];
-VS_HIDDEN(effectRenderers);
 #endif
 
 extern func_800E78F4_t* D_800F5878[16];
-VS_HIDDEN(D_800F5878);
-
 extern u_short (*D_800F58B8)[32];
-VS_HIDDEN(D_800F58B8);
-
 extern D_800F58BC_t* D_800F58BC;
-VS_HIDDEN(D_800F58BC);
-
 extern u_int* D_800F58C0;
-VS_HIDDEN(D_800F58C0);
-
 extern int D_800F58C4;
-VS_HIDDEN(D_800F58C4);
-
 extern D_800F58C8_t* D_800F58C8;
-VS_HIDDEN(D_800F58C8);
-
 extern u_char* D_800F58CC;
-VS_HIDDEN(D_800F58CC);
-
 extern u_short (*D_800F58D0)[32];
-VS_HIDDEN(D_800F58D0);
-
 extern int D_800F58D4;
-VS_HIDDEN(D_800F58D4);
-
 extern D_800F58C8_t* D_800F58D8;
-VS_HIDDEN(D_800F58D8);
-
 extern int D_800F58E0;
-VS_HIDDEN(D_800F58E0);
-
 extern int D_800F590C;
-VS_HIDDEN(D_800F590C);
-
 extern D_800F5910_t* D_800F5910;
-VS_HIDDEN(D_800F5910);

@@ -7,3 +7,5 @@ void StSetMask(u_long mask, u_long start, u_long end)
     StStartFrame = start;
     StEndFrame = end;
 }
+
+VS_HIDDEN(StSetMask);

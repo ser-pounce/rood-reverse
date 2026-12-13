@@ -342,3 +342,9 @@ void func_800D9DD8(func_800E78F4_t* arg0)
 }
 
 #endif
+
+VS_HIDDEN(func_800D954C);
+VS_HIDDEN(func_800D96C8);
+VS_HIDDEN(func_800D98E8);
+VS_HIDDEN(func_800D9B6C);
+VS_HIDDEN(func_800D9DD8);

@@ -129,14 +129,8 @@ typedef struct {
 
 extern FontTable fontTable[];
 extern u_long debugFont[];
-VS_HIDDEN(debugFont);
-
 extern UiTable uiTable;
-VS_HIDDEN(uiTable);
-
 extern MenuBg saveMenuBg_clut;
-VS_HIDDEN(saveMenuBg_clut);
-
 static int gameLoadScreen(void)
 {
     enum state {
@@ -1778,3 +1772,7 @@ static void setTitleExitFlags(int cause)
         return;
     }
 }
+
+VS_HIDDEN(debugFont);
+VS_HIDDEN(uiTable);
+VS_HIDDEN(saveMenuBg_clut);

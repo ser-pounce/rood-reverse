@@ -2101,3 +2101,20 @@ void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
     state->unk188 = state->unk190.direction;
     func_800DEEFC(state, 5);
 }
+
+VS_HIDDEN(func_800DFA54);
+VS_HIDDEN(func_800DFBCC);
+VS_HIDDEN(func_800E0678);
+VS_HIDDEN(func_800E0918);
+VS_HIDDEN(func_800E0A68);
+VS_HIDDEN(func_800E1238);
+VS_HIDDEN(func_800E1388);
+VS_HIDDEN(func_800E153C);
+VS_HIDDEN(func_800E1764);
+VS_HIDDEN(func_800E1BB8);
+VS_HIDDEN(func_800E1EAC);
+VS_HIDDEN(func_800E23AC);
+VS_HIDDEN(func_800E24EC);
+VS_HIDDEN(func_800E2B2C);
+VS_HIDDEN(func_800E2CCC);
+VS_HIDDEN(func_800E3600);

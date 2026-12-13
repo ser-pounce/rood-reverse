@@ -7033,3 +7033,41 @@ void (*D_80030760[32])(FSoundChannel*, u_int) = { SoundVM_FE00_SetTempo,
     SoundVM_FE19_KeyOnVolumeSlide, SoundVM_FE1A_SetChannelTenuto,
     SoundVM_FE1B_UnsetChannelTenuto, SoundVM_FE1C_SetKeymap, SoundVM_FE1D_MarkVoicesKeyed,
     SoundVM_FE1E_ClearVoicesKeyed, SoundVM_FE1F_FinishIfMusicQueued };
+
+VS_HIDDEN(TeardownSound);
+VS_HIDDEN(InitSound);
+VS_HIDDEN(Sound_BindAkaoSfxBlob);
+VS_HIDDEN(Sound_GetMusicVolumeById);
+VS_HIDDEN(Sound_GetLoadedMusicBankIds);
+VS_HIDDEN(Sound_GetMusicPosition);
+VS_HIDDEN(Sound_StartFieldMusic);
+VS_HIDDEN(Sound_StopMusicById);
+VS_HIDDEN(Sound_PushMusicState);
+VS_HIDDEN(Sound_ClearSuspendedMusic);
+VS_HIDDEN(Sound_StartMasterAndMusicVolumeFade);
+VS_HIDDEN(Sound_QueueMusic);
+VS_HIDDEN(Sound_PlaySfx);
+VS_HIDDEN(Sound_PlaySfxFromPointer);
+VS_HIDDEN(Sound_EvictSfx);
+VS_HIDDEN(Sound_GetPlayingSfxByGroup);
+VS_HIDDEN(Sound_SfxHasVoiceFlag);
+VS_HIDDEN(Sound_SetSpeakerMode);
+VS_HIDDEN(Sound_SetMusicTargetCue);
+VS_HIDDEN(Sound_FadeSfxVolumeMod);
+VS_HIDDEN(Sound_FadeSfxPanMod);
+VS_HIDDEN(Sound_FadeSfxPitchMod);
+VS_HIDDEN(Sound_FadeMasterVolumeByMusicId);
+VS_HIDDEN(Sound_SetCdVolume);
+VS_HIDDEN(Sound_FadeCdVolume);
+VS_HIDDEN(Sound_FadeTempoScale);
+VS_HIDDEN(Sound_FadeMasterPitchScale);
+VS_HIDDEN(Sound_StopMusic);
+VS_HIDDEN(Sound_StopSfx);
+VS_HIDDEN(Sound_LoadAkaoBankBlocking);
+VS_HIDDEN(IsSpuTransferring);
+VS_HIDDEN(Sound_ResetMusicBankIds);
+VS_HIDDEN(Sound_LoadMusicBank);
+VS_HIDDEN(Sound_LoadSfxBank);
+VS_HIDDEN(Sound_StartSampleStream);
+VS_HIDDEN(Sound_StopSampleStream);
+VS_HIDDEN(Sound_FadeOutSampleStream);

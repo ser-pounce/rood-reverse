@@ -491,3 +491,8 @@ int func_800E6178(Actor* actor, short arg1)
 
     return (arg1 >= 0) && ((arg1 << 26) < 0);
 }
+
+VS_HIDDEN(func_800E5998);
+VS_HIDDEN(func_800E6158);
+VS_HIDDEN(func_800E6178);
+VS_HIDDEN(func_800E6098);

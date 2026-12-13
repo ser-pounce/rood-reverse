@@ -214,3 +214,5 @@ void func_800B217C(vs_WepModels* weapon, MATRIX* source)
         func_800B3CF0(&D_800F2458, weapon, &color, scratch->model);
     }
 }
+
+VS_HIDDEN(func_800B1A68);

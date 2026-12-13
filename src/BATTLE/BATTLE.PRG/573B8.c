@@ -219,3 +219,10 @@ void func_800C0150(void)
         }
     }
 }
+
+VS_HIDDEN(runScript);
+VS_HIDDEN(releaseScriptControl);
+VS_HIDDEN(resolveActorId);
+VS_HIDDEN(evaluateEasing);
+VS_HIDDEN(loadEvt);
+VS_HIDDEN(getShort);

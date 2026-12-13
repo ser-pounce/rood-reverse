@@ -6926,3 +6926,27 @@ int (*normalOpcodeTable[])(u_char*, short) = { vs_battle_script_invalidOpcode,
     vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,
     vs_battle_script_invalidOpcode, vs_battle_script_endScene,
     vs_battle_script_endScene };
+
+VS_HIDDEN(freeScriptCamera);
+VS_HIDDEN(getEventState);
+VS_HIDDEN(getEventId);
+VS_HIDDEN(unloadMpdEventSections);
+VS_HIDDEN(resetZoneFlags);
+VS_HIDDEN(zoneUnloadNop);
+VS_HIDDEN(getStateFlag);
+VS_HIDDEN(signalEventReady);
+VS_HIDDEN(requestEvent);
+VS_HIDDEN(loadMpdEventSections);
+VS_HIDDEN(updateEvent);
+VS_HIDDEN(opcodeLengths);
+VS_HIDDEN(normalOpcodeTable);
+VS_HIDDEN(textBoxStatuses);
+VS_HIDDEN(stopMusicOnSkip);
+VS_HIDDEN(scriptSkipMode);
+VS_HIDDEN(customEasings);
+VS_HIDDEN(scriptWaitFrames);
+VS_HIDDEN(skipRequested);
+VS_HIDDEN(evtCdSlot);
+VS_HIDDEN(actorMoved);
+VS_HIDDEN(D_800F4BF0);
+VS_HIDDEN(evtFile);

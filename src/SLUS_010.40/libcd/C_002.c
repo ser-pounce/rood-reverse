@@ -14,3 +14,5 @@ void StClearRing(void)
     Stsector_offset = 0;
     Stframe_no = 0;
 }
+
+VS_HIDDEN(StClearRing);

@@ -9,7 +9,7 @@
 #include "src/SLUS_010.40/sound.h"
 #include "src/BATTLE/BATTLE.PRG/44F14.h"
 #include "src/BATTLE/BATTLE.PRG/actor.h"
-#include "src/BATTLE/BATTLE.PRG/battleUi.h"
+#include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "src/MENU/MAINMENU.PRG/224.h"
 #include "src/MENU/MAINMENU.PRG/58EC.h"
 #include "build/assets/MENU/MENU3.PRG/menuText.h"

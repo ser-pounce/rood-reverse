@@ -10,3 +10,5 @@ void init_ring_status(u_long first_sector, u_long sector_count)
         *header = 0;
     }
 }
+
+VS_HIDDEN(init_ring_status);

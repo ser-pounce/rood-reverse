@@ -1386,3 +1386,15 @@ u_char func_80099514(u_int x, int z, int layer)
 }
 
 #endif
+
+VS_HIDDEN(func_8009820C);
+VS_HIDDEN(func_800985AC);
+VS_HIDDEN(func_80098648);
+VS_HIDDEN(func_80098F8C);
+VS_HIDDEN(func_8009723C);
+VS_HIDDEN(func_800983F8);
+VS_HIDDEN(func_80098D6C);
+VS_HIDDEN(func_80098160);
+VS_HIDDEN(setFogDepth);
+VS_HIDDEN(func_80098B38);
+VS_HIDDEN(func_80099514);

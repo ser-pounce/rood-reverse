@@ -3,7 +3,6 @@
 #include "src/SLUS_010.40/actions.h"
 #include "src/SLUS_010.40/gameState.h"
 #include "src/SLUS_010.40/pad.h"
-#include "src/BATTLE/BATTLE.PRG/573B8.h"
 #include "src/BATTLE/BATTLE.PRG/mpd.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
 #include "src/MENU/MAINMENU.PRG/58EC.h"
@@ -88,17 +87,12 @@ void setMPCostDirect(int costDecimal, int disabled)
     vs_mainmenu_setActionCost(0, &MPCostDirectTextBuffer[i], 72, disabled);
 }
 
-VS_HIDDEN(setMPCostDirect);
-
 u_short magicStrings[] = {
 #include "build/assets/MENU/MENU0.PRG/magic.vsString"
 };
-VS_HIDDEN(magicStrings);
-
 u_short teleportationStrings[] = {
 #include "build/assets/MENU/MENU0.PRG/teleportation.vsString"
 };
-VS_HIDDEN(teleportationStrings);
 
 /**
  * Encapsulates teleport target information.
@@ -117,7 +111,6 @@ int savePointData[] = { 0x0305001B, 0x0801000E, 0x04030199, 0x0C0C001C, 0x070C00
     0x07060063, 0x0A0400D2, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000 };
-VS_HIDDEN(savePointData);
 
 /**
  * Calculates MP cost of teleporting to a save point
@@ -158,8 +151,6 @@ int getTeleportCost(int targetSavePointId)
 
     return cost;
 }
-
-VS_HIDDEN(getTeleportCost);
 
 static char availableWarlockSpells[18];
 static u_char D_8010694A;
@@ -508,8 +499,6 @@ int warlockMagicMenu(u_int initShortcutInvoked)
     return 0;
 }
 
-VS_HIDDEN(warlockMagicMenu);
-
 static char availableShamanSpells[6];
 static char _1[2];
 
@@ -611,8 +600,6 @@ int shamanMagicMenu(u_int initShortcutInvoked)
     return 0;
 }
 
-VS_HIDDEN(shamanMagicMenu);
-
 static char availableSorcererSpells[18];
 static char _3[6];
 
@@ -713,8 +700,6 @@ int sorcererMagicMenu(u_int initShortcutInvoked)
     return 0;
 }
 
-VS_HIDDEN(sorcererMagicMenu);
-
 static char availableEnchanterSpells[8];
 
 /**
@@ -814,6 +799,14 @@ int enchanterMagicMenu(u_int initShortcutInvoked)
     return 0;
 }
 
-VS_HIDDEN(enchanterMagicMenu);
-
 static UNUSED const int _ = 0;
+
+VS_HIDDEN(setMPCostDirect);
+VS_HIDDEN(magicStrings);
+VS_HIDDEN(teleportationStrings);
+VS_HIDDEN(savePointData);
+VS_HIDDEN(getTeleportCost);
+VS_HIDDEN(warlockMagicMenu);
+VS_HIDDEN(shamanMagicMenu);
+VS_HIDDEN(sorcererMagicMenu);
+VS_HIDDEN(enchanterMagicMenu);

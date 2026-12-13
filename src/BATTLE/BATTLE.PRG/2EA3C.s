@@ -1251,10 +1251,10 @@ glabel func_800983F8
     b          2f
      nop
   1:
-    addiu      $a0, $s2, %lo(D_1F8003D0)
-    addiu      $a1, $s2, %lo(D_1F8003D0)
+    addiu      $a0, $s2, %lo(vs_scratch + 0x3D0)
+    addiu      $a1, $s2, %lo(vs_scratch + 0x3D0)
     jal        func_800985AC
-     addiu     $a2, $s2, %lo(D_1F8003AC)
+     addiu     $a2, $s2, %lo(vs_scratch + 0x3AC)
     nop
     lw         $t0, %lo(0x1F8003AC)($s2)
     lw         $t1, %lo(0x1F8003B0)($s2)
@@ -1400,11 +1400,12 @@ glabel func_80098648
     or         $v0, $t0, $t1
     jal        func_8009874C
      addu      $a1, $s2, $zero
-    lui        $a3, %hi(D_1F8003B0)
-    addiu      $a0, $a3, %lo(D_1F8003B0)
+    lui        $a3, %hi(vs_scratch + 0x3B0)
+    addiu      $a0, $a3, %lo(vs_scratch + 0x3B0)
     jal        func_800989B8
-     addiu     $a1, $a3, %lo(D_1F8003D0)
-    la         $a0, D_1F8003D0
+     addiu     $a1, $a3, %lo(vs_scratch + 0x3D0)
+    lui        $a0, %hi(vs_scratch + 0x3D0)
+    addiu      $a0, $a0, %lo(vs_scratch + 0x3D0)
     jal        func_800989B8
      addu      $a1, $s2, $zero
     lw         $t0, 0x0($s0)

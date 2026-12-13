@@ -2,8 +2,7 @@
 #include "2842CPrivate.h"
 #include "146CPrivate.h"
 #include "30DB0Private.h"
-#include "38C1C.h"
-#include "573B8.h"
+#include "38C1CPrivate.h"
 #include "battleUi.h"
 #include "mpd.h"
 #include "src/SLUS_010.40/gameFlags.h"
@@ -2875,3 +2874,47 @@ RECT D_800E8640[] = {
     { 160, 86, 9, 10 },
     { 160, 86, 9, 10 },
 };
+
+VS_HIDDEN(clamp);
+VS_HIDDEN(setParticleEffect);
+VS_HIDDEN(func_80090EEC);
+VS_HIDDEN(setParticleEffectDrift);
+VS_HIDDEN(setParticleEffectIntensity);
+VS_HIDDEN(setParticleEffectDirection);
+VS_HIDDEN(func_80091378);
+VS_HIDDEN(setParticleEffectSound);
+VS_HIDDEN(setBackgroundOffset);
+VS_HIDDEN(func_8009147C);
+VS_HIDDEN(func_800918E8);
+VS_HIDDEN(func_8009195C);
+VS_HIDDEN(showGeometryObject);
+VS_HIDDEN(hideGeometryObject);
+VS_HIDDEN(swapGeometryFlags);
+VS_HIDDEN(adjustGeometryObjectDepth);
+VS_HIDDEN(cullGeometryObject);
+VS_HIDDEN(func_80091B04);
+VS_HIDDEN(func_80092548);
+VS_HIDDEN(startRoomTask);
+VS_HIDDEN(func_80092A18);
+VS_HIDDEN(toggleRoomTaskPaused);
+VS_HIDDEN(isRoomTaskRunning);
+VS_HIDDEN(finishRoomTask);
+VS_HIDDEN(func_80093824);
+VS_HIDDEN(func_800938AC);
+VS_HIDDEN(func_80093914);
+VS_HIDDEN(func_80093A14);
+VS_HIDDEN(func_80093A70);
+VS_HIDDEN(func_80093AB4);
+VS_HIDDEN(func_80093B04);
+VS_HIDDEN(func_80093B68);
+VS_HIDDEN(func_80093F24);
+VS_HIDDEN(func_80093FEC);
+VS_HIDDEN(func_80095B70);
+VS_HIDDEN(func_80095B7C);
+VS_HIDDEN(func_8009627C);
+VS_HIDDEN(func_80096768);
+VS_HIDDEN(func_80096FF0);
+VS_HIDDEN(func_800971D4);
+VS_HIDDEN(func_8009722C);
+VS_HIDDEN(func_800941FC);
+VS_HIDDEN(renderBattleAbilityTimingResult);

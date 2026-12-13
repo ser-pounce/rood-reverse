@@ -1,7 +1,7 @@
 #pragma once
 #include "src/SLUS_010.40/gameState.h"
 #include "src/SLUS_010.40/inventory.h"
-#include "src/BATTLE/BATTLE.PRG/battleUi.h"
+#include "src/BATTLE/BATTLE.PRG/5BF94.h"
 
 /**
  * Initializes the specified weapon details row.

@@ -3,7 +3,7 @@
 #include "40564Private.h"
 #include "146CPrivate.h"
 #include "30DB0Private.h"
-#include "38C1C.h"
+#include "38C1CPrivate.h"
 #include "44F14Private.h"
 #include "6E4CCPrivate.h"
 #include "battleUnk.h"
@@ -29,11 +29,8 @@ void func_800AA490(int, vs_TilePosition*, int, int);
 void func_800E6764(int);
 void func_800E6EB0(int);
 
-extern short D_800F4B00;
-
 extern u_char D_800F2450[];
 extern u_char D_800E8F2C;
-extern MpdTile* D_800F49F0;
 
 static inline DR_MOVE* vs_battlePacketBegin(void) { return VS_SCRATCH->nextPrim; }
 static inline void vs_battlePacketEnd(DR_MOVE* p) { VS_SCRATCH->nextPrim = p + 1; }
@@ -2861,3 +2858,45 @@ void func_800AD62C(int arg0, int* arg1, int* arg2, UNUSED int arg3)
         }
     }
 }
+
+VS_HIDDEN(func_800A8D64);
+VS_HIDDEN(func_800A8E84);
+VS_HIDDEN(func_800A8FD4);
+VS_HIDDEN(func_800A91DC);
+VS_HIDDEN(func_800A92B8);
+VS_HIDDEN(func_800A9378);
+VS_HIDDEN(func_800A9530);
+VS_HIDDEN(moveActorToTile);
+VS_HIDDEN(moveActorToCoordinate);
+VS_HIDDEN(slideActorToTile);
+VS_HIDDEN(turnActorToFaceTile);
+VS_HIDDEN(func_800A9D24);
+VS_HIDDEN(slideActorToCoordinate);
+VS_HIDDEN(turnActorToRelativeFacing);
+VS_HIDDEN(turnActorToFacing);
+VS_HIDDEN(func_800A9F64);
+VS_HIDDEN(func_800A9FD0);
+VS_HIDDEN(func_800AA454);
+VS_HIDDEN(func_800AA600);
+VS_HIDDEN(func_800AA620);
+VS_HIDDEN(func_800AA698);
+VS_HIDDEN(func_800AA850);
+VS_HIDDEN(func_800AA8D0);
+VS_HIDDEN(setActorScale);
+VS_HIDDEN(func_800AACDC);
+VS_HIDDEN(func_800AAD4C);
+VS_HIDDEN(func_800AAE9C);
+VS_HIDDEN(func_800AB098);
+VS_HIDDEN(func_800AB2AC);
+VS_HIDDEN(func_800AB358);
+VS_HIDDEN(func_800AB788);
+VS_HIDDEN(func_800AB9A4);
+VS_HIDDEN(func_800AC0D4);
+VS_HIDDEN(func_800AC168);
+VS_HIDDEN(fadeActor);
+VS_HIDDEN(func_800AC440);
+VS_HIDDEN(func_800AC500);
+VS_HIDDEN(processActorMove);
+VS_HIDDEN(func_800AC690);
+VS_HIDDEN(func_800ACF54);
+VS_HIDDEN(func_800AD62C);

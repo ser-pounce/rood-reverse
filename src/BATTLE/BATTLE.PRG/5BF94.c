@@ -1,12 +1,12 @@
 #include "common.h"
+#define VS_5BF94_INCLUDE
 #include "5BF94Private.h"
 #include "146CPrivate.h"
 #include "30DB0Private.h"
-#include "38C1C.h"
+#include "38C1CPrivate.h"
 #include "40564Private.h"
 #include "44F14Private.h"
 #include "4DEA8Private.h"
-#include "573B8.h"
 #include "579C0.h"
 #include "57B1C.h"
 #include "58578Private.h"
@@ -46,6 +46,7 @@
 #include <libgte.h>
 #include <rand.h>
 #include <abs.h>
+#undef VS_5BF94_INCLUDE
 
 typedef struct {
     short unk0;
@@ -327,9 +328,7 @@ void startCameraShake(int, int, int, int, int, int, int);
 void func_800D6AEC(EffectInstance*, int);
 void vs_effpurge_exec(void);
 
-extern u_short D_800EBDDC[];
 extern u_char D_800EABAA;
-extern char D_800EBF58[][12];
 static void (*D_800EC25C[])(Gim*, int, u_long*);
 static u_int randState;
 static int D_800EC280;
@@ -346,54 +345,107 @@ static u_char D_800EC330[][2][4];
 static u_char D_800EC368[][5][4];
 static int (*D_800EC3F4[])(EffectInstance*);
 static u_char D_800EC4B8;
-extern u_char D_800F522C;
-extern u_char D_800F4C70[2][16];
-extern u_char D_800F4CB0;
-extern u_char D_800F4CB1;
-extern u_char D_800F4C90[8];
-extern u_char D_800F4C98[8];
-extern u_char D_800F4CA0[8];
-extern u_char D_800F4CA8[8];
-extern u_char D_800F4CB2;
-extern u_char D_800F4CB3;
-extern char D_800F4CB8;
-extern char fontTable;
-extern int fontBrightness;
-extern int D_800F4CC0;
-extern u_long D_800F4CD0;
-extern char D_800F4E68;
-extern char D_800F4E69;
-extern TextBoxSelector textBoxSelector;
-extern int D_800F4ED4;
-extern ScreenEffects screenEffectsData;
-extern u_long* D_800F51B8;
-extern char D_800F51C8;
-extern vs_CdQueueSlot* D_800F5218;
-extern u_int D_800F521C;
-extern int D_800F5224;
-extern int D_800F5228;
-extern char D_800F5318;
-extern u_int D_800F531C;
-extern int D_800F5320[];
-extern int D_800F53B4;
-extern EffectInstance* D_800F53B8;
-extern char D_800F54A8;
-extern char D_800F54A9;
-extern EffectInstance* D_800F54B0;
-extern ShakeChannel D_800F54B8[];
-extern D_800F54D8_t D_800F54D8;
-extern u_char D_800F4E80;
-extern char D_800F5518;
-extern D_800F54D8_t D_800F55A8;
-extern u_int D_800F55E8;
-extern int D_800F55F0;
-extern func_800D2904_t* D_800F55F4;
-extern int D_800F55F8;
-extern int D_800F5600;
-extern int D_800F5610;
-extern int D_800F5618;
-extern VECTOR D_800F5620;
-extern func_800D2904_t* D_800F55FC;
+
+static u_char D_800F4C70[2][16];
+static u_char D_800F4C90[8];
+static u_char D_800F4C98[8];
+static u_char D_800F4CA0[8];
+static u_char D_800F4CA8[8];
+static u_char D_800F4CB0;
+static u_char D_800F4CB1;
+static u_char D_800F4CB2;
+static u_char D_800F4CB3;
+u_char D_800F4CB4;
+static UNUSED u_char D_800F4CB5[3];
+static char D_800F4CB8;
+static char fontTable;
+static UNUSED u_char D_800F4CBA[2];
+static int fontBrightness;
+static int D_800F4CC0;
+static UNUSED u_char D_800F4CC4[12];
+static u_long D_800F4CD0[3][34];
+static char D_800F4E68;
+static char D_800F4E69;
+char vs_battle_shortcutInvoked;
+char D_800F4E6B;
+static UNUSED u_char D_800F4E6C[4];
+char vs_battle_submenuStates[16];
+static u_char D_800F4E80;
+static UNUSED u_char D_800F4E81[3];
+int* vs_battle_rowTypeBuf;
+char vs_battle_unlockedBreakArt;
+static UNUSED u_char D_800F4E89[3];
+char* vs_battle_stringBuf;
+char vs_battle_lowerScreenUiState;
+static UNUSED u_char D_800F4E91[7];
+D_800F18EC_t D_800F4E98;
+int D_800F4EA0;
+static UNUSED u_char D_800F4EA4[4];
+static TextBoxSelector textBoxSelector;
+static UNUSED u_char D_800F4EB5[31];
+static int D_800F4ED4;
+static ScreenEffects screenEffectsData;
+D_800F4EE8_t D_800F4EE8;
+char vs_battle_unlockedBattleAbility;
+char D_800F4FDB;
+static UNUSED u_char D_800F4FDC[4];
+vs_TextBox vs_battle_textBoxes[8];
+short D_800F5160;
+static UNUSED u_char D_800F5162[6];
+PrintfArgs vs_battle_printfArgs;
+static u_long* D_800F51B8;
+static UNUSED u_char D_800F51BC[4];
+vs_MenuState vs_battle_menuState;
+static char D_800F51C8;
+static UNUSED u_char D_800F51C9[7];
+static RECT D_800F51D0[8];
+u_char vs_battle_miscItemInvoked;
+static UNUSED u_char D_800F5211[7];
+static vs_CdQueueSlot* D_800F5218;
+static u_int D_800F521C;
+static UNUSED u_char D_800F5220[4];
+static int D_800F5224;
+static int D_800F5228;
+static u_char D_800F522C;
+static UNUSED u_char D_800F522D[3];
+ActionEffectRequest D_800F5230;
+static char D_800F5318;
+static UNUSED u_char D_800F5319[3];
+static u_int D_800F531C;
+static int D_800F5320[4];
+int D_800F5330[33];
+static int D_800F53B4;
+static EffectInstance* D_800F53B8;
+EffectInstance* D_800F53BC;
+ActionEffectRequest D_800F53C0;
+static char D_800F54A8;
+static char D_800F54A9;
+static UNUSED u_char D_800F54AA[6];
+static EffectInstance* D_800F54B0;
+static UNUSED u_char D_800F54B4[4];
+static ShakeChannel D_800F54B8[4];
+short D_800F54D0;
+static UNUSED u_char D_800F54D2[6];
+static D_800F54D8_t D_800F54D8;
+static char D_800F5518;
+static UNUSED u_char D_800F5519[7];
+D_800F54D8_t D_800F5520[2];
+short D_800F55A0;
+static UNUSED u_char D_800F55A2[6];
+static D_800F54D8_t D_800F55A8;
+static u_int D_800F55E8;
+static UNUSED u_char D_800F55EC[4];
+static int D_800F55F0;
+static func_800D2904_t* D_800F55F4;
+static int D_800F55F8;
+static func_800D2904_t* D_800F55FC;
+static int D_800F5600;
+static UNUSED u_char D_800F5604[12];
+static int D_800F5610;
+static UNUSED u_char D_800F5614[4];
+static int D_800F5618;
+static UNUSED u_char D_800F561C[4];
+static VECTOR D_800F5620;
 
 int func_800C4794(SVECTOR* arg0)
 {
@@ -893,7 +945,8 @@ int func_800C58F8(u_char* selection)
 
             vs_battle_textBoxes[7].unk0.shape = 1;
 
-            vs_battle_setTextBox(7, (char*)&D_800EBDDC[D_800EBDDC[0]]);
+            vs_battle_setTextBox(
+                7, (char*)&vs_battle_doorStrings[vs_battle_doorStrings[0]]);
 
             if (vs_main_buttonsPressed.all & (PADRdown | PADRright)) {
                 vs_battle_playMenuLeaveSfx();
@@ -3377,7 +3430,7 @@ void vs_battle_initUi(void* fontData)
     vs_battle_rMemzero(&vs_battle_textBoxes[0], sizeof vs_battle_textBoxes[0]);
     vs_battle_rMemzero(vs_battle_submenuStates, sizeof vs_battle_submenuStates);
     D_800F4EE8 = (D_800F4EE8_t) { { 0 } };
-    D_800F51B8 = &D_800F4CD0;
+    D_800F51B8 = D_800F4CD0[0];
     vs_battle_renderImage(vs_getXY(832, 0), fontData, vs_getWH(64, 224));
     vs_battle_renderImage(vs_getXY(896, 0), fontData + 0x7000, vs_getWH(64, 224));
     vs_battle_renderImage(vs_getXY(960, 66), fontData + 0xE000, vs_getWH(64, 158));
@@ -3661,9 +3714,10 @@ void displaySceneMessage(int arg0, int arg1, int arg2)
                                                                 + 22]]);
     } else {
         if (arg1 != 0) {
-            vs_battle_printfArgs.strings[0] = D_800EBF58[(arg1 - 458) * 2];
+            vs_battle_printfArgs.strings[0] = vs_battle_keyStrings[(u_int)(arg1 - 458)];
         }
-        vs_battle_printf((char*)D_800EB9D8, (char*)&D_800EBDDC[D_800EBDDC[arg0]]);
+        vs_battle_printf((char*)D_800EB9D8,
+            (char*)&vs_battle_doorStrings[vs_battle_doorStrings[arg0]]);
     }
 
     vs_battle_setTextBox(7, (char*)D_800EB9D8);
@@ -3912,7 +3966,7 @@ void func_800CB83C(void)
 
     AddPrims(vs_scratch.depthOt - 24, D_800F51B8, D_800F51B8 + 33);
     D_800EB9CE = D_800EB9CE == 2 ? 0 : D_800EB9CE + 1;
-    D_800F51B8 = &D_800F4CD0 + D_800EB9CE * 34;
+    D_800F51B8 = D_800F4CD0[(int)D_800EB9CE];
     ClearOTag(D_800F51B8, 34);
 
     if (vs_battle_lowerScreenUiState == 1) {
@@ -4404,7 +4458,6 @@ int vs_battle_drawCursor(int animStep, int position)
 
 void vs_battle_renderImage(int xy, void* buffer, int wh)
 {
-    extern RECT D_800F51D0[];
     RECT* rect;
 
     rect = D_800EC280 + D_800F51D0;
@@ -6068,7 +6121,7 @@ void func_800D0984(EffectInstance* arg0, func_800D0548_arg1* arg1, int arg2)
     }
 }
 
-void func_800D0B08(MATRIX* arg0) { func_800CFE98(D_800F5310, arg0); }
+void func_800D0B08(MATRIX* arg0) { func_800CFE98(&D_800F5230.position, arg0); }
 
 void func_800D0B30(PFileLocator* arg0, SVECTOR* arg1, func_800D0B30_t2* arg2)
 {
@@ -6995,7 +7048,7 @@ void spawnParticles(EffectInstance* instance, int particleIndex, int scale, int 
         break;
 
     case 1:
-        vs_battle_addVecToSvec(&scratch->unk98, D_800F5310, &scratch->unk98);
+        vs_battle_addVecToSvec(&scratch->unk98, &D_800F5230.position, &scratch->unk98);
         break;
 
     case 2:
@@ -8547,3 +8600,53 @@ static u_char D_800EC4B8 = 0;
 static UNUSED u_char _0 = 0;
 static UNUSED u_char _1 = 0;
 static UNUSED u_char _2 = 0xE0;
+
+VS_HIDDEN(func_800C4794);
+VS_HIDDEN(func_800C58F8);
+VS_HIDDEN(selectTextBox);
+VS_HIDDEN(loadGim);
+VS_HIDDEN(func_800C64D0);
+VS_HIDDEN(activateGimImage);
+VS_HIDDEN(unloadGim);
+VS_HIDDEN(updateMenu);
+VS_HIDDEN(func_800CAB40);
+VS_HIDDEN(func_800CB23C);
+VS_HIDDEN(func_800CB66C);
+VS_HIDDEN(freeMenuItems);
+VS_HIDDEN(func_800CB158);
+VS_HIDDEN(func_800CB18C);
+VS_HIDDEN(func_800CB1C0);
+VS_HIDDEN(setArtAndAbilityToUnlock);
+VS_HIDDEN(displaySceneMessage);
+VS_HIDDEN(func_800CB45C);
+VS_HIDDEN(func_800CB50C);
+VS_HIDDEN(func_800CB550);
+VS_HIDDEN(func_800CB560);
+VS_HIDDEN(loadScreenEffects);
+VS_HIDDEN(unloadScreenEffects);
+VS_HIDDEN(func_800CCE10);
+VS_HIDDEN(removeMiscItem);
+VS_HIDDEN(func_800CEEBC);
+VS_HIDDEN(rearmEffectStage);
+VS_HIDDEN(func_800CEF74);
+VS_HIDDEN(func_800CF0E8);
+VS_HIDDEN(cancelEffects);
+VS_HIDDEN(func_800CF3F8);
+VS_HIDDEN(func_800CF48C);
+VS_HIDDEN(startTrailEffect);
+VS_HIDDEN(fadeOutTrails);
+VS_HIDDEN(func_800CF8BC);
+VS_HIDDEN(func_800CF920);
+VS_HIDDEN(validateShortcutSelection);
+VS_HIDDEN(func_800C8778);
+VS_HIDDEN(func_800C9F88);
+VS_HIDDEN(func_800CA2DC);
+VS_HIDDEN(openMenu);
+VS_HIDDEN(func_800CB83C);
+VS_HIDDEN(func_800CF060);
+VS_HIDDEN(func_800D5260);
+VS_HIDDEN(func_800D5294);
+VS_HIDDEN(D_800F5330);
+VS_HIDDEN(D_800F4CB4);
+VS_HIDDEN(D_800F53C0);
+VS_HIDDEN(D_800F5160);

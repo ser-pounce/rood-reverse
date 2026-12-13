@@ -4,7 +4,7 @@
 #define VS_EFFECT_NAME vs_effect_bloodySin
 
 #include "src/BATTLE/BATTLE.PRG/camera.h"
-#include "src/BATTLE/BATTLE.PRG/battleEffect.h"
+#include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "vs_inline_c.h"
 #include <inline_c.h>
 
@@ -49,7 +49,7 @@ static void func_800FDA04(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
     case 0:
         break;
     case 1:
-        vs_battle_addVecToSvec(&arg1->unk98, D_800F5310, &arg1->unk98);
+        vs_battle_addVecToSvec(&arg1->unk98, &D_800F5230.position, &arg1->unk98);
         break;
     case 2:
         arg1->unk98.vx += arg2->unk1C[arg3->anchorLocator].world.t[0];
@@ -86,7 +86,7 @@ static void func_800FDC80(func_800FD9A4_t* arg0, func_800FA098_arg1* arg1,
     case 0:
         break;
     case 1:
-        vs_battle_addVecToSvec(&arg1->unk98, D_800F5310, &arg1->unk98);
+        vs_battle_addVecToSvec(&arg1->unk98, &D_800F5230.position, &arg1->unk98);
         break;
     case 2:
         arg1->unk98.vx += arg2->unk1C[arg3->anchorLocator].world.t[0];

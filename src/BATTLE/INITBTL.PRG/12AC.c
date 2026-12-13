@@ -1,7 +1,6 @@
 #include "common.h"
 #include "src/SLUS_010.40/memory.h"
 #include "src/BATTLE/BATTLE.PRG/4DEA8.h"
-#include "src/BATTLE/BATTLE.PRG/573B8.h"
 
 static int (*skipOpcodeTableInit[])(u_char*, short) = { vs_battle_script_invalidOpcode,
     vs_battle_script_invalidOpcode, vs_battle_script_invalidOpcode,

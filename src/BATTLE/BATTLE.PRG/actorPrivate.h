@@ -3,4 +3,3 @@
 #include "actor.h"
 
 Actor* getActor(int actorId);
-VS_HIDDEN(getActor);

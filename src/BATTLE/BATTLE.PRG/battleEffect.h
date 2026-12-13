@@ -431,12 +431,6 @@ typedef struct {
 
 void func_800D1B18(D_800F54D8_t*);
 void func_800D1E20(int);
-extern SVECTOR D_800F5310[];
-extern EffectInstance* D_800F53BC;
-extern short D_800F54D0;
-extern D_800F54D8_t D_800F5520[2];
-extern short D_800F55A0;
-
 void func_800D8038(int);
 void vs_battle_configurePlg(int, int, int);
 void vs_battle_setEffectExec(effectExec arg0, int arg1);
@@ -444,8 +438,6 @@ void func_800D7FFC(int arg0);
 void vs_battle_setPlgLoadState(int);
 void vs_battle_configureEffectFbLoad(
     int lba, int size, int suffix, int isClut, int index);
-extern ActionEffectRequest D_800F5230;
-
 // Avoids breaking .bss order
 #ifndef VS_6E4CC_INCLUDE
 extern vs_LoadFileContext vs_battle_pFileLoadContext;

@@ -3,7 +3,7 @@
 #include "30DB0Private.h"
 #include "146CPrivate.h"
 #include "2842C.h"
-#include "38C1C.h"
+#include "38C1CPrivate.h"
 #include "40564Private.h"
 #include "44F14Private.h"
 #include "4DEA8Private.h"
@@ -4712,3 +4712,60 @@ int func_800A13EC(int arg0, int arg1, int* arg2, int arg3)
 
     return 0;
 }
+
+VS_HIDDEN(D_800E8F90);
+VS_HIDDEN(D_800F2458);
+VS_HIDDEN(D_800F49E4);
+VS_HIDDEN(func_80099960);
+VS_HIDDEN(func_80099D6C);
+VS_HIDDEN(func_8009CE9C);
+VS_HIDDEN(func_8009CFA0);
+VS_HIDDEN(func_8009D208);
+VS_HIDDEN(func_8009D458);
+VS_HIDDEN(func_8009D6F4);
+VS_HIDDEN(setActorSway);
+VS_HIDDEN(func_8009D854);
+VS_HIDDEN(func_8009D88C);
+VS_HIDDEN(playWeaponSfx);
+VS_HIDDEN(cancelActorMotion);
+VS_HIDDEN(resetActorMotionState);
+VS_HIDDEN(func_8009DD00);
+VS_HIDDEN(func_8009DDF4);
+VS_HIDDEN(func_8009DF3C);
+VS_HIDDEN(func_8009E070);
+VS_HIDDEN(func_8009E180);
+VS_HIDDEN(func_8009E2E0);
+VS_HIDDEN(func_8009E480);
+VS_HIDDEN(func_8009E4B0);
+VS_HIDDEN(func_8009E5C4);
+VS_HIDDEN(func_8009EA14);
+VS_HIDDEN(func_8009EC9C);
+VS_HIDDEN(func_8009EE9C);
+VS_HIDDEN(func_8009EFEC);
+VS_HIDDEN(func_8009F298);
+VS_HIDDEN(startActorDeath);
+VS_HIDDEN(func_8009F530);
+VS_HIDDEN(func_8009F858);
+VS_HIDDEN(func_8009F898);
+VS_HIDDEN(func_8009F8DC);
+VS_HIDDEN(setActorsSfxOverride);
+VS_HIDDEN(setActorMoveAnimation);
+VS_HIDDEN(setActorLook);
+VS_HIDDEN(func_8009FD5C);
+VS_HIDDEN(func_8009FE74);
+VS_HIDDEN(attachActor);
+VS_HIDDEN(detachActor);
+VS_HIDDEN(func_800A0024);
+VS_HIDDEN(func_800A0104);
+VS_HIDDEN(queueActorAnimation);
+VS_HIDDEN(setActorAnimationFromFrame);
+VS_HIDDEN(func_800A0870);
+VS_HIDDEN(setActorInactiveFlag);
+VS_HIDDEN(func_800A0A1C);
+VS_HIDDEN(func_800A0A74);
+VS_HIDDEN(func_800A0ABC);
+VS_HIDDEN(func_800A0AFC);
+VS_HIDDEN(getBoneMatrixById);
+VS_HIDDEN(getActorScreenPoint);
+VS_HIDDEN(func_8009E614);
+VS_HIDDEN(D_800E8FD0);

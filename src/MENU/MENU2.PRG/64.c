@@ -6,8 +6,7 @@
 #include "src/SLUS_010.40/pad.h"
 #include "src/SLUS_010.40/sfx.h"
 #include "src/SLUS_010.40/sound.h"
-#include "src/BATTLE/BATTLE.PRG/573B8.h"
-#include "src/BATTLE/BATTLE.PRG/battleUi.h"
+#include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
 #include "src/MENU/MAINMENU.PRG/58EC.h"
 #include "src/MENU/MAINMENU.PRG/C48.h"
@@ -49,8 +48,6 @@ static void setRiskCost(int id)
 u_short battleAbilityStrings[] = {
 #include "build/assets/MENU/MENU2.PRG/battleAbilities.vsString"
 };
-VS_HIDDEN(battleAbilityStrings);
-
 static u_short* abilityText = NULL;
 static int highlightedAbility = 0;
 static u_int abilityMenuState = 0;
@@ -853,3 +850,5 @@ int vs_menu2_exec(u_char* state)
 
     return 0;
 }
+
+VS_HIDDEN(battleAbilityStrings);

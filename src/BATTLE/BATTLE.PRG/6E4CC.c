@@ -33,13 +33,9 @@ static UNUSED int D_800F5634;
 static D_800F5638_t D_800F5638;
 
 void* pfileBuf;
-VS_HIDDEN(pfileBuf);
-
 static u_int D_800F5680;
 
 int D_800F5684;
-VS_HIDDEN(D_800F5684);
-
 vs_LoadFileContext vs_battle_pFileLoadContext;
 static vs_CdQueueSlot* D_800F568C;
 static u_int plgLoadState;
@@ -50,8 +46,6 @@ static u_long* D_800F56A0;
 static int plgEntryPointCount;
 
 effectExec effectRenderers[8];
-VS_HIDDEN(effectRenderers);
-
 D_800F569C_t D_800F56C8;
 static UNUSED int D_800F579C;
 static D_800F569C_t D_800F57A0;
@@ -865,3 +859,24 @@ void func_800D8060(PFile* arg0)
 }
 
 int getMainMenuLba(void) { return VS_MAINMENU_PRG_LBA; }
+
+VS_HIDDEN(func_800D7890);
+VS_HIDDEN(func_800D78B8);
+VS_HIDDEN(func_800D78CC);
+VS_HIDDEN(func_800D7BF8);
+VS_HIDDEN(func_800D7C5C);
+VS_HIDDEN(func_800D7CFC);
+VS_HIDDEN(func_800D7EF4);
+VS_HIDDEN(func_800D8060);
+VS_HIDDEN(func_800D7814);
+VS_HIDDEN(func_800D78F0);
+VS_HIDDEN(getMainMenuLba);
+VS_HIDDEN(loadEffPurge);
+VS_HIDDEN(func_800D6E24);
+VS_HIDDEN(func_800D6E44);
+VS_HIDDEN(parsePfileBlock1);
+VS_HIDDEN(parsePfileSfxBank);
+VS_HIDDEN(parsePfileSampleStream);
+VS_HIDDEN(pfileBuf);
+VS_HIDDEN(D_800F5684);
+VS_HIDDEN(effectRenderers);

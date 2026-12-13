@@ -9,8 +9,7 @@
 #include "src/SLUS_010.40/memory.h"
 #include "src/SLUS_010.40/overlay.h"
 #include "src/SLUS_010.40/pad.h"
-#include "src/BATTLE/BATTLE.PRG/573B8.h"
-#include "src/BATTLE/BATTLE.PRG/battleUi.h"
+#include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "src/BATTLE/BATTLE.PRG/battleUnk.h"
 #include "gpu.h"
 #include "scratch.h"
@@ -31,17 +30,9 @@ static char itemActionCount = 0;
 static char itemActionListOffset = 0;
 
 char rangeRiskData[8];
-VS_HIDDEN(rangeRiskData);
-
 short D_80102488[4];
-VS_HIDDEN(D_80102488);
-
 char D_80102490[8];
-VS_HIDDEN(D_80102490);
-
 short D_80102498[4];
-VS_HIDDEN(D_80102498);
-
 static char menuActionsPageOffset;
 char vs_mainMenu_currentStatusViewItem;
 static UNUSED char bss_7[2];
@@ -566,14 +557,10 @@ int vs_mainMenu_renderIntWithThreshold(int value, int xy, int threshold, u_long*
     return vs_mainMenu_renderIntColor(value, xy, color, before);
 }
 
-VS_HIDDEN(vs_mainMenu_renderIntWithThreshold);
-
 void vs_mainMenu_renderIntColorDefault(int value, int xy, u_long* before)
 {
     vs_mainMenu_renderIntColor(value, xy, vs_getRGB888(128, 128, 128), before);
 }
-
-VS_HIDDEN(vs_mainMenu_renderIntColorDefault);
 
 /**
  * Fades the top or bottom 16 pixels of the icon, used for elements at the
@@ -1759,4 +1746,10 @@ void vs_mainMenu_renderScreen(void)
     vs_mainMenu_renderDpPpBars(0);
 }
 
+VS_HIDDEN(vs_mainMenu_renderIntWithThreshold);
+VS_HIDDEN(vs_mainMenu_renderIntColorDefault);
 VS_HIDDEN(vs_mainMenu_renderScreen);
+VS_HIDDEN(rangeRiskData);
+VS_HIDDEN(D_80102488);
+VS_HIDDEN(D_80102490);
+VS_HIDDEN(D_80102498);

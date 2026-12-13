@@ -11,9 +11,8 @@
 #include "src/SLUS_010.40/sound.h"
 #include "src/BATTLE/BATTLE.PRG/146C.h"
 #include "src/BATTLE/BATTLE.PRG/44F14.h"
-#include "src/BATTLE/BATTLE.PRG/573B8.h"
 #include "src/BATTLE/BATTLE.PRG/actor.h"
-#include "src/BATTLE/BATTLE.PRG/battleUi.h"
+#include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "src/BATTLE/BATTLE.PRG/battleUnk.h"
 #include "src/BATTLE/BATTLE.PRG/objectData.h"
 #include "src/BATTLE/BATTLE.PRG/uiEquipment.h"
@@ -213,8 +212,6 @@ int vs_mainMenu_getEquipmentMaxStats(void* item, u_int itemCategory)
         return b + (a << 16);
     }
 }
-
-VS_HIDDEN(vs_mainMenu_getEquipmentMaxStats);
 
 void vs_mainMenu_menuItemFlyoutLeft(int row)
 {
@@ -1206,3 +1203,5 @@ void vs_mainMenu_renderDpPpBars(int flags)
         }
     }
 }
+
+VS_HIDDEN(vs_mainMenu_getEquipmentMaxStats);

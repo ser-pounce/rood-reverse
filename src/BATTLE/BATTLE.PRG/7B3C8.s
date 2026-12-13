@@ -1662,7 +1662,7 @@ alabel func_800E5308
      sw        $s2, 0x1C($sp)
     lui        $a3, (0x1F800378 >> 16)
     sw         $sp, (0x1F800378 & 0xFFFF)($a3)
-    addiu      $sp, $a3, %lo(D_1F800374)
+    addiu      $sp, $a3, %lo(vs_scratch + 0x374)
     lw         $s0, vs_battle_actors
     lui        $a3, (0x1F80037C >> 16)
   66:

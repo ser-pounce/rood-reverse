@@ -470,8 +470,6 @@ typedef struct {
 } TimData;
 
 extern TimData illustSydney;
-VS_HIDDEN(illustSydney);
-
 static TimData* decompressedIllustData = &illustSydney;
 
 static u_short illustrationTimers[] = { 1600, 1600, 1600, 1600, 1600, 1600, 1600, 1600,
@@ -588,7 +586,6 @@ static void renderllustration(CreditsElement* element)
 }
 
 extern u_char glyphWidths[];
-VS_HIDDEN(glyphWidths);
 
 /**
  * Measures the rendered width of a string.
@@ -2591,3 +2588,6 @@ static void updateScore(void)
         score = 999999999;
     }
 }
+
+VS_HIDDEN(illustSydney);
+VS_HIDDEN(glyphWidths);

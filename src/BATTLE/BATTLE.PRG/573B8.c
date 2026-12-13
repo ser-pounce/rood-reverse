@@ -11,12 +11,8 @@
 #include "build/src/include/lbas.h"
 #include <libetc.h>
 
-extern vs_CdFile D_800F4BF0;
-
 int getOpcodeLength(u_char*);
 void func_800C0150(void);
-
-extern unsigned char actorMoved[17];
 
 /**
  * Runs the script of a slot until it yields, waits or ends.
@@ -223,3 +219,10 @@ void func_800C0150(void)
         }
     }
 }
+
+VS_HIDDEN(runScript);
+VS_HIDDEN(releaseScriptControl);
+VS_HIDDEN(resolveActorId);
+VS_HIDDEN(evaluateEasing);
+VS_HIDDEN(loadEvt);
+VS_HIDDEN(getShort);

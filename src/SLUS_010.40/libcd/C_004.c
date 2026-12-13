@@ -42,3 +42,6 @@ int StGetBackloc(CdlLOC* loc)
 
     return frame;
 }
+
+VS_HIDDEN(StFunc1);
+VS_HIDDEN(StFunc2);

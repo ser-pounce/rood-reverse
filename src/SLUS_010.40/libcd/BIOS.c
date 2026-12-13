@@ -604,3 +604,15 @@ int CD_getsector2(void* dst, int words)
 }
 
 void CD_set_test_parmnum(int count) { CD_comAttr[3][0x19] = count; }
+
+VS_HIDDEN(CD_debug);
+VS_HIDDEN(CD_vol);
+VS_HIDDEN(CD_getsector);
+VS_HIDDEN(CD_getsector2);
+VS_HIDDEN(CD_datasync);
+VS_HIDDEN(CD_pos);
+VS_HIDDEN(CD_mode);
+VS_HIDDEN(CD_com);
+VS_HIDDEN(CD_comstr);
+VS_HIDDEN(CD_intstr);
+VS_HIDDEN(CD_initintr);

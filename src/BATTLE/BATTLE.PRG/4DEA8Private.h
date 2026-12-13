@@ -41,7 +41,6 @@ enum ScriptResult {
 };
 
 void freeScriptCamera(void);
-VS_HIDDEN(freeScriptCamera);
 
 // States of the event that is being started or run, see updateEvent
 enum EventState {
@@ -53,7 +52,6 @@ enum EventState {
 };
 
 short getEventState(void);
-VS_HIDDEN(getEventState);
 
 enum EventSource {
     eventFromEvt,
@@ -62,22 +60,11 @@ enum EventSource {
 };
 
 short getEventId(void);
-VS_HIDDEN(getEventId);
-
 void unloadMpdEventSections(void);
-VS_HIDDEN(unloadMpdEventSections);
-
 void resetZoneFlags(int firstLoad);
-VS_HIDDEN(resetZoneFlags);
-
 void zoneUnloadNop(void);
-VS_HIDDEN(zoneUnloadNop);
-
 char getStateFlag(short id);
-VS_HIDDEN(getStateFlag);
-
 int signalEventReady(void);
-VS_HIDDEN(signalEventReady);
 
 enum EventTrigger {
     eventTriggerMapLoad = 1,
@@ -97,24 +84,10 @@ enum EventRequestResult {
 };
 
 short requestEvent(short trigger, int arg1, int arg2, short mode);
-VS_HIDDEN(requestEvent);
-
 int loadMpdEventSections(void* triggerSection, u_short triggerSectionLen,
     void* entryScript, u_short entryScriptLen, void* triggeredScripts,
     u_short triggeredScriptsLen, int firstLoad);
-VS_HIDDEN(loadMpdEventSections);
-
 int updateEvent(void);
-VS_HIDDEN(updateEvent);
-
-extern char textBoxStatuses[];
-VS_HIDDEN(textBoxStatuses);
-
-extern char stopMusicOnSkip;
-VS_HIDDEN(stopMusicOnSkip);
-
-extern char scriptSkipMode;
-VS_HIDDEN(scriptSkipMode);
 
 // Easing curves. The first four are built in, the rest are configured with opcode 5F.
 enum Easing {
@@ -133,23 +106,20 @@ typedef struct {
     signed char power;
 } CustomEasing;
 
-extern CustomEasing customEasings[4];
-VS_HIDDEN(customEasings);
-
-extern short scriptWaitFrames[];
-VS_HIDDEN(scriptWaitFrames);
-
-extern char skipRequested;
-VS_HIDDEN(skipRequested);
-
 extern u_char opcodeLengths[];
-VS_HIDDEN(opcodeLengths);
-
 extern int (*normalOpcodeTable[])(u_char*, short);
-VS_HIDDEN(normalOpcodeTable);
-
 extern TextBoxShape* textBoxShapes[];
-VS_HIDDEN(textBoxShapes);
 
+// Avoids breaking .bss order
+#ifndef VS_4DEA8_INCLUDE
+extern char textBoxStatuses[];
+extern char stopMusicOnSkip;
+extern char scriptSkipMode;
+extern CustomEasing customEasings[4];
+extern short scriptWaitFrames[];
+extern char skipRequested;
 extern vs_CdQueueSlot* evtCdSlot;
-VS_HIDDEN(evtCdSlot);
+extern u_char actorMoved[17];
+extern vs_CdFile D_800F4BF0;
+extern short evtFile;
+#endif

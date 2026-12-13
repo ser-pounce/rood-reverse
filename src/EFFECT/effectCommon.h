@@ -3,7 +3,7 @@
 #ifndef VS_EFFECT_COMMON_H
 #define VS_EFFECT_COMMON_H
 
-#include "src/BATTLE/BATTLE.PRG/battleEffect.h"
+#include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "gpu.h"
 #include <inline_c.h>
 
@@ -39,14 +39,14 @@ typedef struct {
         { 128, 0, 128 } }
 
 /* Offsets the effect position in `scratch` by the effect's anchor: nothing, the fixed
- * point D_800F5310, or the translation of `matrix`. */
+ * point D_800F5230.position, or the translation of `matrix`. */
 #define VS_APPLY_ANCHOR(scratch, matrix)                                                 \
     switch ((scratch)->flags & 7) {                                                      \
     case 0:                                                                              \
         break;                                                                           \
                                                                                          \
     case 1:                                                                              \
-        vs_battle_addVecToSvec(&(scratch)->unk98, D_800F5310, &(scratch)->unk98);        \
+        vs_battle_addVecToSvec(&(scratch)->unk98, &D_800F5230.position, &(scratch)->unk98);        \
         break;                                                                           \
                                                                                          \
     case 2:                                                                              \

@@ -87,8 +87,6 @@ int loadObjectData(int category, int wepId, int material)
     return 1;
 }
 
-VS_HIDDEN(loadObjectData);
-
 static int func_80109320(int category)
 {
     if (category < 3) {
@@ -131,3 +129,5 @@ static void populateDataSlot(int wepId, int material)
 
     vs_battle_populateDataSlot(&objData);
 }
+
+VS_HIDDEN(loadObjectData);

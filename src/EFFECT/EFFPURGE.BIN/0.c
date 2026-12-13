@@ -1,6 +1,5 @@
 #include "common.h"
 #include "src/BATTLE/BATTLE.PRG/5BF94.h"
-#include "src/BATTLE/BATTLE.PRG/battleEffect.h"
 #include "src/EFFECT/PLG005.BIN/18.h"
 #include "src/EFFECT/PLG044.BIN/0.h"
 #include "src/EFFECT/PLG045.BIN/110.h"

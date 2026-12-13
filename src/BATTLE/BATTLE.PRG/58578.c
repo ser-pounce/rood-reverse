@@ -4,10 +4,10 @@
 #include "146CPrivate.h"
 #include "30DB0Private.h"
 #include "40564Private.h"
-#include "573B8.h"
 #include "battleUi.h"
 #include "579C0.h"
 #include "57B1C.h"
+#include "src/MENU/MAINMENU.PRG/224.h"
 #include "5BF94Private.h"
 #include "cameraPrivate.h"
 #include "src/SLUS_010.40/pad.h"
@@ -73,7 +73,6 @@ int func_800C1384(func_800C1564_t* arg0, u_short* arg1, int arg2);
 void func_800C1DC4(D_800EB9B8_unk990* arg0);
 void func_800C20B4(void);
 void func_800C253C(int type);
-int func_800FA188(int x, int z, int* offset);
 
 #define RECIP(n) (0x8000 / (n))
 
@@ -1190,7 +1189,7 @@ void func_800C2B0C(SVECTOR* position, u_int row)
                 int dx;
                 int dz;
 
-                func_800FA188(x, z, &offset);
+                vs_mainMenu_getTileActorOffset(x, z, &offset);
                 if (offset != 0) {
                     if (D_800F45E0[func_800A91DC(x, z, 0)]->unk16C.actorId < 2) {
                         value = 0;
@@ -2134,3 +2133,10 @@ int func_800C4734(void)
 
 // Unreferenced empty string that follows the pooled literals.
 const char D_800698F4[] = "";
+
+u_short vs_battle_statusStrings[] = {
+#include "build/assets/BATTLE/BATTLE.PRG/statusStrings.vsString"
+};
+
+// The byte after the status strings, used as the state of func_800C58F8
+u_char D_800EABAA = 0;

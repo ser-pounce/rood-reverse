@@ -362,3 +362,5 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
 }
 
 #endif
+
+VS_HIDDEN(func_800DEEFC);

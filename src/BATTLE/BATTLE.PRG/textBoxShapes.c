@@ -335,3 +335,5 @@ TextBoxShape* textBoxShapes[16] = { &textBoxShape0.shape, &textBoxShape1.shape,
     &textBoxShape2.shape, &textBoxShape3.shape, &textBoxShape4.shape,
     &textBoxShape5.shape, &textBoxShape6.shape, &textBoxShape7.shape,
     &textBoxShape8.shape };
+
+VS_HIDDEN(textBoxShapes);

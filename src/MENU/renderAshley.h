@@ -1,7 +1,7 @@
 #include "common.h"
 #include "src/SLUS_010.40/graphics.h"
 #include "src/BATTLE/BATTLE.PRG/30DB0.h"
-#include "src/BATTLE/BATTLE.PRG/battleUi.h"
+#include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "src/BATTLE/BATTLE.PRG/battleUnk.h"
 #include "src/BATTLE/BATTLE.PRG/camera.h"
 #include "src/MENU/MAINMENU.PRG/224.h"

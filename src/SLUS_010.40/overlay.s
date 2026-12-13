@@ -39,3 +39,8 @@ glabel vs_overlay_wait
     jr         $ra
      nop
 endlabel vs_overlay_wait
+
+.hidden vs_overlay_getSp
+.hidden vs_overlay_jumpToTitle
+.hidden vs_overlay_jumpToBattle
+.hidden vs_overlay_wait

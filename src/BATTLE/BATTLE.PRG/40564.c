@@ -3,7 +3,7 @@
 #include "40564Private.h"
 #include "146CPrivate.h"
 #include "30DB0Private.h"
-#include "38C1C.h"
+#include "38C1CPrivate.h"
 #include "44F14Private.h"
 #include "6E4CCPrivate.h"
 #include "battleUnk.h"
@@ -29,11 +29,8 @@ void func_800AA490(int, vs_TilePosition*, int, int);
 void func_800E6764(int);
 void func_800E6EB0(int);
 
-extern short D_800F4B00;
-
 extern u_char D_800F2450[];
 extern u_char D_800E8F2C;
-extern MpdTile* D_800F49F0;
 
 static inline DR_MOVE* vs_battlePacketBegin(void) { return VS_SCRATCH->nextPrim; }
 static inline void vs_battlePacketEnd(DR_MOVE* p) { VS_SCRATCH->nextPrim = p + 1; }

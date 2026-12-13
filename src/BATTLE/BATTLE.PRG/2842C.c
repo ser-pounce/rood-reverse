@@ -2,7 +2,7 @@
 #include "2842CPrivate.h"
 #include "146CPrivate.h"
 #include "30DB0Private.h"
-#include "38C1C.h"
+#include "38C1CPrivate.h"
 #include "573B8.h"
 #include "battleUi.h"
 #include "mpd.h"

@@ -2,14 +2,13 @@
 #include "src/BATTLE/BATTLE.PRG/146C.h"
 #include "src/BATTLE/BATTLE.PRG/2842C.h"
 #include "src/BATTLE/BATTLE.PRG/30DB0.h"
+#include "src/BATTLE/BATTLE.PRG/38C1C.h"
 #include "src/BATTLE/BATTLE.PRG/entity.h"
 #include <libgte.h>
 
 extern char D_800F2450[];
 extern int D_800F4528[];
 extern void* D_800F4768;
-extern char D_800F4B18;
-extern char D_800F4B19;
 
 void func_800FA7B0(void)
 {

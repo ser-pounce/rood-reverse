@@ -1,7 +1,7 @@
 #include "common.h"
 #include "30DB0Private.h"
 #include "49268Private.h"
-#include "38C1C.h"
+#include "38C1CPrivate.h"
 #include "44F14.h"
 #include "48C7C.h"
 #include "4B16C.h"

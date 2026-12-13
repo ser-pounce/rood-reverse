@@ -3,7 +3,7 @@
 #include "74088Private.h"
 #include "7EE98Private.h"
 #include "146CPrivate.h"
-#include "38C1C.h"
+#include "38C1CPrivate.h"
 #include "src/SLUS_010.40/32154.h"
 #include "src/SLUS_010.40/actions.h"
 #include "src/SLUS_010.40/memory.h"

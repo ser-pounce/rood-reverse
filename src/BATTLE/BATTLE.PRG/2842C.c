@@ -407,7 +407,7 @@ void func_8009121C(void)
         }
     }
     scale = clamp((D_800F1DC4 * 4) + (D_800F1DC4 * 2), 12, 90);
-    D_800F1DA4 = scale + (scale >> 1) + (scale >> 2);
+    D_800F1D98[6] = scale + (scale >> 1) + (scale >> 2);
 }
 
 void setParticleEffectDrift(int enabled) { particleEffectDrift = enabled; }

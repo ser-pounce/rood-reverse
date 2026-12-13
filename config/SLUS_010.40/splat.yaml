@@ -9,15 +9,12 @@ options:
   ld_script_path: build/config/SLUS_010.40/link.ld
   create_undefined_funcs_auto: false
   create_undefined_syms_auto: false
-  # TODO: drop once splat's default linker script generator stops discarding top-level pad segments
-  ld_legacy_generation: true
 
 segments:
   - {start: 0, type: header, extract: false}
   - start: 0x800
     type: code
     vram: 0x80010000
-    align: 4
     subsegments:
       - [0x800, .rodata, overlay]
       - [0x814, .rodata, 25AC]
@@ -258,7 +255,7 @@ segments:
       - [0x306D8, .bss, libcard/PATCH]
       - [0x306E8, .bss, libcard/END]
       - [0x306F8, .bss, libcard/FORMAT]
-  - [0x309A8, pad] # 0x68 unreferenced zero bytes between end of bss (__bsslen) and the next segment
+  - [0x309B0, pad] # unreferenced zero bytes between end of bss and the next segment
   - start: 0x30A10
     type: code
     vram: 0x80040210
@@ -286,7 +283,6 @@ segments:
   - start: 0x32568
     type: code
     vram: 0x80041D68
-    align: 4
     subsegments:
       - [0x32568, .rodata, main]
       - [0x3264C, c, main]

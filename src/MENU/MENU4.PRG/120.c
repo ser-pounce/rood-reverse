@@ -2263,7 +2263,7 @@ static void renderSelectedLimbStats(void)
 }
 
 static char selectedStatRow;
-static UNUSED char _[24];
+static UNUSED char _[25];
 
 /**
  * Module entrypoint.

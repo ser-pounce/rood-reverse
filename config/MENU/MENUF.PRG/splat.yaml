@@ -16,7 +16,6 @@ segments:
     start: 0x0
     type: code
     vram: 0x80102800
-    align: 4
     subsegments:
       - [0x0, .rodata, 3B8]
       - [0x3B8, c]

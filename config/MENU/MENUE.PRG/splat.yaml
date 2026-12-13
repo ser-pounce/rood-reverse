@@ -16,7 +16,6 @@ segments:
     start: 0x0
     type: code
     vram: 0x80102800
-    align: 4
     subsegments:
       - [0x494, c]
       - {start: 0x2654, type: vsStringTable, name: menuText, linker_entry: false}

@@ -16,7 +16,6 @@ segments:
     start: 0x0
     type: code
     vram: 0x80102800
-    align: 1
     subsegments:
       - [0x84, c]
       - [0x15AC, c]

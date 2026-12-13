@@ -16,7 +16,6 @@ segments:
     start: 0x0
     type: code
     vram: 0x80102800
-    align: 4
     subsegments:
       - [0x4D8, c]
       - { start: 0x5BFC, type: vsStringTable, name: mapNames, linker_entry: false }

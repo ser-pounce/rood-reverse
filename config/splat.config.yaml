@@ -12,6 +12,8 @@ options:
   section_order: [.rodata, .text, .data, .sdata, .sbss, .bss]
   auto_link_sections: [.rodata, .data]
   subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
   string_encoding: &enc ASCII
   data_string_encoding: *enc
   rodata_string_guesser_level: &strLvl 2

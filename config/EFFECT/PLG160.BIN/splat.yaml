@@ -15,7 +15,6 @@ segments:
     start: 0x0
     type: code
     vram: 0x800F9800
-    align: 4
     subsegments:
     - [0, c]
     - [0x1B1C, .data, 0]

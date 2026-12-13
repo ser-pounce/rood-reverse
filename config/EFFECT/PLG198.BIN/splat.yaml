@@ -7,8 +7,6 @@ options:
   src_path: src/EFFECT/PLG198.BIN
   asset_path: build/assets/EFFECT/PLG198.BIN
   ld_script_path: build/config/EFFECT/PLG198.BIN/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
 
 segments:
   - name: PLG198.BIN
@@ -17,5 +15,4 @@ segments:
     vram: 0x800F9800
     subsegments:
     - [0, c]
-    - [0xC24, .data, 0]
   - [0xC44]

@@ -7,8 +7,6 @@ options:
   src_path: src/EFFECT/PLG054.BIN
   asset_path: build/assets/EFFECT/PLG054.BIN
   ld_script_path: build/config/EFFECT/PLG054.BIN/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
 
 segments:
   - name: PLG054.BIN
@@ -16,7 +14,5 @@ segments:
     type: code
     vram: 0x800F9800
     subsegments:
-    - [0, .rodata, 18]
     - [0x18, c]
-    - [0x1AD4, .data, 18]
   - [0x1AF4]

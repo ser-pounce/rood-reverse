@@ -7,8 +7,6 @@ options:
   src_path: src/EFFECT/PLG005.BIN
   asset_path: build/assets/EFFECT/PLG005.BIN
   ld_script_path: build/config/EFFECT/PLG005.BIN/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
 
 
 segments:
@@ -17,6 +15,5 @@ segments:
     type: code
     vram: 0x800F9800
     subsegments:
-    - [0x0, .rodata, 18]
     - [0x18, c]
   - [0xB68]

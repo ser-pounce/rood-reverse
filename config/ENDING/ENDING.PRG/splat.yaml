@@ -7,8 +7,6 @@ options:
   src_path: src/ENDING/ENDING.PRG
   asset_path: build/assets/ENDING/ENDING.PRG
   ld_script_path: build/config/ENDING/ENDING.PRG/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
 
 segments:
   - name: ENDING.PRG
@@ -16,7 +14,6 @@ segments:
     type: code
     vram: 0x80068800
     subsegments:
-      - [0x0, .rodata, D4]
       - [0xD4, c]
       - [0x5BFC, credits, credits]
       - [0x777C, byteArray, glyphWidths]
@@ -33,5 +30,4 @@ segments:
       - [0x7289C, tim, fin]
       - [0x72A6C, tim, episodeLogo]
       - [0x72F2C, .data, D4]
-      - [0x73318, .bss, D4]
   - [0x73A1C]

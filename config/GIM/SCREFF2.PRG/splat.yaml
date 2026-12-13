@@ -7,8 +7,6 @@ options:
   src_path: src/GIM/SCREFF2.PRG
   asset_path: build/assets/GIM/SCREFF2.PRG
   ld_script_path: build/config/GIM/SCREFF2.PRG/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
 
 segments:
   - name: SCREFF2.PRG

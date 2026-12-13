@@ -7,8 +7,6 @@ options:
   src_path: src/MENU/MENUB.PRG
   asset_path: build/assets/MENU/MENUB.PRG
   ld_script_path: build/config/MENU/MENUB.PRG/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
   auto_link_sections: [.rodata, .data, .bss]
 
 segments:

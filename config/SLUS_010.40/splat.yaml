@@ -7,8 +7,6 @@ options:
   src_path: src/SLUS_010.40
   asset_path: build/assets/SLUS_010.40
   ld_script_path: build/config/SLUS_010.40/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
 
 segments:
   - {start: 0, type: header, extract: false}
@@ -16,22 +14,6 @@ segments:
     type: code
     vram: 0x80010000
     subsegments:
-      - [0x800, .rodata, overlay]
-      - [0x814, .rodata, 25AC]
-      - [0x954, .rodata, libspu/SPU]
-      - [0x9A4, .rodata, libspu/S_SI]
-      - [0x9D4, .rodata, libetc/VSYNC]
-      - [0x9E4, .rodata, libetc/INTR]
-      - [0xA54, .rodata, libetc/INTR_DMA]
-      - [0xA84, .rodata, libcd/SYS]
-      - [0xA94, .rodata, libcd/BIOS]
-      - [0xCF4, .rodata, libcd/C_011]
-      - [0xD14, .rodata, libds/DSSYS_2]
-      - [0xD84, .rodata, libds/DSSYS_1]
-      - [0xEE4, .rodata, libc/SPRINTF]
-      - [0xFC4, .rodata, libgpu/FONT]
-      - [0x1064, .rodata, libgpu/SYS]
-      - [0x1284, .rodata, libpad/PADENTRY]
       - [0x12A4, hasm, overlay]
       - [0x22DC, hasm, libgte/MTX_003]
       - [0x243C, hasm, libgte/MSC00]
@@ -63,6 +45,10 @@ segments:
       - [0xFB64, c, libspu/S_CRWA]
       - [0xFD04, c, libspu/S_SRMD]
       - [0xFD34, c, libspu/S_GRMT]
+      - [0xFD44, c, libspu/S_M]
+      - [0xFD44, c, libspu/ZEROBUF]
+      - [0xFD44, c, libspu/S_RMP0]
+      - [0xFD44, c, libspu/S_RMP2]
       - [0xFD44, hasm, libsn/SNMAIN]
       - [0xFEC4, c, libetc/VSYNC]
       - [0x100D4, c, libetc/INTR]
@@ -189,80 +175,16 @@ segments:
       - [0x1F954, c, libcard/FORMAT]
       - [0x1FD14, hasm, libcard/A79]
       - [0x1FD24, hasm, libcard/A92]
-      - [0x1FD34, .data, overlay]
-      - [0x1FD34, .data, libgte/MSC00]
-      - [0x1FD44, .data, 25AC]
-      - [0x20FE0, .data, libspu/S_INI]
-      - [0x21060, .data, libspu/SPU]
-      - [0x210C0, .data, libspu/S_M]
-      - [0x210D0, .data, libspu/ZEROBUF]
-      - [0x214D0, .data, libspu/S_RMP0]
-      - [0x21500, .data, libspu/S_RMP2]
-      - [0x217B0, .data, libsn/SNMAIN]
-      - [0x217D4, .data, libetc/VSYNC]
-      - [0x217F4, .data, libetc/INTR]
-      - [0x228F4, .data, libetc/INTR_VB]
-      - [0x22924, .data, libetc/INTR_DMA]
-      - [0x22954, .data, libetc/VMODE]
-      - [0x22964, .data, libcd/CDROM]
-      - [0x22974, .data, libcd/SYS]
-      - [0x229F4, .data, libcd/BIOS]
-      - [0x22D14, .data, libcd/C_002]
-      - [0x22D24, .data, libcd/C_003]
-      - [0x22D34, .data, libcd/C_004]
-      - [0x22D44, .data, libcd/C_005]
-      - [0x22D54, .data, libcd/C_007]
-      - [0x22D64, .data, libcd/C_008]
-      - [0x22D74, .data, libcd/C_009]
-      - [0x22D84, .data, libcd/C_010]
-      - [0x22D94, .data, libcd/C_011]
-      - [0x22DE4, .data, libds/DSSYS_2]
-      - [0x22E74, .data, libds/DSSYS_1]
-      - [0x22FD4, .data, libds/DSREAD]
-      - [0x23004, .data, libds/DSREADY]
-      - [0x23034, .data, libapi/COUNTER]
-      - [0x23054, .data, libc/SPRINTF]
-      - [0x23064, .data, libgpu/FONT]
       - {start: 0x231EC, type: indexed, name: libgpu/font, width: 128, height: 32, num_cluts: 16, plte_clut: 0, linker_entry: false}
       - {start: 0x23BEC, type: data, linker_entry: false}
-      - [0x23BF4, .data, libgpu/SYS]
-      - [0x23D94, .data, libpad/PADMAIN]
-      - [0x23E14, .data, libpad/PADIF]
-      - [0x23E44, .data, libpad/PADPORTD]
-      - [0x23E54, .data, libcard/INIT]
-      - [0x23E64, .data, libapi/PAD]
-      - [0x23E74, .sdata, libsn/SNMAIN]
-      - [0x23E78, .sbss, libsn/SNMAIN]
-      - [0x23E80, .bss, libgte/PATCHGTE]
-      - [0x23E90, .bss, 25AC]
-      - [0x2A400, .bss, libcd/CDROM]
-      - [0x2A450, .bss, libcd/BIOS]
-      - [0x2A480, .bss, libcd/C_004]
-      - [0x2A4A0, .bss, libcd/C_011]
-      - [0x2A4B0, .bss, libds/DSSYS_2]
-      - [0x2A650, .bss, libds/DSSYS_1]
-      - [0x2A660, .bss, libds/DSCB]
-      - [0x2A670, .bss, libapi/FIRST]
-      - [0x2A6A0, .bss, libgpu/FONT]
-      - [0x2EAB0, .bss, libgpu/SYS]
-      - [0x30400, .bss, libpad/PADMAIN]
-      - [0x30420, .bss, libpad/PADCMD]
-      - [0x30430, .bss, libpad/PADPORTD]
-      - [0x306A0, .bss, libpad/WAITRC2]
-      - [0x306A8, .bss, libapi/PAD]
-      - [0x306B8, .bss, libapi/PATCH]
-      - [0x306C8, .bss, libapi/CHCLRPAD]
-      - [0x306D8, .bss, libcard/PATCH]
-      - [0x306E8, .bss, libcard/END]
-      - [0x306F8, .bss, libcard/FORMAT]
+      - [0x23BF4]
+      - [0x23D94]
   - [0x309B0, pad] # unreferenced zero bytes between end of bss and the next segment
   - start: 0x30A10
     type: code
     vram: 0x80040210
     align: 4
     subsegments:
-      - [0x30A10, .rodata, 31724]
-      - [0x31418, .rodata, 32154]
       - [0x31724, hasm, 31724]
       - [0x31D08, hasm, libgte/MTX_005]  # |
       - [0x31D34, hasm, libgte/REG13]    # |
@@ -284,14 +206,13 @@ segments:
     type: code
     vram: 0x80041D68
     subsegments:
-      - [0x32568, .rodata, main]
+      - [0x3264C, c, 2MBYTE.OBJ]
       - [0x3264C, c, main]
       - [0x3988C, hasm]
-      - [0x39938, .data, 2MBYTE.OBJ]
       - [0x39950, rgb555Sized, nowLoading]
       - [0x3AD04, .data, main]
       - { start: 0x3C1DC, type: vsMainActions, name: vs_main_actions, linker_entry: false }
       - { start: 0x3F5DC, type: data, linker_entry: false}
       - { start: 0x405CC, type: vsStringTable, name: vs_main_actorNames, linker_entry: false }
-      - [0x40788, .bss, main]
+      - [0x40788]
   - [0x52288] # end of main .bss; the image is padded to a whole 0x800 sector at link time

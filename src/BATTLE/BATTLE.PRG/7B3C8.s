@@ -3,21 +3,6 @@
 .set noat
 .set noreorder
 
-.section .data
-
-dlabel jtbl_800F1740, local
-    .word func_800E4B2C
-    .word func_800E4B70
-    .word func_800E0A68
-    .word func_800E1238
-    .word func_800E153C
-    .word func_800E1764
-enddlabel jtbl_800F1740
-
-dlabel D_800F1758, local
-    .byte 20, 70, 24, 1
-enddlabel D_800F1758
-
 .section .text
 
 glabel func_800E3BC8

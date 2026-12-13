@@ -7,8 +7,6 @@ options:
   src_path: src/EFFECT/PLG246.BIN
   asset_path: build/assets/EFFECT/PLG246.BIN
   ld_script_path: build/config/EFFECT/PLG246.BIN/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
 
 
 segments:

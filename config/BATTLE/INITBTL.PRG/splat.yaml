@@ -7,8 +7,6 @@ options:
   src_path: src/BATTLE/INITBTL.PRG
   asset_path: build/assets/BATTLE/INITBTL.PRG
   ld_script_path: build/config/BATTLE/INITBTL.PRG/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
 
 segments:
   - name: INITBTL.PRG
@@ -19,5 +17,4 @@ segments:
       - [0x18, c]
       - [0xFB0, c]
       - [0x12AC, c]
-      - [0x1318, .data, 18]
   - [0x1B7C]

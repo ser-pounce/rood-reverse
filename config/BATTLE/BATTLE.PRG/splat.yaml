@@ -98,7 +98,7 @@ segments:
       - [0x89A88, .bss, 30DB0]
       - [0x8C1E8, .bss, 38C1C]
       - [0x8C320, .bss, 4DEA8]
-      - [0x8C470, bss]
+      - [0x8C470, .bss, 5BF94]
       - [0x8CE30, .bss, 6E4CC]
       - [0x8D078, .bss, 6FC00]
       - [0x8D0E0, .bss, 71618]

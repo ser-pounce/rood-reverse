@@ -408,7 +408,6 @@ char particleEffectDrift;
 static BackgroundLayout* backgroundLayout;
 static u_long* backgroundImageBuffer;
 D_800F1DD4_t* D_800F1DD4;
-extern short D_800F5160;
 
 void func_80069C6C(int arg0)
 {

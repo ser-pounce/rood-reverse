@@ -10,3 +10,28 @@ void vs_battle_initUi(void*);
 void func_800CB660(int arg0);
 void func_800CE64C(void);
 void func_800D2698(int);
+
+// Avoids breaking .bss order
+#ifndef VS_5BF94_INCLUDE
+extern char vs_battle_shortcutInvoked;
+extern char D_800F4E6B;
+extern int* vs_battle_rowTypeBuf;
+extern char vs_battle_unlockedBreakArt;
+extern char* vs_battle_stringBuf;
+extern char vs_battle_submenuStates[16];
+extern char vs_battle_lowerScreenUiState;
+extern D_800F18EC_t D_800F4E98;
+extern int D_800F4EA0;
+extern D_800F4EE8_t D_800F4EE8;
+extern char vs_battle_unlockedBattleAbility;
+extern char D_800F4FDB;
+extern vs_TextBox vs_battle_textBoxes[];
+extern u_char vs_battle_miscItemInvoked;
+extern PrintfArgs vs_battle_printfArgs;
+extern vs_MenuState vs_battle_menuState;
+extern ActionEffectRequest D_800F5230;
+extern EffectInstance* D_800F53BC;
+extern short D_800F54D0;
+extern D_800F54D8_t D_800F5520[2];
+extern short D_800F55A0;
+#endif

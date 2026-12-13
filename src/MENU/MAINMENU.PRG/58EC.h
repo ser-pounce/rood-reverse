@@ -1,5 +1,5 @@
 #pragma once
-#include "src/BATTLE/BATTLE.PRG/battleUi.h"
+#include "src/BATTLE/BATTLE.PRG/5BF94.h"
 
 typedef struct {
     u_short name[14];

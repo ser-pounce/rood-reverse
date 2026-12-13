@@ -246,11 +246,14 @@ VS_HIDDEN(spellClassCounts);
 extern u_char* spellIds[];
 VS_HIDDEN(spellIds);
 
-extern int D_800F5330[];
-VS_HIDDEN(D_800F5330);
-
+// Avoids breaking .bss order
+#ifndef VS_5BF94_INCLUDE
+extern int D_800F5330[33];
 extern u_char D_800F4CB4;
-VS_HIDDEN(D_800F4CB4);
-
 extern ActionEffectRequest D_800F53C0;
+extern short D_800F5160;
+#endif
+VS_HIDDEN(D_800F5330);
+VS_HIDDEN(D_800F4CB4);
 VS_HIDDEN(D_800F53C0);
+VS_HIDDEN(D_800F5160);

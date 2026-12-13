@@ -9,7 +9,7 @@
 #include "src/SLUS_010.40/memory.h"
 #include "src/SLUS_010.40/overlay.h"
 #include "src/SLUS_010.40/pad.h"
-#include "src/BATTLE/BATTLE.PRG/battleUi.h"
+#include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "src/BATTLE/BATTLE.PRG/battleUnk.h"
 #include "gpu.h"
 #include "scratch.h"

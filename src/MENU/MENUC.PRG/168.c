@@ -8,7 +8,6 @@
 #include "src/SLUS_010.40/modifiers.h"
 #include "src/SLUS_010.40/pad.h"
 #include "src/SLUS_010.40/sound.h"
-#include "src/BATTLE/BATTLE.PRG/573B8.h"
 #include "src/BATTLE/BATTLE.PRG/battleUi.h"
 #include "src/BATTLE/BATTLE.PRG/mpd.h"
 #include "src/BATTLE/BATTLE.PRG/uiEquipment.h"

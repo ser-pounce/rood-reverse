@@ -1,4 +1,5 @@
 #include "common.h"
+#define VS_4DEA8_INCLUDE
 #include "actorPrivate.h"
 #include "4DEA8Private.h"
 #include "146CPrivate.h"
@@ -34,6 +35,7 @@
 #include <stddef.h>
 #include <abs.h>
 #include <inline_c.h>
+#undef VS_4DEA8_INCLUDE
 
 typedef struct {
     u_char changed;
@@ -314,40 +316,71 @@ static u_char sweepEyeScript[] = { 0xD4, 0x10, 0x10, 0x55 };
 
 static u_char sweepLookAtScript[] = { 0xC2, 0x01, 0x55, 0x02 };
 
-extern u_short scanlinePhase;
-extern GimTween gimTweens[];
-extern ParticleTween particleTween;
-extern u_char D_800F4B8B;
-extern u_char cameraFollowsAshley;
-extern ScriptCamera* scriptCamera;
-extern u_char D_800F4BA8;
-extern void* mpdTriggerSection;
-extern u_short* scriptStrings;
-extern u_char switchValue;
-extern short cameraReturned;
-extern u_char eventReady;
-extern u_char effectCancelled;
-extern char* vibrationPatterns[];
-extern short eventSource;
-extern u_char scanlinesEnabled;
-extern void* mpdTriggeredScripts;
-extern u_char scriptMenuState;
-extern u_char loopCounters[];
-extern short mainScriptEnded;
-extern void* nextEvtBuffer;
-extern u_char eventState;
+static u_short scanlinePhase;
+static UNUSED u_char D_800F4B22[6];
+CustomEasing customEasings[4];
+static GimTween gimTweens[3];
+static UNUSED u_char D_800F4B6C[4];
+u_char actorMoved[17];
+static UNUSED u_char D_800F4B81[7];
+static ParticleTween particleTween;
+static UNUSED u_char D_800F4B9E[2];
+static u_char cameraFollowsAshley;
+static UNUSED u_char D_800F4BA1[3];
+static ScriptCamera* scriptCamera;
+static u_char D_800F4BA8;
+static UNUSED u_char D_800F4BA9[3];
+static void* mpdTriggerSection;
+static u_short* scriptStrings;
+static u_char switchValue;
+static UNUSED u_char D_800F4BB5[1];
+static short cameraReturned;
+static u_char eventReady;
+static u_char effectCancelled;
+static UNUSED u_char D_800F4BBA[2];
+vs_CdQueueSlot* evtCdSlot;
+static char* vibrationPatterns[8];
+static short eventSource;
+short scriptWarpState;
+static u_char scanlinesEnabled;
+static UNUSED u_char D_800F4BE5[3];
+static void* mpdTriggeredScripts;
+static UNUSED u_char D_800F4BEC[4];
+vs_CdFile D_800F4BF0;
+static u_char scriptMenuState;
+static UNUSED u_char D_800F4BF9[7];
+char textBoxStatuses[8];
+char particleEffectSoundScripted;
+static UNUSED u_char D_800F4C09[7];
+static u_char loopCounters[16];
+char stopMusicOnSkip;
+static UNUSED u_char D_800F4C21[1];
+static short mainScriptEnded;
+static void* nextEvtBuffer;
+int (**vs_battle_skipOpcodeTable)(u_char*, short);
+char scriptSkipMode;
+static UNUSED u_char D_800F4C2D[3];
+void* evtBuffer;
+static u_char eventState;
+static UNUSED u_char D_800F4C35[3];
 /** Next opcode of the code running in each script slot, NULL if it isn't running. */
-extern u_char* scriptSlots[];
-extern short particleEffectSoundToRestore;
-extern u_char weaponAnimating;
-extern short mpdEntryScriptPending;
-extern short nextEvtQueued;
-extern u_char textBoxSelectionPending;
-extern int scriptReturnAddress;
-extern u_char scriptMusicSlot;
-extern u_char fogDepthOverridden;
-
-extern u_char actorMoved[];
+static u_char* scriptSlots[4];
+void* vibrationPatternCopy;
+static short particleEffectSoundToRestore;
+static u_char weaponAnimating;
+static UNUSED u_char D_800F4C4F[1];
+static short mpdEntryScriptPending;
+short evtFile;
+static short nextEvtQueued;
+static UNUSED u_char D_800F4C56[2];
+short scriptWaitFrames[4];
+static u_char textBoxSelectionPending;
+static UNUSED u_char D_800F4C61[3];
+static int scriptReturnAddress;
+char skipRequested;
+static u_char scriptMusicSlot;
+static u_char fogDepthOverridden;
+static UNUSED u_char D_800F4C6B[5];
 
 /**
  * Handler for opcode values that are not defined.
@@ -6619,7 +6652,7 @@ static void initEvent(u_char* data)
         customEasings[i].curve = customEasings[i].power = 0;
     }
 
-    D_800F4B8B = 0;
+    particleTween.duration = 0;
     gimTweens[0].duration = gimTweens[1].duration = gimTweens[2].duration = 0;
     scriptMusicSlot = vs_main_getcurrentMusicSlot();
     evtCdSlot = NULL;

@@ -8,7 +8,6 @@
 #include "src/SLUS_010.40/memory.h"
 #include "src/SLUS_010.40/pad.h"
 #include "src/BATTLE/BATTLE.PRG/146C.h"
-#include "src/BATTLE/BATTLE.PRG/573B8.h"
 #include "src/MENU/MENUD.PRG/234.h"
 #include "build/assets/MENU/ITEMHELP.BIN.h"
 #include "build/assets/MENU/ITEMNAME.BIN.h"

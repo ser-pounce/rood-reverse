@@ -3,7 +3,6 @@
 #include "146CPrivate.h"
 #include "30DB0Private.h"
 #include "38C1CPrivate.h"
-#include "573B8.h"
 #include "battleUi.h"
 #include "mpd.h"
 #include "src/SLUS_010.40/gameFlags.h"

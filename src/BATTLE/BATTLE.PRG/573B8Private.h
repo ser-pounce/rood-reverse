@@ -1,6 +1,5 @@
 #pragma once
 #include "common.h"
-#include "573B8.h"
 
 short runScript(u_char** next, short slot);
 VS_HIDDEN(runScript);
@@ -19,6 +18,3 @@ VS_HIDDEN(loadEvt);
 
 short getShort(u_char* arg0);
 VS_HIDDEN(getShort);
-
-extern short evtFile;
-VS_HIDDEN(evtFile);

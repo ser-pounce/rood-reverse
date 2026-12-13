@@ -107,15 +107,6 @@ VS_HIDDEN(loadMpdEventSections);
 int updateEvent(void);
 VS_HIDDEN(updateEvent);
 
-extern char textBoxStatuses[];
-VS_HIDDEN(textBoxStatuses);
-
-extern char stopMusicOnSkip;
-VS_HIDDEN(stopMusicOnSkip);
-
-extern char scriptSkipMode;
-VS_HIDDEN(scriptSkipMode);
-
 // Easing curves. The first four are built in, the rest are configured with opcode 5F.
 enum Easing {
     easingLinear,
@@ -133,15 +124,6 @@ typedef struct {
     signed char power;
 } CustomEasing;
 
-extern CustomEasing customEasings[4];
-VS_HIDDEN(customEasings);
-
-extern short scriptWaitFrames[];
-VS_HIDDEN(scriptWaitFrames);
-
-extern char skipRequested;
-VS_HIDDEN(skipRequested);
-
 extern u_char opcodeLengths[];
 VS_HIDDEN(opcodeLengths);
 
@@ -151,5 +133,26 @@ VS_HIDDEN(normalOpcodeTable);
 extern TextBoxShape* textBoxShapes[];
 VS_HIDDEN(textBoxShapes);
 
+// Avoids breaking .bss order
+#ifndef VS_4DEA8_INCLUDE
+extern char textBoxStatuses[];
+extern char stopMusicOnSkip;
+extern char scriptSkipMode;
+extern CustomEasing customEasings[4];
+extern short scriptWaitFrames[];
+extern char skipRequested;
 extern vs_CdQueueSlot* evtCdSlot;
+extern u_char actorMoved[17];
+extern vs_CdFile D_800F4BF0;
+extern short evtFile;
+#endif
+VS_HIDDEN(textBoxStatuses);
+VS_HIDDEN(stopMusicOnSkip);
+VS_HIDDEN(scriptSkipMode);
+VS_HIDDEN(customEasings);
+VS_HIDDEN(scriptWaitFrames);
+VS_HIDDEN(skipRequested);
 VS_HIDDEN(evtCdSlot);
+VS_HIDDEN(actorMoved);
+VS_HIDDEN(D_800F4BF0);
+VS_HIDDEN(evtFile);

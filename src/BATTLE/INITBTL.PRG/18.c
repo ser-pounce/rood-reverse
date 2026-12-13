@@ -14,7 +14,6 @@
 #include "src/SLUS_010.40/zoneState.h"
 #include "src/BATTLE/BATTLE.PRG/146C.h"
 #include "src/BATTLE/BATTLE.PRG/30DB0.h"
-#include "src/BATTLE/BATTLE.PRG/573B8.h"
 #include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "src/BATTLE/BATTLE.PRG/6E4CC.h"
 #include "src/BATTLE/BATTLE.PRG/camera.h"

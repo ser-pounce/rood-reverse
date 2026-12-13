@@ -147,7 +147,11 @@ int vs_battle_script_F6_endScript(u_char*, short);
 int vs_battle_script_F7_queueNextEvt(u_char*, short);
 int vs_battle_script_endScene(u_char*, short);
 
+// Avoids breaking .bss order
+#ifndef VS_4DEA8_INCLUDE
 extern short scriptWarpState;
 extern char particleEffectSoundScripted;
 extern void* evtBuffer;
 extern void* vibrationPatternCopy;
+extern int (**vs_battle_skipOpcodeTable)(u_char*, short);
+#endif

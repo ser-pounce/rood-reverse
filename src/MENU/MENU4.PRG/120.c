@@ -968,7 +968,6 @@ static int navigateStatusModifiers(vs_ActorStats* stats, int arg1)
     static char activeStatusModifiers[32];
     static u_char selectedStatusModifier;
     static u_char statusModifierCount;
-    static UNUSED char _[2];
     static UNUSED vs_ActorStats* previousStats;
 
     int yPos;
@@ -1151,7 +1150,6 @@ static int renderLimbUi(int init)
 {
     static char state = 0;
     static u_char tempSelectedActor = 0;
-    static UNUSED char _[8];
     static int limbAnimSteps[6];
 
     int lineXy[2];
@@ -1888,7 +1886,6 @@ static int equipmentScreen(int element)
 
     static char equipmentScreenState;
     static u_char timer;
-    static UNUSED char _[2];
 
     char* rowStrings[18];
     int rowTypes[9];
@@ -2263,7 +2260,7 @@ static void renderSelectedLimbStats(void)
 }
 
 static char selectedStatRow;
-static UNUSED char _[25];
+static UNUSED char _[16];
 
 /**
  * Module entrypoint.
@@ -2295,7 +2292,6 @@ int vs_menu4_exec(u_char* state)
     static int screenEnabled = 0;
     static int D_80108134 = 0;
     static int D_80108188;
-    static UNUSED char _[12];
     static MATRIX D_80108198;
     static vs_Camera D_801081B8;
     static u_char animationIndex;

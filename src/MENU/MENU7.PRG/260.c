@@ -33,10 +33,8 @@ static char const* memcardFilenameTemplate = "bu00:BASLUS-01040VAG0";
 #define MEMCARD_INIT_HOOK() func_8007DFF0(0x1D, 3, 6)
 #define MEMCARD_SHUTDOWN_HOOK() func_8007E0A8(0x1D, 3, 6)
 #define FIND_SAVE_ACCESSING_HOOK(msg) vs_mainmenu_setInformationMessage(msg)
-#define MEMCARD_MASKED_HANDLER_PAD 5
 #include "src/MENU/memcard.h"
 
-#define PROMPT_FORMAT_PAD 8
 #include "src/MENU/promptConfirm.h"
 
 #define PLAY_INVALID_SFX() vs_battle_playInvalidSfx()
@@ -55,7 +53,6 @@ static char const* memcardFilenameTemplate = "bu00:BASLUS-01040VAG0";
 #include "src/MENU/showLoadFilesMenu.h"
 
 #include "src/MENU/selectLoadMemoryCard.h"
-#define LOAD_FILE_MENU_PAD 1
 #include "src/MENU/loadFileMenu.h"
 
 /**
@@ -150,7 +147,6 @@ static int initGameOver(int arg0)
     static vs_CdQueueSlot* queueSlot;
     static u_int* gameOverBin;
     static int state;
-    static UNUSED char _[8];
 
     vs_CdFile cdFile;
 
@@ -233,7 +229,6 @@ static int displayGameOverScreen(int init)
     static int blendFactor1;
     static int blendFactor2;
     static int selectedOption;
-    static char _[8];
 
     u_long* prim;
     u_long* nextPrim = vs_scratch.frontOt;
@@ -484,7 +479,7 @@ static int promptYesNo(int initParams)
     static int selectedOption;
     static char state;
     static char cancelWithMenuButton;
-    static UNUSED char _[34];
+    static UNUSED char _[32];
 
     vs_MenuItem* menuItem;
     u_int buttons;

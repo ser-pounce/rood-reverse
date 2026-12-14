@@ -101,6 +101,8 @@ enum vs_mainMenu_renderDpPpBarsState {
  */
 void vs_mainMenu_renderDpPpBars(int flags);
 
+// Avoids breaking .bss order
+#ifndef VS_C48_INCLUDE
 extern vs_InventoryGem* vs_mainMenu_gems;
 extern vs_InventoryStorage* vs_menu_inventoryStorage;
 extern vs_InventoryGrip* vs_mainMenu_grips;
@@ -108,3 +110,4 @@ extern vs_InventoryBlade* vs_mainMenu_blades;
 extern vs_InventoryArmor* vs_mainMenu_armor;
 extern vs_InventoryShield* vs_mainMenu_shields;
 extern vs_InventoryWeapon* vs_mainMenu_weapons;
+#endif

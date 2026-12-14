@@ -274,35 +274,6 @@ extern char vs_mainMenu_itemsListRow;
  */
 extern char vs_mainMenu_freezeTabArrows;
 
-extern char rangeRiskData[8];
-extern short D_80102488[4];
-
-/**
- * memzero'd but otherwise seems to be unused.
- */
-extern char D_80102490[8];
-
-extern short D_80102498[4];
-extern char menuActionsPageOffset;
-
-/**
- * Holds the ID of the item in the current status view.
- */
-extern char vs_mainMenu_currentStatusViewItem;
-
-extern char bss_7[2];
-
-/**
- * For whatever reason the text for MENUC is loaded with ITEMNAME and
- * ITEMHELP and is available to all modules.
- */
-extern u_short* vs_mainMenu_menu12Text;
-
-/**
- * Stores the basic stats for display at the bottom right of the UI.
- */
-extern short vs_mainMenu_strIntAgi[8];
-
 enum vs_mainMenu_statusUiIds {
     statusUiPp,
     statusUiDp,
@@ -316,11 +287,6 @@ enum vs_mainMenu_statusUiIds {
     statusUiAgi,
 };
 
-/**
- * Holds the ID of the current cursor position on the status view.
- */
-extern u_char vs_mainMenu_selectedStatusViewElement;
-
 enum vs_mainMenu_statPage {
     statPageClass,
     statPageAffinity,
@@ -328,12 +294,43 @@ enum vs_mainMenu_statPage {
     statPageNone,
 };
 
+// Avoids breaking .bss order
+#ifndef VS_58EC_INCLUDE
+extern char rangeRiskData[8];
+extern short D_80102488[4];
+
+/**
+ * memzero'd but otherwise seems to be unused.
+ */
+extern char D_80102490[8];
+
+extern short D_80102498[4];
+
+/**
+ * Holds the ID of the item in the current status view.
+ */
+extern char vs_mainMenu_currentStatusViewItem;
+
+/**
+ * For whatever reason the text for MENUC is loaded with ITEMNAME and
+ * ITEMHELP and is available to all modules.
+ */
+extern u_short* vs_mainMenu_menu12Text;
+
+/**
+ * Stores the basic stats for display at the bottom right of the UI.
+ */
+extern short vs_mainMenu_strIntAgi[8];
+
+/**
+ * Holds the ID of the current cursor position on the status view.
+ */
+extern u_char vs_mainMenu_selectedStatusViewElement;
+
 /**
  * Which stat page is currently active.
  */
 extern char vs_mainMenu_itemStatPage;
-
-extern char bss_3[6];
 
 /**
  * Holds the values for class / affinity / type
@@ -365,10 +362,8 @@ extern char vs_mainMenu_enabledStatPages;
  */
 extern char vs_mainMenu_equipmentSubtype;
 
-extern char bss_4[18];
-extern struct TextHeader textHeaders[];
-
 /**
  * Purpose unclear, seems to be related to an unused game setting.
  */
 extern char vs_mainMenu_containerEmptyBackup;
+#endif

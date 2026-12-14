@@ -1,3 +1,4 @@
+#define VS_C48_INCLUDE
 #include "common.h"
 #include "C48Private.h"
 #include "2D10.h"
@@ -39,6 +40,7 @@
 #include "vs_string.h"
 #include <libetc.h>
 #include <limits.h>
+#undef VS_C48_INCLUDE
 
 vs_InventoryGem* vs_mainMenu_gems;
 vs_InventoryStorage* vs_menu_inventoryStorage;
@@ -475,7 +477,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
     static char misc[] = "MISC\00000|0xF8|";
 #pragma vsstring(end)
 
-    static UNUSED int _0; // Garbage, patched in MAINMENU_PRG.py
+    static UNUSED int _0; // Garbage, patched with xdelta
     static char actions[64];
     static int selectedRow;
     static char state;

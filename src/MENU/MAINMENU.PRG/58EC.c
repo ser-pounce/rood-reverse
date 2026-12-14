@@ -1,3 +1,4 @@
+#define VS_58EC_INCLUDE
 #include "common.h"
 #include "58ECPrivate.h"
 #include "2D10.h"
@@ -15,6 +16,7 @@
 #include "scratch.h"
 #include "vs_string.h"
 #include <libetc.h>
+#undef VS_58EC_INCLUDE
 
 typedef struct TextHeader {
     char text[14];
@@ -45,7 +47,7 @@ short vs_mainMenu_equipmentStats[64];
 u_short* vs_mainMenu_itemHelp;
 char vs_mainMenu_enabledStatPages;
 char vs_mainMenu_equipmentSubtype;
-static UNUSED char bss_4[18]; // Garbage, patched in MAINMENU_PRG.py
+static UNUSED char bss_4[18]; // Garbage, patched with xdelta
 static TextHeader textHeaders[2];
 char vs_mainMenu_containerEmptyBackup;
 

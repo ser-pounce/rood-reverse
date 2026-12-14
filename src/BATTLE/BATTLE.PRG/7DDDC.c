@@ -165,7 +165,7 @@ int func_800E6920(int x, int z)
 {
     // Probably unreachable, needs investigating.
     // Nothing in BATTLE.PRG calls this address or holds a pointer to it.
-    return ((func_8008B764(x, z, 0)->unk0_20 >> 7) & 3) != 3;
+    return ((getRoomTile(x, z, 0)->unk0_20 >> 7) & 3) != 3;
 }
 
 void func_800E6958(func_800DCAA0_t** list, int lo, int hi)
@@ -436,7 +436,7 @@ void func_800E6F9C(void)
 
     for (z = 0; z < 32; ++z) {
         for (x = 0; x < 32; ++x) {
-            MpdTile* tile = func_8008B764(x, z, 0);
+            MpdTile* tile = getRoomTile(x, z, 0);
             MpdRoomSection9* section;
 
             if (tile == NULL) {

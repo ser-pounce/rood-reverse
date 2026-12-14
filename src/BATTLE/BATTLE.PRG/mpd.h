@@ -146,7 +146,7 @@ typedef struct {
     int x;
     int y;
     int z;
-    MpdTile unkB4;
+    MpdTile tile;
 } MpdCloudstone;
 
 typedef struct {

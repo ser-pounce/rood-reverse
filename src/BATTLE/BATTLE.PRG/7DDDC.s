@@ -257,7 +257,7 @@ glabel func_800E68EC
      addu      $a1, $a2, $zero
     addu       $sp, -0x18
     sw         $ra, 0x10($sp)
-    jal        func_8008B764
+    jal        getRoomTile
      addu      $a2, $zero, $zero
     lw         $a0, 0x0($v0)
     add        $a1, $zero, 0x3
@@ -770,7 +770,7 @@ alabel func_800E6F9C
   17:
     addu       $a2, $zero, $zero
     and        $a0, $s1, 0x1F
-    jal        func_8008B764
+    jal        getRoomTile
      srl       $a1, $s1, 5
     beqz       $v0, 18f
      and       $a0, $s1, 0x1F

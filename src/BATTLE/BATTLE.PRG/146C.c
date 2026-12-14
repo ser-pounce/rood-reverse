@@ -5109,7 +5109,7 @@ void func_80074B14(int arg0, vs_TilePosition* arg1)
         var_a1 = arg1->z;
         var_a2 = arg1->surface;
     }
-    if (func_8008B764(var_a0, var_a1, var_a2)->unk0_18 & 1) {
+    if (getRoomTile(var_a0, var_a1, var_a2)->unk0_18 & 1) {
         cullGeometryForView(arg1->x, arg1->z, arg1->surface,
             vs_battle_cameraCurrentSpherical.initialDistance == 0x900);
         return;
@@ -5132,9 +5132,9 @@ int func_80074BAC(int actorIndex, ActorLocation* position)
     cellIndex = flags & 0x70000;
 
     if (cellIndex != 0) {
-        cell = func_8008B764(0, 0, cellIndex >> 16);
+        cell = getRoomTile(0, 0, cellIndex >> 16);
     } else {
-        cell = func_8008B764(
+        cell = getRoomTile(
             coordinates->unk0.x, coordinates->unk0.z, coordinates->unk0.surface);
     }
 
@@ -5303,9 +5303,9 @@ int func_800751B8(int arg0, ActorLocation* arg1)
     temp_s3 &= 1;
 
     if (temp_a2 != 0) {
-        temp_s4 = func_8008B764(0, 0, temp_a2 >> 0x10);
+        temp_s4 = getRoomTile(0, 0, temp_a2 >> 0x10);
     } else {
-        temp_s4 = func_8008B764(arg1->unk0.x, arg1->unk0.z, arg1->unk0.surface);
+        temp_s4 = getRoomTile(arg1->unk0.x, arg1->unk0.z, arg1->unk0.surface);
     }
 
     if (vs_battle_screenTransitionStep == 0) {
@@ -15553,8 +15553,7 @@ int func_8008A4FC(void)
         var_a2 = s0->surface;
     }
 
-    if ((func_8008B764(var_a0, var_a1, var_a2)->unk0_16 & 1)
-        && (!(temp_v0_2 & 0x504000))) {
+    if ((getRoomTile(var_a0, var_a1, var_a2)->unk0_16 & 1) && (!(temp_v0_2 & 0x504000))) {
         MpdRoomSection9* room = func_8008D438(s0->x, s0->z, s0->surface);
         if ((room != NULL) && (room->unk6 == 16)) {
             return room->unkA;
@@ -16076,20 +16075,19 @@ ZoneContextBounds* getMapBounds(UNUSED int arg0)
     return NULL;
 }
 
-MpdTile* func_8008B764(u_int width, u_int height, int arg2)
+MpdTile* getRoomTile(u_int x, u_int z, int surface)
 {
     if (vs_battle_roomData.tileMap != NULL) {
-        if (arg2 >= 2) {
+        if (surface >= 2) {
             if (vs_battle_roomData.cloudstoneSection != NULL) {
-                return &vs_battle_roomData.cloudstoneSection[arg2 - 2].unkB4;
+                return &vs_battle_roomData.cloudstoneSection[surface - 2].tile;
             }
             return NULL;
         }
-        if ((width < vs_battle_roomData.collisionMapSection->width)
-            && (height < vs_battle_roomData.collisionMapSection->height)) {
+        if ((x < vs_battle_roomData.collisionMapSection->width)
+            && (z < vs_battle_roomData.collisionMapSection->height)) {
             return &vs_battle_roomData
-                        .tileMap[height * vs_battle_roomData.collisionMapSection->width
-                                 + width];
+                        .tileMap[z * vs_battle_roomData.collisionMapSection->width + x];
         }
     }
     return NULL;
@@ -16109,7 +16107,7 @@ int setTileBlocked(int x, int row, int layer, int blocked)
         }
         if (layer >= 2) {
             if (vs_battle_roomData.cloudstoneSection != NULL) {
-                tile = &vs_battle_roomData.cloudstoneSection[layer - 2].unkB4;
+                tile = &vs_battle_roomData.cloudstoneSection[layer - 2].tile;
                 tile->shape = blocked;
                 return 1;
             }
@@ -16263,23 +16261,23 @@ void func_8008BD74(MpdRoomSectionA* arg0)
 {
     MpdTile* var_a0;
 
-    var_a0 = func_8008B764(arg0->unk0.unk0, arg0->unk0.unk2, arg0->unk0.unk4);
+    var_a0 = getRoomTile(arg0->unk0.unk0, arg0->unk0.unk2, arg0->unk0.unk4);
     if (var_a0 != NULL) {
         var_a0->shape ^= tileShapeBlocked;
     }
     var_a0 = NULL;
     switch (arg0->unk0.unk6 - 4) {
     case 0:
-        var_a0 = func_8008B764(arg0->unk0.unk0, arg0->unk0.unk2 - 1, arg0->unk0.unk4);
+        var_a0 = getRoomTile(arg0->unk0.unk0, arg0->unk0.unk2 - 1, arg0->unk0.unk4);
         break;
     case 1:
-        var_a0 = func_8008B764(arg0->unk0.unk0 + 1, arg0->unk0.unk2, arg0->unk0.unk4);
+        var_a0 = getRoomTile(arg0->unk0.unk0 + 1, arg0->unk0.unk2, arg0->unk0.unk4);
         break;
     case 2:
-        var_a0 = func_8008B764(arg0->unk0.unk0, arg0->unk0.unk2 + 1, arg0->unk0.unk4);
+        var_a0 = getRoomTile(arg0->unk0.unk0, arg0->unk0.unk2 + 1, arg0->unk0.unk4);
         break;
     case 3:
-        var_a0 = func_8008B764(arg0->unk0.unk0 - 1, arg0->unk0.unk2, arg0->unk0.unk4);
+        var_a0 = getRoomTile(arg0->unk0.unk0 - 1, arg0->unk0.unk2, arg0->unk0.unk4);
         break;
     }
     if ((arg0->unk0.unk6 >= 4) && (var_a0 != NULL)) {
@@ -16646,7 +16644,7 @@ int func_8008C8A8(void)
                                 object->z = object->waypoints[object->toWaypoint].vz;
 
                                 if (object->toWaypoint == object->startWaypoint) {
-                                    object->unkB4.unk0_14 = 1;
+                                    object->tile.unk0_14 = 1;
                                 }
                             }
                         }
@@ -16658,7 +16656,7 @@ int func_8008C8A8(void)
                             object->docked = 0;
                             object->fromWaypoint = object->toWaypoint;
                             ++object->leg;
-                            object->unkB4.unk0_14 = 0;
+                            object->tile.unk0_14 = 0;
 
                             if (object->fromWaypoint == 0) {
                                 object->pathDirection = 1;
@@ -16727,7 +16725,7 @@ void func_8008CEB0(void)
         if (object->stopped || func_8009195C(object->geometryId) == NULL) {
             continue;
         }
-        cell = func_8008B764(object->x / (ONE * 128), object->z / (ONE * 128), 0);
+        cell = getRoomTile(object->x / (ONE * 128), object->z / (ONE * 128), 0);
         if (cell->unk0_17 && (cell->unk0_0 < 15 || cell->unk0_0 >= 19)) {
             continue;
         }
@@ -16915,7 +16913,7 @@ void func_8008D658(MpdRoomSectionA* arg0)
     startRoomTask(arg0->unk0.unk6);
     arg0->unk0.unkB = 0;
     arg0->unk0.unk8.s16 = arg0->unk0.unk8.s16 == 0;
-    temp_v0 = func_8008B764(arg0->unk0.unk0, arg0->unk0.unk2, arg0->unk0.unk4);
+    temp_v0 = getRoomTile(arg0->unk0.unk0, arg0->unk0.unk2, arg0->unk0.unk4);
     if (temp_v0 != NULL) {
         temp_v0->shape = arg0->unk0.unk8.s16 * tileShapeBlocked;
     }
@@ -16935,8 +16933,8 @@ void func_8008D710(void)
             vs_battle_roomData.header.section13Len / sizeof *vs_battle_roomData.section13;
 
         for (i = 0; i < temp_s4; ++i, ++var_s3) {
-            temp_s0 = func_8008B764(
-                (u_int)var_s3->unk0, (u_int)var_s3->unk2, (int)var_s3->unk4);
+            temp_s0 =
+                getRoomTile((u_int)var_s3->unk0, (u_int)var_s3->unk2, (int)var_s3->unk4);
             if (getStateFlag((short)(var_s3->unk10 + 0x3C0))) {
                 var_s3->unk8 = 1;
                 func_80093824(var_s3->unk6);
@@ -17837,7 +17835,7 @@ void func_8008F440(void)
             }
             if (particle->position.vy > 0) {
                 if ((particle->unkE == 0) && (i & 1)) {
-                    cell = func_8008B764(
+                    cell = getRoomTile(
                         particle->position.vx / 128, particle->position.vz / 128, 0);
                     if ((cell != NULL) && (cell->unk0_0 != 31)) {
                         particle->unkC = 1;
@@ -18646,7 +18644,7 @@ VS_HIDDEN(setCameraPosition);
 VS_HIDDEN(getCameraLookAt);
 VS_HIDDEN(setCameraLookAt);
 VS_HIDDEN(setNearClip);
-VS_HIDDEN(func_8008B764);
+VS_HIDDEN(getRoomTile);
 VS_HIDDEN(func_8008D438);
 VS_HIDDEN(getActor);
 VS_HIDDEN(func_80069C6C);

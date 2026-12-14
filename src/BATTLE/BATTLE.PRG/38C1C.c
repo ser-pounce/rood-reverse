@@ -64,20 +64,19 @@ static u_char D_800E90C4[] = { 0xD, 0x24, 0x27, 0x29, 0xFF, 0xFF, 0xFF, 0xFF };
 static u_char D_800E90CC[] = { 0x20, 0x16, 0x14, 0x15 };
 static u_char D_800E90D0[] = { 0x29, 0x1A, 0x18, 0x19 };
 
-static int D_800F49E8;
-static UNUSED u_char D_800F49EC[4];
+int D_800F49E8;
+UNUSED u_char D_800F49EC[4];
 MpdTile* D_800F49F0;
 int D_800F49F4;
 u_char D_800F49F8;
 u_char D_800F49F9;
-static UNUSED u_char D_800F49FA[0x106];
+UNUSED u_char D_800F4A00[0x100];
 short D_800F4B00;
-static UNUSED u_char D_800F4B02[6];
-static SVECTOR D_800F4B08;
-static UNUSED u_char D_800F4B10[8];
+SVECTOR D_800F4B08;
+UNUSED u_char D_800F4B10[8];
 char D_800F4B18;
 u_char D_800F4B19;
-static UNUSED u_char D_800F4B1A[6];
+UNUSED u_char D_800F4B1C[4];
 
 /**
  * Gets the position on the screen of a point along one of an actor's bones.
@@ -3990,3 +3989,10 @@ VS_HIDDEN(D_800F49F9);
 VS_HIDDEN(D_800F4B00);
 VS_HIDDEN(func_800A208C);
 VS_HIDDEN(func_800A249C);
+
+VS_HIDDEN(D_800F49E8);
+VS_HIDDEN(D_800F49EC);
+VS_HIDDEN(D_800F4A00);
+VS_HIDDEN(D_800F4B08);
+VS_HIDDEN(D_800F4B10);
+VS_HIDDEN(D_800F4B1C);

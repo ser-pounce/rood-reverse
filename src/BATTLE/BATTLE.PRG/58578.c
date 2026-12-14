@@ -2140,3 +2140,4 @@ u_short vs_battle_statusStrings[] = {
 
 // The byte after the status strings, used as the state of func_800C58F8
 u_char D_800EABAA = 0;
+UNUSED u_char D_800EABAB = 0x80;

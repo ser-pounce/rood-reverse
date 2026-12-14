@@ -18,10 +18,6 @@ $(BUILD)/data/EFFECT/E000.P: data/EFFECT/E000.P | $$(@D)/
 	$(ECHO) Copying $<
 	cp $< $@
 
-# Patch single byte in string table padding, seems it might actually be used though
-$(BUILD)/data/BATTLE/BATTLE.PRG: FIXUP = $(XDELTA) -dfans $@ tools/data/BATTLE/BATTLE.PRG.xdelta $@
-$(BUILD)/data/BATTLE/BATTLE.PRG: tools/data/BATTLE/BATTLE.PRG.xdelta
-
 $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed.bin $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.h &: $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed.yaml | $$(@D)/
 	$(ECHO) Converting $<
 	$(VPYTHON) -m tools.etc.vsString_yamlToDataFixed $< $(BUILD)/assets/BATTLE/BATTLE.PRG/keyStrings.vsStringFixed.bin 24

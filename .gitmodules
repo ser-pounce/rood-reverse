@@ -1,6 +1,6 @@
 [submodule "tools/maspsx"]
 	path = tools/maspsx
-	url = https://github.com/mkst/maspsx.git
+	url = https://github.com/ser-pounce/maspsx.git
 [submodule "tools/decomp-permuter"]
 	path = tools/decomp-permuter
 	url = https://github.com/simonlindholm/decomp-permuter.git

@@ -16,6 +16,8 @@
 // Thematically this module appears to be part of BATTLE.PRG and may have been
 // linked into MAINMENU.PRG by accident.
 
+static UNUSED int _;
+
 void func_800F9A24(int arg0)
 {
     func_800F9A78(arg0);

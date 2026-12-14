@@ -477,13 +477,11 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
     static char misc[] = "MISC\00000|0xF8|";
 #pragma vsstring(end)
 
-    static UNUSED int _0; // Garbage, patched with xdelta
     static char actions[64];
     static int selectedRow;
     static char state;
     static char noItems;
     static char noForceCursorMemory;
-    static UNUSED char _1;
 
     int j;
     int i;

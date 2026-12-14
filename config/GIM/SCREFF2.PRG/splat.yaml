@@ -1,21 +1,10 @@
 sha1: 2fbcfe478a4279f1268f85fad365d45f7ceffd86
-options:
-  basename: GIM/SCREFF2.PRG
-  target_path: data/GIM/SCREFF2.PRG
-  elf_path: build/data/GIM/SCREFF2.PRG.sym.elf
-  asm_path: build/src/GIM/SCREFF2.PRG
-  src_path: src/GIM/SCREFF2.PRG
-  asset_path: build/assets/GIM/SCREFF2.PRG
-  ld_script_path: build/config/GIM/SCREFF2.PRG/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
 
 segments:
   - name: SCREFF2.PRG
     start: 0x0
     type: code
     vram: 0x800F9800
-    align: 4
     subsegments:
       - [0x00, c]
   - [0x914]

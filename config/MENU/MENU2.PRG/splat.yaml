@@ -1,22 +1,10 @@
 sha1: 55100b476a0398589a31b8ad8daf1ad8398ee2ba
-options:
-  basename: MENU/MENU2.PRG
-  target_path: data/MENU/MENU2.PRG
-  elf_path: build/data/MENU/MENU2.PRG.sym.elf
-  asm_path: build/src/MENU/MENU2.PRG
-  src_path: src/MENU/MENU2.PRG
-  asset_path: build/assets/MENU/MENU2.PRG
-  ld_script_path: build/config/MENU/MENU2.PRG/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
-  auto_link_sections: [.rodata, .data, .bss]
 
 segments:
   - name: MENU2.PRG
     start: 0x0
     type: code
     vram: 0x80102800
-    align: 4
     subsegments:
       - [0x64, c]
       - [0x143C, c]

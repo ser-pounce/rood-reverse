@@ -26,16 +26,8 @@ static int func_800E5158(int id);
 
 extern volatile int D_80030FE4;
 
-static void (*jtbl_800F1740[])(func_800E78F4_t*, int) = {
-    func_800E4B2C,
-    func_800E4B70,
-    func_800E0A68,
-    func_800E1238,
-    func_800E153C,
-    func_800E1764,
-};
-
-static u_char D_800F1758[] = { 20, 70, 24, 1 };
+extern void (*jtbl_800F1740[])(func_800E78F4_t*, int);
+extern u_char D_800F1758[];
 
 static void func_800E3BC8(func_800E78F4_t* state)
 {

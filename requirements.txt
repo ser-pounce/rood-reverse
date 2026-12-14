@@ -2,5 +2,5 @@ kaitaistruct
 numpy
 pandas
 Pillow
-splat64[mips]== 0.50.0
+splat64[mips] @ git+https://github.com/ser-pounce/splat@67899a6102c12d785c68d68f07def2e354a04cde
 toml

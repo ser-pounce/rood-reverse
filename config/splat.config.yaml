@@ -1,5 +1,7 @@
 options:
   platform: psx
+  create_undefined_funcs_auto: false
+  create_undefined_syms_auto: false
   compiler: PSYQ
   base_path: ../
   data_path: ""
@@ -10,8 +12,10 @@ options:
   image_type_in_extension: true
   gp_value: 0x80033674
   section_order: [.rodata, .text, .data, .sdata, .sbss, .bss]
-  auto_link_sections: [.rodata, .data]
-  subalign: 2
+  auto_link_sections: [.rodata, .data, .sdata, .sbss, .bss]
+  subalign: 4
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
   string_encoding: &enc ASCII
   data_string_encoding: *enc
   rodata_string_guesser_level: &strLvl 2

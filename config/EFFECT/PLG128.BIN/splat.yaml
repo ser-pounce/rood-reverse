@@ -1,23 +1,10 @@
 sha1: 3b03341e27cecf3c4bc67cd9343a56d9a688654b
-options:
-  basename: EFFECT/PLG128.BIN
-  target_path: data/EFFECT/PLG128.BIN
-  elf_path: build/data/EFFECT/PLG128.BIN.sym.elf
-  asm_path: build/src/EFFECT/PLG128.BIN
-  src_path: src/EFFECT/PLG128.BIN
-  asset_path: build/assets/EFFECT/PLG128.BIN
-  ld_script_path: build/config/EFFECT/PLG128.BIN/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
 
 segments:
   - name: PLG128.BIN
     start: 0x0
     type: code
     vram: 0x800F9800
-    align: 4
     subsegments:
-    - [0, .rodata, F8]
     - [0xF8, c]
-    - [0x6CF0, .data, F8]
   - [0x7214]

@@ -1,39 +1,11 @@
 sha1: d53aaccc3b3a2fc057d05e0dcea92f7182bc72a9
-options:
-  basename: BATTLE/BATTLE.PRG
-  target_path: data/BATTLE/BATTLE.PRG
-  elf_path: build/data/BATTLE/BATTLE.PRG.sym.elf
-  asm_path: build/src/BATTLE/BATTLE.PRG
-  src_path: src/BATTLE/BATTLE.PRG
-  asset_path: build/assets/BATTLE/BATTLE.PRG
-  ld_script_path: build/config/BATTLE/BATTLE.PRG/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
-  subalign: 4
 
 segments:
   - name: BATTLE.PRG
     start: 0x0
     type: code
     vram: 0x80068800
-    align: 4
     subsegments:
-      - [0x0, .rodata, 146C]
-      - [0x6B4, .rodata, 2842C]
-      - [0xB9C, .rodata, 30DB0]
-      - [0xC30, .rodata, 38C1C]
-      - [0xC7C, .rodata, 40564]
-      - [0xCF0, .rodata, 44F14]
-      - [0xDF4, .rodata, 49EB8]
-      - [0xE1C, .rodata, 4DEA8]
-      - [0x1010, .rodata, 573B8]
-      - [0x1024, .rodata, 58578]
-      - [0x10F8, .rodata, 5BF94]
-      - [0x1354, .rodata, 6E4CC]
-      - [0x1368, .rodata, 74088]
-      - [0x1408, .rodata, 7CD68]
-      - [0x140C, .rodata, 7DDDC]
-      - [0x1418, .rodata, 7EE98]
       - [0x146C, c]
       - [0x2842C, c]
       - [0x2EA3C, hasm]
@@ -50,6 +22,10 @@ segments:
       - [0x579C0, hasm]
       - [0x57B1C, c]
       - [0x58578, c]
+      - [0x5BF94, c, textBoxShapes]
+      - [0x5BF94, c, menuLbas]
+      - [0x5BF94, c, gimLbas]
+      - [0x5BF94, c, battleUi]
       - [0x5BF94, c]
       - [0x6E4CC, c]
       - [0x6FA0C, hasm]
@@ -66,40 +42,9 @@ segments:
       - [0x7CD68, c]
       - [0x7DDDC, hasm]
       - [0x7EE98, c]
-      - [0x7F984, .data, 146C]
-      - [0x7FDCC, .data, 2842C]
-      - [0x7FE60, .data, 30DB0]
-      - [0x808A8, .data, 38C1C]
-      - [0x808D4, .data, 40564]
-      - [0x8099C, .data, 44F14]
-      - [0x81334, .data, 4DEA8]
-      - [0x81930, .data, 58578]
       - { start: 0x82068, type: vsStringTable, name: statusStrings, linker_entry: false }
-      - [0x823AC, .data, textBoxShapes]
-      - [0x82DC8, .data, menuLbas]
-      - [0x82E08, .data, gimLbas]
-      - [0x82F08, .data, battleUi]
       - { start: 0x831DC, type: vsStringTable, name: menuStrings, linker_entry: false }
       - { start: 0x835DC, type: vsStringTable, name: doorStrings, linker_entry: false }
       - { start: 0x83758, type: vsStringFixedLengthTable, name: keyStrings, length: 24, linker_entry: false }
-      - [0x83A58, .data, 5BF94]
-      - [0x83CBC, .data, 6E4CC]
-      - [0x88EBC, .data, 6FC00]
-      - [0x88EF8, .data, 766FC]
-      - [0x88F40, .data, 7B3C8]
-      - [0x88F5C, .data, 770A4]
-      - [0x88F90, .data, 7CD68]
-      - [0x88FDC, .data, 7EE98]
-      - [0x89058, .bss, 146C]
-      - [0x895D8, .bss, 2842C]
-      - [0x89A88, .bss, 30DB0]
-      - [0x8C1E8, .bss, 38C1C]
-      - [0x8C320, .bss, 4DEA8]
-      - [0x8C470, .bss, 5BF94]
-      - [0x8CE30, .bss, 6E4CC]
-      - [0x8D078, .bss, 6FC00]
-      - [0x8D0E0, .bss, 71618]
-      - [0x8D0E8, .bss, 74088]
-      - [0x8D108, .bss, 7DDDC]
-      - [0x8D118, .bss, 7EE98]
+      - [0x83A58]
   - [0x8D124]

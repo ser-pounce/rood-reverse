@@ -1,23 +1,10 @@
 sha1: c9c31c8308286a610b8af0b587d1f19a2cbbf30e
-options:
-  basename: EFFECT/PLG152.BIN
-  target_path: data/EFFECT/PLG152.BIN
-  elf_path: build/data/EFFECT/PLG152.BIN.sym.elf
-  asm_path: build/src/EFFECT/PLG152.BIN
-  src_path: src/EFFECT/PLG152.BIN
-  asset_path: build/assets/EFFECT/PLG152.BIN
-  ld_script_path: build/config/EFFECT/PLG152.BIN/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
 
 segments:
   - name: PLG152.BIN
     start: 0x0
     type: code
     vram: 0x800F9800
-    align: 4
     subsegments:
-    - [0, .rodata, 128]
     - [0x128, c]
-    - [0x3888, .data, 128]
   - [0x38AC]

@@ -1,22 +1,10 @@
 sha1: c2e91aec2752468155c4a8a4406bc2282ec7cd52
-options:
-  basename: MENU/MENU7.PRG
-  target_path: data/MENU/MENU7.PRG
-  elf_path: build/data/MENU/MENU7.PRG.sym.elf
-  asm_path: build/src/MENU/MENU7.PRG
-  src_path: src/MENU/MENU7.PRG
-  asset_path: build/assets/MENU/MENU7.PRG
-  ld_script_path: build/config/MENU/MENU7.PRG/link.ld
-  create_undefined_funcs_auto: false
-  create_undefined_syms_auto: false
-  auto_link_sections: [.rodata, .data, .bss]
 
 segments:
   - name: MENU7.PRG
     start: 0x0
     type: code
     vram: 0x80102800
-    align: 2
     subsegments:
       - [0x260, c]
       - { start: 0x81B0, type: vsStringTable, name: container, linker_entry: false }

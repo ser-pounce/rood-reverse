@@ -968,7 +968,7 @@ void func_800AE828(int arg0, D_800F4538_t* arg1, int arg2)
         if (arg1->unk6E4 != 0) {
             floor = arg1->unk6E4;
         }
-        room = func_8008B764(arg1->unk0.currentTile.x, arg1->unk0.currentTile.z, floor);
+        room = getRoomTile(arg1->unk0.currentTile.x, arg1->unk0.currentTile.z, floor);
         if (room != NULL) {
             id = D_800E9278[room->unk0_0];
         }

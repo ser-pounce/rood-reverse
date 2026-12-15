@@ -1,3 +1,4 @@
+#define VS_58EC_INCLUDE
 #include "common.h"
 #include "58ECPrivate.h"
 #include "2D10.h"
@@ -15,6 +16,7 @@
 #include "scratch.h"
 #include "vs_string.h"
 #include <libetc.h>
+#undef VS_58EC_INCLUDE
 
 typedef struct TextHeader {
     char text[14];
@@ -33,20 +35,18 @@ char rangeRiskData[8];
 short D_80102488[4];
 char D_80102490[8];
 short D_80102498[4];
-static char menuActionsPageOffset;
+char menuActionsPageOffset;
 char vs_mainMenu_currentStatusViewItem;
-static UNUSED char bss_7[2];
 u_short* vs_mainMenu_menu12Text;
 short vs_mainMenu_strIntAgi[8];
 u_char vs_mainMenu_selectedStatusViewElement;
 char vs_mainMenu_itemStatPage;
-static UNUSED char bss_3[6];
 short vs_mainMenu_equipmentStats[64];
 u_short* vs_mainMenu_itemHelp;
 char vs_mainMenu_enabledStatPages;
 char vs_mainMenu_equipmentSubtype;
-static UNUSED char bss_4[18]; // Garbage, patched in MAINMENU_PRG.py
-static TextHeader textHeaders[2];
+UNUSED char D_80102548[16];
+TextHeader textHeaders[2];
 char vs_mainMenu_containerEmptyBackup;
 
 void vs_mainMenu_addMenuActions(
@@ -1750,6 +1750,9 @@ VS_HIDDEN(vs_mainMenu_renderIntWithThreshold);
 VS_HIDDEN(vs_mainMenu_renderIntColorDefault);
 VS_HIDDEN(vs_mainMenu_renderScreen);
 VS_HIDDEN(rangeRiskData);
+VS_HIDDEN(menuActionsPageOffset);
+VS_HIDDEN(D_80102548);
+VS_HIDDEN(textHeaders);
 VS_HIDDEN(D_80102488);
 VS_HIDDEN(D_80102490);
 VS_HIDDEN(D_80102498);

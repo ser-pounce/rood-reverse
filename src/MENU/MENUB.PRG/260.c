@@ -252,7 +252,6 @@ static int disassembleItem(int itemIndex)
     static char lootCount;
     static u_char targetItemIndex;
     static char disassembleItemCategory;
-    static UNUSED char _;
 
     int i;
     vs_MenuItem* menuItem;
@@ -1382,7 +1381,6 @@ static int discardItems(int init)
 
     static char state;
     static char D_8010A692;
-    static UNUSED char _;
     static char* itemName;
 
     vs_MenuItem* menuItem;
@@ -1954,7 +1952,6 @@ static int processLootMenu(int initialize)
 int vs_menuB_exec(u_char* state)
 {
     static UNUSED char _0;
-    static UNUSED char _;
 
     int i;
     void* buf;

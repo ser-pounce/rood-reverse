@@ -28,28 +28,26 @@ typedef struct {
     u_short isClut[8];
 } D_800F5638_t;
 
-static int D_800F5630;
-static UNUSED int D_800F5634;
-static D_800F5638_t D_800F5638;
+int D_800F5630;
+D_800F5638_t D_800F5638;
 
 void* pfileBuf;
-static u_int D_800F5680;
+u_int D_800F5680;
 
 int D_800F5684;
 vs_LoadFileContext vs_battle_pFileLoadContext;
-static vs_CdQueueSlot* D_800F568C;
-static u_int plgLoadState;
-static vs_LoadFileContext plgLoadContext;
-static D_800F569C_t* D_800F5698;
+vs_CdQueueSlot* D_800F568C;
+u_int plgLoadState;
+vs_LoadFileContext plgLoadContext;
+D_800F569C_t* D_800F5698;
 D_800F569C_t* D_800F569C;
-static u_long* D_800F56A0;
-static int plgEntryPointCount;
+u_long* D_800F56A0;
+int plgEntryPointCount;
 
 effectExec effectRenderers[8];
 D_800F569C_t D_800F56C8;
-static UNUSED int D_800F579C;
-static D_800F569C_t D_800F57A0;
-static int D_800F5874;
+D_800F569C_t D_800F57A0;
+int D_800F5874;
 
 void func_800D6CCC(int* arg0)
 {
@@ -880,3 +878,14 @@ VS_HIDDEN(parsePfileSampleStream);
 VS_HIDDEN(pfileBuf);
 VS_HIDDEN(D_800F5684);
 VS_HIDDEN(effectRenderers);
+VS_HIDDEN(D_800F5630);
+VS_HIDDEN(D_800F5638);
+VS_HIDDEN(D_800F5680);
+VS_HIDDEN(D_800F568C);
+VS_HIDDEN(plgLoadState);
+VS_HIDDEN(plgLoadContext);
+VS_HIDDEN(D_800F5698);
+VS_HIDDEN(D_800F56A0);
+VS_HIDDEN(plgEntryPointCount);
+VS_HIDDEN(D_800F57A0);
+VS_HIDDEN(D_800F5874);

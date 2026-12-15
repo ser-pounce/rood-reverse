@@ -54,17 +54,16 @@ static u_int getRandBits(int value)
     memset(&vs_main_inventoryIndices.misc, 0, sizeof vs_main_inventoryIndices.misc); \
     memset(&savedata2->containerData.misc, 0, \
         sizeof savedata2->containerData.misc / 4) /* Why / 4? */
-#define MEMCARD_MASKED_HANDLER_PAD 1
+
+#define MEMCARD_TITLE_OVERLAY
 #include "src/MENU/memcard.h"
 
 #include "src/MENU/showLoadFilesMenu.h"
 
 #include "src/MENU/selectLoadMemoryCard.h"
 
-#define LOAD_FILE_MENU_PAD 5
 #include "src/MENU/loadFileMenu.h"
 
-#define PROMPT_FORMAT_PAD 4
 #include "src/MENU/promptConfirm.h"
 
 #define PLAY_INVALID_SFX() vs_main_playSfxDefault(0x7E, VS_SFX_INVALID)
@@ -75,7 +74,6 @@ static u_int getRandBits(int value)
 #include "src/MENU/showSaveMenu.h"
 
 static char frameBuf;
-static UNUSED char _3;
 
 static void initSaveScreen(void)
 {
@@ -240,7 +238,6 @@ static int saveScreenConfirmation(int init)
 
     static char state;
     static u_char confirm;
-    static UNUSED char _[5];
 
     vs_FileMenuElements* elem;
     int i;
@@ -322,7 +319,6 @@ static void gameSaveScreen(void)
     static RECT rect;
     static char state;
     static char fadeTimer;
-    static UNUSED char _[6];
 
     int val;
 
@@ -423,12 +419,9 @@ static u_short* getNextMovieFrame(MovieData* arg0);
 static u_int introMovieDisplayedAt;
 static int introMoviePlaying;
 static int dslMode;
-static UNUSED char _4[4];
-static DslLOC introMovieLoc;
-static UNUSED char _5[28];
+static DslFILE introMovieFile;
 static MovieData movieData;
 static u_long* movieRingBuf;
-static UNUSED char _6[4];
 static DECDCTTAB vlcTable;
 static void* encodedDataBuf0;
 static void* encodedDataBuf1;
@@ -654,18 +647,18 @@ static void displayPublisherAndDeveloper()
 static void initIntroMovie(void)
 {
     dslMode = DslModeStream2 | DslModeSpeed | DslModeRT;
-    DsIntToPos(VS_TITLE_STR_LBA, &introMovieLoc);
+    DsIntToPos(VS_TITLE_STR_LBA, &introMovieFile.pos);
     movieRingBuf = vs_main_allocHeap(0x20000);
     encodedDataBuf0 = vs_main_allocHeap(0x23000);
     encodedDataBuf1 = vs_main_allocHeap(0x23000);
     decodedDataBuf0 = vs_main_allocHeap(0x2A00);
     decodedDataBuf1 = vs_main_allocHeap(0x2A00);
     initMovieData(&movieData, 0, 0, 0, 224);
-    initMoviePlayback(&introMovieLoc, decDCToutCallback);
+    initMoviePlayback(&introMovieFile.pos, decDCToutCallback);
     DecDCTvlcBuild(vlcTable);
 
     while (decodeNextMovieFrame(&movieData) == -1) {
-        DslLOC loc = introMovieLoc;
+        DslLOC loc = introMovieFile.pos;
         playMovie(&loc);
     }
     introMoviePlaying = 1;
@@ -712,7 +705,7 @@ static int playIntroMovie(void)
 
         while (decodeNextMovieFrame(&movieData) == -1) {
             if ((u_int)(StGetBackloc(&loc) - 1) >= 0x44CU) {
-                loc = introMovieLoc;
+                loc = introMovieFile.pos;
             }
             playMovie(&loc);
         }
@@ -1083,7 +1076,6 @@ typedef struct {
 static void drawTitleMenuItems(void)
 {
     static MenuItemPrim primBuf[341];
-    static UNUSED char _[8];
 
     int textUv;
     int j;
@@ -1496,7 +1488,6 @@ int vs_title_exec(void)
     } fileBuf;
     static int buttonsLastPressed;
     static int introMovieLastPlayed;
-    static UNUSED char _[8];
 
     RECT rect;
     int i;

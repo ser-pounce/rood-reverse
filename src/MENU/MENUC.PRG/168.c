@@ -54,7 +54,6 @@ static void setMenuTitle(int id, int textTableOffset)
 
 static u_char currentWorkshop;
 static u_char combiningItem;
-static UNUSED char _[2];
 static u_int slotSelectionHistory[5];
 
 /**
@@ -237,7 +236,6 @@ static int confirmCombine(int arg0)
     static char state;
     static char selectedOption;
     static char cancelCombinePos;
-    static UNUSED char _[3];
 
     int i;
     u_short* text;
@@ -813,7 +811,6 @@ static int assembleBladeMenu(int params)
     static char state;
     static char bladeToAssemble;
     static char gripToAssemble;
-    static UNUSED char _[1];
 
     int bladeCount;
     int i;
@@ -934,7 +931,6 @@ static int assembleGripMenu(int params)
     static char state;
     static char bladeToAssemble;
     static char gripToAssemble;
-    static UNUSED char _;
 
     int gripCount;
     int i;
@@ -1182,7 +1178,6 @@ static int assembleMenu(int arg0)
     static char selectedOption;
     static char bladeToAssemble;
     static char gripToAssemble;
-    static UNUSED char _[2];
     static char gemInfo[4];
 
     char* menuText[2];
@@ -1681,7 +1676,6 @@ static int attachGemsMenu(int arg0)
     static u_char D_8010BC22;
     static char gemSlots;
     static char isShield;
-    static UNUSED char _0[3];
     static char D_8010BC28[4];
     static char targetGems[4];
     static u_char* attachedGems;
@@ -2024,7 +2018,6 @@ static int attachGemsTopMenu(int arg0)
 {
     static char state;
     static char noForceCursorMemory;
-    static UNUSED char _[2];
 
     char* text[4];
     int rowTypes[4];
@@ -2292,9 +2285,8 @@ static int disassembleMenu(int arg0)
 static int disassembleTopMenu(int arg0)
 {
     static char state;
-    static UNUSED char _0;
+    static UNUSED char _;
     static char forceNoCursorMemory;
-    static UNUSED char _1[2];
 
     char* text[4];
     int rowTypes[2];
@@ -2383,7 +2375,6 @@ static int renameWeaponMenu(int arg0)
     static int selectedRow;
     static char state;
     static char D_8010BC49;
-    static UNUSED char _[2];
 
     char* menuText[16];
     int rowTypes[8];
@@ -2517,7 +2508,6 @@ static int repairMenu(int arg0)
 {
     static int returnedFromPrompt;
     static char state;
-    static UNUSED char _[3];
 
     int ppCost;
     int i;
@@ -2669,7 +2659,6 @@ static int loadSyd(int id)
 
     static vs_CdQueueSlot* sydCdQueueSlot;
     static char sydFileLoading;
-    static UNUSED char _[3];
 
     vs_CdFile cdFile;
 
@@ -2731,7 +2720,6 @@ static vs_InventoryBlade* combineBlades(
 
 static vs_InventoryBlade bladeBuf;
 static char combiningBladeIds[2];
-static UNUSED char _1[2];
 
 /**
  * Rebuilds the combination preview and displays the chosen component's
@@ -2949,7 +2937,6 @@ static int combineBladeMenu(int arg0)
     static char state;
     static char D_8010BC63;
     static char D_8010BC64;
-    static UNUSED char _[3];
 
     char* menuText[2];
     int rowType;
@@ -3571,7 +3558,6 @@ static int combineShieldMenu(int arg0)
     static char state;
     static char D_8010BC6F;
     static char D_8010BC70;
-    static UNUSED char _[3];
 
     char* menuText[2];
     int rowType;
@@ -3940,7 +3926,6 @@ static vs_InventoryArmor* combineArmor(
 
 static vs_InventoryArmor armorBuf;
 static char combiningArmorIds[2];
-static UNUSED char _2[2];
 
 /**
  * Rebuilds the armor combination preview and displays the selected item's

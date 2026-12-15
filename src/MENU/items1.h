@@ -1211,7 +1211,6 @@ static int discardMenu(int params)
     static u_char discardStep;
     static char discardCount;
     static char maxAmount;
-    static UNUSED char _[3];
 
     char* menuText[4];
     int rowTypes[2];

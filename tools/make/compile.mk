@@ -7,7 +7,7 @@ PSYQ_PATCH ?= $(VPYTHON) -m tools.etc.psyqPatch
 CPPFLAGS ?= -nostdinc -I include/psx -I src/include -I ./ --embed-dir=./ -D LEGACY_GCC -D_LANGUAGE_C \
             -MF $(BUILD)/$*.c.d -MT $(BUILD)/$*.c.o
 CC1FLAGS ?= -G0 -O2 -Wall -quiet -Wno-unused
-MASFLAGS ?= --aspsx-version=2.77 --macro-inc
+MASFLAGS ?= --aspsx-version=2.77 --macro-inc --max-comm-alignment=8
 
 PREPROCESS.c = $(CPP) $(CPPFLAGS) $<
 PREPROCESS.s = $(MAS) $(MASFLAGS)

@@ -230,7 +230,6 @@ static int itemNavigation(int initialize)
     static char state;
     static char noItems;
     static char ignoreCursorMemory;
-    static UNUSED char _;
     static int selectedRow;
 
 #ifdef ITEMMENU

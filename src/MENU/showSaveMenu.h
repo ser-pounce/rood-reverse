@@ -4,11 +4,6 @@
 #include "src/SLUS_010.40/pad.h"
 #include "src/SLUS_010.40/sound.h"
 
-/* Save menu shared by the title and menu overlays. The including file defines
- * FILE_MENU_RESTORE_CURSOR, FILE_MENU_STORE_CURSOR (cursor memory, using selectedFile)
- * and SAVE_MENU_CLEAR_INFO (clears the info message using clear). All default to doing
- * nothing. */
-
 #ifndef FILE_MENU_RESTORE_CURSOR
 #define FILE_MENU_RESTORE_CURSOR()
 #endif
@@ -44,7 +39,6 @@ static int showSaveMenu(int initState)
 
     static char state;
     static u_char selectedFile;
-    static UNUSED char _[3];
 
     u_short clear = vs_char_terminator | (vs_char_terminator << 8);
     vs_FileMenuElements* element;

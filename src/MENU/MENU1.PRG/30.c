@@ -117,8 +117,7 @@ static int weaponArtsMenu(int typeCursorMem)
     static u_char animationIndex;
     static char artsLearned;
     static char remainingRows;
-    static char _[12];
-    static u_short actionIds[4];
+    static u_short actionIds[5];
 
     int i;
 
@@ -479,5 +478,3 @@ int vs_menu1_exec(u_char* state)
 
     return 0;
 }
-
-static UNUSED char _[2];

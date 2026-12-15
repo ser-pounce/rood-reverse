@@ -1120,7 +1120,7 @@ void vs_mainMenu_initItem(int itemCategory, int index)
 
 int vs_mainMenu_loadItemText(int load)
 {
-    static UNUSED int bss_2; // Garbage, patched in MAINMENU_PRG.py
+    static UNUSED int bss_2; // Garbage, patched with xdelta
     static vs_CdQueueSlot* itemNamesCdQueueSlot;
     static char itemNamesLoading;
 

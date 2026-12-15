@@ -44,9 +44,9 @@ static char const* memcardFilenameTemplate = "bu00:BASLUS-01040VAG0";
 
 #define FILE_MENU_RESTORE_CURSOR() \
     if (vs_main_settings.cursorMemory != 0) { \
-        selectedFile = menuCursorRow(68) + 1; \
+        selectedFile = menuCursorRow(vsSubmenuDataFiles) + 1; \
     }
-#define FILE_MENU_STORE_CURSOR() menuCursorRow(68) = selectedFile - 1
+#define FILE_MENU_STORE_CURSOR() menuCursorRow(vsSubmenuDataFiles) = selectedFile - 1
 #define SAVE_MENU_CLEAR_INFO() vs_mainmenu_setInformationMessage((char*)&clear)
 #include "src/MENU/showSaveMenu.h"
 
@@ -983,7 +983,8 @@ int vs_menu7_dataMenu(u_char* state)
             vs_main_settings.cursorMemory = 1;
         }
 
-        vs_mainmenu_setMenuRows(2, 0x143, menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(
+            2, menuRowInfo(vsSubmenuData, 1, 0), menuStrings, rowTypes);
         vs_main_settings.cursorMemory = row;
         func_8008A4DC(0);
         *state = 6;

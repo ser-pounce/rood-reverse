@@ -81,18 +81,19 @@ static int teleportMenu(int init)
             }
         }
         if ((rowCount < 9) || (nearestSavePoint < 8)) {
-            menuCursorRow(11) = nearestSavePoint;
-            menuCursorPage(11) = 0;
+            menuCursorRow(vsSubmenuTeleport) = nearestSavePoint;
+            menuCursorPage(vsSubmenuTeleport) = 0;
         } else if (nearestSavePoint >= (rowCount - 7)) {
-            menuCursorRow(11) = nearestSavePoint - (rowCount - 8);
-            menuCursorPage(11) = rowCount - 8;
+            menuCursorRow(vsSubmenuTeleport) = nearestSavePoint - (rowCount - 8);
+            menuCursorPage(vsSubmenuTeleport) = rowCount - 8;
         } else {
-            menuCursorRow(11) = 3;
-            menuCursorPage(11) = nearestSavePoint - 3;
+            menuCursorRow(vsSubmenuTeleport) = 3;
+            menuCursorPage(vsSubmenuTeleport) = nearestSavePoint - 3;
         }
         savePointState = vs_main_settings.cursorMemory;
         vs_main_settings.cursorMemory = 1;
-        vs_mainmenu_setMenuRows(rowCount, menuRowInfo(11, 2, 0), menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(
+            rowCount, menuRowInfo(vsSubmenuTeleport, 2, 0), menuStrings, rowTypes);
         state = handleInput;
         vs_main_settings.cursorMemory = savePointState;
         break;
@@ -274,7 +275,8 @@ int vs_menu0_exec(u_char* state)
             vs_main_settings.cursorMemory = 1;
         }
 
-        vs_mainmenu_setMenuRows(i, menuRowInfo(5, 1, 0), menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(
+            i, menuRowInfo(vsSubmenuMagic, 1, 0), menuStrings, rowTypes);
         vs_main_settings.cursorMemory = j;
         *state = handleSubmenu;
 

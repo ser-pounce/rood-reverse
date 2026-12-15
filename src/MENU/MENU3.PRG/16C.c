@@ -1136,7 +1136,8 @@ static int equipMenu(int initialize)
             rowTypes[i] |= equipMenuRowTypes[i] << 9;
         }
 
-        vs_mainmenu_setMenuRows(8, menuRowInfo(52, 1, 25), &rowStrings[0], rowTypes);
+        vs_mainmenu_setMenuRows(
+            8, menuRowInfo(vsSubmenuEquip, 1, 25), &rowStrings[0], rowTypes);
         state = topMenu;
 
         break;
@@ -1493,7 +1494,7 @@ int vs_menu3_exec(u_char* state)
 
     if ((secondaryTitleAnimationStep != 0) && (selectedItemCategoryIconOnTop == 0)) {
 
-        int category = (menuCursorRow(29) - 1) & 7;
+        int category = (menuCursorRow(vsSubmenuItemCategory) - 1) & 7;
 
         vs_MenuItem* menuitem = vs_battle_setMenuItem(
             31, row + 180, 34, 140, 8, (char*)&menuTextTable[menuTextTable[category]]);

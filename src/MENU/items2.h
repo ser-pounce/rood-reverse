@@ -194,7 +194,8 @@ static void restoreItemMenu(int itemCategory)
             menuItem->x = menuItem->targetPosition0;
         }
 
-        menuItem->selected = (i ^ (menuCursorRow(itemCategory + 30) + 20)) == 0;
+        menuItem->selected =
+            (i ^ (menuCursorRow(vsSubmenuItemList(itemCategory)) + 20)) == 0;
     }
 }
 
@@ -267,7 +268,7 @@ loop_1:
 
         if (ignoreCursorMemory) {
             if (vs_main_settings.cursorMemory == 0) {
-                memset(&D_800F4EE8.cursorMemories[29 * 2], 0, 9 * 2);
+                memset(&D_800F4EE8.cursorMemories[vsSubmenuItemCategory * 2], 0, 9 * 2);
             }
         }
 
@@ -275,7 +276,7 @@ loop_1:
         return 0;
     }
 
-    itemCategory = (menuCursorRow(29) - 1) & 7;
+    itemCategory = (menuCursorRow(vsSubmenuItemCategory) - 1) & 7;
     indices = vs_mainMenu_inventoryIndices[itemCategory];
 
     switch (state) {
@@ -345,12 +346,12 @@ loop_1:
                 vs_main_settings.cursorMemory = 1;
             }
 
-            var_a1_2 = itemCategory + 30;
+            var_a1_2 = vsSubmenuItemList(itemCategory);
 
             if (itemCategory == itemCategoryManage) {
-                var_a1_2 |= 0x200;
+                var_a1_2 |= menuRowInfo(vsSubmenuMap, 2, 0);
             } else {
-                var_a1_2 |= 0x19200;
+                var_a1_2 |= menuRowInfo(vsSubmenuMap, 2, 25);
             }
 
             vs_mainmenu_setMenuRows(rowCount, var_a1_2, menuText, rowTypes);
@@ -456,8 +457,8 @@ loop_1:
                 i = vs_main_settings.cursorMemory;
                 vs_main_settings.cursorMemory = 1;
 
-                vs_mainmenu_setMenuRows(
-                    count, (itemCategory + 30) | 0x19200, sp310, rowTypes);
+                vs_mainmenu_setMenuRows(count,
+                    menuRowInfo(vsSubmenuItemList(itemCategory), 2, 25), sp310, rowTypes);
 
                 vs_main_settings.cursorMemory = i;
 
@@ -509,11 +510,11 @@ loop_1:
                 itemCategory = (itemCategory + 1) & 7;
             }
 
-            if (itemCategory != ((menuCursorRow(29) - 1) & 7)) {
+            if (itemCategory != ((menuCursorRow(vsSubmenuItemCategory) - 1) & 7)) {
 
                 vs_battle_playMenuChangeSfx();
 
-                menuCursorRow(29) = (itemCategory + 1) & 7;
+                menuCursorRow(vsSubmenuItemCategory) = (itemCategory + 1) & 7;
 
                 if (state == 2) {
                     if (noItems == 0) {
@@ -923,8 +924,8 @@ loop_1:
             itemCategory = 0;
         }
 
-        menuCursorRow(29) = (itemCategory + 1) & 7;
-        ((u_short*)D_800F4EE8.cursorMemories)[30 + itemCategory] =
+        menuCursorRow(vsSubmenuItemCategory) = (itemCategory + 1) & 7;
+        ((u_short*)D_800F4EE8.cursorMemories)[vsSubmenuItemList(itemCategory)] =
             vs_mainMenu_findItem(itemCategory, i - 1) - 1;
 
         state = init;

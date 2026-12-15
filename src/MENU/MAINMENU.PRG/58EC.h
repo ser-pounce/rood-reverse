@@ -166,6 +166,64 @@ void vs_mainMenu_setBackgroundRenderPriority(int otOffset, int brightness);
 void vs_mainMenu_unpackMenubg(u_int* buf);
 
 /**
+ * Submenu ids, used to index the cursor memory and to select the menu level data.
+ */
+enum vsSubmenu {
+    vsSubmenuMap = 0,
+    vsSubmenuScore = 1,
+    vsSubmenuManual = 2,
+    vsSubmenuMagic = 5,
+    vsSubmenuWarlockLevel,
+    vsSubmenuWarlock,
+    vsSubmenuShaman,
+    vsSubmenuSorcerer,
+    vsSubmenuEnchanter,
+    vsSubmenuTeleport,
+    vsSubmenuBreakArtsBase,
+    vsSubmenuWeaponTypes = 22,
+    vsSubmenuBattleAbilities,
+    vsSubmenuChainAbilities,
+    vsSubmenuDefenseAbilities,
+    vsSubmenuUnlockAbilityType,
+    vsSubmenuUnlockChain,
+    vsSubmenuUnlockDefense,
+    vsSubmenuItemCategory,
+    vsSubmenuItemListBase,
+    vsSubmenuEquip = 52,
+    vsSubmenuWorkshop,
+    vsSubmenuAttachGemsTop,
+    vsSubmenuAttachGemsBase,
+    vsSubmenuDisassembleTop = 57,
+    vsSubmenuDisassembleBase,
+    vsSubmenuRenameWeapon = 60,
+    vsSubmenuCombineTop,
+    vsSubmenuStatusLimb = 65,
+    vsSubmenuStatusEquipment,
+    vsSubmenuData,
+    vsSubmenuDataFiles,
+    vsSubmenuOptions,
+    vsSubmenuOptionSimpleMap,
+    vsSubmenuOptionAbilityTiming,
+    vsSubmenuOptionWeaponStatus,
+    vsSubmenuOptionArmorStatus,
+    vsSubmenuOptionCursorMemory,
+    vsSubmenuOptionInformation,
+    vsSubmenuOptionPuzzleMode,
+    vsSubmenuOptionSound,
+    vsSubmenuOptionVibration,
+    vsSubmenuTransferTop,
+    vsSubmenuTransferCategory,
+    vsSubmenuTransferItemListBase
+};
+
+#define vsSubmenuBreakArts(weaponType) (vsSubmenuBreakArtsBase + (weaponType) - 1)
+#define vsSubmenuItemList(category) (vsSubmenuItemListBase + (category))
+#define vsSubmenuAttachGems(isShield) (vsSubmenuAttachGemsBase + (isShield))
+#define vsSubmenuDisassemble(isShield) (vsSubmenuDisassembleBase + (isShield))
+#define vsSubmenuTransferItemList(category) \
+    (vsSubmenuTransferItemListBase + (category))
+
+/**
  * Packs the rowInfo argument of vs_mainmenu_setMenuRows.
  *
  * @param id Submenu identifier, indexes the cursor memory.

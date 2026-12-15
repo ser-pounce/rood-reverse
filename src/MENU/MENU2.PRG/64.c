@@ -58,7 +58,10 @@ static char firstAbility = 0;
 static char unlockedChainAbilities[16];
 static char unlockedDefenseAbilities[16];
 
-enum abilityType { abilityTypeChain = 24, abilityTypeDefense };
+enum abilityType {
+    abilityTypeChain = vsSubmenuChainAbilities,
+    abilityTypeDefense = vsSubmenuDefenseAbilities
+};
 
 /**
  * Initializes pagination, costs, and menu strings.
@@ -745,7 +748,8 @@ int vs_menu2_exec(u_char* state)
                 vs_main_settings.cursorMemory = 1;
             }
 
-            vs_mainmenu_setMenuRows(2, menuRowInfo(23, 1, 0), menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(
+                2, menuRowInfo(vsSubmenuBattleAbilities, 1, 0), menuStrings, rowTypes);
 
             vs_main_settings.cursorMemory = val;
             *state = selectType;

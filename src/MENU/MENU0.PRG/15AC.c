@@ -24,14 +24,14 @@ static int teleportMenu(int init)
 {
     enum state { initTeleport, handleInput, returnIfReady };
 
-    static u_char availableSavePoints[48];
-    static u_short teleportCosts[48];
+    static u_char availableSavePoints[SAVE_POINT_COUNT];
+    static u_short teleportCosts[SAVE_POINT_COUNT];
     static int selectedRow;
     static int currentMp;
     static char state;
 
-    char* menuStrings[96];
-    int rowTypes[48];
+    char* menuStrings[SAVE_POINT_COUNT * 2];
+    int rowTypes[SAVE_POINT_COUNT];
     int nearestSavePoint;
     int i;
     int rowCount;
@@ -50,7 +50,7 @@ static int teleportMenu(int init)
             break;
         }
         rowCount = 0;
-        for (i = 0; i < 48; ++i) {
+        for (i = 0; i < SAVE_POINT_COUNT; ++i) {
             savePointState = vs_main_stateFlags.savePointStates[i];
             if (savePointState == 0) {
                 continue;
@@ -76,7 +76,7 @@ static int teleportMenu(int init)
         }
 
         if (D_800F4EA0 & 0xB7) {
-            for (i = 0; i < 48; ++i) {
+            for (i = 0; i < SAVE_POINT_COUNT; ++i) {
                 rowTypes[i] |= 1;
             }
         }
@@ -242,7 +242,7 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (vs_main_stateFlags.unkB5 != 0) {
-            for (j = 0; j < 48; ++j) {
+            for (j = 0; j < SAVE_POINT_COUNT; ++j) {
                 if (vs_main_stateFlags.savePointStates[j] != 0) {
                     break;
                 }
@@ -264,8 +264,8 @@ int vs_menu0_exec(u_char* state)
                             + VS_teleportation_OFFSET_teleportationDisabled);
             }
 
-            rowTypes[i++] =
-                ((j == 48) || (vs_main_stateFlags.unkB5 == 2) || (func_8008A4FC() == 0));
+            rowTypes[i++] = ((j == SAVE_POINT_COUNT) || (vs_main_stateFlags.unkB5 == 2)
+                             || (func_8008A4FC() == 0));
         }
 
         j = vs_main_settings.cursorMemory;

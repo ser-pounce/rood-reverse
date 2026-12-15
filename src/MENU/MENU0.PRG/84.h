@@ -1,6 +1,8 @@
 #pragma once
 #include <stddef.h>
 
+#define SAVE_POINT_COUNT 48
+
 void setMPCostDirect(int costDecimal, int disabled);
 int getTeleportCost(int targetSavePointId);
 int warlockMagicMenu(u_int initCursorMemory);

@@ -352,7 +352,7 @@ void vs_mainMenu_exec(int arg0)
     if (selectedMenu != 0) {
         if (selectedMenu == 31) {
             submenuReturn = quitDelay();
-        } else if (D_800F4EA0 & 0x200) {
+        } else if (vs_battle_menuLockFlags & vsMenuLockScripted) {
             if (menuLoaded) {
                 if (selectedMenu == 15) {
                     submenuReturn = vs_menuF_exec(submenuState);
@@ -366,12 +366,13 @@ void vs_mainMenu_exec(int arg0)
                     submenuReturn = vs_menuC_exec(submenuState);
                 } else if (selectedMenu == 12) {
                     submenuReturn = vs_menuB_exec(submenuState);
-                } else if (selectedMenu == 7 && (D_800F4EA0 & 0x400)) {
+                } else if (selectedMenu == 7
+                           && (vs_battle_menuLockFlags & vsMenuLockContainerSave)) {
                     submenuReturn = vs_menu7_saveContainerMenu(submenuState);
                 } else if (selectedMenu == 7 && vs_main_stateFlags.gameOver == 1) {
                     submenuReturn = vs_menu7_gameOver(submenuState);
                 } else {
-                    D_800F4EA0 = 0;
+                    vs_battle_menuLockFlags = 0;
                 }
             }
         } else {
@@ -383,11 +384,11 @@ void vs_mainMenu_exec(int arg0)
                     state = 0;
 
                     if (selectedMenu == 1) {
-                        state = (D_800F4EA0 & 0xB7) != 0;
+                        state = (vs_battle_menuLockFlags & vsMenuLockMagic) != 0;
                     }
 
                     if (selectedMenu == 2) {
-                        state = (D_800F4EA0 & 0x15F) != 0;
+                        state = (vs_battle_menuLockFlags & vsMenuLockBreakArts) != 0;
                     }
 
                     vs_battle_setMenuItem(selectedMenu - 1, 320, 18, 140, 8,
@@ -510,7 +511,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
         menuItem->state = menuItemStateSlideX;
         menuItem->selected = 1;
         menuItem->targetPosition0 = 180;
-        menuItem->unselectable = (D_800F4EA0 & 7) != 0;
+        menuItem->unselectable = (vs_battle_menuLockFlags & vsMenuLockItems) != 0;
         state = waitTitle;
 
         vs_mainMenu_loadItemText(1);
@@ -566,7 +567,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
                 actions[i] = action;
             }
 
-            if ((D_800F4EA0 & 7) || (misc->id >= bronzeKey)
+            if ((vs_battle_menuLockFlags & vsMenuLockItems) || (misc->id >= bronzeKey)
                 || (vs_battle_getActionFlags(0, actions[i]) & 2)) {
                 rowTypes[i] |= rowTypeDisabled;
             }

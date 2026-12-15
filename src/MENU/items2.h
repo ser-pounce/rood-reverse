@@ -324,7 +324,7 @@ loop_1:
         }
 
 #ifdef ITEMMENU
-        if (D_800F4EA0 & 7) {
+        if (vs_battle_menuLockFlags & vsMenuLockItems) {
             for (i = 0; i < 64; ++i) {
                 rowTypes[i] |= 1;
             }
@@ -389,7 +389,7 @@ loop_1:
         } else {
 
 #ifdef ITEMMENU
-            if (!(D_800F4EA0 & 7)) {
+            if (!(vs_battle_menuLockFlags & vsMenuLockItems)) {
                 u_int rowCount = itemCategory;
                 rowCount = rowCount < itemCategoryMisc;
                 statusCommandState = rowCount + 1;

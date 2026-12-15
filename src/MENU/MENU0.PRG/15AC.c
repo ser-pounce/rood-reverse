@@ -75,7 +75,7 @@ static int teleportMenu(int init)
             ++rowCount;
         }
 
-        if (D_800F4EA0 & 0xB7) {
+        if (vs_battle_menuLockFlags & vsMenuLockMagic) {
             for (i = 0; i < SAVE_POINT_COUNT; ++i) {
                 rowTypes[i] |= 1;
             }

@@ -11,6 +11,28 @@ void func_800CB660(int arg0);
 void func_800CE64C(void);
 void func_800D2698(int);
 
+/**
+ * Bitmask for locking menu commands.
+ */
+enum vsMenuLock {
+    vsMenuLockUnused0 = 1 << 0,
+    vsMenuLockCube = 1 << 1,
+    vsMenuLockHanging = 1 << 2,
+    vsMenuLockWeaponSheathed = 1 << 3,
+    vsMenuLockUnused4 = 1 << 4,
+    vsMenuLockNoMP = 1 << 5,
+    vsMenuLockNoHP = 1 << 6,
+    vsMenuLockSilenced = 1 << 7,
+    vsMenuLockParalyzed = 1 << 8,
+    vsMenuLockScripted = 1 << 9,
+    vsMenuLockContainerSave = 1 << 10,
+    vsMenuLockItems = vsMenuLockUnused0 | vsMenuLockCube | vsMenuLockHanging,
+    vsMenuLockMagic =
+        vsMenuLockItems | vsMenuLockUnused4 | vsMenuLockNoMP | vsMenuLockSilenced,
+    vsMenuLockBreakArts = vsMenuLockItems | vsMenuLockWeaponSheathed | vsMenuLockUnused4
+                        | vsMenuLockNoHP | vsMenuLockParalyzed
+};
+
 // Avoids breaking .bss order
 #ifndef VS_5BF94_INCLUDE
 extern char vs_battle_shortcutInvoked;
@@ -21,7 +43,7 @@ extern char* vs_battle_stringBuf;
 extern char vs_battle_submenuStates[16];
 extern char vs_battle_lowerScreenUiState;
 extern D_800F18EC_t D_800F4E98;
-extern int D_800F4EA0;
+extern enum vsMenuLock vs_battle_menuLockFlags;
 extern D_800F4EE8_t D_800F4EE8;
 extern char vs_battle_unlockedBattleAbility;
 extern char D_800F4FDB;

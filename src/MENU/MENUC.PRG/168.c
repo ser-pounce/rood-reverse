@@ -4617,7 +4617,7 @@ int vs_menuC_exec(u_char* state)
                 } else {
                     vs_battle_menuState.currentMenu = vs_battle_menuState.returnState;
                     vs_battle_menuState.returnState = 0;
-                    D_800F4EA0 &= ~0x200;
+                    vs_battle_menuLockFlags &= ~vsMenuLockScripted;
                     *state = 0;
                 }
             } else {
@@ -4728,7 +4728,7 @@ int vs_menuC_exec(u_char* state)
     case 11:
         vs_battle_menuState.currentMenu = vs_battle_menuState.returnState;
         vs_battle_menuState.returnState = 1;
-        D_800F4EA0 &= ~0x200;
+        vs_battle_menuLockFlags &= ~vsMenuLockScripted;
         *state = 0;
         break;
     }

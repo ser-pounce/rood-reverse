@@ -1136,7 +1136,7 @@ static int equipMenu(int initialize)
             rowTypes[i] |= equipMenuRowTypes[i] << 9;
         }
 
-        vs_mainmenu_setMenuRows(8, menuRowInfo(4, 3, 401), &rowStrings[0], rowTypes);
+        vs_mainmenu_setMenuRows(8, menuRowInfo(52, 1, 25), &rowStrings[0], rowTypes);
         state = topMenu;
 
         break;

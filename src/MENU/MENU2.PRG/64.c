@@ -745,7 +745,7 @@ int vs_menu2_exec(u_char* state)
                 vs_main_settings.cursorMemory = 1;
             }
 
-            vs_mainmenu_setMenuRows(2, menuRowInfo(7, 1, 1), menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(2, menuRowInfo(23, 1, 0), menuStrings, rowTypes);
 
             vs_main_settings.cursorMemory = val;
             *state = selectType;

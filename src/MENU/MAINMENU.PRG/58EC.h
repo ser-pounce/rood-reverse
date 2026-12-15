@@ -165,7 +165,15 @@ void vs_mainMenu_setBackgroundRenderPriority(int otOffset, int brightness);
  */
 void vs_mainMenu_unpackMenubg(u_int* buf);
 
-#define menuRowInfo(id, x, y) ((y) << 8) | ((x) << 4) | (id)
+/**
+ * Packs the rowInfo argument of vs_mainmenu_setMenuRows.
+ *
+ * @param id Submenu identifier, indexes the cursor memory.
+ * @param level Menu level, 0-2. The rows are the menu items starting at level * 10.
+ * @param extraWidth Widens each row to the left by this many pixels.
+ */
+#define menuRowInfo(id, level, extraWidth) \
+    (((extraWidth) << 12) | ((level) << 8) | (id))
 
 enum vs_mainMenu_rowTypeFlags {
     rowTypeDisabled = 1,
@@ -175,10 +183,10 @@ enum vs_mainMenu_rowTypeFlags {
  * Initialises multiple menu rows
  *
  * @param rowCount
- * @param rowInfo Packed values
- * - Bits 0-3: Submenu identifier for cursor history
- * - Bits 4-7: X offset in menu rows
- * - Bits 8+: Y negative offset in pixels
+ * @param rowInfo Packed values, see menuRowInfo
+ * - Bits 0-7: Submenu identifier for cursor history
+ * - Bits 8-11: Menu level
+ * - Bits 12+: Extra row width in pixels
  * @param strings Pairs of strings for the menu and info text box.
  * @param rowTypes Packed row style flags.
  */

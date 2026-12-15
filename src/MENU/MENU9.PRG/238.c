@@ -196,7 +196,7 @@ void setRows(int rowCount, int absoluteRow, char* text[])
     cursorBackup = vs_main_settings.cursorMemory;
     vs_main_settings.cursorMemory = 1;
 
-    vs_mainmenu_setMenuRows(rowCount, menuRowInfo(1, 0, 1), text, rowTypes);
+    vs_mainmenu_setMenuRows(rowCount, menuRowInfo(1, 1, 0), text, rowTypes);
 
     vs_main_settings.cursorMemory = cursorBackup;
 }

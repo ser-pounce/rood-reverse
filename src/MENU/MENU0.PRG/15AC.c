@@ -92,7 +92,7 @@ static int teleportMenu(int init)
         }
         savePointState = vs_main_settings.cursorMemory;
         vs_main_settings.cursorMemory = 1;
-        vs_mainmenu_setMenuRows(rowCount, (2 << 8) | 11, menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(rowCount, menuRowInfo(11, 2, 0), menuStrings, rowTypes);
         state = handleInput;
         vs_main_settings.cursorMemory = savePointState;
         break;
@@ -274,7 +274,7 @@ int vs_menu0_exec(u_char* state)
             vs_main_settings.cursorMemory = 1;
         }
 
-        vs_mainmenu_setMenuRows(i, (1 << 8) | 5, menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(i, menuRowInfo(5, 1, 0), menuStrings, rowTypes);
         vs_main_settings.cursorMemory = j;
         *state = handleSubmenu;
 

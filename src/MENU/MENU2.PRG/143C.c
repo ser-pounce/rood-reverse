@@ -255,7 +255,7 @@ static int battleAbilityUnlocked(int initialize)
             rowTypes[1] = 0;
             vs_main_settings.cursorMemory = 1;
 
-            vs_mainmenu_setMenuRows(2, menuRowInfo(10, 1, 0), menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(2, menuRowInfo(26, 0, 0), menuStrings, rowTypes);
 
             state = bothRemaining;
             vs_main_settings.cursorMemory = i;
@@ -305,7 +305,7 @@ static int battleAbilityUnlocked(int initialize)
                 vs_main_settings.cursorMemory = 1;
             }
 
-            vs_mainmenu_setMenuRows(rowCount, menuRowInfo(11, 1, 1),
+            vs_mainmenu_setMenuRows(rowCount, menuRowInfo(27, 1, 0),
                 chainAbilityMenuStrings, chainAbilityRowTypes);
 
             vs_main_settings.cursorMemory = i;
@@ -339,7 +339,7 @@ static int battleAbilityUnlocked(int initialize)
                 vs_main_settings.cursorMemory = 1;
             }
 
-            vs_mainmenu_setMenuRows(rowCount, menuRowInfo(12, 1, 1),
+            vs_mainmenu_setMenuRows(rowCount, menuRowInfo(28, 1, 0),
                 defenseAbilityMenuStrings, defenseAbilityRowTypes);
 
             vs_main_settings.cursorMemory = i;

@@ -105,7 +105,7 @@ u_short teleportationStrings[] = {
 /**
  * Teleport destinations, ordered by save point. Unused entries are zero.
  */
-int savePointData[48] = { SAVE_POINT(0x01B, 5, 3), SAVE_POINT(0x00E, 1, 8),
+int savePointData[SAVE_POINT_COUNT] = { SAVE_POINT(0x01B, 5, 3), SAVE_POINT(0x00E, 1, 8),
     SAVE_POINT(0x199, 3, 4), SAVE_POINT(0x01C, 12, 12), SAVE_POINT(0x028, 12, 7),
     SAVE_POINT(0x0CD, 2, 4), SAVE_POINT(0x035, 7, 15), SAVE_POINT(0x093, 6, 8),
     SAVE_POINT(0x0CE, 0, 6), SAVE_POINT(0x106, 8, 9), SAVE_POINT(0x111, 8, 9),
@@ -135,7 +135,7 @@ int getTeleportCost(int targetSavePointId)
     int roomId = vs_battle_getCurrentRoomId();
 
     do {
-        for (i = 0; i < 48; ++i) {
+        for (i = 0; i < SAVE_POINT_COUNT; ++i) {
             if ((savePointData[i] & 0xFFFF) == roomId) {
                 break;
             }
@@ -143,6 +143,7 @@ int getTeleportCost(int targetSavePointId)
     } while (0);
 
     closestSavePointId = i;
+
     if (targetSavePointId < i) {
         i = targetSavePointId;
         targetSavePointId = closestSavePointId;
@@ -151,9 +152,9 @@ int getTeleportCost(int targetSavePointId)
     cost = 15;
 
     for (j = i; j < targetSavePointId; ++j) {
-        static char savePointCosts[] = { 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+        static char savePointCosts[SAVE_POINT_COUNT] = { 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
             4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
-            4, 4, 4, 4, 4, 0 };
+            4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0 };
         cost += savePointCosts[j];
     }
 

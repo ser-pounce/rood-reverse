@@ -94,22 +94,31 @@ u_short teleportationStrings[] = {
 };
 
 /**
- * Encapsulates teleport target information.
- * Bits 0-9: Room ID
- * Bits 10-16: unused
- * Bits 16-21:
- * Bits 21-24: unused
- * Bits 24-29:
- * Bits 29-32: unused
+ * Packs a teleport destination.
+ * Bits 0-15: Location ID (index into the zone/map table)
+ * Bits 16-23: Spawn tile X
+ * Bits 24-31: Spawn tile Z
  */
-int savePointData[] = { 0x0305001B, 0x0801000E, 0x04030199, 0x0C0C001C, 0x070C0028,
-    0x040200CD, 0x0F070035, 0x08060093, 0x060000CE, 0x09080106, 0x09080111, 0x0C030098,
-    0x090800E0, 0x060900C8, 0x050800CA, 0x050F00CC, 0x0109009B, 0x0A07007C, 0x000400CF,
-    0x080800EC, 0x020400F1, 0x0705011D, 0x06080120, 0x04080139, 0x04080147, 0x0904014F,
-    0x010300A2, 0x150C00A3, 0x030200D0, 0x060600D1, 0x1007008B, 0x010400AB, 0x05020055,
-    0x07060063, 0x0A0400D2, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000 };
+#define SAVE_POINT(locationId, tileX, tileZ)                                          \
+    (((tileZ) << 24) | ((tileX) << 16) | (locationId))
+
+/**
+ * Teleport destinations, ordered by save point. Unused entries are zero.
+ */
+int savePointData[48] = { SAVE_POINT(0x01B, 5, 3), SAVE_POINT(0x00E, 1, 8),
+    SAVE_POINT(0x199, 3, 4), SAVE_POINT(0x01C, 12, 12), SAVE_POINT(0x028, 12, 7),
+    SAVE_POINT(0x0CD, 2, 4), SAVE_POINT(0x035, 7, 15), SAVE_POINT(0x093, 6, 8),
+    SAVE_POINT(0x0CE, 0, 6), SAVE_POINT(0x106, 8, 9), SAVE_POINT(0x111, 8, 9),
+    SAVE_POINT(0x098, 3, 12), SAVE_POINT(0x0E0, 8, 9), SAVE_POINT(0x0C8, 9, 6),
+    SAVE_POINT(0x0CA, 8, 5), SAVE_POINT(0x0CC, 15, 5), SAVE_POINT(0x09B, 9, 1),
+    SAVE_POINT(0x07C, 7, 10), SAVE_POINT(0x0CF, 4, 0), SAVE_POINT(0x0EC, 8, 8),
+    SAVE_POINT(0x0F1, 4, 2), SAVE_POINT(0x11D, 5, 7), SAVE_POINT(0x120, 8, 6),
+    SAVE_POINT(0x139, 8, 4), SAVE_POINT(0x147, 8, 4), SAVE_POINT(0x14F, 4, 9),
+    SAVE_POINT(0x0A2, 3, 1), SAVE_POINT(0x0A3, 12, 21), SAVE_POINT(0x0D0, 2, 3),
+    SAVE_POINT(0x0D1, 6, 6), SAVE_POINT(0x08B, 7, 16), SAVE_POINT(0x0AB, 4, 1),
+    SAVE_POINT(0x055, 2, 5), SAVE_POINT(0x063, 6, 7), SAVE_POINT(0x0D2, 4, 10) };
+
+#undef SAVE_POINT
 
 /**
  * Calculates MP cost of teleporting to a save point

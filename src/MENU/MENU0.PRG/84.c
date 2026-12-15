@@ -162,7 +162,7 @@ int getTeleportCost(int targetSavePointId)
 }
 
 static char availableWarlockSpells[18];
-static u_char D_8010694A;
+static u_char levelCursorAnimStep;
 
 /**
  * Displays and manages Warlock magic menu.
@@ -335,7 +335,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
             D_800F4EE8.cursorMemories[12] = i - 1;
         }
 
-        D_8010694A = 0;
+        levelCursorAnimStep = 0;
         state = levelledSpell;
         break;
 
@@ -417,24 +417,15 @@ int warlockMagicMenu(u_int initShortcutInvoked)
             var_s7_2 = 0;
 
             if (i >= level) {
-                int v;
-
                 vs_battle_renderTextRaw(
                     spellLevels[level], (99 + level * 32) | vs_getXY(0, 103), NULL);
 
                 prim = vs_battle_setSpriteDefaultTexPage(
-                    vs_battle_cursorBrightnessAnimation[D_8010694A],
+                    vs_battle_cursorBrightnessAnimation[levelCursorAnimStep],
                     (96 + level * 32) | vs_getXY(0, 100), vs_getWH(32, 16), temp_s6);
                 prim[4] = vs_getUV0Clut(192, 112, 976, 223);
 
-                v = D_8010694A;
-
-                if (level == i) {
-                    ++D_8010694A;
-                    D_8010694A &= 0xF;
-                } else {
-                    D_8010694A = v & 0xF;
-                }
+                levelCursorAnimStep = (levelCursorAnimStep + (level == i)) & 0xF;
 
             } else if (level < rowCount) {
 

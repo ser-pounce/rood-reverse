@@ -32,9 +32,15 @@ typedef struct {
     int words[2];
 } func_800A6798_t;
 
+enum BonePoint {
+    bonePointRoot,
+    bonePointTip,
+    bonePointMidpoint,
+};
+
 static int func_800A3500(int, int);
 static int func_800A17BC(int, int, void*, int*);
-static int getBonePosition(int, int, SVECTOR*, int);
+static int getBonePosition(int, int, SVECTOR*, enum BonePoint);
 static MATRIX* func_800A1DE8(int, int, MATRIX*);
 static SVECTOR* func_800A4A24(int);
 static D_800F4538_t* func_800A3C34(int, int, int, int);
@@ -377,7 +383,7 @@ int func_800A1B9C(int arg0, int arg1, SVECTOR* arg2, int arg3)
     return 0;
 }
 
-static int getBonePosition(int actorId, int bone, SVECTOR* position, int point)
+static int getBonePosition(int actorId, int bone, SVECTOR* position, enum BonePoint point)
 {
     SVECTOR local;
     VECTOR transformed;
@@ -397,7 +403,7 @@ static int getBonePosition(int actorId, int bone, SVECTOR* position, int point)
 
     matrix = func_800A1DE8(actorId, bone, &D_800F49B8);
 
-    if (point == 0) {
+    if (point == bonePointRoot) {
         setVector(position, matrix->t[0], matrix->t[1], matrix->t[2]);
         return 0;
     }
@@ -417,7 +423,7 @@ static int getBonePosition(int actorId, int bone, SVECTOR* position, int point)
         model = (D_800F4538_unk68*)weapon->offsets;
     }
 
-    if (point == 1) {
+    if (point == bonePointTip) {
         local.vx = -model->skeleton[bone].length;
     } else {
         local.vx = -model->skeleton[bone].length / 2;

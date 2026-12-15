@@ -6,8 +6,7 @@
 #include "src/BATTLE/BATTLE.PRG/actor.h"
 #include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
-#include "src/MENU/MAINMENU.PRG/58EC.h"
-#include "src/MENU/MAINMENU.PRG/C48.h"
+#include "src/MENU/menuCommon.h"
 #include "build/assets/BATTLE/BATTLE.PRG/menuStrings.h"
 #include "build/assets/MENU/MENU1.PRG/strings.h"
 
@@ -226,9 +225,7 @@ static int weaponArtsMenu(int typeCursorMem)
             if (selectedRow == 0xFFFF) {
                 vs_mainMenu_clearMenuExcept(1);
             } else {
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             }
 
             state = returnSelection;
@@ -322,9 +319,7 @@ static int weaponCategoriesMenu(int initialize)
 
         if (selectedRow != menuSelectionConfirm) {
             if (selectedRow == menuSelectionQuit) {
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             } else {
                 vs_mainMenu_clearMenuExcept(1);
             }

@@ -3,8 +3,7 @@
 #include "src/SLUS_010.40/gameFlags.h"
 #include "src/SLUS_010.40/gameState.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
-#include "src/MENU/MAINMENU.PRG/58EC.h"
-#include "src/MENU/MAINMENU.PRG/C48.h"
+#include "src/MENU/menuCommon.h"
 #include "build/assets/BATTLE/BATTLE.PRG/menuStrings.h"
 #include "build/assets/MENU/MENU0.PRG/magic.h"
 #include "build/assets/MENU/MENU0.PRG/teleportation.h"
@@ -105,9 +104,7 @@ static int teleportMenu(int init)
             if (selectedRow == (-1)) {
                 vs_mainMenu_clearMenuExcept(0);
             } else {
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             }
             state = returnIfReady;
         } else {

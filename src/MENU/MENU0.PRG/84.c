@@ -5,8 +5,7 @@
 #include "src/SLUS_010.40/pad.h"
 #include "src/BATTLE/BATTLE.PRG/mpd.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
-#include "src/MENU/MAINMENU.PRG/58EC.h"
-#include "src/MENU/MAINMENU.PRG/C48.h"
+#include "src/MENU/menuCommon.h"
 #include "build/assets/MENU/MENU0.PRG/magic.h"
 #include "build/assets/MENU/MENU0.PRG/teleportation.h"
 #include "gpu.h"
@@ -278,9 +277,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
                 }
             }
 
-            vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-            vs_mainMenu_dismissInformationBox();
-            vs_mainMenu_setMenuCommand(menuActionNone);
+            vs_mainMenu_dismissMenu();
 
             state = returnIfReady;
 
@@ -347,9 +344,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
             vs_mainMenu_displayActionCost = 0;
 
-            vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-            vs_mainMenu_dismissInformationBox();
-            vs_mainMenu_setMenuCommand(menuActionNone);
+            vs_mainMenu_dismissMenu();
 
             selectedRow = -2;
             state = returnIfReady;
@@ -375,9 +370,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
                 vs_mainMenu_displayActionCost = 0;
 
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
 
                 state = returnIfReady;
                 selectedRow += i;
@@ -580,9 +573,7 @@ int shamanMagicMenu(u_int initShortcutInvoked)
                 if (selectedRow > 0) {
                     selectedRow = availableShamanSpells[selectedRow - 1];
                 }
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             }
             state = returnIfReady;
         } else {
@@ -679,9 +670,7 @@ int sorcererMagicMenu(u_int initShortcutInvoked)
                 if (selectedRow > 0) {
                     selectedRow = availableSorcererSpells[selectedRow - 1];
                 }
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             }
             state = returnIfready;
         } else {
@@ -778,9 +767,7 @@ int enchanterMagicMenu(u_int initShortcutInvoked)
                 if (selectedRow > 0) {
                     selectedRow = availableEnchanterSpells[selectedRow - 1];
                 }
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             }
             state = returnIfready;
         } else {

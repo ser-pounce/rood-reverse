@@ -12,7 +12,7 @@
 #include <libetc.h>
 
 int getOpcodeLength(u_char*);
-void func_800C0150(void);
+static void resetActorAnimationsOnSkip(void);
 
 /**
  * Runs the script of a slot until it yields, waits or ends.
@@ -44,7 +44,7 @@ short runScript(u_char** next, short slot)
 
         vs_main_stopAllSfx();
         vs_main_stopVibration(0, 2);
-        func_800C0150();
+        resetActorAnimationsOnSkip();
         startScreenTransitionOut(0, 0xFF, 0);
         vs_battle_disableDispMask();
         vs_battle_setStateFlag(skippingScene, 1);
@@ -209,7 +209,7 @@ void loadEvt(UNUSED int file, void* buffer)
     vs_main_cdEnqueue(evtCdSlot, buffer);
 }
 
-void func_800C0150(void)
+static void resetActorAnimationsOnSkip(void)
 {
     short i;
 

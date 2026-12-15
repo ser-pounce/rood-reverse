@@ -12,6 +12,7 @@
 #include "58578Private.h"
 #include "6E4CCPrivate.h"
 #include "battleEffect.h"
+#include "battleUiPrivate.h"
 #include "battleUnk.h"
 #include "cameraPrivate.h"
 #include "gim.h"
@@ -259,7 +260,6 @@ typedef struct {
 
 void renderDigit(int, int, int, u_long*);
 void func_800C51B4(int);
-void func_800C7EBC(u_short*, u_int, int, u_int);
 void resetScreenEffects(void);
 int func_800CABE0(int);
 void func_800CCA90(int);
@@ -2075,7 +2075,7 @@ void printFixedWidthFont(vs_TextBox* ctx, int scale)
 }
 #pragma vsstring(end)
 
-void func_800C7EBC(u_short* destination, u_int glyph, int stride, u_int alpha)
+static void blendGlyph(u_short* destination, u_int glyph, int stride, u_int alpha)
 {
     RECT rect;
     u_short pixels[36];
@@ -2107,7 +2107,7 @@ void func_800C7EBC(u_short* destination, u_int glyph, int stride, u_int alpha)
                 continue;
             }
 
-            source = D_800EB98C[source];
+            source = glyphPalette[source];
             *output =
                 (((((*output & 31) * inverse) + ((source & 31) * alpha)) >> 16) & 31)
                 | (((((*output & 0x3E0) * inverse) + ((source & 0x3E0) * alpha)) >> 16)
@@ -2162,8 +2162,8 @@ void renderTextImmediate(vs_TextBox* arg0, int arg1)
                 if (currentChar != ' ') {
                     currentChar += fontTable * 21 * 9;
                     if (((width - 12) >= printX) && ((height - 12) >= printY)) {
-                        func_800C7EBC(buf + ((printX + (printY * width))), currentChar,
-                            width, arg1);
+                        blendGlyph(
+                            buf + (printX + printY * width), currentChar, width, arg1);
                     }
                 }
                 printX += vs_battle_characterWidths[currentChar];

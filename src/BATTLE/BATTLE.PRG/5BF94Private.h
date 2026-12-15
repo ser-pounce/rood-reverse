@@ -51,7 +51,6 @@ void func_800D5294(int* arg0);
 extern u_char D_800EB708[];
 extern u_char D_800EB7B4[];
 extern u_char D_800EB7D4[];
-extern u_short D_800EB98C[];
 extern u_char D_800EB9AC;
 extern signed char loadedSubMenu;
 extern Gim* gims;

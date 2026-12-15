@@ -1,7 +1,7 @@
 #include "common.h"
 #include "58578Private.h"
 #include "5BF94Private.h"
-#include "battleUi.h"
+#include "battleUiPrivate.h"
 #include "src/GIM/SCREFF2.PRG/0.h"
 #include "src/SLUS_010.40/actions.h"
 #include "gpu.h"
@@ -46,7 +46,7 @@ char vs_battle_characterWidths[] = { 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
     12, 12, 6, 6, 3, 3, 3, 4, 6, 12, 6, 6, 6, 12, 5, 6, 12, 12, 12, 12, 12, 12, 12, 12,
     12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12 };
 
-u_short D_800EB98C[] = { vs_getRGB5551(0, 0, 0, 0), vs_getRGB5551(5, 5, 5, 0),
+u_short glyphPalette[] = { vs_getRGB5551(0, 0, 0, 0), vs_getRGB5551(5, 5, 5, 0),
     vs_getRGB5551(6, 6, 6, 0), vs_getRGB5551(7, 7, 7, 0), vs_getRGB5551(8, 8, 8, 0),
     vs_getRGB5551(9, 9, 9, 0), vs_getRGB5551(9, 9, 9, 0), vs_getRGB5551(10, 10, 10, 0),
     vs_getRGB5551(11, 11, 11, 0), vs_getRGB5551(12, 12, 12, 0),
@@ -193,7 +193,7 @@ char vs_battle_keyStrings[][24] = {
 VS_HIDDEN(D_800EB708);
 VS_HIDDEN(D_800EB7B4);
 VS_HIDDEN(D_800EB7D4);
-VS_HIDDEN(D_800EB98C);
+VS_HIDDEN(glyphPalette);
 VS_HIDDEN(D_800EB9AC);
 VS_HIDDEN(loadedSubMenu);
 VS_HIDDEN(gims);

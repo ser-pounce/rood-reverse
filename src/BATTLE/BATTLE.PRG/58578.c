@@ -1176,7 +1176,7 @@ void func_800C2B0C(SVECTOR* position, u_int row)
         int value = 0x10000;
 
         if ((x < width) & (z < height)) {
-            MpdTile* room = func_8008B764(x, z, 0);
+            MpdTile* room = getRoomTile(x, z, 0);
 
             if (room->unk0_6) {
                 value = 0xF0800000;

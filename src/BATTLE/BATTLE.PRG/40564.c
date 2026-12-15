@@ -81,7 +81,7 @@ MpdTile* func_800A8D64(SVECTOR* arg0, int arg1)
 {
     int temp_s1 = arg0->vx / 128;
     int temp_s0 = arg0->vz / 128;
-    MpdTile* temp_v0 = func_8008B764(temp_s1, temp_s0, arg1);
+    MpdTile* temp_v0 = getRoomTile(temp_s1, temp_s0, arg1);
 
     if (temp_v0 == NULL) {
         return NULL;

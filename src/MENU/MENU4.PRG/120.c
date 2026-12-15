@@ -9,7 +9,6 @@
 #include "src/BATTLE/BATTLE.PRG/146C.h"
 #include "src/BATTLE/BATTLE.PRG/actor.h"
 #include "src/BATTLE/BATTLE.PRG/5BF94.h"
-#include "src/BATTLE/BATTLE.PRG/battleUnk.h"
 #include "src/BATTLE/BATTLE.PRG/camera.h"
 #include "src/BATTLE/BATTLE.PRG/menuState.h"
 #include "src/BATTLE/BATTLE.PRG/uiEquipment.h"
@@ -2209,7 +2208,7 @@ static void drawScreen(void)
     camera->farClip = ONE;
     camera->position.vz = camera->lookAt.vz + temp_lo_5;
 
-    func_8007ACB0();
+    vs_battle_updateViewMatrix();
 
     if (delayScreenUpdate) {
         --delayScreenUpdate;

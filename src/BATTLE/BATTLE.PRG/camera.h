@@ -45,5 +45,6 @@ typedef struct {
     int transitionFrames;
 } CameraTransition;
 
+void vs_battle_updateViewMatrix(void);
 void vs_battle_lookAt(VECTOR* from, VECTOR* to, MATRIX* mat);
 void vs_battle_setProjectionDistance(int);

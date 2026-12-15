@@ -7850,7 +7850,7 @@ void vs_battle_exec(void)
                     }
 
                     func_80069D78();
-                    func_8007ACB0();
+                    vs_battle_updateViewMatrix();
                     SetRotMatrix(&vs_scratch.viewMatrix);
                     SetTransMatrix(&vs_scratch.viewMatrix);
 
@@ -8104,13 +8104,13 @@ void setCameraRoll(int arg0) { vs_scratch.camera.angles.vz = arg0; }
 
 int getCameraRoll(void) { return vs_scratch.camera.angles.vz & 0xFFF; }
 
-void func_8007ACB0(void)
+void vs_battle_updateViewMatrix(void)
 {
-    static const VECTOR D_800689E8 = { 0, ONE, 0 };
+    static const VECTOR initialUp = { 0, ONE, 0 };
     VECTOR delta;
     VECTOR right;
     VECTOR forward;
-    VECTOR up = D_800689E8;
+    VECTOR up = initialUp;
     SVECTOR negativePosition;
     MATRIX roll;
     UNUSED int _[8];

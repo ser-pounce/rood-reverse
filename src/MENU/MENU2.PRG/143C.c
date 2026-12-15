@@ -172,7 +172,7 @@ static int battleAbilityUnlocked(int initialize)
 
         ++vs_main_artsStatus.kills.battleAbilitiesUnlocked;
 
-        memset(D_800F4EE8.unk34, 0, sizeof D_800F4EE8.unk34);
+        memset(&D_800F4EE8.cursorMemories[26 * 2], 0, 3 * 2);
 
         remainingChainAbilityCount = 0;
 

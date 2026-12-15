@@ -129,20 +129,7 @@ typedef struct {
 } vs_TextBox;
 
 typedef struct {
-    char cursorMemories[52];
-    char unk34[6];
-    struct {
-        char currentItemCategory;
-        char unk1;
-        u_short unk2[8];
-    } unk3A;
-    char unk4C[4];
-    char unk50;
-    char unk51[51];
-    char selectedEquipment;
-    char unk85[25];
-    u_short unk9E;
-    char unkA0[0x12];
+    char cursorMemories[0xB2];
     char unkB2[0x40];
 } D_800F4EE8_t;
 

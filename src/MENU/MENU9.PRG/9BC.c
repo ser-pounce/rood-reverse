@@ -288,8 +288,7 @@ int menuInput(void)
             nextState = 0;
         }
 
-        vs_battle_menu9CursorMemory.gazetteRow =
-            D_800F4EE8.cursorMemories[2] + D_800F4EE8.cursorMemories[3];
+        vs_battle_menu9CursorMemory.gazetteRow = menuCursorRow(1) + menuCursorPage(1);
 
         vs_battle_dismissTextBox(0);
 

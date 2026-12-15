@@ -94,14 +94,14 @@ static void setMenuRows(int rowCount, int highlightedRow, char** strings)
     rowTypes[rowCount - 1] |= 4;
 
     if ((rowCount < 9) || (highlightedRow < 8)) {
-        D_800F4EE8.cursorMemories[4] = highlightedRow;
-        D_800F4EE8.cursorMemories[5] = 0;
+        menuCursorRow(2) = highlightedRow;
+        menuCursorPage(2) = 0;
     } else if (highlightedRow >= (rowCount - 8)) {
-        D_800F4EE8.cursorMemories[4] = highlightedRow - (rowCount - 9);
-        D_800F4EE8.cursorMemories[5] = rowCount - 9;
+        menuCursorRow(2) = highlightedRow - (rowCount - 9);
+        menuCursorPage(2) = rowCount - 9;
     } else {
-        D_800F4EE8.cursorMemories[4] = 4;
-        D_800F4EE8.cursorMemories[5] = highlightedRow - 4;
+        menuCursorRow(2) = 4;
+        menuCursorPage(2) = highlightedRow - 4;
     }
     cursor = vs_main_settings.cursorMemory;
     vs_main_settings.cursorMemory = 1;
@@ -119,7 +119,7 @@ static int getSelectedRow(void)
         return row;
     }
     if (row >= 0) {
-        vs_mainMenu_enterSubmenu(D_800F4EE8.cursorMemories[4], 1);
+        vs_mainMenu_enterSubmenu(menuCursorRow(2), 1);
     }
     return row;
 }
@@ -311,8 +311,7 @@ static int showMenu(void)
                 vs_main_allocateCdQueueSlot(&helpFileCdFiles[selectedRow * 2 + 1]);
             vs_main_cdEnqueue(helpTextCdQueue, helpText);
         }
-        vs_battle_manualDisplayState.currentManual =
-            D_800F4EE8.cursorMemories[4] + D_800F4EE8.cursorMemories[5];
+        vs_battle_manualDisplayState.currentManual = menuCursorRow(2) + menuCursorPage(2);
         vs_mainMenu_dismissInformationBox();
         break;
     case loadSubMenu:

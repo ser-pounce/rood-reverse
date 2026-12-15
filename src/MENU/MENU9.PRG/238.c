@@ -183,14 +183,14 @@ void setRows(int rowCount, int absoluteRow, char* text[])
     }
 
     if ((rowCount < 9) || (absoluteRow < 8)) {
-        D_800F4EE8.cursorMemories[2] = absoluteRow;
-        D_800F4EE8.cursorMemories[3] = 0;
+        menuCursorRow(1) = absoluteRow;
+        menuCursorPage(1) = 0;
     } else if (absoluteRow >= (rowCount - 8)) {
-        D_800F4EE8.cursorMemories[2] = absoluteRow - (rowCount - 9);
-        D_800F4EE8.cursorMemories[3] = rowCount - 9;
+        menuCursorRow(1) = absoluteRow - (rowCount - 9);
+        menuCursorPage(1) = rowCount - 9;
     } else {
-        D_800F4EE8.cursorMemories[2] = 4;
-        D_800F4EE8.cursorMemories[3] = absoluteRow - 4;
+        menuCursorRow(1) = 4;
+        menuCursorPage(1) = absoluteRow - 4;
     }
 
     cursorBackup = vs_main_settings.cursorMemory;
@@ -213,7 +213,7 @@ int getSelectedRow(void)
     if (row < -1) {
         vs_mainMenu_clearMenuExcept(5);
     } else if (row >= 0) {
-        vs_mainMenu_enterSubmenu(D_800F4EE8.cursorMemories[2], 1);
+        vs_mainMenu_enterSubmenu(menuCursorRow(1), 1);
     }
 
     return row;

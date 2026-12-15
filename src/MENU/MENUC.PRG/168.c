@@ -2025,7 +2025,7 @@ static int attachGemsTopMenu(int arg0)
 
     if (arg0 != 0) {
         noForceCursorMemory = 1;
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(1, 1);
+        vs_mainMenu_enterSubmenu(1, 1);
         state = 0;
         return 0;
     }
@@ -2296,7 +2296,7 @@ static int disassembleTopMenu(int arg0)
 
     if (arg0 != 0) {
         forceNoCursorMemory = 1;
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(2, 1);
+        vs_mainMenu_enterSubmenu(2, 1);
         state = 0;
         return 0;
     }
@@ -2514,7 +2514,7 @@ static int repairMenu(int arg0)
     int new_var;
 
     if (arg0 != 0) {
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(4, 1);
+        vs_mainMenu_enterSubmenu(4, 1);
         state = 0;
         return 0;
     }
@@ -4455,7 +4455,7 @@ static int combineTopMenu(int arg0)
 
     if (arg0 != 0) {
         forceNoCursorMemory = 1;
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(5, 1);
+        vs_mainMenu_enterSubmenu(5, 1);
         state = 0;
         return 0;
     }

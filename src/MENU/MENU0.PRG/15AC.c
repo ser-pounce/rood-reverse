@@ -38,7 +38,7 @@ static int teleportMenu(int init)
     int savePointState;
 
     if (init != 0) {
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(4, 1);
+        vs_mainMenu_enterSubmenu(4, 1);
         state = initTeleport;
         currentMp = vs_battle_characterState->stats->currentMP;
         return 0;

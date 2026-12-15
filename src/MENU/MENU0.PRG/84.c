@@ -193,7 +193,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
         shortcutInvoked = (initShortcutInvoked ^ 2) < 1;
 
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(0, 1);
+        vs_mainMenu_enterSubmenu(0, 1);
 
         state = init;
         return 0;
@@ -274,8 +274,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
                     if ((selectedRow == levelledSpells[rowCount])
                         && (vs_main_actions[selectedRow + 1].unlocked)) {
 
-                        vs_mainMenu_flyoutMenuRightAndHoistSelection(
-                            D_800F4EE8.cursorMemories[14], 2);
+                        vs_mainMenu_enterSubmenu(D_800F4EE8.cursorMemories[14], 2);
 
                         vs_mainMenu_displayActionCost = 1;
                         state = levelledSpellInit;
@@ -519,7 +518,7 @@ int shamanMagicMenu(u_int initShortcutInvoked)
 
     if (initShortcutInvoked != 0) {
         shortcutInvoked = (initShortcutInvoked ^ 2) < 1;
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(1, 1);
+        vs_mainMenu_enterSubmenu(1, 1);
         state = init;
         return 0;
     }
@@ -617,7 +616,7 @@ int sorcererMagicMenu(u_int initShortcutInvoked)
 
     if (initShortcutInvoked != 0) {
         shortcutInvoked = (initShortcutInvoked ^ 2) < 1;
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(2, 1);
+        vs_mainMenu_enterSubmenu(2, 1);
         state = init;
         return 0;
     }
@@ -713,7 +712,7 @@ int enchanterMagicMenu(u_int initShortcutInvoked)
 
     if (initShortcutInvoked != 0) {
         shortcutInvoked = (initShortcutInvoked ^ 2) < 1;
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(3, 1);
+        vs_mainMenu_enterSubmenu(3, 1);
         state = init;
         return 0;
     }

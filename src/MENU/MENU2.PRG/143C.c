@@ -272,7 +272,7 @@ static int battleAbilityUnlocked(int initialize)
                 vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
                 state = reinit;
             } else {
-                vs_mainMenu_flyoutMenuRightAndHoistSelection(i - 1, 0);
+                vs_mainMenu_enterSubmenu(i - 1, 0);
                 state += i;
             }
         }

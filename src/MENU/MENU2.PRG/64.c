@@ -507,7 +507,7 @@ static int chainAbilityMenu(int initialize)
     int count;
 
     if (initialize != 0) {
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(0, 1);
+        vs_mainMenu_enterSubmenu(0, 1);
 
         state = init;
         return 0;
@@ -568,7 +568,7 @@ static int defenseAbilityMenu(int arg0)
     int row;
 
     if (arg0 != 0) {
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(1, 1);
+        vs_mainMenu_enterSubmenu(1, 1);
 
         state = init;
         return 0;

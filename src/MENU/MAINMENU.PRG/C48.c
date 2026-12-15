@@ -257,19 +257,19 @@ void vs_mainMenu_clearMenuExcept(enum vs_mainMenu_menuItemIds id)
     }
 }
 
-void vs_mainMenu_flyoutMenuRightAndHoistSelection(int row, int offset)
+void vs_mainMenu_enterSubmenu(int row, int level)
 {
     vs_MenuItem* menuItem;
     int i;
 
-    for (i = offset * 10; i < 30; ++i) {
+    for (i = level * 10; i < 30; ++i) {
         vs_mainMenu_menuItemFlyoutRight(i);
     }
 
-    menuItem = vs_battle_getMenuItem(row + (offset * 10));
+    menuItem = vs_battle_getMenuItem(row + (level * 10));
     menuItem->state = 4;
     menuItem->targetPosition0 = 180;
-    menuItem->targetPosition1 = (offset * 16) + 18;
+    menuItem->targetPosition1 = (level * 16) + 18;
 
     if (menuItem->backgroundWidth == 0) {
         menuItem->backgroundWidth = 1;

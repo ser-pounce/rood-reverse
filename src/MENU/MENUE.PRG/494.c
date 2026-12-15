@@ -94,18 +94,19 @@ static void setMenuRows(int rowCount, int highlightedRow, char** strings)
     rowTypes[rowCount - 1] |= 4;
 
     if ((rowCount < 9) || (highlightedRow < 8)) {
-        menuCursorRow(2) = highlightedRow;
-        menuCursorPage(2) = 0;
+        menuCursorRow(vsSubmenuManual) = highlightedRow;
+        menuCursorPage(vsSubmenuManual) = 0;
     } else if (highlightedRow >= (rowCount - 8)) {
-        menuCursorRow(2) = highlightedRow - (rowCount - 9);
-        menuCursorPage(2) = rowCount - 9;
+        menuCursorRow(vsSubmenuManual) = highlightedRow - (rowCount - 9);
+        menuCursorPage(vsSubmenuManual) = rowCount - 9;
     } else {
-        menuCursorRow(2) = 4;
-        menuCursorPage(2) = highlightedRow - 4;
+        menuCursorRow(vsSubmenuManual) = 4;
+        menuCursorPage(vsSubmenuManual) = highlightedRow - 4;
     }
     cursor = vs_main_settings.cursorMemory;
     vs_main_settings.cursorMemory = 1;
-    vs_mainmenu_setMenuRows(rowCount, 0x102, strings, rowTypes);
+    vs_mainmenu_setMenuRows(
+        rowCount, menuRowInfo(vsSubmenuManual, 1, 0), strings, rowTypes);
     vs_main_settings.cursorMemory = cursor;
 }
 
@@ -119,7 +120,7 @@ static int getSelectedRow(void)
         return row;
     }
     if (row >= 0) {
-        vs_mainMenu_enterSubmenu(menuCursorRow(2), 1);
+        vs_mainMenu_enterSubmenu(menuCursorRow(vsSubmenuManual), 1);
     }
     return row;
 }
@@ -311,7 +312,8 @@ static int showMenu(void)
                 vs_main_allocateCdQueueSlot(&helpFileCdFiles[selectedRow * 2 + 1]);
             vs_main_cdEnqueue(helpTextCdQueue, helpText);
         }
-        vs_battle_manualDisplayState.currentManual = menuCursorRow(2) + menuCursorPage(2);
+        vs_battle_manualDisplayState.currentManual =
+            menuCursorRow(vsSubmenuManual) + menuCursorPage(vsSubmenuManual);
         vs_mainMenu_dismissInformationBox();
         break;
     case loadSubMenu:

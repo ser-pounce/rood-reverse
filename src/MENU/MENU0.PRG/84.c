@@ -241,7 +241,8 @@ int warlockMagicMenu(u_int initShortcutInvoked)
             vs_main_settings.cursorMemory = 1;
         }
 
-        vs_mainmenu_setMenuRows(rowCount, menuRowInfo(7, 2, 0), menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(
+            rowCount, menuRowInfo(vsSubmenuWarlock, 2, 0), menuStrings, rowTypes);
 
         vs_main_settings.cursorMemory = i;
         state = handleInput;
@@ -274,7 +275,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
                     if ((selectedRow == levelledSpells[rowCount])
                         && (vs_main_actions[selectedRow + 1].unlocked)) {
 
-                        vs_mainMenu_enterSubmenu(menuCursorRow(7), 2);
+                        vs_mainMenu_enterSubmenu(menuCursorRow(vsSubmenuWarlock), 2);
 
                         vs_mainMenu_displayActionCost = 1;
                         state = levelledSpellInit;
@@ -328,10 +329,10 @@ int warlockMagicMenu(u_int initShortcutInvoked)
             }
         }
 
-        menuCursorPage(6) = i;
+        menuCursorPage(vsSubmenuWarlockLevel) = i;
 
-        if (menuCursorRow(6) >= i) {
-            menuCursorRow(6) = i - 1;
+        if (menuCursorRow(vsSubmenuWarlockLevel) >= i) {
+            menuCursorRow(vsSubmenuWarlockLevel) = i - 1;
         }
 
         levelCursorAnimStep = 0;
@@ -344,8 +345,8 @@ int warlockMagicMenu(u_int initShortcutInvoked)
         int var_s7_2;
         u_long* prim;
 
-        i = menuCursorRow(6);
-        rowCount = menuCursorPage(6);
+        i = menuCursorRow(vsSubmenuWarlockLevel);
+        rowCount = menuCursorPage(vsSubmenuWarlockLevel);
 
         if (vs_main_buttonsPressed.all & PADRup) {
 
@@ -402,9 +403,9 @@ int warlockMagicMenu(u_int initShortcutInvoked)
             }
         }
 
-        if (i != menuCursorRow(6)) {
+        if (i != menuCursorRow(vsSubmenuWarlockLevel)) {
             vs_battle_playMenuChangeSfx();
-            menuCursorRow(6) = i;
+            menuCursorRow(vsSubmenuWarlockLevel) = i;
         }
 
         setMPCost(selectedRow + i);
@@ -556,7 +557,8 @@ int shamanMagicMenu(u_int initShortcutInvoked)
         if (shortcutInvoked != 0) {
             vs_main_settings.cursorMemory = 1;
         }
-        vs_mainmenu_setMenuRows(rowCount, menuRowInfo(8, 2, 0), menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(
+            rowCount, menuRowInfo(vsSubmenuShaman, 2, 0), menuStrings, rowTypes);
         vs_main_settings.cursorMemory = i;
         state = handleInput;
         break;
@@ -653,7 +655,8 @@ int sorcererMagicMenu(u_int initShortcutInvoked)
         if (shortcutInvoked != 0) {
             vs_main_settings.cursorMemory = 1;
         }
-        vs_mainmenu_setMenuRows(rowCount, menuRowInfo(9, 2, 0), menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(
+            rowCount, menuRowInfo(vsSubmenuSorcerer, 2, 0), menuStrings, rowTypes);
         vs_main_settings.cursorMemory = i;
         state = handleInput;
         break;
@@ -750,7 +753,8 @@ int enchanterMagicMenu(u_int initShortcutInvoked)
         if (shortcutInvoked != 0) {
             vs_main_settings.cursorMemory = 1;
         }
-        vs_mainmenu_setMenuRows(rowCount, menuRowInfo(10, 2, 0), menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(
+            rowCount, menuRowInfo(vsSubmenuEnchanter, 2, 0), menuStrings, rowTypes);
         vs_main_settings.cursorMemory = i;
         state = handleInput;
         break;

@@ -183,20 +183,20 @@ void setRows(int rowCount, int absoluteRow, char* text[])
     }
 
     if ((rowCount < 9) || (absoluteRow < 8)) {
-        menuCursorRow(1) = absoluteRow;
-        menuCursorPage(1) = 0;
+        menuCursorRow(vsSubmenuScore) = absoluteRow;
+        menuCursorPage(vsSubmenuScore) = 0;
     } else if (absoluteRow >= (rowCount - 8)) {
-        menuCursorRow(1) = absoluteRow - (rowCount - 9);
-        menuCursorPage(1) = rowCount - 9;
+        menuCursorRow(vsSubmenuScore) = absoluteRow - (rowCount - 9);
+        menuCursorPage(vsSubmenuScore) = rowCount - 9;
     } else {
-        menuCursorRow(1) = 4;
-        menuCursorPage(1) = absoluteRow - 4;
+        menuCursorRow(vsSubmenuScore) = 4;
+        menuCursorPage(vsSubmenuScore) = absoluteRow - 4;
     }
 
     cursorBackup = vs_main_settings.cursorMemory;
     vs_main_settings.cursorMemory = 1;
 
-    vs_mainmenu_setMenuRows(rowCount, menuRowInfo(1, 1, 0), text, rowTypes);
+    vs_mainmenu_setMenuRows(rowCount, menuRowInfo(vsSubmenuScore, 1, 0), text, rowTypes);
 
     vs_main_settings.cursorMemory = cursorBackup;
 }
@@ -213,7 +213,7 @@ int getSelectedRow(void)
     if (row < -1) {
         vs_mainMenu_clearMenuExcept(5);
     } else if (row >= 0) {
-        vs_mainMenu_enterSubmenu(menuCursorRow(1), 1);
+        vs_mainMenu_enterSubmenu(menuCursorRow(vsSubmenuScore), 1);
     }
 
     return row;

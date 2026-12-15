@@ -1749,7 +1749,8 @@ static int attachGemsMenu(int arg0)
             }
         }
 
-        vs_mainmenu_setMenuRows(i, (isShield + 55) | 0x19100, menuText, rowTypes);
+        vs_mainmenu_setMenuRows(
+            i, menuRowInfo(vsSubmenuAttachGems(isShield), 1, 25), menuText, rowTypes);
         state = 2;
         break;
     case 2:
@@ -2053,7 +2054,8 @@ static int attachGemsTopMenu(int arg0)
             vs_main_settings.cursorMemory = 1;
         }
         noForceCursorMemory = 0;
-        vs_mainmenu_setMenuRows(2, 566, text, rowTypes);
+        vs_mainmenu_setMenuRows(
+            2, menuRowInfo(vsSubmenuAttachGemsTop, 2, 0), text, rowTypes);
         vs_main_settings.cursorMemory = i;
         state = 1;
         break;
@@ -2168,7 +2170,8 @@ static int disassembleMenu(int arg0)
                     }
                 }
             }
-            vs_mainmenu_setMenuRows(count, (isShield + 58) | 0x19100, menuText, rowTypes);
+            vs_mainmenu_setMenuRows(count,
+                menuRowInfo(vsSubmenuDisassemble(isShield), 1, 25), menuText, rowTypes);
             state = 2;
         }
         break;
@@ -2324,7 +2327,8 @@ static int disassembleTopMenu(int arg0)
                 vs_main_settings.cursorMemory = 1;
             }
             forceNoCursorMemory = 0;
-            vs_mainmenu_setMenuRows(2, 0x239, text, rowTypes);
+            vs_mainmenu_setMenuRows(
+                2, menuRowInfo(vsSubmenuDisassembleTop, 2, 0), text, rowTypes);
             vs_main_settings.cursorMemory = selection;
             state = 1;
         }
@@ -2413,7 +2417,8 @@ static int renameWeaponMenu(int arg0)
                     availableItems[count] = itemId;
                 }
             }
-            vs_mainmenu_setMenuRows(count, 0x1913C, menuText, rowTypes);
+            vs_mainmenu_setMenuRows(
+                count, menuRowInfo(vsSubmenuRenameWeapon, 1, 25), menuText, rowTypes);
             state = 2;
         }
         break;
@@ -4480,7 +4485,8 @@ static int combineTopMenu(int arg0)
                 vs_main_settings.cursorMemory = 1;
             }
             forceNoCursorMemory = 0;
-            vs_mainmenu_setMenuRows(3, 0x23D, text, vs_battle_rowTypeBuf);
+            vs_mainmenu_setMenuRows(
+                3, menuRowInfo(vsSubmenuCombineTop, 2, 0), text, vs_battle_rowTypeBuf);
             vs_main_settings.cursorMemory = temp_s1;
             state = 1;
         }
@@ -4598,7 +4604,8 @@ int vs_menuC_exec(u_char* state)
                 vs_main_settings.cursorMemory = 1;
             }
             D_8010BC7F = 0;
-            vs_mainmenu_setMenuRows(6, 0x135, menuText, vs_battle_rowTypeBuf);
+            vs_mainmenu_setMenuRows(
+                6, menuRowInfo(vsSubmenuWorkshop, 1, 0), menuText, vs_battle_rowTypeBuf);
             vs_main_settings.cursorMemory = i;
             *state = 3;
         }

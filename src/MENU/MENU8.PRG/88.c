@@ -49,7 +49,8 @@ static int simpleMapOptionMenu(int init)
                     rowTypes[i] |= 4;
                 }
             }
-            vs_mainmenu_setMenuRows(3, 0x246, menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(
+                3, menuRowInfo(vsSubmenuOptionSimpleMap, 2, 0), menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -104,7 +105,8 @@ static int abilityTimingOptionMenu(int init)
             }
             i = 1 - vs_main_settings.abilityTimingDisplay;
             rowTypes[i] |= 4;
-            vs_mainmenu_setMenuRows(2, 0x247, menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(2, menuRowInfo(vsSubmenuOptionAbilityTiming, 2, 0),
+                menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -159,7 +161,8 @@ static int weaponStatusOptionMenu(int init)
             }
             i = 1 - vs_main_settings.weaponStatChange;
             rowTypes[i] |= 4;
-            vs_mainmenu_setMenuRows(2, 0x248, menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(
+                2, menuRowInfo(vsSubmenuOptionWeaponStatus, 2, 0), menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -214,7 +217,8 @@ static int armorStatusOptionMenu(int init)
             }
             i = 1 - vs_main_settings.armorStatChange;
             rowTypes[i] |= 4;
-            vs_mainmenu_setMenuRows(2, 0x249, menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(
+                2, menuRowInfo(vsSubmenuOptionArmorStatus, 2, 0), menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -269,7 +273,8 @@ static int cursorMemoryOptionMenu(int init)
             }
             i = 1 - vs_main_settings.cursorMemory;
             rowTypes[i] |= 4;
-            vs_mainmenu_setMenuRows(2, 0x24A, menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(
+                2, menuRowInfo(vsSubmenuOptionCursorMemory, 2, 0), menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -326,7 +331,8 @@ static int informationOptionMenu(int init)
             }
             i = 1 - vs_main_settings.information;
             rowTypes[i] |= 4;
-            vs_mainmenu_setMenuRows(2, 0x24B, menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(
+                2, menuRowInfo(vsSubmenuOptionInformation, 2, 0), menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -381,7 +387,8 @@ static int puzzleModeOptionMenu(int init)
             }
             i = vs_main_settings.puzzleModeOff;
             rowTypes[i] |= 4;
-            vs_mainmenu_setMenuRows(2, 0x24C, menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(
+                2, menuRowInfo(vsSubmenuOptionPuzzleMode, 2, 0), menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -438,7 +445,8 @@ static int soundOptionMenu(int init)
             }
             i = vs_main_settings.monoSound;
             rowTypes[i] |= 4;
-            vs_mainmenu_setMenuRows(2, 0x24D, menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(
+                2, menuRowInfo(vsSubmenuOptionSound, 2, 0), menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -496,7 +504,8 @@ static int vibrationOptionMenu(int init)
             }
             i = 1 - vs_main_settings.vibrationOn;
             rowTypes[i] |= 4;
-            vs_mainmenu_setMenuRows(2, 0x24E, menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(
+                2, menuRowInfo(vsSubmenuOptionVibration, 2, 0), menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -579,7 +588,8 @@ int vs_menu8_exec(u_char* state)
         if (*state != waitReady) {
             vs_main_settings.cursorMemory = 1;
         }
-        vs_mainmenu_setMenuRows(9, 0x145, menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(
+            9, menuRowInfo(vsSubmenuOptions, 1, 0), menuStrings, rowTypes);
         vs_main_settings.cursorMemory = i;
         *state = 5;
         break;
@@ -588,7 +598,7 @@ int vs_menu8_exec(u_char* state)
         i = selectedRow + 1;
         if (i != 0) {
             if (i > 0) {
-                vs_mainMenu_enterSubmenu(menuCursorRow(69), 1);
+                vs_mainMenu_enterSubmenu(menuCursorRow(vsSubmenuOptions), 1);
                 switch (selectedRow) {
                 case 0:
                     *state = simpleMap;

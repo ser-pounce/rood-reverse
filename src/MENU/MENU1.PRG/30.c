@@ -192,8 +192,8 @@ static int weaponArtsMenu(int typeCursorMem)
             forceCursorMemory = 0;
         }
 
-        vs_mainmenu_setMenuRows(
-            rowCount, (weaponType + 11) | 0x200, menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(rowCount,
+            menuRowInfo(vsSubmenuBreakArts(weaponType), 2, 0), menuStrings, rowTypes);
 
         vs_main_settings.cursorMemory = cursorMemory;
         state = waitForSelection;
@@ -308,7 +308,8 @@ static int weaponCategoriesMenu(int initialize)
             }
         }
 
-        vs_mainmenu_setMenuRows(10, (2 << 8) | 22, menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(
+            10, menuRowInfo(vsSubmenuWeaponTypes, 2, 0), menuStrings, rowTypes);
 
         state = waitForSelection;
         break;

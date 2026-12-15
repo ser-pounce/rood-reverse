@@ -588,8 +588,9 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
                 vs_main_settings.cursorMemory = 1;
             }
 
-            vs_mainmenu_setMenuRows(
-                rowCount, (25 << 12) | (2 << 8) | 36, menuText, rowTypes);
+            vs_mainmenu_setMenuRows(rowCount,
+                menuRowInfo(vsSubmenuItemList(itemCategoryMisc), 2, 25), menuText,
+                rowTypes);
 
             vs_main_settings.cursorMemory = i;
         }

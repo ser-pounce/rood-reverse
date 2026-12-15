@@ -1167,7 +1167,7 @@ static int renderLimbUi(int init)
 
     if (init != 0) {
         if (init > 0) {
-            menuCursorRow(65) = init - 1;
+            menuCursorRow(vsSubmenuStatusLimb) = init - 1;
             return 0;
         }
 
@@ -1234,7 +1234,7 @@ static int renderLimbUi(int init)
     case 2:
         renderStatusIcons(stats, 0);
 
-        step = menuCursorRow(65);
+        step = menuCursorRow(vsSubmenuStatusLimb);
 
         for (i = 0; i < limbCount; ++i) {
 
@@ -1906,7 +1906,7 @@ static int equipmentScreen(int element)
     rowCount = getEquipmentListRowCount();
 
     if (element != 0) {
-        menuCursorRow(66) = element + 1;
+        menuCursorRow(vsSubmenuStatusEquipment) = element + 1;
         equipmentScreenState = init;
         return 0;
     }
@@ -1961,7 +1961,8 @@ static int equipmentScreen(int element)
         temp_s1_2 = vs_main_settings.cursorMemory;
         vs_main_settings.cursorMemory = 1;
 
-        vs_mainmenu_setMenuRows(rowCount, 0x19142, (char**)rowStrings, rowTypes);
+        vs_mainmenu_setMenuRows(rowCount, menuRowInfo(vsSubmenuStatusEquipment, 1, 25),
+            (char**)rowStrings, rowTypes);
 
         vs_main_settings.cursorMemory = temp_s1_2;
 
@@ -1992,7 +1993,7 @@ static int equipmentScreen(int element)
             vs_mainMenu_clearMenuExcept(4);
 
             if (i < 0) {
-                temp_s5 = menuCursorRow(66) - 2;
+                temp_s5 = menuCursorRow(vsSubmenuStatusEquipment) - 2;
                 if (temp_s5 < 0) {
                     temp_s5 = 0;
                 }
@@ -2065,7 +2066,7 @@ static int equipmentScreen(int element)
             if (i < 0) {
                 return -2;
             }
-            menuCursorRow(66) = i - 1;
+            menuCursorRow(vsSubmenuStatusEquipment) = i - 1;
             equipmentScreenState = waitActorInit;
         }
 

@@ -159,20 +159,21 @@ static void configureMapMenu(int rowCount, int currentMap, char* menuText[])
     currentMap &= 0x7F;
 
     if ((rowCount < 9) || (currentMap < 8)) {
-        menuCursorRow(0) = currentMap;
-        menuCursorPage(0) = 0;
+        menuCursorRow(vsSubmenuMap) = currentMap;
+        menuCursorPage(vsSubmenuMap) = 0;
     } else if (currentMap >= (rowCount - 8)) {
-        menuCursorRow(0) = currentMap - (rowCount - 9);
-        menuCursorPage(0) = rowCount - 9;
+        menuCursorRow(vsSubmenuMap) = currentMap - (rowCount - 9);
+        menuCursorPage(vsSubmenuMap) = rowCount - 9;
     } else {
-        menuCursorRow(0) = 4;
-        menuCursorPage(0) = currentMap - 4;
+        menuCursorRow(vsSubmenuMap) = 4;
+        menuCursorPage(vsSubmenuMap) = currentMap - 4;
     }
 
     cursorMemory = vs_main_settings.cursorMemory;
     vs_main_settings.cursorMemory = 1;
 
-    vs_mainmenu_setMenuRows(rowCount, 256, menuText, rowTypes);
+    vs_mainmenu_setMenuRows(
+        rowCount, menuRowInfo(vsSubmenuMap, 1, 0), menuText, rowTypes);
 
     vs_main_settings.cursorMemory = cursorMemory;
 }
@@ -189,7 +190,7 @@ static int mapSelection(void)
     if (row < -1) {
         vs_mainMenu_clearMenuExcept(5);
     } else if (row >= 0) {
-        vs_mainMenu_enterSubmenu(menuCursorRow(0), 1);
+        vs_mainMenu_enterSubmenu(menuCursorRow(vsSubmenuMap), 1);
     }
 
     return row;

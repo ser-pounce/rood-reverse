@@ -45,7 +45,7 @@ static int itemPaging(int items, int page)
 static void renderItemCategory(int animationStep, int highlightSelected)
 {
     int i;
-    int selectedCategory = (menuCursorRow(29) - 1) & 7;
+    int selectedCategory = (menuCursorRow(vsSubmenuItemCategory) - 1) & 7;
 
     if (animationStep == 4) {
         vs_mainMenu_renderTabNavigation(0);

@@ -33,12 +33,14 @@ void vs_mainMenu_menuItemFlyoutRight(int row);
 void vs_mainMenu_clearMenuExcept(enum vs_mainMenu_menuItemIds id);
 
 /**
- * Invokes vs_mainMenu_menuItemFlyoutRight for all rows >= offset,
- * with the exception of row which is hoisted to the top of the menu.
+ * Opens a submenu from the selected row. Every row from the start of the given level
+ * onwards flies out to the right, except for the selected row, which slides into the
+ * header position of that level.
  *
- * @param offset 0, 1, or 2 to indicate row 0, 10, or 20 respectively.
+ * @param row Selected row, relative to the start of the level.
+ * @param level 0, 1, or 2 to indicate row 0, 10, or 20 respectively.
  */
-void vs_mainMenu_flyoutMenuRightAndHoistSelection(int row, int offset);
+void vs_mainMenu_enterSubmenu(int row, int level);
 
 /**
  * Indicates when the menu is at rest.

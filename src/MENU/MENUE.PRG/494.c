@@ -119,7 +119,7 @@ static int getSelectedRow(void)
         return row;
     }
     if (row >= 0) {
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(D_800F4EE8.cursorMemories[4], 1);
+        vs_mainMenu_enterSubmenu(D_800F4EE8.cursorMemories[4], 1);
     }
     return row;
 }

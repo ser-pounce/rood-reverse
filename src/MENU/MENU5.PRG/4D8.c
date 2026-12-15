@@ -189,7 +189,7 @@ static int mapSelection(void)
     if (row < -1) {
         vs_mainMenu_clearMenuExcept(5);
     } else if (row >= 0) {
-        vs_mainMenu_flyoutMenuRightAndHoistSelection(D_800F4EE8.cursorMemories[0], 1);
+        vs_mainMenu_enterSubmenu(D_800F4EE8.cursorMemories[0], 1);
     }
 
     return row;

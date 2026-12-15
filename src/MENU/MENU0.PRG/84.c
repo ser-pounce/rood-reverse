@@ -241,7 +241,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
             vs_main_settings.cursorMemory = 1;
         }
 
-        vs_mainmenu_setMenuRows(rowCount, (2 << 8) | 7, menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(rowCount, menuRowInfo(7, 2, 0), menuStrings, rowTypes);
 
         vs_main_settings.cursorMemory = i;
         state = handleInput;
@@ -556,7 +556,7 @@ int shamanMagicMenu(u_int initShortcutInvoked)
         if (shortcutInvoked != 0) {
             vs_main_settings.cursorMemory = 1;
         }
-        vs_mainmenu_setMenuRows(rowCount, (2 << 8) | 8, menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(rowCount, menuRowInfo(8, 2, 0), menuStrings, rowTypes);
         vs_main_settings.cursorMemory = i;
         state = handleInput;
         break;
@@ -653,7 +653,7 @@ int sorcererMagicMenu(u_int initShortcutInvoked)
         if (shortcutInvoked != 0) {
             vs_main_settings.cursorMemory = 1;
         }
-        vs_mainmenu_setMenuRows(rowCount, (2 << 8) | 9, menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(rowCount, menuRowInfo(9, 2, 0), menuStrings, rowTypes);
         vs_main_settings.cursorMemory = i;
         state = handleInput;
         break;
@@ -750,7 +750,7 @@ int enchanterMagicMenu(u_int initShortcutInvoked)
         if (shortcutInvoked != 0) {
             vs_main_settings.cursorMemory = 1;
         }
-        vs_mainmenu_setMenuRows(rowCount, (2 << 8) | 10, menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(rowCount, menuRowInfo(10, 2, 0), menuStrings, rowTypes);
         vs_main_settings.cursorMemory = i;
         state = handleInput;
         break;

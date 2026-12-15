@@ -81,14 +81,14 @@ static int teleportMenu(int init)
             }
         }
         if ((rowCount < 9) || (nearestSavePoint < 8)) {
-            D_800F4EE8.cursorMemories[22] = nearestSavePoint;
-            D_800F4EE8.cursorMemories[23] = 0;
+            menuCursorRow(11) = nearestSavePoint;
+            menuCursorPage(11) = 0;
         } else if (nearestSavePoint >= (rowCount - 7)) {
-            D_800F4EE8.cursorMemories[22] = nearestSavePoint - (rowCount - 8);
-            D_800F4EE8.cursorMemories[23] = rowCount - 8;
+            menuCursorRow(11) = nearestSavePoint - (rowCount - 8);
+            menuCursorPage(11) = rowCount - 8;
         } else {
-            D_800F4EE8.cursorMemories[22] = 3;
-            D_800F4EE8.cursorMemories[23] = nearestSavePoint - 3;
+            menuCursorRow(11) = 3;
+            menuCursorPage(11) = nearestSavePoint - 3;
         }
         savePointState = vs_main_settings.cursorMemory;
         vs_main_settings.cursorMemory = 1;

@@ -194,8 +194,7 @@ static void restoreItemMenu(int itemCategory)
             menuItem->x = menuItem->targetPosition0;
         }
 
-        menuItem->selected =
-            (i ^ (D_800F4EE8.cursorMemories[(itemCategory + 30) * 2] + 20)) == 0;
+        menuItem->selected = (i ^ (menuCursorRow(itemCategory + 30) + 20)) == 0;
     }
 }
 
@@ -268,7 +267,7 @@ loop_1:
 
         if (ignoreCursorMemory) {
             if (vs_main_settings.cursorMemory == 0) {
-                memset(&D_800F4EE8.unk3A, 0, sizeof D_800F4EE8.unk3A);
+                memset(&D_800F4EE8.cursorMemories[29 * 2], 0, 9 * 2);
             }
         }
 
@@ -276,7 +275,7 @@ loop_1:
         return 0;
     }
 
-    itemCategory = (D_800F4EE8.unk3A.currentItemCategory - 1) & 7;
+    itemCategory = (menuCursorRow(29) - 1) & 7;
     indices = vs_mainMenu_inventoryIndices[itemCategory];
 
     switch (state) {
@@ -510,11 +509,11 @@ loop_1:
                 itemCategory = (itemCategory + 1) & 7;
             }
 
-            if (itemCategory != ((D_800F4EE8.unk3A.currentItemCategory - 1) & 7)) {
+            if (itemCategory != ((menuCursorRow(29) - 1) & 7)) {
 
                 vs_battle_playMenuChangeSfx();
 
-                D_800F4EE8.unk3A.currentItemCategory = (itemCategory + 1) & 7;
+                menuCursorRow(29) = (itemCategory + 1) & 7;
 
                 if (state == 2) {
                     if (noItems == 0) {
@@ -924,8 +923,8 @@ loop_1:
             itemCategory = 0;
         }
 
-        D_800F4EE8.unk3A.currentItemCategory = (itemCategory + 1) & 7;
-        (&D_800F4EE8.unk3A)->unk2[itemCategory] =
+        menuCursorRow(29) = (itemCategory + 1) & 7;
+        ((u_short*)D_800F4EE8.cursorMemories)[30 + itemCategory] =
             vs_mainMenu_findItem(itemCategory, i - 1) - 1;
 
         state = init;

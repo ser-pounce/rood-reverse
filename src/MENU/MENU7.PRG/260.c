@@ -44,9 +44,9 @@ static char const* memcardFilenameTemplate = "bu00:BASLUS-01040VAG0";
 
 #define FILE_MENU_RESTORE_CURSOR() \
     if (vs_main_settings.cursorMemory != 0) { \
-        selectedFile = D_800F4EE8.unk85[3] + 1; \
+        selectedFile = menuCursorRow(68) + 1; \
     }
-#define FILE_MENU_STORE_CURSOR() D_800F4EE8.unk85[3] = selectedFile - 1
+#define FILE_MENU_STORE_CURSOR() menuCursorRow(68) = selectedFile - 1
 #define SAVE_MENU_CLEAR_INFO() vs_mainmenu_setInformationMessage((char*)&clear)
 #include "src/MENU/showSaveMenu.h"
 

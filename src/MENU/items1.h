@@ -59,8 +59,8 @@ static int getItemIndex(int itemCategory, int itemId)
 {
     // Actually accesses struct at unk3A, might originally have been raw
     // pointer manipulation.
-    D_800F4EE8.cursorMemories[(itemCategory + 30) * 2] = 0;
-    D_800F4EE8.cursorMemories[(itemCategory + 30) * 2 + 1] = itemId;
+    menuCursorRow(itemCategory + 30) = 0;
+    menuCursorPage(itemCategory + 30) = itemId;
     return vs_mainMenu_inventoryIndices[itemCategory][itemId];
 }
 

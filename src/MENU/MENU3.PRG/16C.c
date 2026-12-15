@@ -1493,7 +1493,7 @@ int vs_menu3_exec(u_char* state)
 
     if ((secondaryTitleAnimationStep != 0) && (selectedItemCategoryIconOnTop == 0)) {
 
-        int category = (D_800F4EE8.unk3A.currentItemCategory - 1) & 7;
+        int category = (menuCursorRow(29) - 1) & 7;
 
         vs_MenuItem* menuitem = vs_battle_setMenuItem(
             31, row + 180, 34, 140, 8, (char*)&menuTextTable[menuTextTable[category]]);

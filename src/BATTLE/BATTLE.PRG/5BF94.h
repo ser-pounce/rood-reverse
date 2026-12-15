@@ -33,6 +33,13 @@ enum vsMenuLock {
                         | vsMenuLockNoHP | vsMenuLockParalyzed
 };
 
+/**
+ * Each submenu id owns two bytes of D_800F4EE8.cursorMemories, the selected row and the
+ * scroll page.
+ */
+#define menuCursorRow(id) D_800F4EE8.cursorMemories[(id) * 2]
+#define menuCursorPage(id) D_800F4EE8.cursorMemories[(id) * 2 + 1]
+
 // Avoids breaking .bss order
 #ifndef VS_5BF94_INCLUDE
 extern char vs_battle_shortcutInvoked;

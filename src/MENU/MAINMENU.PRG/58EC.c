@@ -72,8 +72,8 @@ void vs_mainMenu_addMenuActions(
     if (subMenuId == actionMenuDiscard) {
         i = 1;
     } else if ((vs_main_settings.cursorMemory != 0) && (subMenuId != 3)) {
-        i = D_800F4EE8.cursorMemories[subMenuId * 2];
-        scrollOffset = D_800F4EE8.cursorMemories[subMenuId * 2 + 1];
+        i = menuCursorRow(subMenuId);
+        scrollOffset = menuCursorPage(subMenuId);
     }
 
     scrollableRows = rowCount - 7;
@@ -230,9 +230,8 @@ void vs_mainMenu_renderItemActionMenu(void)
                 vs_main_freeHeapR(sortItemsTextBuf);
 
                 sortItemsTextBuf = NULL;
-                D_800F4EE8.cursorMemories[actionsSubMenuId * 2] = selectedItemAction;
-                D_800F4EE8.cursorMemories[actionsSubMenuId * 2 + 1] =
-                    itemActionListOffset;
+                menuCursorRow(actionsSubMenuId) = selectedItemAction;
+                menuCursorPage(actionsSubMenuId) = itemActionListOffset;
                 selectedItemAction = -3;
                 break;
             }
@@ -242,9 +241,8 @@ void vs_mainMenu_renderItemActionMenu(void)
                     menuItem->selected = 1;
                     vs_main_freeHeapR(sortItemsTextBuf);
                     sortItemsTextBuf = NULL;
-                    D_800F4EE8.cursorMemories[actionsSubMenuId * 2] = selectedItemAction;
-                    D_800F4EE8.cursorMemories[actionsSubMenuId * 2 + 1] =
-                        itemActionListOffset;
+                    menuCursorRow(actionsSubMenuId) = selectedItemAction;
+                    menuCursorPage(actionsSubMenuId) = itemActionListOffset;
                     selectedItemAction = selectedAction;
                     break;
                 }
@@ -256,9 +254,8 @@ void vs_mainMenu_renderItemActionMenu(void)
             if (vs_main_buttonsPressed.all & PADRdown) {
                 vs_main_freeHeapR(sortItemsTextBuf);
                 sortItemsTextBuf = NULL;
-                D_800F4EE8.cursorMemories[actionsSubMenuId * 2] = selectedItemAction;
-                D_800F4EE8.cursorMemories[actionsSubMenuId * 2 + 1] =
-                    itemActionListOffset;
+                menuCursorRow(actionsSubMenuId) = selectedItemAction;
+                menuCursorPage(actionsSubMenuId) = itemActionListOffset;
                 selectedItemAction = -2;
                 break;
             }
@@ -808,8 +805,8 @@ void vs_mainmenu_setMenuRows(int rowCount, int rowInfo, char* strings[], int row
     rowInfo = (rowInfo >> 8) & 0xF;
 
     if (vs_main_settings.cursorMemory != 0) {
-        i = D_800F4EE8.cursorMemories[subMenuId * 2];
-        page = D_800F4EE8.cursorMemories[subMenuId * 2 + 1];
+        i = menuCursorRow(subMenuId);
+        page = menuCursorPage(subMenuId);
     }
 
     temp_v1_2 = 10;
@@ -893,8 +890,8 @@ int vs_mainMenu_storeCursor(void)
     vs_main_freeHeapR(itemsText);
 
     itemsText = NULL;
-    D_800F4EE8.cursorMemories[currentSubMenuId * 2] = selectedRow;
-    D_800F4EE8.cursorMemories[currentSubMenuId * 2 + 1] = subMenuPage;
+    menuCursorRow(currentSubMenuId) = selectedRow;
+    menuCursorPage(currentSubMenuId) = subMenuPage;
 
     return (selectedRow + subMenuPage) | ((selectedRow + (subMenuLevel * 10)) << 8);
 }
@@ -1008,8 +1005,8 @@ void vs_mainMenu_renderItemsList(void)
                 vs_main_freeHeapR(itemsText);
 
                 itemsText = NULL;
-                D_800F4EE8.cursorMemories[currentSubMenuId * 2] = selectedRow;
-                D_800F4EE8.cursorMemories[currentSubMenuId * 2 + 1] = subMenuPage;
+                menuCursorRow(currentSubMenuId) = selectedRow;
+                menuCursorPage(currentSubMenuId) = subMenuPage;
                 selectedRow = -3;
 
                 return;
@@ -1024,8 +1021,8 @@ void vs_mainMenu_renderItemsList(void)
                     vs_main_freeHeapR(itemsText);
 
                     itemsText = NULL;
-                    D_800F4EE8.cursorMemories[currentSubMenuId * 2] = selectedRow;
-                    D_800F4EE8.cursorMemories[currentSubMenuId * 2 + 1] = subMenuPage;
+                    menuCursorRow(currentSubMenuId) = selectedRow;
+                    menuCursorPage(currentSubMenuId) = subMenuPage;
                     selectedRow = absRow;
 
                     return;
@@ -1042,8 +1039,8 @@ void vs_mainMenu_renderItemsList(void)
                 vs_main_freeHeapR(itemsText);
 
                 itemsText = NULL;
-                D_800F4EE8.cursorMemories[currentSubMenuId * 2] = selectedRow;
-                D_800F4EE8.cursorMemories[currentSubMenuId * 2 + 1] = subMenuPage;
+                menuCursorRow(currentSubMenuId) = selectedRow;
+                menuCursorPage(currentSubMenuId) = subMenuPage;
                 selectedRow = -2;
 
                 return;
@@ -1128,8 +1125,7 @@ void vs_mainMenu_renderItemsList(void)
 
                     for (i = 0; i < var_s1; ++i) {
                         gradientStates[i + page] =
-                            vs_battle_getMenuItem(i + (subMenuLevel * 10))
-                                ->gradientState;
+                            vs_battle_getMenuItem(i + (subMenuLevel * 10))->gradientState;
                     }
 
                     for (i = 0;;) {

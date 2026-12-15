@@ -274,7 +274,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
                     if ((selectedRow == levelledSpells[rowCount])
                         && (vs_main_actions[selectedRow + 1].unlocked)) {
 
-                        vs_mainMenu_enterSubmenu(D_800F4EE8.cursorMemories[14], 2);
+                        vs_mainMenu_enterSubmenu(menuCursorRow(7), 2);
 
                         vs_mainMenu_displayActionCost = 1;
                         state = levelledSpellInit;
@@ -328,10 +328,10 @@ int warlockMagicMenu(u_int initShortcutInvoked)
             }
         }
 
-        D_800F4EE8.cursorMemories[13] = i;
+        menuCursorPage(6) = i;
 
-        if (D_800F4EE8.cursorMemories[12] >= i) {
-            D_800F4EE8.cursorMemories[12] = i - 1;
+        if (menuCursorRow(6) >= i) {
+            menuCursorRow(6) = i - 1;
         }
 
         levelCursorAnimStep = 0;
@@ -344,8 +344,8 @@ int warlockMagicMenu(u_int initShortcutInvoked)
         int var_s7_2;
         u_long* prim;
 
-        i = D_800F4EE8.cursorMemories[12];
-        rowCount = D_800F4EE8.cursorMemories[13];
+        i = menuCursorRow(6);
+        rowCount = menuCursorPage(6);
 
         if (vs_main_buttonsPressed.all & PADRup) {
 
@@ -402,9 +402,9 @@ int warlockMagicMenu(u_int initShortcutInvoked)
             }
         }
 
-        if (i != D_800F4EE8.cursorMemories[0xC]) {
+        if (i != menuCursorRow(6)) {
             vs_battle_playMenuChangeSfx();
-            D_800F4EE8.cursorMemories[0xC] = i;
+            menuCursorRow(6) = i;
         }
 
         setMPCost(selectedRow + i);

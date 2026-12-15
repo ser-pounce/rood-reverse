@@ -72,7 +72,7 @@ static int topLevelMenuTransition(int category)
     vs_MenuItem* menuItem;
 
     if (category != 0) {
-        D_800F4EE8.unk3A.currentItemCategory = category;
+        menuCursorRow(29) = category;
         showInventory = 0;
         showLoot = 0;
         state = init;
@@ -175,7 +175,7 @@ static int topLevelMenuTransition(int category)
 
     if ((secondaryTitleAnimationStep != 0) && (selectedItemCategoryIconOnTop == 0)) {
 
-        int itemCategory = (D_800F4EE8.unk3A.currentItemCategory - 1) & 7;
+        int itemCategory = (menuCursorRow(29) - 1) & 7;
 
         vs_MenuItem* menuItem = vs_battle_setMenuItem(31, stepValue + 180, 34, 140, 8,
             (char*)&menuTextTable[menuTextTable[itemCategory

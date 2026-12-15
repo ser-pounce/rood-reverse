@@ -81,8 +81,8 @@ static int initAbilityMenu(int abilityCount, int abilityType, u_short** menuText
     selectedAbilityType = abilityType;
 
     if (vs_main_settings.cursorMemory != 0) {
-        i = D_800F4EE8.cursorMemories[abilityType * 2];
-        j = D_800F4EE8.cursorMemories[abilityType * 2 + 1];
+        i = menuCursorRow(abilityType);
+        j = menuCursorPage(abilityType);
     }
 
     abilitiesOverflowCount = abilityCount - 8;
@@ -374,8 +374,8 @@ static int abilityMenu(void)
             vs_main_freeHeapR(abilityText);
 
             abilityText = NULL;
-            D_800F4EE8.cursorMemories[selectedAbilityType * 2] = highlightedAbility;
-            D_800F4EE8.cursorMemories[selectedAbilityType * 2 + 1] = firstAbility;
+            menuCursorRow(selectedAbilityType) = highlightedAbility;
+            menuCursorPage(selectedAbilityType) = firstAbility;
 
             return 1;
         }

@@ -703,7 +703,7 @@ static void func_80103E24(int arg0, int arg1)
     u_long* var_v1;
     vs_MenuItem* temp_v0;
 
-    int temp_s4 = (D_800F4EE8.unk85[0x1B] - 1) & 7;
+    int temp_s4 = (menuCursorRow(80) - 1) & 7;
 
     if (arg0 == 4) {
         vs_mainMenu_renderTabNavigation(0);
@@ -788,8 +788,8 @@ static void func_80104078(int arg0, char** arg1, u_int arg2, int arg3)
 
 static int func_80104114(int arg0, int arg1)
 {
-    D_800F4EE8.cursorMemories[(arg0 + 0x51) * 2] = 0;
-    D_800F4EE8.cursorMemories[(arg0 + 0x51) * 2 + 1] = arg1;
+    menuCursorRow(arg0 + 0x51) = 0;
+    menuCursorPage(arg0 + 0x51) = arg1;
     return getContainerIndicesOffset(arg0, vs_menuD_containerData)[arg1];
 }
 
@@ -2323,7 +2323,7 @@ static void func_801071D8(int arg0)
             temp_v0->x = temp_v0->targetPosition0;
         }
 
-        temp_v0_2 = i ^ (D_800F4EE8.cursorMemories[(arg0 + 81) * 2] + 20);
+        temp_v0_2 = i ^ (menuCursorRow(arg0 + 81) + 20);
         temp_v0->selected = temp_v0_2 == 0;
     }
 }
@@ -2425,7 +2425,7 @@ loop_1:
         func_80103D50(1);
         D_80109A7E = 0;
         if (vs_main_settings.cursorMemory == 0) {
-            memset(D_800F4EE8.unkA0, 0, sizeof D_800F4EE8.unkA0);
+            memset(&D_800F4EE8.cursorMemories[80 * 2], 0, 9 * 2);
         }
         vs_battle_rMemzero(
             &vs_menu_inventoryStorage->unk87B0, sizeof vs_menu_inventoryStorage->unk87B0);
@@ -2442,7 +2442,7 @@ loop_1:
         D_80109A68 = 1;
         return 0;
     }
-    var_s4 = (D_800F4EE8.unkA0[0] - 1) & 7;
+    var_s4 = (menuCursorRow(80) - 1) & 7;
     temp_s1 = getContainerIndicesOffset(var_s4, vs_menuD_containerData);
 
     switch (D_80109A68) { /* switch 1 */
@@ -2496,7 +2496,7 @@ loop_1:
                     func_801072B0(1);
                     D_80109A68 = 0xF;
                 } else {
-                    D_800F4EE8.unkA0[0] = 0;
+                    menuCursorRow(80) = 0;
                     vs_mainMenu_clearMenuExcept(0);
                     D_80109A68 = 0xD;
                 }
@@ -2554,7 +2554,7 @@ loop_1:
                     return -1;
                 }
                 if (var_s4 != 7) {
-                    D_800F4EE8.unkA0[0] = 0;
+                    menuCursorRow(80) = 0;
                     vs_mainMenu_clearMenuExcept(0);
                     D_80109A68 = 0xD;
                 } else {
@@ -2590,9 +2590,9 @@ loop_1:
             if (var_v0_3 != 0) {
                 var_s4 = (var_s4 + 1) & 7;
             }
-            if (var_s4 != ((D_800F4EE8.unkA0[0] - 1) & 7)) {
+            if (var_s4 != ((menuCursorRow(80) - 1) & 7)) {
                 vs_battle_playMenuChangeSfx();
-                D_800F4EE8.unkA0[0] = (var_s4 + 1) & 7;
+                menuCursorRow(80) = (var_s4 + 1) & 7;
                 if (D_80109A68 == 2) {
                     if (D_80109A69 == 0) {
                         vs_mainMenu_storeCursor();
@@ -2934,10 +2934,10 @@ loop_1:
                     temp_s3 = 1;
                 }
             }
-            D_800F4EE8.unkA0[0] = (var_s4 + 1) & 7;
-            temp_v0_18 = (var_s4 + 0x51) * 2;
-            D_800F4EE8.cursorMemories[temp_v0_18] = temp_s3;
-            D_800F4EE8.cursorMemories[temp_v0_18 + 1] = temp_s2;
+            menuCursorRow(80) = (var_s4 + 1) & 7;
+            temp_v0_18 = var_s4 + 0x51;
+            menuCursorRow(temp_v0_18) = temp_s3;
+            menuCursorPage(temp_v0_18) = temp_s2;
             D_80109A68 = 1;
         }
         break;
@@ -3052,7 +3052,7 @@ static int func_801089BC(int arg0)
         if (D_80109A2E != 0) {
             D_80109A2E = 0;
             if (vs_main_settings.cursorMemory == 0) {
-                D_800F4EE8.unk9E = 0;
+                ((u_short*)D_800F4EE8.cursorMemories)[79] = 0;
             }
         }
         D_80109A2C = 0;
@@ -3074,7 +3074,7 @@ static int func_801089BC(int arg0)
         D_80109A70 += vs_mainmenu_ready();
         break;
     case 3:
-        var_s1 = D_800F4EE8.unk9E;
+        var_s1 = ((u_short*)D_800F4EE8.cursorMemories)[79];
 
         for (i = 0; i < 2; ++i) {
             vs_battle_getMenuItem(i + 0xA)->selected = i == var_s1;
@@ -3107,9 +3107,9 @@ static int func_801089BC(int arg0)
         if (var_s1 >= 3) {
             var_s1 -= 3;
         }
-        if (var_s1 != ((u_short*)&D_800F4EE8)[0x4F]) {
+        if (var_s1 != ((u_short*)D_800F4EE8.cursorMemories)[79]) {
             vs_battle_playMenuChangeSfx();
-            ((u_short*)&D_800F4EE8)[0x4F] = var_s1;
+            ((u_short*)D_800F4EE8.cursorMemories)[79] = var_s1;
         }
         if (var_s1 != 2) {
             a0 = (char*)&menuTextTable[menuTextTable[var_s1 * 2 + 13]];
@@ -3245,7 +3245,7 @@ int vs_menuD_exec(u_char* arg0)
     if (D_80109A7E != 0) {
         if (D_80109A81 == 0) {
             if (*arg0 != 6) {
-                int itemCategory = ((D_800F4EE8.unkA0[0] - 1) & 7);
+                int itemCategory = ((menuCursorRow(80) - 1) & 7);
                 menuItem = vs_battle_setMenuItem(0x1F, i + 0xB4, 0x22, 0x8C, 8,
                     (char*)&menuTextTable[menuTextTable[itemCategory + 0x12
                                                         + (itemCategory == 7

@@ -2,7 +2,6 @@
 #include "src/SLUS_010.40/graphics.h"
 #include "src/BATTLE/BATTLE.PRG/30DB0.h"
 #include "src/BATTLE/BATTLE.PRG/5BF94.h"
-#include "src/BATTLE/BATTLE.PRG/battleUnk.h"
 #include "src/BATTLE/BATTLE.PRG/camera.h"
 #include "src/MENU/MAINMENU.PRG/224.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
@@ -107,7 +106,7 @@ static void renderAshley(int mode)
             camera->farClip = 0x1000;
             camera->position.vz = camera->lookAt.vz + offsetZ;
 
-            func_8007ACB0();
+            vs_battle_updateViewMatrix();
             func_800F9EB8(&vs_scratch.viewMatrix);
         }
         break;
@@ -127,7 +126,7 @@ static void renderAshley(int mode)
             setVector(&camera->angles, 0, 0, 0);
             camera->farClip = 0x1000;
 
-            func_8007ACB0();
+            vs_battle_updateViewMatrix();
             vs_mainMenu_setBackgroundRenderPriority(2046, 128);
             func_800F9A24(0);
         }

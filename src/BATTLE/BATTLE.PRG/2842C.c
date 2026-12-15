@@ -214,7 +214,7 @@ void func_8009506C(int, int, D_800F1BAC_t*);
 void func_80095258(int, int, D_800F1BAC_t*);
 void func_800957D0(int, int, int);
 void func_800958A4(int, int, D_800F1BAC_t*);
-void func_80095A4C(int, int, D_800F1BAC_t*);
+static void renderChainCountLabel(int, int, D_800F1BAC_t*);
 void func_80095C18(int, int);
 int func_80096254(int, int);
 void* func_800962E4();
@@ -1880,7 +1880,7 @@ void func_800941FC(void)
             }
             break;
         case 5:
-            func_80095A4C(44, 64, label);
+            renderChainCountLabel(44, 64, label);
             label->unkB += vs_gametime_vblanksPerFrame / 2;
 
             if (label->unkB >= 91) {
@@ -2305,20 +2305,21 @@ void func_800958A4(int x, int y, D_800F1BAC_t* p)
     }
 }
 
-void func_80095A4C(int x, int y, D_800F1BAC_t* p)
+static void renderChainCountLabel(int x, int y, D_800F1BAC_t* label)
 {
     char text[16];
     short offsets[] = { 64, 16, 4, 1 };
 
-    if ((p->unkB < 4) && (p->unkC == 1)) {
-        x -= offsets[p->unkB];
-    } else if (p->unkB >= 87) {
-        x -= offsets[90 - p->unkB];
+    if ((label->unkB < 4) && (label->unkC == 1)) {
+        x -= offsets[label->unkB];
+    } else if (label->unkB >= 87) {
+        x -= offsets[90 - label->unkB];
     }
-    if (p->unkC == 1) {
+
+    if (label->unkC == 1) {
         sprintf(text, "$1 CHAIN");
     } else {
-        sprintf(text, "$%d CHAINS", p->unkC);
+        sprintf(text, "$%d CHAINS", label->unkC);
     }
 
     vs_battle_renderTextRawColor(

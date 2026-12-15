@@ -5,8 +5,7 @@
 #include "src/SLUS_010.40/sound.h"
 #include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
-#include "src/MENU/MAINMENU.PRG/58EC.h"
-#include "src/MENU/MAINMENU.PRG/C48.h"
+#include "src/MENU/menuCommon.h"
 #include "build/assets/MENU/MENU8.PRG/menu.h"
 
 static u_short menuStringTable[] = {
@@ -58,9 +57,7 @@ static int simpleMapOptionMenu(int init)
         selectedRow = vs_mainmenu_getSelectedRow() + 1;
         if (selectedRow != 0) {
             if (selectedRow == -2) {
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             } else {
                 vs_mainMenu_clearMenuExcept(7);
             }
@@ -115,9 +112,7 @@ static int abilityTimingOptionMenu(int init)
         selectedRow = vs_mainmenu_getSelectedRow() + 1;
         if (selectedRow != 0) {
             if (selectedRow == -2) {
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             } else {
                 vs_mainMenu_clearMenuExcept(7);
             }
@@ -172,9 +167,7 @@ static int weaponStatusOptionMenu(int init)
         selectedRow = vs_mainmenu_getSelectedRow() + 1;
         if (selectedRow != 0) {
             if (selectedRow == -2) {
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             } else {
                 vs_mainMenu_clearMenuExcept(7);
             }
@@ -229,9 +222,7 @@ static int armorStatusOptionMenu(int init)
         selectedRow = vs_mainmenu_getSelectedRow() + 1;
         if (selectedRow != 0) {
             if (selectedRow == -2) {
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             } else {
                 vs_mainMenu_clearMenuExcept(7);
             }
@@ -286,9 +277,7 @@ static int cursorMemoryOptionMenu(int init)
         selectedRow = vs_mainmenu_getSelectedRow() + 1;
         if (selectedRow != 0) {
             if (selectedRow == -2) {
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             } else {
                 vs_mainMenu_clearMenuExcept(7);
             }
@@ -345,9 +334,7 @@ static int informationOptionMenu(int init)
         selectedRow = vs_mainmenu_getSelectedRow() + 1;
         if (selectedRow != 0) {
             if (selectedRow == -2) {
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             } else {
                 vs_mainMenu_clearMenuExcept(7);
             }
@@ -402,9 +389,7 @@ static int puzzleModeOptionMenu(int init)
         selectedRow = vs_mainmenu_getSelectedRow() + 1;
         if (selectedRow != 0) {
             if (selectedRow == -2) {
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             } else {
                 vs_mainMenu_clearMenuExcept(7);
             }
@@ -461,9 +446,7 @@ static int soundOptionMenu(int init)
         selectedRow = vs_mainmenu_getSelectedRow() + 1;
         if (selectedRow != 0) {
             if (selectedRow == -2) {
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             } else {
                 vs_mainMenu_clearMenuExcept(7);
             }
@@ -521,9 +504,7 @@ static int vibrationOptionMenu(int init)
         selectedRow = vs_mainmenu_getSelectedRow() + 1;
         if (selectedRow != 0) {
             if (selectedRow == -2) {
-                vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                vs_mainMenu_dismissInformationBox();
-                vs_mainMenu_setMenuCommand(menuActionNone);
+                vs_mainMenu_dismissMenu();
             } else {
                 if (selectedRow == currentState) {
                     vs_main_vibrationOnEffect(0);

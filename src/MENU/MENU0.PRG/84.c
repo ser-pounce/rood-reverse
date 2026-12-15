@@ -221,7 +221,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
                 rowTypes[rowCount] = 0;
 
                 if (vs_battle_getActionFlags(0, actionId) != 0) {
-                    rowTypes[rowCount] |= 1;
+                    rowTypes[rowCount] |= rowTypeDisabled;
                 }
 
                 availableWarlockSpells[rowCount] = actionId;
@@ -231,7 +231,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
         if (vs_battle_menuLockFlags & vsMenuLockMagic) {
             for (i = 0; i < 18; ++i) {
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
             }
         }
 
@@ -540,7 +540,7 @@ int shamanMagicMenu(u_int initShortcutInvoked)
                 (char*)&magicStrings[magicStrings[i + VS_magic_INDEX_shamanSpellDescs]];
             rowTypes[rowCount] = 0;
             if (vs_battle_getActionFlags(0, actionId) != 0) {
-                rowTypes[rowCount] |= 1;
+                rowTypes[rowCount] |= rowTypeDisabled;
             }
             availableShamanSpells[rowCount] = actionId;
             ++rowCount;
@@ -548,7 +548,7 @@ int shamanMagicMenu(u_int initShortcutInvoked)
 
         if (vs_battle_menuLockFlags & vsMenuLockMagic) {
             for (i = 0; i < 6; ++i) {
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
             }
         }
 
@@ -637,7 +637,7 @@ int sorcererMagicMenu(u_int initShortcutInvoked)
                 (char*)&magicStrings[magicStrings[i + VS_magic_INDEX_sorcererSpellDescs]];
             rowTypes[rowCount] = 0;
             if (vs_battle_getActionFlags(0, actionId) != 0) {
-                rowTypes[rowCount] |= 1;
+                rowTypes[rowCount] |= rowTypeDisabled;
             }
             availableSorcererSpells[rowCount] = actionId;
             ++rowCount;
@@ -645,7 +645,7 @@ int sorcererMagicMenu(u_int initShortcutInvoked)
 
         if (vs_battle_menuLockFlags & vsMenuLockMagic) {
             for (i = 0; i < 18; ++i) {
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
             }
         }
 
@@ -734,7 +734,7 @@ int enchanterMagicMenu(u_int initShortcutInvoked)
                                                   + VS_magic_INDEX_enchanterSpellDescs]];
             rowTypes[rowCount] = 0;
             if (vs_battle_getActionFlags(0, actionId) != 0) {
-                rowTypes[rowCount] |= 1;
+                rowTypes[rowCount] |= rowTypeDisabled;
             }
             availableEnchanterSpells[rowCount] = actionId;
             ++rowCount;
@@ -742,7 +742,7 @@ int enchanterMagicMenu(u_int initShortcutInvoked)
 
         if (vs_battle_menuLockFlags & vsMenuLockMagic) {
             for (i = 0; i < 8; ++i) {
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
             }
         }
 

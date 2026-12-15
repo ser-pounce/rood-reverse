@@ -6483,7 +6483,7 @@ void func_800D1B80(D_800F54D8_t* camera)
     // BUG: arg1 is not passed, so it holds whatever $a1 was left with by the previous
     // call and whether the far clip reaches setFogDepth is unpredictable
     ((void (*)(int))setFarClip)(camera->farClip);
-    func_8007ACB0();
+    vs_battle_updateViewMatrix();
 }
 
 void enableShakeChannels(int arg0) { D_800F5518 |= arg0; }

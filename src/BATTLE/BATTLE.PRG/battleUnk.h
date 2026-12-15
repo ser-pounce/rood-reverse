@@ -3,7 +3,6 @@
 #include <sys/types.h>
 #include <libgte.h>
 
-void func_8007ACB0(void);
 /** Frame rates, as the number of vblanks (display refreshes) each frame lasts. */
 typedef enum {
     frameRateFull = 2, // 30 frames per second, the normal rate

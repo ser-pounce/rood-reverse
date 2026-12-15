@@ -374,7 +374,7 @@ char vs_battle_unlockedBreakArt;
 char* vs_battle_stringBuf;
 char vs_battle_lowerScreenUiState;
 D_800F18EC_t D_800F4E98;
-int D_800F4EA0;
+enum vsMenuLock vs_battle_menuLockFlags;
 TextBoxSelector textBoxSelector;
 UNUSED u_char D_800F4EB8[0x1c];
 int D_800F4ED4;
@@ -2766,10 +2766,10 @@ int func_800C930C(int mode)
                 selected * 16 + 18, 126, mode == 10 ? 24 : 0,
                 (char*)&vs_battle_menuStrings[vs_battle_menuStrings[mode]]);
             ++selected;
-            mask = D_800F4EA0;
-            items[0].unselectable = (mask & 0xB7) != 0;
-            items[1].unselectable = (mask & 0x15F) != 0;
-            items[3].unselectable = (mask & 7) != 0;
+            mask = vs_battle_menuLockFlags;
+            items[0].unselectable = (mask & vsMenuLockMagic) != 0;
+            items[1].unselectable = (mask & vsMenuLockBreakArts) != 0;
+            items[3].unselectable = (mask & vsMenuLockItems) != 0;
             items[5].unselectable = vs_battle_getCurrentSceneId() == 0;
         }
 
@@ -2826,18 +2826,18 @@ int func_800C930C(int mode)
         mask = 0;
 
         if (selected == 0) {
-            mask = 0xB7;
+            mask = vsMenuLockMagic;
         }
 
         if (selected == 1) {
-            mask = 0x15F;
+            mask = vsMenuLockBreakArts;
         }
 
         if (selected == 3) {
-            mask = 7;
+            mask = vsMenuLockItems;
         }
 
-        conditions = D_800F4EA0 & mask;
+        conditions = vs_battle_menuLockFlags & mask;
 
         for (mode = 0; mode < 9; ++mode) {
             if (conditions & (1 << mode)) {
@@ -3098,12 +3098,12 @@ int func_800C9EB8(int arg0)
         if (vs_battle_isSpellClassUnlocked((0x3021 >> (arg0 * 4)) & 0xF) == 0) {
             return 0;
         }
-        if (temp_s0 & 0xB7) {
+        if (temp_s0 & vsMenuLockMagic) {
             var_s2 = 0x140;
         }
         break;
     case 4:
-        if (temp_s0 & 0x7) {
+        if (temp_s0 & vsMenuLockItems) {
             var_s2 = 0x140;
         }
         break;
@@ -3117,7 +3117,7 @@ int func_800C9EB8(int arg0)
         if (breakArtsUnlocked() == 0) {
             return 0;
         }
-        if (temp_s0 & 0x15F) {
+        if (temp_s0 & vsMenuLockBreakArts) {
             var_s2 = 0x140;
         }
         break;
@@ -3443,36 +3443,36 @@ int func_800CABE0(int arg0)
     int ret;
     vs_ActorStats* stats = vs_battle_characterState->stats;
     int temp_v0 = vs_battle_getActorFlags(0);
-    int var_a0 = ((temp_v0 & 0x80000) != 0) * 2;
+    int var_a0 = ((temp_v0 & 0x80000) != 0) * vsMenuLockCube;
 
     if ((temp_v0 & 0x40100000) == 0x100000) {
-        var_a0 |= 4;
+        var_a0 |= vsMenuLockHanging;
     }
 
     if (!(vs_battle_characterState->unk44->weaponDrawn)) {
-        var_a0 |= 8;
+        var_a0 |= vsMenuLockWeaponSheathed;
     }
 
     ret = var_a0;
 
     if (stats->currentMP == 0) {
-        ret |= 0x20;
+        ret |= vsMenuLockNoMP;
     }
 
     if (stats->currentHP == 0) {
-        ret |= 0x40;
+        ret |= vsMenuLockNoHP;
     }
 
     if (stats->statuses & (vsBattleStatusSilent | vsBattleStatusHeadDown)) {
-        ret |= 0x80;
+        ret |= vsMenuLockSilenced;
     }
 
     if (stats->statuses & vsBattleStatusParalysis) {
-        ret |= 0x100;
+        ret |= vsMenuLockParalyzed;
     }
 
     if (arg0 == 2) {
-        ret |= 0x200;
+        ret |= vsMenuLockScripted;
     }
 
     return ret;
@@ -3488,7 +3488,7 @@ int openMenu(int menuId, int mode)
     if (vs_battle_menuState.currentMenu == 0x3F) {
         vs_battle_shortcutInvoked = 0;
         D_800F4FDB = 0;
-        D_800F4EA0 = func_800CABE0(mode);
+        vs_battle_menuLockFlags = func_800CABE0(mode);
         D_800F4E98.unk2 = 0;
         vs_battle_menuState.currentMenu = menuId;
         D_800F4E98.unk0 = 1;
@@ -3644,7 +3644,7 @@ void func_800CB1C0(int arg0)
 {
     openMenu(7, 2);
     D_800F4E6B = arg0 + 0x40;
-    D_800F4EA0 |= 0x400;
+    vs_battle_menuLockFlags |= vsMenuLockContainerSave;
 }
 
 void setArtAndAbilityToUnlock(int art, int battleAbility)

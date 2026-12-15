@@ -20,7 +20,7 @@ static char const* memcardFilenameTemplate = "bu00:BASLUS-01040VAG0";
 #define PACKAGE_SAVE_PREPARE() vs_main_captureSaveState()
 #define KEYSTREAM_BITS(n) vs_battle_getRandBits(n)
 #define PACKAGE_SAVE_CLEAR_CONTAINER() \
-    if (!(D_800F4EA0 & 0x400)) { \
+    if (!(vs_battle_menuLockFlags & vsMenuLockContainerSave)) { \
         memset(&savedata2->containerData, 0, sizeof savedata2->containerData); \
     }
 #define PACKAGE_SAVE_UPDATE_SAVE_COUNT() \

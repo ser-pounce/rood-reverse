@@ -191,7 +191,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
     if (initShortcutInvoked) {
 
-        shortcutInvoked = (initShortcutInvoked ^ 2) < 1;
+        shortcutInvoked = initShortcutInvoked == 2;
 
         vs_mainMenu_enterSubmenu(0, 1);
 
@@ -229,7 +229,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
             }
         }
 
-        if (D_800F4EA0 & 0xB7) {
+        if (vs_battle_menuLockFlags & vsMenuLockMagic) {
             for (i = 0; i < 18; ++i) {
                 rowTypes[i] |= 1;
             }
@@ -517,7 +517,7 @@ int shamanMagicMenu(u_int initShortcutInvoked)
     int actionId;
 
     if (initShortcutInvoked != 0) {
-        shortcutInvoked = (initShortcutInvoked ^ 2) < 1;
+        shortcutInvoked = initShortcutInvoked == 2;
         vs_mainMenu_enterSubmenu(1, 1);
         state = init;
         return 0;
@@ -546,7 +546,7 @@ int shamanMagicMenu(u_int initShortcutInvoked)
             ++rowCount;
         }
 
-        if (D_800F4EA0 & 0xB7) {
+        if (vs_battle_menuLockFlags & vsMenuLockMagic) {
             for (i = 0; i < 6; ++i) {
                 rowTypes[i] |= 1;
             }
@@ -615,7 +615,7 @@ int sorcererMagicMenu(u_int initShortcutInvoked)
     int actionId;
 
     if (initShortcutInvoked != 0) {
-        shortcutInvoked = (initShortcutInvoked ^ 2) < 1;
+        shortcutInvoked = initShortcutInvoked == 2;
         vs_mainMenu_enterSubmenu(2, 1);
         state = init;
         return 0;
@@ -643,7 +643,7 @@ int sorcererMagicMenu(u_int initShortcutInvoked)
             ++rowCount;
         }
 
-        if (D_800F4EA0 & 0xB7) {
+        if (vs_battle_menuLockFlags & vsMenuLockMagic) {
             for (i = 0; i < 18; ++i) {
                 rowTypes[i] |= 1;
             }
@@ -711,7 +711,7 @@ int enchanterMagicMenu(u_int initShortcutInvoked)
     int actionId;
 
     if (initShortcutInvoked != 0) {
-        shortcutInvoked = (initShortcutInvoked ^ 2) < 1;
+        shortcutInvoked = initShortcutInvoked == 2;
         vs_mainMenu_enterSubmenu(3, 1);
         state = init;
         return 0;
@@ -740,7 +740,7 @@ int enchanterMagicMenu(u_int initShortcutInvoked)
             ++rowCount;
         }
 
-        if (D_800F4EA0 & 0xB7) {
+        if (vs_battle_menuLockFlags & vsMenuLockMagic) {
             for (i = 0; i < 8; ++i) {
                 rowTypes[i] |= 1;
             }

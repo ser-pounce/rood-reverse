@@ -1377,7 +1377,7 @@ int vs_menu3_exec(u_char* state)
             temp_a1 = vs_battle_menuState.currentMenu;
             vs_battle_menuState.currentMenu = 13;
             vs_battle_menuState.returnState = temp_a1;
-            D_800F4EA0 |= 0x200;
+            vs_battle_menuLockFlags |= vsMenuLockScripted;
         }
         break;
 

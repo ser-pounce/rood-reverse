@@ -171,7 +171,7 @@ static int weaponArtsMenu(int typeCursorMem)
         }
 
         for (i = 0; i < 4; ++i) {
-            if (D_800F4EA0 & 0x15F) {
+            if (vs_battle_menuLockFlags & vsMenuLockBreakArts) {
                 rowTypes[i] |= 1;
             }
         }

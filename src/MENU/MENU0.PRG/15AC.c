@@ -13,11 +13,11 @@
  * Displays and manages Teleport menu.
  *
  * @param init 0 = Process menu, initialize otherwise
- * @return Packed teleport info
- *   Bits 0 - 9: Destination room id
- *   Bits 10 - 14: Value from savePointData bits 16-21
- *   Bits 14 - 19: Value from savePointData bits 24-29
- *   Bits 19 - 32: Teleport cost
+ * @return Packed teleport info, offset by one so that it is always positive
+ *   Bits 0-8: Destination location ID + 1
+ *   Bits 9-13: Spawn tile X
+ *   Bits 14-18: Spawn tile Z
+ *   Bits 19-31: MP cost
  * Negative values for user cancellation, 0 otherwise
  */
 static int teleportMenu(int init)

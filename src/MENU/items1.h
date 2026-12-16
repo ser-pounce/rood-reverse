@@ -57,8 +57,6 @@ static void switchItemStatusPage(int row, char* text[], u_int rowType, int page)
  */
 static int getItemIndex(int itemCategory, int itemId)
 {
-    // Actually accesses struct at unk3A, might originally have been raw
-    // pointer manipulation.
     menuCursorRow(vsSubmenuItemList(itemCategory)) = 0;
     menuCursorPage(itemCategory + 30) = itemId;
     return vs_mainMenu_inventoryIndices[itemCategory][itemId];

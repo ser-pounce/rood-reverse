@@ -290,7 +290,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
                 selectedRow = warlockAvailableSpells[selectedRow - 1];
 
-                for (rowCount = 0; rowCount < 7; ++rowCount) {
+                for (rowCount = 0; rowCount < (int)sizeof(levelledSpells); ++rowCount) {
                     if ((selectedRow == levelledSpells[rowCount])
                         && (vs_main_actions[selectedRow + 1].unlocked)) {
 
@@ -314,7 +314,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
             i = warlockAvailableSpells[vs_mainMenu_getConfirmedRow()];
 
-            for (rowCount = 0; rowCount < 7; ++rowCount) {
+            for (rowCount = 0; rowCount < (int)sizeof(levelledSpells); ++rowCount) {
                 if (i == levelledSpells[rowCount]) {
                     if (vs_main_actions[i + 1].unlocked) {
                         i = -i;

@@ -225,7 +225,7 @@ void func_8008B1FC(void*);
 void func_8008B590(MATRIX*, int);
 void func_8008B8F8(char (*arg0)[12]);
 void func_8008B960(int, int, int);
-D_800F1D08_t* func_8008BAC8(int, int, int);
+static D_800F1D08_t* findRoomDoors(int, int, int);
 MpdRoomSectionA* func_8008BC04(int, int, int);
 int func_8008BEBC(MpdRoomSectionA* arg0);
 int func_8008BF48(MpdRoomSectionA*);
@@ -5186,10 +5186,10 @@ int func_80074BAC(int actorIndex, ActorLocation* position)
                     if (flags & 0x20000000) {
                         doors = NULL;
                     } else {
-                        doors = func_8008BAC8(0, 0, cellIndex >> 16);
+                        doors = findRoomDoors(0, 0, cellIndex >> 16);
                     }
                 } else {
-                    doors = func_8008BAC8(coordinates->unk0.x, coordinates->unk0.z,
+                    doors = findRoomDoors(coordinates->unk0.x, coordinates->unk0.z,
                         coordinates->unk0.surface);
                 }
 
@@ -16166,7 +16166,7 @@ void func_8008B960(int arg0, int arg1, int arg2)
     }
 }
 
-D_800F1D08_t* func_8008BAC8(int arg0, int arg1, int arg2)
+static D_800F1D08_t* findRoomDoors(int x, int z, int surface)
 {
     vs_Warp* var_s0;
     int temp_s1;
@@ -16182,9 +16182,9 @@ D_800F1D08_t* func_8008BAC8(int arg0, int arg1, int arg2)
 
         for (i = 0; i < temp_s1; ++i, ++var_s0) {
             new_var = var_s0;
-            if (((arg2 >= 2) && (new_var->targetTile.surface == arg2))
-                || ((((var_s0->targetTile.x) == arg0)) && ((var_s0->targetTile.z) == arg1)
-                    && ((var_s0->targetTile.surface) == arg2))) {
+            if (((surface >= 2) && (new_var->targetTile.surface == surface))
+                || ((var_s0->targetTile.x == x) && (var_s0->targetTile.z == z)
+                    && (var_s0->targetTile.surface == surface))) {
                 do {
                     D_800F1D08.values[D_800F1D08.count++] = var_s0;
                 } while (0);

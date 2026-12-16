@@ -99,7 +99,7 @@ u_short teleportationStrings[] = {
  * Bits 16-23: Spawn tile X
  * Bits 24-31: Spawn tile Z
  */
-#define SAVE_POINT(locationId, tileX, tileZ)                                          \
+#define SAVE_POINT(locationId, tileX, tileZ)                                             \
     (((tileZ) << 24) | ((tileX) << 16) | (locationId))
 
 /**
@@ -168,6 +168,69 @@ enum spellClass {
     spellClass_enchanter
 };
 
+#define SPELL_COUNT(CLASS) ((int)sizeof(vs_battle_##CLASS##SpellIds))
+
+#define SPELL_MENU_SHORTCUT(CLASS)                                                       \
+    if (initShortcutInvoked != 0) {                                                      \
+        shortcutInvoked = initShortcutInvoked == 2;                                      \
+        vs_mainMenu_enterSubmenu(spellClass_##CLASS, 1);                                 \
+        state = init;                                                                    \
+                                                                                         \
+        return 0;                                                                        \
+    }
+
+#define SPELL_MENU_INIT(CLASS, SPELL_NAME)                                               \
+    {                                                                                    \
+        char* menuStrings[SPELL_COUNT(CLASS) * 2];                                       \
+        int rowTypes[SPELL_COUNT(CLASS)];                                                \
+                                                                                         \
+        if (!vs_battle_shortcutInvoked && !vs_mainmenu_ready()) {                        \
+            break;                                                                       \
+        }                                                                                \
+                                                                                         \
+        rowCount = 0;                                                                    \
+                                                                                         \
+        for (i = 0; i < SPELL_COUNT(CLASS); ++i) {                                       \
+            int actionId = vs_battle_##CLASS##SpellIds[i];                               \
+                                                                                         \
+            if (!vs_main_actions[actionId].unlocked) {                                   \
+                continue;                                                                \
+            }                                                                            \
+                                                                                         \
+            menuStrings[rowCount * 2] = SPELL_NAME;                                      \
+            menuStrings[rowCount * 2 + 1] =                                              \
+                (char*)&magicStrings[                                                    \
+                    magicStrings[i + VS_magic_INDEX_##CLASS##SpellDescs]];               \
+            rowTypes[rowCount] = 0;                                                      \
+                                                                                         \
+            if (vs_battle_getActionFlags(0, actionId) != 0) {                            \
+                rowTypes[rowCount] |= rowTypeDisabled;                                   \
+            }                                                                            \
+                                                                                         \
+            CLASS##AvailableSpells[rowCount] = actionId;                                 \
+            ++rowCount;                                                                  \
+        }                                                                                \
+                                                                                         \
+        if (vs_battle_menuLockFlags & vsMenuLockMagic) {                                 \
+            for (i = 0; i < SPELL_COUNT(CLASS); ++i) {                                   \
+                rowTypes[i] |= rowTypeDisabled;                                          \
+            }                                                                            \
+        }                                                                                \
+                                                                                         \
+        i = vs_main_settings.cursorMemory;                                               \
+                                                                                         \
+        if (shortcutInvoked != 0) {                                                      \
+            vs_main_settings.cursorMemory = 1;                                           \
+        }                                                                                \
+                                                                                         \
+        vs_mainmenu_setMenuRows(                                                         \
+            rowCount, menuRowInfo(vsSubmenuWarlock + spellClass_##CLASS, 2, 0),          \
+            menuStrings, rowTypes);                                                      \
+                                                                                         \
+        vs_main_settings.cursorMemory = i;                                               \
+        state = handleInput;                                                             \
+    }
+
 static char warlockAvailableSpells[18];
 static u_char levelCursorAnimStep;
 
@@ -196,67 +259,13 @@ int warlockMagicMenu(u_int initShortcutInvoked)
     int rowCount;
     int i;
 
-    if (initShortcutInvoked) {
-        shortcutInvoked = initShortcutInvoked == 2;
-        vs_mainMenu_enterSubmenu(spellClass_warlock, 1);
-        state = init;
-
-        return 0;
-    }
+    SPELL_MENU_SHORTCUT(warlock)
 
     switch (state) {
-    case init: {
-        char* menuStrings[36];
-        int rowTypes[18];
-
-        if (!vs_battle_shortcutInvoked && !vs_mainmenu_ready()) {
-            break;
-        }
-
-        rowCount = 0;
-
-        for (i = 0; i < 18; ++i) {
-
-            int actionId = vs_battle_warlockSpellIds[i];
-
-            if (!vs_main_actions[actionId].unlocked) {
-                continue;
-            }
-
-            menuStrings[rowCount * 2] =
-                (char*)&magicStrings[magicStrings[i + VS_magic_INDEX_warlockSpells]];
-            menuStrings[rowCount * 2 + 1] =
-                (char*)&magicStrings[magicStrings[i + VS_magic_INDEX_warlockSpellDescs]];
-            rowTypes[rowCount] = 0;
-
-            if (vs_battle_getActionFlags(0, actionId) != 0) {
-                rowTypes[rowCount] |= rowTypeDisabled;
-            }
-
-            warlockAvailableSpells[rowCount] = actionId;
-            ++rowCount;
-        }
-
-        if (vs_battle_menuLockFlags & vsMenuLockMagic) {
-            for (i = 0; i < 18; ++i) {
-                rowTypes[i] |= rowTypeDisabled;
-            }
-        }
-
-        i = vs_main_settings.cursorMemory;
-
-        if (shortcutInvoked != 0) {
-            vs_main_settings.cursorMemory = 1;
-        }
-
-        vs_mainmenu_setMenuRows(
-            rowCount, menuRowInfo(vsSubmenuWarlock, 2, 0), menuStrings, rowTypes);
-
-        vs_main_settings.cursorMemory = i;
-        state = handleInput;
-
+    case init:
+        SPELL_MENU_INIT(
+            warlock, (char*)&magicStrings[magicStrings[i + VS_magic_INDEX_warlockSpells]])
         break;
-    }
 
     case handleInput:
 
@@ -504,104 +513,69 @@ int warlockMagicMenu(u_int initShortcutInvoked)
     return 0;
 }
 
-#define SPELL_COUNT(CLASS) ((int)sizeof(vs_battle_##CLASS##SpellIds))
-
 /**
  * Defines the menu function for a spell class that has no special spell handling.
  *
  * @param CLASS shaman, sorcerer or enchanter. Selects the function, the spell table and
  * the submenu.
  */
-#define SPELL_MENU(CLASS)                                                               \
-static char CLASS##AvailableSpells[SPELL_COUNT(CLASS)];                                 \
-int CLASS##MagicMenu(u_int initShortcutInvoked)                                         \
-{                                                                                       \
-    enum state { init, handleInput, returnIfReady };                                    \
-                                                                                       \
-    static int state;                                                                   \
-    static int selectedRow;                                                             \
-    static int shortcutInvoked;                                                         \
-                                                                                       \
-    char* menuStrings[SPELL_COUNT(CLASS) * 2];                                          \
-    int rowTypes[SPELL_COUNT(CLASS)];                                                   \
-    int i;                                                                              \
-    int rowCount;                                                                       \
-    int actionId;                                                                       \
-                                                                                       \
-    if (initShortcutInvoked != 0) {                                                     \
-        shortcutInvoked = initShortcutInvoked == 2;                                     \
-        vs_mainMenu_enterSubmenu(spellClass_##CLASS, 1);                                \
-        state = init;                                                                   \
-        return 0;                                                                       \
-    }                                                                                   \
-                                                                                       \
-    switch (state) {                                                                    \
-    case init:                                                                          \
-        if (!vs_battle_shortcutInvoked && !vs_mainmenu_ready()) {                       \
-            break;                                                                      \
-        }                                                                               \
-                                                                                       \
-        rowCount = 0;                                                                   \
-        for (i = 0; i < SPELL_COUNT(CLASS); ++i) {                                      \
-            actionId = vs_battle_##CLASS##SpellIds[i];                                  \
-            if (!vs_main_actions[actionId].unlocked) {                                  \
-                continue;                                                               \
-            }                                                                           \
-            menuStrings[rowCount * 2] = vs_main_actions[actionId].name;                 \
-            menuStrings[rowCount * 2 + 1] =                                             \
-                (char*)&magicStrings                                                    \
-                    [magicStrings[i + VS_magic_INDEX_##CLASS##SpellDescs]];             \
-            rowTypes[rowCount] = 0;                                                     \
-            if (vs_battle_getActionFlags(0, actionId) != 0) {                           \
-                rowTypes[rowCount] |= rowTypeDisabled;                                  \
-            }                                                                           \
-            CLASS##AvailableSpells[rowCount] = actionId;                                \
-            ++rowCount;                                                                 \
-        }                                                                               \
-                                                                                       \
-        if (vs_battle_menuLockFlags & vsMenuLockMagic) {                                \
-            for (i = 0; i < SPELL_COUNT(CLASS); ++i) {                                  \
-                rowTypes[i] |= rowTypeDisabled;                                         \
-            }                                                                           \
-        }                                                                               \
-                                                                                       \
-        i = vs_main_settings.cursorMemory;                                              \
-        if (shortcutInvoked != 0) {                                                     \
-            vs_main_settings.cursorMemory = 1;                                          \
-        }                                                                               \
-        vs_mainmenu_setMenuRows(                                                        \
-            rowCount, menuRowInfo(vsSubmenuWarlock + spellClass_##CLASS, 2, 0),         \
-            menuStrings, rowTypes);                                                     \
-        vs_main_settings.cursorMemory = i;                                              \
-        state = handleInput;                                                            \
-        break;                                                                          \
-    case handleInput:                                                                   \
-        selectedRow = vs_mainmenu_getSelectedRow() + 1;                                 \
-        if (selectedRow != 0) {                                                         \
-            vs_mainMenu_displayActionCost = 0;                                          \
-            if (vs_battle_shortcutInvoked && (selectedRow == -1)) {                     \
-                selectedRow = -2;                                                       \
-            }                                                                           \
-            if (selectedRow == -1) {                                                    \
-                vs_mainMenu_clearMenuExcept(0);                                         \
-            } else {                                                                    \
-                if (selectedRow > 0) {                                                  \
-                    selectedRow = CLASS##AvailableSpells[selectedRow - 1];              \
-                }                                                                       \
-                vs_mainMenu_dismissMenu();                                              \
-            }                                                                           \
-            state = returnIfReady;                                                      \
-        } else {                                                                        \
-            setMPCost(CLASS##AvailableSpells[vs_mainMenu_getConfirmedRow()]);           \
-        }                                                                               \
-        break;                                                                          \
-    case returnIfReady:                                                                 \
-        if (vs_mainmenu_ready() != 0) {                                                 \
-            return selectedRow;                                                         \
-        }                                                                               \
-        break;                                                                          \
-    }                                                                                   \
-    return 0;                                                                           \
+#define SPELL_MENU(CLASS)                                                                \
+static char CLASS##AvailableSpells[SPELL_COUNT(CLASS)];                                  \
+int CLASS##MagicMenu(u_int initShortcutInvoked)                                          \
+{                                                                                        \
+    enum state { init, handleInput, returnIfReady };                                     \
+                                                                                         \
+    static int state;                                                                    \
+    static int selectedRow;                                                              \
+    static int shortcutInvoked;                                                          \
+                                                                                         \
+    int i;                                                                               \
+    int rowCount;                                                                        \
+                                                                                         \
+    SPELL_MENU_SHORTCUT(CLASS)                                                           \
+                                                                                         \
+    switch (state) {                                                                     \
+    case init:                                                                           \
+        SPELL_MENU_INIT(CLASS, vs_main_actions[actionId].name)                           \
+        break;                                                                           \
+                                                                                         \
+    case handleInput:                                                                    \
+        selectedRow = vs_mainmenu_getSelectedRow() + 1;                                  \
+                                                                                         \
+        if (selectedRow != 0) {                                                          \
+                                                                                         \
+            vs_mainMenu_displayActionCost = 0;                                           \
+                                                                                         \
+            if (vs_battle_shortcutInvoked && (selectedRow == -1)) {                      \
+                selectedRow = -2;                                                        \
+            }                                                                            \
+                                                                                         \
+            if (selectedRow == -1) {                                                     \
+                vs_mainMenu_clearMenuExcept(0);                                          \
+            } else {                                                                     \
+                if (selectedRow > 0) {                                                   \
+                    selectedRow = CLASS##AvailableSpells[selectedRow - 1];               \
+                }                                                                        \
+                vs_mainMenu_dismissMenu();                                               \
+            }                                                                            \
+                                                                                         \
+            state = returnIfReady;                                                       \
+                                                                                         \
+        } else {                                                                         \
+            setMPCost(CLASS##AvailableSpells[vs_mainMenu_getConfirmedRow()]);            \
+        }                                                                                \
+                                                                                         \
+        break;                                                                           \
+                                                                                         \
+    case returnIfReady:                                                                  \
+        if (vs_mainmenu_ready() != 0) {                                                  \
+            return selectedRow;                                                          \
+        }                                                                                \
+                                                                                         \
+        break;                                                                           \
+    }                                                                                    \
+                                                                                         \
+    return 0;                                                                            \
 }
 
 /**

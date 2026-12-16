@@ -234,6 +234,23 @@ enum spellClass {
 static char warlockAvailableSpells[18];
 static u_char levelCursorAnimStep;
 
+#define SPELL_LEVEL_COUNT 4
+
+#define LEVEL_BUTTON_POS(level) ((96 + (level) * 32) | vs_getXY(0, 100))
+#define LEVEL_BUTTON_SIZE vs_getWH(32, 16)
+#define LEVEL_BUTTON_UV_SELECTED vs_getUV0Clut(192, 112, 976, 223)
+#define LEVEL_BUTTON_UV_DIM vs_getUV0Clut(192, 112, 992, 223)
+#define LEVEL_SEMI_TRANS (primSemiTrans << 24)
+#define LEVEL_LABEL_GLYPH(fromEnd)                                                       \
+    prim[-3 - 5 * (fromEnd)] =                                                           \
+        (u_short)prim[-3 - 5 * (fromEnd)] | (getClut(848, 223) << 16);                   \
+    prim[-5 - 5 * (fromEnd)] |= LEVEL_SEMI_TRANS
+#define LEVEL_LABEL_MODE(glyphCount)                                                     \
+    prim[-2 - 5 * (glyphCount)] =                                                        \
+        vs_getTpage(768, 0, clut4Bit, semiTransparencyFull, ditheringOff)
+#define LEVEL_LABEL_POS(level, xOffset) \
+    ((99 + (xOffset) + (level) * 32) | vs_getXY(0, 103))
+
 /**
  * Displays and manages Warlock magic menu.
  *
@@ -345,7 +362,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
         if (vs_main_actions[selectedRow + 2].unlocked) {
             i = 3;
             if (vs_main_actions[selectedRow + 3].unlocked) {
-                i = 4;
+                i = SPELL_LEVEL_COUNT;
             }
         }
 
@@ -361,9 +378,8 @@ int warlockMagicMenu(u_int initShortcutInvoked)
         break;
 
     case levelledSpell: {
-        u_long* temp_s6;
+        u_long* ot;
         int level;
-        int var_s7_2;
         u_long* prim;
 
         i = menuCursorRow(vsSubmenuWarlockLevel);
@@ -430,68 +446,63 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
         setMPCost(selectedRow + i);
 
-        temp_s6 = vs_scratch.depthOt - 4;
+        ot = vs_scratch.depthOt - 4;
 
-        for (level = 0; level < 4; ++level) {
+        for (level = 0; level < SPELL_LEVEL_COUNT; ++level) {
 
-            var_s7_2 = 0;
+            int levelLocked = 0;
 
             if (i >= level) {
                 vs_battle_renderTextRaw(
-                    spellLevels[level], (99 + level * 32) | vs_getXY(0, 103), NULL);
+                    spellLevels[level], LEVEL_LABEL_POS(level, 0), NULL);
 
                 prim = vs_battle_setSpriteDefaultTexPage(
                     vs_battle_cursorBrightnessAnimation[levelCursorAnimStep],
-                    (96 + level * 32) | vs_getXY(0, 100), vs_getWH(32, 16), temp_s6);
-                prim[4] = vs_getUV0Clut(192, 112, 976, 223);
+                    LEVEL_BUTTON_POS(level), LEVEL_BUTTON_SIZE, ot);
+                prim[4] = LEVEL_BUTTON_UV_SELECTED;
 
                 levelCursorAnimStep = (levelCursorAnimStep + (level == i)) & 0xF;
 
             } else if (level < rowCount) {
 
                 vs_battle_renderTextRaw(
-                    spellLevels[level], (99 + level * 32) | vs_getXY(0, 103), NULL);
+                    spellLevels[level], LEVEL_LABEL_POS(level, 0), NULL);
 
                 prim = vs_battle_setSpriteDefaultTexPage(
-                    64, (96 + level * 32) | vs_getXY(0, 100), vs_getWH(32, 16), temp_s6);
-                prim[4] = vs_getUV0Clut(192, 112, 992, 223);
+                    64, LEVEL_BUTTON_POS(level), LEVEL_BUTTON_SIZE, ot);
+                prim[4] = LEVEL_BUTTON_UV_DIM;
 
             } else {
 
-                var_s7_2 = 1;
+                levelLocked = 1;
 
                 vs_battle_renderTextRaw(
-                    spellLevels[4], (102 + level * 32) | vs_getXY(0, 103), NULL);
+                    spellLevels[SPELL_LEVEL_COUNT], LEVEL_LABEL_POS(level, 3), NULL);
 
                 prim = vs_battle_setSpriteDefaultTexPage(
-                    0, (96 + level * 32) | vs_getXY(0, 100), vs_getWH(32, 16), temp_s6);
-                prim[1] = 0x64602000;
-                prim[4] = vs_getUV0Clut(192, 112, 992, 223);
+                    0, LEVEL_BUTTON_POS(level), LEVEL_BUTTON_SIZE, ot);
+                prim[1] = vs_getRGB0(primSprt, 0x00, 0x20, 0x60);
+                prim[4] = LEVEL_BUTTON_UV_DIM;
             }
 
-            prim[-3] = (u_short)prim[-3] | (getClut(848, 223) << 16);
-            prim[-5] = prim[-5] | 0x02000000;
-            prim[-8] = (u_short)prim[-8] | (getClut(848, 223) << 16);
-            prim[-10] |= 0x02000000;
+            LEVEL_LABEL_GLYPH(0);
+            LEVEL_LABEL_GLYPH(1);
 
-            if (var_s7_2 != 0) {
-                prim[-12] =
-                    vs_getTpage(768, 0, clut4Bit, semiTransparencyFull, ditheringOff);
+            if (levelLocked != 0) {
+                LEVEL_LABEL_MODE(2);
             } else {
-                prim[-17] =
-                    vs_getTpage(768, 0, clut4Bit, semiTransparencyFull, ditheringOff);
-                prim[-13] = (u_short)prim[-13] | (getClut(848, 223) << 16);
-                prim[-15] |= 0x02000000;
+                LEVEL_LABEL_MODE(3);
+                LEVEL_LABEL_GLYPH(2);
             }
         }
 
         prim = vs_battle_setSpriteDefaultTexPage(
-            128, vs_getXY(80, 100), vs_getWH(16, 16), temp_s6);
+            128, vs_getXY(80, 100), vs_getWH(16, 16), ot);
         prim[4] = vs_getUV0Clut(80, 48, 976, 223);
 
         prim += 6;
 
-        prim[0] = vs_getTag(u_long[9], *temp_s6);
+        prim[0] = vs_getTag(u_long[9], *ot);
         prim[1] = vs_getRGB0(primPolyFT4, 128, 128, 128);
         prim[2] = vs_getXY(224, 100);
         prim[3] = vs_getUV0Clut(95, 48, 976, 223);
@@ -503,7 +514,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
         prim[8] = vs_getXY(240, 116);
         prim[9] = vs_getUV(79, 64);
 
-        *temp_s6 = ((u_int)prim << 8) >> 8;
+        *ot = ((u_int)prim << 8) >> 8;
         vs_scratch.nextPrim = prim + 10;
 
         break;
@@ -512,6 +523,15 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
     return 0;
 }
+
+#undef LEVEL_BUTTON_POS
+#undef LEVEL_BUTTON_SIZE
+#undef LEVEL_BUTTON_UV_SELECTED
+#undef LEVEL_BUTTON_UV_DIM
+#undef LEVEL_SEMI_TRANS
+#undef LEVEL_LABEL_GLYPH
+#undef LEVEL_LABEL_MODE
+#undef LEVEL_LABEL_POS
 
 /**
  * Defines the menu function for a spell class that has no special spell handling.

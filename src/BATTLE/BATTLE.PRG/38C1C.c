@@ -32,9 +32,15 @@ typedef struct {
     int words[2];
 } func_800A6798_t;
 
+enum BonePoint {
+    bonePointRoot,
+    bonePointTip,
+    bonePointMidpoint,
+};
+
 static int func_800A3500(int, int);
 static int func_800A17BC(int, int, void*, int*);
-static int func_800A1C10(int arg0, int arg1, SVECTOR* arg2, int arg3);
+static int getBonePosition(int, int, SVECTOR*, enum BonePoint);
 static MATRIX* func_800A1DE8(int, int, MATRIX*);
 static SVECTOR* func_800A4A24(int);
 static D_800F4538_t* func_800A3C34(int, int, int, int);
@@ -323,7 +329,7 @@ int getActorPoint(int actorId, int point, SVECTOR* position, int mode)
         }
     }
 
-    var_v0 = func_800A1C10(actorId, var_v0, position, mode);
+    var_v0 = getBonePosition(actorId, var_v0, position, mode);
 
     if (var_v0 < 0) {
         return var_v0;
@@ -334,7 +340,7 @@ int getActorPoint(int actorId, int point, SVECTOR* position, int mode)
 
 int func_800A1AF8(int arg0, int arg1, SVECTOR* arg2, int arg3)
 {
-    int var_v0 = func_800A1C10(arg0, arg1, arg2, arg3);
+    int var_v0 = getBonePosition(arg0, arg1, arg2, arg3);
 
     if (var_v0 < 0) {
         return var_v0;
@@ -351,7 +357,7 @@ static int func_800A1B28(int arg0, int arg1, SVECTOR* arg2, int arg3)
         return var_v0;
     }
 
-    var_v0 = func_800A1C10(arg0, var_v0, arg2, arg3);
+    var_v0 = getBonePosition(arg0, var_v0, arg2, arg3);
 
     if (var_v0 < 0) {
         return var_v0;
@@ -368,7 +374,7 @@ int func_800A1B9C(int arg0, int arg1, SVECTOR* arg2, int arg3)
         return var_v0;
     }
 
-    var_v0 = func_800A1C10(arg0, var_v0, arg2, arg3);
+    var_v0 = getBonePosition(arg0, var_v0, arg2, arg3);
 
     if (var_v0 < 0) {
         return var_v0;
@@ -377,7 +383,7 @@ int func_800A1B9C(int arg0, int arg1, SVECTOR* arg2, int arg3)
     return 0;
 }
 
-static int func_800A1C10(int actorId, int bone, SVECTOR* result, int endpoint)
+static int getBonePosition(int actorId, int bone, SVECTOR* position, enum BonePoint point)
 {
     SVECTOR local;
     VECTOR transformed;
@@ -397,8 +403,8 @@ static int func_800A1C10(int actorId, int bone, SVECTOR* result, int endpoint)
 
     matrix = func_800A1DE8(actorId, bone, &D_800F49B8);
 
-    if (endpoint == 0) {
-        setVector(result, matrix->t[0], matrix->t[1], matrix->t[2]);
+    if (point == bonePointRoot) {
+        setVector(position, matrix->t[0], matrix->t[1], matrix->t[2]);
         return 0;
     }
 
@@ -417,7 +423,7 @@ static int func_800A1C10(int actorId, int bone, SVECTOR* result, int endpoint)
         model = (D_800F4538_unk68*)weapon->offsets;
     }
 
-    if (endpoint == 1) {
+    if (point == bonePointTip) {
         local.vx = -model->skeleton[bone].length;
     } else {
         local.vx = -model->skeleton[bone].length / 2;
@@ -428,7 +434,7 @@ static int func_800A1C10(int actorId, int bone, SVECTOR* result, int endpoint)
     gte_ldv0(&local);
     gte_rtv0tr2();
     gte_stlvnl(&transformed);
-    setVector(result, transformed.vx, transformed.vy, transformed.vz);
+    setVector(position, transformed.vx, transformed.vy, transformed.vz);
     return 0;
 }
 

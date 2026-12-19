@@ -15512,7 +15512,13 @@ void func_8008A4DC(int arg0)
     }
 }
 
-int func_8008A4FC(void)
+/**
+ * Returns the id of the save point Ashley is standing on, or 0 when she is
+ * not on one (or is in a state where saving is not allowed). The data menu
+ * only enables Save when this is nonzero and stores the id as the save's
+ * location; the teleportation menu checks it too.
+ */
+int vs_battle_getSavePointId(void)
 {
     vs_ActorPosition sp10;
     u_int temp_a2;

@@ -6,15 +6,49 @@
 #define VS_UI_labelNumber 242, 0, 13, 8
 #define VS_UI_colon 248, 8, 3, 8
 #define VS_UI_dot 32, 9, 5, 7
-#define VS_UI_equipDebuff 0, 32, 16, 16
-#define VS_UI_equipBuff 16, 32, 16, 16
+#define VS_UI_statusStrDown 16, 16, 16, 16
+#define VS_UI_statusStrUp 32, 16, 16, 16
+#define VS_UI_statusIntDown 48, 16, 16, 16
+#define VS_UI_statusIntUp 64, 16, 16, 16
+#define VS_UI_statusAglDown 80, 16, 16, 16
+#define VS_UI_statusAglUp 96, 16, 16, 16
+#define VS_UI_statusQuicken 128, 16, 16, 16
+#define VS_UI_statusSilent 144, 16, 16, 16
+#define VS_UI_statusParalysis 160, 16, 16, 16
+#define VS_UI_statusPoison 176, 16, 16, 16
+#define VS_UI_statusNumbness 192, 16, 16, 16
+#define VS_UI_statusCurse 208, 16, 16, 16
+#define VS_UI_statusRegenerate 224, 16, 16, 16
+#define VS_UI_statusMagicWard 240, 16, 16, 16
+#define VS_UI_elementAtkUp 184, 48, 16, 16
+#define VS_UI_elementAtkDown 152, 48, 16, 16
+#define VS_UI_elementDefUp 200, 48, 16, 16
+#define VS_UI_elementDefDown 168, 48, 16, 16
+#define VS_UI_statusEquipDown 0, 32, 16, 16
+#define VS_UI_statusEquipUp 16, 32, 16, 16
 #define VS_UI_cubeUseCount 96, 32, 16, 16
+#define VS_UI_arrowPrevious 0, 48, 16, 16
+#define VS_UI_arrowNext 16, 48, 16, 16
+#define VS_UI_elementAir 104, 48, 8, 8
+#define VS_UI_elementFire 112, 48, 8, 8
+#define VS_UI_elementEarth 120, 48, 8, 8
+#define VS_UI_elementWater 128, 48, 8, 8
 #define VS_UI_menuCursor 32, 48, 16, 16
+#define VS_UI_offscreenPointer 48, 48, 16, 16
+#define VS_UI_pointerRight 64, 48, 16, 16
 #define VS_UI_levelArrow 80, 48, 16, 16
 #define VS_UI_labelTIME 104, 56, 19, 8
 #define VS_UI_labelSAVE 128, 56, 22, 8
 #define VS_UI_fontAsterisk 232, 75, 7, 11
 #define VS_UI_percent 170, 76, 10, 10
+#define VS_UI_buttonTriangle 0, 128, 16, 16
+#define VS_UI_buttonSquare 16, 128, 16, 16
+#define VS_UI_buttonCircle 32, 128, 16, 16
+#define VS_UI_buttonCross 48, 128, 16, 16
+#define VS_UI_buttonL1 0, 144, 16, 16
+#define VS_UI_buttonR1 16, 144, 16, 16
+#define VS_UI_buttonL2 32, 144, 16, 16
+#define VS_UI_buttonR2 48, 144, 16, 16
 #define VS_UI_padStartButton 176, 112, 16, 16
 #define VS_UI_levelButton 192, 112, 32, 16
 #define VS_UI_labelCLEAR 224, 112, 26, 8
@@ -25,6 +59,37 @@
 #define VS_UI_menuCommandWarning 132, 64, 56, 10
 #define VS_UI_menuCommandHelp 188, 64, 30, 10
 #define VS_UI_menuCommandInfo 0, 74, 32, 10
+#define VS_UI_iconBladeDagger 80, 96, 16, 16
+#define VS_UI_iconBladeSword 144, 96, 16, 16
+#define VS_UI_iconBladeGreatSword 160, 96, 16, 16
+#define VS_UI_iconBladeAxeAndMace 112, 96, 16, 16
+#define VS_UI_iconBladeGreatAxe 128, 96, 16, 16
+#define VS_UI_iconBladeStaff 176, 96, 16, 16
+#define VS_UI_iconBladeHeavyMace 208, 96, 16, 16
+#define VS_UI_iconBladePolearm 96, 96, 16, 16
+#define VS_UI_iconBladeCrossbow 48, 112, 16, 16
+#define VS_UI_iconArmorShield 64, 112, 16, 16
+#define VS_UI_iconArmorHelm 80, 112, 16, 16
+#define VS_UI_iconArmorBreastArmor 96, 112, 16, 16
+#define VS_UI_iconArmorLeggings 112, 112, 16, 16
+#define VS_UI_iconArmorGlove 128, 112, 16, 16
+#define VS_UI_iconArmorUnused 144, 112, 16, 16
+#define VS_UI_iconArmorAccessory 160, 112, 16, 16
+#define VS_UI_iconGem 32, 96, 16, 16
+#define VS_UI_iconGripHilt 0, 112, 16, 16
+#define VS_UI_iconGripHaft 16, 112, 16, 16
+#define VS_UI_iconGripPolearm 32, 112, 16, 16
+#define VS_UI_iconGripBolt 224, 96, 16, 16
+#define VS_UI_iconCategoryWeapons 120, 128, 16, 16
+#define VS_UI_iconCategoryBlades 136, 128, 16, 16
+#define VS_UI_iconCategoryGrips 152, 128, 16, 16
+#define VS_UI_iconCategoryShields 168, 128, 16, 16
+#define VS_UI_iconCategoryArmor 184, 128, 16, 16
+#define VS_UI_iconCategoryGems 200, 128, 16, 16
+#define VS_UI_iconCategoryMisc 216, 128, 16, 16
+#define VS_UI_iconCategoryOptions 232, 128, 16, 16
+#define VS_UI_labelEQP 96, 128, 16, 16
+#define VS_UI_labelSET 80, 128, 16, 16
 #define VS_UI_textCaution 64, 145, 33, 7
 #define VS_UI_textCheck 64, 153, 26, 7
 #define VS_UI_textInformation 96, 153, 50, 7
@@ -36,6 +101,10 @@
 #define VS_UI_limbRightArmNormalMode 16, 184, 12, 20
 #define VS_UI_limbLeftArmBattleMode 32, 184, 16, 22
 
+#define vs_uiU(s) vs_uiU_(s)
+#define vs_uiU_(u, v, w, h) (u)
+#define vs_uiV(s) vs_uiV_(s)
+#define vs_uiV_(u, v, w, h) (v)
 #define vs_uiUV(s) vs_uiUV_(s)
 #define vs_uiUV_(u, v, w, h) vs_getUV((u), (v))
 #define vs_uiWH(s) vs_uiWH_(s)
@@ -46,3 +115,9 @@
 
 #define VS_UI_levelButtonActiveUV0Clut vs_uiUV0Clut(VS_UI_levelButton, 976, 223)
 #define VS_UI_levelButtonInactiveUV0Clut vs_uiUV0Clut(VS_UI_levelButton, 992, 223)
+
+#define vs_uiSetUV4(prim, s) vs_uiSetUV4_(prim, s)
+#define vs_uiSetUV4_(...) vs_uiSetUV4__(__VA_ARGS__)
+#define vs_uiSetUV4__(prim, u, v, w, h)                                                  \
+    setUV4(prim, (u), (v), (u) + (w) - 1, (v), (u), (v) + (h) - 1, (u) + (w) - 1,        \
+        (v) + (h) - 1)

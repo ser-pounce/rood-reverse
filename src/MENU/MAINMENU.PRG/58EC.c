@@ -612,15 +612,23 @@ static void renderOutsetIcon(int icon, int xy)
 
 void vs_mainMenu_renderMenuRowIcon(int icon, int x, int y)
 {
-    static u_short iconUvs[] = { vs_getUV(80, 96), vs_getUV(144, 96), vs_getUV(160, 96),
-        vs_getUV(112, 96), vs_getUV(128, 96), vs_getUV(176, 96), vs_getUV(208, 96),
-        vs_getUV(96, 96), vs_getUV(48, 112), vs_getUV(128, 112), vs_getUV(0, 112),
-        vs_getUV(16, 112), vs_getUV(32, 112), vs_getUV(224, 96), vs_getUV(64, 112),
-        vs_getUV(80, 112), vs_getUV(96, 112), vs_getUV(112, 112), vs_getUV(128, 112),
-        vs_getUV(144, 112), vs_getUV(160, 112), vs_getUV(32, 96), vs_getUV(176, 112),
-        vs_getUV(120, 128), vs_getUV(136, 128), vs_getUV(152, 128), vs_getUV(168, 128),
-        vs_getUV(184, 128), vs_getUV(200, 128), vs_getUV(216, 128), vs_getUV(232, 128),
-        vs_getUV(96, 128), vs_getUV(80, 128) };
+    static u_short iconUvs[] = { vs_uiUV(VS_UI_iconBladeDagger),
+        vs_uiUV(VS_UI_iconBladeSword), vs_uiUV(VS_UI_iconBladeGreatSword),
+        vs_uiUV(VS_UI_iconBladeAxeAndMace), vs_uiUV(VS_UI_iconBladeGreatAxe),
+        vs_uiUV(VS_UI_iconBladeStaff), vs_uiUV(VS_UI_iconBladeHeavyMace),
+        vs_uiUV(VS_UI_iconBladePolearm), vs_uiUV(VS_UI_iconBladeCrossbow),
+        vs_uiUV(VS_UI_iconArmorGlove), vs_uiUV(VS_UI_iconGripHilt),
+        vs_uiUV(VS_UI_iconGripHaft), vs_uiUV(VS_UI_iconGripPolearm),
+        vs_uiUV(VS_UI_iconGripBolt), vs_uiUV(VS_UI_iconArmorShield),
+        vs_uiUV(VS_UI_iconArmorHelm), vs_uiUV(VS_UI_iconArmorBreastArmor),
+        vs_uiUV(VS_UI_iconArmorLeggings), vs_uiUV(VS_UI_iconArmorGlove),
+        vs_uiUV(VS_UI_iconArmorUnused), vs_uiUV(VS_UI_iconArmorAccessory),
+        vs_uiUV(VS_UI_iconGem), vs_uiUV(VS_UI_padStartButton),
+        vs_uiUV(VS_UI_iconCategoryWeapons), vs_uiUV(VS_UI_iconCategoryBlades),
+        vs_uiUV(VS_UI_iconCategoryGrips), vs_uiUV(VS_UI_iconCategoryShields),
+        vs_uiUV(VS_UI_iconCategoryArmor), vs_uiUV(VS_UI_iconCategoryGems),
+        vs_uiUV(VS_UI_iconCategoryMisc), vs_uiUV(VS_UI_iconCategoryOptions),
+        vs_uiUV(VS_UI_labelEQP), vs_uiUV(VS_UI_labelSET) };
 
     int fade = icon >> 16;
     int brightness = (icon >> 8) & 1;
@@ -1290,7 +1298,8 @@ void vs_mainMenu_renderTabNavigation(int mode)
         i = vs_getXY(16, 16);
     }
 
-    vs_battle_setSpriteDefault(vs_getWH(16, 16), i - xy)[4] = clut | vs_getUV(0, 48);
+    vs_battle_setSpriteDefault(vs_uiWH(VS_UI_arrowPrevious), i - xy)[4] =
+        clut | vs_uiUV(VS_UI_arrowPrevious);
 
     i = vs_getXY(162, 17);
 
@@ -1298,7 +1307,8 @@ void vs_mainMenu_renderTabNavigation(int mode)
         i = vs_getXY(292, 6);
     }
 
-    vs_battle_setSpriteDefault(vs_getWH(16, 16), i + xy)[4] = clut | vs_getUV(16, 48);
+    vs_battle_setSpriteDefault(vs_uiWH(VS_UI_arrowNext), i + xy)[4] =
+        clut | vs_uiUV(VS_UI_arrowNext);
 }
 
 /**

@@ -97,15 +97,21 @@ u_char D_800EBC00[] = { 144, 160, 180, 208 };
 int D_800EBC04[] = { vs_getRGB888(45, 224, 207), vs_getRGB888(220, 120, 159),
     vs_getRGB888(66, 207, 52), vs_getRGB888(166, 122, 179) };
 
-u_short vs_battle_statusIconTexOffsets[] = { vs_getUV(16, 16), vs_getUV(32, 16),
-    vs_getUV(48, 16), vs_getUV(64, 16), vs_getUV(80, 16), vs_getUV(96, 16),
-    vs_getUV(128, 16), vs_getUV(144, 16), vs_getUV(160, 16), vs_getUV(176, 16),
-    vs_getUV(192, 16), vs_getUV(208, 16), vs_getUV(224, 16), vs_getUV(240, 16),
-    vs_getUV(0, 32), vs_getUV(16, 32), vs_getUV(184, 48), vs_getUV(184, 48),
-    vs_getUV(184, 48), vs_getUV(184, 48), vs_getUV(152, 48), vs_getUV(152, 48),
-    vs_getUV(152, 48), vs_getUV(152, 48), vs_getUV(200, 48), vs_getUV(200, 48),
-    vs_getUV(200, 48), vs_getUV(200, 48), vs_getUV(168, 48), vs_getUV(168, 48),
-    vs_getUV(168, 48), vs_getUV(168, 48) };
+u_short vs_battle_statusIconTexOffsets[] = { vs_uiUV(VS_UI_statusStrDown),
+    vs_uiUV(VS_UI_statusStrUp), vs_uiUV(VS_UI_statusIntDown), vs_uiUV(VS_UI_statusIntUp),
+    vs_uiUV(VS_UI_statusAglDown), vs_uiUV(VS_UI_statusAglUp),
+    vs_uiUV(VS_UI_statusQuicken), vs_uiUV(VS_UI_statusSilent),
+    vs_uiUV(VS_UI_statusParalysis), vs_uiUV(VS_UI_statusPoison),
+    vs_uiUV(VS_UI_statusNumbness), vs_uiUV(VS_UI_statusCurse),
+    vs_uiUV(VS_UI_statusRegenerate), vs_uiUV(VS_UI_statusMagicWard),
+    vs_uiUV(VS_UI_statusEquipDown), vs_uiUV(VS_UI_statusEquipUp),
+    vs_uiUV(VS_UI_elementAtkUp), vs_uiUV(VS_UI_elementAtkUp), vs_uiUV(VS_UI_elementAtkUp),
+    vs_uiUV(VS_UI_elementAtkUp), vs_uiUV(VS_UI_elementAtkDown),
+    vs_uiUV(VS_UI_elementAtkDown), vs_uiUV(VS_UI_elementAtkDown),
+    vs_uiUV(VS_UI_elementAtkDown), vs_uiUV(VS_UI_elementDefUp),
+    vs_uiUV(VS_UI_elementDefUp), vs_uiUV(VS_UI_elementDefUp), vs_uiUV(VS_UI_elementDefUp),
+    vs_uiUV(VS_UI_elementDefDown), vs_uiUV(VS_UI_elementDefDown),
+    vs_uiUV(VS_UI_elementDefDown), vs_uiUV(VS_UI_elementDefDown) };
 
 u_int D_800EBC54[] = { vs_getRGB888(88, 0, 24), vs_getRGB888(112, 64, 0),
     vs_getRGB888(120, 112, 8), vs_getRGB888(32, 104, 24), vs_getRGB888(24, 112, 104) };

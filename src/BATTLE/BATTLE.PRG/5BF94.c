@@ -3026,7 +3026,7 @@ static void renderStatusIcon(int arg0, int arg1, int arg2)
         temp_a0[4] = (var_s2 | (((0x0F0F906A >> arg0) & 1) ? 0x37F90000 : 0x37F80000));
 
         if ((arg0 & 0x10) && !(arg2 & 8)) {
-            var_s2 = (arg0 & 3) * 8 + 0x3068;
+            var_s2 = (arg0 & 3) * 8 + vs_uiUV(VS_UI_elementAir);
             if (var_s1 >= 9) {
                 if (arg2 & 7) {
                     arg2 += 8;

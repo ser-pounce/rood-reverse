@@ -257,11 +257,11 @@ static void renderRenameMenu(int xOffset)
         vs_battle_renderTextRawColor("1", vs_getXY(152, 51), color, 0);
         vs_battle_renderTextRawColor("L", vs_getXY(146, 51), color, 0);
         vs_battle_setSpriteDefault(vs_getWH(16, 16), (136 - j) | (48 << 16))[4] =
-            (x << 0x10) | vs_getUV(0, 48);
+            (x << 0x10) | vs_uiUV(VS_UI_arrowPrevious);
         vs_battle_renderTextRawColor("1", vs_getXY(292, 51), color, 0);
         vs_battle_renderTextRawColor("R", vs_getXY(286, 51), color, 0);
         vs_battle_setSpriteDefault(vs_getWH(16, 16), (j + 296) | (48 << 16))[4] =
-            (x << 0x10) | vs_getUV(16, 48);
+            (x << 0x10) | vs_uiUV(VS_UI_arrowNext);
 
         a1 = vs_scratch.frontOt;
         prim = vs_scratch.nextPrim;

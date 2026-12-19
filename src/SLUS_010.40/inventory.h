@@ -161,7 +161,7 @@ enum vs_itemCategories {
     itemCategoryArmor,
     itemCategoryGem,
     itemCategoryMisc,
-    itemCategoryManage
+    itemCategoryOptions
 };
 
 enum vs_gemTargets { gemTargetShield = 0x80 };

@@ -296,7 +296,7 @@ loop_1:
             vs_mainMenu_rebuildInventory(i);
         }
 
-        if (itemCategory == itemCategoryManage) {
+        if (itemCategory == itemCategoryOptions) {
 #ifdef ITEMMENU
             for (i = 0; i < 4; ++i) {
                 menuText[i] =
@@ -348,7 +348,7 @@ loop_1:
 
             var_a1_2 = vsSubmenuItemList(itemCategory);
 
-            if (itemCategory == itemCategoryManage) {
+            if (itemCategory == itemCategoryOptions) {
                 var_a1_2 |= menuRowInfo(vsSubmenuMap, 2, 0);
             } else {
                 var_a1_2 |= menuRowInfo(vsSubmenuMap, 2, 25);
@@ -439,7 +439,7 @@ loop_1:
 #endif
                 int count;
 
-                if ((selectedRow <= 0) || (itemCategory == itemCategoryManage)) {
+                if ((selectedRow <= 0) || (itemCategory == itemCategoryOptions)) {
                     return selectedRow;
                 }
 

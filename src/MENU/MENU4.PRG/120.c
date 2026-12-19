@@ -16,6 +16,7 @@
 #include "src/MENU/MAINMENU.PRG/2D10.h"
 #include "src/MENU/MAINMENU.PRG/58EC.h"
 #include "src/MENU/MAINMENU.PRG/C48.h"
+#include "src/include/uiTexture.h"
 #include "build/assets/MENU/ITEMHELP.BIN.h"
 #include "build/assets/MENU/ITEMNAME.BIN.h"
 #include "build/assets/MENU/MENU4.PRG/status.h"
@@ -264,7 +265,7 @@ static void initGripInfo(vs_UiEquipment* grip, char* menuText[], UNUSED int rowT
     u_short* gripId = &grip->id;
 
     vs_battle_printfArgs.strings[5] = (char*)&vs_mainMenu_itemHelp
-        [vs_mainMenu_itemHelp[grip->category + VS_ITEMHELP_BIN_INDEX_shortGrip - 1]];
+        [vs_mainMenu_itemHelp[grip->category + VS_ITEMHELP_BIN_INDEX_hiltGrip - 1]];
 
     str = vs_battle_printf(vs_battle_stringBuf,
         (char*)&vs_mainMenu_itemHelp[vs_mainMenu_itemHelp[*gripId - 6]]);
@@ -938,7 +939,8 @@ static void renderStatusIcons(vs_ActorStats* stats, int animationStep)
                 // Element indicator
                 vs_battle_setSpriteDefaultTexPage(128, ((x + 8) & 0xFFFF) | y,
                     vs_getWH(8, 8), vs_scratch.depthOt - 8)[4] =
-                    ((((i & 3) * 8) + 0x3068) | (getClut(1008, 223) << 16));
+                    ((((i & 3) * 8) + vs_uiUV(VS_UI_elementAir))
+                        | (getClut(1008, 223) << 16));
             }
 
             // Nasty match hack
@@ -1827,7 +1829,7 @@ static int equipmentDetailScreen(int row)
             if (newSelection >= 18) {
                 if (selectedEquipmentRow == 0) {
                     var_s3 = (char*)&vs_mainMenu_itemHelp[vs_mainMenu_itemHelp
-                            [newSelection + VS_ITEMHELP_BIN_INDEX_shortGrip - 1]];
+                            [newSelection + VS_ITEMHELP_BIN_INDEX_hiltGrip - 1]];
                 } else if ((selectedEquipmentRow - 2) < limbs) {
                     var_s3 = (char*)&vs_mainMenu_itemHelp[vs_mainMenu_itemHelp
                             [newSelection + VS_ITEMHELP_BIN_INDEX_polearmGrip]];

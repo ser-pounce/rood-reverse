@@ -1298,8 +1298,8 @@ void vs_mainMenu_renderTabNavigation(int mode)
         i = vs_getXY(16, 16);
     }
 
-    vs_battle_setSpriteDefault(vs_uiWH(VS_UI_arrowPrevious), i - xy)[4] =
-        clut | vs_uiUV(VS_UI_arrowPrevious);
+    vs_battle_setSpriteDefault(vs_uiWH(VS_UI_pagePrevious), i - xy)[4] =
+        clut | vs_uiUV(VS_UI_pagePrevious);
 
     i = vs_getXY(162, 17);
 
@@ -1307,8 +1307,8 @@ void vs_mainMenu_renderTabNavigation(int mode)
         i = vs_getXY(292, 6);
     }
 
-    vs_battle_setSpriteDefault(vs_uiWH(VS_UI_arrowNext), i + xy)[4] =
-        clut | vs_uiUV(VS_UI_arrowNext);
+    vs_battle_setSpriteDefault(vs_uiWH(VS_UI_pageNext), i + xy)[4] =
+        clut | vs_uiUV(VS_UI_pageNext);
 }
 
 /**

@@ -27,8 +27,8 @@
 #define VS_UI_statusEquipDown 0, 32, 16, 16
 #define VS_UI_statusEquipUp 16, 32, 16, 16
 #define VS_UI_cubeUseCount 96, 32, 16, 16
-#define VS_UI_arrowPrevious 0, 48, 16, 16
-#define VS_UI_arrowNext 16, 48, 16, 16
+#define VS_UI_pagePrevious 0, 48, 16, 16
+#define VS_UI_pageNext 16, 48, 16, 16
 #define VS_UI_elementAir 104, 48, 8, 8
 #define VS_UI_elementFire 112, 48, 8, 8
 #define VS_UI_elementEarth 120, 48, 8, 8
@@ -88,6 +88,11 @@
 #define VS_UI_iconCategoryGems 200, 128, 16, 16
 #define VS_UI_iconCategoryMisc 216, 128, 16, 16
 #define VS_UI_iconCategoryOptions 232, 128, 16, 16
+#define VS_UI_aoePlaneArrowUp 220, 48, 9, 11
+#define VS_UI_aoeCenter 232, 48, 7, 7
+#define VS_UI_aoeCursorUpper 232, 56, 10, 7
+#define VS_UI_aoeCursorLower 232, 64, 10, 7
+#define VS_UI_aoePlaneArrowDown 220, 60, 9, 11
 #define VS_UI_labelEQP 96, 128, 16, 16
 #define VS_UI_labelSET 80, 128, 16, 16
 #define VS_UI_textCaution 64, 145, 33, 7

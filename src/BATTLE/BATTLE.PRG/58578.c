@@ -14,6 +14,7 @@
 #include "gpu.h"
 #include "scratch.h"
 #include "vs_inline_c.h"
+#include "src/include/uiTexture.h"
 #include <memory.h>
 #include <stddef.h>
 #include <inline_c.h>
@@ -1088,17 +1089,20 @@ char* vs_battle_limbNames[] = { "", "#HEAD", "#R.ARM", "#L.ARM", "#LEGS", "#TAIL
     "#BODY", "#CHEST", "#ABDOMEN", "#R.LEG", "#L.LEG", "#MOUTH", "#NECK", "#WINGS",
     "#R.ARM", "#L.ARM", "#TARGET", "#WEAPON", "#SHIELD", "#ACCESSORY" };
 
-static int D_800EA670[] = { vs_getXY(4, -8), vs_getXY(4, 2), vs_getXY(-3, -4),
+static int aoeCursorOffsets[] = { vs_getXY(4, -8), vs_getXY(4, 2), vs_getXY(-3, -4),
     vs_getXY(-4, -16), vs_getXY(-4, 4) };
 
-static int D_800EA684[] = { vs_getWH(10, 7), vs_getWH(10, 7), vs_getWH(7, 7),
-    vs_getWH(9, 11), vs_getWH(9, 11) };
+static int aoeCursorSizes[] = { vs_uiWH(VS_UI_aoeCursorUpper),
+    vs_uiWH(VS_UI_aoeCursorLower), vs_uiWH(VS_UI_aoeCenter),
+    vs_uiWH(VS_UI_aoePlaneArrowUp), vs_uiWH(VS_UI_aoePlaneArrowDown) };
 
-static int D_800EA698[] = { vs_getUV0Clut(232, 56, 976, 223),
-    vs_getUV0Clut(232, 64, 976, 223), vs_getUV0Clut(232, 48, 976, 223),
-    vs_getUV0Clut(220, 48, 976, 223), vs_getUV0Clut(220, 60, 976, 223) };
+static int aoeCursorUvs[] = { vs_uiUV0Clut(VS_UI_aoeCursorUpper, 976, 223),
+    vs_uiUV0Clut(VS_UI_aoeCursorLower, 976, 223),
+    vs_uiUV0Clut(VS_UI_aoeCenter, 976, 223),
+    vs_uiUV0Clut(VS_UI_aoePlaneArrowUp, 976, 223),
+    vs_uiUV0Clut(VS_UI_aoePlaneArrowDown, 976, 223) };
 
-static u_char D_800EA6AC = 0;
+static u_char aoeCursorAnimStep = 0;
 
 void func_800C28AC(SVECTOR* position, int arg1)
 {
@@ -1111,7 +1115,7 @@ void func_800C28AC(SVECTOR* position, int arg1)
     gte_rtps2();
     gte_stsxy(&xy);
 
-    D_800EA6AC = (D_800EA6AC + 1) & 0xF;
+    aoeCursorAnimStep = (aoeCursorAnimStep + 1) & 0xF;
 
     if (arg1 == 0) {
         prim = vs_scratch.nextPrim;
@@ -1146,9 +1150,9 @@ void func_800C28AC(SVECTOR* position, int arg1)
         int index = i + arg1 * 2;
 
         prim = vs_battle_setSpriteDefaultTexPage(
-            index == 2 ? vs_battle_cursorBrightnessAnimation[D_800EA6AC] : 0x80,
-            xy + D_800EA670[index], D_800EA684[index], ot);
-        prim[4] = D_800EA698[index];
+            index == 2 ? vs_battle_cursorBrightnessAnimation[aoeCursorAnimStep] : 0x80,
+            xy + aoeCursorOffsets[index], aoeCursorSizes[index], ot);
+        prim[4] = aoeCursorUvs[index];
     }
 }
 

@@ -439,7 +439,7 @@ int func_800C4794(SVECTOR* arg0)
     int stickY = ((VECTOR*)&state->unk38)->vy;
     func_800C1564_flags flags = state->unk0[0].unk4.flags;
     int result;
-    int lockPitch;
+    int adjustingPlane;
     int scale;
     int value;
     MATRIX* m;
@@ -457,16 +457,16 @@ int func_800C4794(SVECTOR* arg0)
     }
 
     func_800C282C();
-    lockPitch = 0;
+    adjustingPlane = 0;
     stickX = vs_battle_mapStickDeadZone(vs_main_stickPosBuf.rStickX);
     stickY = vs_battle_mapStickDeadZone(vs_main_stickPosBuf.rStickY);
     arg0->pad = 0;
 
     if ((offset.pad == 0) || (vs_main_buttonsState & PADRleft)) {
-        lockPitch = 1;
+        adjustingPlane = 1;
     }
 
-    if (lockPitch) {
+    if (adjustingPlane) {
         stickX = stickY >> 3;
 
         if (stickX == 0) {
@@ -643,7 +643,7 @@ int func_800C4794(SVECTOR* arg0)
                  + ((stickX * m->m[0][2] + stickY * m->m[2][2] + ONE / 2) >> 12);
     }
 
-    func_800C28AC(arg0, lockPitch);
+    func_800C28AC(arg0, adjustingPlane);
 
     if (!(D_800EB9B8->unk0[1].unk0 & 0x80)) {
         D_800EB9B8->unk0[1].unk1 = 0;

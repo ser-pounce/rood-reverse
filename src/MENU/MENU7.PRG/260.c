@@ -974,7 +974,7 @@ int vs_menu7_dataMenu(u_char* state)
             rowTypes[row] = 0;
         }
 
-        D_800F4E6B = func_8008A4FC();
+        D_800F4E6B = vs_battle_getSavePointId();
         if (!D_800F4E6B || (vs_main_stateFlags.unkA7 != 0)) {
             rowTypes[0] |= rowTypeDisabled;
         }

@@ -15509,7 +15509,15 @@ void func_8008A4DC(int arg0)
     }
 }
 
-int func_8008A4FC(void)
+/**
+ * Returns the id of the save point Ashley is standing on, or 0 if he is not
+ * on one. Also returns 0 while any of his actor flags 0x504000 are set
+ * (their meaning is not known yet).
+ * The data menu enables Save only when this is nonzero and stores the id as
+ * the save's location (saveLocation); the teleportation menu only allows
+ * teleporting from a save point.
+ */
+int vs_battle_getSavePointId(void)
 {
     vs_ActorPosition sp10;
     u_int temp_a2;

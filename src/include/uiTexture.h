@@ -8,6 +8,9 @@
 #define VS_UI_digitLarge 64, 0, 7, 12
 #define VS_UI_questionMarkSmall 228, 0, 6, 9
 #define VS_UI_questionMarkLarge 234, 0, 7, 10
+#define VS_UI_labelRisk 180, 0, 26, 9
+#define VS_UI_labelWT 208, 0, 19, 9
+#define VS_UI_textWaitingForCommand 144, 9, 84, 7
 #define VS_UI_labelNumber 242, 0, 13, 8
 #define VS_UI_colon 248, 8, 3, 8
 #define VS_UI_dot 32, 9, 5, 7
@@ -139,6 +142,8 @@
 #define vs_uiV_(u, v, w, h) (v)
 #define vs_uiUV(s) vs_uiUV_(s)
 #define vs_uiUV_(u, v, w, h) vs_getUV((u), (v))
+#define vs_uiW(s) vs_uiW_(s)
+#define vs_uiW_(u, v, w, h) (w)
 #define vs_uiWH(s) vs_uiWH_(s)
 #define vs_uiWH_(u, v, w, h) vs_getWH((w), (h))
 #define vs_uiUV0Clut(s, x, y) vs_uiUV0Clut_(s, (x), (y))

@@ -90,9 +90,11 @@ int D_800EBBDC[] = { vs_getXY(10, 18), vs_getXY(80, 18), vs_getXY(10, 22),
 int D_800EBBEC[] = { vs_getXY(10, 10), vs_getXY(80, 10), vs_getXY(10, 26),
     vs_getXY(80, 26) };
 
-char D_800EBBFC[] = { 16, 18, 26, 19 };
+char D_800EBBFC[] = { vs_uiW(VS_UI_labelHP), vs_uiW(VS_UI_labelMP),
+    vs_uiW(VS_UI_labelRisk), vs_uiW(VS_UI_labelWT) };
 
-u_char D_800EBC00[] = { 144, 160, 180, 208 };
+u_char D_800EBC00[] = { vs_uiU(VS_UI_labelHP), vs_uiU(VS_UI_labelMP),
+    vs_uiU(VS_UI_labelRisk), vs_uiU(VS_UI_labelWT) };
 
 int D_800EBC04[] = { vs_getRGB888(45, 224, 207), vs_getRGB888(220, 120, 159),
     vs_getRGB888(66, 207, 52), vs_getRGB888(166, 122, 179) };

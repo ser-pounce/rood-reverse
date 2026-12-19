@@ -213,7 +213,7 @@ int func_80094E18(int, int, D_800F1BAC_t*);
 void func_8009506C(int, int, D_800F1BAC_t*);
 void func_80095258(int, int, D_800F1BAC_t*);
 void func_800957D0(int, int, int);
-void func_800958A4(int, int, D_800F1BAC_t*);
+static void renderBattleAbilityTimingLabel(int, int, D_800F1BAC_t*);
 static void renderChainCountLabel(int, int, D_800F1BAC_t*);
 void func_80095C18(int, int);
 int func_80096254(int, int);
@@ -1871,7 +1871,7 @@ void func_800941FC(void)
             }
             break;
         case 4:
-            func_800958A4(44, 48, label);
+            renderBattleAbilityTimingLabel(44, 48, label);
             label->unkB += vs_gametime_vblanksPerFrame / 2;
 
             if (label->unkB >= 46) {
@@ -2278,7 +2278,7 @@ void func_800957D0(int arg0, int arg1, int arg2)
     p->nextPrim = prim;
 }
 
-void func_800958A4(int x, int y, D_800F1BAC_t* p)
+static void renderBattleAbilityTimingLabel(int x, int y, D_800F1BAC_t* label)
 {
     char* timing[] = { "$TOO   FAST!", "$FAST!", "", "$SLOW!", "$TOO   SLOW!" };
     char* success[] = { "$COOL!", "$GOOD!", "$EXCELLENT!", "$RIGHT   ON!", "$PERFECT!",
@@ -2288,19 +2288,19 @@ void func_800958A4(int x, int y, D_800F1BAC_t* p)
         vs_getRGB888(64, 128, 64), vs_getRGB888(96, 128, 32), vs_getRGB888(128, 128, 0) };
     int step;
 
-    if (p->unkB < 4) {
-        step = p->unkB;
+    if (label->unkB < 4) {
+        step = label->unkB;
         x -= offsets[step];
-    } else if (p->unkB >= 42) {
-        step = 45 - p->unkB;
+    } else if (label->unkB >= 42) {
+        step = 45 - label->unkB;
         x -= offsets[step];
     }
 
-    if (p->unkC != 2) {
-        vs_battle_renderTextRawColor(
-            timing[p->unkC], vs_getXY_2(x, y), colors[p->unkC], VS_SCRATCH->depthOt - 16);
+    if (label->unkC != 2) {
+        vs_battle_renderTextRawColor(timing[label->unkC], vs_getXY_2(x, y),
+            colors[label->unkC], VS_SCRATCH->depthOt - 16);
     } else {
-        vs_battle_renderTextRawColor(success[p->displayTextLen], vs_getXY_2(x, y),
+        vs_battle_renderTextRawColor(success[label->displayTextLen], vs_getXY_2(x, y),
             vs_getRGB888(64, 128, 64), VS_SCRATCH->depthOt - 16);
     }
 }

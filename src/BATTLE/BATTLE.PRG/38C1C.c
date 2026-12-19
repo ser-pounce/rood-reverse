@@ -21,14 +21,6 @@
 #undef VS_38C1C_INCLUDE
 
 typedef struct {
-    u_char unk0[0x4C];
-    SVECTOR position;
-    SVECTOR offset;
-    u_char unk5C[8];
-    MATRIX matrix;
-} func_800A1DE8_t;
-
-typedef struct {
     int words[2];
 } func_800A6798_t;
 
@@ -41,7 +33,7 @@ enum BonePoint {
 static int func_800A3500(int, int);
 static int func_800A17BC(int, int, void*, int*);
 static int getBonePosition(int, int, SVECTOR*, enum BonePoint);
-static MATRIX* func_800A1DE8(int, int, MATRIX*);
+static MATRIX* getBoneWorldMatrix(int, int, MATRIX*);
 static SVECTOR* func_800A4A24(int);
 static D_800F4538_t* func_800A3C34(int, int, int, int);
 static int func_800A3BC4(int, int);
@@ -253,7 +245,7 @@ static int func_800A17BC(int arg0, int arg1, void* arg2, int* arg3)
     vs_WepModels* model;
     UNUSED int _[22];
 
-    *(MATRIX*)arg2 = *func_800A1DE8(arg0, arg1, &D_800F49B8);
+    *(MATRIX*)arg2 = *getBoneWorldMatrix(arg0, arg1, &D_800F49B8);
 
     actor = D_800F4538[arg0];
     if (actor == NULL) {
@@ -401,7 +393,7 @@ static int getBonePosition(int actorId, int bone, SVECTOR* position, enum BonePo
         model = object->unk0.unk68;
     }
 
-    matrix = func_800A1DE8(actorId, bone, &D_800F49B8);
+    matrix = getBoneWorldMatrix(actorId, bone, &D_800F49B8);
 
     if (point == bonePointRoot) {
         setVector(position, matrix->t[0], matrix->t[1], matrix->t[2]);
@@ -438,11 +430,11 @@ static int getBonePosition(int actorId, int bone, SVECTOR* position, enum BonePo
     return 0;
 }
 
-static MATRIX* func_800A1DE8(int actorId, int bone, MATRIX* unused)
+static MATRIX* getBoneWorldMatrix(int actorId, int bone, MATRIX* unused)
 {
     MATRIX zeroTranslation;
     long flag;
-    func_800A1DE8_t* scratch = VS_SCRATCH_AT(func_800A1DE8_t*, 0x35C);
+    D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
     D_800F4538_t* actor = D_800F4538[actorId];
 
     if (actor == NULL) {

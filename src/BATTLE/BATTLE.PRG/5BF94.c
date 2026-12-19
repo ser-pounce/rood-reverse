@@ -1289,7 +1289,8 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
             prim[0] = (((u_long)(prim + 5) << 8) >> 8) | 0x04000000;
             prim[1] = vs_getRGB0Raw(primSprt, color);
             prim[2] = vs_getXY_2(x, y);
-            prim[3] = vs_getUV0Clut(index & 0xFE, (index & 1) * 10 + 76, 864, 223);
+            prim[3] = vs_getUV0Clut((index & 0xFE) + vs_uiU(VS_UI_font),
+                (index & 1) * 10 + vs_uiV(VS_UI_font), 864, 223);
             prim[4] = vs_getWH(width, 10);
 
             if (c == '*' - ' ') {

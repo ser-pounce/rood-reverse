@@ -3,6 +3,7 @@
 
 #define VS_UI_labelHP 144, 0, 16, 9
 #define VS_UI_labelMP 160, 0, 18, 9
+#define VS_UI_font 0, 76, 256, 20
 #define VS_UI_digitSmall 0, 0, 6, 10
 #define VS_UI_digitLarge 64, 0, 7, 12
 #define VS_UI_questionMarkSmall 228, 0, 6, 9
@@ -99,6 +100,28 @@
 #define VS_UI_aoePlaneArrowDown 220, 60, 9, 11
 #define VS_UI_labelEQP 96, 128, 16, 16
 #define VS_UI_labelSET 80, 128, 16, 16
+#define VS_UI_labelWeapon 72, 160, 32, 8
+#define VS_UI_labelShield 76, 168, 28, 8
+#define VS_UI_labelRArm 78, 176, 26, 8
+#define VS_UI_labelLArm 78, 184, 26, 8
+#define VS_UI_labelHead 82, 192, 22, 8
+#define VS_UI_labelBody 82, 200, 22, 8
+#define VS_UI_labelLegs 82, 208, 22, 8
+#define VS_UI_labelHuman 104, 160, 28, 8
+#define VS_UI_labelBeast 104, 168, 26, 8
+#define VS_UI_labelUndead 104, 176, 30, 8
+#define VS_UI_labelPhantom 104, 184, 36, 8
+#define VS_UI_labelDragon 104, 192, 32, 8
+#define VS_UI_labelEvil 104, 200, 18, 8
+#define VS_UI_labelPhysics 144, 160, 30, 8
+#define VS_UI_labelAir 144, 168, 14, 8
+#define VS_UI_labelFire 144, 176, 18, 8
+#define VS_UI_labelEarth 144, 184, 26, 8
+#define VS_UI_labelWater 144, 192, 26, 8
+#define VS_UI_labelLight 144, 200, 22, 8
+#define VS_UI_labelDarkness 144, 208, 36, 8
+#define VS_UI_signMinus 120, 208, 8, 8
+#define VS_UI_signPlus 128, 208, 8, 8
 #define VS_UI_textCaution 64, 145, 33, 7
 #define VS_UI_textCheck 64, 153, 26, 7
 #define VS_UI_textInformation 96, 153, 50, 7

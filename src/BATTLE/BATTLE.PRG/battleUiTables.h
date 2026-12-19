@@ -1,6 +1,7 @@
 #pragma once
 #include "common.h"
 #include "gpu.h"
+#include "src/include/uiTexture.h"
 #include <libgte.h>
 #include <libgpu.h>
 
@@ -53,11 +54,12 @@ static const struct {
 static CVECTOR const D_80069134[] = { { 208, 208, 208 }, { 64, 192, 255 },
     { 255, 208, 48 }, { 160, 224, 96 } };
 
-static RECT const D_80069144[] = { { 72, 160, 32, 8 }, { 76, 168, 28, 8 },
-    { 78, 176, 26, 8 }, { 78, 184, 26, 8 }, { 82, 192, 22, 8 }, { 82, 200, 22, 8 },
-    { 82, 208, 22, 8 } };
+static RECT const D_80069144[] = { { VS_UI_labelWeapon }, { VS_UI_labelShield },
+    { VS_UI_labelRArm }, { VS_UI_labelLArm }, { VS_UI_labelHead }, { VS_UI_labelBody },
+    { VS_UI_labelLegs } };
 
-static RECT const D_8006917C[] = { { 104, 160, 28, 8 }, { 104, 168, 26, 8 },
-    { 104, 176, 30, 8 }, { 104, 184, 36, 8 }, { 104, 192, 32, 8 }, { 104, 200, 18, 8 },
-    { 144, 160, 30, 8 }, { 144, 168, 14, 8 }, { 144, 176, 18, 8 }, { 144, 184, 26, 8 },
-    { 144, 192, 26, 8 }, { 144, 200, 22, 8 }, { 144, 208, 36, 8 } };
+static RECT const D_8006917C[] = { { VS_UI_labelHuman }, { VS_UI_labelBeast },
+    { VS_UI_labelUndead }, { VS_UI_labelPhantom }, { VS_UI_labelDragon },
+    { VS_UI_labelEvil }, { VS_UI_labelPhysics }, { VS_UI_labelAir }, { VS_UI_labelFire },
+    { VS_UI_labelEarth }, { VS_UI_labelWater }, { VS_UI_labelLight },
+    { VS_UI_labelDarkness } };

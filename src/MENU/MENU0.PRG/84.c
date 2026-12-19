@@ -6,6 +6,7 @@
 #include "src/BATTLE/BATTLE.PRG/mpd.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
 #include "src/MENU/menuCommon.h"
+#include "src/include/uiTexture.h"
 #include "build/assets/MENU/MENU0.PRG/magic.h"
 #include "build/assets/MENU/MENU0.PRG/teleportation.h"
 #include "gpu.h"
@@ -237,14 +238,10 @@ static u_char levelCursorAnimStep;
 #define SPELL_LEVEL_COUNT 4
 
 #define LEVEL_BUTTON_POS(level) ((96 + (level) * 32) | vs_getXY(0, 100))
-#define LEVEL_BUTTON_SIZE vs_getWH(32, 16)
-#define LEVEL_BUTTON_UV_SELECTED vs_getUV0Clut(192, 112, 976, 223)
-#define LEVEL_BUTTON_UV_DIM vs_getUV0Clut(192, 112, 992, 223)
-#define LEVEL_SEMI_TRANS (primSemiTrans << 24)
 #define LEVEL_LABEL_GLYPH(fromEnd)                                                       \
     prim[-3 - 5 * (fromEnd)] =                                                           \
         (u_short)prim[-3 - 5 * (fromEnd)] | (getClut(848, 223) << 16);                   \
-    prim[-5 - 5 * (fromEnd)] |= LEVEL_SEMI_TRANS
+    prim[-5 - 5 * (fromEnd)] |= (primSemiTrans << 24)
 #define LEVEL_LABEL_MODE(glyphCount)                                                     \
     prim[-2 - 5 * (glyphCount)] =                                                        \
         vs_getTpage(768, 0, clut4Bit, semiTransparencyFull, ditheringOff)
@@ -458,8 +455,8 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
                 prim = vs_battle_setSpriteDefaultTexPage(
                     vs_battle_cursorBrightnessAnimation[levelCursorAnimStep],
-                    LEVEL_BUTTON_POS(level), LEVEL_BUTTON_SIZE, ot);
-                prim[4] = LEVEL_BUTTON_UV_SELECTED;
+                    LEVEL_BUTTON_POS(level), vs_uiWH(VS_UI_levelButton), ot);
+                prim[4] = VS_UI_levelButtonActiveUV0Clut;
 
                 levelCursorAnimStep = (levelCursorAnimStep + (level == i)) & 0xF;
 
@@ -469,8 +466,8 @@ int warlockMagicMenu(u_int initShortcutInvoked)
                     spellLevels[level], LEVEL_LABEL_POS(level, 0), NULL);
 
                 prim = vs_battle_setSpriteDefaultTexPage(
-                    64, LEVEL_BUTTON_POS(level), LEVEL_BUTTON_SIZE, ot);
-                prim[4] = LEVEL_BUTTON_UV_DIM;
+                    64, LEVEL_BUTTON_POS(level), vs_uiWH(VS_UI_levelButton), ot);
+                prim[4] = VS_UI_levelButtonInactiveUV0Clut;
 
             } else {
 
@@ -480,9 +477,9 @@ int warlockMagicMenu(u_int initShortcutInvoked)
                     spellLevels[SPELL_LEVEL_COUNT], LEVEL_LABEL_POS(level, 3), NULL);
 
                 prim = vs_battle_setSpriteDefaultTexPage(
-                    0, LEVEL_BUTTON_POS(level), LEVEL_BUTTON_SIZE, ot);
+                    0, LEVEL_BUTTON_POS(level), vs_uiWH(VS_UI_levelButton), ot);
                 prim[1] = vs_getRGB0(primSprt, 0x00, 0x20, 0x60);
-                prim[4] = LEVEL_BUTTON_UV_DIM;
+                prim[4] = VS_UI_levelButtonInactiveUV0Clut;
             }
 
             LEVEL_LABEL_GLYPH(0);
@@ -497,8 +494,8 @@ int warlockMagicMenu(u_int initShortcutInvoked)
         }
 
         prim = vs_battle_setSpriteDefaultTexPage(
-            128, vs_getXY(80, 100), vs_getWH(16, 16), ot);
-        prim[4] = vs_getUV0Clut(80, 48, 976, 223);
+            128, vs_getXY(80, 100), vs_uiWH(VS_UI_levelArrow), ot);
+        prim[4] = vs_uiUV0Clut(VS_UI_levelArrow, 976, 223);
 
         prim += 6;
 
@@ -525,10 +522,6 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 }
 
 #undef LEVEL_BUTTON_POS
-#undef LEVEL_BUTTON_SIZE
-#undef LEVEL_BUTTON_UV_SELECTED
-#undef LEVEL_BUTTON_UV_DIM
-#undef LEVEL_SEMI_TRANS
 #undef LEVEL_LABEL_GLYPH
 #undef LEVEL_LABEL_MODE
 #undef LEVEL_LABEL_POS

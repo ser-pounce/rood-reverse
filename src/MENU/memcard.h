@@ -25,6 +25,7 @@
 #include "build/assets/MENU/MCMAN.BIN.h"
 #include "build/src/include/lbas.h"
 #include "vs_string.h"
+#include "src/include/uiTexture.h"
 #include <libapi.h>
 #include <libetc.h>
 #include <string.h>
@@ -1104,15 +1105,16 @@ enum vs_fileMenuUiIds_e {
  */
 static void drawSaveInfoUI(int xy, enum vs_fileMenuUiIds_e id)
 {
-    static int saveInfoUVClut[] = { vs_getUV0Clut(248, 8, 832, 223),
-        vs_getUV0Clut(242, 0, 832, 223), vs_getUV0Clut(224, 120, 848, 223),
-        vs_getUV0Clut(128, 56, 848, 223), vs_getUV0Clut(224, 112, 848, 223),
-        vs_getUV0Clut(104, 56, 848, 223), vs_getUV0Clut(170, 76, 864, 223),
-        vs_getUV0Clut(144, 0, 864, 223), vs_getUV0Clut(160, 0, 864, 223),
-        vs_getUV0Clut(32, 9, 832, 223) };
-    static int saveInfoWh[] = { vs_getXY(3, 8), vs_getXY(13, 8), vs_getXY(17, 8),
-        vs_getXY(22, 8), vs_getXY(26, 8), vs_getXY(19, 8), vs_getXY(10, 10),
-        vs_getXY(16, 9), vs_getXY(18, 9), vs_getXY(5, 7) };
+    static int saveInfoUVClut[] = { vs_uiUV0Clut(VS_UI_colon, 832, 223),
+        vs_uiUV0Clut(VS_UI_labelNumber, 832, 223), vs_uiUV0Clut(VS_UI_labelMAP, 848, 223),
+        vs_uiUV0Clut(VS_UI_labelSAVE, 848, 223), vs_uiUV0Clut(VS_UI_labelCLEAR, 848, 223),
+        vs_uiUV0Clut(VS_UI_labelTIME, 848, 223), vs_uiUV0Clut(VS_UI_percent, 864, 223),
+        vs_uiUV0Clut(VS_UI_labelHP, 864, 223), vs_uiUV0Clut(VS_UI_labelMP, 864, 223),
+        vs_uiUV0Clut(VS_UI_dot, 832, 223) };
+    static int saveInfoWh[] = { vs_uiWH(VS_UI_colon), vs_uiWH(VS_UI_labelNumber),
+        vs_uiWH(VS_UI_labelMAP), vs_uiWH(VS_UI_labelSAVE), vs_uiWH(VS_UI_labelCLEAR),
+        vs_uiWH(VS_UI_labelTIME), vs_uiWH(VS_UI_percent), vs_uiWH(VS_UI_labelHP),
+        vs_uiWH(VS_UI_labelMP), vs_uiWH(VS_UI_dot) };
     drawSprt(xy, saveInfoUVClut[id], saveInfoWh[id], 0xC);
 }
 
@@ -1924,7 +1926,8 @@ static void drawFileMenu(int framebuf)
         drawSprt(vs_getXY(256, 187 - i), (187 - i) << 8, vs_getWH(64, 1),
             (((int)(x + new_var)) >> 6) | (((4 - i) << 21) | new_var));
     }
-    drawSprt(vs_getXY(10, 181), vs_getUV0Clut(64, 145, 848, 223), vs_getWH(33, 7),
+    drawSprt(vs_getXY(10, 181), vs_uiUV0Clut(VS_UI_textCaution, 848, 223),
+        vs_uiWH(VS_UI_textCaution),
         getTPage(clut4Bit, semiTransparencyHalf, 768, 0)); // "Caution"
     DrawSync(0);
     sharedPrimBuf.tag = vs_getTag(sharedPrimBuf.prim.tile, primAddrNull);
@@ -1933,7 +1936,8 @@ static void drawFileMenu(int framebuf)
     sharedPrimBuf.prim.tile.wh = vs_getWH(320, 52);
     DrawPrim(&sharedPrimBuf); // Message dialog background
     if (selectCursorXy != 0) {
-        drawSprt(selectCursorXy, vs_getUV0Clut(32, 48, 896, 223), vs_getWH(16, 16),
+        drawSprt(selectCursorXy, vs_uiUV0Clut(VS_UI_menuCursor, 896, 223),
+            vs_uiWH(VS_UI_menuCursor),
             (cursorFileOpSaturation[selectCursorColor] << 16)
                 | getTPage(clut4Bit, semiTransparencyHalf, 768, 0));
         selectCursorColor = (selectCursorColor + 1) & 0xF;

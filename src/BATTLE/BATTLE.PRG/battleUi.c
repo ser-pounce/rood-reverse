@@ -5,6 +5,7 @@
 #include "src/GIM/SCREFF2.PRG/0.h"
 #include "src/SLUS_010.40/actions.h"
 #include "gpu.h"
+#include "src/include/uiTexture.h"
 
 u_char D_800EB708[] = { 0x10, 0x11, 0x90, 0x55, 0xD5, 0x69, 0x12, 0x15, 0x41, 0x59, 0x51,
     0x55, 0x55, 0x55, 0x15, 0x90, 0x15, 0x50, 0x45, 0x64, 0x55, 0x41, 0x59, 0x55, 0x55,
@@ -142,15 +143,20 @@ int D_800EBCEC[] = { vs_getXY(8, 8), vs_getXY(24, 8), vs_getXY(16, 0), vs_getXY(
     vs_getXY(8, 16), vs_getXY(0, 8), vs_getXY(24, 8), vs_getXY(16, 0), vs_getXY(16, 8),
     vs_getXY(8, 16) };
 
-int D_800EBD14[] = { vs_getWH(12, 20), vs_getWH(12, 18), vs_getWH(12, 12),
-    vs_getWH(12, 14), vs_getWH(28, 24), vs_getWH(18, 20), vs_getWH(16, 22),
-    vs_getWH(12, 12), vs_getWH(12, 14), vs_getWH(28, 24) };
+int D_800EBD14[] = { vs_uiWH(VS_UI_limbRightArmNormalMode),
+    vs_uiWH(VS_UI_limbLeftArmNormalMode), vs_uiWH(VS_UI_limbHead),
+    vs_uiWH(VS_UI_limbBody), vs_uiWH(VS_UI_limbLegs),
+    vs_uiWH(VS_UI_limbRightArmBattleMode), vs_uiWH(VS_UI_limbLeftArmBattleMode),
+    vs_uiWH(VS_UI_limbHead), vs_uiWH(VS_UI_limbBody), vs_uiWH(VS_UI_limbLegs) };
 
-int D_800EBD3C[] = { vs_getUV0Clut(16, 184, 832, 223), vs_getUV0Clut(32, 160, 832, 223),
-    vs_getUV0Clut(0, 160, 832, 223), vs_getUV0Clut(0, 172, 832, 223),
-    vs_getUV0Clut(44, 160, 832, 223), vs_getUV0Clut(12, 160, 832, 223),
-    vs_getUV0Clut(32, 184, 832, 223), vs_getUV0Clut(0, 160, 832, 223),
-    vs_getUV0Clut(0, 172, 832, 223), vs_getUV0Clut(44, 160, 832, 223) };
+int D_800EBD3C[] = { vs_uiUV0Clut(VS_UI_limbRightArmNormalMode, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbLeftArmNormalMode, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbHead, 832, 223), vs_uiUV0Clut(VS_UI_limbBody, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbLegs, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbRightArmBattleMode, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbLeftArmBattleMode, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbHead, 832, 223), vs_uiUV0Clut(VS_UI_limbBody, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbLegs, 832, 223) };
 
 u_short D_800EBD64 = 0;
 

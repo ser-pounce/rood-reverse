@@ -15,6 +15,7 @@
 #include "gpu.h"
 #include "scratch.h"
 #include "vs_string.h"
+#include "src/include/uiTexture.h"
 #include <libetc.h>
 #undef VS_58EC_INCLUDE
 
@@ -408,11 +409,14 @@ void vs_mainMenu_setMenuCommand(enum vs_mainMenu_menuCommands action)
 static void renderMenuCommand(void)
 {
     static int actionYPos = 0;
-    static u_short menuActionUvs[] = { vs_getUV(0, 0), vs_getUV(0, 64), vs_getUV(64, 64),
-        vs_getUV(100, 64), vs_getUV(132, 64), vs_getUV(188, 64), vs_getUV(0, 74) };
-    static int menuActionRenderPostitions[] = { vs_getXY(0, 0), vs_getXY(62, 10),
-        vs_getXY(36, 10), vs_getXY(30, 10), vs_getXY(56, 10), vs_getXY(30, 10),
-        vs_getXY(32, 10), vs_getXY(0, 0) };
+    static u_short menuActionUvs[] = { vs_getUV(0, 0), vs_uiUV(VS_UI_menuCommandCommand),
+        vs_uiUV(VS_UI_menuCommandMenu), vs_uiUV(VS_UI_menuCommandNum),
+        vs_uiUV(VS_UI_menuCommandWarning), vs_uiUV(VS_UI_menuCommandHelp),
+        vs_uiUV(VS_UI_menuCommandInfo) };
+    static int menuActionSizes[] = { vs_getXY(0, 0), vs_uiWH(VS_UI_menuCommandCommand),
+        vs_uiWH(VS_UI_menuCommandMenu), vs_uiWH(VS_UI_menuCommandNum),
+        vs_uiWH(VS_UI_menuCommandWarning), vs_uiWH(VS_UI_menuCommandHelp),
+        vs_uiWH(VS_UI_menuCommandInfo), vs_getXY(0, 0) };
 
     u_long* prim;
     int action = menuActionCurrent;
@@ -432,9 +436,8 @@ static void renderMenuCommand(void)
 
     if (action != 0) {
         prim = vs_battle_setSprite((1 << 8) | 128,
-            (312 - (menuActionRenderPostitions[action] & 0xFF))
-                | ((actionYPos - 4) << 16),
-            menuActionRenderPostitions[action], vs_scratch.frontOt);
+            (312 - (menuActionSizes[action] & 0xFF)) | ((actionYPos - 4) << 16),
+            menuActionSizes[action], vs_scratch.frontOt);
         prim[1] = vs_getTpage(768, 0, clut4Bit, semiTransparencyFull, ditheringOff);
         prim[4] = menuActionUvs[action] | vs_getUV0Clut(0, 0, 848, 223);
     }
@@ -497,13 +500,13 @@ int vs_mainMenu_renderCursor(u_int animStep, int xy)
     int cursorAnimStep = animStep >> (vs_mainMenu_cursorColor * 8);
 
     u_long* prim = vs_battle_setSpriteDefaultTexPage(
-        vs_battle_cursorBrightnessAnimation[cursorAnimStep], xy, vs_getWH(16, 16),
-        vs_scratch.frontOt);
+        vs_battle_cursorBrightnessAnimation[cursorAnimStep], xy,
+        vs_uiWH(VS_UI_menuCursor), vs_scratch.frontOt);
 
     if (vs_mainMenu_cursorColor == 0) {
-        clut = vs_getUV0Clut(32, 48, 896, 223);
+        clut = vs_uiUV0Clut(VS_UI_menuCursor, 896, 223);
     } else {
-        clut = vs_getUV0Clut(32, 48, 928, 223);
+        clut = vs_uiUV0Clut(VS_UI_menuCursor, 928, 223);
     }
 
     prim[4] = clut;

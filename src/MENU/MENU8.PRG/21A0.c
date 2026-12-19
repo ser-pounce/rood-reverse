@@ -13,6 +13,7 @@
 #include "gpu.h"
 #include "scratch.h"
 #include "vs_string.h"
+#include "src/include/uiTexture.h"
 #include <libetc.h>
 
 static u_char weaponId;
@@ -161,8 +162,8 @@ static void renderRenameMenu(int xOffset)
     vs_mainmenu_renderButton(buttonIdSquare, (-xOffset + 16), 66, 0);
     vs_mainmenu_renderButton(buttonIdTriangle, (-xOffset + 16), 82, 0);
     prim = vs_battle_setSpriteDefault(
-        vs_getWH(16, 16), ((-xOffset + 16) & 0xFFFF) | (34 << 16));
-    prim[4] = vs_getUV0Clut(176, 112, 944, 223);
+        vs_uiWH(VS_UI_padStartButton), ((-xOffset + 16) & 0xFFFF) | (34 << 16));
+    prim[4] = vs_uiUV0Clut(VS_UI_padStartButton, 944, 223);
 
     prim += 6;
 

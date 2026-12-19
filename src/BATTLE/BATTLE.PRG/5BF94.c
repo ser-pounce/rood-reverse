@@ -16,6 +16,7 @@
 #include "battleUnk.h"
 #include "cameraPrivate.h"
 #include "gim.h"
+#include "src/include/uiTexture.h"
 #include "src/SLUS_010.40/main.h"
 #include "src/SLUS_010.40/31724.h"
 #include "src/SLUS_010.40/32154.h"
@@ -1293,7 +1294,7 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
 
             if (c == '*' - ' ') {
                 prim[2] = vs_getXY_2(x - 1, y - 1);
-                prim[3] = vs_getUV0Clut(232, 75, 864, 223);
+                prim[3] = vs_uiUV0Clut(VS_UI_fontAsterisk, 864, 223);
                 prim[4] = vs_getWH(width, 11);
             }
 
@@ -8490,10 +8491,12 @@ static TextOffset D_800EC284[][2] = { { { 60, -40, 0, 0 }, { -40, 85, 3, 0 } },
     { { 70, -30, 0, 3 }, { -27, 80, 3, 2 } }, { { 45, -40, 0, 1 }, { -35, 80, 3, 1 } },
     { { 65, -35, 0, 3 }, { -22, 80, 3, 2 } }, { { 45, -40, 0, 1 }, { -40, 90, 3, 1 } } };
 
-static int D_800EC2CC[] = { vs_getWH(33, 7), vs_getWH(50, 7), vs_getWH(26, 7) };
+static int D_800EC2CC[] = { vs_uiWH(VS_UI_textCaution), vs_uiWH(VS_UI_textInformation),
+    vs_uiWH(VS_UI_textCheck) };
 
-static int D_800EC2D8[] = { vs_getUV0Clut(64, 145, 848, 223),
-    vs_getUV0Clut(96, 153, 848, 223), vs_getUV0Clut(64, 153, 848, 223) };
+static int D_800EC2D8[] = { vs_uiUV0Clut(VS_UI_textCaution, 848, 223),
+    vs_uiUV0Clut(VS_UI_textInformation, 848, 223),
+    vs_uiUV0Clut(VS_UI_textCheck, 848, 223) };
 
 static u_char D_800EC2E4 = 1;
 

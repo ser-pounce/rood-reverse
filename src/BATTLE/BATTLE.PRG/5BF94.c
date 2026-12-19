@@ -3000,7 +3000,7 @@ void renderStatBar(int colorIndex, int current, int max)
     }
 }
 
-void func_800C9CB4(int arg0, int arg1, int arg2)
+static void renderStatusIcon(int arg0, int arg1, int arg2)
 {
     int var_s1;
     int var_s2;
@@ -3342,10 +3342,10 @@ void func_800CA2DC(void)
     }
 
     D_800EB9D0[3] = j & 0xF;
-    func_800C9CB4(D_800EB9D0[2], k + 16, 1);
-    func_800C9CB4(D_800EB9D0[1], k, 1);
-    func_800C9CB4(D_800EB9D0[1], k + 16, 0);
-    func_800C9CB4(D_800EB9D0[0], k, 0);
+    renderStatusIcon(D_800EB9D0[2], k + 16, 1);
+    renderStatusIcon(D_800EB9D0[1], k, 1);
+    renderStatusIcon(D_800EB9D0[1], k + 16, 0);
+    renderStatusIcon(D_800EB9D0[0], k, 0);
 
     k = 0x80000 - D_800EB9B0;
     nextPrim -= 4;

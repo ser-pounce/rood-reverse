@@ -1097,8 +1097,7 @@ static int aoeCursorSizes[] = { vs_uiWH(VS_UI_aoeCursorUpper),
     vs_uiWH(VS_UI_aoePlaneArrowUp), vs_uiWH(VS_UI_aoePlaneArrowDown) };
 
 static int aoeCursorUvs[] = { vs_uiUV0Clut(VS_UI_aoeCursorUpper, 976, 223),
-    vs_uiUV0Clut(VS_UI_aoeCursorLower, 976, 223),
-    vs_uiUV0Clut(VS_UI_aoeCenter, 976, 223),
+    vs_uiUV0Clut(VS_UI_aoeCursorLower, 976, 223), vs_uiUV0Clut(VS_UI_aoeCenter, 976, 223),
     vs_uiUV0Clut(VS_UI_aoePlaneArrowUp, 976, 223),
     vs_uiUV0Clut(VS_UI_aoePlaneArrowDown, 976, 223) };
 

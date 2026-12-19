@@ -225,7 +225,7 @@ void func_8008B1FC(void*);
 void func_8008B590(MATRIX*, int);
 void func_8008B8F8(char (*arg0)[12]);
 void func_8008B960(int, int, int);
-static D_800F1D08_t* findRoomDoors(int, int, int);
+static D_800F1D08_t* findDoorsAtTile(int, int, int);
 MpdRoomSectionA* func_8008BC04(int, int, int);
 int func_8008BEBC(MpdRoomSectionA* arg0);
 int func_8008BF48(MpdRoomSectionA*);
@@ -5186,10 +5186,10 @@ int func_80074BAC(int actorIndex, ActorLocation* position)
                     if (flags & 0x20000000) {
                         doors = NULL;
                     } else {
-                        doors = findRoomDoors(0, 0, cellIndex >> 16);
+                        doors = findDoorsAtTile(0, 0, cellIndex >> 16);
                     }
                 } else {
-                    doors = findRoomDoors(coordinates->unk0.x, coordinates->unk0.z,
+                    doors = findDoorsAtTile(coordinates->unk0.x, coordinates->unk0.z,
                         coordinates->unk0.surface);
                 }
 
@@ -5230,10 +5230,10 @@ int func_80074BAC(int actorIndex, ActorLocation* position)
         if ((u_int)(flags + 1) >= 2) {
             destination.zndId = flags / 65536;
             destination.mpdId = flags % 65536;
-            destination.x = destination.targetTile.x = coordinates->unk0.x;
-            destination.z = destination.targetTile.z = coordinates->unk0.z;
-            destination.targetTile.surface = coordinates->unk0.surface;
-            destination.targetTile.arrivalSurface = 7;
+            destination.x = destination.triggerTile.x = coordinates->unk0.x;
+            destination.z = destination.triggerTile.z = coordinates->unk0.z;
+            destination.triggerTile.surface = coordinates->unk0.surface;
+            destination.triggerTile.arrivalSurface = 7;
             destination.facing = coordinates->unk0.extra >> 6;
             destination.walkForward = 0;
             destination.faceCamera = 0;
@@ -8860,7 +8860,7 @@ int func_8007C694(int arg0, int arg1, int arg2, int effect, int speed)
 
     vs_battle_spawnPoint.x = arg1;
     vs_battle_spawnPoint.z = arg2;
-    vs_battle_spawnPoint.targetTile.arrivalSurface = 0;
+    vs_battle_spawnPoint.triggerTile.arrivalSurface = 0;
 
     vs_battle_getActorPosition(0, &sp10);
 
@@ -15130,7 +15130,7 @@ void func_80089888(void)
     func_8009D458();
     sp28.unk0_0 = vs_battle_spawnPoint.x;
     sp28.unk0_16 = vs_battle_spawnPoint.z;
-    sp28.unk0_8 = vs_battle_spawnPoint.targetTile.arrivalSurface;
+    sp28.unk0_8 = vs_battle_spawnPoint.triggerTile.arrivalSurface;
     sp28.unk0_24 = vs_battle_spawnPoint.facing * 64;
     func_800A30A0(0, &sp28, -0x800, 2);
 
@@ -16133,14 +16133,15 @@ void func_8008B960(int arg0, int arg1, int arg2)
         temp_t4 = vs_battle_roomData.header.doorSectionLen / 12;
         var_s0 = vs_battle_roomData.doorSection;
         for (i = 0; i < temp_t4; ++i, ++var_s0) {
-            if ((arg2 >= 2) && (var_s0->targetTile.surface == arg2)) {
+            if ((arg2 >= 2) && (var_s0->triggerTile.surface == arg2)) {
                 break;
             }
-            if (var_s0->targetTile.surface == arg2) {
+            if (var_s0->triggerTile.surface == arg2) {
                 for (j = 0; j < 9; ++j) {
                     int new_var = 1;
-                    if ((var_s0->targetTile.x == ((arg0 - new_var) + (j - ((j / 3) * 3))))
-                        && (var_s0->targetTile.z == ((arg1 - new_var) + (j / 3)))) {
+                    if ((var_s0->triggerTile.x
+                            == ((arg0 - new_var) + (j - ((j / 3) * 3))))
+                        && (var_s0->triggerTile.z == ((arg1 - new_var) + (j / 3)))) {
                         break;
                     }
                 }
@@ -16166,7 +16167,7 @@ void func_8008B960(int arg0, int arg1, int arg2)
     }
 }
 
-static D_800F1D08_t* findRoomDoors(int x, int z, int surface)
+static D_800F1D08_t* findDoorsAtTile(int x, int z, int surface)
 {
     vs_Warp* var_s0;
     int temp_s1;
@@ -16182,9 +16183,9 @@ static D_800F1D08_t* findRoomDoors(int x, int z, int surface)
 
         for (i = 0; i < temp_s1; ++i, ++var_s0) {
             new_var = var_s0;
-            if (((surface >= 2) && (new_var->targetTile.surface == surface))
-                || ((var_s0->targetTile.x == x) && (var_s0->targetTile.z == z)
-                    && (var_s0->targetTile.surface == surface))) {
+            if (((surface >= 2) && (new_var->triggerTile.surface == surface))
+                || ((var_s0->triggerTile.x == x) && (var_s0->triggerTile.z == z)
+                    && (var_s0->triggerTile.surface == surface))) {
                 do {
                     D_800F1D08.values[D_800F1D08.count++] = var_s0;
                 } while (0);
@@ -16515,7 +16516,7 @@ void func_8008C538(void)
         }
     }
 
-    temp_a0 = D_800F1CC8.targetTile.arrivalSurface;
+    temp_a0 = D_800F1CC8.triggerTile.arrivalSurface;
     if (temp_a0 >= 2) {
         func_8008C6B4(temp_a0 - 2, -1);
     }

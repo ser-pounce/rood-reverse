@@ -2651,7 +2651,7 @@ int vs_battle_script_68_warp(u_char* script, UNUSED short slot)
         warp.mpdId = script[2];
         warp.x = script[3];
         warp.z = script[5];
-        warp.targetTile.arrivalSurface = script[4];
+        warp.triggerTile.arrivalSurface = script[4];
         warp.facing = script[6];
         warp.walkForward = script[7];
         warp.faceCamera = script[7] >> 1;

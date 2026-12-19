@@ -3,6 +3,10 @@
 
 #define VS_UI_labelHP 144, 0, 16, 9
 #define VS_UI_labelMP 160, 0, 18, 9
+#define VS_UI_digitSmall 0, 0, 6, 10
+#define VS_UI_digitLarge 64, 0, 7, 12
+#define VS_UI_questionMarkSmall 228, 0, 6, 9
+#define VS_UI_questionMarkLarge 234, 0, 7, 10
 #define VS_UI_labelNumber 242, 0, 13, 8
 #define VS_UI_colon 248, 8, 3, 8
 #define VS_UI_dot 32, 9, 5, 7

@@ -1124,8 +1124,10 @@ static void drawSaveInfoUI(int xy, enum vs_fileMenuUiIds_e id)
 static void drawInteger(int xy, u_int value, u_int placeDivisor)
 {
     do {
-        drawSprt(xy, vs_getUV0Clut(((value / placeDivisor) * 6), 0, 832, 223),
-            vs_getWH(6, 10), getTPage(0, 0, 768, 0));
+        drawSprt(xy,
+            vs_getUV0Clut(((value / placeDivisor) * 6) + vs_uiU(VS_UI_digitSmall),
+                vs_uiV(VS_UI_digitSmall), 832, 223),
+            vs_uiWH(VS_UI_digitSmall), getTPage(0, 0, 768, 0));
         value = value % placeDivisor;
         placeDivisor /= 10;
         xy += 5;
@@ -1218,8 +1220,9 @@ static void drawHPMP(int xy, enum statType_e stat, u_int currentValue, u_int max
     placeDivisor = digitDivisors[currentValueDigits];
     do {
         drawSprt(xy - vs_getXY(0, 1),
-            (((currentValue / placeDivisor) << 3) + 64) | (getClut(832, 223) << 16),
-            vs_getWH(7, 12), getTPage(0, 0, 768, 0));
+            (((currentValue / placeDivisor) << 3) + vs_uiU(VS_UI_digitLarge))
+                | (getClut(832, 223) << 16),
+            vs_uiWH(VS_UI_digitLarge), getTPage(0, 0, 768, 0));
         currentValue = currentValue % placeDivisor;
         placeDivisor /= 10;
         xy += 6;

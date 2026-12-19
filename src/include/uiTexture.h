@@ -136,6 +136,40 @@
 #define VS_UI_limbRightArmNormalMode 16, 184, 12, 20
 #define VS_UI_limbLeftArmBattleMode 32, 184, 16, 22
 
+#define VS_UI_abilityTimingCue 192, 0, 22, 32
+#define VS_UI_statusTextStrIntFragment 0, 64, 36, 12
+#define VS_UI_statusTextStr 0, 64, 24, 12
+#define VS_UI_statusTextInt 24, 64, 20, 12
+#define VS_UI_statusTextAgl 44, 64, 24, 12
+#define VS_UI_statusTextUp 224, 64, 16, 12
+#define VS_UI_statusTextDown 212, 76, 32, 12
+#define VS_UI_statusTextParalysisFragment 150, 64, 26, 12
+#define VS_UI_statusTextQuicken 68, 64, 40, 12
+#define VS_UI_statusTextSilent 108, 64, 30, 12
+#define VS_UI_statusTextParalysis 138, 64, 50, 12
+#define VS_UI_statusTextPoison 188, 64, 36, 12
+#define VS_UI_statusTextNumbness 0, 76, 52, 12
+#define VS_UI_statusTextCurse 52, 76, 30, 12
+#define VS_UI_statusTextRegenerate 144, 88, 58, 12
+#define VS_UI_statusTextMagicWard 120, 76, 60, 12
+#define VS_UI_statusTextEquip 180, 76, 30, 12
+#define VS_UI_statusTextPlus 136, 88, 8, 12
+#define VS_UI_statusTextResist 104, 88, 32, 12
+#define VS_UI_statusTextWaterResistFragment 76, 88, 40, 12
+#define VS_UI_statusTextAir 0, 88, 16, 12
+#define VS_UI_statusTextFire 20, 88, 20, 12
+#define VS_UI_statusTextEarth 40, 88, 30, 12
+#define VS_UI_statusTextWater 72, 88, 32, 12
+#define VS_UI_statChangeHP 102, 76, 16, 12
+#define VS_UI_statChangeMP 220, 100, 18, 12
+#define VS_UI_statChangeRisk 152, 52, 26, 12
+#define VS_UI_limbDebuffPercent200 182, 40, 30, 12
+#define VS_UI_limbDebuffPercent50 214, 40, 24, 12
+#define VS_UI_limbDebuffRisk 152, 52, 28, 12
+#define VS_UI_limbDebuffAttack 180, 52, 40, 12
+#define VS_UI_limbDebuffParry 220, 52, 30, 12
+#define VS_UI_limbDebuffMove 216, 28, 28, 12
+
 #define vs_uiU(s) vs_uiU_(s)
 #define vs_uiU_(u, v, w, h) (u)
 #define vs_uiV(s) vs_uiV_(s)
@@ -158,3 +192,7 @@
 #define vs_uiSetUV4__(prim, u, v, w, h)                                                  \
     setUV4(prim, (u), (v), (u) + (w) - 1, (v), (u), (v) + (h) - 1, (u) + (w) - 1,        \
         (v) + (h) - 1)
+#define vs_uiSetUV4Ext(prim, s) vs_uiSetUV4Ext_(prim, s)
+#define vs_uiSetUV4Ext_(...) vs_uiSetUV4Ext__(__VA_ARGS__)
+#define vs_uiSetUV4Ext__(prim, u, v, w, h)                                               \
+    setUV4(prim, (u), (v), (u) + (w), (v), (u), (v) + (h), (u) + (w), (v) + (h))

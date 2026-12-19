@@ -2822,7 +2822,7 @@ void func_800970BC(void)
     setXY4(prim, D_800F2280.vx - 11, D_800F2280.vy - 32, D_800F2280.vx + 11,
         D_800F2280.vy - 32, D_800F2280.vx - 11, D_800F2280.vy, D_800F2280.vx + 11,
         D_800F2280.vy);
-    setUV4(prim, 0xC0, 0, 0xD6, 0, 0xC0, 0x20, 0xD6, 0x20);
+    vs_uiSetUV4Ext(prim, VS_UI_abilityTimingCue);
     setRGB0(prim, 0xF0, 0x40, 0x20);
     setTPage(prim, 0, 0, 448, 256);
     setClut(prim, 960, 221);

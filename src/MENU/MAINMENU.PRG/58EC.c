@@ -487,9 +487,9 @@ void vs_mainmenu_renderButton(
         before = vs_scratch.frontOt;
     }
 
-    vs_battle_setSpriteDefaultTexPage(
-        128, vs_getXY_2(x, y), vs_getWH(16, 16), before)[4] =
-        vs_getUV0Clut((buttonId & 3) * 16, ((buttonId & 4) * 4) + 128, 944, 223);
+    vs_battle_setSpriteDefaultTexPage(128, vs_getXY_2(x, y), vs_getWH(16, 16),
+        before)[4] = vs_uiGetUV0Clut((buttonId & 3) * 16 + vs_uiU(buttonTriangle),
+        ((buttonId & 4) * 4) + vs_uiV(buttonTriangle), buttonTriangle);
 }
 
 int vs_mainMenu_renderCursor(u_int animStep, int xy)
@@ -502,9 +502,9 @@ int vs_mainMenu_renderCursor(u_int animStep, int xy)
         vs_scratch.frontOt);
 
     if (vs_mainMenu_cursorColor == 0) {
-        clut = vs_uiUV0Clut(menuCursor, 896, 223);
+        clut = vs_uiUV0Clut(menuCursor);
     } else {
-        clut = vs_uiUV0Clut(menuCursor, 928, 223);
+        clut = vs_uiUV0Clut(menuCursorColor1);
     }
 
     prim[4] = clut;
@@ -606,7 +606,7 @@ static void renderItemMaterial(int materialId, int xy)
 static void renderOutsetIcon(int icon, int xy)
 {
     vs_battle_setSpriteDefault(vs_getWH(16, 16), xy)[4] =
-        vs_getUV0Clut(96 - (icon * 16), 128, 976, 223);
+        vs_uiGetUV0Clut(vs_uiU(labelEQP) - (icon * 16), vs_uiV(labelEQP), labelEQP);
 }
 
 void vs_mainMenu_renderMenuRowIcon(int icon, int x, int y)
@@ -1268,12 +1268,12 @@ void vs_mainMenu_renderTabNavigation(int mode)
     int clut;
     u_int xy;
 
-    clut = vs_getUV0Clut(0, 0, 912, 223);
+    clut = vs_uiGetUV0Clut(0, 0, pagePrevious);
     color = vs_getRGB888(64, 64, 64);
 
     if ((vs_mainMenu_freezeTabArrows != 0) || (arrowAnimState != 11)) {
 
-        clut = vs_getUV0Clut(0, 0, 896, 223);
+        clut = vs_uiGetUV0Clut(0, 0, pagePreviousActive);
         ++arrowAnimState;
         color = vs_getRGB888(128, 128, 128);
 
@@ -1363,8 +1363,10 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
 
         if (i == 40) {
             prim = before - 2;
-            vs_battle_setSpriteDefaultTexPage(128, vs_getXY_2(126, menuItem->y + var_s3),
-                vs_getWH(16, 16), prim)[4] = vs_getUV0Clut(scroll * 16, 48, 912, 223);
+            vs_battle_setSpriteDefaultTexPage(
+                128, vs_getXY_2(126, menuItem->y + var_s3), vs_getWH(16, 16), prim)[4] =
+                vs_uiGetUV0Clut(scroll * 16 + vs_uiU(pagePrevious), vs_uiV(pagePrevious),
+                    pagePrevious);
         }
 
     } else {
@@ -1378,7 +1380,8 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
         if (i == 32) {
             vs_battle_setSpriteDefaultTexPage(128,
                 vs_getXY_2(menuItem->x - 14, menuItem->y + var_s3), vs_getWH(16, 16),
-                before - 2)[4] = vs_getUV0Clut(scroll * 16, 48, 912, 223);
+                before - 2)[4] = vs_uiGetUV0Clut(scroll * 16 + vs_uiU(pagePrevious),
+                vs_uiV(pagePrevious), pagePrevious);
         }
     }
 

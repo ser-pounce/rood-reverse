@@ -1295,7 +1295,7 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
 
             if (c == '*' - ' ') {
                 prim[2] = vs_getXY_2(x - 1, y - 1);
-                prim[3] = vs_uiUV0ClutFor(fontAsterisk);
+                prim[3] = vs_uiUV0Clut(fontAsterisk);
                 prim[4] = vs_getWH(width, 11);
             }
 
@@ -3133,10 +3133,10 @@ void func_800C9F88(void) { D_800EBC78 = 1; }
 
 void func_800C9F98(int arg0, int arg1)
 {
-    u_long* temp_v0 =
-        vs_battle_setSpriteDefaultTexPage(arg1, arg0, 0x60006, vs_scratch.frontOt);
+    u_long* temp_v0 = vs_battle_setSpriteDefaultTexPage(
+        arg1, arg0, vs_uiWH(quickMenuBullet), vs_scratch.frontOt);
     temp_v0[1] = 0xE1000017;
-    temp_v0[4] = 0x373D80C0;
+    temp_v0[4] = vs_uiUV0Clut(quickMenuBullet);
 }
 
 void func_800C9FE8(void)
@@ -3173,7 +3173,7 @@ void func_800C9FE8(void)
         }
 
         vs_battle_setSpriteDefaultTexPage(0x180, ((temp_s3 + 0x48) & 0xFFFF) | 0x660000,
-            vs_uiWH(buttonDPad), vs_scratch.frontOt)[4] = vs_uiUV0ClutFor(buttonDPad);
+            vs_uiWH(buttonDPad), vs_scratch.frontOt)[4] = vs_uiUV0Clut(buttonDPad);
         temp_s3 = (0xA0 - temp_s3);
 
         for (i = 0; i < 4; ++i) {
@@ -3192,7 +3192,7 @@ void func_800C9FE8(void)
             vs_battle_setSpriteDefaultTexPage(
                 0x80, temp_s3 + D_800EBC88[3 - i], 0x100010, vs_scratch.frontOt)[4] =
                 (((3 - i) * 16) + vs_uiU(buttonTriangle))
-                | vs_getUV0Clut(0, vs_uiV(buttonTriangle), 944, 223);
+                | vs_uiGetUV0Clut(0, vs_uiV(buttonTriangle), buttonTriangle);
         }
     }
     D_800EBC78 = 0;
@@ -3229,7 +3229,7 @@ void func_800CA2DC(void)
             vs_scratch.depthOt - 0xC);
         prim[1] = 0xE1000017;
         prim[2] += rsin(D_800EBD64 & 0x7FF) >> 5;
-        prim[4] = vs_uiUV0ClutFor(textBattleMode);
+        prim[4] = vs_uiUV0Clut(textBattleMode);
         D_800EBD64 += vs_gametime_vblanksPerFrame * 64;
     }
 
@@ -3358,7 +3358,7 @@ void func_800CA2DC(void)
         for (i = 0; i < count; ++i) {
             prim = vs_battle_setSpriteDefaultTexPage(
                 0x80, (0x94 + i * 3) | k, vs_uiWH(statusPageMarker), nextPrim);
-            prim[4] = vs_uiUV0ClutFor(statusPageMarker);
+            prim[4] = vs_uiUV0Clut(statusPageMarker);
         }
         return;
     }
@@ -3369,7 +3369,7 @@ void func_800CA2DC(void)
         prim = vs_battle_setSprite(0x80,
             ((selected & 7) * 3 + 0x94) | (!(selected & 8) ? k : j),
             vs_uiWH(statusPageMarker), nextPrim);
-        prim[4] = vs_uiUV0ClutFor(statusPageMarker);
+        prim[4] = vs_uiUV0Clut(statusPageMarker);
     }
 
     i = 25;
@@ -3378,11 +3378,11 @@ void func_800CA2DC(void)
         i = count * 3 + 1;
     } else {
         vs_battle_setSprite(0x80, j | 0x94, ((count - 8) * 3 + 1) | 0x40000,
-            nextPrim)[4] = vs_uiUV0ClutFor(statusPageBar);
+            nextPrim)[4] = vs_uiUV0Clut(statusPageBar);
     }
 
     vs_battle_setSpriteDefaultTexPage(0x80, k | 0x94, i | 0x40000, nextPrim)[4] =
-        vs_uiUV0ClutFor(statusPageBar);
+        vs_uiUV0Clut(statusPageBar);
 }
 
 void resetScreenEffects(void)
@@ -4439,8 +4439,8 @@ void vs_battle_insertTpage(int tpage, u_long* before)
 int vs_battle_drawCursor(int animStep, int position)
 {
     vs_battle_setSpriteDefaultTexPage(vs_battle_cursorBrightnessAnimation[animStep],
-        (((position * 0x10) + 0xA) << 0x10) | 0xB4, 0x100010, vs_scratch.frontOt)[4] =
-        0x37F83020;
+        (((position * 0x10) + 0xA) << 0x10) | 0xB4, vs_uiWH(menuCursor),
+        vs_scratch.frontOt)[4] = vs_uiUV0Clut(menuCursor);
     return (animStep + 1) & 0xF;
 }
 
@@ -8500,8 +8500,8 @@ static TextOffset D_800EC284[][2] = { { { 60, -40, 0, 0 }, { -40, 85, 3, 0 } },
 static int D_800EC2CC[] = { vs_uiWH(textCaution), vs_uiWH(textInformation),
     vs_uiWH(textCheck) };
 
-static int D_800EC2D8[] = { vs_uiUV0ClutFor(textCaution),
-    vs_uiUV0ClutFor(textInformation), vs_uiUV0ClutFor(textCheck) };
+static int D_800EC2D8[] = { vs_uiUV0Clut(textCaution), vs_uiUV0Clut(textInformation),
+    vs_uiUV0Clut(textCheck) };
 
 static u_char D_800EC2E4 = 1;
 

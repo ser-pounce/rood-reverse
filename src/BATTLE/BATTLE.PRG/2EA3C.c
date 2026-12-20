@@ -1294,7 +1294,7 @@ void func_80098F8C(void* arg0)
                 setRGB0(sprt, 128, 128, 128);
                 setXY0(sprt, pt.vx - 3, pt.vy - 4);
                 setUV0(sprt, vs_uiU(mapDoorLocked), vs_uiV(mapDoorLocked));
-                setClut(sprt, 896, 223);
+                vs_uiSetClut(sprt, mapDoorLocked);
                 AddPrim(&ot[4], sprt);
                 prim += sizeof(SPRT_8);
             } else {

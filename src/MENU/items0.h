@@ -4,6 +4,7 @@
 #include "src/MENU/MAINMENU.PRG/C48.h"
 #include "gpu.h"
 #include "scratch.h"
+#include "src/include/uiTexture.h"
 #include <libetc.h>
 
 /**
@@ -73,9 +74,10 @@ static void renderItemCategory(int animationStep, int highlightSelected)
                 128, x | (animationStep << 0x10), vs_getWH(16, 16), vs_scratch.depthOt);
         }
 
-        texPage[4] = (120 + i * 16) | (128 << 8)
-                   | (i == selectedCategory ? vs_getUV0Clut(0, 0, 976, 223)
-                                            : vs_getUV0Clut(0, 0, 992, 223));
+        texPage[4] =
+            (vs_uiU(iconCategoryWeapons) + i * 16) | (vs_uiV(iconCategoryWeapons) << 8)
+            | (i == selectedCategory ? vs_uiGetUV0Clut(0, 0, iconCategoryWeaponsSelected)
+                                     : vs_uiGetUV0Clut(0, 0, iconCategoryWeapons));
     }
 }
 

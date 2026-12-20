@@ -16,6 +16,7 @@
 #include "build/src/include/lbas.h"
 #include "gpu.h"
 #include "scratch.h"
+#include "src/include/uiTexture.h"
 #include "texture.h"
 #include <stdio.h>
 #include <libetc.h>
@@ -2167,9 +2168,11 @@ void renderPressButtonPrompt(int x, int y, int arg2, int arg3)
     setPolyFT4(poly);
     setShadeTex(poly, 1);
     setXY4(poly, x, y - 2, x + 16, y - 2, x, y + 14, x + 16, y + 0xE);
-    setUV4(poly, 32, 128, 48, 128, 32, 144, 48, 144);
+    setUV4(poly, vs_uiU(buttonCircle), vs_uiV(buttonCircle), vs_uiU2(buttonCircle),
+        vs_uiV(buttonCircle), vs_uiU(buttonCircle), vs_uiV2(buttonCircle),
+        vs_uiU2(buttonCircle), vs_uiV2(buttonCircle));
     setTPage(poly, 0, 0, 768, 0);
-    setClut(poly, 944, 223);
+    vs_uiSetClut(poly, buttonCircle);
 
     p = VS_SCRATCH;
 

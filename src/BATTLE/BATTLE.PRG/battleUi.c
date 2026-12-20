@@ -154,11 +154,11 @@ int D_800EBD14[] = { vs_uiWH(limbRightArmNormalMode), vs_uiWH(limbLeftArmNormalM
     vs_uiWH(limbRightArmBattleMode), vs_uiWH(limbLeftArmBattleMode), vs_uiWH(limbHead),
     vs_uiWH(limbBody), vs_uiWH(limbLegs) };
 
-int D_800EBD3C[] = { vs_uiUV0ClutFor(limbRightArmNormalMode),
-    vs_uiUV0ClutFor(limbLeftArmNormalMode), vs_uiUV0ClutFor(limbHead),
-    vs_uiUV0ClutFor(limbBody), vs_uiUV0ClutFor(limbLegs),
-    vs_uiUV0ClutFor(limbRightArmBattleMode), vs_uiUV0ClutFor(limbLeftArmBattleMode),
-    vs_uiUV0ClutFor(limbHead), vs_uiUV0ClutFor(limbBody), vs_uiUV0ClutFor(limbLegs) };
+int D_800EBD3C[] = { vs_uiUV0Clut(limbRightArmNormalMode),
+    vs_uiUV0Clut(limbLeftArmNormalMode), vs_uiUV0Clut(limbHead), vs_uiUV0Clut(limbBody),
+    vs_uiUV0Clut(limbLegs), vs_uiUV0Clut(limbRightArmBattleMode),
+    vs_uiUV0Clut(limbLeftArmBattleMode), vs_uiUV0Clut(limbHead), vs_uiUV0Clut(limbBody),
+    vs_uiUV0Clut(limbLegs) };
 
 u_short D_800EBD64 = 0;
 

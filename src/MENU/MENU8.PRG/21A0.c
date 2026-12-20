@@ -163,7 +163,7 @@ static void renderRenameMenu(int xOffset)
     vs_mainmenu_renderButton(buttonIdTriangle, (-xOffset + 16), 82, 0);
     prim = vs_battle_setSpriteDefault(
         vs_uiWH(padStartButton), ((-xOffset + 16) & 0xFFFF) | (34 << 16));
-    prim[4] = vs_uiUV0Clut(padStartButton, 944, 223);
+    prim[4] = vs_uiUV0Clut(padStartButton);
 
     prim += 6;
 

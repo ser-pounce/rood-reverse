@@ -18,6 +18,7 @@
 #include "insertTPage.h"
 #include "lbaMacros.h"
 #include "scratch.h"
+#include "src/include/uiTexture.h"
 #include "vs_string.h"
 #include <libetc.h>
 #include <stdio.h>
@@ -880,14 +881,16 @@ static void drawPaginationArrow(enum arrowType_e arrowType)
     setPolyFT4(poly);
     setShadeTex(poly, 1);
     setXY4(poly, 152, y, 168, y, 152, y + 16, 168, y + 16);
-    setUV4(poly, arrowType * 16, 48, arrowType * 16 + 16, 48, arrowType * 16, 64,
-        arrowType * 16 + 16, 64);
+    setUV4(poly, arrowType * 16 + vs_uiU(pagePrevious), vs_uiV(pagePrevious),
+        arrowType * 16 + vs_uiU2(pagePrevious), vs_uiV(pagePrevious),
+        arrowType * 16 + vs_uiU(pagePrevious), vs_uiV2(pagePrevious),
+        arrowType * 16 + vs_uiU2(pagePrevious), vs_uiV2(pagePrevious));
     setTPage(poly, clut4Bit, semiTransparencyHalf, 768, 0);
 
     if (vs_main_buttonsPreviousState & PADRleft) {
-        setClut(poly, 896, 223);
+        vs_uiSetClut(poly, pagePreviousActive);
     } else {
-        setClut(poly, 912, 223);
+        vs_uiSetClut(poly, pagePrevious);
     }
     p = VS_SCRATCH;
     AddPrim(((u_long*)p->depthOt) - 7, poly++);

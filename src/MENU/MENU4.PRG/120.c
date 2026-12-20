@@ -701,7 +701,7 @@ static void renderUnknownValue(int xy, int withMax, u_long* before)
     if (withMax != 0) {
         for (i = 0; i < 3; ++i) {
             vs_battle_setSprite(128, xy, vs_uiWH(questionMarkSmall), before)[4] =
-                vs_uiUV0ClutFor(questionMarkSmall);
+                vs_uiUV0Clut(questionMarkSmall);
             xy -= 5;
         }
         vs_battle_renderValue(2, xy, 0, before);
@@ -712,7 +712,7 @@ static void renderUnknownValue(int xy, int withMax, u_long* before)
 
     for (i = 0; i < 3; ++i) {
         vs_battle_setSprite(128, xy, vs_uiWH(questionMarkLarge), before)[4] =
-            vs_uiUV0ClutFor(questionMarkLarge);
+            vs_uiUV0Clut(questionMarkLarge);
         xy -= 6;
     }
 }

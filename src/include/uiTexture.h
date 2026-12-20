@@ -27,6 +27,8 @@
 #define VS_UI_labelHP 144, 0, 16, 9, VS_UI_CLUT_2
 #define VS_UI_labelMP 160, 0, 18, 9, VS_UI_CLUT_2
 #define VS_UI_font 0, 76, 256, 20, VS_UI_CLUT_2
+#define VS_UI_fontMinus 154, 76, 8, 10, VS_UI_CLUT_2
+#define VS_UI_fontPlus 162, 76, 8, 10, VS_UI_CLUT_2
 #define VS_UI_digitSmall 0, 0, 6, 10, VS_UI_CLUT_0
 #define VS_UI_digitSmallDimmed vs_uiRect(digitSmall), VS_UI_CLUT_3
 #define VS_UI_digitSmallSlash 60, 0, 4, 10, VS_UI_CLUT_NONE
@@ -284,40 +286,46 @@
 #define VS_UI_limbDebuffMove 216, 28, 28, 12, VS_UI_CLUT_11
 
 /* Calls macro m with the sprite's u, v, w, h, clut x, y (and any other arguments) */
-#define VS_UI_CALL(m, ...) m(__VA_ARGS__)
+#define VS_UI_tex0 768, 0
+#define VS_UI_tex1 448, 256
+#define VS_UI_APPLY_(m, ...) m(__VA_ARGS__)
 
-#define vs_uiRect(n) VS_UI_CALL(vs_uiRect_, VS_UI_##n)
+#define vs_uiRect(n) VS_UI_APPLY_(vs_uiRect_, VS_UI_##n)
 #define vs_uiRect_(u, v, w, h, x, y) u, v, w, h
-#define vs_uiClut(n) VS_UI_CALL(vs_uiClut_, VS_UI_##n)
+#define vs_uiClut(n) VS_UI_APPLY_(vs_uiClut_, VS_UI_##n)
 #define vs_uiClut_(u, v, w, h, x, y) x, y
-#define vs_uiU(n) VS_UI_CALL(vs_uiU_, VS_UI_##n)
+#define vs_uiU(n) VS_UI_APPLY_(vs_uiU_, VS_UI_##n)
 #define vs_uiU_(u, v, w, h, x, y) (u)
-#define vs_uiV(n) VS_UI_CALL(vs_uiV_, VS_UI_##n)
+#define vs_uiV(n) VS_UI_APPLY_(vs_uiV_, VS_UI_##n)
 #define vs_uiV_(u, v, w, h, x, y) (v)
-#define vs_uiW(n) VS_UI_CALL(vs_uiW_, VS_UI_##n)
+#define vs_uiW(n) VS_UI_APPLY_(vs_uiW_, VS_UI_##n)
 #define vs_uiW_(u, v, w, h, x, y) (w)
-#define vs_uiH(n) VS_UI_CALL(vs_uiH_, VS_UI_##n)
+#define vs_uiH(n) VS_UI_APPLY_(vs_uiH_, VS_UI_##n)
 #define vs_uiH_(u, v, w, h, x, y) (h)
-#define vs_uiU2(n) VS_UI_CALL(vs_uiU2_, VS_UI_##n)
+#define vs_uiU2(n) VS_UI_APPLY_(vs_uiU2_, VS_UI_##n)
 #define vs_uiU2_(u, v, w, h, x, y) ((u) + (w))
-#define vs_uiV2(n) VS_UI_CALL(vs_uiV2_, VS_UI_##n)
+#define vs_uiV2(n) VS_UI_APPLY_(vs_uiV2_, VS_UI_##n)
 #define vs_uiV2_(u, v, w, h, x, y) ((v) + (h))
-#define vs_uiUV(n) VS_UI_CALL(vs_uiUV_, VS_UI_##n)
+#define vs_uiUV(n) VS_UI_APPLY_(vs_uiUV_, VS_UI_##n)
 #define vs_uiUV_(u, v, w, h, x, y) vs_getUV((u), (v))
-#define vs_uiWH(n) VS_UI_CALL(vs_uiWH_, VS_UI_##n)
+#define vs_uiWH(n) VS_UI_APPLY_(vs_uiWH_, VS_UI_##n)
 #define vs_uiWH_(u, v, w, h, x, y) vs_getWH((w), (h))
-#define vs_uiUV0Clut(n) VS_UI_CALL(vs_uiUV0Clut_, VS_UI_##n)
+#define vs_uiUV0Clut(n) VS_UI_APPLY_(vs_uiUV0Clut_, VS_UI_##n)
 #define vs_uiUV0Clut_(u, v, w, h, x, y) vs_getUV0Clut((u), (v), (x), (y))
-#define vs_uiGetUV0Clut(u, v, n) VS_UI_CALL(vs_getUV0Clut, u, v, vs_uiClut(n))
-#define vs_uiGetClut(n) VS_UI_CALL(getClut, vs_uiClut(n))
-#define vs_uiSetClut(prim, n) VS_UI_CALL(setClut, prim, vs_uiClut(n))
-#define vs_uiSetClutAt(prim, c) VS_UI_CALL(setClut, prim, c)
+#define vs_uiGetUV0Clut(u, v, n) VS_UI_APPLY_(vs_getUV0Clut, u, v, vs_uiClut(n))
+#define vs_uiGetClut(n) VS_UI_APPLY_(getClut, vs_uiClut(n))
+#define vs_uiSetClut(prim, n) VS_UI_APPLY_(setClut, prim, vs_uiClut(n))
+#define vs_uiSetClutAt(prim, c) VS_UI_APPLY_(setClut, prim, c)
+#define vs_uiGetTPage(tp, abr, n) VS_UI_APPLY_(getTPage, tp, abr, VS_UI_##n)
+#define vs_uiTpageCmd(n, tp, abr, dtd) VS_UI_APPLY_(vs_getTpage, VS_UI_##n, tp, abr, dtd)
+#define vs_uiGetXY(n) VS_UI_APPLY_(vs_getXY, VS_UI_##n)
+#define vs_uiSetTPage(prim, abr, n) VS_UI_APPLY_(setTPage, prim, 0, abr, VS_UI_##n)
 
-#define vs_uiCornersUV(n) VS_UI_CALL(vs_uiCornersUV_, VS_UI_##n)
+#define vs_uiCornersUV(n) VS_UI_APPLY_(vs_uiCornersUV_, VS_UI_##n)
 #define vs_uiCornersUV_(u, v, w, h, x, y)                                                \
     vs_getUV((u), (v)), vs_getUV((u) + (w), (v)), vs_getUV((u), (v) + (h)),              \
         vs_getUV((u) + (w), (v) + (h))
-#define vs_uiCornersUVMirrored(n) VS_UI_CALL(vs_uiCornersUVMirrored_, VS_UI_##n)
+#define vs_uiCornersUVMirrored(n) VS_UI_APPLY_(vs_uiCornersUVMirrored_, VS_UI_##n)
 #define vs_uiCornersUVMirrored_(u, v, w, h, x, y)                                        \
     vs_getUV((u) + (w) - 1, (v)), vs_getUV((u) - 1, (v)),                                \
         vs_getUV((u) + (w) - 1, (v) + (h)), vs_getUV((u) - 1, (v) + (h))

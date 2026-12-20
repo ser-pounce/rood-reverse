@@ -1240,7 +1240,7 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
     }
 
     prim[0] = (((u_long)(prim + 2) << 8) >> 8) | 0x01000000;
-    prim[1] = _get_mode(0, 0, getTPage(0, 0, 768, 0));
+    prim[1] = _get_mode(0, 0, vs_uiGetTPage(0, 0, tex0));
     prim += 2;
 
     while ((c = *text++) != 0) {
@@ -4784,7 +4784,7 @@ void drawTextBoxShape(int index)
                     | (getClut(992, 220) << 16);
             prim[4] = points[i];
             prim[5] = ((POINT_X(i) - x) & 0xFF) | (((POINT_Y(i) - y) << 8) & 0xFF00)
-                    | (getTPage(0, 0, 448, 256) << 16);
+                    | (vs_uiGetTPage(0, 0, tex1) << 16);
             prim[6] = points[w];
             prim[7] = ((POINT_X(w) - x) & 0xFF) | (((POINT_Y(w) - y) << 8) & 0xFF00);
             prim[8] = points[h];
@@ -4812,7 +4812,7 @@ void drawTextBoxShape(int index)
 
     vs_scratch.nextPrim = prim;
 
-    vs_battle_addTile(ot + 2, _get_mode(0, 0, getTPage(0, 0, 448, 256)),
+    vs_battle_addTile(ot + 2, _get_mode(0, 0, vs_uiGetTPage(0, 0, tex1)),
         vs_getTexWindow(vs_uiU(textBoxBackground), vs_uiV(textBoxBackground),
             vs_uiW(textBoxBackground), vs_uiH(textBoxBackground)),
         0);

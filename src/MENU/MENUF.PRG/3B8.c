@@ -2171,7 +2171,7 @@ void renderPressButtonPrompt(int x, int y, int arg2, int arg3)
     setUV4(poly, vs_uiU(buttonCircle), vs_uiV(buttonCircle), vs_uiU2(buttonCircle),
         vs_uiV(buttonCircle), vs_uiU(buttonCircle), vs_uiV2(buttonCircle),
         vs_uiU2(buttonCircle), vs_uiV2(buttonCircle));
-    setTPage(poly, 0, 0, 768, 0);
+    vs_uiSetTPage(poly, 0, tex0);
     vs_uiSetClut(poly, buttonCircle);
 
     p = VS_SCRATCH;

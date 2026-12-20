@@ -436,7 +436,7 @@ static void renderMenuCommand(void)
         prim = vs_battle_setSprite((1 << 8) | 128,
             (312 - (menuActionSizes[action] & 0xFF)) | ((actionYPos - 4) << 16),
             menuActionSizes[action], vs_scratch.frontOt);
-        prim[1] = vs_getTpage(768, 0, clut4Bit, semiTransparencyFull, ditheringOff);
+        prim[1] = vs_uiTpageCmd(tex0, clut4Bit, semiTransparencyFull, ditheringOff);
         prim[4] = menuActionUvs[action] | vs_getUV0Clut(0, 0, 848, 223);
     }
 }

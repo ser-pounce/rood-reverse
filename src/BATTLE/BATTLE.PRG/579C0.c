@@ -3,6 +3,7 @@
 #include "battleUi.h"
 #include "gpu.h"
 #include "scratch.h"
+#include "src/include/uiTexture.h"
 #include "src/SLUS_010.40/sfx.h"
 #include "src/SLUS_010.40/sound.h"
 #include <memory.h>
@@ -28,7 +29,7 @@ u_long* vs_battle_setSpriteDefaultTexPage(
     int brightnessTransparency, int xy, int wh, u_long* nextPrim)
 {
     u_long* prim = vs_battle_setSprite(brightnessTransparency, xy, wh, nextPrim);
-    prim[1] = _get_mode(0, 0, getTPage(0, 0, 768, 0));
+    prim[1] = _get_mode(0, 0, vs_uiGetTPage(0, 0, tex0));
     return prim;
 }
 

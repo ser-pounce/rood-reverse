@@ -1,5 +1,6 @@
 #include "common.h"
 #include "gpu.h"
+#include "src/include/uiTexture.h"
 
 int movieWidth = 0;
 int movieHeight = 0;
@@ -60,11 +61,11 @@ int outlineUvs[] = { vs_getUV0Clut(0, 192, 480, 394), vs_getUV0Clut(0, 192, 480,
 int outlineTpages[] = { vs_getTpage(0, 256, clut4Bit, semiTransparencyFull, ditheringOff),
     vs_getTpage(64, 256, clut4Bit, semiTransparencyFull, ditheringOff),
     vs_getTpage(128, 256, clut4Bit, semiTransparencyFull, ditheringOff),
-    vs_getTpage(448, 256, clut4Bit, semiTransparencyFull, ditheringOff),
+    vs_uiTpageCmd(tex1, clut4Bit, semiTransparencyFull, ditheringOff),
     vs_getTpage(0, 256, clut4Bit, semiTransparencyFull, ditheringOff),
     vs_getTpage(64, 256, clut4Bit, semiTransparencyFull, ditheringOff),
     vs_getTpage(128, 256, clut4Bit, semiTransparencyFull, ditheringOff),
-    vs_getTpage(448, 256, clut4Bit, semiTransparencyFull, ditheringOff),
+    vs_uiTpageCmd(tex1, clut4Bit, semiTransparencyFull, ditheringOff),
     vs_getTpage(448, 0, clut4Bit, semiTransparencyFull, ditheringOff),
     vs_getTpage(448, 0, clut4Bit, semiTransparencyFull, ditheringOff) };
 int outlineWhs[] = { vs_getWH(144, 64), vs_getWH(160, 64), vs_getWH(160, 64),

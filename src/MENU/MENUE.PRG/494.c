@@ -885,7 +885,7 @@ static void drawPaginationArrow(enum arrowType_e arrowType)
         arrowType * 16 + vs_uiU2(pagePrevious), vs_uiV(pagePrevious),
         arrowType * 16 + vs_uiU(pagePrevious), vs_uiV2(pagePrevious),
         arrowType * 16 + vs_uiU2(pagePrevious), vs_uiV2(pagePrevious));
-    setTPage(poly, clut4Bit, semiTransparencyHalf, 768, 0);
+    vs_uiSetTPage(poly, semiTransparencyHalf, tex0);
 
     if (vs_main_buttonsPreviousState & PADRleft) {
         vs_uiSetClut(poly, pagePreviousActive);

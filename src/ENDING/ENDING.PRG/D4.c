@@ -15,6 +15,7 @@
 #include "gpu.h"
 #include "scratch.h"
 #include "texture.h"
+#include "src/include/uiTexture.h"
 #include <abs.h>
 #include <libetc.h>
 #include <memory.h>
@@ -790,7 +791,7 @@ static void renderBackground(UNUSED CreditsElement* element)
     AddPrim(data->depthOt + 0x1FFC, sprt++);
     data->nextPrim = sprt;
 
-    sprt = (SPRT*)insertTpage(getTPage(clut4Bit, semiTransparencyFull, 768, 0), 0x7FF);
+    sprt = (SPRT*)insertTpage(vs_uiGetTPage(clut4Bit, semiTransparencyFull, tex0), 0x7FF);
     SetSprt(sprt);
     setUV0(sprt, 0, 10);
     setXY0(sprt, 256, 10);

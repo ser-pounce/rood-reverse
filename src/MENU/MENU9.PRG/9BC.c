@@ -1527,11 +1527,11 @@ static void renderTitleNo(int x, int y, int titleNo, int dimmed)
             ((digits[i] - 48) * 6) + vs_uiU2(digitSmall), vs_uiV2(digitSmall));
 
         if (dimmed != 0) {
-            setTPage(poly, 0, 1, 768, 0);
+            vs_uiSetTPage(poly, 1, tex0);
             setRGB0(poly, 32, 32, 32);
             vs_uiSetClut(poly, digitSmallDimmed);
         } else {
-            setTPage(poly, 0, 0, 768, 0);
+            vs_uiSetTPage(poly, 0, tex0);
             setRGB0(poly, 128, 128, 128);
             vs_uiSetClut(poly, digitSmall);
         }
@@ -1571,11 +1571,11 @@ static void renderEnemyNo(int x, int y, int enemyNo, int dimmed)
             ((digits[i] - 48) * 6) + vs_uiU2(digitSmall), vs_uiV2(digitSmall));
 
         if (dimmed != 0) {
-            setTPage(poly, 0, 1, 768, 0);
+            vs_uiSetTPage(poly, 1, tex0);
             setRGB0(poly, 32, 32, 32);
             vs_uiSetClut(poly, digitSmallDimmed);
         } else {
-            setTPage(poly, 0, 0, 768, 0);
+            vs_uiSetTPage(poly, 0, tex0);
             setRGB0(poly, 128, 128, 128);
             vs_uiSetClut(poly, digitSmall);
         }
@@ -2501,7 +2501,7 @@ static void renderEnemyNavigation(int direction)
             (direction * 16) + vs_uiU2(pagePrevious), vs_uiV(pagePrevious),
             direction * 16 + vs_uiU(pagePrevious), vs_uiV2(pagePrevious),
             (direction * 16) + vs_uiU2(pagePrevious), vs_uiV2(pagePrevious));
-        setTPage(poly, 0, 0, 768, 0);
+        vs_uiSetTPage(poly, 0, tex0);
         poly->clut = clut;
         setShadeTex(poly, 1);
 

@@ -2186,7 +2186,7 @@ static void renderIcon(int id, int x, int y)
         y + 8, icon->w + (x - icon->w / 2), y + 8);
     setUV4(poly, icon->x, icon->y, icon->x + icon->w, icon->y, icon->x, icon->y + 8,
         icon->x + icon->w, icon->y + 8);
-    setTPage(poly, 0, 0, 768, 0);
+    vs_uiSetTPage(poly, 0, tex0);
     setClut(poly, 848, 223);
 
     AddPrim(scratch->depthOt + 28, poly++);
@@ -2211,7 +2211,7 @@ static void func_80107630(int x, int y, int id)
         x - (rect0->w / 2), rect0->h + y, rect0->w + (x - rect0->w / 2), rect0->h + y);
     setUV4(poly, rect0->x, rect0->y, rect0->x + rect0->w, rect0->y, rect0->x,
         rect0->y + rect0->h, rect0->x + rect0->w, rect0->y + rect0->h);
-    setTPage(poly, 0, 0, 768, 0);
+    vs_uiSetTPage(poly, 0, tex0);
     setClut(poly, 976, 223);
 
     temp = s6 & 0x7F;
@@ -2227,7 +2227,7 @@ static void func_80107630(int x, int y, int id)
         x - (rect1->w / 2), rect1->h + y, rect1->w + (x - rect1->w / 2), rect1->h + y);
     setUV4(poly, rect1->x, rect1->y, rect1->x + rect1->w, rect1->y, rect1->x,
         rect1->y + rect1->h, rect1->x + rect1->w, rect1->y + rect1->h);
-    setTPage(poly, 0, 0, 768, 0);
+    vs_uiSetTPage(poly, 0, tex0);
     setClut(poly, 864, 223);
 
     AddPrim(new_var->depthOt + 28, poly++);
@@ -2320,7 +2320,7 @@ static void renderCompass(int x, int y, int angle)
         setXY4(poly, compassBounds[0].x, compassBounds[0].y, compassBounds[1].x,
             compassBounds[1].y, compassBounds[2].x, compassBounds[2].y,
             compassBounds[3].x, compassBounds[3].y);
-        setTPage(poly, 0, 1, 448, 256);
+        vs_uiSetTPage(poly, 1, tex1);
         setClut(poly, 960, 222);
 
         new_var3 = VS_SCRATCH;
@@ -2340,7 +2340,7 @@ static void renderCompass(int x, int y, int angle)
         setUV4(poly, uCoords[i], vs_uiV(compassN), uCoords[i] + vs_uiW(compassN) - 1,
             vs_uiV(compassN), uCoords[i], vs_uiV2(compassN) - 1,
             uCoords[i] + vs_uiW(compassN) - 1, vs_uiV2(compassN) - 1);
-        setTPage(poly, 0, 0, 448, 256);
+        vs_uiSetTPage(poly, 0, tex1);
 
         if (i == 0) {
             setClut(poly, 960, 221);
@@ -2362,7 +2362,7 @@ static void renderCompass(int x, int y, int angle)
             vs_uiU2(compassLetterBg) - 1, vs_uiV(compassLetterBg),
             vs_uiU(compassLetterBg), vs_uiV2(compassLetterBg) - 1,
             vs_uiU2(compassLetterBg) - 1, vs_uiV2(compassLetterBg) - 1);
-        setTPage(poly, 0, 1, 448, 256);
+        vs_uiSetTPage(poly, 1, tex1);
 
         if (i == 0) {
             vs_uiSetClut(poly, compassLetterBgNorth);
@@ -2388,7 +2388,7 @@ static void renderCompass(int x, int y, int angle)
     setUV4(poly, vs_uiU(compassArrow), vs_uiV(compassArrow), vs_uiU2(compassArrow) - 1,
         vs_uiV(compassArrow), vs_uiU(compassArrow), vs_uiV2(compassArrow) - 1,
         vs_uiU2(compassArrow) - 1, vs_uiV2(compassArrow) - 1);
-    setTPage(poly, 0, 0, 448, 256);
+    vs_uiSetTPage(poly, 0, tex1);
     vs_uiSetClut(poly, compassArrow);
 
     new_var2 = VS_SCRATCH;

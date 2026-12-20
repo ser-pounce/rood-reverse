@@ -1124,7 +1124,7 @@ static void drawInteger(int xy, u_int value, u_int placeDivisor)
         drawSprt(xy,
             vs_uiGetUV0Clut(((value / placeDivisor) * 6) + vs_uiU(digitSmall),
                 vs_uiV(digitSmall), digitSmall),
-            vs_uiWH(digitSmall), getTPage(0, 0, 768, 0));
+            vs_uiWH(digitSmall), vs_uiGetTPage(0, 0, tex0));
         value = value % placeDivisor;
         placeDivisor /= 10;
         xy += 5;
@@ -1219,7 +1219,7 @@ static void drawHPMP(int xy, enum statType_e stat, u_int currentValue, u_int max
         drawSprt(xy - vs_getXY(0, 1),
             (((currentValue / placeDivisor) << 3) + vs_uiU(digitLarge))
                 | (getClut(832, 223) << 16),
-            vs_uiWH(digitLarge), getTPage(0, 0, 768, 0));
+            vs_uiWH(digitLarge), vs_uiGetTPage(0, 0, tex0));
         currentValue = currentValue % placeDivisor;
         placeDivisor /= 10;
         xy += 6;
@@ -1797,7 +1797,7 @@ static void drawFileMenuElement(vs_FileMenuElements* element)
                 if (saveInfo->stats.clearCount != 0) {
                     drawSprt(y | 69, vs_uiUV0Clut(iconNewGamePlus),
                         vs_uiWH(iconNewGamePlus),
-                        getTPage(clut4Bit, semiTransparencyHalf, 768, 0));
+                        vs_uiGetTPage(clut4Bit, semiTransparencyHalf, tex0));
                 }
                 drawSaveInfoUI(y | 240, vs_uiids_time);
                 var1 = saveInfo->stats.gameTime.t.h;
@@ -1928,7 +1928,7 @@ static void drawFileMenu(int framebuf)
             (((int)(x + new_var)) >> 6) | (((4 - i) << 21) | new_var));
     }
     drawSprt(vs_getXY(10, 181), vs_uiUV0Clut(textCaution), vs_uiWH(textCaution),
-        getTPage(clut4Bit, semiTransparencyHalf, 768, 0)); // "Caution"
+        vs_uiGetTPage(clut4Bit, semiTransparencyHalf, tex0)); // "Caution"
     DrawSync(0);
     sharedPrimBuf.tag = vs_getTag(sharedPrimBuf.prim.tile, primAddrNull);
     sharedPrimBuf.prim.tile.r0g0b0code = vs_getRGB0(primTile, 0, 0, 0);
@@ -1938,7 +1938,7 @@ static void drawFileMenu(int framebuf)
     if (selectCursorXy != 0) {
         drawSprt(selectCursorXy, vs_uiUV0Clut(menuCursor), vs_uiWH(menuCursor),
             (cursorFileOpSaturation[selectCursorColor] << 16)
-                | getTPage(clut4Bit, semiTransparencyHalf, 768, 0));
+                | vs_uiGetTPage(clut4Bit, semiTransparencyHalf, tex0));
         selectCursorColor = (selectCursorColor + 1) & 0xF;
         if (vs_main_buttonsPressed.all & PADRup) {
             vs_main_playSfxDefault(0x7E, VS_SFX_INVALID);

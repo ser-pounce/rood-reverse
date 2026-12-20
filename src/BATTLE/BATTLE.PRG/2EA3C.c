@@ -1343,12 +1343,12 @@ void func_80098F8C(void* arg0)
     }
 
     mode = (DR_MODE*)prim;
-    SetDrawMode(mode, 0, 1, getTPage(0, 0, 768, 0), NULL);
+    SetDrawMode(mode, 0, 1, vs_uiGetTPage(0, 0, tex0), NULL);
     AddPrim(&ot[5], mode);
     prim += 16;
 
     mode = (DR_MODE*)prim;
-    SetDrawMode(mode, 0, 1, getTPage(0, 0, 768, 0), NULL);
+    SetDrawMode(mode, 0, 1, vs_uiGetTPage(0, 0, tex0), NULL);
     AddPrim(&ot[4], mode);
     prim += 16;
 

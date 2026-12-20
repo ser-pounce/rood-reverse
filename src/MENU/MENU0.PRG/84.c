@@ -246,7 +246,7 @@ static u_char levelCursorAnimStep;
     prim[-5 - 5 * (fromEnd)] |= (primSemiTrans << 24)
 #define LEVEL_LABEL_MODE(glyphCount)                                                     \
     prim[-2 - 5 * (glyphCount)] =                                                        \
-        vs_getTpage(768, 0, clut4Bit, semiTransparencyFull, ditheringOff)
+        vs_uiTpageCmd(tex0, clut4Bit, semiTransparencyFull, ditheringOff)
 #define LEVEL_LABEL_POS(level, xOffset) \
     ((99 + (xOffset) + (level) * 32) | vs_getXY(0, 103))
 

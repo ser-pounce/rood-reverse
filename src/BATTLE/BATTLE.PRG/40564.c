@@ -77,7 +77,7 @@ static inline SVECTOR* func_800A4A24(int id)
     return NULL;
 }
 
-MpdTile* func_800A8D64(SVECTOR* arg0, int arg1)
+MpdTile* getWalkableTileAtPosition(SVECTOR* arg0, int arg1)
 {
     int temp_s1 = arg0->vx / 128;
     int temp_s0 = arg0->vz / 128;
@@ -2859,7 +2859,7 @@ void func_800AD62C(int arg0, int* arg1, int* arg2, UNUSED int arg3)
     }
 }
 
-VS_HIDDEN(func_800A8D64);
+VS_HIDDEN(getWalkableTileAtPosition);
 VS_HIDDEN(func_800A8E84);
 VS_HIDDEN(func_800A8FD4);
 VS_HIDDEN(func_800A91DC);

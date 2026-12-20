@@ -696,7 +696,7 @@ static void func_800A25EC(D_800F4538_t* actor)
     next.vx += actor->unk0.position.vx;
     next.vz += actor->unk0.position.vz;
 
-    if (func_800A8D64(&next, 0) == NULL) {
+    if (getWalkableTileAtPosition(&next, 0) == NULL) {
         return;
     }
 
@@ -3008,7 +3008,7 @@ int func_800A6EE8(SVECTOR* arg0, int arg1, int arg2, int arg3)
     sp.vx = x;
     sp.vz = z;
 
-    ent = func_800A8D64(&sp, 0);
+    ent = getWalkableTileAtPosition(&sp, 0);
 
     if (ent != NULL) {
 
@@ -3105,7 +3105,8 @@ void func_800A70DC(D_800F4538_t* actor, int diagonal)
     }
 
     i = actor->unk63C;
-    samples->centerAttribute = func_800A8D64(&actor->unk0.position, 0)->unk0_5;
+    samples->centerAttribute =
+        getWalkableTileAtPosition(&actor->unk0.position, 0)->unk0_5;
     samples->unk1C[0] = func_800A6EE8(&actor->unk0.position, 0, -i, 0);
     samples->attributes[0] = D_800F49F0->unk0_5;
     samples->unk1C[6] = func_800A6EE8(&actor->unk0.position, i, 0, 0);
@@ -3307,8 +3308,8 @@ static int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mo
         actor->unk5AC_12 = 0;
 
         if (actor->unk0.unkC_0 == 0) {
-            savedTiles[0] =
-                func_800A8D64(&actor->unk0.position, actor->unk0.currentTile.surface);
+            savedTiles[0] = getWalkableTileAtPosition(
+                &actor->unk0.position, actor->unk0.currentTile.surface);
 
             if (savedTiles[0] == NULL) {
                 actor->unk5AC_10 = 1;
@@ -3346,8 +3347,8 @@ static int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mo
     actor->unk5AC_10 = 0;
 
     if (actor->unk0.unkC_0 == 0) {
-        savedTiles[0] =
-            func_800A8D64(&actor->unk0.position, actor->unk0.currentTile.surface);
+        savedTiles[0] = getWalkableTileAtPosition(
+            &actor->unk0.position, actor->unk0.currentTile.surface);
 
         if (savedTiles[0] == NULL) {
             actor->unk5AC_10 = 1;
@@ -3883,7 +3884,7 @@ static int func_800A8B34(SVECTOR* arg0, int arg1)
         return 0xFF;
     }
 
-    ent = func_800A8D64(arg0, 0);
+    ent = getWalkableTileAtPosition(arg0, 0);
 
     if (ent == NULL) {
         return 0xFF;

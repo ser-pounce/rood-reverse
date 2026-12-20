@@ -38,7 +38,7 @@ typedef struct {
 typedef struct {
     u_char zndId;
     u_char mpdId;
-    vs_TargetTile targetTile;
+    vs_TargetTile triggerTile;
     u_short unlockValue : 8;
     u_short x : 5;
     u_short facing : 2;

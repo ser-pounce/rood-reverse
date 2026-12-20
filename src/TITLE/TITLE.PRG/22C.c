@@ -1726,7 +1726,7 @@ static void initGameData(void)
     vs_gametime_vblanksPerFrame = 2;
     vs_main_spawnPoint.x = 4;
     vs_main_spawnPoint.z = 2;
-    vs_main_spawnPoint.targetTile.arrivalSurface = 0;
+    vs_main_spawnPoint.triggerTile.arrivalSurface = 0;
     vs_main_spawnPoint.facing = 2;
 }
 

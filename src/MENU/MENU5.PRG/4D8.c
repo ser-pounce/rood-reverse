@@ -120,8 +120,9 @@ static void renderDefaultIcon(int id, int xy, int brightness, u_long* nextPrim)
         nextPrim = vs_scratch.frontOt;
     }
 
-    vs_battle_setSpriteDefaultTexPage(128, xy, vs_getWH(16, 16), nextPrim)[4] =
-        ((id + 4) << 4) | (getClut(976, 223) << 16) | 0x8000;
+    vs_battle_setSpriteDefaultTexPage(128, xy, vs_uiWH(VS_UI_mapCurrentLocation),
+        nextPrim)[4] = ((id + vs_uiU(VS_UI_mapCurrentLocation) / 16) << 4)
+                     | vs_getUV0Clut(0, vs_uiV(VS_UI_mapCurrentLocation), 976, 223);
 
     ((u_long*)vs_scratch.nextPrim)[-4] = (int)(brightness | 0x64000000);
 }

@@ -3226,11 +3226,11 @@ void func_800CA2DC(void)
 
     if (D_800EB9CD != 0) {
         prim = vs_battle_setSprite(0x140,
-            ((((D_800EB9CD * 3) - 4) << 16) - D_800EB9B0) | 0xEC, 0xA0049,
-            vs_scratch.depthOt - 0xC);
+            ((((D_800EB9CD * 3) - 4) << 16) - D_800EB9B0) | 0xEC,
+            vs_uiWH(VS_UI_textBattleMode), vs_scratch.depthOt - 0xC);
         prim[1] = 0xE1000017;
         prim[2] += rsin(D_800EBD64 & 0x7FF) >> 5;
-        prim[4] = 0x373D0040;
+        prim[4] = vs_uiUV0Clut(VS_UI_textBattleMode, 976, 220);
         D_800EBD64 += vs_gametime_vblanksPerFrame * 64;
     }
 
@@ -3358,8 +3358,8 @@ void func_800CA2DC(void)
     if (count < 3) {
         for (i = 0; i < count; ++i) {
             prim = vs_battle_setSpriteDefaultTexPage(
-                0x80, (0x94 + i * 3) | k, 0x40004, nextPrim);
-            prim[4] = 0x37F40C1A;
+                0x80, (0x94 + i * 3) | k, vs_uiWH(VS_UI_statusPageMarker), nextPrim);
+            prim[4] = vs_uiUV0Clut(VS_UI_statusPageMarker, 832, 223);
         }
         return;
     }
@@ -3368,8 +3368,9 @@ void func_800CA2DC(void)
 
     if (selected != 0xFF) {
         prim = vs_battle_setSprite(0x80,
-            ((selected & 7) * 3 + 0x94) | (!(selected & 8) ? k : j), 0x40004, nextPrim);
-        prim[4] = 0x37F40C1A;
+            ((selected & 7) * 3 + 0x94) | (!(selected & 8) ? k : j),
+            vs_uiWH(VS_UI_statusPageMarker), nextPrim);
+        prim[4] = vs_uiUV0Clut(VS_UI_statusPageMarker, 832, 223);
     }
 
     i = 25;
@@ -3377,12 +3378,12 @@ void func_800CA2DC(void)
     if (count < 9) {
         i = count * 3 + 1;
     } else {
-        vs_battle_setSprite(
-            0x80, j | 0x94, ((count - 8) * 3 + 1) | 0x40000, nextPrim)[4] = 0x37F40C00;
+        vs_battle_setSprite(0x80, j | 0x94, ((count - 8) * 3 + 1) | 0x40000,
+            nextPrim)[4] = vs_uiUV0Clut(VS_UI_statusPageBar, 832, 223);
     }
 
     vs_battle_setSpriteDefaultTexPage(0x80, k | 0x94, i | 0x40000, nextPrim)[4] =
-        0x37F40C00;
+        vs_uiUV0Clut(VS_UI_statusPageBar, 832, 223);
 }
 
 void resetScreenEffects(void)
@@ -4813,7 +4814,9 @@ void drawTextBoxShape(int index)
     vs_scratch.nextPrim = prim;
 
     vs_battle_addTile(ot + 2, _get_mode(0, 0, getTPage(0, 0, 448, 256)),
-        vs_getTexWindow(0, 0, 64, 64), 0);
+        vs_getTexWindow(vs_uiU(VS_UI_textBoxBackground), vs_uiV(VS_UI_textBoxBackground),
+            vs_uiW(VS_UI_textBoxBackground), vs_uiH(VS_UI_textBoxBackground)),
+        0);
 }
 
 #undef POINT_X

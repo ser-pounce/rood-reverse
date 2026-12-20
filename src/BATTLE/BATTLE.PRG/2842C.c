@@ -2442,9 +2442,8 @@ void func_80095C18(int actor, int kind)
             }
 
             side += 2;
-            vs_battle_setSprite(
-                128, xy + D_80068F94[side], vs_uiWH(VS_UI_emoteAlert), ot)[4] =
-                vs_uiUV0Clut(VS_UI_emoteAlert, 992, 220);
+            vs_battle_setSprite(128, xy + D_80068F94[side], vs_uiWH(VS_UI_emoteAlert),
+                ot)[4] = vs_uiUV0Clut(VS_UI_emoteAlert, 992, 220);
             break;
         case 5:
             vs_battle_setSprite(128, xy + D_80068F94[side] + vs_getXY(2, -3),

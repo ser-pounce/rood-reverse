@@ -20,8 +20,7 @@ static u_short const D_80068F64[][4] = { { vs_uiCornersUV(VS_UI_emoteBubble) },
     { vs_uiCornersUVMirrored(VS_UI_emoteBubble) },
     { vs_uiCornersUV(VS_UI_emoteBubbleSpiky) },
     { vs_uiCornersUVMirrored(VS_UI_emoteBubbleSpiky) },
-    { vs_uiCornersUV(VS_UI_emoteAware) },
-    { vs_uiCornersUVMirrored(VS_UI_emoteAware) } };
+    { vs_uiCornersUV(VS_UI_emoteAware) }, { vs_uiCornersUVMirrored(VS_UI_emoteAware) } };
 
 static int const D_80068F94[] = { vs_getXY(-2, -16), vs_getXY(-14, -16), vs_getXY(0, -21),
     vs_getXY(-7, -21), vs_getXY(3, -11), vs_getXY(3, -11) };

@@ -21,6 +21,11 @@
 #define VS_UI_statusIntUp 64, 16, 16, 16
 #define VS_UI_statusAglDown 80, 16, 16, 16
 #define VS_UI_statusAglUp 96, 16, 16, 16
+#define VS_UI_statusSlow 112, 16, 16, 16
+#define VS_UI_statusPageBar 0, 12, 25, 4
+#define VS_UI_statusPageMarker 26, 12, 4, 4
+#define VS_UI_pipCounter 40, 12, 15, 3
+#define VS_UI_pipCounterAlt 232, 12, 15, 3
 #define VS_UI_statusQuicken 128, 16, 16, 16
 #define VS_UI_statusSilent 144, 16, 16, 16
 #define VS_UI_statusParalysis 160, 16, 16, 16
@@ -42,6 +47,8 @@
 #define VS_UI_elementFire 112, 48, 8, 8
 #define VS_UI_elementEarth 120, 48, 8, 8
 #define VS_UI_elementWater 128, 48, 8, 8
+#define VS_UI_elementLight 136, 48, 8, 8
+#define VS_UI_elementDark 144, 48, 8, 8
 #define VS_UI_menuCursor 32, 48, 16, 16
 #define VS_UI_offscreenPointer 48, 48, 16, 16
 #define VS_UI_pointerRight 64, 48, 16, 16
@@ -62,6 +69,8 @@
 #define VS_UI_materialSilver 224, 216, 7, 7
 #define VS_UI_materialDamascus 232, 200, 7, 7
 #define VS_UI_materialG 232, 211, 7, 7
+#define VS_UI_iconProhibited 0, 16, 16, 16
+#define VS_UI_iconExclamation 98, 49, 5, 13
 #define VS_UI_iconKey 216, 185, 8, 14
 #define VS_UI_iconChest 233, 187, 13, 13
 #define VS_UI_buttonDPad 184, 160, 30, 30
@@ -87,6 +96,7 @@
 #define VS_UI_iconBladeAxeAndMace 112, 96, 16, 16
 #define VS_UI_iconBladeGreatAxe 128, 96, 16, 16
 #define VS_UI_iconBladeStaff 176, 96, 16, 16
+#define VS_UI_iconBladeUnused 192, 96, 16, 16
 #define VS_UI_iconBladeHeavyMace 208, 96, 16, 16
 #define VS_UI_iconBladePolearm 96, 96, 16, 16
 #define VS_UI_iconBladeCrossbow 48, 112, 16, 16
@@ -97,7 +107,11 @@
 #define VS_UI_iconArmorGlove 128, 112, 16, 16
 #define VS_UI_iconArmorUnused 144, 112, 16, 16
 #define VS_UI_iconArmorAccessory 160, 112, 16, 16
+#define VS_UI_iconMiscRoot 0, 96, 16, 16
+#define VS_UI_iconMiscPotion 16, 96, 16, 16
 #define VS_UI_iconGem 32, 96, 16, 16
+#define VS_UI_iconMiscMeat 48, 96, 16, 16
+#define VS_UI_iconMiscKey 64, 96, 16, 16
 #define VS_UI_iconGripHilt 0, 112, 16, 16
 #define VS_UI_iconGripHaft 16, 112, 16, 16
 #define VS_UI_iconGripPolearm 32, 112, 16, 16
@@ -121,6 +135,7 @@
 #define VS_UI_labelContainer 218, 144, 36, 8
 #define VS_UI_labelLocked 192, 144, 26, 8
 #define VS_UI_labelOpen 192, 152, 19, 8
+#define VS_UI_mapCurrentLocation 64, 128, 16, 16
 #define VS_UI_mapDoorLocked 216, 152, 8, 8
 #define VS_UI_mapMarker1 224, 152, 8, 8
 #define VS_UI_mapMarker2 232, 152, 8, 8
@@ -150,9 +165,12 @@
 #define VS_UI_labelWater 144, 192, 26, 8
 #define VS_UI_labelLight 144, 200, 22, 8
 #define VS_UI_labelDarkness 144, 208, 36, 8
+#define VS_UI_signArrowUp 104, 208, 8, 8
+#define VS_UI_signArrowDown 112, 208, 8, 8
 #define VS_UI_signMinus 120, 208, 8, 8
 #define VS_UI_signPlus 128, 208, 8, 8
 #define VS_UI_textCaution 64, 145, 33, 7
+#define VS_UI_textReturnToMoveMode 32, 32, 64, 12
 #define VS_UI_textCheck 64, 153, 26, 7
 #define VS_UI_textInformation 96, 153, 50, 7
 #define VS_UI_limbHead 0, 160, 12, 12
@@ -188,7 +206,10 @@
 #define VS_UI_emoteHeart 152, 32, 16, 16
 #define VS_UI_emotePip 90, 18, 5, 5
 #define VS_UI_statusTextStrike 64, 48, 16, 10
+#define VS_UI_textBattleMode 64, 0, 73, 10
+#define VS_UI_textBoxBackground 0, 0, 64, 64
 #define VS_UI_abilityTimingCue 192, 0, 22, 32
+#define VS_UI_pipTiny 193, 129, 4, 4
 #define VS_UI_statusTextStrIntFragment 0, 64, 36, 12
 #define VS_UI_statusTextStr 0, 64, 24, 12
 #define VS_UI_statusTextInt 24, 64, 20, 12

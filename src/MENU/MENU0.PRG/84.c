@@ -237,7 +237,9 @@ static u_char levelCursorAnimStep;
 
 #define SPELL_LEVEL_COUNT 4
 
-#define LEVEL_BUTTON_POS(level) ((96 + (level) * 32) | vs_getXY(0, 100))
+#define LEVEL_BUTTON_X(level) (96 + (level) * 32)
+#define LEVEL_BUTTON_Y 100
+#define LEVEL_BUTTON_POS(level) (LEVEL_BUTTON_X(level) | vs_getXY(0, LEVEL_BUTTON_Y))
 #define LEVEL_LABEL_GLYPH(fromEnd)                                                       \
     prim[-3 - 5 * (fromEnd)] =                                                           \
         (u_short)prim[-3 - 5 * (fromEnd)] | (getClut(848, 223) << 16);                   \
@@ -493,23 +495,30 @@ int warlockMagicMenu(u_int initShortcutInvoked)
             }
         }
 
-        prim = vs_battle_setSpriteDefaultTexPage(
-            128, vs_getXY(80, 100), vs_uiWH(VS_UI_levelArrow), ot);
+        prim = vs_battle_setSpriteDefaultTexPage(128,
+            vs_getXY(LEVEL_BUTTON_X(0) - vs_uiW(VS_UI_levelArrow), LEVEL_BUTTON_Y),
+            vs_uiWH(VS_UI_levelArrow), ot);
         prim[4] = vs_uiUV0Clut(VS_UI_levelArrow, 976, 223);
 
         prim += 6;
 
         prim[0] = vs_getTag(u_long[9], *ot);
         prim[1] = vs_getRGB0(primPolyFT4, 128, 128, 128);
-        prim[2] = vs_getXY(224, 100);
-        prim[3] = vs_getUV0Clut(95, 48, 976, 223);
-        prim[4] = vs_getXY(240, 100);
-        prim[5] =
-            vs_getUV1Tpage(79, 48, 768, clut4Bit, semiTransparencyHalf, ditheringOff);
-        prim[6] = vs_getXY(224, 116);
-        prim[7] = vs_getUV(95, 64);
-        prim[8] = vs_getXY(240, 116);
-        prim[9] = vs_getUV(79, 64);
+        prim[2] = vs_getXY(LEVEL_BUTTON_X(SPELL_LEVEL_COUNT), LEVEL_BUTTON_Y);
+        prim[3] = vs_getUV0Clut(
+            vs_uiUMirrorRight(VS_UI_levelArrow), vs_uiV(VS_UI_levelArrow), 976, 223);
+        prim[4] = vs_getXY(
+            LEVEL_BUTTON_X(SPELL_LEVEL_COUNT) + vs_uiW(VS_UI_levelArrow), LEVEL_BUTTON_Y);
+        prim[5] = vs_getUV1Tpage(vs_uiUMirrorLeft(VS_UI_levelArrow),
+            vs_uiV(VS_UI_levelArrow), 768, clut4Bit, semiTransparencyHalf, ditheringOff);
+        prim[6] = vs_getXY(
+            LEVEL_BUTTON_X(SPELL_LEVEL_COUNT), LEVEL_BUTTON_Y + vs_uiH(VS_UI_levelArrow));
+        prim[7] =
+            vs_getUV(vs_uiUMirrorRight(VS_UI_levelArrow), vs_uiVBottom(VS_UI_levelArrow));
+        prim[8] = vs_getXY(LEVEL_BUTTON_X(SPELL_LEVEL_COUNT) + vs_uiW(VS_UI_levelArrow),
+            LEVEL_BUTTON_Y + vs_uiH(VS_UI_levelArrow));
+        prim[9] =
+            vs_getUV(vs_uiUMirrorLeft(VS_UI_levelArrow), vs_uiVBottom(VS_UI_levelArrow));
 
         *ot = ((u_int)prim << 8) >> 8;
         vs_scratch.nextPrim = prim + 10;

@@ -1121,25 +1121,33 @@ void func_800C28AC(SVECTOR* position, int arg1)
         prim[0] = vs_getTag(VS_POLY_FT4, *ot);
         prim[1] = vs_getRGB0(primPolyFT4, 0x80, 0x80, 0x80);
         prim[2] = xy + vs_getXY(-13, -9);
-        prim[3] = vs_getUV0Clut(241, 56, 976, 223);
+        prim[3] = vs_getUV0Clut(vs_uiUMirrorRight(VS_UI_aoeCursorUpper),
+            vs_uiV(VS_UI_aoeCursorUpper), 976, 223);
         prim[4] = xy + vs_getXY(-3, -9);
-        prim[5] = vs_getUV1Tpage(231, 56, 768, 0, clut4Bit, semiTransparencyHalf);
+        prim[5] = vs_getUV1Tpage(vs_uiUMirrorLeft(VS_UI_aoeCursorUpper),
+            vs_uiV(VS_UI_aoeCursorUpper), 768, 0, clut4Bit, semiTransparencyHalf);
         prim[6] = xy + vs_getXY(-13, -2);
-        prim[7] = vs_getUV(241, 63);
+        prim[7] = vs_getUV(
+            vs_uiUMirrorRight(VS_UI_aoeCursorUpper), vs_uiVBottom(VS_UI_aoeCursorUpper));
         prim[8] = xy + vs_getXY(-3, -2);
-        prim[9] = vs_getUV(231, 63);
+        prim[9] = vs_getUV(
+            vs_uiUMirrorLeft(VS_UI_aoeCursorUpper), vs_uiVBottom(VS_UI_aoeCursorUpper));
         *ot = (u_long)prim;
         prim += 10;
         prim[0] = vs_getTag(VS_POLY_FT4, *ot);
         prim[1] = vs_getRGB0(primPolyFT4, 0x80, 0x80, 0x80);
         prim[2] = xy + vs_getXY(-13, 1);
-        prim[3] = vs_getUV0Clut(241, 64, 976, 223);
+        prim[3] = vs_getUV0Clut(vs_uiUMirrorRight(VS_UI_aoeCursorLower),
+            vs_uiV(VS_UI_aoeCursorLower), 976, 223);
         prim[4] = xy + vs_getXY(-3, 1);
-        prim[5] = vs_getUV1Tpage(231, 64, 768, 0, clut4Bit, semiTransparencyHalf);
+        prim[5] = vs_getUV1Tpage(vs_uiUMirrorLeft(VS_UI_aoeCursorLower),
+            vs_uiV(VS_UI_aoeCursorLower), 768, 0, clut4Bit, semiTransparencyHalf);
         prim[6] = xy + vs_getXY(-13, 8);
-        prim[7] = vs_getUV(241, 71);
+        prim[7] = vs_getUV(
+            vs_uiUMirrorRight(VS_UI_aoeCursorLower), vs_uiVBottom(VS_UI_aoeCursorLower));
         prim[8] = xy + vs_getXY(-3, 8);
-        prim[9] = vs_getUV(231, 71);
+        prim[9] = vs_getUV(
+            vs_uiUMirrorLeft(VS_UI_aoeCursorLower), vs_uiVBottom(VS_UI_aoeCursorLower));
         *ot = (u_long)prim;
         prim += 10;
         vs_scratch.nextPrim = prim;

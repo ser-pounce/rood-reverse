@@ -273,6 +273,12 @@
 #define vs_uiSetUV4Ext__(prim, u, v, w, h)                                               \
     setUV4(prim, (u), (v), (u) + (w), (v), (u), (v) + (h), (u) + (w), (v) + (h))
 
+#define vs_uiUMirrorRight(s) vs_uiUMirrorRight_(s)
+#define vs_uiUMirrorRight_(u, v, w, h) ((u) + (w) - 1)
+#define vs_uiUMirrorLeft(s) vs_uiUMirrorLeft_(s)
+#define vs_uiUMirrorLeft_(u, v, w, h) ((u) - 1)
+#define vs_uiVBottom(s) vs_uiVBottom_(s)
+#define vs_uiVBottom_(u, v, w, h) ((v) + (h))
 #define vs_uiCornersUV(s) vs_uiCornersUV_(s)
 #define vs_uiCornersUV_(u, v, w, h)                                                      \
     vs_getUV((u), (v)), vs_getUV((u) + (w), (v)), vs_getUV((u), (v) + (h)),              \

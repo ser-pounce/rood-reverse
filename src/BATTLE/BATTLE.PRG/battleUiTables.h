@@ -16,11 +16,10 @@ static int const D_80068F04[][4] = { { vs_getXY(-6, -22), vs_getXY(18, -22),
     { vs_getXY(-9, -16), vs_getXY(11, -16), vs_getXY(-9, -3), vs_getXY(11, -3) },
     { vs_getXY(-10, -16), vs_getXY(10, -16), vs_getXY(-10, -3), vs_getXY(10, -3) } };
 
-static u_short const D_80068F64[][4] = { { vs_uiCornersUV(VS_UI_emoteBubble) },
-    { vs_uiCornersUVMirrored(VS_UI_emoteBubble) },
-    { vs_uiCornersUV(VS_UI_emoteBubbleSpiky) },
-    { vs_uiCornersUVMirrored(VS_UI_emoteBubbleSpiky) },
-    { vs_uiCornersUV(VS_UI_emoteAware) }, { vs_uiCornersUVMirrored(VS_UI_emoteAware) } };
+static u_short const D_80068F64[][4] = { { vs_uiCornersUV(emoteBubble) },
+    { vs_uiCornersUVMirrored(emoteBubble) }, { vs_uiCornersUV(emoteBubbleSpiky) },
+    { vs_uiCornersUVMirrored(emoteBubbleSpiky) }, { vs_uiCornersUV(emoteAware) },
+    { vs_uiCornersUVMirrored(emoteAware) } };
 
 static int const D_80068F94[] = { vs_getXY(-2, -16), vs_getXY(-14, -16), vs_getXY(0, -21),
     vs_getXY(-7, -21), vs_getXY(3, -11), vs_getXY(3, -11) };

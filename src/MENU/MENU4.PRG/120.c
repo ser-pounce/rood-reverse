@@ -700,8 +700,8 @@ static void renderUnknownValue(int xy, int withMax, u_long* before)
 
     if (withMax != 0) {
         for (i = 0; i < 3; ++i) {
-            vs_battle_setSprite(128, xy, vs_uiWH(VS_UI_questionMarkSmall), before)[4] =
-                vs_uiUV0Clut(VS_UI_questionMarkSmall, 832, 223);
+            vs_battle_setSprite(128, xy, vs_uiWH(questionMarkSmall), before)[4] =
+                vs_uiUV0ClutFor(questionMarkSmall);
             xy -= 5;
         }
         vs_battle_renderValue(2, xy, 0, before);
@@ -711,8 +711,8 @@ static void renderUnknownValue(int xy, int withMax, u_long* before)
     xy += -1 << 16;
 
     for (i = 0; i < 3; ++i) {
-        vs_battle_setSprite(128, xy, vs_uiWH(VS_UI_questionMarkLarge), before)[4] =
-            vs_uiUV0Clut(VS_UI_questionMarkLarge, 832, 223);
+        vs_battle_setSprite(128, xy, vs_uiWH(questionMarkLarge), before)[4] =
+            vs_uiUV0ClutFor(questionMarkLarge);
         xy -= 6;
     }
 }
@@ -939,8 +939,7 @@ static void renderStatusIcons(vs_ActorStats* stats, int animationStep)
                 // Element indicator
                 vs_battle_setSpriteDefaultTexPage(128, ((x + 8) & 0xFFFF) | y,
                     vs_getWH(8, 8), vs_scratch.depthOt - 8)[4] =
-                    ((((i & 3) * 8) + vs_uiUV(VS_UI_elementAir))
-                        | (getClut(1008, 223) << 16));
+                    ((((i & 3) * 8) + vs_uiUV(elementAir)) | (getClut(1008, 223) << 16));
             }
 
             // Nasty match hack

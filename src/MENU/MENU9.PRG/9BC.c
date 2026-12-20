@@ -1521,13 +1521,12 @@ static void renderTitleNo(int x, int y, int titleNo, int dimmed)
         setXY4(poly, x, y - 4, x + 6, y - 4, x, y + 6, x + 6, y + 6);
         setcode(poly, (getcode(poly) | 0x02) & 0xFE);
 
-        setUV4(poly, (digits[i] - 48) * 6 + vs_uiU(VS_UI_digitSmall),
-            vs_uiV(VS_UI_digitSmall),
-            ((digits[i] - 48) * 6) + vs_uiU(VS_UI_digitSmall) + vs_uiW(VS_UI_digitSmall),
-            vs_uiV(VS_UI_digitSmall), (digits[i] - 48) * 6 + vs_uiU(VS_UI_digitSmall),
-            vs_uiV(VS_UI_digitSmall) + vs_uiH(VS_UI_digitSmall),
-            ((digits[i] - 48) * 6) + vs_uiU(VS_UI_digitSmall) + vs_uiW(VS_UI_digitSmall),
-            vs_uiV(VS_UI_digitSmall) + vs_uiH(VS_UI_digitSmall));
+        setUV4(poly, (digits[i] - 48) * 6 + vs_uiU(digitSmall), vs_uiV(digitSmall),
+            ((digits[i] - 48) * 6) + vs_uiU(digitSmall) + vs_uiW(digitSmall),
+            vs_uiV(digitSmall), (digits[i] - 48) * 6 + vs_uiU(digitSmall),
+            vs_uiV(digitSmall) + vs_uiH(digitSmall),
+            ((digits[i] - 48) * 6) + vs_uiU(digitSmall) + vs_uiW(digitSmall),
+            vs_uiV(digitSmall) + vs_uiH(digitSmall));
 
         if (dimmed != 0) {
             setTPage(poly, 0, 1, 768, 0);
@@ -1568,13 +1567,12 @@ static void renderEnemyNo(int x, int y, int enemyNo, int dimmed)
         setPolyFT4(poly);
         setXY4(poly, x, y - 4, x + 6, y - 4, x, y + 6, x + 6, y + 6);
         setcode(poly, (getcode(poly) | 0x02) & 0xFE);
-        setUV4(poly, (digits[i] - 48) * 6 + vs_uiU(VS_UI_digitSmall),
-            vs_uiV(VS_UI_digitSmall),
-            ((digits[i] - 48) * 6) + vs_uiU(VS_UI_digitSmall) + vs_uiW(VS_UI_digitSmall),
-            vs_uiV(VS_UI_digitSmall), (digits[i] - 48) * 6 + vs_uiU(VS_UI_digitSmall),
-            vs_uiV(VS_UI_digitSmall) + vs_uiH(VS_UI_digitSmall),
-            ((digits[i] - 48) * 6) + vs_uiU(VS_UI_digitSmall) + vs_uiW(VS_UI_digitSmall),
-            vs_uiV(VS_UI_digitSmall) + vs_uiH(VS_UI_digitSmall));
+        setUV4(poly, (digits[i] - 48) * 6 + vs_uiU(digitSmall), vs_uiV(digitSmall),
+            ((digits[i] - 48) * 6) + vs_uiU(digitSmall) + vs_uiW(digitSmall),
+            vs_uiV(digitSmall), (digits[i] - 48) * 6 + vs_uiU(digitSmall),
+            vs_uiV(digitSmall) + vs_uiH(digitSmall),
+            ((digits[i] - 48) * 6) + vs_uiU(digitSmall) + vs_uiW(digitSmall),
+            vs_uiV(digitSmall) + vs_uiH(digitSmall));
 
         if (dimmed != 0) {
             setTPage(poly, 0, 1, 768, 0);

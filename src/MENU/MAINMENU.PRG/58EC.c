@@ -409,14 +409,12 @@ void vs_mainMenu_setMenuCommand(enum vs_mainMenu_menuCommands action)
 static void renderMenuCommand(void)
 {
     static int actionYPos = 0;
-    static u_short menuActionUvs[] = { vs_getUV(0, 0), vs_uiUV(VS_UI_menuCommandCommand),
-        vs_uiUV(VS_UI_menuCommandMenu), vs_uiUV(VS_UI_menuCommandNum),
-        vs_uiUV(VS_UI_menuCommandWarning), vs_uiUV(VS_UI_menuCommandHelp),
-        vs_uiUV(VS_UI_menuCommandInfo) };
-    static int menuActionSizes[] = { vs_getXY(0, 0), vs_uiWH(VS_UI_menuCommandCommand),
-        vs_uiWH(VS_UI_menuCommandMenu), vs_uiWH(VS_UI_menuCommandNum),
-        vs_uiWH(VS_UI_menuCommandWarning), vs_uiWH(VS_UI_menuCommandHelp),
-        vs_uiWH(VS_UI_menuCommandInfo), vs_getXY(0, 0) };
+    static u_short menuActionUvs[] = { vs_getUV(0, 0), vs_uiUV(menuCommandCommand),
+        vs_uiUV(menuCommandMenu), vs_uiUV(menuCommandNum), vs_uiUV(menuCommandWarning),
+        vs_uiUV(menuCommandHelp), vs_uiUV(menuCommandInfo) };
+    static int menuActionSizes[] = { vs_getXY(0, 0), vs_uiWH(menuCommandCommand),
+        vs_uiWH(menuCommandMenu), vs_uiWH(menuCommandNum), vs_uiWH(menuCommandWarning),
+        vs_uiWH(menuCommandHelp), vs_uiWH(menuCommandInfo), vs_getXY(0, 0) };
 
     u_long* prim;
     int action = menuActionCurrent;
@@ -500,13 +498,13 @@ int vs_mainMenu_renderCursor(u_int animStep, int xy)
     int cursorAnimStep = animStep >> (vs_mainMenu_cursorColor * 8);
 
     u_long* prim = vs_battle_setSpriteDefaultTexPage(
-        vs_battle_cursorBrightnessAnimation[cursorAnimStep], xy,
-        vs_uiWH(VS_UI_menuCursor), vs_scratch.frontOt);
+        vs_battle_cursorBrightnessAnimation[cursorAnimStep], xy, vs_uiWH(menuCursor),
+        vs_scratch.frontOt);
 
     if (vs_mainMenu_cursorColor == 0) {
-        clut = vs_uiUV0Clut(VS_UI_menuCursor, 896, 223);
+        clut = vs_uiUV0Clut(menuCursor, 896, 223);
     } else {
-        clut = vs_uiUV0Clut(VS_UI_menuCursor, 928, 223);
+        clut = vs_uiUV0Clut(menuCursor, 928, 223);
     }
 
     prim[4] = clut;
@@ -591,9 +589,9 @@ static void renderFeatheredIcon(int direction, int xy, int uvClut, u_long* befor
  */
 static void renderItemMaterial(int materialId, int xy)
 {
-    u_long* prim = vs_battle_setSpriteDefault(vs_uiWH(VS_UI_materialWood), xy);
-    int uv = (((materialId / 3) * 8) + vs_uiU(VS_UI_materialWood))
-           | ((((materialId % 3) * 8) + vs_uiV(VS_UI_materialWood)) << 8);
+    u_long* prim = vs_battle_setSpriteDefault(vs_uiWH(materialWood), xy);
+    int uv = (((materialId / 3) * 8) + vs_uiU(materialWood))
+           | ((((materialId % 3) * 8) + vs_uiV(materialWood)) << 8);
 
     if (materialId == 2) {
         prim[4] = uv | (getClut(928, 223) << 16);
@@ -613,23 +611,19 @@ static void renderOutsetIcon(int icon, int xy)
 
 void vs_mainMenu_renderMenuRowIcon(int icon, int x, int y)
 {
-    static u_short iconUvs[] = { vs_uiUV(VS_UI_iconBladeDagger),
-        vs_uiUV(VS_UI_iconBladeSword), vs_uiUV(VS_UI_iconBladeGreatSword),
-        vs_uiUV(VS_UI_iconBladeAxeAndMace), vs_uiUV(VS_UI_iconBladeGreatAxe),
-        vs_uiUV(VS_UI_iconBladeStaff), vs_uiUV(VS_UI_iconBladeHeavyMace),
-        vs_uiUV(VS_UI_iconBladePolearm), vs_uiUV(VS_UI_iconBladeCrossbow),
-        vs_uiUV(VS_UI_iconArmorGlove), vs_uiUV(VS_UI_iconGripHilt),
-        vs_uiUV(VS_UI_iconGripHaft), vs_uiUV(VS_UI_iconGripPolearm),
-        vs_uiUV(VS_UI_iconGripBolt), vs_uiUV(VS_UI_iconArmorShield),
-        vs_uiUV(VS_UI_iconArmorHelm), vs_uiUV(VS_UI_iconArmorBreastArmor),
-        vs_uiUV(VS_UI_iconArmorLeggings), vs_uiUV(VS_UI_iconArmorGlove),
-        vs_uiUV(VS_UI_iconArmorUnused), vs_uiUV(VS_UI_iconArmorAccessory),
-        vs_uiUV(VS_UI_iconGem), vs_uiUV(VS_UI_padStartButton),
-        vs_uiUV(VS_UI_iconCategoryWeapons), vs_uiUV(VS_UI_iconCategoryBlades),
-        vs_uiUV(VS_UI_iconCategoryGrips), vs_uiUV(VS_UI_iconCategoryShields),
-        vs_uiUV(VS_UI_iconCategoryArmor), vs_uiUV(VS_UI_iconCategoryGems),
-        vs_uiUV(VS_UI_iconCategoryMisc), vs_uiUV(VS_UI_iconCategoryOptions),
-        vs_uiUV(VS_UI_labelEQP), vs_uiUV(VS_UI_labelSET) };
+    static u_short iconUvs[] = { vs_uiUV(iconBladeDagger), vs_uiUV(iconBladeSword),
+        vs_uiUV(iconBladeGreatSword), vs_uiUV(iconBladeAxeAndMace),
+        vs_uiUV(iconBladeGreatAxe), vs_uiUV(iconBladeStaff), vs_uiUV(iconBladeHeavyMace),
+        vs_uiUV(iconBladePolearm), vs_uiUV(iconBladeCrossbow), vs_uiUV(iconArmorGlove),
+        vs_uiUV(iconGripHilt), vs_uiUV(iconGripHaft), vs_uiUV(iconGripPolearm),
+        vs_uiUV(iconGripBolt), vs_uiUV(iconArmorShield), vs_uiUV(iconArmorHelm),
+        vs_uiUV(iconArmorBreastArmor), vs_uiUV(iconArmorLeggings),
+        vs_uiUV(iconArmorGlove), vs_uiUV(iconArmorUnused), vs_uiUV(iconArmorAccessory),
+        vs_uiUV(iconGem), vs_uiUV(padStartButton), vs_uiUV(iconCategoryWeapons),
+        vs_uiUV(iconCategoryBlades), vs_uiUV(iconCategoryGrips),
+        vs_uiUV(iconCategoryShields), vs_uiUV(iconCategoryArmor),
+        vs_uiUV(iconCategoryGems), vs_uiUV(iconCategoryMisc),
+        vs_uiUV(iconCategoryOptions), vs_uiUV(labelEQP), vs_uiUV(labelSET) };
 
     int fade = icon >> 16;
     int brightness = (icon >> 8) & 1;
@@ -1299,8 +1293,8 @@ void vs_mainMenu_renderTabNavigation(int mode)
         i = vs_getXY(16, 16);
     }
 
-    vs_battle_setSpriteDefault(vs_uiWH(VS_UI_pagePrevious), i - xy)[4] =
-        clut | vs_uiUV(VS_UI_pagePrevious);
+    vs_battle_setSpriteDefault(vs_uiWH(pagePrevious), i - xy)[4] =
+        clut | vs_uiUV(pagePrevious);
 
     i = vs_getXY(162, 17);
 
@@ -1308,8 +1302,7 @@ void vs_mainMenu_renderTabNavigation(int mode)
         i = vs_getXY(292, 6);
     }
 
-    vs_battle_setSpriteDefault(vs_uiWH(VS_UI_pageNext), i + xy)[4] =
-        clut | vs_uiUV(VS_UI_pageNext);
+    vs_battle_setSpriteDefault(vs_uiWH(pageNext), i + xy)[4] = clut | vs_uiUV(pageNext);
 }
 
 /**

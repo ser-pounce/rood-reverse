@@ -162,8 +162,8 @@ static void renderRenameMenu(int xOffset)
     vs_mainmenu_renderButton(buttonIdSquare, (-xOffset + 16), 66, 0);
     vs_mainmenu_renderButton(buttonIdTriangle, (-xOffset + 16), 82, 0);
     prim = vs_battle_setSpriteDefault(
-        vs_uiWH(VS_UI_padStartButton), ((-xOffset + 16) & 0xFFFF) | (34 << 16));
-    prim[4] = vs_uiUV0Clut(VS_UI_padStartButton, 944, 223);
+        vs_uiWH(padStartButton), ((-xOffset + 16) & 0xFFFF) | (34 << 16));
+    prim[4] = vs_uiUV0Clut(padStartButton, 944, 223);
 
     prim += 6;
 
@@ -257,11 +257,11 @@ static void renderRenameMenu(int xOffset)
         vs_battle_renderTextRawColor("1", vs_getXY(152, 51), color, 0);
         vs_battle_renderTextRawColor("L", vs_getXY(146, 51), color, 0);
         vs_battle_setSpriteDefault(vs_getWH(16, 16), (136 - j) | (48 << 16))[4] =
-            (x << 0x10) | vs_uiUV(VS_UI_pagePrevious);
+            (x << 0x10) | vs_uiUV(pagePrevious);
         vs_battle_renderTextRawColor("1", vs_getXY(292, 51), color, 0);
         vs_battle_renderTextRawColor("R", vs_getXY(286, 51), color, 0);
         vs_battle_setSpriteDefault(vs_getWH(16, 16), (j + 296) | (48 << 16))[4] =
-            (x << 0x10) | vs_uiUV(VS_UI_pageNext);
+            (x << 0x10) | vs_uiUV(pageNext);
 
         a1 = vs_scratch.frontOt;
         prim = vs_scratch.nextPrim;

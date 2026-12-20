@@ -120,9 +120,9 @@ static void renderDefaultIcon(int id, int xy, int brightness, u_long* nextPrim)
         nextPrim = vs_scratch.frontOt;
     }
 
-    vs_battle_setSpriteDefaultTexPage(128, xy, vs_uiWH(VS_UI_mapCurrentLocation),
-        nextPrim)[4] = ((id + vs_uiU(VS_UI_mapCurrentLocation) / 16) << 4)
-                     | vs_getUV0Clut(0, vs_uiV(VS_UI_mapCurrentLocation), 976, 223);
+    vs_battle_setSpriteDefaultTexPage(128, xy, vs_uiWH(mapCurrentLocation), nextPrim)[4] =
+        ((id + vs_uiU(mapCurrentLocation) / 16) << 4)
+        | vs_getUV0Clut(0, vs_uiV(mapCurrentLocation), 976, 223);
 
     ((u_long*)vs_scratch.nextPrim)[-4] = (int)(brightness | 0x64000000);
 }
@@ -2286,8 +2286,8 @@ static void insertLine(int x0, int y0, int x1, int y1)
 static void renderCompass(int x, int y, int angle)
 {
     int i;
-    int uCoords[] = { vs_uiU(VS_UI_compassN), vs_uiU(VS_UI_compassE),
-        vs_uiU(VS_UI_compassW), vs_uiU(VS_UI_compassS) };
+    int uCoords[] = { vs_uiU(compassN), vs_uiU(compassE), vs_uiU(compassW),
+        vs_uiU(compassS) };
     vs_Scratch* new_var2;
     vs_Scratch* new_var3;
     int v;
@@ -2303,18 +2303,16 @@ static void renderCompass(int x, int y, int angle)
         setSemiTrans(poly, 1);
         setShadeTex(poly, 1);
 
-        new_var4 = vs_uiU(VS_UI_compassCross) + vs_uiW(VS_UI_compassCross);
+        new_var4 = vs_uiU(compassCross) + vs_uiW(compassCross);
 
         if (!(i & 3)) {
-            v = vs_uiV(VS_UI_compassCross);
-            setUV4(poly, vs_uiU(VS_UI_compassCross), v, new_var4, v,
-                vs_uiU(VS_UI_compassCross), v + vs_uiH(VS_UI_compassCross), new_var4,
-                v + vs_uiH(VS_UI_compassCross));
+            v = vs_uiV(compassCross);
+            setUV4(poly, vs_uiU(compassCross), v, new_var4, v, vs_uiU(compassCross),
+                v + vs_uiH(compassCross), new_var4, v + vs_uiH(compassCross));
         } else {
-            v = vs_uiV(VS_UI_compassTick);
-            setUV4(poly, vs_uiU(VS_UI_compassTick), v, new_var4, v,
-                vs_uiU(VS_UI_compassTick), v + vs_uiH(VS_UI_compassTick), new_var4,
-                v + vs_uiH(VS_UI_compassTick));
+            v = vs_uiV(compassTick);
+            setUV4(poly, vs_uiU(compassTick), v, new_var4, v, vs_uiU(compassTick),
+                v + vs_uiH(compassTick), new_var4, v + vs_uiH(compassTick));
         }
 
         setXY4(poly, compassBounds[0].x, compassBounds[0].y, compassBounds[1].x,
@@ -2337,11 +2335,9 @@ static void renderCompass(int x, int y, int angle)
         setXY4(poly, compassBounds[i].x - 3, compassBounds[i].y - 3,
             compassBounds[i].x + 4, compassBounds[i].y - 3, compassBounds[i].x - 3,
             compassBounds[i].y + 4, compassBounds[i].x + 4, compassBounds[i].y + 4);
-        setUV4(poly, uCoords[i], vs_uiV(VS_UI_compassN),
-            uCoords[i] + vs_uiW(VS_UI_compassN) - 1, vs_uiV(VS_UI_compassN), uCoords[i],
-            vs_uiV(VS_UI_compassN) + vs_uiH(VS_UI_compassN) - 1,
-            uCoords[i] + vs_uiW(VS_UI_compassN) - 1,
-            vs_uiV(VS_UI_compassN) + vs_uiH(VS_UI_compassN) - 1);
+        setUV4(poly, uCoords[i], vs_uiV(compassN), uCoords[i] + vs_uiW(compassN) - 1,
+            vs_uiV(compassN), uCoords[i], vs_uiV(compassN) + vs_uiH(compassN) - 1,
+            uCoords[i] + vs_uiW(compassN) - 1, vs_uiV(compassN) + vs_uiH(compassN) - 1);
         setTPage(poly, 0, 0, 448, 256);
 
         if (i == 0) {
@@ -2360,7 +2356,7 @@ static void renderCompass(int x, int y, int angle)
         setXY4(poly, compassBounds[i].x - 6, compassBounds[i].y - 6,
             compassBounds[i].x + 7, compassBounds[i].y - 6, compassBounds[i].x - 6,
             compassBounds[i].y + 7, compassBounds[i].x + 7, compassBounds[i].y + 7);
-        vs_uiSetUV4(poly, VS_UI_compassLetterBg);
+        vs_uiSetUV4(poly, compassLetterBg);
         setTPage(poly, 0, 1, 448, 256);
 
         if (i == 0) {
@@ -2384,7 +2380,7 @@ static void renderCompass(int x, int y, int angle)
     setXY4(poly, compassBounds[0].x, compassBounds[0].y, compassBounds[1].x,
         compassBounds[1].y, compassBounds[2].x, compassBounds[2].y, compassBounds[3].x,
         compassBounds[3].y);
-    vs_uiSetUV4(poly, VS_UI_compassArrow);
+    vs_uiSetUV4(poly, compassArrow);
     setTPage(poly, 0, 0, 448, 256);
     setClut(poly, 992, 222);
 

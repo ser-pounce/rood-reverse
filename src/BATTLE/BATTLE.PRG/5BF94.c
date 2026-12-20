@@ -1289,13 +1289,13 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
             prim[0] = (((u_long)(prim + 5) << 8) >> 8) | 0x04000000;
             prim[1] = vs_getRGB0Raw(primSprt, color);
             prim[2] = vs_getXY_2(x, y);
-            prim[3] = vs_getUV0Clut((index & 0xFE) + vs_uiU(VS_UI_font),
-                (index & 1) * 10 + vs_uiV(VS_UI_font), 864, 223);
+            prim[3] = vs_getUV0Clut(
+                (index & 0xFE) + vs_uiU(font), (index & 1) * 10 + vs_uiV(font), 864, 223);
             prim[4] = vs_getWH(width, 10);
 
             if (c == '*' - ' ') {
                 prim[2] = vs_getXY_2(x - 1, y - 1);
-                prim[3] = vs_uiUV0Clut(VS_UI_fontAsterisk, 864, 223);
+                prim[3] = vs_uiUV0ClutFor(fontAsterisk);
                 prim[4] = vs_getWH(width, 11);
             }
 
@@ -3027,7 +3027,7 @@ static void renderStatusIcon(int arg0, int arg1, int arg2)
         temp_a0[4] = (var_s2 | (((0x0F0F906A >> arg0) & 1) ? 0x37F90000 : 0x37F80000));
 
         if ((arg0 & 0x10) && !(arg2 & 8)) {
-            var_s2 = (arg0 & 3) * 8 + vs_uiUV(VS_UI_elementAir);
+            var_s2 = (arg0 & 3) * 8 + vs_uiUV(elementAir);
             if (var_s1 >= 9) {
                 if (arg2 & 7) {
                     arg2 += 8;
@@ -3173,8 +3173,7 @@ void func_800C9FE8(void)
         }
 
         vs_battle_setSpriteDefaultTexPage(0x180, ((temp_s3 + 0x48) & 0xFFFF) | 0x660000,
-            vs_uiWH(VS_UI_buttonDPad), vs_scratch.frontOt)[4] =
-            vs_uiUV0Clut(VS_UI_buttonDPad, 944, 223);
+            vs_uiWH(buttonDPad), vs_scratch.frontOt)[4] = vs_uiUV0ClutFor(buttonDPad);
         temp_s3 = (0xA0 - temp_s3);
 
         for (i = 0; i < 4; ++i) {
@@ -3192,8 +3191,8 @@ void func_800C9FE8(void)
             }
             vs_battle_setSpriteDefaultTexPage(
                 0x80, temp_s3 + D_800EBC88[3 - i], 0x100010, vs_scratch.frontOt)[4] =
-                (((3 - i) * 16) + vs_uiU(VS_UI_buttonTriangle))
-                | vs_getUV0Clut(0, vs_uiV(VS_UI_buttonTriangle), 944, 223);
+                (((3 - i) * 16) + vs_uiU(buttonTriangle))
+                | vs_getUV0Clut(0, vs_uiV(buttonTriangle), 944, 223);
         }
     }
     D_800EBC78 = 0;
@@ -3226,11 +3225,11 @@ void func_800CA2DC(void)
 
     if (D_800EB9CD != 0) {
         prim = vs_battle_setSprite(0x140,
-            ((((D_800EB9CD * 3) - 4) << 16) - D_800EB9B0) | 0xEC,
-            vs_uiWH(VS_UI_textBattleMode), vs_scratch.depthOt - 0xC);
+            ((((D_800EB9CD * 3) - 4) << 16) - D_800EB9B0) | 0xEC, vs_uiWH(textBattleMode),
+            vs_scratch.depthOt - 0xC);
         prim[1] = 0xE1000017;
         prim[2] += rsin(D_800EBD64 & 0x7FF) >> 5;
-        prim[4] = vs_uiUV0Clut(VS_UI_textBattleMode, 976, 220);
+        prim[4] = vs_uiUV0ClutFor(textBattleMode);
         D_800EBD64 += vs_gametime_vblanksPerFrame * 64;
     }
 
@@ -3358,8 +3357,8 @@ void func_800CA2DC(void)
     if (count < 3) {
         for (i = 0; i < count; ++i) {
             prim = vs_battle_setSpriteDefaultTexPage(
-                0x80, (0x94 + i * 3) | k, vs_uiWH(VS_UI_statusPageMarker), nextPrim);
-            prim[4] = vs_uiUV0Clut(VS_UI_statusPageMarker, 832, 223);
+                0x80, (0x94 + i * 3) | k, vs_uiWH(statusPageMarker), nextPrim);
+            prim[4] = vs_uiUV0ClutFor(statusPageMarker);
         }
         return;
     }
@@ -3369,8 +3368,8 @@ void func_800CA2DC(void)
     if (selected != 0xFF) {
         prim = vs_battle_setSprite(0x80,
             ((selected & 7) * 3 + 0x94) | (!(selected & 8) ? k : j),
-            vs_uiWH(VS_UI_statusPageMarker), nextPrim);
-        prim[4] = vs_uiUV0Clut(VS_UI_statusPageMarker, 832, 223);
+            vs_uiWH(statusPageMarker), nextPrim);
+        prim[4] = vs_uiUV0ClutFor(statusPageMarker);
     }
 
     i = 25;
@@ -3379,11 +3378,11 @@ void func_800CA2DC(void)
         i = count * 3 + 1;
     } else {
         vs_battle_setSprite(0x80, j | 0x94, ((count - 8) * 3 + 1) | 0x40000,
-            nextPrim)[4] = vs_uiUV0Clut(VS_UI_statusPageBar, 832, 223);
+            nextPrim)[4] = vs_uiUV0ClutFor(statusPageBar);
     }
 
     vs_battle_setSpriteDefaultTexPage(0x80, k | 0x94, i | 0x40000, nextPrim)[4] =
-        vs_uiUV0Clut(VS_UI_statusPageBar, 832, 223);
+        vs_uiUV0ClutFor(statusPageBar);
 }
 
 void resetScreenEffects(void)
@@ -4814,8 +4813,8 @@ void drawTextBoxShape(int index)
     vs_scratch.nextPrim = prim;
 
     vs_battle_addTile(ot + 2, _get_mode(0, 0, getTPage(0, 0, 448, 256)),
-        vs_getTexWindow(vs_uiU(VS_UI_textBoxBackground), vs_uiV(VS_UI_textBoxBackground),
-            vs_uiW(VS_UI_textBoxBackground), vs_uiH(VS_UI_textBoxBackground)),
+        vs_getTexWindow(vs_uiU(textBoxBackground), vs_uiV(textBoxBackground),
+            vs_uiW(textBoxBackground), vs_uiH(textBoxBackground)),
         0);
 }
 
@@ -8498,12 +8497,11 @@ static TextOffset D_800EC284[][2] = { { { 60, -40, 0, 0 }, { -40, 85, 3, 0 } },
     { { 70, -30, 0, 3 }, { -27, 80, 3, 2 } }, { { 45, -40, 0, 1 }, { -35, 80, 3, 1 } },
     { { 65, -35, 0, 3 }, { -22, 80, 3, 2 } }, { { 45, -40, 0, 1 }, { -40, 90, 3, 1 } } };
 
-static int D_800EC2CC[] = { vs_uiWH(VS_UI_textCaution), vs_uiWH(VS_UI_textInformation),
-    vs_uiWH(VS_UI_textCheck) };
+static int D_800EC2CC[] = { vs_uiWH(textCaution), vs_uiWH(textInformation),
+    vs_uiWH(textCheck) };
 
-static int D_800EC2D8[] = { vs_uiUV0Clut(VS_UI_textCaution, 848, 223),
-    vs_uiUV0Clut(VS_UI_textInformation, 848, 223),
-    vs_uiUV0Clut(VS_UI_textCheck, 848, 223) };
+static int D_800EC2D8[] = { vs_uiUV0ClutFor(textCaution),
+    vs_uiUV0ClutFor(textInformation), vs_uiUV0ClutFor(textCheck) };
 
 static u_char D_800EC2E4 = 1;
 

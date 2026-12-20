@@ -2270,12 +2270,12 @@ void func_800957D0(int arg0, int arg1, int arg2)
     arg2 <<= 4;
     setXY4(
         prim, arg0, arg1 - 5, arg0 + 16, arg1 - 5, arg0, arg1 + 5, arg0 + 16, arg1 + 5);
-    setUV4(prim, arg2 + vs_uiU(VS_UI_statusTextStrike), vs_uiV(VS_UI_statusTextStrike),
-        arg2 + vs_uiU(VS_UI_statusTextStrike) + vs_uiW(VS_UI_statusTextStrike),
-        vs_uiV(VS_UI_statusTextStrike), arg2 + vs_uiU(VS_UI_statusTextStrike),
-        vs_uiV(VS_UI_statusTextStrike) + vs_uiH(VS_UI_statusTextStrike),
-        arg2 + vs_uiU(VS_UI_statusTextStrike) + vs_uiW(VS_UI_statusTextStrike),
-        vs_uiV(VS_UI_statusTextStrike) + vs_uiH(VS_UI_statusTextStrike));
+    setUV4(prim, arg2 + vs_uiU(statusTextStrike), vs_uiV(statusTextStrike),
+        arg2 + vs_uiU(statusTextStrike) + vs_uiW(statusTextStrike),
+        vs_uiV(statusTextStrike), arg2 + vs_uiU(statusTextStrike),
+        vs_uiV(statusTextStrike) + vs_uiH(statusTextStrike),
+        arg2 + vs_uiU(statusTextStrike) + vs_uiW(statusTextStrike),
+        vs_uiV(statusTextStrike) + vs_uiH(statusTextStrike));
     prim->tpage = 0x17;
     prim->clut = 0x373E;
     setShadeTex(prim, 1);
@@ -2408,8 +2408,7 @@ void func_80095C18(int actor, int kind)
             while (kind) {
                 --kind;
                 vs_battle_setSprite(128, xy + kind * 6 + D_80068F94[side],
-                    vs_uiWH(VS_UI_emotePip), ot)[4] =
-                    vs_uiUV0Clut(VS_UI_emotePip, 992, 220);
+                    vs_uiWH(emotePip), ot)[4] = vs_uiUV0ClutFor(emotePip);
             }
             break;
         case 4:
@@ -2442,22 +2441,21 @@ void func_80095C18(int actor, int kind)
             }
 
             side += 2;
-            vs_battle_setSprite(128, xy + D_80068F94[side], vs_uiWH(VS_UI_emoteAlert),
-                ot)[4] = vs_uiUV0Clut(VS_UI_emoteAlert, 992, 220);
+            vs_battle_setSprite(128, xy + D_80068F94[side], vs_uiWH(emoteAlert), ot)[4] =
+                vs_uiUV0ClutFor(emoteAlert);
             break;
         case 5:
             vs_battle_setSprite(128, xy + D_80068F94[side] + vs_getXY(2, -3),
-                vs_uiWH(VS_UI_emoteHeart), ot)[4] =
-                vs_uiUV0Clut(VS_UI_emoteHeart, 992, 220);
+                vs_uiWH(emoteHeart), ot)[4] = vs_uiUV0ClutFor(emoteHeart);
             break;
         case 6:
             side += 4;
             break;
         case 7:
             prim = vs_battle_setSprite(
-                128, xy + vs_getXY(0, -22), vs_uiWH(VS_UI_emoteQuestionMark), ot);
+                128, xy + vs_getXY(0, -22), vs_uiWH(emoteQuestionMark), ot);
             prim[1] = _get_mode(0, 0, getTPage(0, 0, 448, 256));
-            prim[4] = vs_uiUV0Clut(VS_UI_emoteQuestionMark, 992, 220);
+            prim[4] = vs_uiUV0ClutFor(emoteQuestionMark);
             return;
         }
 
@@ -2522,8 +2520,8 @@ void func_80095C18(int actor, int kind)
 
                 prim = vs_battle_setSprite(128, xy, vs_getWH(16, 16), ot);
                 prim[1] = _get_mode(0, 0, getTPage(0, 0, 768, 0));
-                prim[4] = ((depth << 4) + vs_uiU(VS_UI_cubeUseCount))
-                        | vs_getUV0Clut(0, vs_uiV(VS_UI_cubeUseCount), 976, 223);
+                prim[4] = ((depth << 4) + vs_uiU(cubeUseCount))
+                        | vs_getUV0Clut(0, vs_uiV(cubeUseCount), 976, 223);
                 return;
             }
         }
@@ -2643,7 +2641,7 @@ void func_8009651C(SVECTOR* position, int direction)
     index &= 7;
     prim->x2 = dx[index] + x;
     prim->y2 = dy[index] + y;
-    vs_uiSetUV4(prim, VS_UI_offscreenPointer);
+    vs_uiSetUV4(prim, offscreenPointer);
     setTPage(prim, 0, 0, 768, 0);
     setClut(prim, 976, 223);
     AddPrim(VS_SCRATCH->depthOt - 16, prim++);
@@ -2829,7 +2827,7 @@ void func_800970BC(void)
     setXY4(prim, D_800F2280.vx - 11, D_800F2280.vy - 32, D_800F2280.vx + 11,
         D_800F2280.vy - 32, D_800F2280.vx - 11, D_800F2280.vy, D_800F2280.vx + 11,
         D_800F2280.vy);
-    vs_uiSetUV4Ext(prim, VS_UI_abilityTimingCue);
+    vs_uiSetUV4Ext(prim, abilityTimingCue);
     setRGB0(prim, 0xF0, 0x40, 0x20);
     setTPage(prim, 0, 0, 448, 256);
     setClut(prim, 960, 221);

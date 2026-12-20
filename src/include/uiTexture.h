@@ -244,46 +244,248 @@
 #define VS_UI_limbDebuffParry 220, 52, 30, 12
 #define VS_UI_limbDebuffMove 216, 28, 28, 12
 
-#define vs_uiU(s) vs_uiU_(s)
+#define vs_uiU(n) vs_uiU0(VS_UI_##n)
+#define vs_uiU0(s) vs_uiU_(s)
 #define vs_uiU_(u, v, w, h) (u)
-#define vs_uiH(s) vs_uiH_(s)
+#define vs_uiH(n) vs_uiH0(VS_UI_##n)
+#define vs_uiH0(s) vs_uiH_(s)
 #define vs_uiH_(u, v, w, h) (h)
-#define vs_uiV(s) vs_uiV_(s)
+#define vs_uiV(n) vs_uiV0(VS_UI_##n)
+#define vs_uiV0(s) vs_uiV_(s)
 #define vs_uiV_(u, v, w, h) (v)
-#define vs_uiUV(s) vs_uiUV_(s)
+#define vs_uiUV(n) vs_uiUV0(VS_UI_##n)
+#define vs_uiUV0(s) vs_uiUV_(s)
 #define vs_uiUV_(u, v, w, h) vs_getUV((u), (v))
-#define vs_uiW(s) vs_uiW_(s)
+#define vs_uiW(n) vs_uiW0(VS_UI_##n)
+#define vs_uiW0(s) vs_uiW_(s)
 #define vs_uiW_(u, v, w, h) (w)
-#define vs_uiWH(s) vs_uiWH_(s)
+#define vs_uiWH(n) vs_uiWH0(VS_UI_##n)
+#define vs_uiWH0(s) vs_uiWH_(s)
 #define vs_uiWH_(u, v, w, h) vs_getWH((w), (h))
-#define vs_uiUV0Clut(s, x, y) vs_uiUV0Clut_(s, (x), (y))
+#define vs_uiUV0Clut(n, x, y) vs_uiUV0Clut0(VS_UI_##n, x, y)
+#define vs_uiUV0Clut0(s, x, y) vs_uiUV0Clut_(s, (x), (y))
 #define vs_uiUV0Clut_(...) vs_uiUV0Clut__(__VA_ARGS__)
 #define vs_uiUV0Clut__(u, v, w, h, x, y) vs_getUV0Clut((u), (v), (x), (y))
 
-#define VS_UI_levelButtonActiveUV0Clut vs_uiUV0Clut(VS_UI_levelButton, 976, 223)
-#define VS_UI_levelButtonInactiveUV0Clut vs_uiUV0Clut(VS_UI_levelButton, 992, 223)
+#define VS_UI_levelButtonActiveUV0Clut vs_uiUV0Clut(levelButton, 976, 223)
+#define VS_UI_levelButtonInactiveUV0Clut vs_uiUV0Clut(levelButton, 992, 223)
 
-#define vs_uiSetUV4(prim, s) vs_uiSetUV4_(prim, s)
+#define vs_uiSetUV4(prim, n) vs_uiSetUV40(prim, VS_UI_##n)
+#define vs_uiSetUV40(prim, s) vs_uiSetUV4_(prim, s)
 #define vs_uiSetUV4_(...) vs_uiSetUV4__(__VA_ARGS__)
 #define vs_uiSetUV4__(prim, u, v, w, h)                                                  \
     setUV4(prim, (u), (v), (u) + (w) - 1, (v), (u), (v) + (h) - 1, (u) + (w) - 1,        \
         (v) + (h) - 1)
-#define vs_uiSetUV4Ext(prim, s) vs_uiSetUV4Ext_(prim, s)
+#define vs_uiSetUV4Ext(prim, n) vs_uiSetUV4Ext0(prim, VS_UI_##n)
+#define vs_uiSetUV4Ext0(prim, s) vs_uiSetUV4Ext_(prim, s)
 #define vs_uiSetUV4Ext_(...) vs_uiSetUV4Ext__(__VA_ARGS__)
 #define vs_uiSetUV4Ext__(prim, u, v, w, h)                                               \
     setUV4(prim, (u), (v), (u) + (w), (v), (u), (v) + (h), (u) + (w), (v) + (h))
 
-#define vs_uiUMirrorRight(s) vs_uiUMirrorRight_(s)
+#define vs_uiUMirrorRight(n) vs_uiUMirrorRight0(VS_UI_##n)
+#define vs_uiUMirrorRight0(s) vs_uiUMirrorRight_(s)
 #define vs_uiUMirrorRight_(u, v, w, h) ((u) + (w) - 1)
-#define vs_uiUMirrorLeft(s) vs_uiUMirrorLeft_(s)
+#define vs_uiUMirrorLeft(n) vs_uiUMirrorLeft0(VS_UI_##n)
+#define vs_uiUMirrorLeft0(s) vs_uiUMirrorLeft_(s)
 #define vs_uiUMirrorLeft_(u, v, w, h) ((u) - 1)
-#define vs_uiVBottom(s) vs_uiVBottom_(s)
+#define vs_uiVBottom(n) vs_uiVBottom0(VS_UI_##n)
+#define vs_uiVBottom0(s) vs_uiVBottom_(s)
 #define vs_uiVBottom_(u, v, w, h) ((v) + (h))
-#define vs_uiCornersUV(s) vs_uiCornersUV_(s)
+#define vs_uiCornersUV(n) vs_uiCornersUV0(VS_UI_##n)
+#define vs_uiCornersUV0(s) vs_uiCornersUV_(s)
 #define vs_uiCornersUV_(u, v, w, h)                                                      \
     vs_getUV((u), (v)), vs_getUV((u) + (w), (v)), vs_getUV((u), (v) + (h)),              \
         vs_getUV((u) + (w), (v) + (h))
-#define vs_uiCornersUVMirrored(s) vs_uiCornersUVMirrored_(s)
+#define vs_uiCornersUVMirrored(n) vs_uiCornersUVMirrored0(VS_UI_##n)
+#define vs_uiCornersUVMirrored0(s) vs_uiCornersUVMirrored_(s)
 #define vs_uiCornersUVMirrored_(u, v, w, h)                                              \
     vs_getUV((u) + (w) - 1, (v)), vs_getUV((u) - 1, (v)),                                \
         vs_getUV((u) + (w) - 1, (v) + (h)), vs_getUV((u) - 1, (v) + (h))
+
+/* VS_UI_CLUT_n: slot n ((x - 832) / 16) on row 223; VS_UI_CLUT_n_y: slot n on row y */
+#define VS_UI_CLUT_0 832, 223
+#define VS_UI_CLUT_1 848, 223
+#define VS_UI_CLUT_2 864, 223
+#define VS_UI_CLUT_3 880, 223
+#define VS_UI_CLUT_4 896, 223
+#define VS_UI_CLUT_5 912, 223
+#define VS_UI_CLUT_6 928, 223
+#define VS_UI_CLUT_7 944, 223
+#define VS_UI_CLUT_9 976, 223
+#define VS_UI_CLUT_10 992, 223
+#define VS_UI_CLUT_11 1008, 223
+
+#define VS_UI_CLUT_10_220 992, 220
+#define VS_UI_CLUT_10_222 992, 222
+#define VS_UI_CLUT_11_220 1008, 220
+#define VS_UI_CLUT_8_221 960, 221
+#define VS_UI_CLUT_8_222 960, 222
+#define VS_UI_CLUT_9_220 976, 220
+
+/* Clut each sprite is drawn with. Sprites drawn with more than one are omitted. */
+#define VS_UI_clut_digitLarge VS_UI_CLUT_0
+#define VS_UI_clut_dot VS_UI_CLUT_0
+#define VS_UI_clut_colon VS_UI_CLUT_0
+#define VS_UI_clut_labelNumber VS_UI_CLUT_0
+#define VS_UI_clut_questionMarkSmall VS_UI_CLUT_0
+#define VS_UI_clut_questionMarkLarge VS_UI_CLUT_0
+#define VS_UI_clut_statusPageBar VS_UI_CLUT_0
+#define VS_UI_clut_statusPageMarker VS_UI_CLUT_0
+#define VS_UI_clut_limbHead VS_UI_CLUT_0
+#define VS_UI_clut_limbBody VS_UI_CLUT_0
+#define VS_UI_clut_limbLegs VS_UI_CLUT_0
+#define VS_UI_clut_limbRightArmNormalMode VS_UI_CLUT_0
+#define VS_UI_clut_limbLeftArmNormalMode VS_UI_CLUT_0
+#define VS_UI_clut_limbRightArmBattleMode VS_UI_CLUT_0
+#define VS_UI_clut_limbLeftArmBattleMode VS_UI_CLUT_0
+#define VS_UI_clut_labelMAP VS_UI_CLUT_1
+#define VS_UI_clut_labelSAVE VS_UI_CLUT_1
+#define VS_UI_clut_labelCLEAR VS_UI_CLUT_1
+#define VS_UI_clut_labelTIME VS_UI_CLUT_1
+#define VS_UI_clut_textCaution VS_UI_CLUT_1
+#define VS_UI_clut_textCheck VS_UI_CLUT_1
+#define VS_UI_clut_textInformation VS_UI_CLUT_1
+#define VS_UI_clut_menuCommandCommand VS_UI_CLUT_1
+#define VS_UI_clut_menuCommandMenu VS_UI_CLUT_1
+#define VS_UI_clut_menuCommandNum VS_UI_CLUT_1
+#define VS_UI_clut_menuCommandWarning VS_UI_CLUT_1
+#define VS_UI_clut_menuCommandHelp VS_UI_CLUT_1
+#define VS_UI_clut_menuCommandInfo VS_UI_CLUT_1
+#define VS_UI_clut_labelExit VS_UI_CLUT_1
+#define VS_UI_clut_labelWorkshop VS_UI_CLUT_1
+#define VS_UI_clut_labelContainer VS_UI_CLUT_1
+#define VS_UI_clut_signMinus VS_UI_CLUT_1
+#define VS_UI_clut_signPlus VS_UI_CLUT_1
+#define VS_UI_clut_labelWeapon VS_UI_CLUT_1
+#define VS_UI_clut_labelShield VS_UI_CLUT_1
+#define VS_UI_clut_labelRArm VS_UI_CLUT_1
+#define VS_UI_clut_labelLArm VS_UI_CLUT_1
+#define VS_UI_clut_labelHead VS_UI_CLUT_1
+#define VS_UI_clut_labelBody VS_UI_CLUT_1
+#define VS_UI_clut_labelLegs VS_UI_CLUT_1
+#define VS_UI_clut_labelHuman VS_UI_CLUT_1
+#define VS_UI_clut_labelBeast VS_UI_CLUT_1
+#define VS_UI_clut_labelUndead VS_UI_CLUT_1
+#define VS_UI_clut_labelPhantom VS_UI_CLUT_1
+#define VS_UI_clut_labelDragon VS_UI_CLUT_1
+#define VS_UI_clut_labelEvil VS_UI_CLUT_1
+#define VS_UI_clut_labelPhysics VS_UI_CLUT_1
+#define VS_UI_clut_labelAir VS_UI_CLUT_1
+#define VS_UI_clut_labelFire VS_UI_CLUT_1
+#define VS_UI_clut_labelEarth VS_UI_CLUT_1
+#define VS_UI_clut_labelWater VS_UI_CLUT_1
+#define VS_UI_clut_labelLight VS_UI_CLUT_1
+#define VS_UI_clut_labelDarkness VS_UI_CLUT_1
+#define VS_UI_clut_font VS_UI_CLUT_2
+#define VS_UI_clut_fontAsterisk VS_UI_CLUT_2
+#define VS_UI_clut_percent VS_UI_CLUT_2
+#define VS_UI_clut_labelHP VS_UI_CLUT_2
+#define VS_UI_clut_labelMP VS_UI_CLUT_2
+#define VS_UI_clut_labelRisk VS_UI_CLUT_2
+#define VS_UI_clut_labelWT VS_UI_CLUT_2
+#define VS_UI_clut_labelLocked VS_UI_CLUT_2
+#define VS_UI_clut_labelUnlockable VS_UI_CLUT_2
+#define VS_UI_clut_mapDoorLocked VS_UI_CLUT_4
+#define VS_UI_clut_statusStrDown VS_UI_CLUT_4
+#define VS_UI_clut_statusIntDown VS_UI_CLUT_4
+#define VS_UI_clut_statusAglDown VS_UI_CLUT_4
+#define VS_UI_clut_statusSilent VS_UI_CLUT_4
+#define VS_UI_clut_statusParalysis VS_UI_CLUT_4
+#define VS_UI_clut_statusPoison VS_UI_CLUT_4
+#define VS_UI_clut_statusNumbness VS_UI_CLUT_4
+#define VS_UI_clut_statusCurse VS_UI_CLUT_4
+#define VS_UI_clut_statusMagicWard VS_UI_CLUT_4
+#define VS_UI_clut_statusEquipDown VS_UI_CLUT_4
+#define VS_UI_clut_elementAtkDown VS_UI_CLUT_4
+#define VS_UI_clut_elementDefDown VS_UI_CLUT_4
+#define VS_UI_clut_statusStrUp VS_UI_CLUT_5
+#define VS_UI_clut_statusIntUp VS_UI_CLUT_5
+#define VS_UI_clut_statusAglUp VS_UI_CLUT_5
+#define VS_UI_clut_statusQuicken VS_UI_CLUT_5
+#define VS_UI_clut_statusRegenerate VS_UI_CLUT_5
+#define VS_UI_clut_statusEquipUp VS_UI_CLUT_5
+#define VS_UI_clut_elementAtkUp VS_UI_CLUT_5
+#define VS_UI_clut_elementDefUp VS_UI_CLUT_5
+#define VS_UI_clut_materialWood VS_UI_CLUT_5
+#define VS_UI_clut_materialLeather VS_UI_CLUT_5
+#define VS_UI_clut_materialIron VS_UI_CLUT_5
+#define VS_UI_clut_materialHagane VS_UI_CLUT_5
+#define VS_UI_clut_materialSilver VS_UI_CLUT_5
+#define VS_UI_clut_materialDamascus VS_UI_CLUT_5
+#define VS_UI_clut_materialBronze VS_UI_CLUT_6
+#define VS_UI_clut_buttonTriangle VS_UI_CLUT_7
+#define VS_UI_clut_buttonSquare VS_UI_CLUT_7
+#define VS_UI_clut_buttonCircle VS_UI_CLUT_7
+#define VS_UI_clut_buttonCross VS_UI_CLUT_7
+#define VS_UI_clut_buttonL1 VS_UI_CLUT_7
+#define VS_UI_clut_buttonR1 VS_UI_CLUT_7
+#define VS_UI_clut_buttonL2 VS_UI_CLUT_7
+#define VS_UI_clut_buttonR2 VS_UI_CLUT_7
+#define VS_UI_clut_buttonDPad VS_UI_CLUT_7
+#define VS_UI_clut_levelArrow VS_UI_CLUT_9
+#define VS_UI_clut_aoeCenter VS_UI_CLUT_9
+#define VS_UI_clut_aoeCursorUpper VS_UI_CLUT_9
+#define VS_UI_clut_aoeCursorLower VS_UI_CLUT_9
+#define VS_UI_clut_aoePlaneArrowUp VS_UI_CLUT_9
+#define VS_UI_clut_aoePlaneArrowDown VS_UI_CLUT_9
+#define VS_UI_clut_mapCurrentLocation VS_UI_CLUT_9
+#define VS_UI_clut_cubeUseCount VS_UI_CLUT_9
+#define VS_UI_clut_iconLocked VS_UI_CLUT_9
+#define VS_UI_clut_iconUnlockable VS_UI_CLUT_9
+#define VS_UI_clut_labelEQP VS_UI_CLUT_9
+#define VS_UI_clut_labelSET VS_UI_CLUT_9
+#define VS_UI_clut_iconBladeDagger VS_UI_CLUT_10
+#define VS_UI_clut_iconBladeSword VS_UI_CLUT_10
+#define VS_UI_clut_iconBladeGreatSword VS_UI_CLUT_10
+#define VS_UI_clut_iconBladeAxeAndMace VS_UI_CLUT_10
+#define VS_UI_clut_iconBladeGreatAxe VS_UI_CLUT_10
+#define VS_UI_clut_iconBladeStaff VS_UI_CLUT_10
+#define VS_UI_clut_iconBladeHeavyMace VS_UI_CLUT_10
+#define VS_UI_clut_iconBladePolearm VS_UI_CLUT_10
+#define VS_UI_clut_iconBladeCrossbow VS_UI_CLUT_10
+#define VS_UI_clut_iconArmorShield VS_UI_CLUT_10
+#define VS_UI_clut_iconArmorHelm VS_UI_CLUT_10
+#define VS_UI_clut_iconArmorBreastArmor VS_UI_CLUT_10
+#define VS_UI_clut_iconArmorLeggings VS_UI_CLUT_10
+#define VS_UI_clut_iconArmorGlove VS_UI_CLUT_10
+#define VS_UI_clut_iconArmorUnused VS_UI_CLUT_10
+#define VS_UI_clut_iconArmorAccessory VS_UI_CLUT_10
+#define VS_UI_clut_iconGem VS_UI_CLUT_10
+#define VS_UI_clut_iconGripHilt VS_UI_CLUT_10
+#define VS_UI_clut_iconGripHaft VS_UI_CLUT_10
+#define VS_UI_clut_iconGripPolearm VS_UI_CLUT_10
+#define VS_UI_clut_iconGripBolt VS_UI_CLUT_10
+#define VS_UI_clut_elementAir VS_UI_CLUT_11
+#define VS_UI_clut_elementFire VS_UI_CLUT_11
+#define VS_UI_clut_elementEarth VS_UI_CLUT_11
+#define VS_UI_clut_elementWater VS_UI_CLUT_11
+#define VS_UI_clut_emoteBubble VS_UI_CLUT_10_220
+#define VS_UI_clut_emoteBubbleSpiky VS_UI_CLUT_10_220
+#define VS_UI_clut_emoteAware VS_UI_CLUT_10_220
+#define VS_UI_clut_emoteAlert VS_UI_CLUT_10_220
+#define VS_UI_clut_emoteQuestionMark VS_UI_CLUT_10_220
+#define VS_UI_clut_emoteHeart VS_UI_CLUT_10_220
+#define VS_UI_clut_emotePip VS_UI_CLUT_10_220
+#define VS_UI_clut_textBoxBackground VS_UI_CLUT_10_220
+#define VS_UI_clut_textBattleMode VS_UI_CLUT_9_220
+#define VS_UI_clut_battleMenuItems VS_UI_CLUT_9_220
+#define VS_UI_clut_battleMenuBreakArts VS_UI_CLUT_9_220
+#define VS_UI_clut_battleMenuChain VS_UI_CLUT_9_220
+#define VS_UI_clut_battleMenuDefense VS_UI_CLUT_9_220
+#define VS_UI_clut_battleMenuWarlock VS_UI_CLUT_9_220
+#define VS_UI_clut_battleMenuShaman VS_UI_CLUT_9_220
+#define VS_UI_clut_battleMenuSorcerer VS_UI_CLUT_9_220
+#define VS_UI_clut_battleMenuEnchanter VS_UI_CLUT_9_220
+#define VS_UI_clut_abilityTimingCue VS_UI_CLUT_8_221
+#define VS_UI_clut_compassN VS_UI_CLUT_8_221
+#define VS_UI_clut_compassCross VS_UI_CLUT_8_222
+#define VS_UI_clut_compassTick VS_UI_CLUT_8_222
+#define VS_UI_clut_compassS VS_UI_CLUT_11_220
+#define VS_UI_clut_compassE VS_UI_CLUT_11_220
+#define VS_UI_clut_compassW VS_UI_CLUT_11_220
+#define VS_UI_clut_compassArrow VS_UI_CLUT_10_222
+
+#define vs_uiUV0ClutFor(n) vs_uiUV0ClutFor_(VS_UI_##n, VS_UI_clut_##n)
+#define vs_uiUV0ClutFor_(s, c) vs_uiUV0Clut_(s, c)
+#define vs_uiSetClutFor(prim, n) vs_uiSetClutFor_(prim, VS_UI_clut_##n)
+#define vs_uiSetClutFor_(...) setClut(__VA_ARGS__)

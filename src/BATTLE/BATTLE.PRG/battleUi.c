@@ -90,30 +90,26 @@ int D_800EBBDC[] = { vs_getXY(10, 18), vs_getXY(80, 18), vs_getXY(10, 22),
 int D_800EBBEC[] = { vs_getXY(10, 10), vs_getXY(80, 10), vs_getXY(10, 26),
     vs_getXY(80, 26) };
 
-char D_800EBBFC[] = { vs_uiW(VS_UI_labelHP), vs_uiW(VS_UI_labelMP),
-    vs_uiW(VS_UI_labelRisk), vs_uiW(VS_UI_labelWT) };
+char D_800EBBFC[] = { vs_uiW(labelHP), vs_uiW(labelMP), vs_uiW(labelRisk),
+    vs_uiW(labelWT) };
 
-u_char D_800EBC00[] = { vs_uiU(VS_UI_labelHP), vs_uiU(VS_UI_labelMP),
-    vs_uiU(VS_UI_labelRisk), vs_uiU(VS_UI_labelWT) };
+u_char D_800EBC00[] = { vs_uiU(labelHP), vs_uiU(labelMP), vs_uiU(labelRisk),
+    vs_uiU(labelWT) };
 
 int D_800EBC04[] = { vs_getRGB888(45, 224, 207), vs_getRGB888(220, 120, 159),
     vs_getRGB888(66, 207, 52), vs_getRGB888(166, 122, 179) };
 
-u_short vs_battle_statusIconTexOffsets[] = { vs_uiUV(VS_UI_statusStrDown),
-    vs_uiUV(VS_UI_statusStrUp), vs_uiUV(VS_UI_statusIntDown), vs_uiUV(VS_UI_statusIntUp),
-    vs_uiUV(VS_UI_statusAglDown), vs_uiUV(VS_UI_statusAglUp),
-    vs_uiUV(VS_UI_statusQuicken), vs_uiUV(VS_UI_statusSilent),
-    vs_uiUV(VS_UI_statusParalysis), vs_uiUV(VS_UI_statusPoison),
-    vs_uiUV(VS_UI_statusNumbness), vs_uiUV(VS_UI_statusCurse),
-    vs_uiUV(VS_UI_statusRegenerate), vs_uiUV(VS_UI_statusMagicWard),
-    vs_uiUV(VS_UI_statusEquipDown), vs_uiUV(VS_UI_statusEquipUp),
-    vs_uiUV(VS_UI_elementAtkUp), vs_uiUV(VS_UI_elementAtkUp), vs_uiUV(VS_UI_elementAtkUp),
-    vs_uiUV(VS_UI_elementAtkUp), vs_uiUV(VS_UI_elementAtkDown),
-    vs_uiUV(VS_UI_elementAtkDown), vs_uiUV(VS_UI_elementAtkDown),
-    vs_uiUV(VS_UI_elementAtkDown), vs_uiUV(VS_UI_elementDefUp),
-    vs_uiUV(VS_UI_elementDefUp), vs_uiUV(VS_UI_elementDefUp), vs_uiUV(VS_UI_elementDefUp),
-    vs_uiUV(VS_UI_elementDefDown), vs_uiUV(VS_UI_elementDefDown),
-    vs_uiUV(VS_UI_elementDefDown), vs_uiUV(VS_UI_elementDefDown) };
+u_short vs_battle_statusIconTexOffsets[] = { vs_uiUV(statusStrDown), vs_uiUV(statusStrUp),
+    vs_uiUV(statusIntDown), vs_uiUV(statusIntUp), vs_uiUV(statusAglDown),
+    vs_uiUV(statusAglUp), vs_uiUV(statusQuicken), vs_uiUV(statusSilent),
+    vs_uiUV(statusParalysis), vs_uiUV(statusPoison), vs_uiUV(statusNumbness),
+    vs_uiUV(statusCurse), vs_uiUV(statusRegenerate), vs_uiUV(statusMagicWard),
+    vs_uiUV(statusEquipDown), vs_uiUV(statusEquipUp), vs_uiUV(elementAtkUp),
+    vs_uiUV(elementAtkUp), vs_uiUV(elementAtkUp), vs_uiUV(elementAtkUp),
+    vs_uiUV(elementAtkDown), vs_uiUV(elementAtkDown), vs_uiUV(elementAtkDown),
+    vs_uiUV(elementAtkDown), vs_uiUV(elementDefUp), vs_uiUV(elementDefUp),
+    vs_uiUV(elementDefUp), vs_uiUV(elementDefUp), vs_uiUV(elementDefDown),
+    vs_uiUV(elementDefDown), vs_uiUV(elementDefDown), vs_uiUV(elementDefDown) };
 
 u_int D_800EBC54[] = { vs_getRGB888(88, 0, 24), vs_getRGB888(112, 64, 0),
     vs_getRGB888(120, 112, 8), vs_getRGB888(32, 104, 24), vs_getRGB888(24, 112, 104) };
@@ -131,22 +127,21 @@ u_char D_800EBC98[] = { 89, 70, 98, 80, 101, 115, 113, 127 };
 
 u_char D_800EBCA0[] = { 94, 27, 103, 16, 99, 112, 111, 124 };
 
-int D_800EBCA8[] = { vs_uiWH(VS_UI_battleMenuItems), vs_uiWH(VS_UI_battleMenuDefense),
-    vs_uiWH(VS_UI_battleMenuChain), vs_uiWH(VS_UI_battleMenuBreakArts) };
+int D_800EBCA8[] = { vs_uiWH(battleMenuItems), vs_uiWH(battleMenuDefense),
+    vs_uiWH(battleMenuChain), vs_uiWH(battleMenuBreakArts) };
 
-u_short D_800EBCB8[] = { vs_uiUV(VS_UI_battleMenuItems), vs_uiUV(VS_UI_battleMenuDefense),
-    vs_uiUV(VS_UI_battleMenuChain), vs_uiUV(VS_UI_battleMenuBreakArts) };
+u_short D_800EBCB8[] = { vs_uiUV(battleMenuItems), vs_uiUV(battleMenuDefense),
+    vs_uiUV(battleMenuChain), vs_uiUV(battleMenuBreakArts) };
 
 u_char D_800EBCC0[] = { 77, 53, 87, 63, 101, 115, 113, 127 };
 
 u_char D_800EBCC8[] = { 84, 0, 94, 9, 99, 113, 111, 125 };
 
-int D_800EBCD0[] = { vs_uiWH(VS_UI_battleMenuShaman), vs_uiWH(VS_UI_battleMenuSorcerer),
-    vs_uiWH(VS_UI_battleMenuWarlock), vs_uiWH(VS_UI_battleMenuEnchanter) };
+int D_800EBCD0[] = { vs_uiWH(battleMenuShaman), vs_uiWH(battleMenuSorcerer),
+    vs_uiWH(battleMenuWarlock), vs_uiWH(battleMenuEnchanter) };
 
-u_short D_800EBCE0[] = { vs_uiUV(VS_UI_battleMenuShaman),
-    vs_uiUV(VS_UI_battleMenuSorcerer), vs_uiUV(VS_UI_battleMenuWarlock),
-    vs_uiUV(VS_UI_battleMenuEnchanter) };
+u_short D_800EBCE0[] = { vs_uiUV(battleMenuShaman), vs_uiUV(battleMenuSorcerer),
+    vs_uiUV(battleMenuWarlock), vs_uiUV(battleMenuEnchanter) };
 
 u_char D_800EBCE8 = 10;
 
@@ -154,20 +149,16 @@ int D_800EBCEC[] = { vs_getXY(8, 8), vs_getXY(24, 8), vs_getXY(16, 0), vs_getXY(
     vs_getXY(8, 16), vs_getXY(0, 8), vs_getXY(24, 8), vs_getXY(16, 0), vs_getXY(16, 8),
     vs_getXY(8, 16) };
 
-int D_800EBD14[] = { vs_uiWH(VS_UI_limbRightArmNormalMode),
-    vs_uiWH(VS_UI_limbLeftArmNormalMode), vs_uiWH(VS_UI_limbHead),
-    vs_uiWH(VS_UI_limbBody), vs_uiWH(VS_UI_limbLegs),
-    vs_uiWH(VS_UI_limbRightArmBattleMode), vs_uiWH(VS_UI_limbLeftArmBattleMode),
-    vs_uiWH(VS_UI_limbHead), vs_uiWH(VS_UI_limbBody), vs_uiWH(VS_UI_limbLegs) };
+int D_800EBD14[] = { vs_uiWH(limbRightArmNormalMode), vs_uiWH(limbLeftArmNormalMode),
+    vs_uiWH(limbHead), vs_uiWH(limbBody), vs_uiWH(limbLegs),
+    vs_uiWH(limbRightArmBattleMode), vs_uiWH(limbLeftArmBattleMode), vs_uiWH(limbHead),
+    vs_uiWH(limbBody), vs_uiWH(limbLegs) };
 
-int D_800EBD3C[] = { vs_uiUV0Clut(VS_UI_limbRightArmNormalMode, 832, 223),
-    vs_uiUV0Clut(VS_UI_limbLeftArmNormalMode, 832, 223),
-    vs_uiUV0Clut(VS_UI_limbHead, 832, 223), vs_uiUV0Clut(VS_UI_limbBody, 832, 223),
-    vs_uiUV0Clut(VS_UI_limbLegs, 832, 223),
-    vs_uiUV0Clut(VS_UI_limbRightArmBattleMode, 832, 223),
-    vs_uiUV0Clut(VS_UI_limbLeftArmBattleMode, 832, 223),
-    vs_uiUV0Clut(VS_UI_limbHead, 832, 223), vs_uiUV0Clut(VS_UI_limbBody, 832, 223),
-    vs_uiUV0Clut(VS_UI_limbLegs, 832, 223) };
+int D_800EBD3C[] = { vs_uiUV0ClutFor(limbRightArmNormalMode),
+    vs_uiUV0ClutFor(limbLeftArmNormalMode), vs_uiUV0ClutFor(limbHead),
+    vs_uiUV0ClutFor(limbBody), vs_uiUV0ClutFor(limbLegs),
+    vs_uiUV0ClutFor(limbRightArmBattleMode), vs_uiUV0ClutFor(limbLeftArmBattleMode),
+    vs_uiUV0ClutFor(limbHead), vs_uiUV0ClutFor(limbBody), vs_uiUV0ClutFor(limbLegs) };
 
 u_short D_800EBD64 = 0;
 

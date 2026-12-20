@@ -7,6 +7,7 @@
 #include "scratch.h"
 #include "vs_inline_c.h"
 #include "src/SLUS_010.40/31724.h"
+#include "src/include/uiTexture.h"
 #include <inline_c.h>
 #include <libgpu.h>
 #include <libgte.h>
@@ -1292,7 +1293,7 @@ void func_80098F8C(void* arg0)
                 setSprt8(sprt);
                 setRGB0(sprt, 128, 128, 128);
                 setXY0(sprt, pt.vx - 3, pt.vy - 4);
-                setUV0(sprt, 216, 152);
+                setUV0(sprt, vs_uiU(VS_UI_mapDoorLocked), vs_uiV(VS_UI_mapDoorLocked));
                 setClut(sprt, 896, 223);
                 AddPrim(&ot[4], sprt);
                 prim += sizeof(SPRT_8);

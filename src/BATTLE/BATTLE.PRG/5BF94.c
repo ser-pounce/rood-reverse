@@ -3189,8 +3189,10 @@ void func_800C9FE8(void)
                 temp_v0_2[1] = 0xE1000017;
                 temp_v0_2[4] = D_800EBCE0[i] | 0x373D0000;
             }
-            vs_battle_setSpriteDefaultTexPage(0x80, temp_s3 + D_800EBC88[3 - i], 0x100010,
-                vs_scratch.frontOt)[4] = (((3 - i) * 0x10) | 0x37FB8000);
+            vs_battle_setSpriteDefaultTexPage(
+                0x80, temp_s3 + D_800EBC88[3 - i], 0x100010, vs_scratch.frontOt)[4] =
+                (((3 - i) * 16) + vs_uiU(VS_UI_buttonTriangle))
+                | vs_getUV0Clut(0, vs_uiV(VS_UI_buttonTriangle), 944, 223);
         }
     }
     D_800EBC78 = 0;

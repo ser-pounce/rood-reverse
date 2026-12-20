@@ -131,19 +131,22 @@ u_char D_800EBC98[] = { 89, 70, 98, 80, 101, 115, 113, 127 };
 
 u_char D_800EBCA0[] = { 94, 27, 103, 16, 99, 112, 111, 124 };
 
-int D_800EBCA8[] = { vs_getWH(34, 9), vs_getWH(57, 9), vs_getWH(45, 9), vs_getWH(67, 9) };
+int D_800EBCA8[] = { vs_uiWH(VS_UI_battleMenuItems), vs_uiWH(VS_UI_battleMenuDefense),
+    vs_uiWH(VS_UI_battleMenuChain), vs_uiWH(VS_UI_battleMenuBreakArts) };
 
-u_short D_800EBCB8[] = { vs_getUV(0, 113), vs_getUV(152, 113), vs_getUV(104, 113),
-    vs_getUV(36, 113) };
+u_short D_800EBCB8[] = { vs_uiUV(VS_UI_battleMenuItems), vs_uiUV(VS_UI_battleMenuDefense),
+    vs_uiUV(VS_UI_battleMenuChain), vs_uiUV(VS_UI_battleMenuBreakArts) };
 
 u_char D_800EBCC0[] = { 77, 53, 87, 63, 101, 115, 113, 127 };
 
 u_char D_800EBCC8[] = { 84, 0, 94, 9, 99, 113, 111, 125 };
 
-int D_800EBCD0[] = { vs_getWH(47, 9), vs_getWH(58, 9), vs_getWH(52, 9), vs_getWH(58, 9) };
+int D_800EBCD0[] = { vs_uiWH(VS_UI_battleMenuShaman), vs_uiWH(VS_UI_battleMenuSorcerer),
+    vs_uiWH(VS_UI_battleMenuWarlock), vs_uiWH(VS_UI_battleMenuEnchanter) };
 
-u_short D_800EBCE0[] = { vs_getUV(52, 101), vs_getUV(100, 101), vs_getUV(0, 101),
-    vs_getUV(160, 101) };
+u_short D_800EBCE0[] = { vs_uiUV(VS_UI_battleMenuShaman),
+    vs_uiUV(VS_UI_battleMenuSorcerer), vs_uiUV(VS_UI_battleMenuWarlock),
+    vs_uiUV(VS_UI_battleMenuEnchanter) };
 
 u_char D_800EBCE8 = 10;
 

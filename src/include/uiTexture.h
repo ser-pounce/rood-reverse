@@ -101,6 +101,19 @@
 #define VS_UI_aoeCursorUpper 232, 56, 10, 7
 #define VS_UI_aoeCursorLower 232, 64, 10, 7
 #define VS_UI_aoePlaneArrowDown 220, 60, 9, 11
+#define VS_UI_labelExit 104, 144, 18, 8
+#define VS_UI_labelFactory 124, 144, 36, 8
+#define VS_UI_labelWorkshop 144, 216, 44, 7
+#define VS_UI_labelContainer 218, 144, 36, 8
+#define VS_UI_labelLocked 192, 144, 26, 8
+#define VS_UI_labelOpen 192, 152, 19, 8
+#define VS_UI_mapDoorLocked 216, 152, 8, 8
+#define VS_UI_mapMarker1 224, 152, 8, 8
+#define VS_UI_mapMarker2 232, 152, 8, 8
+#define VS_UI_mapTextIn 240, 152, 8, 8
+#define VS_UI_labelUnlockable 216, 160, 39, 8
+#define VS_UI_iconLocked 160, 144, 16, 16
+#define VS_UI_iconUnlockable 176, 144, 16, 16
 #define VS_UI_labelEQP 96, 128, 16, 16
 #define VS_UI_labelSET 80, 128, 16, 16
 #define VS_UI_labelWeapon 72, 160, 32, 8
@@ -136,6 +149,14 @@
 #define VS_UI_limbRightArmNormalMode 16, 184, 12, 20
 #define VS_UI_limbLeftArmBattleMode 32, 184, 16, 22
 
+#define VS_UI_battleMenuItems 0, 113, 34, 9
+#define VS_UI_battleMenuBreakArts 36, 113, 67, 9
+#define VS_UI_battleMenuChain 104, 113, 45, 9
+#define VS_UI_battleMenuDefense 152, 113, 57, 9
+#define VS_UI_battleMenuWarlock 0, 101, 52, 9
+#define VS_UI_battleMenuShaman 52, 101, 47, 9
+#define VS_UI_battleMenuSorcerer 100, 101, 58, 9
+#define VS_UI_battleMenuEnchanter 160, 101, 58, 9
 #define VS_UI_abilityTimingCue 192, 0, 22, 32
 #define VS_UI_statusTextStrIntFragment 0, 64, 36, 12
 #define VS_UI_statusTextStr 0, 64, 24, 12
@@ -160,6 +181,7 @@
 #define VS_UI_statusTextFire 20, 88, 20, 12
 #define VS_UI_statusTextEarth 40, 88, 30, 12
 #define VS_UI_statusTextWater 72, 88, 32, 12
+#define VS_UI_statChangeFull 82, 76, 20, 12
 #define VS_UI_statChangeHP 102, 76, 16, 12
 #define VS_UI_statChangeMP 220, 100, 18, 12
 #define VS_UI_statChangeRisk 152, 52, 26, 12

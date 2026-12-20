@@ -18,6 +18,7 @@
 #include "src/MENU/MAINMENU.PRG/2D10.h"
 #include "src/MENU/MAINMENU.PRG/58EC.h"
 #include "src/MENU/MAINMENU.PRG/C48.h"
+#include "src/include/uiTexture.h"
 #include "build/assets/MENU/MENU5.PRG/connectingMaps.h"
 #include "build/assets/MENU/MENU5.PRG/doors.h"
 #include "build/assets/MENU/MENU5.PRG/mapNames.h"
@@ -2162,10 +2163,10 @@ static void drawUIControls(void)
     }
 }
 
-static RECT iconRects[] = { { 104, 144, 18, 8 }, { 144, 216, 44, 7 }, { 128, 56, 22, 8 },
-    { 218, 144, 36, 8 } };
-static RECT D_80108D04[] = { { 160, 144, 16, 16 }, { 176, 144, 16, 16 } };
-static RECT D_80108D14[] = { { 192, 144, 26, 8 }, { 216, 160, 39, 8 } };
+static RECT iconRects[] = { { VS_UI_labelExit }, { VS_UI_labelWorkshop },
+    { VS_UI_labelSAVE }, { VS_UI_labelContainer } };
+static RECT lockIconRects[] = { { VS_UI_iconLocked }, { VS_UI_iconUnlockable } };
+static RECT lockLabelRects[] = { { VS_UI_labelLocked }, { VS_UI_labelUnlockable } };
 
 static void renderIcon(int id, int x, int y)
 {
@@ -2199,7 +2200,7 @@ static void func_80107630(int x, int y, int id)
     int s6 = (id - 1);
 
     id = vs_main_stateFlags.unk33F[id] & 1;
-    rect0 = &D_80108D04[id];
+    rect0 = &lockIconRects[id];
 
     setPolyFT4(poly);
     setShadeTex(poly, 1);
@@ -2215,7 +2216,7 @@ static void func_80107630(int x, int y, int id)
     AddPrim(new_var->depthOt + 28, poly++);
 
     y += rect0->h;
-    rect1 = &D_80108D14[id];
+    rect1 = &lockLabelRects[id];
 
     setPolyFT4(poly);
     setShadeTex(poly, 1);

@@ -242,7 +242,7 @@ static u_char levelCursorAnimStep;
 #define LEVEL_BUTTON_POS(level) (LEVEL_BUTTON_X(level) | vs_getXY(0, LEVEL_BUTTON_Y))
 #define LEVEL_LABEL_GLYPH(fromEnd)                                                       \
     prim[-3 - 5 * (fromEnd)] =                                                           \
-        (u_short)prim[-3 - 5 * (fromEnd)] | (getClut(848, 223) << 16);                   \
+        (u_short)prim[-3 - 5 * (fromEnd)] | (vs_uiGetClutAt(VS_UI_CLUT_1) << 16);        \
     prim[-5 - 5 * (fromEnd)] |= (primSemiTrans << 24)
 #define LEVEL_LABEL_MODE(glyphCount)                                                     \
     prim[-2 - 5 * (glyphCount)] =                                                        \
@@ -505,7 +505,8 @@ int warlockMagicMenu(u_int initShortcutInvoked)
         prim[0] = vs_getTag(u_long[9], *ot);
         prim[1] = vs_getRGB0(primPolyFT4, 128, 128, 128);
         prim[2] = vs_getXY(LEVEL_BUTTON_X(SPELL_LEVEL_COUNT), LEVEL_BUTTON_Y);
-        prim[3] = vs_getUV0Clut(vs_uiU2(levelArrow) - 1, vs_uiV(levelArrow), 976, 223);
+        prim[3] =
+            vs_uiGetUV0ClutAt(vs_uiU2(levelArrow) - 1, vs_uiV(levelArrow), VS_UI_CLUT_13);
         prim[4] = vs_getXY(
             LEVEL_BUTTON_X(SPELL_LEVEL_COUNT) + vs_uiW(levelArrow), LEVEL_BUTTON_Y);
         prim[5] = vs_getUV1Tpage(vs_uiU(levelArrow) - 1, vs_uiV(levelArrow), 768,

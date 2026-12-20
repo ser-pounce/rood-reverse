@@ -437,7 +437,7 @@ static void renderMenuCommand(void)
             (312 - (menuActionSizes[action] & 0xFF)) | ((actionYPos - 4) << 16),
             menuActionSizes[action], vs_scratch.frontOt);
         prim[1] = vs_uiTpageCmd(tex0, clut4Bit, semiTransparencyFull, ditheringOff);
-        prim[4] = menuActionUvs[action] | vs_getUV0Clut(0, 0, 848, 223);
+        prim[4] = menuActionUvs[action] | vs_uiGetUV0ClutAt(0, 0, VS_UI_CLUT_1);
     }
 }
 
@@ -594,9 +594,9 @@ static void renderItemMaterial(int materialId, int xy)
            | ((((materialId % 3) * 8) + vs_uiV(materialWood)) << 8);
 
     if (materialId == 2) {
-        prim[4] = uv | (getClut(928, 223) << 16);
+        prim[4] = uv | (vs_uiGetClutAt(VS_UI_CLUT_6) << 16);
     } else {
-        prim[4] = uv | (getClut(912, 223) << 16);
+        prim[4] = uv | (vs_uiGetClutAt(VS_UI_CLUT_5) << 16);
     }
 }
 
@@ -633,11 +633,11 @@ void vs_mainMenu_renderMenuRowIcon(int icon, int x, int y)
         u_long* prim = vs_battle_setSpriteDefaultTexPage(
             64 << brightness, vs_getXY_2(x, y), vs_getWH(16, 16), vs_scratch.frontOt + 4);
 
-        prim[4] = vs_getUV0Clut(iconUvs[icon], 0, 992, 223);
+        prim[4] = vs_uiGetUV0ClutAt(iconUvs[icon], 0, VS_UI_CLUT_16);
 
         if (icon >= 23) {
             prim[3] -= 12;
-            prim[4] = vs_getUV0Clut(iconUvs[icon], 0, 976, 223);
+            prim[4] = vs_uiGetUV0ClutAt(iconUvs[icon], 0, VS_UI_CLUT_13);
         }
 
     } else {
@@ -646,7 +646,7 @@ void vs_mainMenu_renderMenuRowIcon(int icon, int x, int y)
         }
 
         renderFeatheredIcon(fade, vs_getXY_2(x, y),
-            vs_getUV0Clut(iconUvs[icon], 0, 992, 223), vs_scratch.frontOt + 4);
+            vs_uiGetUV0ClutAt(iconUvs[icon], 0, VS_UI_CLUT_16), vs_scratch.frontOt + 4);
     }
 }
 

@@ -1,7 +1,6 @@
 #pragma once
 #include "gpu.h"
 
-/* Clut rows in VRAM as x, y, numbered by ascending x, then y */
 #define VS_UI_CLUT_0 832, 223
 #define VS_UI_CLUT_1 848, 223
 #define VS_UI_CLUT_2 864, 223
@@ -23,7 +22,6 @@
 #define VS_UI_CLUT_18 1008, 223
 #define VS_UI_CLUT_NONE -1, -1
 
-/* Sprites: u, v, w, h, clut. A sprite drawn with another clut has a second entry. */
 #define VS_UI_labelHP 144, 0, 16, 9, VS_UI_CLUT_2
 #define VS_UI_labelMP 160, 0, 18, 9, VS_UI_CLUT_2
 #define VS_UI_font 0, 76, 256, 20, VS_UI_CLUT_2
@@ -285,7 +283,6 @@
 #define VS_UI_limbDebuffParry 220, 52, 30, 12, VS_UI_CLUT_11
 #define VS_UI_limbDebuffMove 216, 28, 28, 12, VS_UI_CLUT_11
 
-/* Calls macro m with the sprite's u, v, w, h, clut x, y (and any other arguments) */
 #define VS_UI_tex0 768, 0
 #define VS_UI_tex1 448, 256
 #define VS_UI_APPLY_(m, ...) m(__VA_ARGS__)
@@ -314,6 +311,8 @@
 #define vs_uiUV0Clut_(u, v, w, h, x, y) vs_getUV0Clut((u), (v), (x), (y))
 #define vs_uiGetUV0Clut(u, v, n) VS_UI_APPLY_(vs_getUV0Clut, u, v, vs_uiClut(n))
 #define vs_uiGetClut(n) VS_UI_APPLY_(getClut, vs_uiClut(n))
+#define vs_uiGetClutAt(c) VS_UI_APPLY_(getClut, c)
+#define vs_uiGetUV0ClutAt(u, v, c) VS_UI_APPLY_(vs_getUV0Clut, u, v, c)
 #define vs_uiSetClut(prim, n) VS_UI_APPLY_(setClut, prim, vs_uiClut(n))
 #define vs_uiSetClutAt(prim, c) VS_UI_APPLY_(setClut, prim, c)
 #define vs_uiGetTPage(tp, abr, n) VS_UI_APPLY_(getTPage, tp, abr, VS_UI_##n)

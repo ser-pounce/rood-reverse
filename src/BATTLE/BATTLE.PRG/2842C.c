@@ -2153,7 +2153,7 @@ void func_8009506C(int arg0, int arg1, D_800F1BAC_t* arg2)
                 D_800E8640[i].y + 10);
             setSemiTrans(prim, 1);
             vs_uiSetTPage(prim, 0, tex0);
-            setClut(prim, 864, 223);
+            vs_uiSetClutAt(prim, VS_UI_CLUT_2);
             AddPrim(VS_SCRATCH->depthOt - 20, prim++);
         }
 
@@ -2469,7 +2469,7 @@ void func_80095C18(int actor, int kind)
         prim[0] = vs_getTag(VS_POLY_FT4, *ot);
         prim[1] = vs_getRGB0(primPolyFT4, 128, 128, 128);
         prim[2] = func_80096254(xy, corners[0]);
-        prim[3] = uv[0] | (getClut(992, 220) << 16);
+        prim[3] = uv[0] | (vs_uiGetClutAt(VS_UI_CLUT_14) << 16);
         prim[4] = func_80096254(xy, corners[1]);
         prim[5] = uv[1] | (vs_uiGetTPage(0, 0, tex1) << 16);
         prim[6] = func_80096254(xy, corners[2]);
@@ -2650,7 +2650,7 @@ void func_8009651C(SVECTOR* position, int direction)
         vs_uiV2(offscreenPointer) - 1, vs_uiU2(offscreenPointer) - 1,
         vs_uiV2(offscreenPointer) - 1);
     vs_uiSetTPage(prim, 0, tex0);
-    setClut(prim, 976, 223);
+    vs_uiSetClutAt(prim, VS_UI_CLUT_13);
     AddPrim(VS_SCRATCH->depthOt - 16, prim++);
     VS_SCRATCH->nextPrim = prim;
 }
@@ -2748,7 +2748,7 @@ void func_8009695C(int x, int y, D_800F1BAC_t* p)
         D_80069144[p->unkE].x + D_80069144[p->unkE].w,
         D_80069144[p->unkE].y + D_80069144[p->unkE].h);
     vs_uiSetTPage(prim, 0, tex0);
-    setClut(prim, 848, 223);
+    vs_uiSetClutAt(prim, VS_UI_CLUT_1);
     AddPrim(VS_SCRATCH->depthOt + 8, prim++);
 
     x += D_80069144[p->unkE].w + 2;
@@ -2762,7 +2762,7 @@ void func_8009695C(int x, int y, D_800F1BAC_t* p)
         D_8006917C[p->unkA].x + D_8006917C[p->unkA].w,
         D_8006917C[p->unkA].y + D_8006917C[p->unkA].h);
     vs_uiSetTPage(prim, 0, tex0);
-    setClut(prim, 848, 223);
+    vs_uiSetClutAt(prim, VS_UI_CLUT_1);
     AddPrim(VS_SCRATCH->depthOt + 8, prim++);
 
     x += D_8006917C[p->unkA].w + 2;
@@ -2774,7 +2774,7 @@ void func_8009695C(int x, int y, D_800F1BAC_t* p)
         positive * 8 + vs_uiU(signMinus), vs_uiV2(signMinus),
         positive * 8 + vs_uiU2(signMinus), vs_uiV2(signMinus));
     vs_uiSetTPage(prim, 0, tex0);
-    setClut(prim, 848, 223);
+    vs_uiSetClutAt(prim, VS_UI_CLUT_1);
     AddPrim(VS_SCRATCH->depthOt + 8, prim++);
 
     x += 2;
@@ -2844,7 +2844,7 @@ void func_800970BC(void)
         vs_uiV2(abilityTimingCue), vs_uiU2(abilityTimingCue), vs_uiV2(abilityTimingCue));
     setRGB0(prim, 0xF0, 0x40, 0x20);
     vs_uiSetTPage(prim, 0, tex1);
-    setClut(prim, 960, 221);
+    vs_uiSetClutAt(prim, VS_UI_CLUT_9);
     AddPrim((u_long*)p->depthOt - 5, prim++);
     p->nextPrim = prim;
 }

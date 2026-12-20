@@ -1119,8 +1119,8 @@ void func_800C28AC(SVECTOR* position, int arg1)
         prim[0] = vs_getTag(VS_POLY_FT4, *ot);
         prim[1] = vs_getRGB0(primPolyFT4, 0x80, 0x80, 0x80);
         prim[2] = xy + vs_getXY(-13, -9);
-        prim[3] =
-            vs_getUV0Clut(vs_uiU2(aoeCursorUpper) - 1, vs_uiV(aoeCursorUpper), 976, 223);
+        prim[3] = vs_uiGetUV0ClutAt(
+            vs_uiU2(aoeCursorUpper) - 1, vs_uiV(aoeCursorUpper), VS_UI_CLUT_13);
         prim[4] = xy + vs_getXY(-3, -9);
         prim[5] = vs_getUV1Tpage(vs_uiU(aoeCursorUpper) - 1, vs_uiV(aoeCursorUpper), 768,
             0, clut4Bit, semiTransparencyHalf);
@@ -1133,8 +1133,8 @@ void func_800C28AC(SVECTOR* position, int arg1)
         prim[0] = vs_getTag(VS_POLY_FT4, *ot);
         prim[1] = vs_getRGB0(primPolyFT4, 0x80, 0x80, 0x80);
         prim[2] = xy + vs_getXY(-13, 1);
-        prim[3] =
-            vs_getUV0Clut(vs_uiU2(aoeCursorLower) - 1, vs_uiV(aoeCursorLower), 976, 223);
+        prim[3] = vs_uiGetUV0ClutAt(
+            vs_uiU2(aoeCursorLower) - 1, vs_uiV(aoeCursorLower), VS_UI_CLUT_13);
         prim[4] = xy + vs_getXY(-3, 1);
         prim[5] = vs_getUV1Tpage(vs_uiU(aoeCursorLower) - 1, vs_uiV(aoeCursorLower), 768,
             0, clut4Bit, semiTransparencyHalf);

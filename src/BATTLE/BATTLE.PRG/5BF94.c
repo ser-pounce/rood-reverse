@@ -1289,8 +1289,8 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
             prim[0] = (((u_long)(prim + 5) << 8) >> 8) | 0x04000000;
             prim[1] = vs_getRGB0Raw(primSprt, color);
             prim[2] = vs_getXY_2(x, y);
-            prim[3] = vs_getUV0Clut(
-                (index & 0xFE) + vs_uiU(font), (index & 1) * 10 + vs_uiV(font), 864, 223);
+            prim[3] = vs_uiGetUV0ClutAt((index & 0xFE) + vs_uiU(font),
+                (index & 1) * 10 + vs_uiV(font), VS_UI_CLUT_2);
             prim[4] = vs_getWH(width, 10);
 
             if (c == '*' - ' ') {
@@ -2916,7 +2916,7 @@ void renderDigit(int font, int xy, int digit, u_long* before)
     u_long* prim = vs_battle_setSpriteDefaultTexPage(
         128, xy + ((font & 2) << 0x10), (0x05CA0576 >> (font * 4)) & 0xF000F, before);
 
-    prim[4] = vs_getUV0Clut(32, 11, 832, 223);
+    prim[4] = vs_uiGetUV0ClutAt(32, 11, VS_UI_CLUT_0);
 
     if (font != 2) {
         ((short*)prim)[8] = ((((digit * 2) + 64) * (font + 3)) - 192);
@@ -4781,7 +4781,7 @@ void drawTextBoxShape(int index)
             y = (y >> 6) << 6;
             prim[2] = points[v];
             prim[3] = ((POINT_X(v) - x) & 0xFF) | (((POINT_Y(v) - y) << 8) & 0xFF00)
-                    | (getClut(992, 220) << 16);
+                    | (vs_uiGetClutAt(VS_UI_CLUT_14) << 16);
             prim[4] = points[i];
             prim[5] = ((POINT_X(i) - x) & 0xFF) | (((POINT_Y(i) - y) << 8) & 0xFF00)
                     | (vs_uiGetTPage(0, 0, tex1) << 16);

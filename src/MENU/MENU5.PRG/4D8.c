@@ -2187,7 +2187,7 @@ static void renderIcon(int id, int x, int y)
     setUV4(poly, icon->x, icon->y, icon->x + icon->w, icon->y, icon->x, icon->y + 8,
         icon->x + icon->w, icon->y + 8);
     vs_uiSetTPage(poly, 0, tex0);
-    setClut(poly, 848, 223);
+    vs_uiSetClutAt(poly, VS_UI_CLUT_1);
 
     AddPrim(scratch->depthOt + 28, poly++);
     scratch->nextPrim = poly;
@@ -2212,7 +2212,7 @@ static void func_80107630(int x, int y, int id)
     setUV4(poly, rect0->x, rect0->y, rect0->x + rect0->w, rect0->y, rect0->x,
         rect0->y + rect0->h, rect0->x + rect0->w, rect0->y + rect0->h);
     vs_uiSetTPage(poly, 0, tex0);
-    setClut(poly, 976, 223);
+    vs_uiSetClutAt(poly, VS_UI_CLUT_13);
 
     temp = s6 & 0x7F;
 
@@ -2228,7 +2228,7 @@ static void func_80107630(int x, int y, int id)
     setUV4(poly, rect1->x, rect1->y, rect1->x + rect1->w, rect1->y, rect1->x,
         rect1->y + rect1->h, rect1->x + rect1->w, rect1->y + rect1->h);
     vs_uiSetTPage(poly, 0, tex0);
-    setClut(poly, 864, 223);
+    vs_uiSetClutAt(poly, VS_UI_CLUT_2);
 
     AddPrim(new_var->depthOt + 28, poly++);
 
@@ -2321,7 +2321,7 @@ static void renderCompass(int x, int y, int angle)
             compassBounds[1].y, compassBounds[2].x, compassBounds[2].y,
             compassBounds[3].x, compassBounds[3].y);
         vs_uiSetTPage(poly, 1, tex1);
-        setClut(poly, 960, 222);
+        vs_uiSetClutAt(poly, VS_UI_CLUT_10);
 
         new_var3 = VS_SCRATCH;
 
@@ -2343,9 +2343,9 @@ static void renderCompass(int x, int y, int angle)
         vs_uiSetTPage(poly, 0, tex1);
 
         if (i == 0) {
-            setClut(poly, 960, 221);
+            vs_uiSetClutAt(poly, VS_UI_CLUT_9);
         } else {
-            setClut(poly, 1008, 220);
+            vs_uiSetClutAt(poly, VS_UI_CLUT_17);
         }
 
         new_var3 = VS_SCRATCH;

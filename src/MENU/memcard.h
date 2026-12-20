@@ -1218,7 +1218,7 @@ static void drawHPMP(int xy, enum statType_e stat, u_int currentValue, u_int max
     do {
         drawSprt(xy - vs_getXY(0, 1),
             (((currentValue / placeDivisor) << 3) + vs_uiU(digitLarge))
-                | (getClut(832, 223) << 16),
+                | (vs_uiGetClutAt(VS_UI_CLUT_0) << 16),
             vs_uiWH(digitLarge), vs_uiGetTPage(0, 0, tex0));
         currentValue = currentValue % placeDivisor;
         placeDivisor /= 10;

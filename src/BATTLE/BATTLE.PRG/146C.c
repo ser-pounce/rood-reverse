@@ -189,7 +189,7 @@ typedef struct {
 } MpdObjectSpawn;
 
 int loadMpdRoomSection(int, void* data);
-void func_80074B14(int arg0, vs_TilePosition* arg1);
+static void updateCulledGeometry(int, vs_TilePosition*);
 int func_80077F70(void);
 int func_80078828(int);
 int func_800792E4(int arg0, int arg1, int arg2);
@@ -2514,7 +2514,7 @@ void func_8006E640(int arg0)
     targetPos.vx = sp10.unk0.unk4.vx;
     targetPos.vz = sp10.unk0.unk4.vz;
     targetPos.vy = sp10.unk0.unk4.vy - 0x5A;
-    func_80074B14(arg0, &sp10.unk0.unk0);
+    updateCulledGeometry(arg0, &sp10.unk0.unk0);
     switch (cameraMode) {
     case 1:
     case 3:
@@ -2557,7 +2557,7 @@ int func_8006E7F0(void)
     vs_ActorStats* stats;
 
     vs_battle_getActorPosition(0, &position);
-    func_80074B14(0, &position.unk0.unk0);
+    updateCulledGeometry(0, &position.unk0.unk0);
     stats = vs_battle_characterState->stats;
     temp_s1 = vs_battle_getActorFlags(0);
 
@@ -4931,7 +4931,7 @@ void checkFirstPersonViewExit(void)
     firstPersonRendering = 0;
 
     vs_battle_getActorPosition(0, &sp10);
-    func_80074B14(0, &sp10.unk0.unk0);
+    updateCulledGeometry(0, &sp10.unk0.unk0);
     syncCameraAnglesFromPosition(&vs_battle_cameraTransition->toSpherical);
 
     if ((vs_battle_cameraTransition->toSpherical.values.yaw
@@ -5077,7 +5077,7 @@ int func_80074A20(int arg0)
     return ret;
 }
 
-void func_80074B14(int arg0, vs_TilePosition* arg1)
+static void updateCulledGeometry(int arg0, vs_TilePosition* arg1)
 {
     u_int temp_v0;
     int var_a2;
@@ -15432,7 +15432,7 @@ void func_80089DC0(int arg0)
 
     setCameraPositionFromAngles(&vs_battle_cameraCurrentSpherical.values);
     vs_battle_getActorPosition(0, &sp40);
-    func_80074B14(0, &sp40.unk0.unk0);
+    updateCulledGeometry(0, &sp40.unk0.unk0);
     func_8007D360();
     vs_main_commitClut();
     func_800760CC(0x140, 0xF0, vs_main_projectionDistance, 0, 0, 0);

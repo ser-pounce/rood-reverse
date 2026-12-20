@@ -591,8 +591,9 @@ static void renderFeatheredIcon(int direction, int xy, int uvClut, u_long* befor
  */
 static void renderItemMaterial(int materialId, int xy)
 {
-    u_long* prim = vs_battle_setSpriteDefault(vs_getWH(7, 7), xy);
-    int uv = (((materialId / 3) * 8) + 216) | ((((materialId % 3) * 8) + 200) << 8);
+    u_long* prim = vs_battle_setSpriteDefault(vs_uiWH(VS_UI_materialWood), xy);
+    int uv = (((materialId / 3) * 8) + vs_uiU(VS_UI_materialWood))
+           | ((((materialId % 3) * 8) + vs_uiV(VS_UI_materialWood)) << 8);
 
     if (materialId == 2) {
         prim[4] = uv | (getClut(928, 223) << 16);

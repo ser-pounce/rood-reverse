@@ -3173,7 +3173,8 @@ void func_800C9FE8(void)
         }
 
         vs_battle_setSpriteDefaultTexPage(0x180, ((temp_s3 + 0x48) & 0xFFFF) | 0x660000,
-            0x1E001E, vs_scratch.frontOt)[4] = 0x37FBA0B8;
+            vs_uiWH(VS_UI_buttonDPad), vs_scratch.frontOt)[4] =
+            vs_uiUV0Clut(VS_UI_buttonDPad, 944, 223);
         temp_s3 = (0xA0 - temp_s3);
 
         for (i = 0; i < 4; ++i) {

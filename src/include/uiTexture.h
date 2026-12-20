@@ -53,6 +53,19 @@
 #define VS_UI_buttonSquare 16, 128, 16, 16
 #define VS_UI_buttonCircle 32, 128, 16, 16
 #define VS_UI_buttonCross 48, 128, 16, 16
+#define VS_UI_materialWood 216, 200, 7, 7
+#define VS_UI_materialLeather 216, 208, 7, 7
+#define VS_UI_materialBronze 216, 216, 7, 7
+#define VS_UI_materialIron 224, 200, 7, 7
+#define VS_UI_materialHagane 224, 208, 7, 7
+#define VS_UI_materialSilver 224, 216, 7, 7
+#define VS_UI_materialDamascus 232, 200, 7, 7
+#define VS_UI_materialG 232, 211, 7, 7
+#define VS_UI_iconKey 216, 185, 8, 14
+#define VS_UI_iconChest 233, 187, 13, 13
+#define VS_UI_buttonDPad 184, 160, 30, 30
+#define VS_UI_buttonShoulderBg 216, 170, 16, 12
+#define VS_UI_buttonFaceBg 232, 169, 14, 14
 #define VS_UI_buttonL1 0, 144, 16, 16
 #define VS_UI_buttonR1 16, 144, 16, 16
 #define VS_UI_buttonL2 32, 144, 16, 16
@@ -157,6 +170,14 @@
 #define VS_UI_battleMenuShaman 52, 101, 47, 9
 #define VS_UI_battleMenuSorcerer 100, 101, 58, 9
 #define VS_UI_battleMenuEnchanter 160, 101, 58, 9
+#define VS_UI_compassCross 2, 128, 43, 3
+#define VS_UI_compassTick 2, 132, 43, 3
+#define VS_UI_compassN 48, 128, 8, 8
+#define VS_UI_compassS 56, 128, 8, 8
+#define VS_UI_compassE 64, 128, 8, 8
+#define VS_UI_compassW 72, 128, 8, 8
+#define VS_UI_compassLetterBg 1, 137, 14, 14
+#define VS_UI_compassArrow 20, 136, 16, 18
 #define VS_UI_abilityTimingCue 192, 0, 22, 32
 #define VS_UI_statusTextStrIntFragment 0, 64, 36, 12
 #define VS_UI_statusTextStr 0, 64, 24, 12
@@ -194,6 +215,8 @@
 
 #define vs_uiU(s) vs_uiU_(s)
 #define vs_uiU_(u, v, w, h) (u)
+#define vs_uiH(s) vs_uiH_(s)
+#define vs_uiH_(u, v, w, h) (h)
 #define vs_uiV(s) vs_uiV_(s)
 #define vs_uiV_(u, v, w, h) (v)
 #define vs_uiUV(s) vs_uiUV_(s)

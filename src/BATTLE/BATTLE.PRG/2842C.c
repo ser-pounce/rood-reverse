@@ -12,6 +12,7 @@
 #include "gpu.h"
 #include "scratch.h"
 #include <abs.h>
+#include "src/include/uiTexture.h"
 #include <memory.h>
 #include <rand.h>
 #include <stdio.h>
@@ -2514,7 +2515,8 @@ void func_80095C18(int actor, int kind)
 
                 prim = vs_battle_setSprite(128, xy, vs_getWH(16, 16), ot);
                 prim[1] = _get_mode(0, 0, getTPage(0, 0, 768, 0));
-                prim[4] = ((depth << 4) + 96) | vs_getUV0Clut(0, 32, 976, 223);
+                prim[4] = ((depth << 4) + vs_uiU(VS_UI_cubeUseCount))
+                        | vs_getUV0Clut(0, vs_uiV(VS_UI_cubeUseCount), 976, 223);
                 return;
             }
         }
@@ -2634,7 +2636,7 @@ void func_8009651C(SVECTOR* position, int direction)
     index &= 7;
     prim->x2 = dx[index] + x;
     prim->y2 = dy[index] + y;
-    setUV4(prim, 48, 48, 63, 48, 48, 63, 63, 63);
+    vs_uiSetUV4(prim, VS_UI_offscreenPointer);
     setTPage(prim, 0, 0, 768, 0);
     setClut(prim, 976, 223);
     AddPrim(VS_SCRATCH->depthOt - 16, prim++);
@@ -2820,7 +2822,7 @@ void func_800970BC(void)
     setXY4(prim, D_800F2280.vx - 11, D_800F2280.vy - 32, D_800F2280.vx + 11,
         D_800F2280.vy - 32, D_800F2280.vx - 11, D_800F2280.vy, D_800F2280.vx + 11,
         D_800F2280.vy);
-    setUV4(prim, 0xC0, 0, 0xD6, 0, 0xC0, 0x20, 0xD6, 0x20);
+    vs_uiSetUV4Ext(prim, VS_UI_abilityTimingCue);
     setRGB0(prim, 0xF0, 0x40, 0x20);
     setTPage(prim, 0, 0, 448, 256);
     setClut(prim, 960, 221);

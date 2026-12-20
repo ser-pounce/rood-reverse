@@ -214,7 +214,7 @@ void vs_mainMenu_setGripRow(
 {
     u_short* id;
     vs_battle_printfArgs.strings[5] = (char*)&vs_mainMenu_itemHelp
-        [vs_mainMenu_itemHelp[grip->category - 1 + VS_ITEMHELP_BIN_INDEX_shortGrip]];
+        [vs_mainMenu_itemHelp[grip->category - 1 + VS_ITEMHELP_BIN_INDEX_hiltGrip]];
     id = &grip->id;
 
     vs_battle_printf(vs_battle_printf(buf,

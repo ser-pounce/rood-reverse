@@ -13,6 +13,7 @@
 #include "gpu.h"
 #include "scratch.h"
 #include "vs_string.h"
+#include "src/include/uiTexture.h"
 #include <libetc.h>
 
 static u_char weaponId;
@@ -161,8 +162,8 @@ static void renderRenameMenu(int xOffset)
     vs_mainmenu_renderButton(buttonIdSquare, (-xOffset + 16), 66, 0);
     vs_mainmenu_renderButton(buttonIdTriangle, (-xOffset + 16), 82, 0);
     prim = vs_battle_setSpriteDefault(
-        vs_getWH(16, 16), ((-xOffset + 16) & 0xFFFF) | (34 << 16));
-    prim[4] = vs_getUV0Clut(176, 112, 944, 223);
+        vs_uiWH(VS_UI_padStartButton), ((-xOffset + 16) & 0xFFFF) | (34 << 16));
+    prim[4] = vs_uiUV0Clut(VS_UI_padStartButton, 944, 223);
 
     prim += 6;
 
@@ -256,11 +257,11 @@ static void renderRenameMenu(int xOffset)
         vs_battle_renderTextRawColor("1", vs_getXY(152, 51), color, 0);
         vs_battle_renderTextRawColor("L", vs_getXY(146, 51), color, 0);
         vs_battle_setSpriteDefault(vs_getWH(16, 16), (136 - j) | (48 << 16))[4] =
-            (x << 0x10) | vs_getUV(0, 48);
+            (x << 0x10) | vs_uiUV(VS_UI_pagePrevious);
         vs_battle_renderTextRawColor("1", vs_getXY(292, 51), color, 0);
         vs_battle_renderTextRawColor("R", vs_getXY(286, 51), color, 0);
         vs_battle_setSpriteDefault(vs_getWH(16, 16), (j + 296) | (48 << 16))[4] =
-            (x << 0x10) | vs_getUV(16, 48);
+            (x << 0x10) | vs_uiUV(VS_UI_pageNext);
 
         a1 = vs_scratch.frontOt;
         prim = vs_scratch.nextPrim;

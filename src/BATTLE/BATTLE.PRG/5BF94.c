@@ -16,6 +16,7 @@
 #include "battleUnk.h"
 #include "cameraPrivate.h"
 #include "gim.h"
+#include "src/include/uiTexture.h"
 #include "src/SLUS_010.40/main.h"
 #include "src/SLUS_010.40/31724.h"
 #include "src/SLUS_010.40/32154.h"
@@ -438,7 +439,7 @@ int func_800C4794(SVECTOR* arg0)
     int stickY = ((VECTOR*)&state->unk38)->vy;
     func_800C1564_flags flags = state->unk0[0].unk4.flags;
     int result;
-    int lockPitch;
+    int adjustingPlane;
     int scale;
     int value;
     MATRIX* m;
@@ -456,16 +457,16 @@ int func_800C4794(SVECTOR* arg0)
     }
 
     func_800C282C();
-    lockPitch = 0;
+    adjustingPlane = 0;
     stickX = vs_battle_mapStickDeadZone(vs_main_stickPosBuf.rStickX);
     stickY = vs_battle_mapStickDeadZone(vs_main_stickPosBuf.rStickY);
     arg0->pad = 0;
 
     if ((offset.pad == 0) || (vs_main_buttonsState & PADRleft)) {
-        lockPitch = 1;
+        adjustingPlane = 1;
     }
 
-    if (lockPitch) {
+    if (adjustingPlane) {
         stickX = stickY >> 3;
 
         if (stickX == 0) {
@@ -642,7 +643,7 @@ int func_800C4794(SVECTOR* arg0)
                  + ((stickX * m->m[0][2] + stickY * m->m[2][2] + ONE / 2) >> 12);
     }
 
-    func_800C28AC(arg0, lockPitch);
+    func_800C28AC(arg0, adjustingPlane);
 
     if (!(D_800EB9B8->unk0[1].unk0 & 0x80)) {
         D_800EB9B8->unk0[1].unk1 = 0;
@@ -1288,12 +1289,13 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
             prim[0] = (((u_long)(prim + 5) << 8) >> 8) | 0x04000000;
             prim[1] = vs_getRGB0Raw(primSprt, color);
             prim[2] = vs_getXY_2(x, y);
-            prim[3] = vs_getUV0Clut(index & 0xFE, (index & 1) * 10 + 76, 864, 223);
+            prim[3] = vs_getUV0Clut((index & 0xFE) + vs_uiU(VS_UI_font),
+                (index & 1) * 10 + vs_uiV(VS_UI_font), 864, 223);
             prim[4] = vs_getWH(width, 10);
 
             if (c == '*' - ' ') {
                 prim[2] = vs_getXY_2(x - 1, y - 1);
-                prim[3] = vs_getUV0Clut(232, 75, 864, 223);
+                prim[3] = vs_uiUV0Clut(VS_UI_fontAsterisk, 864, 223);
                 prim[4] = vs_getWH(width, 11);
             }
 
@@ -3025,7 +3027,7 @@ static void renderStatusIcon(int arg0, int arg1, int arg2)
         temp_a0[4] = (var_s2 | (((0x0F0F906A >> arg0) & 1) ? 0x37F90000 : 0x37F80000));
 
         if ((arg0 & 0x10) && !(arg2 & 8)) {
-            var_s2 = (arg0 & 3) * 8 + 0x3068;
+            var_s2 = (arg0 & 3) * 8 + vs_uiUV(VS_UI_elementAir);
             if (var_s1 >= 9) {
                 if (arg2 & 7) {
                     arg2 += 8;
@@ -8490,10 +8492,12 @@ static TextOffset D_800EC284[][2] = { { { 60, -40, 0, 0 }, { -40, 85, 3, 0 } },
     { { 70, -30, 0, 3 }, { -27, 80, 3, 2 } }, { { 45, -40, 0, 1 }, { -35, 80, 3, 1 } },
     { { 65, -35, 0, 3 }, { -22, 80, 3, 2 } }, { { 45, -40, 0, 1 }, { -40, 90, 3, 1 } } };
 
-static int D_800EC2CC[] = { vs_getWH(33, 7), vs_getWH(50, 7), vs_getWH(26, 7) };
+static int D_800EC2CC[] = { vs_uiWH(VS_UI_textCaution), vs_uiWH(VS_UI_textInformation),
+    vs_uiWH(VS_UI_textCheck) };
 
-static int D_800EC2D8[] = { vs_getUV0Clut(64, 145, 848, 223),
-    vs_getUV0Clut(96, 153, 848, 223), vs_getUV0Clut(64, 153, 848, 223) };
+static int D_800EC2D8[] = { vs_uiUV0Clut(VS_UI_textCaution, 848, 223),
+    vs_uiUV0Clut(VS_UI_textInformation, 848, 223),
+    vs_uiUV0Clut(VS_UI_textCheck, 848, 223) };
 
 static u_char D_800EC2E4 = 1;
 

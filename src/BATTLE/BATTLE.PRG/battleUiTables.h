@@ -1,6 +1,7 @@
 #pragma once
 #include "common.h"
 #include "gpu.h"
+#include "src/include/uiTexture.h"
 #include <libgte.h>
 #include <libgpu.h>
 
@@ -26,15 +27,20 @@ static u_short const D_80068F64[][4] = { { vs_getUV(64, 16), vs_getUV(88, 16),
 static int const D_80068F94[] = { vs_getXY(-2, -16), vs_getXY(-14, -16), vs_getXY(0, -21),
     vs_getXY(-7, -21), vs_getXY(3, -11), vs_getXY(3, -11) };
 
-static RECT const D_80068FAC[] = { { 0, 64, 36, 12 }, { 0, 64, 24, 12 },
-    { 24, 64, 20, 12 }, { 44, 64, 24, 12 }, { 224, 64, 16, 12 }, { 212, 76, 32, 12 },
-    { 150, 64, 26, 12 }, { 68, 64, 40, 12 }, { 108, 64, 30, 12 }, { 138, 64, 50, 12 },
-    { 188, 64, 36, 12 }, { 0, 76, 52, 12 }, { 52, 76, 30, 12 }, { 144, 88, 58, 12 },
-    { 120, 76, 60, 12 }, { 180, 76, 30, 12 }, { 136, 88, 8, 12 }, { 104, 88, 32, 12 },
-    { 76, 88, 40, 12 }, { 0, 88, 16, 12 }, { 20, 88, 20, 12 }, { 40, 88, 30, 12 },
-    { 72, 88, 32, 12 }, { 102, 76, 16, 12 }, { 220, 100, 18, 12 }, { 152, 52, 26, 12 },
-    { 182, 40, 30, 12 }, { 214, 40, 24, 12 }, { 152, 52, 28, 12 }, { 180, 52, 40, 12 },
-    { 220, 52, 30, 12 }, { 108, 64, 30, 12 }, { 216, 28, 28, 12 } };
+static RECT const D_80068FAC[] = { { VS_UI_statusTextStrIntFragment },
+    { VS_UI_statusTextStr }, { VS_UI_statusTextInt }, { VS_UI_statusTextAgl },
+    { VS_UI_statusTextUp }, { VS_UI_statusTextDown },
+    { VS_UI_statusTextParalysisFragment }, { VS_UI_statusTextQuicken },
+    { VS_UI_statusTextSilent }, { VS_UI_statusTextParalysis }, { VS_UI_statusTextPoison },
+    { VS_UI_statusTextNumbness }, { VS_UI_statusTextCurse },
+    { VS_UI_statusTextRegenerate }, { VS_UI_statusTextMagicWard },
+    { VS_UI_statusTextEquip }, { VS_UI_statusTextPlus }, { VS_UI_statusTextResist },
+    { VS_UI_statusTextWaterResistFragment }, { VS_UI_statusTextAir },
+    { VS_UI_statusTextFire }, { VS_UI_statusTextEarth }, { VS_UI_statusTextWater },
+    { VS_UI_statChangeHP }, { VS_UI_statChangeMP }, { VS_UI_statChangeRisk },
+    { VS_UI_limbDebuffPercent200 }, { VS_UI_limbDebuffPercent50 },
+    { VS_UI_limbDebuffRisk }, { VS_UI_limbDebuffAttack }, { VS_UI_limbDebuffParry },
+    { VS_UI_statusTextSilent }, { VS_UI_limbDebuffMove } };
 
 static const struct {
     u_char count;
@@ -53,11 +59,12 @@ static const struct {
 static CVECTOR const D_80069134[] = { { 208, 208, 208 }, { 64, 192, 255 },
     { 255, 208, 48 }, { 160, 224, 96 } };
 
-static RECT const D_80069144[] = { { 72, 160, 32, 8 }, { 76, 168, 28, 8 },
-    { 78, 176, 26, 8 }, { 78, 184, 26, 8 }, { 82, 192, 22, 8 }, { 82, 200, 22, 8 },
-    { 82, 208, 22, 8 } };
+static RECT const D_80069144[] = { { VS_UI_labelWeapon }, { VS_UI_labelShield },
+    { VS_UI_labelRArm }, { VS_UI_labelLArm }, { VS_UI_labelHead }, { VS_UI_labelBody },
+    { VS_UI_labelLegs } };
 
-static RECT const D_8006917C[] = { { 104, 160, 28, 8 }, { 104, 168, 26, 8 },
-    { 104, 176, 30, 8 }, { 104, 184, 36, 8 }, { 104, 192, 32, 8 }, { 104, 200, 18, 8 },
-    { 144, 160, 30, 8 }, { 144, 168, 14, 8 }, { 144, 176, 18, 8 }, { 144, 184, 26, 8 },
-    { 144, 192, 26, 8 }, { 144, 200, 22, 8 }, { 144, 208, 36, 8 } };
+static RECT const D_8006917C[] = { { VS_UI_labelHuman }, { VS_UI_labelBeast },
+    { VS_UI_labelUndead }, { VS_UI_labelPhantom }, { VS_UI_labelDragon },
+    { VS_UI_labelEvil }, { VS_UI_labelPhysics }, { VS_UI_labelAir }, { VS_UI_labelFire },
+    { VS_UI_labelEarth }, { VS_UI_labelWater }, { VS_UI_labelLight },
+    { VS_UI_labelDarkness } };

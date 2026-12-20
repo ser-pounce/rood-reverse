@@ -5,6 +5,7 @@
 #include "src/GIM/SCREFF2.PRG/0.h"
 #include "src/SLUS_010.40/actions.h"
 #include "gpu.h"
+#include "src/include/uiTexture.h"
 
 u_char D_800EB708[] = { 0x10, 0x11, 0x90, 0x55, 0xD5, 0x69, 0x12, 0x15, 0x41, 0x59, 0x51,
     0x55, 0x55, 0x55, 0x15, 0x90, 0x15, 0x50, 0x45, 0x64, 0x55, 0x41, 0x59, 0x55, 0x55,
@@ -89,22 +90,30 @@ int D_800EBBDC[] = { vs_getXY(10, 18), vs_getXY(80, 18), vs_getXY(10, 22),
 int D_800EBBEC[] = { vs_getXY(10, 10), vs_getXY(80, 10), vs_getXY(10, 26),
     vs_getXY(80, 26) };
 
-char D_800EBBFC[] = { 16, 18, 26, 19 };
+char D_800EBBFC[] = { vs_uiW(VS_UI_labelHP), vs_uiW(VS_UI_labelMP),
+    vs_uiW(VS_UI_labelRisk), vs_uiW(VS_UI_labelWT) };
 
-u_char D_800EBC00[] = { 144, 160, 180, 208 };
+u_char D_800EBC00[] = { vs_uiU(VS_UI_labelHP), vs_uiU(VS_UI_labelMP),
+    vs_uiU(VS_UI_labelRisk), vs_uiU(VS_UI_labelWT) };
 
 int D_800EBC04[] = { vs_getRGB888(45, 224, 207), vs_getRGB888(220, 120, 159),
     vs_getRGB888(66, 207, 52), vs_getRGB888(166, 122, 179) };
 
-u_short vs_battle_statusIconTexOffsets[] = { vs_getUV(16, 16), vs_getUV(32, 16),
-    vs_getUV(48, 16), vs_getUV(64, 16), vs_getUV(80, 16), vs_getUV(96, 16),
-    vs_getUV(128, 16), vs_getUV(144, 16), vs_getUV(160, 16), vs_getUV(176, 16),
-    vs_getUV(192, 16), vs_getUV(208, 16), vs_getUV(224, 16), vs_getUV(240, 16),
-    vs_getUV(0, 32), vs_getUV(16, 32), vs_getUV(184, 48), vs_getUV(184, 48),
-    vs_getUV(184, 48), vs_getUV(184, 48), vs_getUV(152, 48), vs_getUV(152, 48),
-    vs_getUV(152, 48), vs_getUV(152, 48), vs_getUV(200, 48), vs_getUV(200, 48),
-    vs_getUV(200, 48), vs_getUV(200, 48), vs_getUV(168, 48), vs_getUV(168, 48),
-    vs_getUV(168, 48), vs_getUV(168, 48) };
+u_short vs_battle_statusIconTexOffsets[] = { vs_uiUV(VS_UI_statusStrDown),
+    vs_uiUV(VS_UI_statusStrUp), vs_uiUV(VS_UI_statusIntDown), vs_uiUV(VS_UI_statusIntUp),
+    vs_uiUV(VS_UI_statusAglDown), vs_uiUV(VS_UI_statusAglUp),
+    vs_uiUV(VS_UI_statusQuicken), vs_uiUV(VS_UI_statusSilent),
+    vs_uiUV(VS_UI_statusParalysis), vs_uiUV(VS_UI_statusPoison),
+    vs_uiUV(VS_UI_statusNumbness), vs_uiUV(VS_UI_statusCurse),
+    vs_uiUV(VS_UI_statusRegenerate), vs_uiUV(VS_UI_statusMagicWard),
+    vs_uiUV(VS_UI_statusEquipDown), vs_uiUV(VS_UI_statusEquipUp),
+    vs_uiUV(VS_UI_elementAtkUp), vs_uiUV(VS_UI_elementAtkUp), vs_uiUV(VS_UI_elementAtkUp),
+    vs_uiUV(VS_UI_elementAtkUp), vs_uiUV(VS_UI_elementAtkDown),
+    vs_uiUV(VS_UI_elementAtkDown), vs_uiUV(VS_UI_elementAtkDown),
+    vs_uiUV(VS_UI_elementAtkDown), vs_uiUV(VS_UI_elementDefUp),
+    vs_uiUV(VS_UI_elementDefUp), vs_uiUV(VS_UI_elementDefUp), vs_uiUV(VS_UI_elementDefUp),
+    vs_uiUV(VS_UI_elementDefDown), vs_uiUV(VS_UI_elementDefDown),
+    vs_uiUV(VS_UI_elementDefDown), vs_uiUV(VS_UI_elementDefDown) };
 
 u_int D_800EBC54[] = { vs_getRGB888(88, 0, 24), vs_getRGB888(112, 64, 0),
     vs_getRGB888(120, 112, 8), vs_getRGB888(32, 104, 24), vs_getRGB888(24, 112, 104) };
@@ -142,15 +151,20 @@ int D_800EBCEC[] = { vs_getXY(8, 8), vs_getXY(24, 8), vs_getXY(16, 0), vs_getXY(
     vs_getXY(8, 16), vs_getXY(0, 8), vs_getXY(24, 8), vs_getXY(16, 0), vs_getXY(16, 8),
     vs_getXY(8, 16) };
 
-int D_800EBD14[] = { vs_getWH(12, 20), vs_getWH(12, 18), vs_getWH(12, 12),
-    vs_getWH(12, 14), vs_getWH(28, 24), vs_getWH(18, 20), vs_getWH(16, 22),
-    vs_getWH(12, 12), vs_getWH(12, 14), vs_getWH(28, 24) };
+int D_800EBD14[] = { vs_uiWH(VS_UI_limbRightArmNormalMode),
+    vs_uiWH(VS_UI_limbLeftArmNormalMode), vs_uiWH(VS_UI_limbHead),
+    vs_uiWH(VS_UI_limbBody), vs_uiWH(VS_UI_limbLegs),
+    vs_uiWH(VS_UI_limbRightArmBattleMode), vs_uiWH(VS_UI_limbLeftArmBattleMode),
+    vs_uiWH(VS_UI_limbHead), vs_uiWH(VS_UI_limbBody), vs_uiWH(VS_UI_limbLegs) };
 
-int D_800EBD3C[] = { vs_getUV0Clut(16, 184, 832, 223), vs_getUV0Clut(32, 160, 832, 223),
-    vs_getUV0Clut(0, 160, 832, 223), vs_getUV0Clut(0, 172, 832, 223),
-    vs_getUV0Clut(44, 160, 832, 223), vs_getUV0Clut(12, 160, 832, 223),
-    vs_getUV0Clut(32, 184, 832, 223), vs_getUV0Clut(0, 160, 832, 223),
-    vs_getUV0Clut(0, 172, 832, 223), vs_getUV0Clut(44, 160, 832, 223) };
+int D_800EBD3C[] = { vs_uiUV0Clut(VS_UI_limbRightArmNormalMode, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbLeftArmNormalMode, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbHead, 832, 223), vs_uiUV0Clut(VS_UI_limbBody, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbLegs, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbRightArmBattleMode, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbLeftArmBattleMode, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbHead, 832, 223), vs_uiUV0Clut(VS_UI_limbBody, 832, 223),
+    vs_uiUV0Clut(VS_UI_limbLegs, 832, 223) };
 
 u_short D_800EBD64 = 0;
 

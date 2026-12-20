@@ -2270,8 +2270,12 @@ void func_800957D0(int arg0, int arg1, int arg2)
     arg2 <<= 4;
     setXY4(
         prim, arg0, arg1 - 5, arg0 + 16, arg1 - 5, arg0, arg1 + 5, arg0 + 16, arg1 + 5);
-    setUV4(
-        prim, arg2 + 0x40, 0x30, arg2 + 0x50, 0x30, arg2 + 0x40, 0x3A, arg2 + 0x50, 0x3A);
+    setUV4(prim, arg2 + vs_uiU(VS_UI_statusTextStrike), vs_uiV(VS_UI_statusTextStrike),
+        arg2 + vs_uiU(VS_UI_statusTextStrike) + vs_uiW(VS_UI_statusTextStrike),
+        vs_uiV(VS_UI_statusTextStrike), arg2 + vs_uiU(VS_UI_statusTextStrike),
+        vs_uiV(VS_UI_statusTextStrike) + vs_uiH(VS_UI_statusTextStrike),
+        arg2 + vs_uiU(VS_UI_statusTextStrike) + vs_uiW(VS_UI_statusTextStrike),
+        vs_uiV(VS_UI_statusTextStrike) + vs_uiH(VS_UI_statusTextStrike));
     prim->tpage = 0x17;
     prim->clut = 0x373E;
     setShadeTex(prim, 1);
@@ -2403,8 +2407,9 @@ void func_80095C18(int actor, int kind)
         case 3:
             while (kind) {
                 --kind;
-                vs_battle_setSprite(128, xy + kind * 6 + D_80068F94[side], vs_getWH(5, 5),
-                    ot)[4] = vs_getUV0Clut(90, 18, 992, 220);
+                vs_battle_setSprite(128, xy + kind * 6 + D_80068F94[side],
+                    vs_uiWH(VS_UI_emotePip), ot)[4] =
+                    vs_uiUV0Clut(VS_UI_emotePip, 992, 220);
             }
             break;
         case 4:
@@ -2437,20 +2442,23 @@ void func_80095C18(int actor, int kind)
             }
 
             side += 2;
-            vs_battle_setSprite(128, xy + D_80068F94[side], vs_getWH(7, 12), ot)[4] =
-                vs_getUV0Clut(152, 17, 992, 220);
+            vs_battle_setSprite(
+                128, xy + D_80068F94[side], vs_uiWH(VS_UI_emoteAlert), ot)[4] =
+                vs_uiUV0Clut(VS_UI_emoteAlert, 992, 220);
             break;
         case 5:
             vs_battle_setSprite(128, xy + D_80068F94[side] + vs_getXY(2, -3),
-                vs_getWH(16, 16), ot)[4] = vs_getUV0Clut(152, 32, 992, 220);
+                vs_uiWH(VS_UI_emoteHeart), ot)[4] =
+                vs_uiUV0Clut(VS_UI_emoteHeart, 992, 220);
             break;
         case 6:
             side += 4;
             break;
         case 7:
-            prim = vs_battle_setSprite(128, xy + vs_getXY(0, -22), vs_getWH(7, 12), ot);
+            prim = vs_battle_setSprite(
+                128, xy + vs_getXY(0, -22), vs_uiWH(VS_UI_emoteQuestionMark), ot);
             prim[1] = _get_mode(0, 0, getTPage(0, 0, 448, 256));
-            prim[4] = vs_getUV0Clut(183, 17, 992, 220);
+            prim[4] = vs_uiUV0Clut(VS_UI_emoteQuestionMark, 992, 220);
             return;
         }
 

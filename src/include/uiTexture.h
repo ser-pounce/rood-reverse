@@ -5,6 +5,7 @@
 #define VS_UI_labelMP 160, 0, 18, 9
 #define VS_UI_font 0, 76, 256, 20
 #define VS_UI_digitSmall 0, 0, 6, 10
+#define VS_UI_digitSmallSlash 60, 0, 4, 10
 #define VS_UI_digitLarge 64, 0, 7, 12
 #define VS_UI_questionMarkSmall 228, 0, 6, 9
 #define VS_UI_questionMarkLarge 234, 0, 7, 10
@@ -178,6 +179,15 @@
 #define VS_UI_compassW 72, 128, 8, 8
 #define VS_UI_compassLetterBg 1, 137, 14, 14
 #define VS_UI_compassArrow 20, 136, 16, 18
+#define VS_UI_emoteBubble 64, 16, 24, 23
+#define VS_UI_emoteBubbleWide 91, 24, 29, 16
+#define VS_UI_emoteBubbleSpiky 121, 17, 30, 30
+#define VS_UI_emoteAware 160, 17, 20, 13
+#define VS_UI_emoteAlert 152, 17, 7, 12
+#define VS_UI_emoteQuestionMark 183, 17, 7, 12
+#define VS_UI_emoteHeart 152, 32, 16, 16
+#define VS_UI_emotePip 90, 18, 5, 5
+#define VS_UI_statusTextStrike 64, 48, 16, 10
 #define VS_UI_abilityTimingCue 192, 0, 22, 32
 #define VS_UI_statusTextStrIntFragment 0, 64, 36, 12
 #define VS_UI_statusTextStr 0, 64, 24, 12
@@ -241,3 +251,12 @@
 #define vs_uiSetUV4Ext_(...) vs_uiSetUV4Ext__(__VA_ARGS__)
 #define vs_uiSetUV4Ext__(prim, u, v, w, h)                                               \
     setUV4(prim, (u), (v), (u) + (w), (v), (u), (v) + (h), (u) + (w), (v) + (h))
+
+#define vs_uiCornersUV(s) vs_uiCornersUV_(s)
+#define vs_uiCornersUV_(u, v, w, h)                                                      \
+    vs_getUV((u), (v)), vs_getUV((u) + (w), (v)), vs_getUV((u), (v) + (h)),              \
+        vs_getUV((u) + (w), (v) + (h))
+#define vs_uiCornersUVMirrored(s) vs_uiCornersUVMirrored_(s)
+#define vs_uiCornersUVMirrored_(u, v, w, h)                                              \
+    vs_getUV((u) + (w) - 1, (v)), vs_getUV((u) - 1, (v)),                                \
+        vs_getUV((u) + (w) - 1, (v) + (h)), vs_getUV((u) - 1, (v) + (h))

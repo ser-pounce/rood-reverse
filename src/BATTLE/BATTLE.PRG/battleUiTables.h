@@ -16,13 +16,12 @@ static int const D_80068F04[][4] = { { vs_getXY(-6, -22), vs_getXY(18, -22),
     { vs_getXY(-9, -16), vs_getXY(11, -16), vs_getXY(-9, -3), vs_getXY(11, -3) },
     { vs_getXY(-10, -16), vs_getXY(10, -16), vs_getXY(-10, -3), vs_getXY(10, -3) } };
 
-static u_short const D_80068F64[][4] = { { vs_getUV(64, 16), vs_getUV(88, 16),
-                                             vs_getUV(64, 39), vs_getUV(88, 39) },
-    { vs_getUV(87, 16), vs_getUV(63, 16), vs_getUV(87, 39), vs_getUV(63, 39) },
-    { vs_getUV(121, 17), vs_getUV(151, 17), vs_getUV(121, 47), vs_getUV(151, 47) },
-    { vs_getUV(150, 17), vs_getUV(120, 17), vs_getUV(150, 47), vs_getUV(120, 47) },
-    { vs_getUV(160, 17), vs_getUV(180, 17), vs_getUV(160, 30), vs_getUV(180, 30) },
-    { vs_getUV(179, 17), vs_getUV(159, 17), vs_getUV(179, 30), vs_getUV(159, 30) } };
+static u_short const D_80068F64[][4] = { { vs_uiCornersUV(VS_UI_emoteBubble) },
+    { vs_uiCornersUVMirrored(VS_UI_emoteBubble) },
+    { vs_uiCornersUV(VS_UI_emoteBubbleSpiky) },
+    { vs_uiCornersUVMirrored(VS_UI_emoteBubbleSpiky) },
+    { vs_uiCornersUV(VS_UI_emoteAware) },
+    { vs_uiCornersUVMirrored(VS_UI_emoteAware) } };
 
 static int const D_80068F94[] = { vs_getXY(-2, -16), vs_getXY(-14, -16), vs_getXY(0, -21),
     vs_getXY(-7, -21), vs_getXY(3, -11), vs_getXY(3, -11) };

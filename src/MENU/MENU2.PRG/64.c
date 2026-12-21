@@ -737,7 +737,7 @@ int vs_menu2_exec(u_char* state)
                 [VS_battleAbilities_OFFSET_defenseAbilitiesDesc];
 
             if (vs_battle_chainAbilitiesUnlocked(1) == 0) {
-                rowTypes[1] |= 1;
+                rowTypes[1] |= rowTypeDisabled;
                 menuStrings[3] = (char*)&battleAbilityStrings
                     [VS_battleAbilities_OFFSET_noDefenseAbilities];
             }

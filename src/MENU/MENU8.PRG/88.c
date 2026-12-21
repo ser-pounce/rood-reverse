@@ -582,7 +582,7 @@ int vs_menu8_exec(u_char* state)
         if (vs_main_stateFlags.puzzleModeDisabled != 0) {
             menuStrings[13] =
                 (char*)&menuStringTable[VS_menu_OFFSET_puzzleModeSettingDisabled];
-            rowTypes[6] = 1;
+            rowTypes[6] = rowTypeDisabled;
         }
         i = vs_main_settings.cursorMemory;
         if (*state != waitReady) {

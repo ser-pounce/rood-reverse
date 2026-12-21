@@ -308,14 +308,14 @@ loop_1:
                 for (i = 0; i < 2; ++i) {
                     menuText[i * 2 + 1] =
                         (char*)&menuTextTable[VS_menuText_OFFSET_equipmentTarnished];
-                    rowTypes[i] = 1;
+                    rowTypes[i] = rowTypeDisabled;
                 }
             }
 #else
             for (i = 0; i < 4; ++i) {
                 menuText[i] =
                     (char*)&menuTextTable[menuTextTable[VS_menuText_INDEX_equip + i]];
-                rowTypes[i] = 1;
+                rowTypes[i] = rowTypeDisabled;
             }
 #endif
             rowCount = 2;
@@ -326,7 +326,7 @@ loop_1:
 #ifdef ITEMMENU
         if (vs_battle_menuLockFlags & vsMenuLockItems) {
             for (i = 0; i < 64; ++i) {
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
             }
         }
 #endif

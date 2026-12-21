@@ -163,7 +163,7 @@ static int weaponArtsMenu(int typeCursorMem)
 
                 if ((weaponType != vs_battle_characterState->equippedWeaponCategory)
                     || (vs_battle_getActionFlags(0, actionId) != 0)) {
-                    rowTypes[rowCount] = 1;
+                    rowTypes[rowCount] = rowTypeDisabled;
                 }
 
                 actionIds[rowCount++] = actionId;
@@ -172,7 +172,7 @@ static int weaponArtsMenu(int typeCursorMem)
 
         for (i = 0; i < 4; ++i) {
             if (vs_battle_menuLockFlags & vsMenuLockBreakArts) {
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
             }
         }
 
@@ -302,7 +302,7 @@ static int weaponCategoriesMenu(int initialize)
             }
             if (j == 4) {
                 menuStrings[i * 2 + 1] = (char*)&strings[strings[i * 3 + 2]];
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
             } else if (i == (vs_battle_characterState->equippedWeaponCategory - 1)) {
                 rowTypes[i] |= rowTypeAltFontColor;
             }

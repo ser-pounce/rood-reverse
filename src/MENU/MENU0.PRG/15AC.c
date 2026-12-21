@@ -77,7 +77,7 @@ static int teleportMenu(int init)
 
         if (vs_battle_menuLockFlags & vsMenuLockMagic) {
             for (i = 0; i < SAVE_POINT_COUNT; ++i) {
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
             }
         }
         if ((rowCount < 9) || (nearestSavePoint < 8)) {
@@ -235,7 +235,7 @@ int vs_menu0_exec(u_char* state)
             rowTypes[i] = 0;
 
             if (vs_battle_isSpellClassUnlocked(i) == 0) {
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
                 menuStrings[i * 2 + 1] =
                     (char*)&magicStrings[magicStrings[i * 3
                                                       + VS_magic_INDEX_warlockLocked]];

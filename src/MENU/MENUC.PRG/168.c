@@ -2042,11 +2042,11 @@ static int attachGemsTopMenu(int arg0)
             rowTypes[i] = 0;
         }
         if (vs_mainMenu_getItemCount(0, NULL) == 0) {
-            rowTypes[0] = 1;
+            rowTypes[0] = rowTypeDisabled;
             text[1] = (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_noItems];
         }
         if (vs_mainMenu_getItemCount(3, NULL) == 0) {
-            rowTypes[1] = 1;
+            rowTypes[1] = rowTypeDisabled;
             text[3] = (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_noItems];
         }
         i = vs_main_settings.cursorMemory;
@@ -2152,7 +2152,7 @@ static int disassembleMenu(int arg0)
                         if (j == shield->base.gemSlots) {
                             menuText[count * 2 + 1] = (char*)&vs_mainMenu_menu12Text
                                 [VS_MENU12_BIN_OFFSET_noGems];
-                            rowTypes[count] |= 1;
+                            rowTypes[count] |= rowTypeDisabled;
                         }
                         ++count;
                         availableItems[count] = selectedItem;
@@ -2319,7 +2319,7 @@ static int disassembleTopMenu(int arg0)
                 if (itemCount == 0) {
                     text[i * 2 + 1] =
                         (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_noItems];
-                    rowTypes[i] |= 1;
+                    rowTypes[i] |= rowTypeDisabled;
                 }
             }
             selection = vs_main_settings.cursorMemory;

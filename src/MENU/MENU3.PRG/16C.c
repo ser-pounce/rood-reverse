@@ -398,7 +398,7 @@ static int equipAccessoryMenu(int initialize)
                     menuText[i] =
                         &menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
                 }
-                rowTypes[0] = 1;
+                rowTypes[0] = rowTypeDisabled;
             } else {
                 for (i = 0; i < itemCount; ++i) {
 
@@ -557,7 +557,7 @@ static int equipWeaponMenu(int initialize)
                     menuText[i] =
                         &menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
                 }
-                rowTypes[0] = 1;
+                rowTypes[0] = rowTypeDisabled;
             } else {
                 for (i = 0; i < count; ++i) {
 
@@ -737,7 +737,7 @@ static int equipShieldMenu(int initialize)
                     menuText[i] =
                         &menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
                 }
-                rowTypes[0] = 1;
+                rowTypes[0] = rowTypeDisabled;
             } else {
                 for (i = 0; i < count; ++i) {
 
@@ -918,7 +918,7 @@ static int equipArmorMenu(int initBodyPart)
                     menuText[i] =
                         &menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
                 }
-                rowTypes[0] = 1;
+                rowTypes[0] = rowTypeDisabled;
             } else {
                 for (i = 0; i < count; ++i) {
 

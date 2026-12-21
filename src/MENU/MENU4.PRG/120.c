@@ -1919,7 +1919,7 @@ static int equipmentScreen(int element)
             rowStrings[i * 2] = (char*)&statusStrings[VS_status_OFFSET_none];
             rowStrings[i * 2 + 1] =
                 (char*)&statusStrings[VS_status_OFFSET_nothingEquipped];
-            rowTypes[i] = 1;
+            rowTypes[i] = rowTypeDisabled;
         }
 
         if (stats->weapon.blade.id != 0) {

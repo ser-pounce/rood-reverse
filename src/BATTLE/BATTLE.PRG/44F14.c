@@ -1091,7 +1091,7 @@ void func_800AECA0(MATRIX* source)
     D_800F49B8.t[2] = source->t[2];
 }
 
-inline void func_800AEEC4(D_800F4538_t* actor)
+inline void updateActorSfxOverride(D_800F4538_t* actor)
 {
     UNUSED int _[2];
     int step;
@@ -1158,7 +1158,7 @@ void func_800AEF94(MATRIX* camera)
         actor->unk0.unkB_7 = 0;
 
         if (actor->unk0.freeze) {
-            func_800AEEC4(actor);
+            updateActorSfxOverride(actor);
 
             for (j = 0; j < i; ++j) {
                 if (D_800F4538[j]->unk6E6 == actor->unk6E6) {
@@ -1204,7 +1204,7 @@ void func_800AEF94(MATRIX* camera)
                     }
 
                     if (actor->unk0.freeze) {
-                        func_800AEEC4(attached);
+                        updateActorSfxOverride(attached);
 
                         for (j = 0; j < i; ++j) {
                             if (D_800F4538[j]->unk6E6 == attached->unk6E6) {
@@ -2238,6 +2238,7 @@ VS_HIDDEN(func_800AE7D8);
 VS_HIDDEN(func_800B07DC);
 VS_HIDDEN(func_800B0908);
 VS_HIDDEN(func_800B13CC);
+VS_HIDDEN(updateActorSfxOverride);
 VS_HIDDEN(func_800AEF94);
 VS_HIDDEN(D_800E930C);
 VS_HIDDEN(D_800E9740);

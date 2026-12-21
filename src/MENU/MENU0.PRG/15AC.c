@@ -341,7 +341,7 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (i > 0) {
-            D_800F4E98.executeAbility.s32 = i;
+            D_800F4E98.executeAbility.value = i;
             vs_battle_menuState.executeAbilityType = 6;
             *state = executeMagic;
         } else {
@@ -372,7 +372,7 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (i > 0) {
-            D_800F4E98.executeAbility.s32 = i;
+            D_800F4E98.executeAbility.value = i;
             vs_battle_menuState.executeAbilityType = 8;
             *state = executeMagic;
         } else {
@@ -403,7 +403,7 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (i > 0) {
-            D_800F4E98.executeAbility.s32 = i;
+            D_800F4E98.executeAbility.value = i;
             vs_battle_menuState.executeAbilityType = 10;
             *state = executeMagic;
         } else {
@@ -434,7 +434,7 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (i > 0) {
-            D_800F4E98.executeAbility.s32 = i;
+            D_800F4E98.executeAbility.value = i;
             vs_battle_menuState.executeAbilityType = 12;
             *state = executeMagic;
         } else {
@@ -456,7 +456,7 @@ int vs_menu0_exec(u_char* state)
 
         if (i > 0) {
             D_800F4E98.unk2 = 0xA;
-            D_800F4E98.executeAbility.s32 = i - 1;
+            D_800F4E98.executeAbility.value = i - 1;
             *state = exit;
         } else {
             if (i == -2) {

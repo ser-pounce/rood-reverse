@@ -3536,7 +3536,7 @@ void func_80070F28(int arg0)
     if (D_800F19CC->unk8.unk4.unk0.hit.targetActor == 0) {
         if (D_800F18EC->unk2 != 7) {
             if (D_800F18EC->unk2 == 8) {
-                removeMiscItem(D_800F18EC->executeAbility.u16[1]);
+                removeMiscItem(D_800F18EC->executeAbility.item.itemId);
             }
         }
         D_800F18EC->unk2 = 0;
@@ -4435,7 +4435,7 @@ void func_800735F8(D_800F18EC_t* arg0)
     case 6:
     case 7:
     case 8:
-        func_80072EC4(0, (u_short)arg0->executeAbility.s32);
+        func_80072EC4(0, (u_short)arg0->executeAbility.value);
         return;
     case 10:
         vs_battle_getActorPosition(0, &sp18);

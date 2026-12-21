@@ -404,7 +404,7 @@ int vs_menu1_exec(u_char* state)
                 *state = weaponCategoryMenu;
                 weaponCategoriesMenu(1);
             } else {
-                D_800F4E98.executeAbility.s32 = selectedRow;
+                D_800F4E98.executeAbility.value = selectedRow;
                 vs_battle_menuState.executeAbilityType = 5;
                 *state = executeArt;
             }

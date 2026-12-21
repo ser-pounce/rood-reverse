@@ -115,29 +115,26 @@ static int teleportMenu(int init)
         break;
 
     case returnIfReady:
-        if (vs_mainmenu_ready() != 0) {
-            if (selectedRow > 0) {
-                int v1;
-                int v0;
-                int a0;
-                int a2 = availableSavePoints[selectedRow - 1];
-                i = savePointData[a2] + 1;
-                v1 = i & 0x1FF;
-                init = ~0x3E00;
-                v0 = (rowCount & ~0x1FF) | v1;
-                v1 = (i >> 7) & 0x3E00;
-                v0 &= init;
-                v0 |= v1;
-                a0 = (i >> 0x18) & 0x1F;
-                a0 <<= 0xE;
-                v1 = teleportCosts[selectedRow - 1] << 0x13;
-                v0 &= 0x3FFF;
-                return v0 | a0 | v1;
-            }
-            return selectedRow;
+        if (vs_mainmenu_ready() == 0) {
+            break;
         }
-        break;
+
+        if (selectedRow > 0) {
+            vs_TeleportDestination dest;
+            int savePointId = availableSavePoints[selectedRow - 1];
+
+            i = savePointData[savePointId] + 1;
+            dest.locationId = i;
+            dest.tileX = i >> 16;
+            dest.tileZ = i >> 24;
+            dest.mpCost = teleportCosts[selectedRow - 1];
+
+            return *(int*)&dest;
+        }
+
+        return selectedRow;
     }
+
     return 0;
 }
 

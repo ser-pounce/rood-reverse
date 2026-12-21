@@ -4441,13 +4441,13 @@ void func_800735F8(D_800F18EC_t* arg0)
         vs_battle_getActorPosition(0, &sp18);
         func_8006F4B0(&sp18.unk0);
         vs_battle_setStateFlag(0xB7, 1);
-        func_8007C694(arg0->executeAbility.fields.unk0_0,
-            arg0->executeAbility.fields.unk0_9, arg0->executeAbility.fields.unk0_14, 0,
+        func_8007C694(arg0->executeAbility.teleport.locationId,
+            arg0->executeAbility.teleport.tileX, arg0->executeAbility.teleport.tileZ, 0,
             8);
         if (vs_battle_characterState->stats->currentMP
-            >= arg0->executeAbility.fields.unk0_19) {
+            >= arg0->executeAbility.teleport.mpCost) {
             vs_battle_characterState->stats->currentMP -=
-                arg0->executeAbility.fields.unk0_19;
+                arg0->executeAbility.teleport.mpCost;
         }
         func_8009E070(0, NULL, 7);
         break;

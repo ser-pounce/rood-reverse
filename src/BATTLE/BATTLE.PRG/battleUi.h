@@ -134,15 +134,17 @@ typedef struct {
 } D_800F4EE8_t;
 
 typedef struct {
+    u_int locationId : 9;
+    u_int tileX : 5;
+    u_int tileZ : 5;
+    u_int mpCost : 13;
+} vs_TeleportDestination;
+
+typedef struct {
     short unk0;
     short unk2;
     union {
-        struct {
-            u_int unk0_0 : 9;
-            u_int unk0_9 : 5;
-            u_int unk0_14 : 5;
-            u_int unk0_19 : 13;
-        } fields;
+        vs_TeleportDestination teleport;
         u_short u16[2];
         int s32;
     } executeAbility;

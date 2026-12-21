@@ -140,6 +140,12 @@ typedef struct {
     u_int mpCost : 13;
 } vs_TeleportDestination;
 
+enum vs_menuResultState {
+    menuResultStateIdle,
+    menuResultStateOpen,
+    menuResultStateReady,
+};
+
 enum vs_menuResult {
     menuResultNone = 0,
     menuResultArt = 6,

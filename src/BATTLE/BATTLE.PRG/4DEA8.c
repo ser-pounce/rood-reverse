@@ -2388,7 +2388,7 @@ int vs_battle_script_59_openMenu(u_char* script, UNUSED short slot)
 
         updateMenu();
 
-        if (func_800CB66C()->state == 2) {
+        if (func_800CB66C()->state == menuResultStateReady) {
             freeMenuItems();
             scriptMenuState = scriptMenuClosed;
 

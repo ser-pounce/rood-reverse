@@ -648,7 +648,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
         }
 
         vs_battle_menuState.currentMenu = menuStateNoneClosed;
-        D_800F4E98.state = 2;
+        D_800F4E98.state = menuResultStateReady;
         return;
     }
 

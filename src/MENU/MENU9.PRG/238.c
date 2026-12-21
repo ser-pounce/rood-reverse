@@ -7,6 +7,7 @@
 #include "src/MENU/MAINMENU.PRG/C48.h"
 #include "gpu.h"
 #include "scratch.h"
+#include "src/include/uiTexture.h"
 #include "vs_string.h"
 
 /**
@@ -88,7 +89,9 @@ void renderScrollableMenuItem(vs_MenuItem* menuItem)
 
         vs_battle_setSpriteDefaultTexPage(128,
             (menuItem->x - 14) | ((menuItem->y + var_s0) << 0x10), vs_getWH(16, 16),
-            before - 1)[4] = (isScrollable << 4) | vs_getUV0Clut(0, 48, 912, 223);
+            before - 1)[4] =
+            (isScrollable << 4)
+            | vs_uiGetUV0Clut(vs_uiU(pagePrevious), vs_uiV(pagePrevious), pagePrevious);
     }
 
     i = menuItem->x + 6;

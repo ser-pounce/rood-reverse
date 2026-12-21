@@ -1240,7 +1240,7 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
     }
 
     prim[0] = (((u_long)(prim + 2) << 8) >> 8) | 0x01000000;
-    prim[1] = _get_mode(0, 0, getTPage(0, 0, 768, 0));
+    prim[1] = _get_mode(0, 0, vs_uiGetTPage(0, 0, tex0));
     prim += 2;
 
     while ((c = *text++) != 0) {
@@ -1289,13 +1289,13 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
             prim[0] = (((u_long)(prim + 5) << 8) >> 8) | 0x04000000;
             prim[1] = vs_getRGB0Raw(primSprt, color);
             prim[2] = vs_getXY_2(x, y);
-            prim[3] = vs_getUV0Clut((index & 0xFE) + vs_uiU(VS_UI_font),
-                (index & 1) * 10 + vs_uiV(VS_UI_font), 864, 223);
+            prim[3] = vs_uiGetUV0ClutAt((index & 0xFE) + vs_uiU(font),
+                (index & 1) * 10 + vs_uiV(font), VS_UI_CLUT_2);
             prim[4] = vs_getWH(width, 10);
 
             if (c == '*' - ' ') {
                 prim[2] = vs_getXY_2(x - 1, y - 1);
-                prim[3] = vs_uiUV0Clut(VS_UI_fontAsterisk, 864, 223);
+                prim[3] = vs_uiUV0Clut(fontAsterisk);
                 prim[4] = vs_getWH(width, 11);
             }
 
@@ -2916,7 +2916,7 @@ void renderDigit(int font, int xy, int digit, u_long* before)
     u_long* prim = vs_battle_setSpriteDefaultTexPage(
         128, xy + ((font & 2) << 0x10), (0x05CA0576 >> (font * 4)) & 0xF000F, before);
 
-    prim[4] = vs_getUV0Clut(32, 11, 832, 223);
+    prim[4] = vs_uiGetUV0ClutAt(32, 11, VS_UI_CLUT_0);
 
     if (font != 2) {
         ((short*)prim)[8] = ((((digit * 2) + 64) * (font + 3)) - 192);
@@ -3027,7 +3027,7 @@ static void renderStatusIcon(int arg0, int arg1, int arg2)
         temp_a0[4] = (var_s2 | (((0x0F0F906A >> arg0) & 1) ? 0x37F90000 : 0x37F80000));
 
         if ((arg0 & 0x10) && !(arg2 & 8)) {
-            var_s2 = (arg0 & 3) * 8 + vs_uiUV(VS_UI_elementAir);
+            var_s2 = (arg0 & 3) * 8 + vs_uiUV(elementAir);
             if (var_s1 >= 9) {
                 if (arg2 & 7) {
                     arg2 += 8;
@@ -3133,10 +3133,10 @@ void func_800C9F88(void) { D_800EBC78 = 1; }
 
 void func_800C9F98(int arg0, int arg1)
 {
-    u_long* temp_v0 =
-        vs_battle_setSpriteDefaultTexPage(arg1, arg0, 0x60006, vs_scratch.frontOt);
+    u_long* temp_v0 = vs_battle_setSpriteDefaultTexPage(
+        arg1, arg0, vs_uiWH(quickMenuBullet), vs_scratch.frontOt);
     temp_v0[1] = 0xE1000017;
-    temp_v0[4] = 0x373D80C0;
+    temp_v0[4] = vs_uiUV0Clut(quickMenuBullet);
 }
 
 void func_800C9FE8(void)
@@ -3173,7 +3173,7 @@ void func_800C9FE8(void)
         }
 
         vs_battle_setSpriteDefaultTexPage(0x180, ((temp_s3 + 0x48) & 0xFFFF) | 0x660000,
-            0x1E001E, vs_scratch.frontOt)[4] = 0x37FBA0B8;
+            vs_uiWH(buttonDPad), vs_scratch.frontOt)[4] = vs_uiUV0Clut(buttonDPad);
         temp_s3 = (0xA0 - temp_s3);
 
         for (i = 0; i < 4; ++i) {
@@ -3189,8 +3189,10 @@ void func_800C9FE8(void)
                 temp_v0_2[1] = 0xE1000017;
                 temp_v0_2[4] = D_800EBCE0[i] | 0x373D0000;
             }
-            vs_battle_setSpriteDefaultTexPage(0x80, temp_s3 + D_800EBC88[3 - i], 0x100010,
-                vs_scratch.frontOt)[4] = (((3 - i) * 0x10) | 0x37FB8000);
+            vs_battle_setSpriteDefaultTexPage(
+                0x80, temp_s3 + D_800EBC88[3 - i], 0x100010, vs_scratch.frontOt)[4] =
+                (((3 - i) * 16) + vs_uiU(buttonTriangle))
+                | vs_uiGetUV0Clut(0, vs_uiV(buttonTriangle), buttonTriangle);
         }
     }
     D_800EBC78 = 0;
@@ -3223,11 +3225,11 @@ void func_800CA2DC(void)
 
     if (D_800EB9CD != 0) {
         prim = vs_battle_setSprite(0x140,
-            ((((D_800EB9CD * 3) - 4) << 16) - D_800EB9B0) | 0xEC, 0xA0049,
+            ((((D_800EB9CD * 3) - 4) << 16) - D_800EB9B0) | 0xEC, vs_uiWH(textBattleMode),
             vs_scratch.depthOt - 0xC);
         prim[1] = 0xE1000017;
         prim[2] += rsin(D_800EBD64 & 0x7FF) >> 5;
-        prim[4] = 0x373D0040;
+        prim[4] = vs_uiUV0Clut(textBattleMode);
         D_800EBD64 += vs_gametime_vblanksPerFrame * 64;
     }
 
@@ -3355,8 +3357,8 @@ void func_800CA2DC(void)
     if (count < 3) {
         for (i = 0; i < count; ++i) {
             prim = vs_battle_setSpriteDefaultTexPage(
-                0x80, (0x94 + i * 3) | k, 0x40004, nextPrim);
-            prim[4] = 0x37F40C1A;
+                0x80, (0x94 + i * 3) | k, vs_uiWH(statusPageMarker), nextPrim);
+            prim[4] = vs_uiUV0Clut(statusPageMarker);
         }
         return;
     }
@@ -3365,8 +3367,9 @@ void func_800CA2DC(void)
 
     if (selected != 0xFF) {
         prim = vs_battle_setSprite(0x80,
-            ((selected & 7) * 3 + 0x94) | (!(selected & 8) ? k : j), 0x40004, nextPrim);
-        prim[4] = 0x37F40C1A;
+            ((selected & 7) * 3 + 0x94) | (!(selected & 8) ? k : j),
+            vs_uiWH(statusPageMarker), nextPrim);
+        prim[4] = vs_uiUV0Clut(statusPageMarker);
     }
 
     i = 25;
@@ -3374,12 +3377,12 @@ void func_800CA2DC(void)
     if (count < 9) {
         i = count * 3 + 1;
     } else {
-        vs_battle_setSprite(
-            0x80, j | 0x94, ((count - 8) * 3 + 1) | 0x40000, nextPrim)[4] = 0x37F40C00;
+        vs_battle_setSprite(0x80, j | 0x94, ((count - 8) * 3 + 1) | 0x40000,
+            nextPrim)[4] = vs_uiUV0Clut(statusPageBar);
     }
 
     vs_battle_setSpriteDefaultTexPage(0x80, k | 0x94, i | 0x40000, nextPrim)[4] =
-        0x37F40C00;
+        vs_uiUV0Clut(statusPageBar);
 }
 
 void resetScreenEffects(void)
@@ -4436,8 +4439,8 @@ void vs_battle_insertTpage(int tpage, u_long* before)
 int vs_battle_drawCursor(int animStep, int position)
 {
     vs_battle_setSpriteDefaultTexPage(vs_battle_cursorBrightnessAnimation[animStep],
-        (((position * 0x10) + 0xA) << 0x10) | 0xB4, 0x100010, vs_scratch.frontOt)[4] =
-        0x37F83020;
+        (((position * 0x10) + 0xA) << 0x10) | 0xB4, vs_uiWH(menuCursor),
+        vs_scratch.frontOt)[4] = vs_uiUV0Clut(menuCursor);
     return (animStep + 1) & 0xF;
 }
 
@@ -4778,10 +4781,10 @@ void drawTextBoxShape(int index)
             y = (y >> 6) << 6;
             prim[2] = points[v];
             prim[3] = ((POINT_X(v) - x) & 0xFF) | (((POINT_Y(v) - y) << 8) & 0xFF00)
-                    | (getClut(992, 220) << 16);
+                    | (vs_uiGetClutAt(VS_UI_CLUT_14) << 16);
             prim[4] = points[i];
             prim[5] = ((POINT_X(i) - x) & 0xFF) | (((POINT_Y(i) - y) << 8) & 0xFF00)
-                    | (getTPage(0, 0, 448, 256) << 16);
+                    | (vs_uiGetTPage(0, 0, tex1) << 16);
             prim[6] = points[w];
             prim[7] = ((POINT_X(w) - x) & 0xFF) | (((POINT_Y(w) - y) << 8) & 0xFF00);
             prim[8] = points[h];
@@ -4809,8 +4812,10 @@ void drawTextBoxShape(int index)
 
     vs_scratch.nextPrim = prim;
 
-    vs_battle_addTile(ot + 2, _get_mode(0, 0, getTPage(0, 0, 448, 256)),
-        vs_getTexWindow(0, 0, 64, 64), 0);
+    vs_battle_addTile(ot + 2, _get_mode(0, 0, vs_uiGetTPage(0, 0, tex1)),
+        vs_getTexWindow(vs_uiU(textBoxBackground), vs_uiV(textBoxBackground),
+            vs_uiW(textBoxBackground), vs_uiH(textBoxBackground)),
+        0);
 }
 
 #undef POINT_X
@@ -8492,12 +8497,11 @@ static TextOffset D_800EC284[][2] = { { { 60, -40, 0, 0 }, { -40, 85, 3, 0 } },
     { { 70, -30, 0, 3 }, { -27, 80, 3, 2 } }, { { 45, -40, 0, 1 }, { -35, 80, 3, 1 } },
     { { 65, -35, 0, 3 }, { -22, 80, 3, 2 } }, { { 45, -40, 0, 1 }, { -40, 90, 3, 1 } } };
 
-static int D_800EC2CC[] = { vs_uiWH(VS_UI_textCaution), vs_uiWH(VS_UI_textInformation),
-    vs_uiWH(VS_UI_textCheck) };
+static int D_800EC2CC[] = { vs_uiWH(textCaution), vs_uiWH(textInformation),
+    vs_uiWH(textCheck) };
 
-static int D_800EC2D8[] = { vs_uiUV0Clut(VS_UI_textCaution, 848, 223),
-    vs_uiUV0Clut(VS_UI_textInformation, 848, 223),
-    vs_uiUV0Clut(VS_UI_textCheck, 848, 223) };
+static int D_800EC2D8[] = { vs_uiUV0Clut(textCaution), vs_uiUV0Clut(textInformation),
+    vs_uiUV0Clut(textCheck) };
 
 static u_char D_800EC2E4 = 1;
 

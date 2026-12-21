@@ -1092,14 +1092,12 @@ char* vs_battle_limbNames[] = { "", "#HEAD", "#R.ARM", "#L.ARM", "#LEGS", "#TAIL
 static int aoeCursorOffsets[] = { vs_getXY(4, -8), vs_getXY(4, 2), vs_getXY(-3, -4),
     vs_getXY(-4, -16), vs_getXY(-4, 4) };
 
-static int aoeCursorSizes[] = { vs_uiWH(VS_UI_aoeCursorUpper),
-    vs_uiWH(VS_UI_aoeCursorLower), vs_uiWH(VS_UI_aoeCenter),
-    vs_uiWH(VS_UI_aoePlaneArrowUp), vs_uiWH(VS_UI_aoePlaneArrowDown) };
+static int aoeCursorSizes[] = { vs_uiWH(aoeCursorUpper), vs_uiWH(aoeCursorLower),
+    vs_uiWH(aoeCenter), vs_uiWH(aoePlaneArrowUp), vs_uiWH(aoePlaneArrowDown) };
 
-static int aoeCursorUvs[] = { vs_uiUV0Clut(VS_UI_aoeCursorUpper, 976, 223),
-    vs_uiUV0Clut(VS_UI_aoeCursorLower, 976, 223), vs_uiUV0Clut(VS_UI_aoeCenter, 976, 223),
-    vs_uiUV0Clut(VS_UI_aoePlaneArrowUp, 976, 223),
-    vs_uiUV0Clut(VS_UI_aoePlaneArrowDown, 976, 223) };
+static int aoeCursorUvs[] = { vs_uiUV0Clut(aoeCursorUpper), vs_uiUV0Clut(aoeCursorLower),
+    vs_uiUV0Clut(aoeCenter), vs_uiUV0Clut(aoePlaneArrowUp),
+    vs_uiUV0Clut(aoePlaneArrowDown) };
 
 static u_char aoeCursorAnimStep = 0;
 
@@ -1121,25 +1119,29 @@ void func_800C28AC(SVECTOR* position, int arg1)
         prim[0] = vs_getTag(VS_POLY_FT4, *ot);
         prim[1] = vs_getRGB0(primPolyFT4, 0x80, 0x80, 0x80);
         prim[2] = xy + vs_getXY(-13, -9);
-        prim[3] = vs_getUV0Clut(241, 56, 976, 223);
+        prim[3] = vs_uiGetUV0ClutAt(
+            vs_uiU2(aoeCursorUpper) - 1, vs_uiV(aoeCursorUpper), VS_UI_CLUT_13);
         prim[4] = xy + vs_getXY(-3, -9);
-        prim[5] = vs_getUV1Tpage(231, 56, 768, 0, clut4Bit, semiTransparencyHalf);
+        prim[5] = vs_getUV1Tpage(vs_uiU(aoeCursorUpper) - 1, vs_uiV(aoeCursorUpper), 768,
+            0, clut4Bit, semiTransparencyHalf);
         prim[6] = xy + vs_getXY(-13, -2);
-        prim[7] = vs_getUV(241, 63);
+        prim[7] = vs_getUV(vs_uiU2(aoeCursorUpper) - 1, vs_uiV2(aoeCursorUpper));
         prim[8] = xy + vs_getXY(-3, -2);
-        prim[9] = vs_getUV(231, 63);
+        prim[9] = vs_getUV(vs_uiU(aoeCursorUpper) - 1, vs_uiV2(aoeCursorUpper));
         *ot = (u_long)prim;
         prim += 10;
         prim[0] = vs_getTag(VS_POLY_FT4, *ot);
         prim[1] = vs_getRGB0(primPolyFT4, 0x80, 0x80, 0x80);
         prim[2] = xy + vs_getXY(-13, 1);
-        prim[3] = vs_getUV0Clut(241, 64, 976, 223);
+        prim[3] = vs_uiGetUV0ClutAt(
+            vs_uiU2(aoeCursorLower) - 1, vs_uiV(aoeCursorLower), VS_UI_CLUT_13);
         prim[4] = xy + vs_getXY(-3, 1);
-        prim[5] = vs_getUV1Tpage(231, 64, 768, 0, clut4Bit, semiTransparencyHalf);
+        prim[5] = vs_getUV1Tpage(vs_uiU(aoeCursorLower) - 1, vs_uiV(aoeCursorLower), 768,
+            0, clut4Bit, semiTransparencyHalf);
         prim[6] = xy + vs_getXY(-13, 8);
-        prim[7] = vs_getUV(241, 71);
+        prim[7] = vs_getUV(vs_uiU2(aoeCursorLower) - 1, vs_uiV2(aoeCursorLower));
         prim[8] = xy + vs_getXY(-3, 8);
-        prim[9] = vs_getUV(231, 71);
+        prim[9] = vs_getUV(vs_uiU(aoeCursorLower) - 1, vs_uiV2(aoeCursorLower));
         *ot = (u_long)prim;
         prim += 10;
         vs_scratch.nextPrim = prim;

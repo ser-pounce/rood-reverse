@@ -11,6 +11,7 @@
 #include "src/SLUS_010.40/sfx.h"
 #include "src/SLUS_010.40/sound.h"
 #include "src/SLUS_010.40/zoneState.h"
+#include "src/include/uiTexture.h"
 #include <libpress.h>
 #include <libspu.h>
 #include <libds.h>
@@ -142,8 +143,8 @@ static int gameLoadScreen(void)
 
     int exit;
 
-    drawImage(vs_getXY(768, 0), &uiTable.page0, vs_getWH(64, 224));
-    drawImage(vs_getXY(448, 256), &uiTable.page1, vs_getWH(64, 256));
+    drawImage(vs_uiGetXY(tex0), &uiTable.page0, vs_getWH(64, 224));
+    drawImage(vs_uiGetXY(tex1), &uiTable.page1, vs_getWH(64, 256));
     drawImage(vs_getXY(832, 0), &fontTable[0], vs_getWH(64, 224));
     drawImage(vs_getXY(896, 0), &fontTable[1], vs_getWH(64, 224));
     drawImage(vs_getXY(960, 66), debugFont, vs_getWH(64, 158));
@@ -322,8 +323,8 @@ static void gameSaveScreen(void)
 
     int val;
 
-    drawImage(vs_getXY(768, 0), &uiTable.page0, vs_getWH(64, 224));
-    drawImage(vs_getXY(448, 256), &uiTable.page1, vs_getWH(64, 256));
+    drawImage(vs_uiGetXY(tex0), &uiTable.page0, vs_getWH(64, 224));
+    drawImage(vs_uiGetXY(tex1), &uiTable.page1, vs_getWH(64, 256));
     drawImage(vs_getXY(832, 0), &fontTable[0], vs_getWH(64, 224));
     drawImage(vs_getXY(896, 0), &fontTable[1], vs_getWH(64, 224));
     drawImage(vs_getXY(960, 66), debugFont, vs_getWH(64, 158));

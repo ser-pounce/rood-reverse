@@ -13,6 +13,7 @@
 #include "src/MENU/MAINMENU.PRG/224.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
 #include "src/MENU/MAINMENU.PRG/58EC.h"
+#include "src/include/uiTexture.h"
 #include "build/assets/MENU/MENU9.PRG/miscInfo.h"
 #include "build/src/include/lbas.h"
 #include "gpu.h"
@@ -1520,17 +1521,19 @@ static void renderTitleNo(int x, int y, int titleNo, int dimmed)
         setXY4(poly, x, y - 4, x + 6, y - 4, x, y + 6, x + 6, y + 6);
         setcode(poly, (getcode(poly) | 0x02) & 0xFE);
 
-        setUV4(poly, (digits[i] - 48) * 6, 0, ((digits[i] - 48) * 6) + 6, 0,
-            (digits[i] - 48) * 6, 10, ((digits[i] - 48) * 6) + 6, 10);
+        setUV4(poly, (digits[i] - 48) * 6 + vs_uiU(digitSmall), vs_uiV(digitSmall),
+            ((digits[i] - 48) * 6) + vs_uiU2(digitSmall), vs_uiV(digitSmall),
+            (digits[i] - 48) * 6 + vs_uiU(digitSmall), vs_uiV2(digitSmall),
+            ((digits[i] - 48) * 6) + vs_uiU2(digitSmall), vs_uiV2(digitSmall));
 
         if (dimmed != 0) {
-            setTPage(poly, 0, 1, 768, 0);
+            vs_uiSetTPage(poly, 1, tex0);
             setRGB0(poly, 32, 32, 32);
-            setClut(poly, 880, 223);
+            vs_uiSetClut(poly, digitSmallDimmed);
         } else {
-            setTPage(poly, 0, 0, 768, 0);
+            vs_uiSetTPage(poly, 0, tex0);
             setRGB0(poly, 128, 128, 128);
-            setClut(poly, 832, 223);
+            vs_uiSetClut(poly, digitSmall);
         }
 
         AddPrim(VS_SCRATCH->frontOt, poly++);
@@ -1562,17 +1565,19 @@ static void renderEnemyNo(int x, int y, int enemyNo, int dimmed)
         setPolyFT4(poly);
         setXY4(poly, x, y - 4, x + 6, y - 4, x, y + 6, x + 6, y + 6);
         setcode(poly, (getcode(poly) | 0x02) & 0xFE);
-        setUV4(poly, (digits[i] - 48) * 6, 0, ((digits[i] - 48) * 6) + 6, 0,
-            (digits[i] - 48) * 6, 10, ((digits[i] - 48) * 6) + 6, 10);
+        setUV4(poly, (digits[i] - 48) * 6 + vs_uiU(digitSmall), vs_uiV(digitSmall),
+            ((digits[i] - 48) * 6) + vs_uiU2(digitSmall), vs_uiV(digitSmall),
+            (digits[i] - 48) * 6 + vs_uiU(digitSmall), vs_uiV2(digitSmall),
+            ((digits[i] - 48) * 6) + vs_uiU2(digitSmall), vs_uiV2(digitSmall));
 
         if (dimmed != 0) {
-            setTPage(poly, 0, 1, 768, 0);
+            vs_uiSetTPage(poly, 1, tex0);
             setRGB0(poly, 32, 32, 32);
-            setClut(poly, 880, 223);
+            vs_uiSetClut(poly, digitSmallDimmed);
         } else {
-            setTPage(poly, 0, 0, 768, 0);
+            vs_uiSetTPage(poly, 0, tex0);
             setRGB0(poly, 128, 128, 128);
-            setClut(poly, 832, 223);
+            vs_uiSetClut(poly, digitSmall);
         }
 
         AddPrim(VS_SCRATCH->frontOt, poly++);
@@ -2458,11 +2463,11 @@ static void renderEnemyNavigation(int direction)
 
     if (hideUi == 0) {
 
-        clut = getClut(896, 223);
+        clut = vs_uiGetClut(pagePreviousActive);
 
         if (direction >= 2) {
             direction -= 2;
-            clut = getClut(912, 223);
+            clut = vs_uiGetClut(pagePrevious);
         }
 
         if (direction != 0) {
@@ -2492,9 +2497,11 @@ static void renderEnemyNavigation(int direction)
 
         setPolyFT4(poly);
         setXY4(poly, x, 96, x + 16, 96, x, 112, x + 16, 112);
-        setUV4(poly, direction * 16, 48, (direction * 16) + 16, 48, direction * 16, 64,
-            (direction * 16) + 16, 64);
-        setTPage(poly, 0, 0, 768, 0);
+        setUV4(poly, direction * 16 + vs_uiU(pagePrevious), vs_uiV(pagePrevious),
+            (direction * 16) + vs_uiU2(pagePrevious), vs_uiV(pagePrevious),
+            direction * 16 + vs_uiU(pagePrevious), vs_uiV2(pagePrevious),
+            (direction * 16) + vs_uiU2(pagePrevious), vs_uiV2(pagePrevious));
+        vs_uiSetTPage(poly, 0, tex0);
         poly->clut = clut;
         setShadeTex(poly, 1);
 

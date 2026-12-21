@@ -2,7 +2,7 @@
 #include "common.h"
 #include "40564.h"
 
-MpdTile* func_800A8D64(SVECTOR* arg0, int arg1);
+MpdTile* getWalkableTileAtPosition(SVECTOR*, int);
 int func_800A8E84(D_800F4538_t* actor, SVECTOR* position);
 int func_800A8FD4(D_800F4538_t*, SVECTOR*);
 int func_800A91DC(u_int arg0, u_int arg1, int arg2);

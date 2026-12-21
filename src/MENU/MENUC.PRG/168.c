@@ -2477,7 +2477,7 @@ static int renameWeaponMenu(int arg0)
             case 1:
                 vs_battle_playMenuSelectSfx();
                 vs_mainMenu_clearMenuExcept(10);
-                vs_battle_getMenuItem(10)->backgroundWidth = i;
+                vs_battle_getMenuItem(10)->backgroundColor = 1;
                 state = 6;
                 break;
             case 2:

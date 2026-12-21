@@ -2550,7 +2550,7 @@ void vs_battle_initInformationTextBox(enum informationTextBoxHeader header)
 vs_MenuItem* vs_battle_getMenuItem(int id) { return vs_battle_menuItems + id; }
 
 vs_MenuItem* vs_battle_setMenuItem(
-    int row, int x, int y, int w, int backgroundWidth, char* text)
+    int row, int x, int y, int w, int backgroundColor, char* text)
 {
     vs_MenuItem* menuItem;
     vs_MenuItem* var_a0;
@@ -2560,7 +2560,7 @@ vs_MenuItem* vs_battle_setMenuItem(
     menuItem = &vs_battle_menuItems[row];
     menuItem->state = 1;
     menuItem->w = w;
-    menuItem->backgroundWidth = backgroundWidth;
+    menuItem->backgroundColor = backgroundColor;
 
     vs_battle_rMemzero(&menuItem->gradientState, 0x3C);
 
@@ -2632,7 +2632,7 @@ void vs_battle_renderMenuItem(vs_MenuItem* menuItem)
     int y = menuItem->gradientState;
     u_long* scratch = vs_scratch.frontOt + 8;
     int w = menuItem->w;
-    int bgWidth = menuItem->backgroundWidth;
+    int bgColor = menuItem->backgroundColor;
     char* text = menuItem->text;
 
     if (menuItem->state != 0) {
@@ -2677,11 +2677,11 @@ void vs_battle_renderMenuItem(vs_MenuItem* menuItem)
             c = *pText++;
         }
 
-        c = vs_battle_uiGradientStop(8 - y, bgWidth, 128);
-        var_s2 = vs_battle_uiGradientStop(y, bgWidth, 128);
+        c = vs_battle_uiGradientStop(8 - y, bgColor, 128);
+        var_s2 = vs_battle_uiGradientStop(y, bgColor, 128);
 
-        if (bgWidth & 7) {
-            menuItem->backgroundWidth = (bgWidth + 1) & 0xF;
+        if (bgColor & 7) {
+            menuItem->backgroundColor = (bgColor + 1) & 0xF;
         }
 
         if (y != 0) {
@@ -2780,7 +2780,7 @@ int func_800C930C(int mode)
 
     if (vs_main_buttonsPressed.all & PADRright) {
         vs_battle_playMenuSelectSfx();
-        items[selected].backgroundWidth = items[selected].selected = 1;
+        items[selected].backgroundColor = items[selected].selected = 1;
         vs_battle_textBoxes[7].state = 0;
         return selected + 1;
     }

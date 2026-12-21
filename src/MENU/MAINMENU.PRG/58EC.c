@@ -919,7 +919,7 @@ static vs_MenuItem* initItemRow(int row, int x)
     int flags = ((ItemsText*)itemsText)[subMenuPage + row].menuRowFlags;
 
     menuItem->unselectable = flags & 1;
-    menuItem->backgroundWidth += (flags & 2) * 12;
+    menuItem->backgroundColor += (flags & 2) * 12;
 
     temp_v1 = (flags >> 3) & 1;
 
@@ -1316,7 +1316,7 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
     int wh;
     u_int sp14;
     int gradientState;
-    int backgroundWidth;
+    int backgroundColor;
     int scroll;
     int temp_v1_2;
     int i;
@@ -1338,7 +1338,7 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
     wh = menuItem->w;
     gradientState = menuItem->gradientState;
     scroll = menuItem->isScrollable - 1;
-    backgroundWidth = menuItem->backgroundWidth;
+    backgroundColor = menuItem->backgroundColor;
 
     if (vs_main_frameBuf != previousFrameBuf) {
 
@@ -1413,10 +1413,10 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
 
             prim[0] = vs_getTag(u_long[6], *before);
             prim[1] = vs_getTpage(0, 0, clut4Bit, semiTransparencyFull, ditheringOn);
-            prim[2] = vs_battle_uiGradientStop(8 - gradientState, backgroundWidth, var_s3)
+            prim[2] = vs_battle_uiGradientStop(8 - gradientState, backgroundColor, var_s3)
                     | 0x52000000;
             prim[3] = xy;
-            prim[4] = vs_battle_uiGradientStop(gradientState, backgroundWidth, var_s3);
+            prim[4] = vs_battle_uiGradientStop(gradientState, backgroundColor, var_s3);
             prim[5] = ((xy + wh - 1) & 0xFFFF) | ((xy >> 0x10) << 0x10);
             prim[6] = vs_getTpage(0, 0, clut4Bit, semiTransparencyFull, ditheringOff);
 

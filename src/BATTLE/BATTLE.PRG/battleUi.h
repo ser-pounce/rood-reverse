@@ -50,7 +50,7 @@ enum menuItemState {
 typedef struct {
     u_char state;
     u_char w;
-    u_char backgroundWidth;
+    u_char backgroundColor;
     u_char animationStep;
     u_char gradientState;
     u_char isScrollable;
@@ -200,7 +200,7 @@ vs_MenuItem* vs_battle_getMenuItem(int row);
  * @return The populated row.
  */
 vs_MenuItem* vs_battle_setMenuItem(
-    int row, int x, int y, int w, int backgroundWidth, char* text);
+    int row, int x, int y, int w, int backgroundColor, char* text);
 void vs_battle_renderMenuItem(vs_MenuItem*);
 int func_800C930C(int);
 /**

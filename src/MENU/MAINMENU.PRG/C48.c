@@ -271,8 +271,8 @@ void vs_mainMenu_enterSubmenu(int row, int level)
     menuItem->targetPosition0 = 180;
     menuItem->targetPosition1 = (level * 16) + 18;
 
-    if (menuItem->backgroundWidth == 0) {
-        menuItem->backgroundWidth = 1;
+    if (menuItem->backgroundColor == 0) {
+        menuItem->backgroundColor = 1;
     }
 }
 

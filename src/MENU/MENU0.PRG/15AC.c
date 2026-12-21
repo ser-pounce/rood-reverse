@@ -46,15 +46,21 @@ static int teleportMenu(int init)
 
     switch (state) {
     case initTeleport:
+
         if (vs_mainmenu_ready() == 0) {
             break;
         }
+
         rowCount = 0;
+
         for (i = 0; i < SAVE_POINT_COUNT; ++i) {
+
             savePointState = vs_main_stateFlags.savePointStates[i];
+
             if (savePointState == 0) {
                 continue;
             }
+
             menuStrings[2 * rowCount] = (char*)(&teleportationStrings
                     [teleportationStrings[i * 2 + VS_teleportation_INDEX_locations]]);
             menuStrings[(rowCount * 2) + 1] = (char*)(&teleportationStrings
@@ -62,15 +68,18 @@ static int teleportMenu(int init)
             teleportCosts[rowCount] = getTeleportCost(i);
             rowTypes[rowCount] =
                 (savePointState == 2) | (currentMp < teleportCosts[rowCount]);
+
             if (teleportCosts[rowCount] == 15) {
                 rowTypes[rowCount] |= rowTypeAltFontColor;
                 nearestSavePoint = rowCount;
             }
+
             if (savePointState == 2) {
                 menuStrings[(rowCount * 2) + 1] =
                     (char*)(teleportationStrings
                             + VS_teleportation_OFFSET_teleportationDisabled);
             }
+
             availableSavePoints[rowCount] = i;
             ++rowCount;
         }
@@ -80,6 +89,7 @@ static int teleportMenu(int init)
                 rowTypes[i] |= rowTypeDisabled;
             }
         }
+
         if ((rowCount < 9) || (nearestSavePoint < 8)) {
             menuCursorRow(vsSubmenuTeleport) = nearestSavePoint;
             menuCursorPage(vsSubmenuTeleport) = 0;
@@ -90,28 +100,38 @@ static int teleportMenu(int init)
             menuCursorRow(vsSubmenuTeleport) = 3;
             menuCursorPage(vsSubmenuTeleport) = nearestSavePoint - 3;
         }
+
         savePointState = vs_main_settings.cursorMemory;
         vs_main_settings.cursorMemory = 1;
+
         vs_mainmenu_setMenuRows(
             rowCount, menuRowInfo(vsSubmenuTeleport, 2, 0), menuStrings, rowTypes);
+
         state = handleInput;
         vs_main_settings.cursorMemory = savePointState;
+
         break;
 
     case handleInput:
         selectedRow = vs_mainmenu_getSelectedRow() + 1;
+
         if (selectedRow != 0) {
+
             vs_mainMenu_displayActionCost = 0;
+
             if (selectedRow == (-1)) {
                 vs_mainMenu_clearMenuExcept(0);
             } else {
                 vs_mainMenu_dismissMenu();
             }
+
             state = returnIfReady;
+
         } else {
             i = teleportCosts[vs_mainMenu_getConfirmedRow()];
             setMPCostDirect(i, currentMp < i);
         }
+
         break;
 
     case returnIfReady:
@@ -143,13 +163,12 @@ static int teleportMenu(int init)
  */
 static void setMenuHeader(void)
 {
-    vs_MenuItem* menuItem;
-
-    menuItem = vs_battle_setMenuItem(0, 320, 18, 0x8C, 8,
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(0, 320, 18, 0x8C, 8,
         (char*)&vs_battle_menuStrings[vs_battle_menuStrings[VS_menuStrings_INDEX_magic]]);
     menuItem->state = 2;
     menuItem->targetPosition0 = 180;
     menuItem->selected = 1;
+
     vs_mainMenu_setMenuCommand(menuActionMenu);
     vs_mainMenu_initInformationBox();
 }
@@ -198,27 +217,33 @@ int vs_menu0_exec(u_char* state)
 
         if (i != 0) {
             enum shortcutMagicMenu { warlock = 1, shaman, sorcerer, enchanter };
+
             vs_battle_setMenuItem(i + 9, 0x140, 0x22, 0x8C, 8,
                 (char*)&magicStrings[magicStrings[(i * 3) - 3]])
                 ->selected = 1;
+
             switch (i) {
             case warlock:
                 *state = warlockMenu;
                 warlockMagicMenu(1);
                 break;
+
             case shaman:
                 *state = shamanMenu;
                 shamanMagicMenu(1);
                 break;
+
             case sorcerer:
                 *state = sorcererMenu;
                 sorcererMagicMenu(1);
                 break;
+
             case enchanter:
                 *state = enchanterMenu;
                 enchanterMagicMenu(1);
                 break;
             }
+
             break;
         }
         // Fallthrough
@@ -240,6 +265,7 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (vs_main_stateFlags.unkB5 != 0) {
+
             for (j = 0; j < SAVE_POINT_COUNT; ++j) {
                 if (vs_main_stateFlags.savePointStates[j] != 0) {
                     break;
@@ -289,28 +315,34 @@ int vs_menu0_exec(u_char* state)
 
         if (i > 0) {
             enum magicSubMenu { warlock, shaman, sorcerer, enchanter, teleport };
+
             switch (selectedRow) {
             case warlock:
                 *state = warlockMenu;
                 warlockMagicMenu(1);
                 break;
+
             case shaman:
                 *state = shamanMenu;
                 shamanMagicMenu(1);
                 break;
+
             case sorcerer:
                 *state = sorcererMenu;
                 sorcererMagicMenu(1);
                 break;
+
             case enchanter:
                 *state = enchanterMenu;
                 enchanterMagicMenu(1);
                 break;
+
             case teleport:
                 *state = teleportMenuState;
                 teleportMenu(1);
                 break;
             }
+
         } else {
             if (i == menuSelectionQuit) {
                 vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);

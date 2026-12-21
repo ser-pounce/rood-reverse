@@ -1462,7 +1462,7 @@ int vs_menu3_exec(u_char* state)
         if ((vs_mainMenu_backgroundFadeStep == 0)
             && vs_mainMenu_ensureItemTextUnloaded()) {
 
-            D_800F4E98.result = menuResultItem;
+            vs_battle_menuResult.result = menuResultItem;
             temp_a1_2 = vs_battle_menuState.currentMenu;
             vs_battle_menuState.currentMenu = 4;
             vs_battle_menuState.returnState = temp_a1_2;

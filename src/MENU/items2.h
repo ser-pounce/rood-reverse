@@ -844,8 +844,9 @@ loop_1:
                     vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
 
                     vs_battle_miscItemInvoked = indices[selectedRow - 1] - 1;
-                    D_800F4E98.params.item.actionId = (short)miscActions[selectedRow - 1];
-                    D_800F4E98.params.item.itemId =
+                    vs_battle_menuResult.params.item.actionId =
+                        (short)miscActions[selectedRow - 1];
+                    vs_battle_menuResult.params.item.itemId =
                         (short)vs_main_inventory.misc[vs_battle_miscItemInvoked].id;
 
                     return 3;

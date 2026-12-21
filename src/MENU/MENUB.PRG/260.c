@@ -2029,7 +2029,7 @@ int vs_menuB_exec(u_char* state)
     case 3:
         i = processLootMenu(0);
         if (i != 0) {
-            D_800F4E98.result = i == 1;
+            vs_battle_menuResult.result = i == 1;
             *state = 5;
         }
         break;

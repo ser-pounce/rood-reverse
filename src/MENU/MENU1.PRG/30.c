@@ -404,7 +404,7 @@ int vs_menu1_exec(u_char* state)
                 *state = weaponCategoryMenu;
                 weaponCategoriesMenu(1);
             } else {
-                D_800F4E98.params.value = selectedRow;
+                vs_battle_menuResult.params.value = selectedRow;
                 vs_battle_menuState.executeAbilityType = 5;
                 *state = executeArt;
             }
@@ -450,7 +450,7 @@ int vs_menu1_exec(u_char* state)
 
     case executeArt:
         if (vs_mainmenu_ready() != 0) {
-            D_800F4E98.result = menuResultArt;
+            vs_battle_menuResult.result = menuResultArt;
             vs_battle_menuState.returnState = vs_battle_menuState.currentMenu;
             vs_battle_menuState.currentMenu = 2;
             *state = none;

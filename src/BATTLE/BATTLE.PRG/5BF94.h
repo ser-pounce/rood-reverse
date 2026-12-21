@@ -49,7 +49,7 @@ extern char vs_battle_unlockedBreakArt;
 extern char* vs_battle_stringBuf;
 extern char vs_battle_submenuStates[16];
 extern char vs_battle_lowerScreenUiState;
-extern vs_MenuResult D_800F4E98;
+extern vs_MenuResult vs_battle_menuResult;
 extern enum vsMenuLock vs_battle_menuLockFlags;
 extern D_800F4EE8_t D_800F4EE8;
 extern char vs_battle_unlockedBattleAbility;

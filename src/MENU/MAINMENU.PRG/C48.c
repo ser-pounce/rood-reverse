@@ -628,8 +628,8 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
                 if (selectedRow > 0) {
                     vs_battle_miscItemInvoked =
                         vs_main_inventoryIndices.misc[selectedRow - 1] - 1;
-                    D_800F4E98.executeAbility.item.actionId = actions[selectedRow - 1];
-                    D_800F4E98.executeAbility.item.itemId =
+                    D_800F4E98.params.item.actionId = actions[selectedRow - 1];
+                    D_800F4E98.params.item.itemId =
                         vs_main_inventory.misc[vs_battle_miscItemInvoked].id;
                 }
 
@@ -644,11 +644,11 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
         }
 
         if (selectedRow > 0) {
-            D_800F4E98.unk2 = 8;
+            D_800F4E98.result = 8;
         }
 
         vs_battle_menuState.currentMenu = menuStateNoneClosed;
-        D_800F4E98.unk0 = 2;
+        D_800F4E98.state = 2;
         return;
     }
 

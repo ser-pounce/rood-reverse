@@ -141,8 +141,8 @@ typedef struct {
 } vs_TeleportDestination;
 
 typedef struct {
-    short unk0;
-    short unk2;
+    short state;
+    short result;
     union {
         vs_TeleportDestination teleport;
         struct {
@@ -150,7 +150,7 @@ typedef struct {
             u_short itemId;
         } item;
         int value;
-    } executeAbility;
+    } params;
 } D_800F18EC_t;
 
 typedef struct {

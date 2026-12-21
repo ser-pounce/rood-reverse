@@ -154,7 +154,7 @@ static void configureMapMenu(int rowCount, int currentMap, char* menuText[])
 
     if (!(currentMap & 0x80)) {
         if (currentMapRow < rowCount) {
-            rowTypes[currentMapRow] |= 4;
+            rowTypes[currentMapRow] |= rowTypeAltFontColor;
         }
     }
 

@@ -63,7 +63,7 @@ static int teleportMenu(int init)
             rowTypes[rowCount] =
                 (savePointState == 2) | (currentMp < teleportCosts[rowCount]);
             if (teleportCosts[rowCount] == 15) {
-                rowTypes[rowCount] |= 4;
+                rowTypes[rowCount] |= rowTypeAltFontColor;
                 nearestSavePoint = rowCount;
             }
             if (savePointState == 2) {

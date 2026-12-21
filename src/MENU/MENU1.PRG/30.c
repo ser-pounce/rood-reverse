@@ -304,7 +304,7 @@ static int weaponCategoriesMenu(int initialize)
                 menuStrings[i * 2 + 1] = (char*)&strings[strings[i * 3 + 2]];
                 rowTypes[i] |= 1;
             } else if (i == (vs_battle_characterState->equippedWeaponCategory - 1)) {
-                rowTypes[i] |= 4;
+                rowTypes[i] |= rowTypeAltFontColor;
             }
         }
 

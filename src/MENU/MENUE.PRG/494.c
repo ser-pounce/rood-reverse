@@ -92,7 +92,7 @@ static void setMenuRows(int rowCount, int highlightedRow, char** strings)
         rowTypes[i] = 0;
     }
 
-    rowTypes[rowCount - 1] |= 4;
+    rowTypes[rowCount - 1] |= rowTypeAltFontColor;
 
     if ((rowCount < 9) || (highlightedRow < 8)) {
         menuCursorRow(vsSubmenuManual) = highlightedRow;

@@ -280,7 +280,7 @@ void func_800C0990(SVECTOR* start, SVECTOR* end, u_int color, int intensity)
     primitive[0] = link | 0x04000000;
     primitive[2] = (((color << 8) >> 8) * intensity) | ((color >> 24) << 24);
     primitive[4] = *(u_long*)end;
-    *orderingTable = ((u_long)primitive << 8) >> 8;
+    *orderingTable = vs_getTagAddr(primitive);
     vs_scratch.nextPrim = primitive + 5;
 }
 

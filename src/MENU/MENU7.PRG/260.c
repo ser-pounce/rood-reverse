@@ -249,7 +249,7 @@ static int displayGameOverScreen(int init)
         prim[3] = vs_getXY(0, 0);
         prim[4] = vs_getWH(320, 240);
         prim[2] = vs_getRGB0Raw(primTileSemiTrans, (color1 + 128) * 0x020202);
-        *nextPrim = ((u_long)prim << 8) >> 8;
+        *nextPrim = vs_getTagAddr(prim);
         vs_scratch.nextPrim = prim + 5;
         color1 += 8;
         if (color1 == 0) {

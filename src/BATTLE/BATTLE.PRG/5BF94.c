@@ -1239,7 +1239,7 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
         nextPrim = vs_scratch.frontOt;
     }
 
-    prim[0] = (((u_long)(prim + 2) << 8) >> 8) | 0x01000000;
+    prim[0] = vs_getTagAddr(prim + 2) | 0x01000000;
     prim[1] = _get_mode(0, 0, vs_uiGetTPage(0, 0, tex0));
     prim += 2;
 
@@ -1286,7 +1286,7 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
             }
 
             index = D_800EB7D4[c];
-            prim[0] = (((u_long)(prim + 5) << 8) >> 8) | 0x04000000;
+            prim[0] = vs_getTagAddr(prim + 5) | 0x04000000;
             prim[1] = vs_getRGB0Raw(primSprt, color);
             prim[2] = vs_getXY_2(x, y);
             prim[3] = vs_uiGetUV0ClutAt((index & 0xFE) + vs_uiU(font),
@@ -1315,7 +1315,7 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
     }
 
     *prim = *nextPrim & 0xFFFFFF;
-    *nextPrim = ((u_long)vs_scratch.nextPrim << 8) >> 8;
+    *nextPrim = vs_getTagAddr(vs_scratch.nextPrim);
     vs_scratch.nextPrim = prim + 1;
 }
 
@@ -2708,7 +2708,7 @@ void vs_battle_renderMenuItem(vs_MenuItem* menuItem)
         prim[9] = (((x + w) & 0xFFFF) | ((y + 12) << 0x10));
         prim[10] = vs_getTpage(0, 0, clut4Bit, semiTransparencyHalf, ditheringOff);
 
-        *scratch = (u_int)((u_long)prim << 8) >> 8;
+        *scratch = vs_getTagAddr(prim);
         vs_scratch.nextPrim = prim + 11;
 
         v = &menuItem->subText;
@@ -2974,7 +2974,7 @@ void vs_battle_renderStatBar(int colorIndex, int w, u_long* before, int xy)
     rgb1 = w;
     primBuf[12] = xy + rgb1;
     primBuf[13] = vs_getTpage(0, 0, 0, 0, 0);
-    *before = ((u_long)primBuf << 8) >> 8;
+    *before = vs_getTagAddr(primBuf);
     vs_scratch.nextPrim = primBuf + 14;
 }
 
@@ -4087,7 +4087,7 @@ void func_800CBBCC(Gim* image, int clut, u_long* ot)
                     prim[8] = u | (v + 0xF00);
                     prim[9] = right | (bottom << 16);
                     prim[10] = u1 | (v + 0xF00);
-                    *ot = ((u_long)prim << 8) >> 8;
+                    *ot = vs_getTagAddr(prim);
                     vs_scratch.nextPrim = prim + 11;
                 }
 
@@ -4423,7 +4423,7 @@ void vs_battle_addTile(u_long* before, int rgb0, int xy, int wh)
     prim[1] = rgb0;
     prim[2] = xy;
     prim[3] = wh;
-    *before = ((u_long)prim << 8) >> 8;
+    *before = vs_getTagAddr(prim);
     vs_scratch.nextPrim = prim + 4;
 }
 
@@ -4432,7 +4432,7 @@ void vs_battle_insertTpage(int tpage, u_long* before)
     u_long* prim = vs_scratch.nextPrim;
     prim[0] = vs_getTag(sizeof(int), *before);
     prim[1] = tpage;
-    *before = ((u_long)prim << 8) >> 8;
+    *before = vs_getTagAddr(prim);
     vs_scratch.nextPrim = prim + 2;
 }
 
@@ -4789,7 +4789,7 @@ void drawTextBoxShape(int index)
             prim[7] = ((POINT_X(w) - x) & 0xFF) | (((POINT_Y(w) - y) << 8) & 0xFF00);
             prim[8] = points[h];
             prim[9] = ((POINT_X(h) - x) & 0xFF) | (((POINT_Y(h) - y) << 8) & 0xFF00);
-            ot[2] = ((u_long)prim << 8) >> 8;
+            ot[2] = vs_getTagAddr(prim);
             prim += quad + 8;
 
             prim[0] = (ot[1] & 0xFFFFFF) | 0x0C000000;
@@ -4805,7 +4805,7 @@ void drawTextBoxShape(int index)
             prim[10] = prim[4];
             prim[11] = prim[2];
             prim[12] = primPolylineEnd;
-            ot[1] = ((u_long)prim << 8) >> 8;
+            ot[1] = vs_getTagAddr(prim);
             prim += 13;
         }
     }

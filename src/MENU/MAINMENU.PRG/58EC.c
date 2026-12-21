@@ -708,7 +708,7 @@ static void renderAbilityCost(void)
         poly[9] = (x1 + 80) | (171 << 16);
         poly[10] = vs_getTpage(0, 0, clut4Bit, semiTransparencyHalf, ditheringOff);
 
-        *scratch = ((u_long)poly << 8) >> 8;
+        *scratch = vs_getTagAddr(poly);
         vs_scratch.nextPrim = poly + 11;
 
         vs_battle_addTile(
@@ -730,7 +730,7 @@ void vs_mainmenu_renderButtonBackground(int x, int y, int w, int h)
         var_t2[4] = vs_getRGB888(16, 16, 8);
         var_t2[5] = vs_getXY_2((x + w) - i, y + i);
         var_t2[6] = vs_getTpage(0, 0, clut4Bit, semiTransparencyHalf, ditheringOff);
-        temp_v1[0] = (((u_long)var_t2 << 8) >> 8);
+        temp_v1[0] = vs_getTagAddr(var_t2);
         var_t2 += 7;
     }
 
@@ -1420,7 +1420,7 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
             prim[5] = ((xy + wh - 1) & 0xFFFF) | ((xy >> 0x10) << 0x10);
             prim[6] = vs_getTpage(0, 0, clut4Bit, semiTransparencyFull, ditheringOff);
 
-            *before = ((u_long)prim << 8) >> 8;
+            *before = vs_getTagAddr(prim);
             prim += 7;
             xy += vs_getXY(0, 1);
         }

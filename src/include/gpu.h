@@ -106,6 +106,7 @@ typedef struct {
 #define vs_getXY_2(x, y) (((x) & 0xFFFF) | ((y) << 16))
 #define vs_getWH(w, h) vs_getXY((w), (h))
 #define vs_getTag(type, addr) (((sizeof(type) / 4) << 24) | ((addr) & 0xFFFFFF))
+#define vs_getTagAddr(prim) ((((u_long)(prim)) << 8) >> 8)
 #define vs_getTpage(x, y, tp, abr, dtd)                                                  \
     ((0xE1 << 24) | (((dtd) & 1) << 9) | getTPage((tp), (abr), (x), (y)))
 #define vs_getTpageRaw(tpageVal) ((0xE1 << 24) | ((tpageVal) & 0xFFFF))

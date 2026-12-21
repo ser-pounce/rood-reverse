@@ -517,7 +517,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
             LEVEL_BUTTON_Y + vs_uiH(levelArrow));
         prim[9] = vs_getUV(vs_uiU(levelArrow) - 1, vs_uiV2(levelArrow));
 
-        *ot = ((u_int)prim << 8) >> 8;
+        *ot = vs_getTagAddr(prim);
         vs_scratch.nextPrim = prim + 10;
 
         break;

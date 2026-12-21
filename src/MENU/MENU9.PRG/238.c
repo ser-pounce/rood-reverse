@@ -128,7 +128,7 @@ void renderScrollableMenuItem(vs_MenuItem* menuItem)
         prim[5] = ((xy + w - 1) & 0xFFFF) | ((xy >> 0x10) << 0x10);
         prim[6] = vs_getTpage(0, 0, clut4Bit, semiTransparencyFull, ditheringOff);
 
-        *before = ((u_long)prim << 8) >> 8;
+        *before = vs_getTagAddr(prim);
         prim += 7;
         xy += vs_getXY(0, 1);
     }

@@ -855,7 +855,7 @@ static void renderStatPage(int xOffset)
             prim[2] = ((xOffset & 0xFFFF) | temp_a0_2);
             prim[3] = 0x5D3200;
             prim[4] = (((xOffset - temp_v1_3) & 0xFFFF) | temp_a0_2);
-            *before = ((u_long)prim << 8) >> 8;
+            *before = vs_getTagAddr(prim);
             prim += 5;
         }
 

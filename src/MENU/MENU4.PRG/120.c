@@ -865,7 +865,7 @@ static void drawStatusIndicator(int colorIndex, int xy, int subdued)
     prim[4] = (color * 2) | (primTile << 24);
     prim[5] = xy + vs_getXY(1, 1);
     prim[6] = vs_getWH(5, 5);
-    *temp_t1 = ((u_long)prim << 8) >> 8;
+    *temp_t1 = vs_getTagAddr(prim);
     vs_scratch.nextPrim = prim + 7;
 }
 
@@ -905,7 +905,7 @@ static void drawLimbLeaderLine(int limb, int xy, UNUSED int arg2, int opaque)
     prim[6] = opaque;
     prim[7] = temp_v0;
     prim[8] = (temp_t2 << 0x10) | 216;
-    temp_t0[-1] = (((u_long)prim << 8) >> 8);
+    temp_t0[-1] = vs_getTagAddr(prim);
     prim += 9;
     vs_scratch.nextPrim = prim;
 }
@@ -2112,7 +2112,7 @@ static void fadeScreenLeft(void)
     prim[12] = vs_getXY(96, 240);
     prim[13] = vs_getUV(96, 240);
 
-    temp_t1[-1] = (((u_long)prim << 8) >> 8);
+    temp_t1[-1] = vs_getTagAddr(prim);
 
     vs_scratch.nextPrim = prim + 14;
 }
@@ -2146,7 +2146,7 @@ static void drawMenuBackground(void)
     prim[11] = vs_getXY(160, 240);
     prim[12] = vs_getUV(160, 240);
     prim[13] = vs_getTpage(0, 0, 0, 0, ditheringOn);
-    *var_t9 = ((u_long)prim << 8) >> 8;
+    *var_t9 = vs_getTagAddr(prim);
 
     prim += 14;
     prim[0] = (int)((*var_t9 & 0xFFFFFF) | (8 << 24));
@@ -2158,7 +2158,7 @@ static void drawMenuBackground(void)
     prim[6] = vs_getRGB0(primTile, 0, 0, 0);
     prim[7] = vs_getXY(256, 0);
     prim[8] = vs_getWH(64, 240);
-    *var_t9 = ((u_long)prim << 8) >> 8;
+    *var_t9 = vs_getTagAddr(prim);
 
     prim += 9;
     prim[0] = (int)((*var_t9 & 0xFFFFFF) | (13 << 24));
@@ -2181,7 +2181,7 @@ static void drawMenuBackground(void)
     prim[11] = vs_getRGB888(0, 0, 0);
     prim[12] = vs_getXY(160, 240);
     prim[13] = vs_getUV(160, 240);
-    *var_t9 = ((u_long)prim << 8) >> 8;
+    *var_t9 = vs_getTagAddr(prim);
 
     vs_scratch.nextPrim = prim + 14;
 }

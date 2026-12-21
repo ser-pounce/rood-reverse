@@ -644,7 +644,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
         }
 
         if (selectedRow > 0) {
-            D_800F4E98.result = 8;
+            D_800F4E98.result = menuResultItem;
         }
 
         vs_battle_menuState.currentMenu = menuStateNoneClosed;

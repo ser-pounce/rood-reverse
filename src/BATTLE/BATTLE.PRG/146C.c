@@ -3534,12 +3534,12 @@ void func_80070F28(int arg0)
     D_800F19CC->unk0 = 0;
 
     if (D_800F19CC->unk8.unk4.unk0.hit.targetActor == 0) {
-        if (D_800F18EC->result != 7) {
-            if (D_800F18EC->result == 8) {
+        if (D_800F18EC->result != menuResultMagic) {
+            if (D_800F18EC->result == menuResultItem) {
                 removeMiscItem(D_800F18EC->params.item.itemId);
             }
         }
-        D_800F18EC->result = 0;
+        D_800F18EC->result = menuResultNone;
     } else {
         func_800D82A8(D_800F19CC->unk8.unk4.unk0.hit.targetActor);
     }
@@ -4432,12 +4432,12 @@ void func_800735F8(vs_MenuResult* arg0)
     switch (arg0->result) {
     case 5:
         break;
-    case 6:
-    case 7:
-    case 8:
+    case menuResultArt:
+    case menuResultMagic:
+    case menuResultItem:
         func_80072EC4(0, (u_short)arg0->params.value);
         return;
-    case 10:
+    case menuResultTeleport:
         vs_battle_getActorPosition(0, &sp18);
         func_8006F4B0(&sp18.unk0);
         vs_battle_setStateFlag(0xB7, 1);

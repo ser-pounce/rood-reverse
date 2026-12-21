@@ -140,6 +140,14 @@ typedef struct {
     u_int mpCost : 13;
 } vs_TeleportDestination;
 
+enum vs_menuResult {
+    menuResultNone = 0,
+    menuResultArt = 6,
+    menuResultMagic = 7,
+    menuResultItem = 8,
+    menuResultTeleport = 10,
+};
+
 typedef struct {
     short state;
     short result;

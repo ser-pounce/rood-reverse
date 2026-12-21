@@ -450,7 +450,7 @@ int vs_menu1_exec(u_char* state)
 
     case executeArt:
         if (vs_mainmenu_ready() != 0) {
-            D_800F4E98.result = 6;
+            D_800F4E98.result = menuResultArt;
             vs_battle_menuState.returnState = vs_battle_menuState.currentMenu;
             vs_battle_menuState.currentMenu = 2;
             *state = none;

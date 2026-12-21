@@ -455,7 +455,7 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (i > 0) {
-            D_800F4E98.result = 0xA;
+            D_800F4E98.result = menuResultTeleport;
             D_800F4E98.params.value = i - 1;
             *state = exit;
         } else {
@@ -481,7 +481,7 @@ int vs_menu0_exec(u_char* state)
 
     case executeMagic:
         if (vs_mainmenu_ready() != 0) {
-            D_800F4E98.result = 7;
+            D_800F4E98.result = menuResultMagic;
             vs_battle_menuState.returnState = vs_battle_menuState.currentMenu;
             vs_battle_menuState.currentMenu = 1;
             *state = none;

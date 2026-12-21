@@ -3428,7 +3428,7 @@ void vs_battle_initUi(void* fontData)
 
 void func_800CAB40(void)
 {
-    D_800F4E98.result = 0;
+    D_800F4E98.result = menuResultNone;
     D_800F4E98.state = 1;
     if (vs_battle_shortcutInvoked == 5) {
         vs_battle_menuState.currentMenu = 4;
@@ -3494,7 +3494,7 @@ int openMenu(int menuId, int mode)
         vs_battle_shortcutInvoked = 0;
         D_800F4FDB = 0;
         vs_battle_menuLockFlags = func_800CABE0(mode);
-        D_800F4E98.result = 0;
+        D_800F4E98.result = menuResultNone;
         vs_battle_menuState.currentMenu = menuId;
         D_800F4E98.state = 1;
 
@@ -3611,7 +3611,7 @@ int validateShortcutSelection(int shortcut)
     if (noneUnlocked) {
         vs_battle_playInvalidSfx();
         menuState = 0;
-        D_800F4E98.result = 0;
+        D_800F4E98.result = menuResultNone;
         D_800F4E98.state = 2;
     } else {
         menuState = openMenu(menuState, 0);

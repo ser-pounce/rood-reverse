@@ -374,7 +374,7 @@ int* vs_battle_rowTypeBuf;
 char vs_battle_unlockedBreakArt;
 char* vs_battle_stringBuf;
 char vs_battle_lowerScreenUiState;
-D_800F18EC_t D_800F4E98;
+vs_MenuResult D_800F4E98;
 enum vsMenuLock vs_battle_menuLockFlags;
 TextBoxSelector textBoxSelector;
 UNUSED u_char D_800F4EB8[0x1c];
@@ -3780,7 +3780,7 @@ void func_800CB654(int arg0) { D_800EB9AF = arg0; }
 
 void func_800CB660(int arg0) { D_800EB9CC = arg0; }
 
-D_800F18EC_t* func_800CB66C(void) { return &D_800F4E98; }
+vs_MenuResult* func_800CB66C(void) { return &D_800F4E98; }
 
 void loadScreff2(int arg0)
 {

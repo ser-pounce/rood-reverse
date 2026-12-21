@@ -151,7 +151,7 @@ typedef struct {
         } item;
         int value;
     } params;
-} D_800F18EC_t;
+} vs_MenuResult;
 
 typedef struct {
     int integers[10];

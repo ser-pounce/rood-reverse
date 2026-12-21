@@ -293,7 +293,7 @@ void* D_800F1870;
 int D_800F1874;
 UNUSED int D_800F1878[2];
 ZoneContext zoneContext;
-D_800F18EC_t* D_800F18EC;
+vs_MenuResult* D_800F18EC;
 u_int cameraMode;
 int D_800F18F4;
 char overlayBufferOwner;
@@ -4415,14 +4415,14 @@ void func_8007357C(UNUSED int arg0, UNUSED int arg1)
     func_8006C39C();
 }
 
-void func_800735CC(D_800F18EC_t* arg0)
+void func_800735CC(vs_MenuResult* arg0)
 {
     freeMenuItems();
     arg0->state = 0;
     func_8006C40C();
 }
 
-void func_800735F8(D_800F18EC_t* arg0)
+void func_800735F8(vs_MenuResult* arg0)
 {
     vs_ActorPosition sp18;
 
@@ -4877,7 +4877,7 @@ void func_800743E0()
 
 int func_800744B8(void)
 {
-    D_800F18EC_t* temp_v0;
+    vs_MenuResult* temp_v0;
 
     if (D_800F1910.unk0->keyOrSigil != 0) {
         if (func_800CB45C() != 0) {
@@ -7427,7 +7427,7 @@ void vs_battle_exec(void)
     u_int status;
     int ready;
     int i;
-    D_800F18EC_t* menu;
+    vs_MenuResult* menu;
     void* section;
     int shortcut;
 

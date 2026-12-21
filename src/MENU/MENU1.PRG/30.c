@@ -180,7 +180,7 @@ static int weaponArtsMenu(int typeCursorMem)
             menuStrings[rowCount * 2] = (char*)&strings[VS_strings_OFFSET_viewArts];
             menuStrings[rowCount * 2 + 1] =
                 (char*)&strings[VS_strings_OFFSET_viewArtsDesc];
-            rowTypes[rowCount] = 2;
+            rowTypes[rowCount] = rowTypeAltBackground;
             actionIds[rowCount] = 0xFFFF;
             ++rowCount;
         }

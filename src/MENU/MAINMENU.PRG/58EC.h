@@ -235,6 +235,7 @@ enum vsSubmenu {
 
 enum vs_mainMenu_rowTypeFlags {
     rowTypeDisabled = 1,
+    rowTypeAltBackground = 2,
     rowTypeAltFontColor = 4,
 };
 

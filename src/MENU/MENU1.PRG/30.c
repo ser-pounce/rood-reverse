@@ -131,7 +131,7 @@ static int weaponArtsMenu(int typeCursorMem)
             10, 320, 34, 0x7E, 8, (char*)&strings[strings[(weaponType - 1) * 3]]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 180;
-        menuItem->selected = 1;
+        menuItem->highlighted = 1;
         menuItem->rowIcon = typeCursorMem;
         state = init;
         return 0;
@@ -163,7 +163,7 @@ static int weaponArtsMenu(int typeCursorMem)
 
                 if ((weaponType != vs_battle_characterState->equippedWeaponCategory)
                     || (vs_battle_getActionFlags(0, actionId) != 0)) {
-                    rowTypes[rowCount] = 1;
+                    rowTypes[rowCount] = rowTypeDisabled;
                 }
 
                 actionIds[rowCount++] = actionId;
@@ -172,7 +172,7 @@ static int weaponArtsMenu(int typeCursorMem)
 
         for (i = 0; i < 4; ++i) {
             if (vs_battle_menuLockFlags & vsMenuLockBreakArts) {
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
             }
         }
 
@@ -180,7 +180,7 @@ static int weaponArtsMenu(int typeCursorMem)
             menuStrings[rowCount * 2] = (char*)&strings[VS_strings_OFFSET_viewArts];
             menuStrings[rowCount * 2 + 1] =
                 (char*)&strings[VS_strings_OFFSET_viewArtsDesc];
-            rowTypes[rowCount] = 2;
+            rowTypes[rowCount] = rowTypeSecondary;
             actionIds[rowCount] = 0xFFFF;
             ++rowCount;
         }
@@ -275,7 +275,7 @@ static int weaponCategoriesMenu(int initialize)
             10, 320, 34, 0x7E, 8, (char*)&strings[VS_strings_OFFSET_viewArts]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 180;
-        menuItem->selected = 1;
+        menuItem->highlighted = 1;
         state = init;
         return 0;
     }
@@ -302,9 +302,9 @@ static int weaponCategoriesMenu(int initialize)
             }
             if (j == 4) {
                 menuStrings[i * 2 + 1] = (char*)&strings[strings[i * 3 + 2]];
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
             } else if (i == (vs_battle_characterState->equippedWeaponCategory - 1)) {
-                rowTypes[i] |= 4;
+                rowTypes[i] |= rowTypeEmphasized;
             }
         }
 
@@ -348,7 +348,7 @@ static void setMenuHeader(void)
 
     menuItem->state = 2;
     menuItem->targetPosition0 = 180;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
 
     vs_mainMenu_setMenuCommand(menuActionMenu);
     vs_mainMenu_initInformationBox();
@@ -404,7 +404,7 @@ int vs_menu1_exec(u_char* state)
                 *state = weaponCategoryMenu;
                 weaponCategoriesMenu(1);
             } else {
-                D_800F4E98.executeAbility.s32 = selectedRow;
+                vs_battle_menuResult.params.value = selectedRow;
                 vs_battle_menuState.executeAbilityType = 5;
                 *state = executeArt;
             }
@@ -450,7 +450,7 @@ int vs_menu1_exec(u_char* state)
 
     case executeArt:
         if (vs_mainmenu_ready() != 0) {
-            D_800F4E98.unk2 = 6;
+            vs_battle_menuResult.result = menuResultArt;
             vs_battle_menuState.returnState = vs_battle_menuState.currentMenu;
             vs_battle_menuState.currentMenu = 2;
             *state = none;

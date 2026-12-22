@@ -331,7 +331,7 @@ static char* drawWeaponInfoRow(int row, vs_UiWeapon* weapon)
         break;
     }
 
-    vs_battle_getMenuItem(row + 0x14)->selected = 1;
+    vs_battle_getMenuItem(row + 0x14)->highlighted = 1;
 
     return menuText[1];
 }
@@ -361,7 +361,7 @@ static char* drawShieldInfoRow(int row, vs_UiShield* shield)
             vs_mainMenu_resetStats();
         }
     }
-    vs_battle_getMenuItem(row + 20)->selected = 1;
+    vs_battle_getMenuItem(row + 20)->highlighted = 1;
     return menuText[1];
 }
 
@@ -611,7 +611,7 @@ static int switchCurrentActor(int init)
 
         vs_battle_setMenuItem(
             4, 180, 18, 140, 8, vs_battle_actors[selectedActor - 1]->stats->name)
-            ->selected = 1;
+            ->highlighted = 1;
 
         return 0;
     }
@@ -865,7 +865,7 @@ static void drawStatusIndicator(int colorIndex, int xy, int subdued)
     prim[4] = (color * 2) | (primTile << 24);
     prim[5] = xy + vs_getXY(1, 1);
     prim[6] = vs_getWH(5, 5);
-    *temp_t1 = ((u_long)prim << 8) >> 8;
+    *temp_t1 = vs_getTagAddr(prim);
     vs_scratch.nextPrim = prim + 7;
 }
 
@@ -905,7 +905,7 @@ static void drawLimbLeaderLine(int limb, int xy, UNUSED int arg2, int opaque)
     prim[6] = opaque;
     prim[7] = temp_v0;
     prim[8] = (temp_t2 << 0x10) | 216;
-    temp_t0[-1] = (((u_long)prim << 8) >> 8);
+    temp_t0[-1] = vs_getTagAddr(prim);
     prim += 9;
     vs_scratch.nextPrim = prim;
 }
@@ -1308,7 +1308,7 @@ static void setActiveRow(int row)
     menuItem = vs_battle_getMenuItem(row + 10);
     menuItem->state = menuItemStateSlideX;
     menuItem->targetPosition0 = 155;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     menuItem->subText = NULL;
 }
 
@@ -1328,7 +1328,7 @@ static void animateEquipmentDetailTransition(int selectedRow)
 
     menuItem->state = 5;
     menuItem->targetPosition0 = 16;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
 
     icon = 28;
 
@@ -1706,7 +1706,7 @@ static int equipmentDetailScreen(int row)
                 }
 
                 menuItem = vs_battle_setMenuItem(var_s2 + 10, 155, 18, 165, 0, sp18[0]);
-                menuItem->selected = 1;
+                menuItem->highlighted = 1;
                 menuItem->rowIcon = (sp48 >> 0x1A);
                 menuItem->material = ((sp48 & 0xFFFF0000) >> 16) & 7;
 
@@ -1716,7 +1716,7 @@ static int equipmentDetailScreen(int row)
                     (char*)&statusStrings
                         [statusStrings[var_s2 < 2 ? (var_s2 + VS_status_INDEX_weapon)
                                                   : VS_status_INDEX_armor]]);
-                menuItem->selected = 1;
+                menuItem->highlighted = 1;
                 i = 0x1C;
 
                 if (var_s2 == 0) {
@@ -1740,7 +1740,7 @@ static int equipmentDetailScreen(int row)
 
     here:
         for (i = 21; i < 26; ++i) {
-            vs_battle_getMenuItem(i)->selected = 0;
+            vs_battle_getMenuItem(i)->highlighted = 0;
         }
 
         previousSelection = equipmentDetailSelectedElement;
@@ -1919,7 +1919,7 @@ static int equipmentScreen(int element)
             rowStrings[i * 2] = (char*)&statusStrings[VS_status_OFFSET_none];
             rowStrings[i * 2 + 1] =
                 (char*)&statusStrings[VS_status_OFFSET_nothingEquipped];
-            rowTypes[i] = 1;
+            rowTypes[i] = rowTypeDisabled;
         }
 
         if (stats->weapon.blade.id != 0) {
@@ -2054,7 +2054,7 @@ static int equipmentScreen(int element)
             if (menuItem->x >= 181) {
                 menuItem->state = 2;
                 menuItem->targetPosition0 = 180;
-                menuItem->selected = 1;
+                menuItem->highlighted = 1;
             }
 
             equipmentScreenState = init;
@@ -2112,7 +2112,7 @@ static void fadeScreenLeft(void)
     prim[12] = vs_getXY(96, 240);
     prim[13] = vs_getUV(96, 240);
 
-    temp_t1[-1] = (((u_long)prim << 8) >> 8);
+    temp_t1[-1] = vs_getTagAddr(prim);
 
     vs_scratch.nextPrim = prim + 14;
 }
@@ -2146,7 +2146,7 @@ static void drawMenuBackground(void)
     prim[11] = vs_getXY(160, 240);
     prim[12] = vs_getUV(160, 240);
     prim[13] = vs_getTpage(0, 0, 0, 0, ditheringOn);
-    *var_t9 = ((u_long)prim << 8) >> 8;
+    *var_t9 = vs_getTagAddr(prim);
 
     prim += 14;
     prim[0] = (int)((*var_t9 & 0xFFFFFF) | (8 << 24));
@@ -2158,7 +2158,7 @@ static void drawMenuBackground(void)
     prim[6] = vs_getRGB0(primTile, 0, 0, 0);
     prim[7] = vs_getXY(256, 0);
     prim[8] = vs_getWH(64, 240);
-    *var_t9 = ((u_long)prim << 8) >> 8;
+    *var_t9 = vs_getTagAddr(prim);
 
     prim += 9;
     prim[0] = (int)((*var_t9 & 0xFFFFFF) | (13 << 24));
@@ -2181,7 +2181,7 @@ static void drawMenuBackground(void)
     prim[11] = vs_getRGB888(0, 0, 0);
     prim[12] = vs_getXY(160, 240);
     prim[13] = vs_getUV(160, 240);
-    *var_t9 = ((u_long)prim << 8) >> 8;
+    *var_t9 = vs_getTagAddr(prim);
 
     vs_scratch.nextPrim = prim + 14;
 }

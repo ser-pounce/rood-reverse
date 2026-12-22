@@ -235,6 +235,9 @@ enum vsSubmenu {
 
 enum vs_mainMenu_rowTypeFlags {
     rowTypeDisabled = 1,
+    rowTypeSecondary = 2,
+    rowTypeEmphasized = 4,
+    rowTypeSelected = 8,
 };
 
 /**

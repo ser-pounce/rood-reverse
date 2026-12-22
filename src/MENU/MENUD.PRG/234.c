@@ -745,7 +745,7 @@ static void func_80103F64(int arg0)
     menuItem = vs_battle_getMenuItem(arg0);
     menuItem->state = 2;
     menuItem->targetPosition0 = 0x9B;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     menuItem->subText = NULL;
     menuItem->unselectable = 0;
 }
@@ -779,7 +779,7 @@ static void func_80104078(int arg0, char** arg1, u_int arg2, int arg3)
 
     vs_battle_playMenuChangeSfx();
     menuItem = vs_battle_setMenuItem(arg0, 0x9B, 0x12, 0xA5, 0, arg1[0]);
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     menuItem->rowIcon = (arg2 >> 0x1A);
     menuItem->material = (arg2 >> 0x10) & 7;
     vs_mainmenu_setInformationMessage(arg1[1]);
@@ -2324,7 +2324,7 @@ static void func_801071D8(int arg0)
         }
 
         temp_v0_2 = i ^ (menuCursorRow(vsSubmenuTransferItemList(arg0)) + 20);
-        temp_v0->selected = temp_v0_2 == 0;
+        temp_v0->highlighted = temp_v0_2 == 0;
     }
 }
 
@@ -3080,7 +3080,7 @@ static int func_801089BC(int arg0)
         var_s1 = ((u_short*)D_800F4EE8.cursorMemories)[vsSubmenuTransferTop];
 
         for (i = 0; i < 2; ++i) {
-            vs_battle_getMenuItem(i + 0xA)->selected = i == var_s1;
+            vs_battle_getMenuItem(i + 0xA)->highlighted = i == var_s1;
         }
         if (vs_main_buttonsPressed.all & 0x10) {
             vs_battle_playMenuLeaveSfx();
@@ -3184,7 +3184,7 @@ int vs_menuD_exec(u_char* arg0)
                 vs_mainMenu_clearMenuExcept(0);
                 vs_battle_setMenuItem(0, 0xB4, 0x12, 0x8C, 8,
                     (char*)&menuTextTable[menuTextTable[D_80109A74 + 0xF]])
-                    ->selected = 1;
+                    ->highlighted = 1;
                 *arg0 = 4;
             } else {
                 *arg0 = 6;
@@ -3206,7 +3206,7 @@ int vs_menuD_exec(u_char* arg0)
             } else {
                 vs_battle_setMenuItem(0, 0xB4, 0x12, 0x8C, 8,
                     (char*)&menuTextTable[VS_menuText_OFFSET_container])
-                    ->selected = 1;
+                    ->highlighted = 1;
                 D_80109A78 = 5;
                 *arg0 = 2;
             }
@@ -3253,7 +3253,7 @@ int vs_menuD_exec(u_char* arg0)
                     (char*)&menuTextTable[menuTextTable[itemCategory + 0x12
                                                         + (itemCategory == 7
                                                             && D_80109A7A != 0)]]);
-                menuItem->selected = 1;
+                menuItem->highlighted = 1;
                 if (itemCategory == 7) {
                     for (i = 0; i < 64; ++i) {
                         if (vs_menu_inventoryStorage->itemsToTransfer[i] == 0) {

@@ -249,7 +249,7 @@ static int displayGameOverScreen(int init)
         prim[3] = vs_getXY(0, 0);
         prim[4] = vs_getWH(320, 240);
         prim[2] = vs_getRGB0Raw(primTileSemiTrans, (color1 + 128) * 0x020202);
-        *nextPrim = ((u_long)prim << 8) >> 8;
+        *nextPrim = vs_getTagAddr(prim);
         vs_scratch.nextPrim = prim + 5;
         color1 += 8;
         if (color1 == 0) {
@@ -506,8 +506,8 @@ static int promptYesNo(int initParams)
         state += vs_mainmenu_ready();
         break;
     case handleInput:
-        vs_battle_getMenuItem(30 + selectedOption)->selected = 1;
-        vs_battle_getMenuItem(31 - selectedOption)->selected = 0;
+        vs_battle_getMenuItem(30 + selectedOption)->highlighted = 1;
+        vs_battle_getMenuItem(31 - selectedOption)->highlighted = 0;
         buttons = vs_main_buttonsPressed.all;
         if (cancelWithMenuButton == 0) {
             if (buttons & PADRup) {
@@ -723,7 +723,7 @@ int vs_menu7_saveContainerMenu(u_char* state)
                     (char*)&containerStrings[VS_container_OFFSET_container]);
                 menuItem->state = 2;
                 menuItem->targetPosition0 = 180;
-                menuItem->selected = 1;
+                menuItem->highlighted = 1;
                 *state = 2;
             } else {
                 *state = 16;
@@ -976,7 +976,7 @@ int vs_menu7_dataMenu(u_char* state)
 
         D_800F4E6B = func_8008A4FC();
         if (!D_800F4E6B || (vs_main_stateFlags.unkA7 != 0)) {
-            rowTypes[0] |= 1;
+            rowTypes[0] |= rowTypeDisabled;
         }
         row = vs_main_settings.cursorMemory;
         if ((*state) != loadWait) {

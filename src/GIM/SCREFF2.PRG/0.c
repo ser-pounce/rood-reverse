@@ -5,6 +5,7 @@
 #include "src/SLUS_010.40/graphics.h"
 #include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "src/BATTLE/BATTLE.PRG/battleUnk.h"
+#include "gpu.h"
 #include "scratch.h"
 #include "vs_inline_c.h"
 #include <libgte.h>
@@ -107,7 +108,7 @@ void drawScreenBlur(void)
     var_t2[5] = 0;
     var_t2[6] = 0xE00140;
     var_t2[7] = 0xE6000001;
-    temp_s4[var_s0] = ((u_long)var_t2 << 8) >> 8;
+    temp_s4[var_s0] = vs_getTagAddr(var_t2);
     var_t2 += 8;
 
     x = vs_main_frameBuf == 0 ? 0x140 : 0;
@@ -118,7 +119,7 @@ void drawScreenBlur(void)
     var_t2[3] = x | 0xE5000000;
     var_t2[4] = 0xE6000000;
 
-    *temp_s4 = ((u_long)var_t2 << 8) >> 8;
+    *temp_s4 = vs_getTagAddr(var_t2);
     vs_scratch.nextPrim = var_t2 + 5;
 }
 
@@ -262,7 +263,7 @@ static int* func_800F9EBC(int arg0, int arg1, int* arg2, void** arg3)
         arg2[4] = func_800F9DF8(var_s2 + 1, 0x80);
         arg2[5] = 0xA0A0A0;
         arg2[6] = func_800F9DF8(var_s2, 0x80);
-        *arg3 = (void*)(((u_long)arg2 << 8) >> 8);
+        *arg3 = (void*)vs_getTagAddr(arg2);
         arg2 += 7;
     }
     return arg2;
@@ -292,7 +293,7 @@ void drawScreenEdgeGlow(void)
         var_s2[7] = func_800F9DF8(i + 1, 0x60);
         var_s2[8] = 0;
         var_s2[9] = func_800F9DF8(i, 0x60);
-        *temp_s4 = (void*)(((u_long)var_s2 << 8) >> 8);
+        *temp_s4 = (void*)vs_getTagAddr(var_s2);
         var_s2 += 10;
     }
     vs_scratch.nextPrim = var_s2;

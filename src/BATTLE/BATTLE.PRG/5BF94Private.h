@@ -13,7 +13,7 @@ void unloadGim(void);
 void updateMenu(void);
 void func_800CAB40(void);
 void func_800CB23C(void);
-D_800F18EC_t* func_800CB66C(void);
+vs_MenuResult* func_800CB66C(void);
 void freeMenuItems(void);
 void func_800CB158(vs_LootListNode*);
 void func_800CB18C(vs_Loot*);

@@ -45,7 +45,7 @@ u_long* vs_battle_setSprite(int brightnessTransparency, int xy, int wh, u_long* 
     prim[3] = xy;
     prim[4] = 0;
     prim[5] = wh;
-    *nextPrim = ((u_long)prim << 8) >> 8;
+    *nextPrim = vs_getTagAddr(prim);
     vs_scratch.nextPrim = prim + 6;
     return prim;
 }

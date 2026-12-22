@@ -2235,7 +2235,7 @@ static void renderBossRushRecords(int selected)
             }
 
             var_s1->selected = 1;
-            menuItem->selected = 1;
+            menuItem->highlighted = 1;
             var_fp = (((sp38 * 0x10) + 0x2A) << 0x10) | 0xB6;
 
             cursorAnimStep = vs_mainMenu_renderCursor(cursorAnimStep, var_fp);
@@ -2244,7 +2244,7 @@ static void renderBossRushRecords(int selected)
 
         } else {
             var_s1->selected = 0;
-            menuItem->selected = 0;
+            menuItem->highlighted = 0;
         }
     }
 

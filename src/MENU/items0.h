@@ -98,7 +98,7 @@ static void startMenuTransition(int id)
     menuItem = vs_battle_getMenuItem(id);
     menuItem->state = menuItemStateSlideX;
     menuItem->targetPosition0 = 155;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     menuItem->subText = NULL;
 }
 

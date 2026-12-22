@@ -607,7 +607,7 @@ static char* weaponStatusView(int row)
     vs_mainMenu_equipmentSubtype = 1;
     vs_mainMenu_currentStatusViewItem = weaponId;
 
-    vs_battle_getMenuItem(row + 10)->selected = 1;
+    vs_battle_getMenuItem(row + 10)->highlighted = 1;
 
     // BUG: Returns stack temporary
     return menuText[1];
@@ -690,7 +690,7 @@ static char* shieldStatusView(int arg0)
     vs_mainMenu_equipmentSubtype = 8;
     vs_mainMenu_currentStatusViewItem = temp_s2;
 
-    vs_battle_getMenuItem(arg0 + 10)->selected = 1;
+    vs_battle_getMenuItem(arg0 + 10)->highlighted = 1;
 
     // BUG: Returns stack temporary
     return menuText[1];
@@ -899,7 +899,7 @@ void vs_mainMenu_renderStatusView(void)
     }
 
     for (i = 11; i < 16; ++i) {
-        vs_battle_getMenuItem(i)->selected = 0;
+        vs_battle_getMenuItem(i)->highlighted = 0;
     }
 
     if (vs_mainMenu_equipmentSubtype & 1) {

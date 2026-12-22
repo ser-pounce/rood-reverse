@@ -194,7 +194,7 @@ static void restoreItemMenu(int itemCategory)
             menuItem->x = menuItem->targetPosition0;
         }
 
-        menuItem->selected =
+        menuItem->highlighted =
             (i ^ (menuCursorRow(vsSubmenuItemList(itemCategory)) + 20)) == 0;
     }
 }
@@ -308,14 +308,14 @@ loop_1:
                 for (i = 0; i < 2; ++i) {
                     menuText[i * 2 + 1] =
                         (char*)&menuTextTable[VS_menuText_OFFSET_equipmentTarnished];
-                    rowTypes[i] = 1;
+                    rowTypes[i] = rowTypeDisabled;
                 }
             }
 #else
             for (i = 0; i < 4; ++i) {
                 menuText[i] =
                     (char*)&menuTextTable[menuTextTable[VS_menuText_INDEX_equip + i]];
-                rowTypes[i] = 1;
+                rowTypes[i] = rowTypeDisabled;
             }
 #endif
             rowCount = 2;
@@ -326,7 +326,7 @@ loop_1:
 #ifdef ITEMMENU
         if (vs_battle_menuLockFlags & vsMenuLockItems) {
             for (i = 0; i < 64; ++i) {
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
             }
         }
 #endif
@@ -453,7 +453,7 @@ loop_1:
 
                 count = populateItemRows(itemCategory, sp310, rowTypes, textBuf);
 
-                rowTypes[selectedRow - 1] |= 8;
+                rowTypes[selectedRow - 1] |= rowTypeSelected;
                 i = vs_main_settings.cursorMemory;
                 vs_main_settings.cursorMemory = 1;
 
@@ -844,9 +844,9 @@ loop_1:
                     vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
 
                     vs_battle_miscItemInvoked = indices[selectedRow - 1] - 1;
-                    D_800F4E98.executeAbility.u16[0] =
+                    vs_battle_menuResult.params.item.actionId =
                         (short)miscActions[selectedRow - 1];
-                    D_800F4E98.executeAbility.u16[1] =
+                    vs_battle_menuResult.params.item.itemId =
                         (short)vs_main_inventory.misc[vs_battle_miscItemInvoked].id;
 
                     return 3;

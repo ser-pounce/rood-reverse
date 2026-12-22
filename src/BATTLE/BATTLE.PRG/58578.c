@@ -819,7 +819,7 @@ void func_800C1DC4(D_800EB9B8_unk990* arg0)
     prim->box.poly.r3g3b3 = color1;
     prim->box.poly.x3y3 = vs_getXY_2(x + 0x48, y + 8);
     prim->box.tpage = _get_mode(0, 0, 0);
-    *nextPrim = ((u_long)prim << 8) >> 8;
+    *nextPrim = vs_getTagAddr(prim);
     ++prim;
     vs_scratch.nextPrim = prim;
 
@@ -2072,7 +2072,7 @@ void func_800C2E24(SVECTOR* position, MATRIX* m, int scale)
                         prim->line.r0g0b0code = posY;
                         prim->line.x0y0 = vs_getXY_2(z, y0);
                         prim->line.x1y1 = ((u_int)k >> 16) | (y0 << 16);
-                        *ot = ((u_long)prim << 8) >> 8;
+                        *ot = vs_getTagAddr(prim);
                         ++prim;
                         break;
                     }
@@ -2083,7 +2083,7 @@ void func_800C2E24(SVECTOR* position, MATRIX* m, int scale)
                     prim->line.r0g0b0code = posY;
                     prim->line.x0y0 = vs_getXY_2(k, y0);
                     prim->line.x1y1 = ((u_int)k >> 16) | (y0 << 16);
-                    *ot = ((u_long)prim << 8) >> 8;
+                    *ot = vs_getTagAddr(prim);
                     ++prim;
                 }
             }

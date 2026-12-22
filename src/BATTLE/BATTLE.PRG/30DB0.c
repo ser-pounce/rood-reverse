@@ -2675,7 +2675,7 @@ void func_8009DD00(int arg0, SVECTOR* arg1, int arg2)
 
     temp_s0 = D_800F4538[arg0];
     if (temp_s0 != NULL) {
-        temp_s0->unk0.unk3E = func_8009E180(temp_s0, arg1);
+        temp_s0->unk0.unk3E = getRelativeYawToTarget(temp_s0, arg1);
         temp_s0->unk0.unk18 = 0xA;
         if (temp_s0->unk63C >= 0x81U) {
             temp_s0->unk0.unk18 = 0x14;
@@ -2714,7 +2714,7 @@ void func_8009DDF4(int arg0, SVECTOR* arg1)
         int temp_v0;
 
         if (temp_s0->unk63C < 0x80) {
-            temp_s0->unk0.unk3E = func_8009E180(temp_s0, arg1);
+            temp_s0->unk0.unk3E = getRelativeYawToTarget(temp_s0, arg1);
             temp_s0->unk0.unk18 = 4;
             var_s1 = 8;
         } else {
@@ -2819,7 +2819,7 @@ void func_8009E070(int arg0, SVECTOR* arg1, int arg2)
         return;
     }
 
-    temp_s0->unk0.unk3E = func_8009E180(temp_s0, arg1);
+    temp_s0->unk0.unk3E = getRelativeYawToTarget(temp_s0, arg1);
     temp_s0->unk0.unk18 = 0xA;
     temp_s0->unk1846 = 0;
     temp_s0->unk5AC_20 = 1;
@@ -2827,7 +2827,7 @@ void func_8009E070(int arg0, SVECTOR* arg1, int arg2)
     temp_s0->unk6E0 = 0;
 }
 
-int func_8009E180(D_800F4538_t* arg0, SVECTOR* arg1)
+int getRelativeYawToTarget(D_800F4538_t* arg0, SVECTOR* arg1)
 {
     int temp_a0;
     int temp_a1;
@@ -3404,7 +3404,7 @@ void func_8009EE9C(int arg0, SVECTOR* arg1, int arg2)
         int var_s1;
 
         if (temp_s0->unk63C < 0x80) {
-            temp_s0->unk0.unk3E = func_8009E180(temp_s0, arg1);
+            temp_s0->unk0.unk3E = getRelativeYawToTarget(temp_s0, arg1);
             temp_s0->unk0.unk18 = 4;
             var_s1 = 8;
         } else {
@@ -3489,7 +3489,7 @@ void func_8009EFEC(int actorId, SVECTOR* target, int mode)
                 int pitch;
                 int reactionAnimation;
 
-                fallbackActor->unk0.unk3E = func_8009E180(fallbackActor, target);
+                fallbackActor->unk0.unk3E = getRelativeYawToTarget(fallbackActor, target);
                 fallbackActor->unk0.unk18 = 10;
 
                 if (fallbackActor->unk63C > 0x80) {
@@ -4725,7 +4725,7 @@ VS_HIDDEN(func_8009DD00);
 VS_HIDDEN(func_8009DDF4);
 VS_HIDDEN(func_8009DF3C);
 VS_HIDDEN(func_8009E070);
-VS_HIDDEN(func_8009E180);
+VS_HIDDEN(getRelativeYawToTarget);
 VS_HIDDEN(func_8009E2E0);
 VS_HIDDEN(func_8009E480);
 VS_HIDDEN(func_8009E4B0);

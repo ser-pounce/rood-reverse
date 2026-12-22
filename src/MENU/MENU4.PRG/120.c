@@ -331,7 +331,7 @@ static char* drawWeaponInfoRow(int row, vs_UiWeapon* weapon)
         break;
     }
 
-    vs_battle_getMenuItem(row + 0x14)->selected = 1;
+    vs_battle_getMenuItem(row + 0x14)->highlighted = 1;
 
     return menuText[1];
 }
@@ -361,7 +361,7 @@ static char* drawShieldInfoRow(int row, vs_UiShield* shield)
             vs_mainMenu_resetStats();
         }
     }
-    vs_battle_getMenuItem(row + 20)->selected = 1;
+    vs_battle_getMenuItem(row + 20)->highlighted = 1;
     return menuText[1];
 }
 
@@ -611,7 +611,7 @@ static int switchCurrentActor(int init)
 
         vs_battle_setMenuItem(
             4, 180, 18, 140, 8, vs_battle_actors[selectedActor - 1]->stats->name)
-            ->selected = 1;
+            ->highlighted = 1;
 
         return 0;
     }
@@ -1308,7 +1308,7 @@ static void setActiveRow(int row)
     menuItem = vs_battle_getMenuItem(row + 10);
     menuItem->state = menuItemStateSlideX;
     menuItem->targetPosition0 = 155;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     menuItem->subText = NULL;
 }
 
@@ -1328,7 +1328,7 @@ static void animateEquipmentDetailTransition(int selectedRow)
 
     menuItem->state = 5;
     menuItem->targetPosition0 = 16;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
 
     icon = 28;
 
@@ -1706,7 +1706,7 @@ static int equipmentDetailScreen(int row)
                 }
 
                 menuItem = vs_battle_setMenuItem(var_s2 + 10, 155, 18, 165, 0, sp18[0]);
-                menuItem->selected = 1;
+                menuItem->highlighted = 1;
                 menuItem->rowIcon = (sp48 >> 0x1A);
                 menuItem->material = ((sp48 & 0xFFFF0000) >> 16) & 7;
 
@@ -1716,7 +1716,7 @@ static int equipmentDetailScreen(int row)
                     (char*)&statusStrings
                         [statusStrings[var_s2 < 2 ? (var_s2 + VS_status_INDEX_weapon)
                                                   : VS_status_INDEX_armor]]);
-                menuItem->selected = 1;
+                menuItem->highlighted = 1;
                 i = 0x1C;
 
                 if (var_s2 == 0) {
@@ -1740,7 +1740,7 @@ static int equipmentDetailScreen(int row)
 
     here:
         for (i = 21; i < 26; ++i) {
-            vs_battle_getMenuItem(i)->selected = 0;
+            vs_battle_getMenuItem(i)->highlighted = 0;
         }
 
         previousSelection = equipmentDetailSelectedElement;
@@ -2054,7 +2054,7 @@ static int equipmentScreen(int element)
             if (menuItem->x >= 181) {
                 menuItem->state = 2;
                 menuItem->targetPosition0 = 180;
-                menuItem->selected = 1;
+                menuItem->highlighted = 1;
             }
 
             equipmentScreenState = init;

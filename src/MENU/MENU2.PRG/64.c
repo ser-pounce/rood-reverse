@@ -369,7 +369,7 @@ static int abilityMenu(void)
             mapAbility(selectedAbilityType, 2, selectedAbility);
         }
 
-        vs_battle_getMenuItem(highlightedAbility + 20)->selected = 0;
+        vs_battle_getMenuItem(highlightedAbility + 20)->highlighted = 0;
 
         if (vs_main_buttonsPressed.all & PADRdown) {
 
@@ -477,7 +477,7 @@ static int abilityMenu(void)
             }
         }
 
-        vs_battle_getMenuItem(highlightedAbility + 20)->selected = 1;
+        vs_battle_getMenuItem(highlightedAbility + 20)->highlighted = 1;
         cursorAnimStep = vs_battle_drawCursor(cursorAnimStep, highlightedAbility + 2);
 
         if (selectedAbilityType == abilityTypeChain) {
@@ -700,7 +700,7 @@ int vs_menu2_exec(u_char* state)
 
             vs_battle_setMenuItem(vs_battle_shortcutInvoked + 3, 0x140, 0x22, 0x8C, 8,
                 (char*)&battleAbilityStrings[battleAbilityStrings[type * 3]])
-                ->selected = 1;
+                ->highlighted = 1;
 
             if (type == 0) {
                 *state = chain;

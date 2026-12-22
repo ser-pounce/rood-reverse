@@ -233,7 +233,7 @@ static void setMenuRow10(char* text)
     vs_MenuItem* menuItem = vs_battle_setMenuItem(10, 320, 34, 140, 9, text);
     menuItem->state = menuItemStateSlideX;
     menuItem->targetPosition0 = 180;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     menuItem->fontColor = 1;
 }
 

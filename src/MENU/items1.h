@@ -43,7 +43,7 @@ static void switchItemStatusPage(int row, char* text[], u_int rowType, int page)
     vs_battle_playMenuChangeSfx();
 
     menuItem = vs_battle_setMenuItem(row, 155, 18, 165, 0, text[0]);
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     menuItem->rowIcon = (rowType >> 0x1A);
     menuItem->material = (rowType >> 0x10) & 7;
 

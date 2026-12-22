@@ -220,7 +220,8 @@ static void renderRenameMenu(int xOffset)
         }
     }
 
-    vs_battle_setMenuItem(29, xOffset + 156, 48, 164, 0, namePlaceHolder)->selected = 1;
+    vs_battle_setMenuItem(29, xOffset + 156, 48, 164, 0, namePlaceHolder)->highlighted =
+        1;
 
     for (j = 0; j < 20; ++j) {
         counter = nameInputBuf[j];
@@ -400,7 +401,7 @@ static int confirmationScreen(int init)
 
     case 4:
         for (i = 0; i < 3; ++i) {
-            vs_battle_getMenuItem(i + 20)->selected = (selectedRow ^ i) == 0;
+            vs_battle_getMenuItem(i + 20)->highlighted = (selectedRow ^ i) == 0;
         }
 
         if (vs_main_buttonsPressed.all & (PADRright | PADRdown)) {
@@ -454,7 +455,7 @@ static void updateMenuSelection(int row)
     }
 
     for (i = 4; i < 9; ++i) {
-        vs_battle_getMenuItem(i + 29)->selected = i == row;
+        vs_battle_getMenuItem(i + 29)->highlighted = i == row;
     }
 }
 

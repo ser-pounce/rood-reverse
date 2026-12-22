@@ -239,7 +239,7 @@ void vs_mainMenu_renderItemActionMenu(void)
 
             if (vs_main_buttonsPressed.all & PADRright) {
                 if (menuItem->unselectable == 0) {
-                    menuItem->selected = 1;
+                    menuItem->highlighted = 1;
                     vs_main_freeHeapR(sortItemsTextBuf);
                     sortItemsTextBuf = NULL;
                     menuCursorRow(actionsSubMenuId) = selectedItemAction;
@@ -250,7 +250,7 @@ void vs_mainMenu_renderItemActionMenu(void)
                 vs_battle_playInvalidSfx();
             }
 
-            menuItem->selected = 0;
+            menuItem->highlighted = 0;
 
             if (vs_main_buttonsPressed.all & PADRdown) {
                 vs_main_freeHeapR(sortItemsTextBuf);
@@ -351,7 +351,7 @@ void vs_mainMenu_renderItemActionMenu(void)
             }
 
             menuItem = vs_battle_getMenuItem(selectedItemAction + 32);
-            menuItem->selected = 1;
+            menuItem->highlighted = 1;
             cursorAnimStep =
                 vs_mainMenu_renderCursor(cursorAnimStep, vs_getXY(0, menuItem->y - 8));
 
@@ -923,7 +923,7 @@ static vs_MenuItem* initItemRow(int row, int x)
 
     temp_v1 = (flags >> 3) & 1;
 
-    menuItem->invertGradient = temp_v1;
+    menuItem->selected = temp_v1;
     menuItem->fontColor = temp_v1 | ((flags >> 2) & 1);
     menuItem->rowIcon = (flags >> 26);
 
@@ -1021,7 +1021,7 @@ void vs_mainMenu_renderItemsList(void)
             if (vs_main_buttonsPressed.all & PADRright) {
                 if (menuItem->unselectable == 0) {
 
-                    menuItem->selected = 1;
+                    menuItem->highlighted = 1;
 
                     vs_battle_playMenuSelectSfx();
                     vs_main_freeHeapR(itemsText);
@@ -1037,7 +1037,7 @@ void vs_mainMenu_renderItemsList(void)
                 vs_battle_playInvalidSfx();
             }
 
-            menuItem->selected = 0;
+            menuItem->highlighted = 0;
 
             if (vs_main_buttonsPressed.all & PADRdown) {
 
@@ -1153,7 +1153,7 @@ void vs_mainMenu_renderItemsList(void)
                 }
             }
 
-            vs_battle_getMenuItem(selectedRow + (subMenuLevel * 10))->selected = 1;
+            vs_battle_getMenuItem(selectedRow + (subMenuLevel * 10))->highlighted = 1;
 
             cursorAnimStep = vs_mainMenu_renderCursor(cursorAnimStep,
                 (180 - menuRowExtraWidth)
@@ -1698,7 +1698,7 @@ static void renderMenuItems(void)
 
         if (j != 0) {
             vs_mainMenu_renderMenuRowIcon(
-                (menuItem->isScrollable << 0x10) | (menuItem->selected << 8) | j,
+                (menuItem->isScrollable << 0x10) | (menuItem->highlighted << 8) | j,
                 menuItem->x, menuItem->y - 2);
         }
 

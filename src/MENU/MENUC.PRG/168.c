@@ -49,7 +49,7 @@ static void setMenuTitle(int id, int textTableOffset)
         id, 320, y, 140, 8, (char*)&vs_mainMenu_menu12Text[textTableOffset]);
     menuItem->state = menuItemStateSlideX;
     menuItem->targetPosition0 = 180;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
 }
 
 static u_char currentWorkshop;
@@ -122,7 +122,7 @@ static void initMenuItem(int TextOffset, int icon)
         32, -164, 18, 164, 8, (char*)&vs_mainMenu_menu12Text[TextOffset]);
     menuItem->state = 5;
     menuItem->targetPosition0 = 16;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     menuItem->rowIcon = icon;
 
     vs_mainMenu_resetStats();
@@ -194,7 +194,7 @@ static int confirmationPrompt(int arg0)
         break;
     case 3:
         for (i = 0; i < 2; ++i) {
-            vs_battle_getMenuItem(i + 29)->selected = i == selectedOption;
+            vs_battle_getMenuItem(i + 29)->highlighted = i == selectedOption;
         }
         if (vs_main_buttonsPressed.all & PADRup) {
             action = 3;
@@ -271,7 +271,7 @@ static int confirmCombine(int arg0)
         break;
     case 4:
         for (i = 0; i < 3; ++i) {
-            vs_battle_getMenuItem(i + 29)->selected = i == selectedOption;
+            vs_battle_getMenuItem(i + 29)->highlighted = i == selectedOption;
         }
         if (vs_main_buttonsPressed.all & PADRup) {
             action = 3;
@@ -507,7 +507,7 @@ static void populateItemsList(int count, char** text, int* rowTypes)
     menuItem->unselectable = j & 1;
     menuItem->rowIcon = j >> 26;
     menuItem->material = (j >> 16) & 7;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     rowInfoUnused = (j >> 19) & 0x7F;
 }
 
@@ -607,7 +607,7 @@ static void navigateItemsList(int arg0)
                 }
             }
 
-            menuItem->selected = 0;
+            menuItem->highlighted = 0;
 
             if (vs_main_buttonsPressed.all & PADRdown) {
 
@@ -715,7 +715,7 @@ static void navigateItemsList(int arg0)
                 rowInfoUnused = (itemInfo >> 0x13) & 0x7F;
             }
 
-            vs_battle_getMenuItem(itemsListSelection + 20)->selected = 1;
+            vs_battle_getMenuItem(itemsListSelection + 20)->highlighted = 1;
 
             i = (((itemsListSelection * 16) + 10) << 0x10) | 155;
 
@@ -778,7 +778,7 @@ static void assembleBladeMenuHeader(int bladeGrip)
         (char*)(&vs_mainMenu_menu12Text
                 [vs_mainMenu_menu12Text[bladeGrip + VS_MENU12_BIN_INDEX_assemble]]));
     menuItem->rowIcon = 24;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     if (bladeGrip == 0) {
         setUiStats(blade, grip);
     }
@@ -1242,7 +1242,7 @@ static int assembleMenu(int arg0)
         menuItem = vs_battle_setMenuItem(0xA, 0x140, 0x12, 0xA5, 0,
             (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_weapon]);
         menuItem->state = 2;
-        menuItem->selected = 1;
+        menuItem->highlighted = 1;
         menuItem->targetPosition0 = 155;
         menuItem = vs_battle_setMenuItem(11, 327, 34, 158, 0,
             bladeToAssemble == 0
@@ -1331,7 +1331,7 @@ static int assembleMenu(int arg0)
                     menuItem = vs_battle_setMenuItem(itemSlot + 10,
                         itemSlot < 3 ? 162 : 169, (itemSlot * 16) + 18, 151, 0,
                         (char*)&vs_mainMenu_menu12Text[itemInfo]);
-                    menuItem->selected = 1;
+                    menuItem->highlighted = 1;
                     menuItem->fontColor = 1;
                     setUiStats(bladeToAssemble, gripToAssemble);
                     break;
@@ -1339,7 +1339,7 @@ static int assembleMenu(int arg0)
 
                 if ((vs_main_buttonsPressed.all & PADstart) && (itemInfo != 0)) {
                     vs_battle_playMenuSelectSfx();
-                    vs_battle_getMenuItem(selectedOption + 11)->selected = 0;
+                    vs_battle_getMenuItem(selectedOption + 11)->highlighted = 0;
                     selectedOption = gemSlots + 2;
                     state = 6;
                     break;
@@ -1399,7 +1399,7 @@ static int assembleMenu(int arg0)
                 }
 
                 for (i = 0; i < 5; ++i) {
-                    vs_battle_getMenuItem(i + 11)->selected = i == selectedOption;
+                    vs_battle_getMenuItem(i + 11)->highlighted = i == selectedOption;
                 }
 
                 vs_battle_rowTypeBuf[0] = bladeToAssemble == 0;
@@ -1844,7 +1844,7 @@ static int attachGemsMenu(int arg0)
                     int new_var2 = 11;
                     vs_battle_playMenuSelectSfx();
                     vs_battle_getMenuItem(((1 - isShield) * 2) + (D_8010BC22 + new_var2))
-                        ->selected = 0;
+                        ->highlighted = 0;
                     state = 7;
                     D_8010BC22 = gemSlots;
                 } else {
@@ -1883,7 +1883,7 @@ static int attachGemsMenu(int arg0)
 
                         for (i = 0; i < gemSlots; ++i) {
                             vs_battle_getMenuItem(11 + ((1 - isShield) * 2) + i)
-                                ->selected = i == D_8010BC22;
+                                ->highlighted = i == D_8010BC22;
                             vs_battle_rowTypeBuf[i] = D_8010BC28[i] == 0;
                         }
 
@@ -1964,7 +1964,7 @@ static int attachGemsMenu(int arg0)
                 menuItem = vs_battle_setMenuItem(10, 320, 18, 137, 0, menuText[0]);
                 menuItem->state = 2;
                 menuItem->targetPosition0 = 155;
-                menuItem->selected = 1;
+                menuItem->highlighted = 1;
                 i = rowTypes[0];
                 menuItem->rowIcon = i >> 0x1A;
                 menuItem->material = (i >> 0x10) & 7;
@@ -2701,7 +2701,7 @@ static vs_MenuItem* setItemRow(int itemType, int index)
                 ? (char*)&vs_mainMenu_menu12Text
                       [vs_mainMenu_menu12Text[itemType + VS_MENU12_BIN_INDEX_newBlade]]
                 : vs_mainMenu_itemNames[index]));
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     return menuItem;
 }
 
@@ -3046,7 +3046,7 @@ static int combineBladeMenu(int arg0)
                     menuItem = vs_battle_setMenuItem(temp_v0_2 + 10, 169,
                         (temp_v0_2 * 16) + 18, 151, 0,
                         (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_blade]);
-                    menuItem->selected = 1;
+                    menuItem->highlighted = 1;
                     menuItem->fontColor = 1;
 
                     var_s1 = bladeBuf.id;
@@ -3066,7 +3066,7 @@ static int combineBladeMenu(int arg0)
             if ((vs_main_buttonsPressed.all & PADstart) && (var_s1 != 0)) {
 
                 vs_battle_playMenuSelectSfx();
-                vs_battle_getMenuItem(D_8010BC63 + 10)->selected = 0;
+                vs_battle_getMenuItem(D_8010BC63 + 10)->highlighted = 0;
 
                 D_8010BC63 = 3;
                 state = 4;
@@ -3125,7 +3125,7 @@ static int combineBladeMenu(int arg0)
 
             for (var_s1 = 1; var_s1 < 3; ++var_s1) {
 
-                vs_battle_getMenuItem(var_s1 + 10)->selected = var_s1 == D_8010BC63;
+                vs_battle_getMenuItem(var_s1 + 10)->highlighted = var_s1 == D_8010BC63;
 
                 vs_battle_rowTypeBuf[var_s1] = combiningBladeIds[var_s1 - 1] == 0;
             }
@@ -3668,7 +3668,7 @@ static int combineShieldMenu(int arg0)
                             (temp_s2 * 0x10) + 0x12, 0x97, 0,
                             (char*)(vs_mainMenu_menu12Text + 0x439));
 
-                        temp_v0->selected = 1;
+                        temp_v0->highlighted = 1;
                         temp_v0->fontColor = 1;
                         var_s1 = shieldBuf.base.id;
                         temp_v0 = setItemRow(1, var_s1);
@@ -3686,7 +3686,7 @@ static int combineShieldMenu(int arg0)
 
                 if ((vs_main_buttonsPressed.all & PADstart) && (var_s1 != 0)) {
                     vs_battle_playMenuSelectSfx();
-                    vs_battle_getMenuItem(D_8010BC6F + 0xA)->selected = 0;
+                    vs_battle_getMenuItem(D_8010BC6F + 0xA)->highlighted = 0;
 
                     D_8010BC6F = 3;
                     state = 4;
@@ -3744,7 +3744,8 @@ static int combineShieldMenu(int arg0)
                 vs_battle_rowTypeBuf[0] = shieldBuf.base.id < 1;
 
                 for (var_s1 = 1; var_s1 < 3; ++var_s1) {
-                    vs_battle_getMenuItem(var_s1 + 0xA)->selected = var_s1 == D_8010BC6F;
+                    vs_battle_getMenuItem(var_s1 + 0xA)->highlighted =
+                        var_s1 == D_8010BC6F;
                     vs_battle_rowTypeBuf[var_s1] = itemsToCombine[var_s1 - 1] == 0;
                 }
 
@@ -4220,7 +4221,7 @@ static int combineArmorMenu(int arg0)
                         temp_v0 = vs_battle_setMenuItem(temp_v0_2 + 10, 169,
                             (temp_v0_2 * 16) + 18, 151, 0,
                             (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_armor]);
-                        temp_v0->selected = 1;
+                        temp_v0->highlighted = 1;
                         temp_v0->fontColor = 1;
                         var_s1 = armorBuf.id;
                         temp_a0 = setItemRow(2, var_s1);
@@ -4234,7 +4235,7 @@ static int combineArmorMenu(int arg0)
                 if (vs_main_buttonsPressed.all & PADstart) {
                     if (var_s1 != 0) {
                         vs_battle_playMenuSelectSfx();
-                        vs_battle_getMenuItem(D_8010BC7B + 10)->selected = 0;
+                        vs_battle_getMenuItem(D_8010BC7B + 10)->highlighted = 0;
                         D_8010BC7B = 3;
                         state = 4;
                         initCombineArmor(3);
@@ -4280,7 +4281,8 @@ static int combineArmorMenu(int arg0)
                 vs_battle_rowTypeBuf[0] = armorBuf.id < 1;
 
                 for (var_s1 = 1; var_s1 < 3; ++var_s1) {
-                    vs_battle_getMenuItem(var_s1 + 10)->selected = var_s1 == D_8010BC7B;
+                    vs_battle_getMenuItem(var_s1 + 10)->highlighted =
+                        var_s1 == D_8010BC7B;
                     vs_battle_rowTypeBuf[var_s1] = combiningArmorIds[var_s1 - 1] == 0;
                 }
 

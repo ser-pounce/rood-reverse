@@ -54,12 +54,12 @@ typedef struct {
     u_char animationStep;
     u_char gradientState;
     u_char isScrollable;
-    u_char selected;
+    u_char highlighted;
     u_char unselectable;
     u_char buttonId;
     u_char rowIcon;
     u_char fontColor;
-    u_char invertGradient;
+    u_char selected;
     u_char material;
     u_char outsetIcon;
     u_short itemPage;

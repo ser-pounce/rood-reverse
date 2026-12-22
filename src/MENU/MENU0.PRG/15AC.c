@@ -70,7 +70,7 @@ static int teleportMenu(int init)
                 (savePointState == 2) | (currentMp < teleportCosts[rowCount]);
 
             if (teleportCosts[rowCount] == 15) {
-                rowTypes[rowCount] |= rowTypeAltFontColor;
+                rowTypes[rowCount] |= rowTypeEmphasized;
                 nearestSavePoint = rowCount;
             }
 
@@ -167,7 +167,7 @@ static void setMenuHeader(void)
         (char*)&vs_battle_menuStrings[vs_battle_menuStrings[VS_menuStrings_INDEX_magic]]);
     menuItem->state = 2;
     menuItem->targetPosition0 = 180;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
 
     vs_mainMenu_setMenuCommand(menuActionMenu);
     vs_mainMenu_initInformationBox();
@@ -220,7 +220,7 @@ int vs_menu0_exec(u_char* state)
 
             vs_battle_setMenuItem(i + 9, 0x140, 0x22, 0x8C, 8,
                 (char*)&magicStrings[magicStrings[(i * 3) - 3]])
-                ->selected = 1;
+                ->highlighted = 1;
 
             switch (i) {
             case warlock:
@@ -359,7 +359,7 @@ int vs_menu0_exec(u_char* state)
         setMenuHeader();
         vs_battle_setMenuItem(
             0xA, 0x140, 0x22, 0x7E, 8, (char*)(magicStrings + VS_magic_OFFSET_warlock))
-            ->selected = 1;
+            ->highlighted = 1;
         warlockMagicMenu(2);
 
         *state = warlockMenu;
@@ -390,7 +390,7 @@ int vs_menu0_exec(u_char* state)
         setMenuHeader();
         vs_battle_setMenuItem(
             11, 320, 34, 0x7E, 8, (char*)(magicStrings + VS_magic_OFFSET_shaman))
-            ->selected = 1;
+            ->highlighted = 1;
         shamanMagicMenu(2);
 
         *state = shamanMenu;
@@ -421,7 +421,7 @@ int vs_menu0_exec(u_char* state)
         setMenuHeader();
         vs_battle_setMenuItem(
             12, 320, 34, 0x7E, 8, (char*)(magicStrings + VS_magic_OFFSET_sorcerer))
-            ->selected = 1;
+            ->highlighted = 1;
         sorcererMagicMenu(2);
 
         *state = sorcererMenu;
@@ -452,7 +452,7 @@ int vs_menu0_exec(u_char* state)
         setMenuHeader();
         vs_battle_setMenuItem(
             13, 320, 34, 0x7E, 8, (char*)(magicStrings + VS_magic_OFFSET_enchanter))
-            ->selected = 1;
+            ->highlighted = 1;
         enchanterMagicMenu(2);
 
         *state = enchanterMenu;

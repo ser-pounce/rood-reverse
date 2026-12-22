@@ -46,7 +46,7 @@ static int simpleMapOptionMenu(int init)
             }
             for (i = 0; i < 3; ++i) {
                 if (vs_main_settings.simpleMap == simpleMapValues[i]) {
-                    rowTypes[i] |= rowTypeAltFontColor;
+                    rowTypes[i] |= rowTypeEmphasized;
                 }
             }
             vs_mainmenu_setMenuRows(
@@ -104,7 +104,7 @@ static int abilityTimingOptionMenu(int init)
                 rowTypes[i] = 0;
             }
             i = 1 - vs_main_settings.abilityTimingDisplay;
-            rowTypes[i] |= rowTypeAltFontColor;
+            rowTypes[i] |= rowTypeEmphasized;
             vs_mainmenu_setMenuRows(2, menuRowInfo(vsSubmenuOptionAbilityTiming, 2, 0),
                 menuStrings, rowTypes);
             state = 1;
@@ -160,7 +160,7 @@ static int weaponStatusOptionMenu(int init)
                 rowTypes[i] = 0;
             }
             i = 1 - vs_main_settings.weaponStatChange;
-            rowTypes[i] |= rowTypeAltFontColor;
+            rowTypes[i] |= rowTypeEmphasized;
             vs_mainmenu_setMenuRows(
                 2, menuRowInfo(vsSubmenuOptionWeaponStatus, 2, 0), menuStrings, rowTypes);
             state = 1;
@@ -216,7 +216,7 @@ static int armorStatusOptionMenu(int init)
                 rowTypes[i] = 0;
             }
             i = 1 - vs_main_settings.armorStatChange;
-            rowTypes[i] |= rowTypeAltFontColor;
+            rowTypes[i] |= rowTypeEmphasized;
             vs_mainmenu_setMenuRows(
                 2, menuRowInfo(vsSubmenuOptionArmorStatus, 2, 0), menuStrings, rowTypes);
             state = 1;
@@ -272,7 +272,7 @@ static int cursorMemoryOptionMenu(int init)
                 rowTypes[i] = 0;
             }
             i = 1 - vs_main_settings.cursorMemory;
-            rowTypes[i] |= rowTypeAltFontColor;
+            rowTypes[i] |= rowTypeEmphasized;
             vs_mainmenu_setMenuRows(
                 2, menuRowInfo(vsSubmenuOptionCursorMemory, 2, 0), menuStrings, rowTypes);
             state = 1;
@@ -330,7 +330,7 @@ static int informationOptionMenu(int init)
                 rowTypes[i] = 0;
             }
             i = 1 - vs_main_settings.information;
-            rowTypes[i] |= rowTypeAltFontColor;
+            rowTypes[i] |= rowTypeEmphasized;
             vs_mainmenu_setMenuRows(
                 2, menuRowInfo(vsSubmenuOptionInformation, 2, 0), menuStrings, rowTypes);
             state = 1;
@@ -386,7 +386,7 @@ static int puzzleModeOptionMenu(int init)
                 rowTypes[i] = 0;
             }
             i = vs_main_settings.puzzleModeOff;
-            rowTypes[i] |= rowTypeAltFontColor;
+            rowTypes[i] |= rowTypeEmphasized;
             vs_mainmenu_setMenuRows(
                 2, menuRowInfo(vsSubmenuOptionPuzzleMode, 2, 0), menuStrings, rowTypes);
             state = 1;
@@ -444,7 +444,7 @@ static int soundOptionMenu(int init)
                 rowTypes[i] = 0;
             }
             i = vs_main_settings.monoSound;
-            rowTypes[i] |= rowTypeAltFontColor;
+            rowTypes[i] |= rowTypeEmphasized;
             vs_mainmenu_setMenuRows(
                 2, menuRowInfo(vsSubmenuOptionSound, 2, 0), menuStrings, rowTypes);
             state = 1;
@@ -503,7 +503,7 @@ static int vibrationOptionMenu(int init)
                 rowTypes[i] = 0;
             }
             i = 1 - vs_main_settings.vibrationOn;
-            rowTypes[i] |= rowTypeAltFontColor;
+            rowTypes[i] |= rowTypeEmphasized;
             vs_mainmenu_setMenuRows(
                 2, menuRowInfo(vsSubmenuOptionVibration, 2, 0), menuStrings, rowTypes);
             state = 1;

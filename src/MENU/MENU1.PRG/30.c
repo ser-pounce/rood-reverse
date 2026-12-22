@@ -131,7 +131,7 @@ static int weaponArtsMenu(int typeCursorMem)
             10, 320, 34, 0x7E, 8, (char*)&strings[strings[(weaponType - 1) * 3]]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 180;
-        menuItem->selected = 1;
+        menuItem->highlighted = 1;
         menuItem->rowIcon = typeCursorMem;
         state = init;
         return 0;
@@ -180,7 +180,7 @@ static int weaponArtsMenu(int typeCursorMem)
             menuStrings[rowCount * 2] = (char*)&strings[VS_strings_OFFSET_viewArts];
             menuStrings[rowCount * 2 + 1] =
                 (char*)&strings[VS_strings_OFFSET_viewArtsDesc];
-            rowTypes[rowCount] = rowTypeAltBackground;
+            rowTypes[rowCount] = rowTypeSecondary;
             actionIds[rowCount] = 0xFFFF;
             ++rowCount;
         }
@@ -275,7 +275,7 @@ static int weaponCategoriesMenu(int initialize)
             10, 320, 34, 0x7E, 8, (char*)&strings[VS_strings_OFFSET_viewArts]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 180;
-        menuItem->selected = 1;
+        menuItem->highlighted = 1;
         state = init;
         return 0;
     }
@@ -304,7 +304,7 @@ static int weaponCategoriesMenu(int initialize)
                 menuStrings[i * 2 + 1] = (char*)&strings[strings[i * 3 + 2]];
                 rowTypes[i] |= rowTypeDisabled;
             } else if (i == (vs_battle_characterState->equippedWeaponCategory - 1)) {
-                rowTypes[i] |= rowTypeAltFontColor;
+                rowTypes[i] |= rowTypeEmphasized;
             }
         }
 
@@ -348,7 +348,7 @@ static void setMenuHeader(void)
 
     menuItem->state = 2;
     menuItem->targetPosition0 = 180;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
 
     vs_mainMenu_setMenuCommand(menuActionMenu);
     vs_mainMenu_initInformationBox();

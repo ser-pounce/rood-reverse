@@ -506,8 +506,8 @@ static int promptYesNo(int initParams)
         state += vs_mainmenu_ready();
         break;
     case handleInput:
-        vs_battle_getMenuItem(30 + selectedOption)->selected = 1;
-        vs_battle_getMenuItem(31 - selectedOption)->selected = 0;
+        vs_battle_getMenuItem(30 + selectedOption)->highlighted = 1;
+        vs_battle_getMenuItem(31 - selectedOption)->highlighted = 0;
         buttons = vs_main_buttonsPressed.all;
         if (cancelWithMenuButton == 0) {
             if (buttons & PADRup) {
@@ -723,7 +723,7 @@ int vs_menu7_saveContainerMenu(u_char* state)
                     (char*)&containerStrings[VS_container_OFFSET_container]);
                 menuItem->state = 2;
                 menuItem->targetPosition0 = 180;
-                menuItem->selected = 1;
+                menuItem->highlighted = 1;
                 *state = 2;
             } else {
                 *state = 16;

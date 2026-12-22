@@ -2645,7 +2645,7 @@ void vs_battle_renderMenuItem(vs_MenuItem* menuItem)
         u_long* prim;
         char** v;
 
-        if ((menuItem->selected | menuItem->invertGradient) && !menuItem->unselectable) {
+        if ((menuItem->highlighted | menuItem->selected) && !menuItem->unselectable) {
             y = 8;
         }
 
@@ -2780,12 +2780,12 @@ int func_800C930C(int mode)
 
     if (vs_main_buttonsPressed.all & PADRright) {
         vs_battle_playMenuSelectSfx();
-        items[selected].backgroundColor = items[selected].selected = 1;
+        items[selected].backgroundColor = items[selected].highlighted = 1;
         vs_battle_textBoxes[7].state = 0;
         return selected + 1;
     }
 
-    items[selected].selected = 0;
+    items[selected].highlighted = 0;
 
     if (vs_main_buttonsPressed.all & (PADRup | PADRdown)) {
         vs_battle_playMenuLeaveSfx();
@@ -2811,7 +2811,7 @@ int func_800C930C(int mode)
         vs_battle_submenuStates[0] = selected;
     }
 
-    items[selected].selected = 1;
+    items[selected].highlighted = 1;
     D_800F4CC0 = vs_battle_drawCursor(D_800F4CC0, (items[selected].y >> 4) - 1);
 
     if (items[selected].unselectable) {

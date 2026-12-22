@@ -154,7 +154,7 @@ static void configureMapMenu(int rowCount, int currentMap, char* menuText[])
 
     if (!(currentMap & 0x80)) {
         if (currentMapRow < rowCount) {
-            rowTypes[currentMapRow] |= rowTypeAltFontColor;
+            rowTypes[currentMapRow] |= rowTypeEmphasized;
         }
     }
 
@@ -204,7 +204,7 @@ static void setMenuItemMapName(char* mapName, char fontColor)
 
     menuItem->state = 2;
     menuItem->targetPosition0 = 0xB4;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     menuItem->fontColor = fontColor;
 }
 

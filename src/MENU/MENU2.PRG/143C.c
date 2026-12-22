@@ -228,7 +228,7 @@ static int battleAbilityUnlocked(int initialize)
                     [VS_battleAbilitiesMenu_OFFSET_chainAbilities]);
             menuItem->state = 2;
             menuItem->targetPosition0 = 180;
-            menuItem->selected = 1;
+            menuItem->highlighted = 1;
             state = chainOnly;
             break;
 
@@ -238,7 +238,7 @@ static int battleAbilityUnlocked(int initialize)
                     [VS_battleAbilitiesMenu_OFFSET_defenseAbilities]);
             menuItem->state = 2;
             menuItem->targetPosition0 = 180;
-            menuItem->selected = 1;
+            menuItem->highlighted = 1;
             state = defenseOnly;
             break;
 

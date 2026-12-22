@@ -194,7 +194,7 @@ static void restoreItemMenu(int itemCategory)
             menuItem->x = menuItem->targetPosition0;
         }
 
-        menuItem->selected =
+        menuItem->highlighted =
             (i ^ (menuCursorRow(vsSubmenuItemList(itemCategory)) + 20)) == 0;
     }
 }
@@ -453,7 +453,7 @@ loop_1:
 
                 count = populateItemRows(itemCategory, sp310, rowTypes, textBuf);
 
-                rowTypes[selectedRow - 1] |= 8;
+                rowTypes[selectedRow - 1] |= rowTypeSelected;
                 i = vs_main_settings.cursorMemory;
                 vs_main_settings.cursorMemory = 1;
 

@@ -93,7 +93,7 @@ static int topLevelMenuTransition(int category)
                 [vs_battle_menuStrings[VS_menuStrings_INDEX_items]]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 180;
-        menuItem->selected = 1;
+        menuItem->highlighted = 1;
         state = 1;
         break;
 
@@ -180,7 +180,7 @@ static int topLevelMenuTransition(int category)
         vs_MenuItem* menuItem = vs_battle_setMenuItem(31, stepValue + 180, 34, 140, 8,
             (char*)&menuTextTable[menuTextTable[itemCategory
                                                 + VS_menuText_INDEX_weapons]]);
-        menuItem->selected = 1;
+        menuItem->highlighted = 1;
 
         if (itemCategory != 7) {
             menuItem->max = vs_mainMenu_inventoryItemCapacities[itemCategory];
@@ -356,8 +356,8 @@ static int disassembleItem(int itemIndex)
         break;
 
     case processCommand:
-        vs_battle_getMenuItem(30 + D_8010A683)->selected = 1;
-        vs_battle_getMenuItem(31 - D_8010A683)->selected = 0;
+        vs_battle_getMenuItem(30 + D_8010A683)->highlighted = 1;
+        vs_battle_getMenuItem(31 - D_8010A683)->highlighted = 0;
 
         if (vs_main_buttonsPressed.all & (PADRright | PADRdown)) {
             vs_mainMenu_menuItemFlyoutRight(30);
@@ -600,8 +600,8 @@ static int consolidateMiscItems(int lootIndex)
         break;
 
     case 4:
-        vs_battle_getMenuItem(30 + D_8010A68F)->selected = 1;
-        vs_battle_getMenuItem(31 - D_8010A68F)->selected = 0;
+        vs_battle_getMenuItem(30 + D_8010A68F)->highlighted = 1;
+        vs_battle_getMenuItem(31 - D_8010A68F)->highlighted = 0;
 
         if (vs_main_buttonsPressed.all & 0x60) {
 
@@ -1440,8 +1440,8 @@ static int discardItems(int init)
         break;
 
     case 3:
-        vs_battle_getMenuItem(30 + D_8010A692)->selected = 1;
-        vs_battle_getMenuItem(31 - D_8010A692)->selected = 0;
+        vs_battle_getMenuItem(30 + D_8010A692)->highlighted = 1;
+        vs_battle_getMenuItem(31 - D_8010A692)->highlighted = 0;
 
         if (vs_main_buttonsPressed.all & (PADRright | PADRdown)) {
 
@@ -1562,8 +1562,8 @@ static int organizeInventory(LootListItem* loot)
         break;
 
     case 2:
-        vs_battle_getMenuItem(30 + selectedRow)->selected = 1;
-        vs_battle_getMenuItem(31 - selectedRow)->selected = 0;
+        vs_battle_getMenuItem(30 + selectedRow)->highlighted = 1;
+        vs_battle_getMenuItem(31 - selectedRow)->highlighted = 0;
 
         if (vs_main_buttonsPressed.all & (PADRright | PADRdown)) {
 
@@ -2093,7 +2093,7 @@ int vs_menuB_exec(u_char* state)
         displayCurrentLoot(i);
 
         if (D_8010A6B7 & 0xF) {
-            vs_battle_getMenuItem(D_8010A6B7 + 31)->selected = 1;
+            vs_battle_getMenuItem(D_8010A6B7 + 31)->highlighted = 1;
         }
     }
 

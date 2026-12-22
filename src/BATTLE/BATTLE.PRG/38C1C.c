@@ -1212,7 +1212,7 @@ int func_800A3760(int arg0, int arg1, int arg2)
         if (dist > maxDist) {
             continue;
         }
-        angle = func_8009E180(self, &actor->unk0.position);
+        angle = getRelativeYawToTarget(self, &actor->unk0.position);
         if (angle < -ONE / 4 || angle > ONE / 4) {
             continue;
         }

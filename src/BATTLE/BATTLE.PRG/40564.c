@@ -26,6 +26,7 @@ void func_800AA984(int, short, int);
 void func_800AAA88(int arg0, SVECTOR* arg1, int arg2);
 void func_800AA290(int, vs_TilePosition*, int, int);
 void func_800AA490(int, vs_TilePosition*, int, int);
+static int fadeClutColors(u_short*, int, int, int, u_short*);
 void func_800E6764(int);
 void func_800E6EB0(int);
 
@@ -1788,7 +1789,7 @@ void func_800AB9A4(void* entity)
         mode = 0;
         changed = 0;
     fade:
-        changed |= func_800AC168(colors, count - doubleClut, step, mode, reference);
+        changed |= fadeClutColors(colors, count - doubleClut, step, mode, reference);
 
         if (actor->unk0.unk8_7) {
             for (i = 0; i < 2; ++i) {
@@ -1798,7 +1799,7 @@ void func_800AB9A4(void* entity)
                 if (wep != NULL) {
                     n = wep->nClutColors;
                     ref = wep->unk440;
-                    changed |= func_800AC168(wep->unk500, n, step, mode, ref);
+                    changed |= fadeClutColors(wep->unk500, n, step, mode, ref);
                 }
             }
         }
@@ -1807,7 +1808,7 @@ void func_800AB9A4(void* entity)
 
             *(int*)&actor->unk0.unk54 = 0x404040;
 
-            func_800AC168(colors, count - doubleClut, step, 2, reference);
+            fadeClutColors(colors, count - doubleClut, step, 2, reference);
 
             if (actor->unk0.unk8_7) {
                 for (i = 0; i < 2; ++i) {
@@ -1817,7 +1818,7 @@ void func_800AB9A4(void* entity)
                     if (wep != NULL) {
                         n = wep->nClutColors;
                         ref = wep->unk440;
-                        func_800AC168(wep->unk500, n, step, 2, ref);
+                        fadeClutColors(wep->unk500, n, step, 2, ref);
                     }
                 }
             }
@@ -2024,7 +2025,8 @@ int func_800AC0D4(u_char* arg0, u_char* arg1, int arg2)
     return var_t0;
 }
 
-int func_800AC168(u_short* colors, int count, int amount, int mode, u_short* reference)
+static int fadeClutColors(
+    u_short* colors, int count, int amount, int mode, u_short* reference)
 {
     int i;
     int changed = 0;
@@ -2892,7 +2894,6 @@ VS_HIDDEN(func_800AB358);
 VS_HIDDEN(func_800AB788);
 VS_HIDDEN(func_800AB9A4);
 VS_HIDDEN(func_800AC0D4);
-VS_HIDDEN(func_800AC168);
 VS_HIDDEN(fadeActor);
 VS_HIDDEN(func_800AC440);
 VS_HIDDEN(func_800AC500);

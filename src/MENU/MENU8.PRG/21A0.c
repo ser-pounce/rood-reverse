@@ -195,7 +195,7 @@ static void renderRenameMenu(int xOffset)
             prim[5] = ((-xOffset - v1) & 0xFFFF) | (j + 20 + i * 16) << 16;
             prim[6] = vs_getTpage(0, 0, 0, 0, 0);
 
-            *sp18 = ((u_long)prim << 8) >> 8;
+            *sp18 = vs_getTagAddr(prim);
 
             prim += 7;
         }
@@ -220,7 +220,8 @@ static void renderRenameMenu(int xOffset)
         }
     }
 
-    vs_battle_setMenuItem(29, xOffset + 156, 48, 164, 0, namePlaceHolder)->selected = 1;
+    vs_battle_setMenuItem(29, xOffset + 156, 48, 164, 0, namePlaceHolder)->highlighted =
+        1;
 
     for (j = 0; j < 20; ++j) {
         counter = nameInputBuf[j];
@@ -277,7 +278,7 @@ static void renderRenameMenu(int xOffset)
         prim[8] = 0;
         prim[9] = vs_getRGB888(0, 1, 30);
 
-        ((u_long*)vs_scratch.frontOt)[0] = ((u_long)prim << 8) >> 8;
+        ((u_long*)vs_scratch.frontOt)[0] = vs_getTagAddr(prim);
         vs_scratch.nextPrim = prim + 10;
 
         if (++D_80105EF4 >= 12) {
@@ -311,7 +312,7 @@ static void renderRenameMenu(int xOffset)
         prim[8] = vs_getRGB888(0, 5, 51);
         prim[9] = xOffset + backgroundHexCoords[j + 3];
 
-        *sp18 = ((u_long)prim << 8) >> 8;
+        *sp18 = vs_getTagAddr(prim);
         vs_scratch.nextPrim = (u_long*)(prim + 10);
     }
 }
@@ -338,7 +339,7 @@ static void highlightSelection(int x, int y, int w, int h)
     temp_t0[8] = vs_getRGB888(128, 160, 192);
     temp_t0[9] = (x + w) | ((y + h) << 16);
 
-    *temp_t4 = ((u_long)temp_t0 << 8) >> 8;
+    *temp_t4 = vs_getTagAddr(temp_t0);
     vs_scratch.nextPrim = temp_t0 + 10;
 }
 
@@ -400,7 +401,7 @@ static int confirmationScreen(int init)
 
     case 4:
         for (i = 0; i < 3; ++i) {
-            vs_battle_getMenuItem(i + 20)->selected = (selectedRow ^ i) == 0;
+            vs_battle_getMenuItem(i + 20)->highlighted = (selectedRow ^ i) == 0;
         }
 
         if (vs_main_buttonsPressed.all & (PADRright | PADRdown)) {
@@ -454,7 +455,7 @@ static void updateMenuSelection(int row)
     }
 
     for (i = 4; i < 9; ++i) {
-        vs_battle_getMenuItem(i + 29)->selected = i == row;
+        vs_battle_getMenuItem(i + 29)->highlighted = i == row;
     }
 }
 

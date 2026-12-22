@@ -271,8 +271,8 @@ void vs_mainMenu_enterSubmenu(int row, int level)
     menuItem->targetPosition0 = 180;
     menuItem->targetPosition1 = (level * 16) + 18;
 
-    if (menuItem->backgroundWidth == 0) {
-        menuItem->backgroundWidth = 1;
+    if (menuItem->backgroundColor == 0) {
+        menuItem->backgroundColor = 1;
     }
 }
 
@@ -407,7 +407,7 @@ void vs_mainMenu_exec(int arg0)
 
                 menuItem->state = menuItemStateSlideX;
                 menuItem->targetPosition0 = 180;
-                menuItem->selected = 1;
+                menuItem->highlighted = 1;
 
                 if (selectedMenu == 5) {
 
@@ -434,7 +434,7 @@ void vs_mainMenu_exec(int arg0)
                         4, 320, 18, 140, 8, vs_battle_characterState->stats->name);
                     menuItem->state = 2;
                     menuItem->targetPosition0 = 0xB4;
-                    menuItem->selected = state;
+                    menuItem->highlighted = state;
                 }
 
                 *submenuState = 3;
@@ -509,7 +509,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
             (char*)&vs_battle_menuStrings
                 [vs_battle_menuStrings[VS_menuStrings_INDEX_items]]);
         menuItem->state = menuItemStateSlideX;
-        menuItem->selected = 1;
+        menuItem->highlighted = 1;
         menuItem->targetPosition0 = 180;
         menuItem->unselectable = (vs_battle_menuLockFlags & vsMenuLockItems) != 0;
         state = waitTitle;
@@ -526,7 +526,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
         menuItem = vs_battle_setMenuItem(10, 320, 34, 140, 8, misc);
         menuItem->state = menuItemStateSlideX;
         menuItem->targetPosition0 = 180;
-        menuItem->selected = 1;
+        menuItem->highlighted = 1;
         state = initItemRows;
         break;
 
@@ -628,8 +628,8 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
                 if (selectedRow > 0) {
                     vs_battle_miscItemInvoked =
                         vs_main_inventoryIndices.misc[selectedRow - 1] - 1;
-                    D_800F4E98.executeAbility.u16[0] = actions[selectedRow - 1];
-                    D_800F4E98.executeAbility.u16[1] =
+                    vs_battle_menuResult.params.item.actionId = actions[selectedRow - 1];
+                    vs_battle_menuResult.params.item.itemId =
                         vs_main_inventory.misc[vs_battle_miscItemInvoked].id;
                 }
 
@@ -644,11 +644,11 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
         }
 
         if (selectedRow > 0) {
-            D_800F4E98.unk2 = 8;
+            vs_battle_menuResult.result = menuResultItem;
         }
 
         vs_battle_menuState.currentMenu = menuStateNoneClosed;
-        D_800F4E98.unk0 = 2;
+        vs_battle_menuResult.state = menuResultStateReady;
         return;
     }
 
@@ -855,7 +855,7 @@ static void renderStatPage(int xOffset)
             prim[2] = ((xOffset & 0xFFFF) | temp_a0_2);
             prim[3] = 0x5D3200;
             prim[4] = (((xOffset - temp_v1_3) & 0xFFFF) | temp_a0_2);
-            *before = ((u_long)prim << 8) >> 8;
+            *before = vs_getTagAddr(prim);
             prim += 5;
         }
 

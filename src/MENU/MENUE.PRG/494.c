@@ -92,7 +92,7 @@ static void setMenuRows(int rowCount, int highlightedRow, char** strings)
         rowTypes[i] = 0;
     }
 
-    rowTypes[rowCount - 1] |= 4;
+    rowTypes[rowCount - 1] |= rowTypeEmphasized;
 
     if ((rowCount < 9) || (highlightedRow < 8)) {
         menuCursorRow(vsSubmenuManual) = highlightedRow;
@@ -134,7 +134,7 @@ void func_80102E48(char* text)
     menuItem = vs_battle_setMenuItem(10, 320, 34, 0x8C, 9, text);
     menuItem->state = 2;
     menuItem->targetPosition0 = 180;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     menuItem->fontColor = 1;
 }
 

@@ -88,7 +88,7 @@ static void populateMenuRows(int count, u_short** menuText, int* rowTypes)
     menuItem->unselectable = j & 1;
     menuItem->rowIcon = j >> 26;
     menuItem->material = (j >> 16) & 7;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     equippedItem = (j >> 19) & 0x7F;
 }
 
@@ -196,7 +196,7 @@ static void processEquipSubMenu(int hasSfx)
             }
         }
 
-        menuItem->selected = 0;
+        menuItem->highlighted = 0;
 
         if (vs_main_buttonsPressed.all & PADRdown) {
 
@@ -290,7 +290,7 @@ static void processEquipSubMenu(int hasSfx)
             equippedItem = (temp_s0 >> 19) & 0x7F;
         }
 
-        vs_battle_getMenuItem(selectedItemRow + 0x14)->selected = 1;
+        vs_battle_getMenuItem(selectedItemRow + 0x14)->highlighted = 1;
 
         i = (((selectedItemRow * 0x10) + 0xA) << 0x10) | 0x9B;
 
@@ -398,7 +398,7 @@ static int equipAccessoryMenu(int initialize)
                     menuText[i] =
                         &menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
                 }
-                rowTypes[0] = 1;
+                rowTypes[0] = rowTypeDisabled;
             } else {
                 for (i = 0; i < itemCount; ++i) {
 
@@ -557,7 +557,7 @@ static int equipWeaponMenu(int initialize)
                     menuText[i] =
                         &menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
                 }
-                rowTypes[0] = 1;
+                rowTypes[0] = rowTypeDisabled;
             } else {
                 for (i = 0; i < count; ++i) {
 
@@ -737,7 +737,7 @@ static int equipShieldMenu(int initialize)
                     menuText[i] =
                         &menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
                 }
-                rowTypes[0] = 1;
+                rowTypes[0] = rowTypeDisabled;
             } else {
                 for (i = 0; i < count; ++i) {
 
@@ -918,7 +918,7 @@ static int equipArmorMenu(int initBodyPart)
                     menuText[i] =
                         &menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
                 }
-                rowTypes[0] = 1;
+                rowTypes[0] = rowTypeDisabled;
             } else {
                 for (i = 0; i < count; ++i) {
 
@@ -1081,7 +1081,7 @@ static int equipMenu(int initialize)
             31, 320, 18, 126, 8, (char*)&menuTextTable[VS_menuText_OFFSET_equip]);
         menuItem->state = menuItemStateSlideX;
         menuItem->targetPosition0 = 180;
-        menuItem->selected = 1;
+        menuItem->highlighted = 1;
         state = initMenu;
         // Fallthrough
 
@@ -1215,7 +1215,7 @@ static int equipMenu(int initialize)
         menuItem = vs_battle_setMenuItem(31, 180, 18, 140, 8,
             (char*)&menuTextTable[menuTextTable[VS_menuText_INDEX_equipWeapon
                                                 + vs_mainMenu_getConfirmedRow()]]);
-        menuItem->selected = 1;
+        menuItem->highlighted = 1;
     }
 
     return 0;
@@ -1462,7 +1462,7 @@ int vs_menu3_exec(u_char* state)
         if ((vs_mainMenu_backgroundFadeStep == 0)
             && vs_mainMenu_ensureItemTextUnloaded()) {
 
-            D_800F4E98.unk2 = 8;
+            vs_battle_menuResult.result = menuResultItem;
             temp_a1_2 = vs_battle_menuState.currentMenu;
             vs_battle_menuState.currentMenu = 4;
             vs_battle_menuState.returnState = temp_a1_2;
@@ -1498,7 +1498,7 @@ int vs_menu3_exec(u_char* state)
 
         vs_MenuItem* menuitem = vs_battle_setMenuItem(
             31, row + 180, 34, 140, 8, (char*)&menuTextTable[menuTextTable[category]]);
-        menuitem->selected = 1;
+        menuitem->highlighted = 1;
 
         if (category != 7) {
             menuitem->max = vs_mainMenu_inventoryItemCapacities[category];

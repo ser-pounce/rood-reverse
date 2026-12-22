@@ -37,7 +37,7 @@ void renderScrollableMenuItem(vs_MenuItem* menuItem)
     int w;
     int frameBuf;
     int animState;
-    int bgWidth;
+    int bgColor;
     int isScrollable;
     char temp_v1_2;
     int brightness;
@@ -63,7 +63,7 @@ void renderScrollableMenuItem(vs_MenuItem* menuItem)
     w = menuItem->w;
     animState = menuItem->gradientState;
     isScrollable = menuItem->isScrollable - 1;
-    bgWidth = menuItem->backgroundWidth;
+    bgColor = menuItem->backgroundColor;
 
     if (vs_main_frameBuf != previousFrameBuf) {
 
@@ -121,14 +121,14 @@ void renderScrollableMenuItem(vs_MenuItem* menuItem)
 
         prim[0] = (*before & 0xFFFFFF) | (6 << 24);
         prim[1] = vs_getTpage(0, 0, clut4Bit, semiTransparencyFull, ditheringOn);
-        prim[2] = vs_battle_uiGradientStop(8 - animState, bgWidth, var_s0)
+        prim[2] = vs_battle_uiGradientStop(8 - animState, bgColor, var_s0)
                 | vs_getRGB0(primLineG2SemiTrans, 0, 0, 0);
         prim[3] = xy;
-        prim[4] = vs_battle_uiGradientStop(animState, bgWidth, var_s0);
+        prim[4] = vs_battle_uiGradientStop(animState, bgColor, var_s0);
         prim[5] = ((xy + w - 1) & 0xFFFF) | ((xy >> 0x10) << 0x10);
         prim[6] = vs_getTpage(0, 0, clut4Bit, semiTransparencyFull, ditheringOff);
 
-        *before = ((u_long)prim << 8) >> 8;
+        *before = vs_getTagAddr(prim);
         prim += 7;
         xy += vs_getXY(0, 1);
     }
@@ -233,7 +233,7 @@ static void setMenuRow10(char* text)
     vs_MenuItem* menuItem = vs_battle_setMenuItem(10, 320, 34, 140, 9, text);
     menuItem->state = menuItemStateSlideX;
     menuItem->targetPosition0 = 180;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     menuItem->fontColor = 1;
 }
 

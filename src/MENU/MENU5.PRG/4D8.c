@@ -154,7 +154,7 @@ static void configureMapMenu(int rowCount, int currentMap, char* menuText[])
 
     if (!(currentMap & 0x80)) {
         if (currentMapRow < rowCount) {
-            rowTypes[currentMapRow] |= 4;
+            rowTypes[currentMapRow] |= rowTypeEmphasized;
         }
     }
 
@@ -204,7 +204,7 @@ static void setMenuItemMapName(char* mapName, char fontColor)
 
     menuItem->state = 2;
     menuItem->targetPosition0 = 0xB4;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
     menuItem->fontColor = fontColor;
 }
 
@@ -2263,7 +2263,7 @@ static void renderDoorName(int x, int y, int doorId)
 
     menuItem =
         vs_battle_setMenuItem(0, 194, mapLabelY, 128, 0, (char*)&doors[doors[doorId]]);
-    menuItem->backgroundWidth = 16;
+    menuItem->backgroundColor = 16;
 
     mapLabelY -= 16;
 
@@ -2455,7 +2455,7 @@ static void renderConnectingMapName(int x, int y, int mapId)
 
     menuItem = vs_battle_setMenuItem(
         0, 178, mapLabelY, 144, 0, (char*)&connectingMaps[connectingMaps[mapId]]);
-    menuItem->backgroundWidth = 8;
+    menuItem->backgroundColor = 8;
 
     mapLabelY -= 16;
 

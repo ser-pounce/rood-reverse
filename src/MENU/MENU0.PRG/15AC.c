@@ -46,15 +46,21 @@ static int teleportMenu(int init)
 
     switch (state) {
     case initTeleport:
+
         if (vs_mainmenu_ready() == 0) {
             break;
         }
+
         rowCount = 0;
+
         for (i = 0; i < SAVE_POINT_COUNT; ++i) {
+
             savePointState = vs_main_stateFlags.savePointStates[i];
+
             if (savePointState == 0) {
                 continue;
             }
+
             menuStrings[2 * rowCount] = (char*)(&teleportationStrings
                     [teleportationStrings[i * 2 + VS_teleportation_INDEX_locations]]);
             menuStrings[(rowCount * 2) + 1] = (char*)(&teleportationStrings
@@ -62,24 +68,28 @@ static int teleportMenu(int init)
             teleportCosts[rowCount] = getTeleportCost(i);
             rowTypes[rowCount] =
                 (savePointState == 2) | (currentMp < teleportCosts[rowCount]);
+
             if (teleportCosts[rowCount] == 15) {
-                rowTypes[rowCount] |= 4;
+                rowTypes[rowCount] |= rowTypeEmphasized;
                 nearestSavePoint = rowCount;
             }
+
             if (savePointState == 2) {
                 menuStrings[(rowCount * 2) + 1] =
                     (char*)(teleportationStrings
                             + VS_teleportation_OFFSET_teleportationDisabled);
             }
+
             availableSavePoints[rowCount] = i;
             ++rowCount;
         }
 
         if (vs_battle_menuLockFlags & vsMenuLockMagic) {
             for (i = 0; i < SAVE_POINT_COUNT; ++i) {
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
             }
         }
+
         if ((rowCount < 9) || (nearestSavePoint < 8)) {
             menuCursorRow(vsSubmenuTeleport) = nearestSavePoint;
             menuCursorPage(vsSubmenuTeleport) = 0;
@@ -90,54 +100,61 @@ static int teleportMenu(int init)
             menuCursorRow(vsSubmenuTeleport) = 3;
             menuCursorPage(vsSubmenuTeleport) = nearestSavePoint - 3;
         }
+
         savePointState = vs_main_settings.cursorMemory;
         vs_main_settings.cursorMemory = 1;
+
         vs_mainmenu_setMenuRows(
             rowCount, menuRowInfo(vsSubmenuTeleport, 2, 0), menuStrings, rowTypes);
+
         state = handleInput;
         vs_main_settings.cursorMemory = savePointState;
+
         break;
 
     case handleInput:
         selectedRow = vs_mainmenu_getSelectedRow() + 1;
+
         if (selectedRow != 0) {
+
             vs_mainMenu_displayActionCost = 0;
+
             if (selectedRow == (-1)) {
                 vs_mainMenu_clearMenuExcept(0);
             } else {
                 vs_mainMenu_dismissMenu();
             }
+
             state = returnIfReady;
+
         } else {
             i = teleportCosts[vs_mainMenu_getConfirmedRow()];
             setMPCostDirect(i, currentMp < i);
         }
+
         break;
 
     case returnIfReady:
-        if (vs_mainmenu_ready() != 0) {
-            if (selectedRow > 0) {
-                int v1;
-                int v0;
-                int a0;
-                int a2 = availableSavePoints[selectedRow - 1];
-                i = savePointData[a2] + 1;
-                v1 = i & 0x1FF;
-                init = ~0x3E00;
-                v0 = (rowCount & ~0x1FF) | v1;
-                v1 = (i >> 7) & 0x3E00;
-                v0 &= init;
-                v0 |= v1;
-                a0 = (i >> 0x18) & 0x1F;
-                a0 <<= 0xE;
-                v1 = teleportCosts[selectedRow - 1] << 0x13;
-                v0 &= 0x3FFF;
-                return v0 | a0 | v1;
-            }
-            return selectedRow;
+        if (vs_mainmenu_ready() == 0) {
+            break;
         }
-        break;
+
+        if (selectedRow > 0) {
+            vs_TeleportDestination dest;
+            int savePointId = availableSavePoints[selectedRow - 1];
+
+            i = savePointData[savePointId] + 1;
+            dest.locationId = i;
+            dest.tileX = i >> 16;
+            dest.tileZ = i >> 24;
+            dest.mpCost = teleportCosts[selectedRow - 1];
+
+            return *(int*)&dest;
+        }
+
+        return selectedRow;
     }
+
     return 0;
 }
 
@@ -146,13 +163,12 @@ static int teleportMenu(int init)
  */
 static void setMenuHeader(void)
 {
-    vs_MenuItem* menuItem;
-
-    menuItem = vs_battle_setMenuItem(0, 320, 18, 0x8C, 8,
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(0, 320, 18, 0x8C, 8,
         (char*)&vs_battle_menuStrings[vs_battle_menuStrings[VS_menuStrings_INDEX_magic]]);
     menuItem->state = 2;
     menuItem->targetPosition0 = 180;
-    menuItem->selected = 1;
+    menuItem->highlighted = 1;
+
     vs_mainMenu_setMenuCommand(menuActionMenu);
     vs_mainMenu_initInformationBox();
 }
@@ -201,27 +217,33 @@ int vs_menu0_exec(u_char* state)
 
         if (i != 0) {
             enum shortcutMagicMenu { warlock = 1, shaman, sorcerer, enchanter };
+
             vs_battle_setMenuItem(i + 9, 0x140, 0x22, 0x8C, 8,
                 (char*)&magicStrings[magicStrings[(i * 3) - 3]])
-                ->selected = 1;
+                ->highlighted = 1;
+
             switch (i) {
             case warlock:
                 *state = warlockMenu;
                 warlockMagicMenu(1);
                 break;
+
             case shaman:
                 *state = shamanMenu;
                 shamanMagicMenu(1);
                 break;
+
             case sorcerer:
                 *state = sorcererMenu;
                 sorcererMagicMenu(1);
                 break;
+
             case enchanter:
                 *state = enchanterMenu;
                 enchanterMagicMenu(1);
                 break;
             }
+
             break;
         }
         // Fallthrough
@@ -235,7 +257,7 @@ int vs_menu0_exec(u_char* state)
             rowTypes[i] = 0;
 
             if (vs_battle_isSpellClassUnlocked(i) == 0) {
-                rowTypes[i] |= 1;
+                rowTypes[i] |= rowTypeDisabled;
                 menuStrings[i * 2 + 1] =
                     (char*)&magicStrings[magicStrings[i * 3
                                                       + VS_magic_INDEX_warlockLocked]];
@@ -243,6 +265,7 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (vs_main_stateFlags.unkB5 != 0) {
+
             for (j = 0; j < SAVE_POINT_COUNT; ++j) {
                 if (vs_main_stateFlags.savePointStates[j] != 0) {
                     break;
@@ -292,28 +315,34 @@ int vs_menu0_exec(u_char* state)
 
         if (i > 0) {
             enum magicSubMenu { warlock, shaman, sorcerer, enchanter, teleport };
+
             switch (selectedRow) {
             case warlock:
                 *state = warlockMenu;
                 warlockMagicMenu(1);
                 break;
+
             case shaman:
                 *state = shamanMenu;
                 shamanMagicMenu(1);
                 break;
+
             case sorcerer:
                 *state = sorcererMenu;
                 sorcererMagicMenu(1);
                 break;
+
             case enchanter:
                 *state = enchanterMenu;
                 enchanterMagicMenu(1);
                 break;
+
             case teleport:
                 *state = teleportMenuState;
                 teleportMenu(1);
                 break;
             }
+
         } else {
             if (i == menuSelectionQuit) {
                 vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
@@ -330,7 +359,7 @@ int vs_menu0_exec(u_char* state)
         setMenuHeader();
         vs_battle_setMenuItem(
             0xA, 0x140, 0x22, 0x7E, 8, (char*)(magicStrings + VS_magic_OFFSET_warlock))
-            ->selected = 1;
+            ->highlighted = 1;
         warlockMagicMenu(2);
 
         *state = warlockMenu;
@@ -344,7 +373,7 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (i > 0) {
-            D_800F4E98.executeAbility.s32 = i;
+            vs_battle_menuResult.params.value = i;
             vs_battle_menuState.executeAbilityType = 6;
             *state = executeMagic;
         } else {
@@ -361,7 +390,7 @@ int vs_menu0_exec(u_char* state)
         setMenuHeader();
         vs_battle_setMenuItem(
             11, 320, 34, 0x7E, 8, (char*)(magicStrings + VS_magic_OFFSET_shaman))
-            ->selected = 1;
+            ->highlighted = 1;
         shamanMagicMenu(2);
 
         *state = shamanMenu;
@@ -375,7 +404,7 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (i > 0) {
-            D_800F4E98.executeAbility.s32 = i;
+            vs_battle_menuResult.params.value = i;
             vs_battle_menuState.executeAbilityType = 8;
             *state = executeMagic;
         } else {
@@ -392,7 +421,7 @@ int vs_menu0_exec(u_char* state)
         setMenuHeader();
         vs_battle_setMenuItem(
             12, 320, 34, 0x7E, 8, (char*)(magicStrings + VS_magic_OFFSET_sorcerer))
-            ->selected = 1;
+            ->highlighted = 1;
         sorcererMagicMenu(2);
 
         *state = sorcererMenu;
@@ -406,7 +435,7 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (i > 0) {
-            D_800F4E98.executeAbility.s32 = i;
+            vs_battle_menuResult.params.value = i;
             vs_battle_menuState.executeAbilityType = 10;
             *state = executeMagic;
         } else {
@@ -423,7 +452,7 @@ int vs_menu0_exec(u_char* state)
         setMenuHeader();
         vs_battle_setMenuItem(
             13, 320, 34, 0x7E, 8, (char*)(magicStrings + VS_magic_OFFSET_enchanter))
-            ->selected = 1;
+            ->highlighted = 1;
         enchanterMagicMenu(2);
 
         *state = enchanterMenu;
@@ -437,7 +466,7 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (i > 0) {
-            D_800F4E98.executeAbility.s32 = i;
+            vs_battle_menuResult.params.value = i;
             vs_battle_menuState.executeAbilityType = 12;
             *state = executeMagic;
         } else {
@@ -458,8 +487,8 @@ int vs_menu0_exec(u_char* state)
         }
 
         if (i > 0) {
-            D_800F4E98.unk2 = 0xA;
-            D_800F4E98.executeAbility.s32 = i - 1;
+            vs_battle_menuResult.result = menuResultTeleport;
+            vs_battle_menuResult.params.value = i - 1;
             *state = exit;
         } else {
             if (i == -2) {
@@ -484,7 +513,7 @@ int vs_menu0_exec(u_char* state)
 
     case executeMagic:
         if (vs_mainmenu_ready() != 0) {
-            D_800F4E98.unk2 = 7;
+            vs_battle_menuResult.result = menuResultMagic;
             vs_battle_menuState.returnState = vs_battle_menuState.currentMenu;
             vs_battle_menuState.currentMenu = 1;
             *state = none;

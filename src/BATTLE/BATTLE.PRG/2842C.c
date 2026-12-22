@@ -2476,7 +2476,7 @@ void func_80095C18(int actor, int kind)
         prim[7] = uv[2];
         prim[8] = func_80096254(xy, corners[3]);
         prim[9] = uv[3];
-        *ot = ((u_long)prim << 8) >> 8;
+        *ot = vs_getTagAddr(prim);
         VS_SCRATCH->nextPrim = prim + 10;
     } else {
         long depth;

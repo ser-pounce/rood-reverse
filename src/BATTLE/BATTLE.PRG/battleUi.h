@@ -50,16 +50,16 @@ enum menuItemState {
 typedef struct {
     u_char state;
     u_char w;
-    u_char backgroundWidth;
+    u_char backgroundColor;
     u_char animationStep;
     u_char gradientState;
     u_char isScrollable;
-    u_char selected;
+    u_char highlighted;
     u_char unselectable;
     u_char buttonId;
     u_char rowIcon;
     u_char fontColor;
-    u_char invertGradient;
+    u_char selected;
     u_char material;
     u_char outsetIcon;
     u_short itemPage;
@@ -134,19 +134,38 @@ typedef struct {
 } D_800F4EE8_t;
 
 typedef struct {
-    short unk0;
-    short unk2;
+    u_int locationId : 9;
+    u_int tileX : 5;
+    u_int tileZ : 5;
+    u_int mpCost : 13;
+} vs_TeleportDestination;
+
+enum vs_menuResultState {
+    menuResultStateIdle,
+    menuResultStateOpen,
+    menuResultStateReady,
+};
+
+enum vs_menuResult {
+    menuResultNone = 0,
+    menuResultArt = 6,
+    menuResultMagic = 7,
+    menuResultItem = 8,
+    menuResultTeleport = 10,
+};
+
+typedef struct {
+    short state;
+    short result;
     union {
+        vs_TeleportDestination teleport;
         struct {
-            u_int unk0_0 : 9;
-            u_int unk0_9 : 5;
-            u_int unk0_14 : 5;
-            u_int unk0_19 : 13;
-        } fields;
-        u_short u16[2];
-        int s32;
-    } executeAbility;
-} D_800F18EC_t;
+            u_short actionId;
+            u_short itemId;
+        } item;
+        int value;
+    } params;
+} vs_MenuResult;
 
 typedef struct {
     int integers[10];
@@ -200,7 +219,7 @@ vs_MenuItem* vs_battle_getMenuItem(int row);
  * @return The populated row.
  */
 vs_MenuItem* vs_battle_setMenuItem(
-    int row, int x, int y, int w, int backgroundWidth, char* text);
+    int row, int x, int y, int w, int backgroundColor, char* text);
 void vs_battle_renderMenuItem(vs_MenuItem*);
 int func_800C930C(int);
 /**

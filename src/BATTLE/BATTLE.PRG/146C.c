@@ -293,7 +293,7 @@ void* D_800F1870;
 int D_800F1874;
 UNUSED int D_800F1878[2];
 ZoneContext zoneContext;
-D_800F18EC_t* D_800F18EC;
+vs_MenuResult* D_800F18EC;
 u_int cameraMode;
 int D_800F18F4;
 char overlayBufferOwner;
@@ -3534,12 +3534,12 @@ void func_80070F28(int arg0)
     D_800F19CC->unk0 = 0;
 
     if (D_800F19CC->unk8.unk4.unk0.hit.targetActor == 0) {
-        if (D_800F18EC->unk2 != 7) {
-            if (D_800F18EC->unk2 == 8) {
-                removeMiscItem(D_800F18EC->executeAbility.u16[1]);
+        if (D_800F18EC->result != menuResultMagic) {
+            if (D_800F18EC->result == menuResultItem) {
+                removeMiscItem(D_800F18EC->params.item.itemId);
             }
         }
-        D_800F18EC->unk2 = 0;
+        D_800F18EC->result = menuResultNone;
     } else {
         func_800D82A8(D_800F19CC->unk8.unk4.unk0.hit.targetActor);
     }
@@ -4415,39 +4415,36 @@ void func_8007357C(UNUSED int arg0, UNUSED int arg1)
     func_8006C39C();
 }
 
-void func_800735CC(D_800F18EC_t* arg0)
+void func_800735CC(vs_MenuResult* arg0)
 {
     freeMenuItems();
-    arg0->unk0 = 0;
+    arg0->state = menuResultStateIdle;
     func_8006C40C();
 }
 
-void func_800735F8(D_800F18EC_t* arg0)
+void func_800735F8(vs_MenuResult* arg0)
 {
     vs_ActorPosition sp18;
 
     func_8008B4C8(1);
     func_800CB660(vs_battle_characterState->weaponDrawn & 1);
 
-    switch (arg0->unk2) {
+    switch (arg0->result) {
     case 5:
         break;
-    case 6:
-    case 7:
-    case 8:
-        func_80072EC4(0, (u_short)arg0->executeAbility.s32);
+    case menuResultArt:
+    case menuResultMagic:
+    case menuResultItem:
+        func_80072EC4(0, (u_short)arg0->params.value);
         return;
-    case 10:
+    case menuResultTeleport:
         vs_battle_getActorPosition(0, &sp18);
         func_8006F4B0(&sp18.unk0);
         vs_battle_setStateFlag(0xB7, 1);
-        func_8007C694(arg0->executeAbility.fields.unk0_0,
-            arg0->executeAbility.fields.unk0_9, arg0->executeAbility.fields.unk0_14, 0,
-            8);
-        if (vs_battle_characterState->stats->currentMP
-            >= arg0->executeAbility.fields.unk0_19) {
-            vs_battle_characterState->stats->currentMP -=
-                arg0->executeAbility.fields.unk0_19;
+        func_8007C694(arg0->params.teleport.locationId, arg0->params.teleport.tileX,
+            arg0->params.teleport.tileZ, 0, 8);
+        if (vs_battle_characterState->stats->currentMP >= arg0->params.teleport.mpCost) {
+            vs_battle_characterState->stats->currentMP -= arg0->params.teleport.mpCost;
         }
         func_8009E070(0, NULL, 7);
         break;
@@ -4880,7 +4877,7 @@ void func_800743E0()
 
 int func_800744B8(void)
 {
-    D_800F18EC_t* temp_v0;
+    vs_MenuResult* temp_v0;
 
     if (D_800F1910.unk0->keyOrSigil != 0) {
         if (func_800CB45C() != 0) {
@@ -4891,10 +4888,10 @@ int func_800744B8(void)
     }
     updateMenu();
     temp_v0 = func_800CB66C();
-    if (temp_v0->unk0 == 1) {
+    if (temp_v0->state == menuResultStateOpen) {
         return 1;
     }
-    if (temp_v0->unk2 != 0) {
+    if (temp_v0->result != 0) {
         vs_battle_setStateFlag((D_800F1910.unk0->unk10 + 0x3C0), 1);
     } else {
         func_8008D5FC(D_800F1910.unk0);
@@ -7385,7 +7382,7 @@ void func_800793C0(void)
 void func_800797BC(void)
 {
     updateMenu();
-    if (func_800CB66C()->unk0 != 1) {
+    if (func_800CB66C()->state != menuResultStateOpen) {
         func_8006C40C();
         freeMenuItems();
         func_8006F89C();
@@ -7402,7 +7399,7 @@ void func_8007980C(void)
 void func_8007983C(void)
 {
     updateMenu();
-    if ((func_800CB66C()->unk0 != 1) && (func_800CB45C() == 0)) {
+    if ((func_800CB66C()->state != menuResultStateOpen) && (func_800CB45C() == 0)) {
         func_8006C40C();
         freeMenuItems();
         func_800CB50C();
@@ -7430,7 +7427,7 @@ void vs_battle_exec(void)
     u_int status;
     int ready;
     int i;
-    D_800F18EC_t* menu;
+    vs_MenuResult* menu;
     void* section;
     int shortcut;
 
@@ -7673,7 +7670,7 @@ void vs_battle_exec(void)
                                 menu = func_800CB66C();
                                 D_800F18EC = menu;
 
-                                if (menu->unk0 == 2) {
+                                if (menu->state == menuResultStateReady) {
                                     func_800735F8(menu);
                                 }
                             }
@@ -8341,7 +8338,7 @@ void func_8007B7DC()
 void func_8007B834(void)
 {
     updateMenu();
-    if (func_800CB66C()->unk0 != 1) {
+    if (func_800CB66C()->state != menuResultStateOpen) {
         func_8007B470();
         freeMenuItems();
         func_8007B764();
@@ -8351,7 +8348,7 @@ void func_8007B834(void)
 void func_8007B884(void)
 {
     updateMenu();
-    if (func_800CB66C()->unk0 != 1) {
+    if (func_800CB66C()->state != menuResultStateOpen) {
         if (D_800F1864 != 0) {
             func_8007B470();
         }
@@ -8374,7 +8371,7 @@ void func_8007B908(void)
 void func_8007B938(void)
 {
     updateMenu();
-    if ((func_800CB66C()->unk0 != 1) && (func_800CB45C() == 0)) {
+    if ((func_800CB66C()->state != menuResultStateOpen) && (func_800CB45C() == 0)) {
         func_8007B470();
         freeMenuItems();
         func_800CB50C();

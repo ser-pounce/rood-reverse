@@ -153,9 +153,8 @@ int getTeleportCost(int targetSavePointId)
     cost = 15;
 
     for (j = i; j < targetSavePointId; ++j) {
-        static char savePointCosts[SAVE_POINT_COUNT] = { 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
-            4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
-            4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0 };
+        static char savePointCosts[SAVE_POINT_COUNT] = { [0 ... SAVE_POINT_COUNT - 2] =
+                                                             4 };
         cost += savePointCosts[j];
     }
 
@@ -518,7 +517,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
             LEVEL_BUTTON_Y + vs_uiH(levelArrow));
         prim[9] = vs_getUV(vs_uiU(levelArrow) - 1, vs_uiV2(levelArrow));
 
-        *ot = ((u_int)prim << 8) >> 8;
+        *ot = vs_getTagAddr(prim);
         vs_scratch.nextPrim = prim + 10;
 
         break;

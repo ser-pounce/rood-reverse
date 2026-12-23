@@ -7004,7 +7004,27 @@ int func_80078828(int arg0)
     return ret;
 }
 
-void func_80078AB4(void)
+/**
+ * Checks the button press of a battle ability (chain or defense ability).
+ * Runs each frame of battle state 7, while such an ability can be triggered,
+ * and advances battleAbilityTimer by vs_gametime_vblanksPerFrame.
+ *
+ * The margin is 10 vblanks (8 when state flag 1 is set), +4 when defending
+ * against an action with id 54 or more, minus 1 for every 3 links of the
+ * chain, never under 2. A press of Circle, Triangle or Square with an
+ * ability mapped on it is judged against battleAbilityTargetWindow:
+ * - no window yet: "FAST" (result 1);
+ * - timer <= window - margin: "TOO FAST" (result 0);
+ * - timer <= window: "FAST" (result 1);
+ * - window < timer <= window + margin: on time (result 2). It counts only
+ *   for the first press, when the button is not masked by unk2C02, and when
+ *   it is not the button of the previous link (previousChainInput);
+ * - timer <= window + margin * 2: "SLOW" (result 3), later: "TOO SLOW" (4).
+ * Results are shown by renderBattleAbilityTimingResult. The outcome goes to
+ * battleAbilityInputSuccessful (1 = chain ability, 2 = defense ability,
+ * 0 = failed) and battleAbilityInputAttempted.
+ */
+static void checkBattleAbilityInput(void)
 {
     int var_a0;
     int i;
@@ -7900,7 +7920,7 @@ void vs_battle_exec(void)
                                 break;
 
                             case 7:
-                                func_80078AB4();
+                                checkBattleAbilityInput();
                                 break;
 
                             case 8:

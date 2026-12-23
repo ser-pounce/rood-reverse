@@ -35,7 +35,6 @@ void func_800AB358(int index, u_char* script);
 void func_800AB788(D_800F4538_t* actor, D_800F45E0_t* object, int arg2);
 void func_800AB9A4(void*);
 int func_800AC0D4(u_char* arg0, u_char* arg1, int arg2);
-int func_800AC168(u_short* colors, int count, int amount, int mode, u_short* reference);
 void fadeActor(int, int);
 void func_800AC440(D_800F4538_t* arg0, int arg1, int arg2);
 void func_800AC500(D_800F4538_t* arg0);

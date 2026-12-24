@@ -201,7 +201,7 @@ MATRIX* func_800C085C(u_char* scale, int angle)
     return (void*)scratch;
 }
 
-void func_800C0990(SVECTOR* start, SVECTOR* end, u_int color, int intensity)
+static void renderWireframeLine(SVECTOR* start, SVECTOR* end, u_int color, int intensity)
 {
     int depth = (start->vz + end->vz) >> 1;
     int dx;
@@ -356,7 +356,8 @@ void func_800C0B50(func_800C1564_t* arg0, int arg1)
         gte_stszotz(scratch + 1);
 
         if (y != 0) {
-            func_800C0990((SVECTOR*)scratch, (SVECTOR*)(scratch + 2), arg1 - (y << 25),
+            renderWireframeLine((SVECTOR*)scratch, (SVECTOR*)(scratch + 2),
+                arg1 - (y << 25),
                 0x20 - (((short*)scratch)[2] + ((short*)scratch)[6] - offset) / divisor);
         }
 

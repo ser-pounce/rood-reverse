@@ -221,7 +221,7 @@ int func_80096254(int, int);
 void* func_800962E4();
 void func_8009639C(int);
 void func_80096444(int);
-void func_8009651C(SVECTOR*, int);
+static void renderOffscreenPointer(SVECTOR*, int);
 void func_8009695C(int, int, D_800F1BAC_t*);
 void func_800970BC(void);
 
@@ -2440,7 +2440,7 @@ void func_80095C18(int actor, int kind)
                 flags |= 8;
             }
             if (flags) {
-                func_8009651C(&position, flags);
+                renderOffscreenPointer(&position, flags);
                 return;
             }
 
@@ -2600,7 +2600,7 @@ void func_80096444(int arg0)
     vs_main_bzero(&(*D_800F1BAC)[D_800F227E], sizeof(*D_800F1BAC)[D_800F227E]);
 }
 
-void func_8009651C(SVECTOR* position, int direction)
+static void renderOffscreenPointer(SVECTOR* position, int direction)
 {
     int dx[] = { -8, 0, 7, 10, 7, 0, -8, -11 };
     int dy[] = { -8, -11, -8, 0, 7, 10, 7, 0 };

@@ -223,7 +223,7 @@ void func_8009639C(int);
 void func_80096444(int);
 static void renderOffscreenPointer(SVECTOR*, int);
 void func_8009695C(int, int, D_800F1BAC_t*);
-void func_800970BC(void);
+static void renderBattleAbilityTimingCue(void);
 
 extern int (*D_800E85CC[])(void*);
 extern int (*D_800E85E8[])(func_80092F74_t*, func_80092F74_t2*);
@@ -1713,7 +1713,7 @@ void func_800941FC(void)
 
     if (D_800F2272 > 0) {
         --D_800F2272;
-        func_800970BC();
+        renderBattleAbilityTimingCue();
     }
 
     if (D_800F1BA4 == 0) {
@@ -2830,7 +2830,7 @@ void func_80096FF0(int arg0)
     D_800F2272 += arg0;
 }
 
-void func_800970BC(void)
+static void renderBattleAbilityTimingCue(void)
 {
     vs_Scratch* p = VS_SCRATCH;
     POLY_FT4* prim = (POLY_FT4*)p->nextPrim;

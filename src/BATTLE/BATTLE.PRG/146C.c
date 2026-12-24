@@ -7004,7 +7004,11 @@ int func_80078828(int arg0)
     return ret;
 }
 
-void func_80078AB4(void)
+/**
+ * Handles the timed button press of a chain or defense ability: judges the
+ * press against the ability's timing window and records whether it succeeded.
+ */
+static void resolveBattleAbilityTiming(void)
 {
     int var_a0;
     int i;
@@ -7900,7 +7904,7 @@ void vs_battle_exec(void)
                                 break;
 
                             case 7:
-                                func_80078AB4();
+                                resolveBattleAbilityTiming();
                                 break;
 
                             case 8:

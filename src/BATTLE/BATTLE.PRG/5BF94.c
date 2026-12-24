@@ -3805,7 +3805,7 @@ void loadScreff2(int arg0)
     }
 }
 
-void func_800CB708(void)
+static void applyScreenEffects(void)
 {
     ScreenEffects* temp_s0 = screenEffects;
     if (temp_s0 != NULL) {
@@ -3961,7 +3961,7 @@ void func_800CB83C(void)
         renderTimer(&vs_main_battleTimer.time);
     }
 
-    func_800CB708();
+    applyScreenEffects();
     vs_battle_getRandBits(0);
 }
 

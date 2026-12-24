@@ -643,7 +643,7 @@ int func_800C4794(SVECTOR* arg0)
                  + ((stickX * m->m[0][2] + stickY * m->m[2][2] + ONE / 2) >> 12);
     }
 
-    func_800C28AC(arg0, adjustingPlane);
+    renderAoeCursor(arg0, adjustingPlane);
 
     if (!(D_800EB9B8->unk0[1].unk0 & 0x80)) {
         D_800EB9B8->unk0[1].unk1 = 0;

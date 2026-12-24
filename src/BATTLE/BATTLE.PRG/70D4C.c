@@ -22,7 +22,7 @@ int func_800D954C(func_800E78F4_t* arg0, vs_TilePosition arg1)
 
     x = arg1.x;
     z = arg1.z;
-    y = func_800E42EC(x, z);
+    y = getMovementHeight(x, z);
     px = x * 128 + 64;
     pz = z * 128 + 64;
 
@@ -111,8 +111,8 @@ int func_800D96C8(
 
     dx = x - arg1.x;
     dz = z - arg1.z;
-    from = func_800E42EC(arg1.x, arg1.z);
-    climb = func_800E42EC(x, z) - from;
+    from = getMovementHeight(arg1.x, arg1.z);
+    climb = getMovementHeight(x, z) - from;
     leftover = (*(u_short(**)[32])0x1F8003BC)[z][x] << 6;
 
     // Potential bug in original, needs investigating.
@@ -134,7 +134,7 @@ int func_800D96C8(
     }
 
     if (!adjacent || arg0->unk3 != 0 || climb < 1) {
-        if (arg0->unkB2 < dx + dz) {
+        if (arg0->moveRange < dx + dz) {
             return 0;
         }
 

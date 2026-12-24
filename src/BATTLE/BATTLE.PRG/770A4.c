@@ -460,7 +460,7 @@ int func_800E0678(func_800E78F4_t* arg0, int arg1)
             && !((*VS_SCRATCH_AT(u_short(**)[32], 0x3C0))[z][x] & 0x40)
             && (arg0->unk38.x != x || arg0->unk38.z != z)) {
             if (D_800F58BC->unk14
-                && func_800E42EC(x, z) + arg0->unkBE < D_800F58BC->unk14) {
+                && getMovementHeight(x, z) + arg0->unkBE < D_800F58BC->unk14) {
                 return 0;
             }
 
@@ -486,7 +486,7 @@ int func_800E0850(func_800E78F4_t* arg0, u_int arg1)
     arg1 = (arg1 >> 9) & 6;
     while (--count != -1) {
         if (func_800E0678(arg0, arg1) != 0) {
-            int h = func_800E42EC(
+            int h = getMovementHeight(
                 arg0->unk34.x + VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[arg1].dx,
                 arg0->unk34.z + VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[arg1].dz);
             if (h < min) {
@@ -511,7 +511,8 @@ int func_800E0918(func_800E78F4_t* arg0, int arg1, int arg2)
                 return 1;
             }
         } else if (D_800F58BC->unk14
-                   && func_800E42E0(arg0->unk34) + arg0->unkBE < D_800F58BC->unk14) {
+                   && getMovementTileHeight(arg0->unk34) + arg0->unkBE
+                          < D_800F58BC->unk14) {
             if (arg0->unk58->unk0.unkA_5 << 21) {
                 if (func_800D954C(arg0, arg0->unk34) > 0) {
                     func_800E678C(arg0);
@@ -567,7 +568,7 @@ void func_800E0A68(func_800E78F4_t* state, int action)
         int offsetX;
         int offsetZ;
         int actorY = D_800F4538[state->unkE5]->unk0.position.vy;
-        int rise = func_800E42E0(state->unk34);
+        int rise = getMovementTileHeight(state->unk34);
 
         if (actorY >= rise) {
             selectedHeight = rise + state->unkBE;
@@ -631,7 +632,7 @@ void func_800E0A68(func_800E78F4_t* state, int action)
 
         if (!((*VS_SCRATCH_AT(u_short(**)[32], 0x3C0))[state->unk168.z][state->unk168.x]
                 & 0x20)) {
-            floorY += func_800E42E0(state->unk168);
+            floorY += getMovementTileHeight(state->unk168);
         }
 
         tileX = state->unk168.x * 128;
@@ -702,7 +703,7 @@ void func_800E0A68(func_800E78F4_t* state, int action)
         int diff;
         int offset;
 
-        height = func_800E42E0(state->unk168) + state->unkBE;
+        height = getMovementTileHeight(state->unk168) + state->unkBE;
         px = *(u_int*)&state->unk4C & 0xFFFF;
         py = (int)*(u_int*)&state->unk4C >> 16;
         pz = state->unk4C.vz;
@@ -957,7 +958,7 @@ u_char func_800E1850(u_char arg0, vs_TilePosition arg1, int arg2)
 
     for (i = 0; i < 8; ++i) {
         if ((arg0 >> i) & 1) {
-            if (func_800E42EC(x + VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[i].dx,
+            if (getMovementHeight(x + VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[i].dx,
                     z2 + VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[i].dz)
                 > arg2) {
                 arg0 &= ~(1 << i);
@@ -1637,7 +1638,7 @@ void func_800E2CCC(func_800E78F4_t* arg0)
             nz = (z2 + VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[direction].dz) & 0xFF;
 
             if (nx < bounds[0] && nz < bounds[1]) {
-                int height = (func_800E4320(nx, nz) << 17) >> 17;
+                int height = (int)((u_int)getRawMovementHeight(nx, nz) << 17) >> 17;
 
                 if (height > bestHeight) {
                     bestDirection = direction;
@@ -1904,16 +1905,16 @@ void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
 
     {
 #ifdef NON_MATCHING
-        int limit = state->unkB2;
+        int limit = state->moveRange;
 #else
-        register int limit asm("$3") = state->unkB2;
+        register int limit asm("$3") = state->moveRange;
 #endif
 
         if (abs(to - from) <= limit) {
             limit = abs(to - from);
         }
 
-        point = func_800E49D8(state, point, direction, limit);
+        point = probeBeyondObstacle(state, point, direction, limit);
     }
 
     if (point) {

@@ -292,7 +292,7 @@ u_int func_800DB93C(
         return arg1.x | (arg1.surface << 8) | (arg1.z << 16);
     }
 
-    range = arg0->unkB2;
+    range = arg0->moveRange;
     limit = MIN(range, 3);
     step = ((D_800F16EC_t*)0x1F8003EC)[arg2];
     result = 0;

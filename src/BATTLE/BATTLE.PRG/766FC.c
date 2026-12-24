@@ -202,8 +202,8 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
         return;
 
     case 14:
-        from = func_800E42E0(arg0->unk34);
-        to = func_800E42E0(arg0->unk170);
+        from = getMovementTileHeight(arg0->unk34);
+        to = getMovementTileHeight(arg0->unk170);
 
         if (ABS(to - from) < arg0->unkB0) {
             actor->unk9 = 11;

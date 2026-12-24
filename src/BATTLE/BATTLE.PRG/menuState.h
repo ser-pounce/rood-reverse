@@ -31,7 +31,10 @@ typedef struct vs_LootListNode {
 } vs_LootListNode;
 
 void func_8008A4DC(int arg0);
-int func_8008A4FC(void);
+/**
+ * Returns the save point id if Ashley is standing on a save point, 0 otherwise.
+ */
+int vs_battle_getSavePointId(void);
 void func_8008A6FC(void);
 void vs_battle_parseTim(u_long*, TIM_IMAGE*);
 

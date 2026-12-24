@@ -276,20 +276,20 @@ int vs_menu0_exec(u_char* state)
                 (char*)(teleportationStrings + VS_teleportation_OFFSET_teleportation);
 
             menuStrings[i * 2 + 1] =
-                (func_8008A4FC() != 0) && (vs_main_stateFlags.unkB5 == 2)
+                (vs_battle_getSavePointId() != 0) && (vs_main_stateFlags.unkB5 == 2)
                     ? (char*)(teleportationStrings
                               + VS_teleportation_OFFSET_teleportationDisabled)
                     : (char*)(teleportationStrings
                               + VS_teleportation_OFFSET_teleportationDesc);
 
-            if ((func_8008A4FC() != 0) && (vs_main_stateFlags.unkB5 == 2)) {
+            if ((vs_battle_getSavePointId() != 0) && (vs_main_stateFlags.unkB5 == 2)) {
                 menuStrings[i * 2 + 1] =
                     (char*)(teleportationStrings
                             + VS_teleportation_OFFSET_teleportationDisabled);
             }
 
             rowTypes[i++] = ((j == SAVE_POINT_COUNT) || (vs_main_stateFlags.unkB5 == 2)
-                             || (func_8008A4FC() == 0));
+                             || (vs_battle_getSavePointId() == 0));
         }
 
         j = vs_main_settings.cursorMemory;

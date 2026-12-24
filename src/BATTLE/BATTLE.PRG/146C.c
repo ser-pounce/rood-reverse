@@ -15509,7 +15509,7 @@ void func_8008A4DC(int arg0)
     }
 }
 
-int func_8008A4FC(void)
+int vs_battle_getSavePointId(void)
 {
     vs_ActorPosition sp10;
     u_int temp_a2;

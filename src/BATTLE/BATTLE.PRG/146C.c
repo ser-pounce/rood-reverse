@@ -17601,7 +17601,7 @@ void func_8008EC48(VECTOR* arg0)
                   - backgroundOffsetX;
             int y = (VS_SCRATCH->camera.angles.vx * backgroundParallaxY) / ONE;
             y = backgroundOffsetY - y;
-            func_8009147C(backgroundLayout, x, y, backgroundTexturePage);
+            renderBackground(backgroundLayout, x, y, backgroundTexturePage);
         }
     } else if (D_800F1DC6 != 0) {
         prim = VS_SCRATCH->nextPrim;

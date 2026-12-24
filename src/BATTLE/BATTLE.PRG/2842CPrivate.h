@@ -11,7 +11,7 @@ void setParticleEffectDirection(int, int);
 void func_80091378(void);
 int setParticleEffectSound(int);
 void setBackgroundOffset(int, int);
-void func_8009147C(BackgroundLayout*, int, int, int);
+void renderBackground(BackgroundLayout*, int, int, int);
 void func_800918E8(int);
 void* func_8009195C(int arg0);
 int showGeometryObject(int);

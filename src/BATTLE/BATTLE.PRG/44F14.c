@@ -34,7 +34,7 @@ typedef struct {
 
 void func_800AE46C(u_char*);
 void func_800AE474(u_char*);
-void func_800AF844(SVECTOR*, SVECTOR*, int);
+static void alignBoneRotations(SVECTOR*, SVECTOR*, int);
 static void advanceAnimationTrack(int, SVECTOR*, int);
 int func_800B101C(D_800F45E0_t*);
 
@@ -1305,7 +1305,7 @@ void func_800AF6E8(D_800F4538_t* arg0)
         int v5b2;
 
         if (arg0->unk5CC == 1) {
-            func_800AF844(arg0->unk704.unk0, arg0->unkC54.unk0, arg0->unk0.nBones);
+            alignBoneRotations(arg0->unk704.unk0, arg0->unkC54.unk0, arg0->unk0.nBones);
         }
 
         v5b2 = arg0->unk5B2;
@@ -1343,7 +1343,7 @@ tail:
     func_800B002C(arg0, 0);
 }
 
-void func_800AF844(SVECTOR* dst, SVECTOR* src, int count)
+static void alignBoneRotations(SVECTOR* dst, SVECTOR* src, int count)
 {
     int i;
 

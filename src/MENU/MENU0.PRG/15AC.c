@@ -214,7 +214,7 @@ int vs_menu0_exec(u_char* state)
         if (i != 0) {
             enum shortcutMagicMenu { warlock = 1, shaman, sorcerer, enchanter };
 
-            vs_battle_setMenuItem(i + 9, 0x140, 0x22, 0x8C, menuItemBgTeal,
+            vs_battle_setMenuItem(i + 9, 320, 34, 140, menuItemBgTeal,
                 (char*)&magicStrings[magicStrings[(i * 3) - 3]])
                 ->highlighted = 1;
 
@@ -260,7 +260,7 @@ int vs_menu0_exec(u_char* state)
             }
         }
 
-        if (vs_main_stateFlags.unkB5 != 0) {
+        if (vs_main_stateFlags.teleportationState != teleportationNotLearned) {
 
             for (j = 0; j < SAVE_POINT_COUNT; ++j) {
                 if (vs_main_stateFlags.savePointStates[j] != 0) {
@@ -272,20 +272,24 @@ int vs_menu0_exec(u_char* state)
                 (char*)(teleportationStrings + VS_teleportation_OFFSET_teleportation);
 
             menuStrings[i * 2 + 1] =
-                (vs_battle_getSavePointId() != 0) && (vs_main_stateFlags.unkB5 == 2)
+                (vs_battle_getSavePointId() != 0)
+                        && (vs_main_stateFlags.teleportationState == teleportationBlocked)
                     ? (char*)(teleportationStrings
                               + VS_teleportation_OFFSET_teleportationDisabled)
                     : (char*)(teleportationStrings
                               + VS_teleportation_OFFSET_teleportationDesc);
 
-            if ((vs_battle_getSavePointId() != 0) && (vs_main_stateFlags.unkB5 == 2)) {
+            if ((vs_battle_getSavePointId() != 0)
+                && (vs_main_stateFlags.teleportationState == teleportationBlocked)) {
                 menuStrings[i * 2 + 1] =
                     (char*)(teleportationStrings
                             + VS_teleportation_OFFSET_teleportationDisabled);
             }
 
-            rowTypes[i++] = ((j == SAVE_POINT_COUNT) || (vs_main_stateFlags.unkB5 == 2)
-                             || (vs_battle_getSavePointId() == 0));
+            rowTypes[i++] =
+                ((j == SAVE_POINT_COUNT)
+                    || (vs_main_stateFlags.teleportationState == teleportationBlocked)
+                    || (vs_battle_getSavePointId() == 0));
         }
 
         j = vs_main_settings.cursorMemory;
@@ -296,6 +300,7 @@ int vs_menu0_exec(u_char* state)
 
         vs_mainmenu_setMenuRows(
             i, menuRowInfo(vsSubmenuMagic, 1, 0), menuStrings, rowTypes);
+
         vs_main_settings.cursorMemory = j;
         *state = handleSubmenu;
 

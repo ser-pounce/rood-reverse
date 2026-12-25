@@ -25,6 +25,12 @@ enum MenuFSubmenu {
     menuFCubePuzzleQuit,
 };
 
+enum teleportationState {
+    teleportationNotLearned,
+    teleportationAvailable,
+    teleportationBlocked
+};
+
 typedef struct {
     char clearCount;
     char difficulty;
@@ -71,7 +77,7 @@ typedef struct {
     char savedCameraZoom;
     char specialOpResult;
     char unkB2[3];
-    char unkB5;
+    char teleportationState;
     char menuFSubmenu;
     char magicUsed;
     char battleAbilitiesUsed;

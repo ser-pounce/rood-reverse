@@ -3524,7 +3524,7 @@ int openMenu(int menuId, int mode)
                 }
             }
 
-            if (vs_main_stateFlags.unkB5 != 0) {
+            if (vs_main_stateFlags.teleportationState != teleportationNotLearned) {
                 var_a1 |= 1;
             }
             if (vs_main_stateFlags.introState >= 3) {

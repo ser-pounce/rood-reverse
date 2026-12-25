@@ -1101,7 +1101,7 @@ static int aoeCursorUvs[] = { vs_uiUV0Clut(aoeCursorUpper), vs_uiUV0Clut(aoeCurs
 
 static u_char aoeCursorAnimStep = 0;
 
-void func_800C28AC(SVECTOR* position, int arg1)
+void renderAoeCursor(SVECTOR* position, int arg1)
 {
     int xy;
     int i;
@@ -2146,3 +2146,5 @@ u_short vs_battle_statusStrings[] = {
 // The byte after the status strings, used as the state of func_800C58F8
 u_char D_800EABAA = 0;
 UNUSED u_char D_800EABAB = 0x80;
+
+VS_HIDDEN(renderAoeCursor);

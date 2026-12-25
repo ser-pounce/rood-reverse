@@ -54,11 +54,9 @@ typedef struct {
     char scriptScratch[16];
     // Map flags, cleared when a map loads, except on the first load after entering the
     // battle overlay
-    char unk20;
-    char unk21[0x1F];
+    char mapFlags[32];
     // Zone flags, cleared when a zone loads, with the same exception
-    char unk40;
-    char unk41[0x3F];
+    char zoneFlags[64];
     char unk80[0x20];
     char puzzleTimerHundredths;
     char puzzleTimerSeconds;

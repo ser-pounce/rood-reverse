@@ -16816,7 +16816,8 @@ MpdRoomSection9* func_8008D438(int arg0, int arg1, int arg2)
         for (i = 0; i < temp_t1; ++i, ++var_t0) {
             if ((var_t0->unk0 == arg0) && (var_t0->unk2 == arg1)
                 && (var_t0->unk4 == arg2)) {
-                if (((vs_main_stateFlags.unk20 != 0) || (vs_main_stateFlags.unk40 != 0))
+                if (((vs_main_stateFlags.mapFlags[0] != 0)
+                        || (vs_main_stateFlags.zoneFlags[0] != 0))
                     && (var_t0->unk6 < 16)) {
                     return NULL;
                 } else {
@@ -17189,8 +17190,8 @@ void func_8008DF14(void)
             vs_battle_roomData.header.section9Len / sizeof *vs_battle_roomData.section9;
 
         for (i = 0; i < count; ++i, ++var_s3) {
-            if ((vs_main_stateFlags.unk20 == 0) && (vs_main_stateFlags.unk40 == 0)
-                && (var_s3->unkA != 0)) {
+            if ((vs_main_stateFlags.mapFlags[0] == 0)
+                && (vs_main_stateFlags.zoneFlags[0] == 0) && (var_s3->unkA != 0)) {
                 for (j = 0; j < (vs_gametime_vblanksPerFrame * 2); ++j) {
                     if ((signed char)var_s3->unkB >= 0) {
                         ++var_s3->unkB;
@@ -17324,7 +17325,7 @@ MpdRoomSectionA* func_8008E3B8(int* arg0)
 
 MpdRoomSection9* func_8008E400(int* arg0)
 {
-    if ((vs_main_stateFlags.unk20 != 0) || (vs_main_stateFlags.unk40 != 0)) {
+    if ((vs_main_stateFlags.mapFlags[0] != 0) || (vs_main_stateFlags.zoneFlags[0] != 0)) {
         *arg0 = 0;
         return NULL;
     }

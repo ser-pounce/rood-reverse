@@ -459,7 +459,7 @@ void setBackgroundOffset(int arg0, int arg1)
     backgroundOffsetY = arg1;
 }
 
-void func_8009147C(BackgroundLayout* arg0, int arg1, int arg2, int arg3)
+void renderBackground(BackgroundLayout* arg0, int arg1, int arg2, int arg3)
 {
     void* buffer = VS_SCRATCH->nextPrim;
     BackgroundTile* tiles = arg0->tiles;
@@ -2905,7 +2905,7 @@ VS_HIDDEN(setParticleEffectDirection);
 VS_HIDDEN(func_80091378);
 VS_HIDDEN(setParticleEffectSound);
 VS_HIDDEN(setBackgroundOffset);
-VS_HIDDEN(func_8009147C);
+VS_HIDDEN(renderBackground);
 VS_HIDDEN(func_800918E8);
 VS_HIDDEN(func_8009195C);
 VS_HIDDEN(showGeometryObject);

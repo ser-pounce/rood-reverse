@@ -1891,9 +1891,10 @@ static int equipmentScreen(int element)
     static char equipmentScreenState;
     static u_char timer;
 
-    char const* rowStrings[18];
-    int rowTypes[9];
-    char equipmentDescriptions[9][96];
+    enum { ROWS = 9 };
+    char const* rowStrings[ROWS * 2];
+    int rowTypes[ROWS];
+    char equipmentDescriptions[ROWS][96];
     vs_InventoryArmor sp3E0;
     int rowCount;
     int limbCount;
@@ -1918,7 +1919,7 @@ static int equipmentScreen(int element)
 
     switch (equipmentScreenState) {
     case init:
-        for (i = 0; i < 9; ++i) {
+        for (i = 0; i < ROWS; ++i) {
             rowStrings[i * 2] = (char*)&statusStrings[VS_status_OFFSET_none];
             rowStrings[i * 2 + 1] =
                 (char*)&statusStrings[VS_status_OFFSET_nothingEquipped];

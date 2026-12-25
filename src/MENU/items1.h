@@ -1100,8 +1100,9 @@ static int sortItems(int initItemCategory)
     static u_char state;
     static u_char itemCategory;
 
-    char const* menuText[48];
-    int rowTypes[24];
+    enum { ROWS = 24 };
+    char const* menuText[ROWS * 2];
+    int rowTypes[ROWS];
     int i;
 
     if (initItemCategory != 0) {
@@ -1210,8 +1211,9 @@ static int discardMenu(int params)
     static char discardCount;
     static char maxAmount;
 
-    char const* menuText[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* menuText[ROWS * 2];
+    int rowTypes[ROWS];
     int i;
     vs_MenuItem* menuItem;
     int nextStep;
@@ -1242,7 +1244,7 @@ static int discardMenu(int params)
         break;
 
     case discardOneInit:
-        for (i = 0; i < 2; ++i) {
+        for (i = 0; i < ROWS; ++i) {
 
             menuText[i * 2] = (char*)&vs_mainMenu_itemHelp
                 [vs_mainMenu_itemHelp[i + VS_ITEMHELP_BIN_INDEX_confirmYes]];
@@ -1251,7 +1253,7 @@ static int discardMenu(int params)
             rowTypes[i] = 0;
         }
 
-        vs_mainMenu_addMenuActions(2, actionMenuDiscard, menuText, rowTypes);
+        vs_mainMenu_addMenuActions(ROWS, actionMenuDiscard, menuText, rowTypes);
 
         state = discardOne;
         break;
@@ -1420,10 +1422,10 @@ static int discardMenu(int params)
     case discardMultipleConfirm:
         if (vs_mainmenu_ready() != 0) {
 
-            char const* menuText[4];
-            int rowTypes[2];
+            char const* menuText[ROWS * 2];
+            int rowTypes[ROWS];
 
-            for (i = 0; i < 2; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 menuText[i * 2] = (char*)&vs_mainMenu_itemHelp
                     [vs_mainMenu_itemHelp[i + VS_ITEMHELP_BIN_INDEX_confirmYes]];
                 menuText[i * 2 + 1] =
@@ -1431,7 +1433,7 @@ static int discardMenu(int params)
                 rowTypes[i] = 0;
             }
 
-            vs_mainMenu_addMenuActions(2, actionMenuDiscard, menuText, rowTypes);
+            vs_mainMenu_addMenuActions(ROWS, actionMenuDiscard, menuText, rowTypes);
             state = discardMultiple;
         }
 

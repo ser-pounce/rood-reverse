@@ -147,12 +147,13 @@ static int battleAbilityUnlocked(int initialize)
     static char timeout;
     static char menuNotEntered;
 
-    char const* menuStrings[4];
-    int rowTypes[2];
-    char const* chainAbilityMenuStrings[22];
-    int chainAbilityRowTypes[11];
-    char const* defenseAbilityMenuStrings[22];
-    int defenseAbilityRowTypes[11];
+    enum { TYPE_ROWS = 2, ABILITY_ROWS = 11 };
+    char const* menuStrings[TYPE_ROWS * 2];
+    int rowTypes[TYPE_ROWS];
+    char const* chainAbilityMenuStrings[ABILITY_ROWS * 2];
+    int chainAbilityRowTypes[ABILITY_ROWS];
+    char const* defenseAbilityMenuStrings[ABILITY_ROWS * 2];
+    int defenseAbilityRowTypes[ABILITY_ROWS];
     int rowCount;
     int row;
     int i;
@@ -176,7 +177,7 @@ static int battleAbilityUnlocked(int initialize)
 
         remainingChainAbilityCount = 0;
 
-        for (i = 0; i < 11; ++i) {
+        for (i = 0; i < ABILITY_ROWS; ++i) {
             int ability = unlockableChainAbilities[i];
             if (!vs_main_actions[ability].unlocked) {
                 remainingChainAbilities[remainingChainAbilityCount++] = ability;
@@ -185,7 +186,7 @@ static int battleAbilityUnlocked(int initialize)
 
         remainingDefenseAbilityCount = 0;
 
-        for (i = 0; i < 11; ++i) {
+        for (i = 0; i < ABILITY_ROWS; ++i) {
             int ability = unlockableDefenseAbilities[i];
             if (!vs_main_actions[ability].unlocked) {
                 remainingDefenseAbilities[remainingDefenseAbilityCount++] = ability;
@@ -255,8 +256,8 @@ static int battleAbilityUnlocked(int initialize)
             rowTypes[1] = 0;
             vs_main_settings.cursorMemory = 1;
 
-            vs_mainmenu_setMenuRows(
-                2, menuRowInfo(vsSubmenuUnlockAbilityType, 0, 0), menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(TYPE_ROWS,
+                menuRowInfo(vsSubmenuUnlockAbilityType, 0, 0), menuStrings, rowTypes);
 
             state = bothRemaining;
             vs_main_settings.cursorMemory = i;

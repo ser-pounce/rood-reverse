@@ -25,8 +25,9 @@ static int simpleMapOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char const* menuStrings[6];
-    int rowTypes[3];
+    enum { ROWS = 3 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int i;
 
     if (init != 0) {
@@ -36,7 +37,7 @@ static int simpleMapOptionMenu(int init)
     switch (state) {
     case 0:
         if (vs_mainmenu_ready() != 0) {
-            for (i = 0; i < 3; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 menuStrings[i * 2] =
                     (char*)&menuStringTable[menuStringTable[i * 2 + VS_menu_INDEX_frame]];
                 menuStrings[i * 2 + 1] =
@@ -44,13 +45,13 @@ static int simpleMapOptionMenu(int init)
                                                             + VS_menu_INDEX_frameDesc]];
                 rowTypes[i] = 0;
             }
-            for (i = 0; i < 3; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 if (vs_main_settings.simpleMap == simpleMapValues[i]) {
                     rowTypes[i] |= rowTypeEmphasized;
                 }
             }
             vs_mainmenu_setMenuRows(
-                3, menuRowInfo(vsSubmenuOptionSimpleMap, 2, 0), menuStrings, rowTypes);
+                ROWS, menuRowInfo(vsSubmenuOptionSimpleMap, 2, 0), menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -85,8 +86,9 @@ static int abilityTimingOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char const* menuStrings[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int i;
 
     if (init != 0) {
@@ -96,7 +98,7 @@ static int abilityTimingOptionMenu(int init)
     switch (state) {
     case 0:
         if (vs_mainmenu_ready() != 0) {
-            for (i = 0; i < 2; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 menuStrings[i * 2] = (char*)&menuStringTable
                     [menuStringTable[i * 2 + VS_menu_INDEX_abilityTimingOn]];
                 menuStrings[i * 2 + 1] = (char*)&menuStringTable
@@ -105,7 +107,7 @@ static int abilityTimingOptionMenu(int init)
             }
             i = 1 - vs_main_settings.abilityTimingDisplay;
             rowTypes[i] |= rowTypeEmphasized;
-            vs_mainmenu_setMenuRows(2, menuRowInfo(vsSubmenuOptionAbilityTiming, 2, 0),
+            vs_mainmenu_setMenuRows(ROWS, menuRowInfo(vsSubmenuOptionAbilityTiming, 2, 0),
                 menuStrings, rowTypes);
             state = 1;
         }
@@ -141,8 +143,9 @@ static int weaponStatusOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char const* menuStrings[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int i;
 
     if (init != 0) {
@@ -152,7 +155,7 @@ static int weaponStatusOptionMenu(int init)
     switch (state) {
     case 0:
         if (vs_mainmenu_ready() != 0) {
-            for (i = 0; i < 2; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 menuStrings[i * 2] = (char*)&menuStringTable
                     [menuStringTable[i * 2 + VS_menu_INDEX_weaponStatusOn]];
                 menuStrings[i * 2 + 1] = (char*)&menuStringTable
@@ -161,8 +164,8 @@ static int weaponStatusOptionMenu(int init)
             }
             i = 1 - vs_main_settings.weaponStatChange;
             rowTypes[i] |= rowTypeEmphasized;
-            vs_mainmenu_setMenuRows(
-                2, menuRowInfo(vsSubmenuOptionWeaponStatus, 2, 0), menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(ROWS, menuRowInfo(vsSubmenuOptionWeaponStatus, 2, 0),
+                menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -197,8 +200,9 @@ static int armorStatusOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char const* menuStrings[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int i;
 
     if (init != 0) {
@@ -208,7 +212,7 @@ static int armorStatusOptionMenu(int init)
     switch (state) {
     case 0:
         if (vs_mainmenu_ready() != 0) {
-            for (i = 0; i < 2; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 menuStrings[i * 2] = (char*)&menuStringTable
                     [menuStringTable[i * 2 + VS_menu_INDEX_armorStatusOn]];
                 menuStrings[i * 2 + 1] = (char*)&menuStringTable
@@ -217,8 +221,8 @@ static int armorStatusOptionMenu(int init)
             }
             i = 1 - vs_main_settings.armorStatChange;
             rowTypes[i] |= rowTypeEmphasized;
-            vs_mainmenu_setMenuRows(
-                2, menuRowInfo(vsSubmenuOptionArmorStatus, 2, 0), menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(ROWS, menuRowInfo(vsSubmenuOptionArmorStatus, 2, 0),
+                menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -253,8 +257,9 @@ static int cursorMemoryOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char const* menuStrings[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int i;
 
     if (init != 0) {
@@ -264,7 +269,7 @@ static int cursorMemoryOptionMenu(int init)
     switch (state) {
     case 0:
         if (vs_mainmenu_ready() != 0) {
-            for (i = 0; i < 2; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 menuStrings[i * 2] = (char*)&menuStringTable
                     [menuStringTable[i * 2 + VS_menu_INDEX_cursorMemoryOn]];
                 menuStrings[i * 2 + 1] = (char*)&menuStringTable
@@ -273,8 +278,8 @@ static int cursorMemoryOptionMenu(int init)
             }
             i = 1 - vs_main_settings.cursorMemory;
             rowTypes[i] |= rowTypeEmphasized;
-            vs_mainmenu_setMenuRows(
-                2, menuRowInfo(vsSubmenuOptionCursorMemory, 2, 0), menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(ROWS, menuRowInfo(vsSubmenuOptionCursorMemory, 2, 0),
+                menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -309,8 +314,9 @@ static int informationOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char const* menuStrings[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int i;
 
     if (init != 0) {
@@ -320,7 +326,7 @@ static int informationOptionMenu(int init)
     switch (state) {
     case 0:
         if (vs_mainmenu_ready() != 0) {
-            for (i = 0; i < 2; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 menuStrings[i * 2] =
                     (char*)&menuStringTable[menuStringTable[i * 2
                                                             + VS_menu_INDEX_infoOn]];
@@ -331,8 +337,8 @@ static int informationOptionMenu(int init)
             }
             i = 1 - vs_main_settings.information;
             rowTypes[i] |= rowTypeEmphasized;
-            vs_mainmenu_setMenuRows(
-                2, menuRowInfo(vsSubmenuOptionInformation, 2, 0), menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(ROWS, menuRowInfo(vsSubmenuOptionInformation, 2, 0),
+                menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -367,8 +373,9 @@ static int puzzleModeOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char const* menuStrings[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int i;
 
     if (init != 0) {
@@ -378,7 +385,7 @@ static int puzzleModeOptionMenu(int init)
     switch (state) {
     case 0:
         if (vs_mainmenu_ready() != 0) {
-            for (i = 0; i < 2; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 menuStrings[i * 2] = (char*)&menuStringTable
                     [menuStringTable[i * 2 + VS_menu_INDEX_puzzleModeOn]];
                 menuStrings[i * 2 + 1] = (char*)&menuStringTable
@@ -387,8 +394,8 @@ static int puzzleModeOptionMenu(int init)
             }
             i = vs_main_settings.puzzleModeOff;
             rowTypes[i] |= rowTypeEmphasized;
-            vs_mainmenu_setMenuRows(
-                2, menuRowInfo(vsSubmenuOptionPuzzleMode, 2, 0), menuStrings, rowTypes);
+            vs_mainmenu_setMenuRows(ROWS, menuRowInfo(vsSubmenuOptionPuzzleMode, 2, 0),
+                menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -423,8 +430,9 @@ static int soundOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char const* menuStrings[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int i;
 
     if (init != 0) {
@@ -434,7 +442,7 @@ static int soundOptionMenu(int init)
     switch (state) {
     case 0:
         if (vs_mainmenu_ready() != 0) {
-            for (i = 0; i < 2; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 menuStrings[i * 2] =
                     (char*)&menuStringTable[menuStringTable[i * 2
                                                             + VS_menu_INDEX_stereo]];
@@ -446,7 +454,7 @@ static int soundOptionMenu(int init)
             i = vs_main_settings.monoSound;
             rowTypes[i] |= rowTypeEmphasized;
             vs_mainmenu_setMenuRows(
-                2, menuRowInfo(vsSubmenuOptionSound, 2, 0), menuStrings, rowTypes);
+                ROWS, menuRowInfo(vsSubmenuOptionSound, 2, 0), menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -481,8 +489,9 @@ static int vibrationOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char const* menuStrings[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int i;
     int currentState;
 
@@ -494,7 +503,7 @@ static int vibrationOptionMenu(int init)
     switch (currentState) {
     case 0:
         if (vs_mainmenu_ready() != 0) {
-            for (i = 0; i < 2; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 menuStrings[i * 2] =
                     (char*)&menuStringTable[menuStringTable[i * 2
                                                             + VS_menu_INDEX_vibrationOn]];
@@ -505,7 +514,7 @@ static int vibrationOptionMenu(int init)
             i = 1 - vs_main_settings.vibrationOn;
             rowTypes[i] |= rowTypeEmphasized;
             vs_mainmenu_setMenuRows(
-                2, menuRowInfo(vsSubmenuOptionVibration, 2, 0), menuStrings, rowTypes);
+                ROWS, menuRowInfo(vsSubmenuOptionVibration, 2, 0), menuStrings, rowTypes);
             state = 1;
         }
         break;
@@ -560,8 +569,9 @@ int vs_menu8_exec(u_char* state)
         exitToBattle
     };
 
-    char const* menuStrings[18];
-    int rowTypes[9];
+    enum { ROWS = 9 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int selectedRow;
     int i;
 
@@ -573,7 +583,7 @@ int vs_menu8_exec(u_char* state)
         vs_mainMenu_initInformationBox();
         // Fallthrough
     case init:
-        for (i = 0; i < 9; ++i) {
+        for (i = 0; i < ROWS; ++i) {
             menuStrings[i * 2] = (char*)&menuStringTable[menuStringTable[i * 2]];
             menuStrings[i * 2 + 1] = (char*)&menuStringTable[menuStringTable[i * 2 + 1]];
             rowTypes[i] = 0;
@@ -589,7 +599,7 @@ int vs_menu8_exec(u_char* state)
             vs_main_settings.cursorMemory = 1;
         }
         vs_mainmenu_setMenuRows(
-            9, menuRowInfo(vsSubmenuOptions, 1, 0), menuStrings, rowTypes);
+            ROWS, menuRowInfo(vsSubmenuOptions, 1, 0), menuStrings, rowTypes);
         vs_main_settings.cursorMemory = i;
         *state = 5;
         break;

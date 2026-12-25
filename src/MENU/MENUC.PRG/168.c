@@ -1684,8 +1684,9 @@ static int attachGemsMenu(int arg0)
     static u_char* attachedGems;
 
     char textBuf[0x300];
-    char const* menuText[16];
-    int rowTypes[8];
+    enum { ROWS = 8 };
+    char const* menuText[ROWS * 2];
+    int rowTypes[ROWS];
     int var_s2;
     int j;
     int i;
@@ -2024,8 +2025,9 @@ static int attachGemsTopMenu(int arg0)
     static char state;
     static char noForceCursorMemory;
 
-    char const* text[4];
-    int rowTypes[4];
+    enum { ROWS = 2 };
+    char const* text[ROWS * 2];
+    int rowTypes[ROWS * 2];
     int i;
 
     if (arg0 != 0) {
@@ -2040,7 +2042,7 @@ static int attachGemsTopMenu(int arg0)
         if (vs_mainmenu_ready() == 0) {
             break;
         }
-        for (i = 0; i < 4; ++i) {
+        for (i = 0; i < ROWS * 2; ++i) {
             text[i] = (char*)&vs_mainMenu_menu12Text
                 [vs_mainMenu_menu12Text[VS_MENU12_BIN_INDEX_weapons + i]];
             rowTypes[i] = 0;
@@ -2059,7 +2061,7 @@ static int attachGemsTopMenu(int arg0)
         }
         noForceCursorMemory = 0;
         vs_mainmenu_setMenuRows(
-            2, menuRowInfo(vsSubmenuAttachGemsTop, 2, 0), text, rowTypes);
+            ROWS, menuRowInfo(vsSubmenuAttachGemsTop, 2, 0), text, rowTypes);
         vs_main_settings.cursorMemory = i;
         state = 1;
         break;
@@ -2110,8 +2112,9 @@ static int disassembleMenu(int arg0)
     static char D_8010BC3D;
     static char isShield;
 
-    char const* menuText[16];
-    int rowTypes[8];
+    enum { ROWS = 8 };
+    char const* menuText[ROWS * 2];
+    int rowTypes[ROWS];
     int confirmation;
     int count;
     int i;
@@ -2295,8 +2298,9 @@ static int disassembleTopMenu(int arg0)
     static UNUSED char _;
     static char forceNoCursorMemory;
 
-    char const* text[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* text[ROWS * 2];
+    int rowTypes[ROWS];
     int selection;
     int itemCount;
     int i;
@@ -2311,7 +2315,7 @@ static int disassembleTopMenu(int arg0)
     switch (state) {
     case 0:
         if (vs_mainmenu_ready() != 0) {
-            for (i = 0; i < 2; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 text[i * 2] = (char*)&vs_mainMenu_menu12Text
                     [vs_mainMenu_menu12Text[i * 2 + VS_MENU12_BIN_INDEX_weapons]];
                 text[i * 2 + 1] = (char*)&vs_mainMenu_menu12Text[vs_mainMenu_menu12Text
@@ -2332,7 +2336,7 @@ static int disassembleTopMenu(int arg0)
             }
             forceNoCursorMemory = 0;
             vs_mainmenu_setMenuRows(
-                2, menuRowInfo(vsSubmenuDisassembleTop, 2, 0), text, rowTypes);
+                ROWS, menuRowInfo(vsSubmenuDisassembleTop, 2, 0), text, rowTypes);
             vs_main_settings.cursorMemory = selection;
             state = 1;
         }
@@ -2384,8 +2388,9 @@ static int renameWeaponMenu(int arg0)
     static char state;
     static char D_8010BC49;
 
-    char const* menuText[16];
-    int rowTypes[8];
+    enum { ROWS = 8 };
+    char const* menuText[ROWS * 2];
+    int rowTypes[ROWS];
     int i;
     int itemId;
     vs_MenuItem* menuItem;

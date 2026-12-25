@@ -1050,9 +1050,10 @@ static int equipMenu(int initialize)
     static int selectedRow;
     static char state;
 
-    char const* rowStrings[16];
-    int rowTypes[8];
-    char buf[768];
+    enum { ROWS = 8 };
+    char const* rowStrings[ROWS * 2];
+    int rowTypes[ROWS];
+    char buf[ROWS][96];
     int j;
     int i;
     vs_MenuItem* menuItem;
@@ -1089,7 +1090,7 @@ static int equipMenu(int initialize)
 
         selectedItemCategoryIconOnTop = 1;
 
-        for (i = 0; i < 8; ++i) {
+        for (i = 0; i < ROWS; ++i) {
             for (j = 0; j < 2; ++j) {
                 rowStrings[i * 2 + j] =
                     (char*)&menuTextTable[menuTextTable[VS_menuText_INDEX_none + j]];
@@ -1102,7 +1103,7 @@ static int equipMenu(int initialize)
         for (j = 0; j < 8; ++j, ++weapon) {
             if (weapon->isEquipped != 0) {
                 vs_mainMenu_setWeaponRowFromInventory(
-                    weapon, (char const**)rowStrings, rowTypes, buf);
+                    weapon, (char const**)rowStrings, rowTypes, buf[0]);
                 break;
             }
         }
@@ -1112,29 +1113,29 @@ static int equipMenu(int initialize)
         for (j = 0; j < 8; ++j, ++shield) {
             if (shield->isEquipped != 0) {
                 vs_mainMenu_setShieldRowFromInventory(
-                    shield, &rowStrings[2], &rowTypes[1], buf + 96);
+                    shield, &rowStrings[2], &rowTypes[1], buf[1]);
                 break;
             }
         }
 
-        for (i = 2; i < 8; ++i) {
+        for (i = 2; i < ROWS; ++i) {
             vs_InventoryArmor* armor = vs_main_inventory.armor;
 
             for (j = 0; j < 16; ++j, ++armor) {
                 if (((i != 7) + armor->limb) == i) {
                     vs_mainMenu_setArmorRowFromInventory(
-                        armor, &rowStrings[i * 2], &rowTypes[i], &buf[i * 96]);
+                        armor, &rowStrings[i * 2], &rowTypes[i], buf[i]);
                     break;
                 }
             }
         }
 
-        for (i = 0; i < 8; ++i) {
+        for (i = 0; i < ROWS; ++i) {
             rowTypes[i] |= equipMenuRowTypes[i] << 9;
         }
 
         vs_mainmenu_setMenuRows(
-            8, menuRowInfo(vsSubmenuEquip, 1, 25), &rowStrings[0], rowTypes);
+            ROWS, menuRowInfo(vsSubmenuEquip, 1, 25), &rowStrings[0], rowTypes);
         state = topMenu;
 
         break;

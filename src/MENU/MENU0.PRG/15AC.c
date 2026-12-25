@@ -194,8 +194,9 @@ int vs_menu0_exec(u_char* state)
         exit
     };
 
-    char const* menuStrings[10];
-    int rowTypes[5];
+    enum { CLASSES = 4, ROWS = CLASSES + 1 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int selectedRow;
     int j;
     int i;
@@ -244,7 +245,7 @@ int vs_menu0_exec(u_char* state)
         // Fallthrough
 
     case initSubmenu:
-        for (i = 0; i < 4; ++i) {
+        for (i = 0; i < CLASSES; ++i) {
             menuStrings[i * 2] =
                 (char*)&magicStrings[magicStrings[i * 3 + VS_magic_INDEX_warlock]];
             menuStrings[i * 2 + 1] =

@@ -678,8 +678,9 @@ int vs_menu2_exec(u_char* state)
     static char menuAnimating;
     static u_char pointsAnimStep;
 
-    char const* menuStrings[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int temp_s0;
     int val;
 
@@ -750,7 +751,7 @@ int vs_menu2_exec(u_char* state)
             }
 
             vs_mainmenu_setMenuRows(
-                2, menuRowInfo(vsSubmenuBattleAbilities, 1, 0), menuStrings, rowTypes);
+                ROWS, menuRowInfo(vsSubmenuBattleAbilities, 1, 0), menuStrings, rowTypes);
 
             vs_main_settings.cursorMemory = val;
             *state = selectType;

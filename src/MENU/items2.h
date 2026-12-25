@@ -232,14 +232,15 @@ static int itemNavigation(int initialize)
     static char ignoreCursorMemory;
     static int selectedRow;
 
+    enum { ROWS = 64 };
 #ifdef ITEMMENU
     char const** menuText;
     int* rowTypes;
     char const** sp310;
 #else
-    char const* menuText[128];
-    int rowTypes[64];
-    char const* sp310[128];
+    char const* menuText[ROWS * 2];
+    int rowTypes[ROWS];
+    char const* sp310[ROWS * 2];
 #endif
     int rowCount;
     char* indices;
@@ -283,11 +284,11 @@ loop_1:
     case none:
     case init: {
 #ifdef ITEMMENU
-        void* textBuf = vs_main_allocHeapR(72 * 96);
-        rowTypes = textBuf + 0x1800;
-        menuText = textBuf + 0x1900;
+        void* textBuf = vs_main_allocHeapR(ROWS * (96 + sizeof(int) + 2 * sizeof(char*)));
+        rowTypes = textBuf + ROWS * 96;
+        menuText = textBuf + ROWS * (96 + sizeof(int));
 #else
-        void* textBuf = vs_main_allocHeapR(64 * 96);
+        void* textBuf = vs_main_allocHeapR(ROWS * 96);
 #endif
 
         vs_mainMenu_freezeTabArrows = 1;
@@ -325,7 +326,7 @@ loop_1:
 
 #ifdef ITEMMENU
         if (vs_battle_menuLockFlags & vsMenuLockItems) {
-            for (i = 0; i < 64; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 rowTypes[i] |= rowTypeDisabled;
             }
         }
@@ -435,7 +436,7 @@ loop_1:
 #ifdef ITEMMENU
                 int* rowTypes;
 #else
-                int rowTypes[64];
+                int rowTypes[ROWS];
 #endif
                 int count;
 
@@ -444,11 +445,12 @@ loop_1:
                 }
 
 #ifdef ITEMMENU
-                textBuf = vs_main_allocHeapR(72 * 96);
-                sp310 = textBuf + 0x1900;
-                rowTypes = textBuf + 0x1800;
+                textBuf =
+                    vs_main_allocHeapR(ROWS * (96 + sizeof(int) + 2 * sizeof(char*)));
+                sp310 = textBuf + ROWS * (96 + sizeof(int));
+                rowTypes = textBuf + ROWS * 96;
 #else
-                textBuf = vs_main_allocHeapR(64 * 96);
+                textBuf = vs_main_allocHeapR(ROWS * 96);
 #endif
 
                 count = populateItemRows(itemCategory, sp310, rowTypes, textBuf);

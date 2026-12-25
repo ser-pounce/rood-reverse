@@ -139,8 +139,9 @@ static int weaponArtsMenu(int typeCursorMem)
 
     switch (state) {
     case init: {
-        char const* menuStrings[10];
-        int rowTypes[5];
+        enum { ROWS = 5 };
+        char const* menuStrings[ROWS * 2];
+        int rowTypes[ROWS];
         int rowCount;
         int cursorMemory;
 
@@ -282,8 +283,9 @@ static int weaponCategoriesMenu(int initialize)
 
     switch (state) {
     case init: {
-        char const* menuStrings[20];
-        int rowTypes[10];
+        enum { ROWS = 10 };
+        char const* menuStrings[ROWS * 2];
+        int rowTypes[ROWS];
         int i;
         int j;
 
@@ -291,7 +293,7 @@ static int weaponCategoriesMenu(int initialize)
             break;
         }
 
-        for (i = 0; i < 10; ++i) {
+        for (i = 0; i < ROWS; ++i) {
             menuStrings[i * 2] = (char*)&strings[strings[i * 3]];
             menuStrings[i * 2 + 1] = (char*)&strings[strings[i * 3 + 1]];
             rowTypes[i] = 0x04000000 * (i + 1);
@@ -309,7 +311,7 @@ static int weaponCategoriesMenu(int initialize)
         }
 
         vs_mainmenu_setMenuRows(
-            10, menuRowInfo(vsSubmenuWeaponTypes, 2, 0), menuStrings, rowTypes);
+            ROWS, menuRowInfo(vsSubmenuWeaponTypes, 2, 0), menuStrings, rowTypes);
 
         state = waitForSelection;
         break;

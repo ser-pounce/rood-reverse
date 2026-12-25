@@ -946,8 +946,9 @@ int vs_menu7_dataMenu(u_char* state)
         handleInput
     };
 
-    char const* menuStrings[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     RECT rect;
     int row;
 
@@ -967,7 +968,7 @@ int vs_menu7_dataMenu(u_char* state)
         }
     // Fallthrough
     case 5:
-        for (row = 0; row < 2; ++row) {
+        for (row = 0; row < ROWS; ++row) {
             menuStrings[row * 2] = (char*)(&textTable[textTable[row * 2]]);
             menuStrings[row * 2 + 1] =
                 (char*)(&textTable[VS_MCMAN_BIN_OFFSET_saveDisabled]);
@@ -984,7 +985,7 @@ int vs_menu7_dataMenu(u_char* state)
         }
 
         vs_mainmenu_setMenuRows(
-            2, menuRowInfo(vsSubmenuData, 1, 0), menuStrings, rowTypes);
+            ROWS, menuRowInfo(vsSubmenuData, 1, 0), menuStrings, rowTypes);
         vs_main_settings.cursorMemory = row;
         func_8008A4DC(0);
         *state = 6;

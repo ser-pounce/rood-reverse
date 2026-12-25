@@ -1620,8 +1620,9 @@ static int displaySortMenu(int arg0)
 
     enum state { init, display };
 
-    char const* sp10[48];
-    int spD0[24];
+    enum { ROWS = 24 };
+    char const* sp10[ROWS * 2];
+    int spD0[ROWS];
     int i;
     char* new_var;
 
@@ -1705,10 +1706,11 @@ static int discardMenu(int arg0)
     static char discardCount;
     static char maxAmount;
 
-    char const* discardOneText[4];
-    int discardOneRowTypes[2];
-    char const* discardMultipleText[4];
-    int discardMultipleRowTypes[2];
+    enum { ROWS = 2 };
+    char const* discardOneText[ROWS * 2];
+    int discardOneRowTypes[ROWS];
+    char const* discardMultipleText[ROWS * 2];
+    int discardMultipleRowTypes[ROWS];
     int i;
     int temp_v0_7;
     int var_v0;
@@ -1737,7 +1739,7 @@ static int discardMenu(int arg0)
         }
         break;
     case discardOneInit:
-        for (i = 0; i < 2; ++i) {
+        for (i = 0; i < ROWS; ++i) {
             discardOneText[i * 2] = (char*)&vs_mainMenu_itemHelp
                 [vs_mainMenu_itemHelp[i + VS_ITEMHELP_BIN_INDEX_confirmYes]];
             discardOneText[i * 2 + 1] = (char*)&vs_mainMenu_itemHelp[vs_mainMenu_itemHelp
@@ -1746,7 +1748,7 @@ static int discardMenu(int arg0)
         }
 
         vs_mainMenu_addMenuActions(
-            2, actionMenuDiscard, discardOneText, discardOneRowTypes);
+            ROWS, actionMenuDiscard, discardOneText, discardOneRowTypes);
         state = discardOne;
         break;
     case discardMultipleInit:
@@ -1882,7 +1884,7 @@ static int discardMenu(int arg0)
         break;
     case discardMultipleConfirm:
         if (vs_mainmenu_ready() != 0) {
-            for (i = 0; i < 2; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 discardMultipleText[i * 2] = (char*)&vs_mainMenu_itemHelp
                     [vs_mainMenu_itemHelp[i + VS_ITEMHELP_BIN_INDEX_confirmYes]];
                 discardMultipleText[i * 2 + 1] =
@@ -1891,7 +1893,7 @@ static int discardMenu(int arg0)
             }
 
             vs_mainMenu_addMenuActions(
-                2, actionMenuDiscard, discardMultipleText, discardMultipleRowTypes);
+                ROWS, actionMenuDiscard, discardMultipleText, discardMultipleRowTypes);
             state = discardMultiple;
         }
         break;
@@ -2335,8 +2337,9 @@ static int func_801072B0(int arg0)
     static int D_80109A58;
     static char D_80109A5C;
 
-    char const* sp10[4];
-    int sp20[2];
+    enum { ROWS = 2 };
+    char const* sp10[ROWS * 2];
+    int sp20[ROWS];
     int i;
     int temp_s0;
 
@@ -2353,13 +2356,13 @@ static int func_801072B0(int arg0)
 
     switch (temp_s0) {
     case 0:
-        for (i = 0; i < 2; ++i) {
+        for (i = 0; i < ROWS; ++i) {
             sp10[i * 2] = (char*)&menuTextTable[menuTextTable[8 + i]];
             sp10[i * 2 + 1] = (char*)&menuTextTable[menuTextTable[D_80109A7A + 10]];
             sp20[i] = 0;
         }
 
-        vs_mainMenu_addMenuActions(2, 3, sp10, sp20);
+        vs_mainMenu_addMenuActions(ROWS, 3, sp10, sp20);
         D_80109A5C = 1;
         break;
     case 1:

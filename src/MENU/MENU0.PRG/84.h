@@ -1,8 +1,6 @@
 #pragma once
 #include <stddef.h>
 
-#define SAVE_POINT_COUNT 48
-
 enum { teleportBaseCost = 15 };
 
 void setMPCostDirect(int costDecimal, int disabled);

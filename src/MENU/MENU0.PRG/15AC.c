@@ -24,14 +24,14 @@ static int teleportMenu(int init)
 {
     enum state { initTeleport, handleInput, returnIfReady };
 
-    static u_char availableSavePoints[SAVE_POINT_COUNT];
-    static u_short teleportCosts[SAVE_POINT_COUNT];
+    static u_char availableSavePoints[savePointCount];
+    static u_short teleportCosts[savePointCount];
     static int selectedRow;
     static int currentMp;
     static char state;
 
-    char const* menuStrings[SAVE_POINT_COUNT * 2];
-    int rowTypes[SAVE_POINT_COUNT];
+    char const* menuStrings[savePointCount * 2];
+    int rowTypes[savePointCount];
     int currentSavePoint;
     int i;
     int rowCount;
@@ -53,7 +53,7 @@ static int teleportMenu(int init)
 
         rowCount = 0;
 
-        for (i = 0; i < SAVE_POINT_COUNT; ++i) {
+        for (i = 0; i < savePointCount; ++i) {
 
             savePointState = vs_main_stateFlags.savePointStates[i];
 
@@ -85,7 +85,7 @@ static int teleportMenu(int init)
         }
 
         if (vs_battle_menuLockFlags & vsMenuLockMagic) {
-            for (i = 0; i < SAVE_POINT_COUNT; ++i) {
+            for (i = 0; i < savePointCount; ++i) {
                 rowTypes[i] |= rowTypeDisabled;
             }
         }
@@ -262,7 +262,7 @@ int vs_menu0_exec(u_char* state)
 
         if (vs_main_stateFlags.teleportationState != teleportationNotLearned) {
 
-            for (j = 0; j < SAVE_POINT_COUNT; ++j) {
+            for (j = 0; j < savePointCount; ++j) {
                 if (vs_main_stateFlags.savePointStates[j] != 0) {
                     break;
                 }
@@ -287,7 +287,7 @@ int vs_menu0_exec(u_char* state)
             }
 
             rowTypes[i++] =
-                ((j == SAVE_POINT_COUNT)
+                ((j == savePointCount)
                     || (vs_main_stateFlags.teleportationState == teleportationBlocked)
                     || (vs_battle_getSavePointId() == 0));
         }

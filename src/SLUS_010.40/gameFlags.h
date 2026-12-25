@@ -31,6 +31,8 @@ enum teleportationState {
     teleportationBlocked
 };
 
+enum { savePointCount = 48 };
+
 typedef struct {
     char clearCount;
     char difficulty;
@@ -114,7 +116,7 @@ typedef struct {
     char unk11E[23];
     char mapPaling[32];
     char unk135;
-    char savePointStates[48];
+    char savePointStates[savePointCount];
     char unk186[48];
     char unk1B6[393]; // Start of inventory flags?
     char unk33F[65];

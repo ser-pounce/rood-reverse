@@ -1320,7 +1320,7 @@ static void displayCurrentLoot(int x)
  */
 static void populateLootItem(int lootIndex)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
     int itemIndex = lootList[lootIndex].itemIndex;
 

@@ -946,7 +946,7 @@ int vs_menu7_dataMenu(u_char* state)
         handleInput
     };
 
-    char* menuStrings[4];
+    char const* menuStrings[4];
     int rowTypes[2];
     RECT rect;
     int row;

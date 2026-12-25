@@ -82,7 +82,7 @@ void func_80102C94(int arg0)
     vs_mainMenu_hideMenu = 1;
 }
 
-static void setMenuRows(int rowCount, int highlightedRow, char** strings)
+static void setMenuRows(int rowCount, int highlightedRow, char const* strings[])
 {
     int rowTypes[rowCount];
     int i;
@@ -136,7 +136,7 @@ static UNUSED void func_80102E48(char* text)
     menuItem->fontColor = 1;
 }
 
-static UNUSED func_80102E9C(void) { vs_mainMenu_clearMenuExcept(8); }
+static void UNUSED func_80102E9C(void) { vs_mainMenu_clearMenuExcept(8); }
 
 static void menuReady(void) { vs_mainmenu_ready(); }
 
@@ -463,7 +463,7 @@ static int topMenu(int init)
 {
     enum state { initRows, selectRow };
 
-    char* strings[28];
+    char const* strings[28];
     int i;
 
     if (init != 0) {

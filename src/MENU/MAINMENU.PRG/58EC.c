@@ -51,7 +51,7 @@ TextHeader textHeaders[2];
 char vs_mainMenu_containerEmptyBackup;
 
 void vs_mainMenu_addMenuActions(
-    int rowCount, int subMenuId, char* menuText[], int rowTypes[])
+    int rowCount, int subMenuId, char const* menuText[], int rowTypes[])
 {
     int scrollableRows;
 
@@ -117,7 +117,7 @@ void vs_mainMenu_addMenuActions(
     sortItemsTextBuf = vs_main_allocHeapR(rowCount * 128);
 
     for (i = 0; i < rowCount; ++i) {
-        char* text;
+        char const* text;
 
         ((ItemsText*)sortItemsTextBuf)[i].menuRowFlags = rowTypes[i];
 
@@ -468,7 +468,7 @@ void vs_mainMenu_initInformationBox(void)
     }
 }
 
-void vs_mainmenu_setInformationMessage(char* message)
+void vs_mainmenu_setInformationMessage(char const* message)
 {
 #pragma vsstring(start)
     static char infoMessage[] =
@@ -797,7 +797,8 @@ static char subMenuPage = 0;
 static char menuRowExtraWidth = 0;
 static u_short subMenuRowCount = 0;
 
-void vs_mainmenu_setMenuRows(int rowCount, int rowInfo, char* strings[], int rowTypes[])
+void vs_mainmenu_setMenuRows(
+    int rowCount, int rowInfo, char const* strings[], int rowTypes[])
 {
     int temp_v1_2;
     int var_v0;
@@ -863,7 +864,7 @@ void vs_mainmenu_setMenuRows(int rowCount, int rowInfo, char* strings[], int row
     itemsText = vs_main_allocHeapR(rowCount * 128);
 
     for (i = 0; i < rowCount; ++i) {
-        char* text;
+        char const* text;
 
         ((ItemsText*)itemsText)[i].menuRowFlags = rowTypes[i];
 

@@ -1104,7 +1104,7 @@ static int topMenu(int initialize)
     static int state;
     static int selectedRow;
 
-    char* menuText[8];
+    char const* menuText[8];
     int i;
 
     if (initialize != 0) {

@@ -64,7 +64,7 @@ static int getParentShieldIndex(int itemCategory, int itemIndex)
  * @return Item count
  */
 static int populateItemRows(
-    int itemCategory, char* menuText[], int rowTypes[], char* textBuf)
+    int itemCategory, char const* menuText[], int rowTypes[], char* textBuf)
 {
     int i;
     char* indices = vs_mainMenu_inventoryIndices[itemCategory];
@@ -233,13 +233,13 @@ static int itemNavigation(int initialize)
     static int selectedRow;
 
 #ifdef ITEMMENU
-    char** menuText;
+    char const** menuText;
     int* rowTypes;
-    char** sp310;
+    char const** sp310;
 #else
-    char* menuText[128];
+    char const* menuText[128];
     int rowTypes[64];
-    char* sp310[128];
+    char const* sp310[128];
 #endif
     int rowCount;
     char* indices;
@@ -654,7 +654,7 @@ loop_1:
 
     case populateActions: {
 #ifdef ITEMMENU
-        char* sp310[12];
+        char const* sp310[12];
 #endif
         int rowType;
 

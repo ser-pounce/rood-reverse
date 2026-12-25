@@ -233,7 +233,7 @@ static void drawGemInfo(vs_UiEquipment* gem)
  * Prints the blade description.
  */
 static void initBladeDescription(
-    vs_UiEquipment* blade, char* menuText[], UNUSED int rowTypes[])
+    vs_UiEquipment* blade, char const* menuText[], UNUSED int rowTypes[])
 {
     char* str;
 
@@ -258,7 +258,8 @@ static void initBladeDescription(
 /**
  * Prints the grip description.
  */
-static void initGripInfo(vs_UiEquipment* grip, char* menuText[], UNUSED int rowTypes[])
+static void initGripInfo(
+    vs_UiEquipment* grip, char const* menuText[], UNUSED int rowTypes[])
 {
     char* str;
 
@@ -278,7 +279,8 @@ static void initGripInfo(vs_UiEquipment* grip, char* menuText[], UNUSED int rowT
 /**
  * Prints the gem description.
  */
-static void initGemInfo(vs_UiEquipment* gem, char* menuText[], UNUSED int rowTypes[])
+static void initGemInfo(
+    vs_UiEquipment* gem, char const* menuText[], UNUSED int rowTypes[])
 {
     vs_battle_memcpy(vs_battle_stringBuf,
         &vs_mainMenu_itemHelp[vs_mainMenu_itemHelp[gem->id - 261
@@ -295,9 +297,9 @@ static char* limbStatuses[] = { "DYING", "BAD", "AVERAGE", "GOOD", "EXCELLENT", 
  *
  * @return The description text.
  */
-static char* drawWeaponInfoRow(int row, vs_UiWeapon* weapon)
+static char const* drawWeaponInfoRow(int row, vs_UiWeapon* weapon)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
 
     menuText[1] = (char*)&vs_mainMenu_itemHelp[VS_ITEMHELP_BIN_OFFSET_noGems];
@@ -341,9 +343,9 @@ static char* drawWeaponInfoRow(int row, vs_UiWeapon* weapon)
  *
  * @return The description text.
  */
-static char* drawShieldInfoRow(int row, vs_UiShield* shield)
+static char const* drawShieldInfoRow(int row, vs_UiShield* shield)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
 
     menuText[1] = (char*)&vs_mainMenu_itemHelp[VS_ITEMHELP_BIN_OFFSET_noGems];
@@ -354,7 +356,7 @@ static char* drawShieldInfoRow(int row, vs_UiShield* shield)
 
     } else if (row < 4) {
         if (shield->gems[row - 1].id != 0) {
-            initGemInfo(&shield->gems[row - 1], (char**)&menuText, &rowType);
+            initGemInfo(&shield->gems[row - 1], menuText, &rowType);
             drawGemInfo(&shield->gems[row - 1]);
         } else {
             vs_mainMenu_renderDpPpBars(8);
@@ -370,9 +372,9 @@ static char* drawShieldInfoRow(int row, vs_UiShield* shield)
  *
  * @return The description text.
  */
-static char* drawArmorInfoRow(vs_UiArmor* arg0)
+static char const* drawArmorInfoRow(vs_UiArmor* arg0)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
 
     vs_mainMenu_setArmorRow(arg0, menuText, &rowType, vs_battle_stringBuf);
@@ -385,9 +387,9 @@ static char* drawArmorInfoRow(vs_UiArmor* arg0)
  *
  * @return The description text.
  */
-static char* drawAccessoryInfoRow(vs_UiAccessory* arg0)
+static char const* drawAccessoryInfoRow(vs_UiAccessory* arg0)
 {
-    char* menuText[2];
+    char const* menuText[2];
     vs_InventoryArmor armor;
     int rowType[2];
 
@@ -1360,7 +1362,7 @@ static void initUi(int selectedRow, int classAffinity)
  */
 static void setWeaponRow(int row, vs_UiWeapon* weapon, int init)
 {
-    char* menuText[2];
+    char const* menuText[2];
     u_int rowType;
 
     int xOffset = 158;
@@ -1420,7 +1422,7 @@ static void setWeaponRow(int row, vs_UiWeapon* weapon, int init)
  */
 static void setShieldRow(int row, vs_UiShield* shield, int init)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
     int gemSlot = row - 1;
 
@@ -1492,7 +1494,7 @@ static int equipmentDetailScreen(int row)
     static char equipmentDetailRowToRender;
     static char equipmentDetailSelectedElement;
 
-    char* sp18[2];
+    char const* sp18[2];
     vs_InventoryArmor armor;
     u_int sp48;
     int limbs;
@@ -1502,7 +1504,7 @@ static int equipmentDetailScreen(int row)
     int i;
     int var_s2;
     int newSelection;
-    char* var_s3;
+    char const* var_s3;
     int previousSelection;
     vs_MenuItem* menuItem;
     unsigned char state;
@@ -1889,7 +1891,7 @@ static int equipmentScreen(int element)
     static char equipmentScreenState;
     static u_char timer;
 
-    char* rowStrings[18];
+    char const* rowStrings[18];
     int rowTypes[9];
     char equipmentDescriptions[9][96];
     vs_InventoryArmor sp3E0;
@@ -1964,8 +1966,8 @@ static int equipmentScreen(int element)
         temp_s1_2 = vs_main_settings.cursorMemory;
         vs_main_settings.cursorMemory = 1;
 
-        vs_mainmenu_setMenuRows(rowCount, menuRowInfo(vsSubmenuStatusEquipment, 1, 25),
-            (char**)rowStrings, rowTypes);
+        vs_mainmenu_setMenuRows(
+            rowCount, menuRowInfo(vsSubmenuStatusEquipment, 1, 25), rowStrings, rowTypes);
 
         vs_main_settings.cursorMemory = temp_s1_2;
 

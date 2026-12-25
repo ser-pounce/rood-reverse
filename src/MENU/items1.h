@@ -36,7 +36,7 @@ static void initMenuLayout(int selectedItem, int classAffinityType)
 /**
  * Updates the UI after a new page is selected with L1 / R1
  */
-static void switchItemStatusPage(int row, char* text[], u_int rowType, int page)
+static void switchItemStatusPage(int row, char const* text[], u_int rowType, int page)
 {
     vs_MenuItem* menuItem;
 
@@ -107,7 +107,7 @@ static int weaponStatusView(int itemInfo)
     static u_char itemIndex;
     static char _;
 
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
     int newIndex;
     int i;
@@ -203,7 +203,7 @@ static int bladeStatusView(int itemInfo)
     static char itemRow;
     static u_char itemIndex;
 
-    char* meunText[2];
+    char const* menuText[2];
     int rowType;
     int newIndex;
 
@@ -253,9 +253,9 @@ static int bladeStatusView(int itemInfo)
             bladeToDisplay = getItemIndex(1, newIndex);
 
             vs_mainMenu_setBladeRow(&vs_main_inventory.blades[bladeToDisplay - 1],
-                meunText, &rowType, vs_battle_stringBuf);
+                menuText, &rowType, vs_battle_stringBuf);
             vs_mainMenu_setStatsFromBlade(bladeToDisplay);
-            switchItemStatusPage(itemRow, meunText, rowType, newIndex);
+            switchItemStatusPage(itemRow, menuText, rowType, newIndex);
         }
         break;
 
@@ -286,7 +286,7 @@ static int gripStatusView(int itemInfo)
     static u_char itemIndex;
     static char _;
 
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
 
     if (itemInfo != 0) {
@@ -374,7 +374,7 @@ static int shieldStatusView(int itemInfo)
     static u_char itemIndex;
     static char _;
 
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
     int newIndex;
     int i;
@@ -472,7 +472,7 @@ static int armorStatusView(int itemInfo)
     static char itemRow;
     static u_char itemIndex;
 
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
     int newIndex;
 
@@ -562,7 +562,7 @@ static int gemStatusView(int itemInfo)
     static char itemRow;
     static u_char itemIndex;
 
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
     int newIndex;
 
@@ -1100,7 +1100,7 @@ static int sortItems(int initItemCategory)
     static u_char state;
     static u_char itemCategory;
 
-    char* menuText[48];
+    char const* menuText[48];
     int rowTypes[24];
     int i;
 
@@ -1210,7 +1210,7 @@ static int discardMenu(int params)
     static char discardCount;
     static char maxAmount;
 
-    char* menuText[4];
+    char const* menuText[4];
     int rowTypes[2];
     int i;
     vs_MenuItem* menuItem;
@@ -1420,7 +1420,7 @@ static int discardMenu(int params)
     case discardMultipleConfirm:
         if (vs_mainmenu_ready() != 0) {
 
-            char* menuText[4];
+            char const* menuText[4];
             int rowTypes[2];
 
             for (i = 0; i < 2; ++i) {

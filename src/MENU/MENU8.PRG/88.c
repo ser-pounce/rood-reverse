@@ -25,7 +25,7 @@ static int simpleMapOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char* menuStrings[6];
+    char const* menuStrings[6];
     int rowTypes[3];
     int i;
 
@@ -85,7 +85,7 @@ static int abilityTimingOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char* menuStrings[4];
+    char const* menuStrings[4];
     int rowTypes[2];
     int i;
 
@@ -141,7 +141,7 @@ static int weaponStatusOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char* menuStrings[4];
+    char const* menuStrings[4];
     int rowTypes[2];
     int i;
 
@@ -197,7 +197,7 @@ static int armorStatusOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char* menuStrings[4];
+    char const* menuStrings[4];
     int rowTypes[2];
     int i;
 
@@ -253,7 +253,7 @@ static int cursorMemoryOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char* menuStrings[4];
+    char const* menuStrings[4];
     int rowTypes[2];
     int i;
 
@@ -309,7 +309,7 @@ static int informationOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char* menuStrings[4];
+    char const* menuStrings[4];
     int rowTypes[2];
     int i;
 
@@ -367,7 +367,7 @@ static int puzzleModeOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char* menuStrings[4];
+    char const* menuStrings[4];
     int rowTypes[2];
     int i;
 
@@ -423,7 +423,7 @@ static int soundOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char* menuStrings[4];
+    char const* menuStrings[4];
     int rowTypes[2];
     int i;
 
@@ -481,7 +481,7 @@ static int vibrationOptionMenu(int init)
     static int state = 0;
     static int selectedRow = 0;
 
-    char* menuStrings[4];
+    char const* menuStrings[4];
     int rowTypes[2];
     int i;
     int currentState;
@@ -560,7 +560,7 @@ int vs_menu8_exec(u_char* state)
         exitToBattle
     };
 
-    char* menuStrings[18];
+    char const* menuStrings[18];
     int rowTypes[9];
     int selectedRow;
     int i;

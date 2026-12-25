@@ -18,7 +18,7 @@
 
 vs_MenuItem* vs_mainMenu_initWeaponDetailsRow(int row, int weaponIndex, int slide)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
     int menuItemId;
 
@@ -83,7 +83,7 @@ vs_MenuItem* vs_mainMenu_initWeaponDetailsRow(int row, int weaponIndex, int slid
 
 vs_MenuItem* vs_mainMenu_initShieldDetailsRow(int row, int shieldIndex, int slide)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
 
     vs_MenuItem* menuItem = NULL;
@@ -99,8 +99,8 @@ vs_MenuItem* vs_mainMenu_initShieldDetailsRow(int row, int shieldIndex, int slid
         gem = shield->gems[xOffset];
 
         if (gem != 0) {
-            vs_mainMenu_setGemRow(&vs_mainMenu_gems[gem - 1], (char**)&menuText, &rowType,
-                vs_battle_stringBuf);
+            vs_mainMenu_setGemRow(
+                &vs_mainMenu_gems[gem - 1], menuText, &rowType, vs_battle_stringBuf);
         }
 
         xOffset = 151;
@@ -131,7 +131,7 @@ vs_MenuItem* vs_mainMenu_initShieldDetailsRow(int row, int shieldIndex, int slid
 u_char vs_mainMenu_weaponHands[] = { 0, 0, 1, 0, 1, 0, 1, 1, 1, 0 };
 
 void vs_mainMenu_setWeaponRow(
-    vs_UiWeapon* weapon, char* menuText[], int* rowType, void* buf)
+    vs_UiWeapon* weapon, char const* menuText[], int* rowType, void* buf)
 {
     int maxStatRank;
 
@@ -170,7 +170,7 @@ void vs_mainMenu_setWeaponRow(
 }
 
 void vs_mainMenu_setWeaponRowFromInventory(
-    vs_InventoryWeapon* weapon, char* menuText[], int* rowType, void* buf)
+    vs_InventoryWeapon* weapon, char const* menuText[], int* rowType, void* buf)
 {
     vs_UiWeapon uiWeapon;
 
@@ -186,7 +186,7 @@ void vs_mainMenu_setWeaponRowFromInventory(
 }
 
 void vs_mainMenu_setBladeRow(
-    vs_InventoryBlade* blade, char* menuText[], int* rowType, void* buf)
+    vs_InventoryBlade* blade, char const* menuText[], int* rowType, void* buf)
 {
     vs_battle_printfArgs.strings[9] =
         (char*)&vs_mainMenu_itemNames[blade->material - 1 + VS_ITEMNAME_BIN_INDEX_wood];
@@ -210,7 +210,7 @@ void vs_mainMenu_setBladeRow(
 }
 
 void vs_mainMenu_setGripRow(
-    vs_InventoryGrip* grip, char* menuText[], int* rowType, void* buf)
+    vs_InventoryGrip* grip, char const* menuText[], int* rowType, void* buf)
 {
     u_short* id;
     vs_battle_printfArgs.strings[5] = (char*)&vs_mainMenu_itemHelp
@@ -227,7 +227,7 @@ void vs_mainMenu_setGripRow(
 }
 
 void vs_mainMenu_setShieldRow(
-    vs_UiShield* shield, char* menuText[], int* rowType, void* buf)
+    vs_UiShield* shield, char const* menuText[], int* rowType, void* buf)
 {
     int maxStatRank;
 
@@ -260,7 +260,7 @@ void vs_mainMenu_setShieldRow(
 }
 
 void vs_mainMenu_setShieldRowFromInventory(
-    vs_InventoryShield* shield, char* menuText[], int* rowType, void* buf)
+    vs_InventoryShield* shield, char const* menuText[], int* rowType, void* buf)
 {
     vs_UiShield uiShield;
 
@@ -273,7 +273,8 @@ void vs_mainMenu_setShieldRowFromInventory(
     vs_mainMenu_setShieldRow(&uiShield, menuText, rowType, buf);
 }
 
-void vs_mainMenu_setArmorRow(vs_UiArmor* armor, char* menuText[], int* rowType, void* buf)
+void vs_mainMenu_setArmorRow(
+    vs_UiArmor* armor, char const* menuText[], int* rowType, void* buf)
 {
     int stats;
     int maxStatRank;
@@ -316,7 +317,7 @@ void vs_mainMenu_setArmorRow(vs_UiArmor* armor, char* menuText[], int* rowType, 
 }
 
 void vs_mainMenu_setArmorRowFromInventory(
-    vs_InventoryArmor* armor, char* menuText[], int* rowType, void* buf)
+    vs_InventoryArmor* armor, char const* menuText[], int* rowType, void* buf)
 {
     vs_UiArmor uiArmor;
 
@@ -325,7 +326,7 @@ void vs_mainMenu_setArmorRowFromInventory(
 }
 
 void vs_mainMenu_setGemRow(
-    vs_InventoryGem* gem, char* menuText[], int* rowType, void* buf)
+    vs_InventoryGem* gem, char const* menuText[], int* rowType, void* buf)
 {
     vs_battle_memcpy(buf,
         vs_mainMenu_itemHelp
@@ -338,7 +339,7 @@ void vs_mainMenu_setGemRow(
 }
 
 void vs_mainMenu_setMiscRow(
-    vs_InventoryMisc* misc, char* menuText[], int* rowType, void* buf)
+    vs_InventoryMisc* misc, char const* menuText[], int* rowType, void* buf)
 {
     vs_battle_memcpy(buf,
         vs_mainMenu_itemHelp
@@ -555,9 +556,9 @@ void vs_mainMenu_setStatsFromGem(int gemIndex)
  * @param row
  * @return Pointer to description.
  */
-static char* weaponStatusView(int row)
+static char const* weaponStatusView(int row)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
     int gem;
     int weaponId;
@@ -619,9 +620,9 @@ static char* weaponStatusView(int row)
  * @param row
  * @return Pointer to description.
  */
-static char* bladeStatusView(UNUSED int arg0)
+static char const* bladeStatusView(UNUSED int arg0)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
 
     vs_mainMenu_setBladeRow(&vs_mainMenu_blades[vs_mainMenu_currentStatusViewItem - 1],
@@ -637,9 +638,9 @@ static char* bladeStatusView(UNUSED int arg0)
  * @param row
  * @return Pointer to description.
  */
-static char* gripStatusView(UNUSED int arg0)
+static char const* gripStatusView(UNUSED int arg0)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
 
     vs_mainMenu_setGripRow(&vs_mainMenu_grips[vs_mainMenu_currentStatusViewItem - 1],
@@ -655,9 +656,9 @@ static char* gripStatusView(UNUSED int arg0)
  * @param row
  * @return Pointer to description.
  */
-static char* shieldStatusView(int arg0)
+static char const* shieldStatusView(int arg0)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
     int gem;
     int temp_s2;
@@ -702,9 +703,9 @@ static char* shieldStatusView(int arg0)
  * @param row
  * @return Pointer to description.
  */
-static char* armorStatusView(UNUSED int arg0)
+static char const* armorStatusView(UNUSED int arg0)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
 
     vs_mainMenu_setArmorRowFromInventory(
@@ -721,9 +722,9 @@ static char* armorStatusView(UNUSED int arg0)
  * @param row
  * @return Pointer to description.
  */
-static char* gemStatusView(UNUSED int arg0)
+static char const* gemStatusView(UNUSED int arg0)
 {
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
 
     vs_mainMenu_setGemRow(&vs_mainMenu_gems[vs_mainMenu_currentStatusViewItem - 1],
@@ -838,14 +839,14 @@ int vs_mainMenu_statusViewCursorPositions[] = { vs_getXY(66, 28), vs_getXY(-4, 2
 
 void vs_mainMenu_renderStatusView(void)
 {
-    static char* (*statusViewDispatch[])(int row) = { weaponStatusView, bladeStatusView,
-        gripStatusView, shieldStatusView, armorStatusView, armorStatusView,
-        gemStatusView };
+    static char const* (*statusViewDispatch[])(int row) = { weaponStatusView,
+        bladeStatusView, gripStatusView, shieldStatusView, armorStatusView,
+        armorStatusView, gemStatusView };
 
     static char cursorAnimStep = 0;
     static char previousItem = 0;
 
-    char* infoMsg;
+    char const* infoMsg;
     u_int selectedElement = vs_mainMenu_selectedStatusViewElement;
     int direction = 0;
     int i = selectedElement;

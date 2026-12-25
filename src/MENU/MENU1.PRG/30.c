@@ -139,7 +139,7 @@ static int weaponArtsMenu(int typeCursorMem)
 
     switch (state) {
     case init: {
-        char* menuStrings[10];
+        char const* menuStrings[10];
         int rowTypes[5];
         int rowCount;
         int cursorMemory;
@@ -282,7 +282,7 @@ static int weaponCategoriesMenu(int initialize)
 
     switch (state) {
     case init: {
-        char* menuStrings[20];
+        char const* menuStrings[20];
         int rowTypes[10];
         int i;
         int j;

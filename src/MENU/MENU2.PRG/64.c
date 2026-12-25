@@ -678,7 +678,7 @@ int vs_menu2_exec(u_char* state)
     static char menuAnimating;
     static u_char pointsAnimStep;
 
-    char* menuStrings[4];
+    char const* menuStrings[4];
     int rowTypes[2];
     int temp_s0;
     int val;

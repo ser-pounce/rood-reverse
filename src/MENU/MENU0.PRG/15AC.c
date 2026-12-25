@@ -30,7 +30,7 @@ static int teleportMenu(int init)
     static int currentMp;
     static char state;
 
-    char* menuStrings[SAVE_POINT_COUNT * 2];
+    char const* menuStrings[SAVE_POINT_COUNT * 2];
     int rowTypes[SAVE_POINT_COUNT];
     int nearestSavePoint;
     int i;
@@ -173,11 +173,6 @@ static void setMenuHeader(void)
     vs_mainMenu_initInformationBox();
 }
 
-/**
- * Module entrypoint.
- *
- * @return Returns 1 if menu is exiting for any reason, 0 otherwise
- */
 int vs_menu0_exec(u_char* state)
 {
     enum state {
@@ -199,7 +194,7 @@ int vs_menu0_exec(u_char* state)
         exit
     };
 
-    char* menuStrings[10];
+    char const* menuStrings[10];
     int rowTypes[5];
     int selectedRow;
     int j;

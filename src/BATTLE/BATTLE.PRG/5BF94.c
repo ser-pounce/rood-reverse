@@ -2550,7 +2550,7 @@ void vs_battle_initInformationTextBox(enum informationTextBoxHeader header)
 vs_MenuItem* vs_battle_getMenuItem(int id) { return vs_battle_menuItems + id; }
 
 vs_MenuItem* vs_battle_setMenuItem(
-    int row, int x, int y, int w, int backgroundColor, char* text)
+    int row, int x, int y, int w, int backgroundColor, char const* text)
 {
     vs_MenuItem* menuItem;
     vs_MenuItem* var_a0;

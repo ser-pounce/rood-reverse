@@ -488,7 +488,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
     int i;
     int rowCount;
     int* rowTypes;
-    char** menuText;
+    char const** menuText;
     void* buf;
     vs_MenuItem* menuItem;
 

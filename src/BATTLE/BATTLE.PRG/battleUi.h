@@ -227,7 +227,7 @@ vs_MenuItem* vs_battle_getMenuItem(int row);
  * @return The populated row.
  */
 vs_MenuItem* vs_battle_setMenuItem(
-    int row, int x, int y, int w, int backgroundColor, char* text);
+    int row, int x, int y, int w, int backgroundColor, char const* text);
 void vs_battle_renderMenuItem(vs_MenuItem*);
 int func_800C930C(int);
 /**

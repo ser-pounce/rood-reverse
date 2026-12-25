@@ -181,7 +181,7 @@ enum spellClass {
 
 #define SPELL_MENU_INIT(CLASS, SPELL_NAME)                                               \
     {                                                                                    \
-        char* menuStrings[SPELL_COUNT(CLASS) * 2];                                       \
+        char const* menuStrings[SPELL_COUNT(CLASS) * 2];                                 \
         int rowTypes[SPELL_COUNT(CLASS)];                                                \
                                                                                          \
         if (!vs_battle_shortcutInvoked && !vs_mainmenu_ready()) {                        \

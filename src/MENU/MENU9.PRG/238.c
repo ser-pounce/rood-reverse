@@ -175,7 +175,7 @@ VS_HIDDEN(renderScrollableMenuItem);
  * Stores the current cursor position and page and sets
  * the next menu rows.
  */
-void setRows(int rowCount, int absoluteRow, char* text[])
+void setRows(int rowCount, int absoluteRow, char const* text[])
 {
     int rowTypes[rowCount];
     int i;

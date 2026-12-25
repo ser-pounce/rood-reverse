@@ -19,7 +19,7 @@
 
 enum copyContainerFlags { copyContainerFlagsCopy = 0x10 };
 static int copyContainerItem(int, vs_ContainerData*, int, vs_ContainerData*);
-static int func_80106C64(int, char**, int*, char*);
+static int func_80106C64(int, char const**, int*, char*);
 
 void vs_menuD_initUiWeapon(
     vs_UiWeapon* target, vs_InventoryWeapon* source, vs_ContainerData* container)
@@ -773,7 +773,7 @@ static void func_80104034(int arg0, int arg1)
     vs_mainMenu_renderEquipStats(1);
 }
 
-static void func_80104078(int arg0, char** arg1, u_int arg2, int arg3)
+static void func_80104078(int arg0, char const* arg1[], u_int arg2, int arg3)
 {
     vs_MenuItem* menuItem;
 
@@ -807,8 +807,8 @@ static void func_80104170(int arg0)
     }
 }
 
-static void setWeaponUi(
-    vs_ContainerData* container, char** rowStrings, int* rowTypes, char* buf, int index)
+static void setWeaponUi(vs_ContainerData* container, char const* rowStrings[],
+    int* rowTypes, char* buf, int index)
 {
     vs_UiWeapon weapon;
 
@@ -817,8 +817,8 @@ static void setWeaponUi(
     rowStrings[0] = container->weapons[index].name;
 }
 
-static void setShieldUi(
-    vs_ContainerData* container, char** rowStrings, int* rowTypes, char* buf, int index)
+static void setShieldUi(vs_ContainerData* container, char const* rowStrings[],
+    int* rowTypes, char* buf, int index)
 {
     vs_UiShield shield;
 
@@ -836,7 +836,7 @@ static int weaponNavigation(int weaponIndex)
 
     enum state { init, animate, handleInput, exit };
 
-    char* text[2];
+    char const* text[2];
     int rowId;
     int selectedWeapon;
     int i;
@@ -908,7 +908,7 @@ static int bladeNavigation(int bladeIndex)
 
     enum state { init, animate, handleInput, exit };
 
-    char* text[2];
+    char const* text[2];
     int sp18;
     int selectedBlade;
     int temp_v0_3;
@@ -972,7 +972,7 @@ static int gripNavigation(int arg0)
     static u_char D_80109A3C;
     static char D_80109A3D;
 
-    char* sp10[2];
+    char const* sp10[2];
     int sp18;
     int temp_v0_2;
     int temp_v0_3;
@@ -1042,7 +1042,7 @@ static int shieldNavigation(int arg0)
     static u_char D_80109A41;
     static char D_80109A42;
 
-    char* sp18[2];
+    char const* sp18[2];
     int sp20;
     int temp_v0_2;
     int i;
@@ -1114,7 +1114,7 @@ static int armorNavigation(int arg0)
     static char D_80109A45;
     static u_char D_80109A46;
 
-    char* sp10[2];
+    char const* sp10[2];
     int sp18;
     int temp_v0_2;
     int temp_v0_3;
@@ -1180,7 +1180,7 @@ static int gemNavigation(int arg0)
     static u_char D_80109A49;
     static u_char D_80109A4A;
 
-    char* sp10[2];
+    char const* sp10[2];
     int sp18;
     int temp_v0_2;
     int temp_v0_3;
@@ -1620,7 +1620,7 @@ static int displaySortMenu(int arg0)
 
     enum state { init, display };
 
-    char* sp10[48];
+    char const* sp10[48];
     int spD0[24];
     int i;
     char* new_var;
@@ -1705,9 +1705,9 @@ static int discardMenu(int arg0)
     static char discardCount;
     static char maxAmount;
 
-    char* discardOneText[4];
+    char const* discardOneText[4];
     int discardOneRowTypes[2];
-    char* discardMultipleText[4];
+    char const* discardMultipleText[4];
     int discardMultipleRowTypes[2];
     int i;
     int temp_v0_7;
@@ -2142,7 +2142,8 @@ static void func_80106A50(void)
     }
 }
 
-static int func_80106C64(int itemCategory, char** text, int* rowTypes, char* textBuf)
+static int func_80106C64(
+    int itemCategory, char const** text, int* rowTypes, char* textBuf)
 {
     int itemCount;
     u_short* indices;
@@ -2207,7 +2208,7 @@ static int func_80106C64(int itemCategory, char** text, int* rowTypes, char* tex
             rowTypes[i] |= rowType;
         }
     } else {
-        char** t;
+        char const** t;
         int* r;
         indices = getContainerIndicesOffset(itemCategory, vs_menuD_containerData);
         if (itemCategory == 6) {
@@ -2334,7 +2335,7 @@ static int func_801072B0(int arg0)
     static int D_80109A58;
     static char D_80109A5C;
 
-    char* sp10[4];
+    char const* sp10[4];
     int sp20[2];
     int i;
     int temp_s0;
@@ -2412,9 +2413,9 @@ static int func_80107490(int arg0)
     int* temp_s1_3;
     int* temp_s1_4;
     int* temp_s6;
-    char** temp_s0_2;
-    char** temp_s3_7;
-    char** temp_s5;
+    char const** temp_s0_2;
+    char const** temp_s3_7;
+    char const** temp_s5;
     u_short* temp_s1;
     void* temp_v0_19;
     void* temp_v0_7;
@@ -2853,7 +2854,7 @@ loop_1:
         ++temp_s2;
         D_80109A60[temp_s2] = 5;
         vs_mainMenu_addMenuActions(
-            temp_s2, var_s4 + 0x59, (char**)&sp10, (int*)vs_battle_rowTypeBuf);
+            temp_s2, var_s4 + 0x59, (char const**)&sp10, (int*)vs_battle_rowTypeBuf);
         D_80109A68 = 9;
         break;
     case 9:

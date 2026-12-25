@@ -147,11 +147,11 @@ static int battleAbilityUnlocked(int initialize)
     static char timeout;
     static char menuNotEntered;
 
-    char* menuStrings[4];
+    char const* menuStrings[4];
     int rowTypes[2];
-    char* chainAbilityMenuStrings[22];
+    char const* chainAbilityMenuStrings[22];
     int chainAbilityRowTypes[11];
-    char* defenseAbilityMenuStrings[22];
+    char const* defenseAbilityMenuStrings[22];
     int defenseAbilityRowTypes[11];
     int rowCount;
     int row;

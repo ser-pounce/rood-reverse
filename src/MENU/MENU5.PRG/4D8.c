@@ -138,7 +138,7 @@ static int currentMapRow = -1;
  *
  * - Bit 7: Disables highlighting the current map
  */
-static void configureMapMenu(int rowCount, int currentMap, char* menuText[])
+static void configureMapMenu(int rowCount, int currentMap, char const* menuText[])
 {
     int rowTypes[rowCount];
     int i;
@@ -994,7 +994,7 @@ static int mapSelectionMenu(int initialize)
     static int state;
     static int selectedMap;
 
-    char* menuText[64];
+    char const* menuText[64];
     int mapCount;
     int currentMap;
     int i;

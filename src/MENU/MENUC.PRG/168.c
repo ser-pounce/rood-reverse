@@ -454,7 +454,7 @@ static char rowInfoUnused;
  * @param text Title and description pointers, two entries per row.
  * @param rowTypes Packed row flags and display metadata, one value per row.
  */
-static void populateItemsList(int count, char** text, int* rowTypes)
+static void populateItemsList(int count, char const* text[], int* rowTypes)
 {
     int j;
     int i;
@@ -816,7 +816,7 @@ static int assembleBladeMenu(int params)
     int bladeCount;
     int i;
     void* textBuf;
-    char** menuText;
+    char const** menuText;
     int itemId;
     vs_InventoryBlade* blade = NULL;
     vs_InventoryGrip* grip = NULL;
@@ -936,7 +936,7 @@ static int assembleGripMenu(int params)
     int gripCount;
     int i;
     void* textBuf;
-    char** menuText;
+    char const** menuText;
     int itemId;
 
     vs_InventoryGrip* grip = NULL;
@@ -1057,7 +1057,7 @@ static int attachGem(int params)
     int itemId;
     int gemCount;
     void* textBuf;
-    char** menuText;
+    char const** menuText;
 
     vs_InventoryGem* gem = NULL;
 
@@ -1181,7 +1181,7 @@ static int assembleMenu(int arg0)
     static char gripToAssemble;
     static char gemInfo[4];
 
-    char* menuText[2];
+    char const* menuText[2];
     int sp20;
     int itemInfo;
     int itemSlot;
@@ -1247,7 +1247,7 @@ static int assembleMenu(int arg0)
         menuItem->targetPosition0 = 155;
         menuItem = vs_battle_setMenuItem(11, 327, 34, 158, menuItemBgBlue,
             bladeToAssemble == 0
-                ? (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_blades]
+                ? (char const*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_blades]
                 : vs_mainMenu_itemNames[blade->id]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 162;
@@ -1259,7 +1259,7 @@ static int assembleMenu(int arg0)
         }
         menuItem = vs_battle_setMenuItem(0xC, 0x147, 0x32, 0x9E, menuItemBgBlue,
             gripToAssemble == 0
-                ? (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_grips]
+                ? (char const*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_grips]
                 : vs_mainMenu_itemNames[vs_main_inventory.grips[gripToAssemble - 1].id]);
         menuItem->state = 2;
         menuItem->fontColor = gripToAssemble == 0;
@@ -1274,7 +1274,7 @@ static int assembleMenu(int arg0)
             int v = gemInfo[i];
             menuItem = vs_battle_setMenuItem(i + 0xD, 0x14E, 0x42 + i * 0x10, 0x97,
                 menuItemBgBlue,
-                v == 0 ? (char*)(vs_mainMenu_menu12Text + 0x421)
+                v == 0 ? (char const*)(vs_mainMenu_menu12Text + 0x421)
                        : vs_mainMenu_itemNames[vs_main_inventory.gems[v - 1].id]);
             menuItem->state = 2;
             menuItem->targetPosition0 = 0xA9;
@@ -1684,7 +1684,7 @@ static int attachGemsMenu(int arg0)
     static u_char* attachedGems;
 
     char textBuf[0x300];
-    char* menuText[16];
+    char const* menuText[16];
     int rowTypes[8];
     int var_s2;
     int j;
@@ -2024,7 +2024,7 @@ static int attachGemsTopMenu(int arg0)
     static char state;
     static char noForceCursorMemory;
 
-    char* text[4];
+    char const* text[4];
     int rowTypes[4];
     int i;
 
@@ -2110,7 +2110,7 @@ static int disassembleMenu(int arg0)
     static char D_8010BC3D;
     static char isShield;
 
-    char* menuText[16];
+    char const* menuText[16];
     int rowTypes[8];
     int confirmation;
     int count;
@@ -2295,7 +2295,7 @@ static int disassembleTopMenu(int arg0)
     static UNUSED char _;
     static char forceNoCursorMemory;
 
-    char* text[4];
+    char const* text[4];
     int rowTypes[2];
     int selection;
     int itemCount;
@@ -2384,7 +2384,7 @@ static int renameWeaponMenu(int arg0)
     static char state;
     static char D_8010BC49;
 
-    char* menuText[16];
+    char const* menuText[16];
     int rowTypes[8];
     int i;
     int itemId;
@@ -2702,7 +2702,7 @@ static vs_MenuItem* setItemRow(int itemType, int index)
 {
     vs_MenuItem* menuItem = vs_battle_setMenuItem(0, 155, 18, 165, menuItemBgBlue,
         (index == 0
-                ? (char*)&vs_mainMenu_menu12Text
+                ? (char const*)&vs_mainMenu_menu12Text
                       [vs_mainMenu_menu12Text[itemType + VS_MENU12_BIN_INDEX_newBlade]]
                 : vs_mainMenu_itemNames[index]));
     menuItem->highlighted = 1;
@@ -2811,7 +2811,7 @@ static int selectBlade(int arg0)
     int count;
     int i;
     char* textBuf;
-    char** menuText;
+    char const** menuText;
     int temp_a0;
     int itemId;
     vs_InventoryBlade* blade = NULL;
@@ -2835,7 +2835,7 @@ static int selectBlade(int arg0)
         }
 
         textBuf = vs_main_allocHeapR(0x72C);
-        menuText = (char**)(textBuf + 0x6A4);
+        menuText = (char const**)(textBuf + 0x6A4);
 
         if (blade == NULL) {
             menuText[0] = (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_blade];
@@ -2947,7 +2947,7 @@ static int combineBladeMenu(int arg0)
     static char D_8010BC63;
     static char D_8010BC64;
 
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
     int itemId;
     int var_s1;
@@ -3007,10 +3007,11 @@ static int combineBladeMenu(int arg0)
                 blade = &vs_main_inventory.blades[var_s1 - 1];
             }
 
-            menuItem = vs_battle_setMenuItem(i + 11, 334, 34 + i * 16, 151,
-                menuItemBgBlue,
-                var_s1 == 0 ? (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_blade]
-                            : vs_mainMenu_itemNames[blade->id]);
+            menuItem =
+                vs_battle_setMenuItem(i + 11, 334, 34 + i * 16, 151, menuItemBgBlue,
+                    var_s1 == 0
+                        ? (char const*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_blade]
+                        : vs_mainMenu_itemNames[blade->id]);
             menuItem->state = 2;
             menuItem->targetPosition0 = 169;
 
@@ -3405,7 +3406,7 @@ static void initCombineShields(int arg0)
  * Builds a shield list row while temporarily hiding its installed gems.
  */
 static void initUiShield(
-    vs_InventoryShield* shield, char** menuText, int* rowTypes, char* stringBuf)
+    vs_InventoryShield* shield, char const** menuText, int* rowTypes, char* stringBuf)
 {
     int gems = *(int*)shield->gems;
     *(int*)shield->gems = 0;
@@ -3427,7 +3428,7 @@ static int selectShields(int arg0)
     static char state;
     static char D_8010BC6D;
 
-    char** menuText;
+    char const** menuText;
     int rowType;
     int i;
     void* stringBuf;
@@ -3569,7 +3570,7 @@ static int combineShieldMenu(int arg0)
     static char D_8010BC6F;
     static char D_8010BC70;
 
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
     int itemId_3;
     int var_a0;
@@ -3634,9 +3635,9 @@ static int combineShieldMenu(int arg0)
 
             temp_v0 = vs_battle_setMenuItem(i + 0xB, 0x14E, 0x22 + i * 0x10, 0x97,
                 menuItemBgBlue,
-                (temp_s1 == 0
-                        ? (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_shield]
-                        : vs_mainMenu_itemNames[shield0->base.id]));
+                (temp_s1 == 0 ? (char const*)&vs_mainMenu_menu12Text
+                                    [VS_MENU12_BIN_OFFSET_shield]
+                              : vs_mainMenu_itemNames[shield0->base.id]));
             temp_v0->state = 2;
             temp_v0->targetPosition0 = 0xA9;
 
@@ -4023,7 +4024,7 @@ static int initUiArmor(int arg0)
     static char D_8010BC78;
     static char D_8010BC79;
 
-    char** sp10;
+    char const** sp10;
     int var_s4;
     int i;
     char* temp_v0;
@@ -4049,7 +4050,7 @@ static int initUiArmor(int arg0)
         if (vs_mainmenu_ready() != 0) {
             s0_2 = itemId;
             temp_v0 = vs_main_allocHeapR(0x72CU);
-            sp10 = (char**)(temp_v0 + 0x6A4);
+            sp10 = (char const**)(temp_v0 + 0x6A4);
             if (var_s2 == NULL) {
                 sp10[0] = (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_armor];
                 sp10[1] =
@@ -4145,7 +4146,7 @@ static int combineArmorMenu(int arg0)
     static char D_8010BC7B;
     static char D_8010BC7C;
 
-    char* menuText[2];
+    char const* menuText[2];
     int rowType;
     int itemId;
     int temp_v0_6;
@@ -4197,8 +4198,9 @@ static int combineArmorMenu(int arg0)
                 armor = &vs_main_inventory.armor[var_s1 - 1];
             }
             temp_v0 = vs_battle_setMenuItem(i + 11, 334, 34 + i * 16, 151, menuItemBgBlue,
-                var_s1 == 0 ? (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_armor]
-                            : vs_mainMenu_itemNames[armor->id]);
+                var_s1 == 0
+                    ? (char const*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_armor]
+                    : vs_mainMenu_itemNames[armor->id]);
             temp_v0->state = 2;
             temp_v0->targetPosition0 = 169;
 
@@ -4461,7 +4463,7 @@ static int combineTopMenu(int arg0)
     static char state;
     static char forceNoCursorMemory;
 
-    char* text[6];
+    char const* text[6];
     int selectedRow;
     int i;
     int temp_s1;
@@ -4481,10 +4483,11 @@ static int combineTopMenu(int arg0)
                 text[i * 2] = (char*)&vs_mainMenu_menu12Text
                     [vs_mainMenu_menu12Text[i + VS_MENU12_BIN_INDEX_blade]];
                 text[i * 2 + 1] =
-                    count < 2 ? (char*)&vs_mainMenu_menu12Text[vs_mainMenu_menu12Text
-                                        [VS_MENU12_BIN_INDEX_noItems - (count * 4)]]
-                              : (char*)&vs_mainMenu_menu12Text[vs_mainMenu_menu12Text
-                                        [i + VS_MENU12_BIN_INDEX_combineBlades]];
+                    count < 2
+                        ? (char const*)&vs_mainMenu_menu12Text[vs_mainMenu_menu12Text
+                                  [VS_MENU12_BIN_INDEX_noItems - (count * 4)]]
+                        : (char*)&vs_mainMenu_menu12Text[vs_mainMenu_menu12Text
+                                  [i + VS_MENU12_BIN_INDEX_combineBlades]];
                 vs_battle_rowTypeBuf[i] = count < 2;
             }
 
@@ -4553,7 +4556,7 @@ int vs_menuC_exec(u_char* state)
 {
     static char D_8010BC7F;
 
-    char* menuText[12];
+    char const* menuText[12];
     int i;
     int selectedRow;
     vs_MenuItem* menuItem;

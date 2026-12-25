@@ -240,14 +240,12 @@ static UNUSED void setMenuRow10(char* text)
 /**
  * Unused, possibly copied from another menu.
  */
-static UNUSED void clearMenuExceptRow8(void);
-static void clearMenuExceptRow8(void) { vs_mainMenu_clearMenuExcept(8); }
+static UNUSED void clearMenuExceptRow8(void) { vs_mainMenu_clearMenuExcept(8); }
 
 /**
  * Unused, possibly copied from another menu.
  */
-static UNUSED void menuReady(void);
-static void menuReady(void) { vs_mainmenu_ready(); }
+static UNUSED void menuReady(void) { vs_mainmenu_ready(); }
 
 int vs_menu9_exec(u_char* state)
 {

@@ -79,15 +79,13 @@ void vs_mainMenu_initInventory(void)
     }
 }
 
-static UNUSED void noop(void);
-static void noop(void) { }
+static UNUSED void noop(void) { }
 
 /**
  * Processes the object queue in the hope of finding a free slot.
  * Unused.
  */
-static UNUSED int getNextEmptyObjectDataSlot(void);
-static int getNextEmptyObjectDataSlot(void)
+static UNUSED int getNextEmptyObjectDataSlot(void)
 {
     vs_battle_processObjectDataQueue();
     return vs_battle_getEmptyObjectDataSlot();

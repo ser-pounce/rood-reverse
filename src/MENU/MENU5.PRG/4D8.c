@@ -212,8 +212,7 @@ static void setMenuItemMapName(char* mapName, char fontColor)
 /**
  * Clears all rows except the title, unused.
  */
-static UNUSED void clearMenu(void);
-static void clearMenu(void) { vs_mainMenu_clearMenuExcept(5); }
+static UNUSED void clearMenu(void) { vs_mainMenu_clearMenuExcept(5); }
 
 static void menuReady(void) { vs_mainmenu_ready(); }
 
@@ -1056,8 +1055,7 @@ static int mapSelectionMenu(int initialize)
 /**
  * Unused, purpose unclear.
  */
-static UNUSED void func_8010467C(int* data);
-static void func_8010467C(int* data)
+static UNUSED void func_8010467C(int* data)
 {
     int count;
     int i;

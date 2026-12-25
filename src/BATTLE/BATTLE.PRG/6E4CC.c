@@ -763,8 +763,7 @@ int func_800D7EF4(void)
     return ret;
 }
 
-static UNUSED void func_800D7FB4(int arg0, int arg1);
-static void func_800D7FB4(int lba, int size)
+static UNUSED void func_800D7FB4(int lba, int size)
 {
     vs_battle_pFileLoadContext.lba = lba;
     vs_battle_pFileLoadContext.size = size;

@@ -70,8 +70,7 @@ static void fadeMenuUpper(void);
 static void fadeMenuLower(void);
 static void drawControlsBg(int x, int y, int w, int h);
 
-static UNUSED void func_80102C94(int arg0);
-void func_80102C94(int arg0)
+static UNUSED void func_80102C94(int arg0)
 {
     if (arg0 != 0) {
         vs_mainMenu_setMenuCommand(menuActionMenu);

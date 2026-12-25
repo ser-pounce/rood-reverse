@@ -5752,8 +5752,7 @@ int vs_battle_randUniformInt(int arg0, int arg1)
     return arg0;
 }
 
-UNUSED int absMax3(int arg0, int arg1, int arg2);
-int absMax3(int arg0, int arg1, int arg2)
+static UNUSED int absMax3(int arg0, int arg1, int arg2)
 {
     int var_v0;
     int new_var = 0;
@@ -5773,8 +5772,7 @@ int absMax3(int arg0, int arg1, int arg2)
     return arg0;
 }
 
-UNUSED int absMax2(int arg0, int arg1);
-int absMax2(int arg0, int arg1)
+static UNUSED int absMax2(int arg0, int arg1)
 {
     int abs0 = arg0 >= 0 ? arg0 : -arg0;
 
@@ -5836,8 +5834,7 @@ int func_800CFE1C(short* arg0, int arg1)
     return (((arg0[1] - new_var) * arg1) >> 7) + new_var;
 }
 
-UNUSED void addSVectorToVector(SVECTOR* svec, VECTOR* vec, VECTOR* out);
-void addSVectorToVector(SVECTOR* svec, VECTOR* vec, VECTOR* out)
+static UNUSED void addSVectorToVector(SVECTOR* svec, VECTOR* vec, VECTOR* out)
 {
     int v = svec->vy;
     out->vx = vec->vx + svec->vx;

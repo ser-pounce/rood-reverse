@@ -604,8 +604,7 @@ static vs_LoadFileContext plgFiles[] = { PLG_NONE, PLG_NONE, PLG_NONE, PLG_NONE,
  * Invokes all effect entry points.
  * Probably a dev artifact, calling this in-game will presumably crash.
  */
-UNUSED int func_800F9800(func_800D4910_t* arg0, u_int arg1, int arg2);
-int func_800F9800(func_800D4910_t* arg0, u_int arg1, int arg2)
+static UNUSED int func_800F9800(func_800D4910_t* arg0, u_int arg1, int arg2)
 {
     vs_effect_analyze_0(NULL, 2, 0);
     vs_effect_solidShock_0(NULL, 2, 0);

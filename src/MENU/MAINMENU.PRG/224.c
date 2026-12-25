@@ -288,8 +288,7 @@ int vs_mainMenu_getTileActorOffset(u_int arg0, u_int arg1, int* arg2)
     return ret;
 }
 
-static UNUSED int func_800FA238(u_int arg0, u_int arg1, int arg2);
-static int func_800FA238(u_int arg0, u_int arg1, int arg2)
+static UNUSED int func_800FA238(u_int arg0, u_int arg1, int arg2)
 {
     int i;
     D_800F45E0_t** var_t0 = D_800F45E0;

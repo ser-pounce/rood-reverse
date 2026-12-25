@@ -91,7 +91,7 @@ enum menuStates {
 typedef struct {
     char currentMenu;
     char returnState;
-    char executeAbilityType;
+    char resumeState;
     char loading;
     vs_CdQueueSlot* cdQueue;
 } vs_MenuState;

@@ -358,7 +358,7 @@ int vs_menu0_exec(u_char* state)
 
     case initWarlockMenu:
         setMenuHeader();
-        vs_battle_setMenuItem(0xA, 0x140, 0x22, 0x7E, menuItemBgTeal,
+        vs_battle_setMenuItem(10, 320, 34, 126, menuItemBgTeal,
             (char*)(magicStrings + VS_magic_OFFSET_warlock))
             ->highlighted = 1;
         warlockMagicMenu(2);
@@ -375,7 +375,7 @@ int vs_menu0_exec(u_char* state)
 
         if (i > 0) {
             vs_battle_menuResult.params.value = i;
-            vs_battle_menuState.executeAbilityType = 6;
+            vs_battle_menuState.resumeState = initWarlockMenu;
             *state = executeMagic;
         } else {
             if (i == -2) {
@@ -389,7 +389,7 @@ int vs_menu0_exec(u_char* state)
 
     case initShamanMenu:
         setMenuHeader();
-        vs_battle_setMenuItem(11, 320, 34, 0x7E, menuItemBgTeal,
+        vs_battle_setMenuItem(11, 320, 34, 126, menuItemBgTeal,
             (char*)(magicStrings + VS_magic_OFFSET_shaman))
             ->highlighted = 1;
         shamanMagicMenu(2);
@@ -406,7 +406,7 @@ int vs_menu0_exec(u_char* state)
 
         if (i > 0) {
             vs_battle_menuResult.params.value = i;
-            vs_battle_menuState.executeAbilityType = 8;
+            vs_battle_menuState.resumeState = initShamanMenu;
             *state = executeMagic;
         } else {
             if (i == -2) {
@@ -420,7 +420,7 @@ int vs_menu0_exec(u_char* state)
 
     case initSorcererMenu:
         setMenuHeader();
-        vs_battle_setMenuItem(12, 320, 34, 0x7E, menuItemBgTeal,
+        vs_battle_setMenuItem(12, 320, 34, 126, menuItemBgTeal,
             (char*)(magicStrings + VS_magic_OFFSET_sorcerer))
             ->highlighted = 1;
         sorcererMagicMenu(2);
@@ -437,7 +437,7 @@ int vs_menu0_exec(u_char* state)
 
         if (i > 0) {
             vs_battle_menuResult.params.value = i;
-            vs_battle_menuState.executeAbilityType = 10;
+            vs_battle_menuState.resumeState = initSorcererMenu;
             *state = executeMagic;
         } else {
             if (i == -2) {
@@ -451,7 +451,7 @@ int vs_menu0_exec(u_char* state)
 
     case initEnchanterMenu:
         setMenuHeader();
-        vs_battle_setMenuItem(13, 320, 34, 0x7E, menuItemBgTeal,
+        vs_battle_setMenuItem(13, 320, 34, 126, menuItemBgTeal,
             (char*)(magicStrings + VS_magic_OFFSET_enchanter))
             ->highlighted = 1;
         enchanterMagicMenu(2);
@@ -468,7 +468,7 @@ int vs_menu0_exec(u_char* state)
 
         if (i > 0) {
             vs_battle_menuResult.params.value = i;
-            vs_battle_menuState.executeAbilityType = 12;
+            vs_battle_menuState.resumeState = initEnchanterMenu;
             *state = executeMagic;
         } else {
             if (i == -2) {

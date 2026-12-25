@@ -1233,7 +1233,8 @@ int vs_menu3_exec(u_char* state)
         itemsTop,
         equip,
         quit = 9,
-        quitToBattle
+        quitToBattle,
+        resumeAfterItem = 13
     };
 
     static char D_80109649 = 0;
@@ -1317,7 +1318,7 @@ int vs_menu3_exec(u_char* state)
                 vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
                 func_8008A4DC(1);
 
-                vs_battle_menuState.executeAbilityType = 13;
+                vs_battle_menuState.resumeState = resumeAfterItem;
                 *state = 12;
 
                 func_800CB654(0);
@@ -1471,7 +1472,7 @@ int vs_menu3_exec(u_char* state)
 
         break;
 
-    case 13:
+    case resumeAfterItem:
         D_80109649 = 1;
         *state = none;
 

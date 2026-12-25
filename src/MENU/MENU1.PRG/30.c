@@ -407,7 +407,7 @@ int vs_menu1_exec(u_char* state)
                 weaponCategoriesMenu(1);
             } else {
                 vs_battle_menuResult.params.value = selectedRow;
-                vs_battle_menuState.executeAbilityType = 5;
+                vs_battle_menuState.resumeState = artsInitWithTitle;
                 *state = executeArt;
             }
         } else if (selectedRow != menuSelectionQuit) {

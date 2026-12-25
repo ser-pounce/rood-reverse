@@ -3437,7 +3437,7 @@ void func_800CAB40(void)
     } else {
         vs_battle_menuState.currentMenu = vs_battle_menuState.returnState;
         vs_battle_submenuStates[vs_battle_menuState.returnState & 0xF] =
-            vs_battle_menuState.executeAbilityType;
+            vs_battle_menuState.resumeState;
     }
     if (D_800F4FDB == 0) {
         func_8007DFF0(0x1A, 3, 6);

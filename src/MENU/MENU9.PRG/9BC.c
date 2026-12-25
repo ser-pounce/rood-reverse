@@ -2209,11 +2209,12 @@ static void renderBossRushRecords(int selected)
     for (i = 0; i < 8; ++i, ++var_s1) {
         if (var_s1->animationState != 0) {
             if (!(--var_s1->animationState)) {
-                menuItem = vs_battle_setMenuItem(
-                    i, 0x140, 0x32 + i * 0x10, 0x88, menuItemBgBlue, var_s1->title);
+                menuItem = vs_battle_setMenuItem(i, menuStartX,
+                    menuTopY + (i + 2) * menuRowHeight, 0x88, menuItemBgBlue,
+                    var_s1->title);
                 menuItem->unselectable = var_s1->disabled;
                 menuItem->state = 2;
-                menuItem->targetPosition0 = 0xC2;
+                menuItem->targetPosition0 = menuRowX;
             }
         } else if (vs_battle_getMenuItem(i)->state == 1) {
             ++var_s7;

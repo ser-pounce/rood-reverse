@@ -200,11 +200,11 @@ static int mapSelection(void)
 
 static void setMenuItemMapName(char* mapName, char fontColor)
 {
-    vs_MenuItem* menuItem =
-        vs_battle_setMenuItem(10, 320, 34, 0x8C, menuItemBgTeal, mapName);
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(
+        10, menuStartX, menuSubtitleY, menuTitleWidth, menuItemBgTeal, mapName);
 
     menuItem->state = 2;
-    menuItem->targetPosition0 = 0xB4;
+    menuItem->targetPosition0 = menuTitleX;
     menuItem->highlighted = 1;
     menuItem->fontColor = fontColor;
 }
@@ -2261,7 +2261,7 @@ static void renderDoorName(int x, int y, int doorId)
     insertLine(linePivotX, mapLabelY + 8, 194, mapLabelY + 8);
 
     menuItem = vs_battle_setMenuItem(
-        0, 194, mapLabelY, 128, menuItemBgBlue, (char*)&doors[doors[doorId]]);
+        0, menuRowX, mapLabelY, 128, menuItemBgBlue, (char*)&doors[doors[doorId]]);
     menuItem->backgroundColor = menuItemBgPurple;
 
     mapLabelY -= 16;

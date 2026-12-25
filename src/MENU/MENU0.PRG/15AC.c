@@ -163,10 +163,11 @@ static int teleportMenu(int init)
  */
 static void setMenuHeader(void)
 {
-    vs_MenuItem* menuItem = vs_battle_setMenuItem(0, 320, 18, 140, menuItemBgTeal,
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(0, menuStartX, menuTopY, menuTitleWidth,
+        menuItemBgTeal,
         (char*)&vs_battle_menuStrings[vs_battle_menuStrings[VS_menuStrings_INDEX_magic]]);
     menuItem->state = 2;
-    menuItem->targetPosition0 = 180;
+    menuItem->targetPosition0 = menuTitleX;
     menuItem->highlighted = 1;
 
     vs_mainMenu_setMenuCommand(menuActionMenu);
@@ -214,8 +215,8 @@ int vs_menu0_exec(u_char* state)
         if (i != 0) {
             enum shortcutMagicMenu { warlock = 1, shaman, sorcerer, enchanter };
 
-            vs_battle_setMenuItem(i + 9, 320, 34, 140, menuItemBgTeal,
-                (char*)&magicStrings[magicStrings[(i * 3) - 3]])
+            vs_battle_setMenuItem(i + 9, menuStartX, menuSubtitleY, menuTitleWidth,
+                menuItemBgTeal, (char*)&magicStrings[magicStrings[(i * 3) - 3]])
                 ->highlighted = 1;
 
             switch (i) {
@@ -358,7 +359,7 @@ int vs_menu0_exec(u_char* state)
 
     case initWarlockMenu:
         setMenuHeader();
-        vs_battle_setMenuItem(10, 320, 34, 126, menuItemBgTeal,
+        vs_battle_setMenuItem(10, menuStartX, menuSubtitleY, menuRowWidth, menuItemBgTeal,
             (char*)(magicStrings + VS_magic_OFFSET_warlock))
             ->highlighted = 1;
         warlockMagicMenu(2);
@@ -389,7 +390,7 @@ int vs_menu0_exec(u_char* state)
 
     case initShamanMenu:
         setMenuHeader();
-        vs_battle_setMenuItem(11, 320, 34, 126, menuItemBgTeal,
+        vs_battle_setMenuItem(11, menuStartX, menuSubtitleY, menuRowWidth, menuItemBgTeal,
             (char*)(magicStrings + VS_magic_OFFSET_shaman))
             ->highlighted = 1;
         shamanMagicMenu(2);
@@ -420,7 +421,7 @@ int vs_menu0_exec(u_char* state)
 
     case initSorcererMenu:
         setMenuHeader();
-        vs_battle_setMenuItem(12, 320, 34, 126, menuItemBgTeal,
+        vs_battle_setMenuItem(12, menuStartX, menuSubtitleY, menuRowWidth, menuItemBgTeal,
             (char*)(magicStrings + VS_magic_OFFSET_sorcerer))
             ->highlighted = 1;
         sorcererMagicMenu(2);
@@ -451,7 +452,7 @@ int vs_menu0_exec(u_char* state)
 
     case initEnchanterMenu:
         setMenuHeader();
-        vs_battle_setMenuItem(13, 320, 34, 126, menuItemBgTeal,
+        vs_battle_setMenuItem(13, menuStartX, menuSubtitleY, menuRowWidth, menuItemBgTeal,
             (char*)(magicStrings + VS_magic_OFFSET_enchanter))
             ->highlighted = 1;
         enchanterMagicMenu(2);

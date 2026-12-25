@@ -45,10 +45,10 @@ static void setMenuTitle(int id, int textTableOffset)
         y = 34;
     }
 
-    menuItem = vs_battle_setMenuItem(
-        id, 320, y, 140, menuItemBgTeal, (char*)&vs_mainMenu_menu12Text[textTableOffset]);
+    menuItem = vs_battle_setMenuItem(id, menuStartX, y, menuTitleWidth, menuItemBgTeal,
+        (char*)&vs_mainMenu_menu12Text[textTableOffset]);
     menuItem->state = menuItemStateSlideX;
-    menuItem->targetPosition0 = 180;
+    menuItem->targetPosition0 = menuTitleX;
     menuItem->highlighted = 1;
 }
 
@@ -118,8 +118,8 @@ static int popSelectionHistory(int index)
 static void initMenuItem(int TextOffset, int icon)
 {
     int a0;
-    vs_MenuItem* menuItem = vs_battle_setMenuItem(
-        32, -164, 18, 164, menuItemBgTeal, (char*)&vs_mainMenu_menu12Text[TextOffset]);
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(32, -164, menuTopY, 164, menuItemBgTeal,
+        (char*)&vs_mainMenu_menu12Text[TextOffset]);
     menuItem->state = 5;
     menuItem->targetPosition0 = 16;
     menuItem->highlighted = 1;
@@ -181,12 +181,12 @@ static int confirmationPrompt(int arg0)
     switch (state) {
     case 0:
     case 1:
-        menuItem = vs_battle_setMenuItem(state + 29, 320, (state * 16) + 146, 320 - 194,
-            menuItemBgBlue,
+        menuItem = vs_battle_setMenuItem(state + 29, menuStartX,
+            menuTopY + (state + 8) * menuRowHeight, menuRowWidth, menuItemBgBlue,
             (char*)&vs_mainMenu_menu12Text
                 [vs_mainMenu_menu12Text[state + VS_MENU12_BIN_INDEX_optionYes]]);
         menuItem->state = 2;
-        menuItem->targetPosition0 = 194;
+        menuItem->targetPosition0 = menuRowX;
         ++state;
         break;
     case 2:
@@ -260,10 +260,11 @@ static int confirmCombine(int arg0)
         if (state == cancelCombinePos) {
             text = &vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_cancelCombine];
         }
-        menuItem = vs_battle_setMenuItem(
-            state + 29, 320, (state * 16) + 130, 320 - 194, menuItemBgBlue, (char*)text);
+        menuItem = vs_battle_setMenuItem(state + 29, menuStartX,
+            menuTopY + (state + 7) * menuRowHeight, menuRowWidth, menuItemBgBlue,
+            (char*)text);
         menuItem->state = 2;
-        menuItem->targetPosition0 = 194;
+        menuItem->targetPosition0 = menuRowX;
         ++state;
         break;
     case 3:
@@ -503,7 +504,8 @@ static void populateItemsList(int count, char const* text[], int* rowTypes)
     }
 
     j = rowTypes[0];
-    menuItem = vs_battle_setMenuItem(20, 155, 18, 165, menuItemBgBlue, (char*)itemsList);
+    menuItem =
+        vs_battle_setMenuItem(20, 155, menuTopY, 165, menuItemBgBlue, (char*)itemsList);
     menuItem->unselectable = j & 1;
     menuItem->rowIcon = j >> 26;
     menuItem->material = (j >> 16) & 7;
@@ -538,8 +540,8 @@ static void navigateItemsList(int arg0)
         if (itemsListState == listItemCount) {
             itemsListState = 16;
         } else {
-            menuItem = vs_battle_setMenuItem(itemsListState + 20, 320,
-                (itemsListState * 16) + 18, 151, menuItemBgBlue,
+            menuItem = vs_battle_setMenuItem(itemsListState + 20, menuStartX,
+                menuTopY + itemsListState * menuRowHeight, 151, menuItemBgBlue,
                 (char*)&itemsList[itemsListState * 64]);
             menuItem->state = 2;
             menuItem->targetPosition0 = 169;
@@ -676,8 +678,8 @@ static void navigateItemsList(int arg0)
 
                     for (i = 1;;) {
                         int v0;
-                        menuItem = vs_battle_setMenuItem(i + 20, 169, i * 16 + 18, 151,
-                            menuItemBgBlue,
+                        menuItem = vs_battle_setMenuItem(i + 20, 169,
+                            menuTopY + i * menuRowHeight, 151, menuItemBgBlue,
                             (char*)&itemsList[(i + itemsListWindow) * 64]);
                         menuItem->gradientState = *(unksp18 + (i + itemsListWindow));
                         v0 = itemsListWindow;
@@ -775,7 +777,7 @@ static void assembleBladeMenuHeader(int bladeGrip)
     int blade = (bladeGrip >> 4) & 0x3F;
     int grip = (bladeGrip >> 10) & 0x3F;
     bladeGrip &= 0xF;
-    menuItem = vs_battle_setMenuItem(32, 16, 18, 164, menuItemBgTeal,
+    menuItem = vs_battle_setMenuItem(32, 16, menuTopY, 164, menuItemBgTeal,
         (char*)(&vs_mainMenu_menu12Text
                 [vs_mainMenu_menu12Text[bladeGrip + VS_MENU12_BIN_INDEX_assemble]]));
     menuItem->rowIcon = 24;
@@ -793,7 +795,7 @@ static void initMenuHeader(int arg0)
     vs_MenuItem* menuItem = vs_battle_getMenuItem(arg0);
     menuItem->state = 4;
     menuItem->targetPosition0 = 155;
-    menuItem->targetPosition1 = 18;
+    menuItem->targetPosition1 = menuTopY;
 }
 
 static char availableItems[64];
@@ -1240,7 +1242,7 @@ static int assembleMenu(int arg0)
         }
         break;
     case 1:
-        menuItem = vs_battle_setMenuItem(0xA, 0x140, 0x12, 0xA5, menuItemBgBlue,
+        menuItem = vs_battle_setMenuItem(0xA, menuStartX, menuTopY, 0xA5, menuItemBgBlue,
             (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_weapon]);
         menuItem->state = 2;
         menuItem->highlighted = 1;
@@ -1272,8 +1274,8 @@ static int assembleMenu(int arg0)
 
         for (i = 0; i < gemSlots; ++i) {
             int v = gemInfo[i];
-            menuItem = vs_battle_setMenuItem(i + 0xD, 0x14E, 0x42 + i * 0x10, 0x97,
-                menuItemBgBlue,
+            menuItem = vs_battle_setMenuItem(i + 0xD, 0x14E,
+                menuTopY + (i + 3) * menuRowHeight, 0x97, menuItemBgBlue,
                 v == 0 ? (char const*)(vs_mainMenu_menu12Text + 0x421)
                        : vs_mainMenu_itemNames[vs_main_inventory.gems[v - 1].id]);
             menuItem->state = 2;
@@ -1331,8 +1333,8 @@ static int assembleMenu(int arg0)
                     vs_battle_playMenuLeaveSfx();
                     selectedOption = itemSlot - 1;
                     menuItem = vs_battle_setMenuItem(itemSlot + 10,
-                        itemSlot < 3 ? 162 : 169, (itemSlot * 16) + 18, 151,
-                        menuItemBgBlue, (char*)&vs_mainMenu_menu12Text[itemInfo]);
+                        itemSlot < 3 ? 162 : 169, menuTopY + itemSlot * menuRowHeight,
+                        151, menuItemBgBlue, (char*)&vs_mainMenu_menu12Text[itemInfo]);
                     menuItem->highlighted = 1;
                     menuItem->fontColor = 1;
                     setUiStats(bladeToAssemble, gripToAssemble);
@@ -1603,9 +1605,9 @@ static int assembleMenu(int arg0)
  */
 static void addGemSelector(UNUSED int arg0, int arg1)
 {
-    vs_MenuItem* temp_v0 =
-        vs_battle_setMenuItem(arg1 + 10, 320, (arg1 * 16) + 18, 320 - 169, menuItemBgBlue,
-            (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_gems]);
+    vs_MenuItem* temp_v0 = vs_battle_setMenuItem(arg1 + 10, menuStartX,
+        menuTopY + arg1 * menuRowHeight, 320 - 169, menuItemBgBlue,
+        (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_gems]);
     temp_v0->state = 2;
     temp_v0->targetPosition0 = 169;
     temp_v0->fontColor = 1;
@@ -1771,7 +1773,7 @@ static int attachGemsMenu(int arg0)
             menuItem = vs_battle_getMenuItem(selectedRow + 9);
             menuItem->state = 4;
             menuItem->targetPosition0 = 155;
-            menuItem->targetPosition1 = 18;
+            menuItem->targetPosition1 = menuTopY;
             state = 3;
         }
         break;
@@ -1965,8 +1967,8 @@ static int attachGemsMenu(int arg0)
                     vs_mainMenu_setWeaponRowFromInventory(
                         weapon, menuText, rowTypes, textBuf);
                 }
-                menuItem =
-                    vs_battle_setMenuItem(10, 320, 18, 137, menuItemBgBlue, menuText[0]);
+                menuItem = vs_battle_setMenuItem(
+                    10, menuStartX, menuTopY, 137, menuItemBgBlue, menuText[0]);
                 menuItem->state = 2;
                 menuItem->targetPosition0 = 155;
                 menuItem->highlighted = 1;
@@ -2198,7 +2200,7 @@ static int disassembleMenu(int arg0)
         menuItem = vs_battle_getMenuItem(selectedRow + 9);
         menuItem->state = 4;
         menuItem->targetPosition0 = 155;
-        menuItem->targetPosition1 = 18;
+        menuItem->targetPosition1 = menuTopY;
         state = 3;
         break;
     case 3:
@@ -2449,7 +2451,7 @@ static int renameWeaponMenu(int arg0)
         menuItem = vs_battle_getMenuItem(selectedRow + 9);
         menuItem->state = 4;
         menuItem->targetPosition0 = 155;
-        menuItem->targetPosition1 = 18;
+        menuItem->targetPosition1 = menuTopY;
         state = 3;
         break;
     case 3:
@@ -2705,7 +2707,7 @@ static int loadSyd(int id)
  */
 static vs_MenuItem* setItemRow(int itemType, int index)
 {
-    vs_MenuItem* menuItem = vs_battle_setMenuItem(0, 155, 18, 165, menuItemBgBlue,
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(0, 155, menuTopY, 165, menuItemBgBlue,
         (index == 0
                 ? (char const*)&vs_mainMenu_menu12Text
                       [vs_mainMenu_menu12Text[itemType + VS_MENU12_BIN_INDEX_newBlade]]
@@ -3012,11 +3014,11 @@ static int combineBladeMenu(int arg0)
                 blade = &vs_main_inventory.blades[var_s1 - 1];
             }
 
-            menuItem =
-                vs_battle_setMenuItem(i + 11, 334, 34 + i * 16, 151, menuItemBgBlue,
-                    var_s1 == 0
-                        ? (char const*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_blade]
-                        : vs_mainMenu_itemNames[blade->id]);
+            menuItem = vs_battle_setMenuItem(i + 11, 334,
+                menuTopY + (i + 1) * menuRowHeight, 151, menuItemBgBlue,
+                var_s1 == 0
+                    ? (char const*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_blade]
+                    : vs_mainMenu_itemNames[blade->id]);
             menuItem->state = 2;
             menuItem->targetPosition0 = 169;
 
@@ -3055,7 +3057,7 @@ static int combineBladeMenu(int arg0)
                     setCombineBladeUi(temp_v0_2);
 
                     menuItem = vs_battle_setMenuItem(temp_v0_2 + 10, 169,
-                        (temp_v0_2 * 16) + 18, 151, menuItemBgBlue,
+                        menuTopY + temp_v0_2 * menuRowHeight, 151, menuItemBgBlue,
                         (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_blade]);
                     menuItem->highlighted = 1;
                     menuItem->fontColor = 1;
@@ -3638,8 +3640,8 @@ static int combineShieldMenu(int arg0)
                 shield0 = &vs_main_inventory.shields[temp_s1 - 1];
             }
 
-            temp_v0 = vs_battle_setMenuItem(i + 0xB, 0x14E, 0x22 + i * 0x10, 0x97,
-                menuItemBgBlue,
+            temp_v0 = vs_battle_setMenuItem(i + 0xB, 0x14E,
+                menuTopY + (i + 1) * menuRowHeight, 0x97, menuItemBgBlue,
                 (temp_s1 == 0 ? (char const*)&vs_mainMenu_menu12Text
                                     [VS_MENU12_BIN_OFFSET_shield]
                               : vs_mainMenu_itemNames[shield0->base.id]));
@@ -3677,7 +3679,7 @@ static int combineShieldMenu(int arg0)
 
                         initCombineShields(temp_s2);
                         temp_v0 = vs_battle_setMenuItem(temp_s2 + 0xA, 0xA9,
-                            (temp_s2 * 0x10) + 0x12, 0x97, menuItemBgBlue,
+                            menuTopY + temp_s2 * menuRowHeight, 0x97, menuItemBgBlue,
                             (char*)(vs_mainMenu_menu12Text + 0x439));
 
                         temp_v0->highlighted = 1;
@@ -4202,7 +4204,8 @@ static int combineArmorMenu(int arg0)
             if (var_s1 != 0) {
                 armor = &vs_main_inventory.armor[var_s1 - 1];
             }
-            temp_v0 = vs_battle_setMenuItem(i + 11, 334, 34 + i * 16, 151, menuItemBgBlue,
+            temp_v0 = vs_battle_setMenuItem(i + 11, 334,
+                menuTopY + (i + 1) * menuRowHeight, 151, menuItemBgBlue,
                 var_s1 == 0
                     ? (char const*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_armor]
                     : vs_mainMenu_itemNames[armor->id]);
@@ -4232,7 +4235,7 @@ static int combineArmorMenu(int arg0)
                         combiningArmorIds[temp_v0_2 - 1] = 0;
                         initCombineArmor(temp_v0_2);
                         temp_v0 = vs_battle_setMenuItem(temp_v0_2 + 10, 169,
-                            (temp_v0_2 * 16) + 18, 151, menuItemBgBlue,
+                            menuTopY + temp_v0_2 * menuRowHeight, 151, menuItemBgBlue,
                             (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_armor]);
                         temp_v0->highlighted = 1;
                         temp_v0->fontColor = 1;

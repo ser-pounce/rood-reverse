@@ -2765,7 +2765,8 @@ int func_800C930C(int mode)
             }
 
             vs_battle_setMenuItem(mode, vs_battle_rowAnimationSteps[step] + 194,
-                selected * 16 + 18, 126, mode == 10 ? menuItemBgOlive : menuItemBgBlue,
+                menuTopY + selected * menuRowHeight, menuRowWidth,
+                mode == 10 ? menuItemBgOlive : menuItemBgBlue,
                 (char*)&vs_battle_menuStrings[vs_battle_menuStrings[mode]]);
             ++selected;
             mask = vs_battle_menuLockFlags;

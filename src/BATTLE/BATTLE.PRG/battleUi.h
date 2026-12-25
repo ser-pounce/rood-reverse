@@ -55,6 +55,21 @@ enum menuItemBackground {
     menuItemBgOlive = 24
 };
 
+enum menuLayout {
+    menuStartX = 320,
+    menuTopY = 18,
+    menuRowHeight = 16,
+
+    menuTitleX = 180,
+    menuTitleWidth = menuStartX - menuTitleX,
+
+    menuSubtitleY = menuTopY + menuRowHeight,
+
+    menuRowIndent = 14,
+    menuRowX = menuTitleX + menuRowIndent,
+    menuRowWidth = menuStartX - menuRowX
+};
+
 typedef struct {
     u_char state;
     u_char w;

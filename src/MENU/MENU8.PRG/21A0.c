@@ -385,12 +385,12 @@ static int confirmationScreen(int init)
     case 0:
     case 1:
     case 2: {
-        vs_MenuItem* menuItem = vs_battle_setMenuItem(state + 20, 320, (state * 16) + 128,
-            0x7E, menuItemBgBlue,
+        vs_MenuItem* menuItem = vs_battle_setMenuItem(state + 20, menuStartX,
+            (state * 16) + 128, menuRowWidth, menuItemBgBlue,
             (char*)&renderRenameMenuStrings
                 [renderRenameMenuStrings[state + VS_rename_INDEX_optionYes]]);
         menuItem->state = 2;
-        menuItem->targetPosition0 = 194;
+        menuItem->targetPosition0 = menuRowX;
         ++state;
         break;
     }

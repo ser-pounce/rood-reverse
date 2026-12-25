@@ -165,8 +165,8 @@ int vs_mainMenu_actionInputProcessed(void)
 static vs_MenuItem* renderActionRow(int row, int x)
 {
     vs_MenuItem* menuItem = vs_battle_setMenuItem(row + 32, x,
-        ((row + menuActionsPageOffset) * 16) + 18, 126, menuItemBgBlue,
-        ((ItemsText*)sortItemsTextBuf)[itemActionListOffset + row].name);
+        menuTopY + (row + menuActionsPageOffset) * menuRowHeight, menuRowWidth,
+        menuItemBgBlue, ((ItemsText*)sortItemsTextBuf)[itemActionListOffset + row].name);
 
     int flags = ((ItemsText*)sortItemsTextBuf)[itemActionListOffset + row].menuRowFlags;
 
@@ -915,8 +915,8 @@ static vs_MenuItem* initItemRow(int row, int x)
 {
     int temp_v1;
     vs_MenuItem* menuItem = vs_battle_setMenuItem(row + (subMenuLevel * 10), x,
-        ((row + subMenuLevel) * 16) + 18, menuRowExtraWidth + 126, menuItemBgBlue,
-        ((ItemsText*)itemsText)[subMenuPage + row].name);
+        menuTopY + (row + subMenuLevel) * menuRowHeight, menuRowExtraWidth + menuRowWidth,
+        menuItemBgBlue, ((ItemsText*)itemsText)[subMenuPage + row].name);
 
     int flags = ((ItemsText*)itemsText)[subMenuPage + row].menuRowFlags;
 

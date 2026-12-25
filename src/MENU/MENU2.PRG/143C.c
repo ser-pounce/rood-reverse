@@ -224,21 +224,23 @@ static int battleAbilityUnlocked(int initialize)
             break;
 
         case abilitiesChainOnly:
-            menuItem = vs_battle_setMenuItem(0, 320, 18, 140, menuItemBgTeal,
+            menuItem = vs_battle_setMenuItem(0, menuStartX, menuTopY, menuTitleWidth,
+                menuItemBgTeal,
                 (char*)&battleAbilityMenuStrings
                     [VS_battleAbilitiesMenu_OFFSET_chainAbilities]);
             menuItem->state = 2;
-            menuItem->targetPosition0 = 180;
+            menuItem->targetPosition0 = menuTitleX;
             menuItem->highlighted = 1;
             state = chainOnly;
             break;
 
         case abilitiesDefenseOnly:
-            menuItem = vs_battle_setMenuItem(1, 320, 18, 140, menuItemBgTeal,
+            menuItem = vs_battle_setMenuItem(1, menuStartX, menuTopY, menuTitleWidth,
+                menuItemBgTeal,
                 (char*)&battleAbilityMenuStrings
                     [VS_battleAbilitiesMenu_OFFSET_defenseAbilities]);
             menuItem->state = 2;
-            menuItem->targetPosition0 = 180;
+            menuItem->targetPosition0 = menuTitleX;
             menuItem->highlighted = 1;
             state = defenseOnly;
             break;

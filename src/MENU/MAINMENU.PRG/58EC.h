@@ -2,9 +2,9 @@
 #include "src/BATTLE/BATTLE.PRG/5BF94.h"
 
 typedef struct {
-    u_short name[14];
+    char name[28];
     int menuRowFlags;
-    u_short description[48];
+    char description[96];
 } ItemsText;
 
 enum vs_mainMenu_actionsMenuActions { actionMenuDiscard = 4, actionMenuSort = 45 };

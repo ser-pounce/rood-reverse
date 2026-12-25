@@ -133,14 +133,15 @@ void vs_mainMenu_addMenuActions(
         text = menuText[i * 2 + 1];
 
         if (text != NULL) {
-            ((ItemsText*)sortItemsTextBuf)[i].description[0] = vs_char_chunkSize;
+            ((u_short*)((ItemsText*)sortItemsTextBuf)[i].description)[0] =
+                vs_char_chunkSize;
 
             vs_battle_copyAligned(&sortItemsTextBuf[(i * 64) + 17], text, 92);
 
-            ((ItemsText*)sortItemsTextBuf)[i].description[47] =
+            ((u_short*)((ItemsText*)sortItemsTextBuf)[i].description)[47] =
                 vs_char_terminator << 8 | vs_char_terminator;
         } else {
-            ((ItemsText*)sortItemsTextBuf)[i].description[0] =
+            ((u_short*)((ItemsText*)sortItemsTextBuf)[i].description)[0] =
                 vs_char_terminator << 8 | vs_char_terminator;
         }
     }
@@ -165,7 +166,7 @@ static vs_MenuItem* renderActionRow(int row, int x)
 {
     vs_MenuItem* menuItem = vs_battle_setMenuItem(row + 32, x,
         ((row + menuActionsPageOffset) * 16) + 18, 126, menuItemBgBlue,
-        (char*)((ItemsText*)sortItemsTextBuf)[itemActionListOffset + row].name);
+        ((ItemsText*)sortItemsTextBuf)[itemActionListOffset + row].name);
 
     int flags = ((ItemsText*)sortItemsTextBuf)[itemActionListOffset + row].menuRowFlags;
 
@@ -879,14 +880,14 @@ void vs_mainmenu_setMenuRows(
         text = strings[i * 2 + 1];
 
         if (text != NULL) {
-            ((ItemsText*)itemsText)[i].description[0] = vs_char_chunkSize;
+            ((u_short*)((ItemsText*)itemsText)[i].description)[0] = vs_char_chunkSize;
 
             vs_battle_copyAligned(&itemsText[(i * 64) + 17], text, 92);
 
-            ((ItemsText*)itemsText)[i].description[47] =
+            ((u_short*)((ItemsText*)itemsText)[i].description)[47] =
                 vs_char_terminator << 8 | vs_char_terminator;
         } else {
-            ((ItemsText*)itemsText)[i].description[0] =
+            ((u_short*)((ItemsText*)itemsText)[i].description)[0] =
                 vs_char_terminator << 8 | vs_char_terminator;
         }
     }
@@ -915,7 +916,7 @@ static vs_MenuItem* initItemRow(int row, int x)
     int temp_v1;
     vs_MenuItem* menuItem = vs_battle_setMenuItem(row + (subMenuLevel * 10), x,
         ((row + subMenuLevel) * 16) + 18, menuRowExtraWidth + 126, menuItemBgBlue,
-        (char*)((ItemsText*)itemsText)[subMenuPage + row].name);
+        ((ItemsText*)itemsText)[subMenuPage + row].name);
 
     int flags = ((ItemsText*)itemsText)[subMenuPage + row].menuRowFlags;
 

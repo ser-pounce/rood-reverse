@@ -25,7 +25,7 @@ static char miscActions[64];
 
 #include "src/MENU/items2.h"
 
-static char* itemsText;
+static ItemsText* itemsText;
 static int selectedItemRow;
 static u_char state;
 static char menuRowCount;
@@ -46,14 +46,12 @@ static void populateMenuRows(int count, char const* menuText[], int* rowTypes)
     selectedItemRow = 0;
     state = 1;
 
-    if (itemsText && itemsText) { }
-
     itemsText = vs_main_allocHeapR(count * 128);
 
     for (i = 0; i < count; ++i) {
         u_short const* text;
 
-        ((ItemsText*)itemsText)[i].menuRowFlags = rowTypes[i];
+        itemsText[i].menuRowFlags = rowTypes[i];
 
         text = (u_short const*)menuText[i * 2];
 
@@ -61,30 +59,30 @@ static void populateMenuRows(int count, char const* menuText[], int* rowTypes)
             for (j = 0; j < 13; j++) {
                 ((u_short*)itemsText)[i * 64 + j] = text[j];
             }
-            ((u_short*)(i * 128 + itemsText))[13] =
+            ((u_short*)itemsText[i].name)[13] =
                 vs_char_terminator << 8 | vs_char_terminator;
         } else {
-            ((u_short*)(i * 128 + itemsText))[0] =
+            ((u_short*)itemsText[i].name)[0] =
                 vs_char_terminator << 8 | vs_char_terminator;
         }
 
         text = (u_short const*)menuText[i * 2 + 1];
 
         if (text != NULL) {
-            ((ItemsText*)itemsText)[i].description[0] = vs_char_chunkSize;
+            ((u_short*)itemsText[i].description)[0] = vs_char_chunkSize;
             for (j = 0; j < 46; ++j) {
-                ((u_short*)(itemsText))[i * 64 + j + 17] = text[j];
+                ((u_short*)itemsText)[i * 64 + j + 17] = text[j];
             }
-            ((ItemsText*)itemsText)[i].description[47] =
+            ((u_short*)itemsText[i].description)[47] =
                 vs_char_terminator << 8 | vs_char_terminator;
         } else {
-            ((ItemsText*)itemsText)[i].description[0] =
+            ((u_short*)itemsText[i].description)[0] =
                 vs_char_terminator << 8 | vs_char_terminator;
         }
     }
 
     j = rowTypes[0];
-    menuItem = vs_battle_setMenuItem(20, 155, 18, 165, menuItemBgBlue, (char*)itemsText);
+    menuItem = vs_battle_setMenuItem(20, 155, 18, 165, menuItemBgBlue, itemsText->name);
     menuItem->unselectable = j & 1;
     menuItem->rowIcon = j >> 26;
     menuItem->material = (j >> 16) & 7;
@@ -121,10 +119,10 @@ static void processEquipSubMenu(int hasSfx)
         }
 
         menuItem = vs_battle_setMenuItem(state + 20, 320, (state * 16) + 18, 151,
-            menuItemBgBlue, itemsText + (state << 7));
+            menuItemBgBlue, itemsText[state].name);
         menuItem->state = 2;
         menuItem->targetPosition0 = 0xA9;
-        temp_s0 = ((ItemsText*)itemsText)[state].menuRowFlags;
+        temp_s0 = itemsText[state].menuRowFlags;
         menuItem->unselectable = temp_s0 & 1;
         menuItem->rowIcon = (temp_s0 >> 0x1A);
 
@@ -150,7 +148,9 @@ static void processEquipSubMenu(int hasSfx)
     temp_s4 = selectedItemRow + temp_s6;
 
     menuItem = vs_battle_getMenuItem(selectedItemRow + 20);
-    vs_mainmenu_setInformationMessage(itemsText + ((temp_s4 << 7) + 0x20));
+    // &itemsText[temp_s4].description doesn't match
+    vs_mainmenu_setInformationMessage(
+        (char*)itemsText + (temp_s4 * sizeof(ItemsText) + 0x20));
 
     switch (state) {
     case 16:
@@ -256,9 +256,9 @@ static void processEquipSubMenu(int hasSfx)
 
                 for (i = 1;;) {
                     menuItem = vs_battle_setMenuItem(i + 0x14, 0xA9, 0x12 + i * 0x10,
-                        0x97, menuItemBgBlue, itemsText + ((i + itemsFirstRow) << 7));
+                        0x97, menuItemBgBlue, itemsText[i + itemsFirstRow].name);
                     menuItem->gradientState = buf[i + itemsFirstRow];
-                    temp_s0 = ((ItemsText*)itemsText)[i + itemsFirstRow].menuRowFlags;
+                    temp_s0 = itemsText[i + itemsFirstRow].menuRowFlags;
                     menuItem->unselectable = temp_s0 & 1;
                     menuItem->rowIcon = temp_s0 >> 0x1A;
 
@@ -285,8 +285,7 @@ static void processEquipSubMenu(int hasSfx)
                 }
             }
 
-            temp_s0 =
-                ((ItemsText*)itemsText)[selectedItemRow + itemsFirstRow].menuRowFlags;
+            temp_s0 = itemsText[selectedItemRow + itemsFirstRow].menuRowFlags;
             equippedItem = (temp_s0 >> 19) & 0x7F;
         }
 

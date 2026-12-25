@@ -200,7 +200,8 @@ static int mapSelection(void)
 
 static void setMenuItemMapName(char* mapName, char fontColor)
 {
-    vs_MenuItem* menuItem = vs_battle_setMenuItem(10, 320, 34, 0x8C, 8, mapName);
+    vs_MenuItem* menuItem =
+        vs_battle_setMenuItem(10, 320, 34, 0x8C, menuItemBgTeal, mapName);
 
     menuItem->state = 2;
     menuItem->targetPosition0 = 0xB4;
@@ -2261,9 +2262,9 @@ static void renderDoorName(int x, int y, int doorId)
     insertLine(x, y, linePivotX, mapLabelY + 8);
     insertLine(linePivotX, mapLabelY + 8, 194, mapLabelY + 8);
 
-    menuItem =
-        vs_battle_setMenuItem(0, 194, mapLabelY, 128, 0, (char*)&doors[doors[doorId]]);
-    menuItem->backgroundColor = 16;
+    menuItem = vs_battle_setMenuItem(
+        0, 194, mapLabelY, 128, menuItemBgBlue, (char*)&doors[doors[doorId]]);
+    menuItem->backgroundColor = menuItemBgPurple;
 
     mapLabelY -= 16;
 
@@ -2453,9 +2454,9 @@ static void renderConnectingMapName(int x, int y, int mapId)
         mapId = VS_connectingMaps_INDEX_notVisited;
     }
 
-    menuItem = vs_battle_setMenuItem(
-        0, 178, mapLabelY, 144, 0, (char*)&connectingMaps[connectingMaps[mapId]]);
-    menuItem->backgroundColor = 8;
+    menuItem = vs_battle_setMenuItem(0, 178, mapLabelY, 144, menuItemBgBlue,
+        (char*)&connectingMaps[connectingMaps[mapId]]);
+    menuItem->backgroundColor = menuItemBgTeal;
 
     mapLabelY -= 16;
 

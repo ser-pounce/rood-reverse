@@ -47,6 +47,14 @@ enum menuItemState {
     menuItemStateDismiss = 5
 };
 
+enum menuItemBackground {
+    menuItemBgBlue = 0,
+    menuItemBgBlueTealBlend = 1,
+    menuItemBgTeal = 8,
+    menuItemBgPurple = 16,
+    menuItemBgOlive = 24
+};
+
 typedef struct {
     u_char state;
     u_char w;

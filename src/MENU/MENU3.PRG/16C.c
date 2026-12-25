@@ -84,7 +84,7 @@ static void populateMenuRows(int count, u_short** menuText, int* rowTypes)
     }
 
     j = rowTypes[0];
-    menuItem = vs_battle_setMenuItem(20, 155, 18, 165, 0, (char*)itemsText);
+    menuItem = vs_battle_setMenuItem(20, 155, 18, 165, menuItemBgBlue, (char*)itemsText);
     menuItem->unselectable = j & 1;
     menuItem->rowIcon = j >> 26;
     menuItem->material = (j >> 16) & 7;
@@ -120,8 +120,8 @@ static void processEquipSubMenu(int hasSfx)
             return;
         }
 
-        menuItem = vs_battle_setMenuItem(
-            state + 20, 320, (state * 16) + 18, 151, 0, itemsText + (state << 7));
+        menuItem = vs_battle_setMenuItem(state + 20, 320, (state * 16) + 18, 151,
+            menuItemBgBlue, itemsText + (state << 7));
         menuItem->state = 2;
         menuItem->targetPosition0 = 0xA9;
         temp_s0 = ((ItemsText*)itemsText)[state].menuRowFlags;
@@ -256,7 +256,7 @@ static void processEquipSubMenu(int hasSfx)
 
                 for (i = 1;;) {
                     menuItem = vs_battle_setMenuItem(i + 0x14, 0xA9, 0x12 + i * 0x10,
-                        0x97, 0, itemsText + ((i + itemsFirstRow) << 7));
+                        0x97, menuItemBgBlue, itemsText + ((i + itemsFirstRow) << 7));
                     menuItem->gradientState = buf[i + itemsFirstRow];
                     temp_s0 = ((ItemsText*)itemsText)[i + itemsFirstRow].menuRowFlags;
                     menuItem->unselectable = temp_s0 & 1;
@@ -1077,8 +1077,8 @@ static int equipMenu(int initialize)
             break;
         }
 
-        menuItem = vs_battle_setMenuItem(
-            31, 320, 18, 126, 8, (char*)&menuTextTable[VS_menuText_OFFSET_equip]);
+        menuItem = vs_battle_setMenuItem(31, 320, 18, 126, menuItemBgTeal,
+            (char*)&menuTextTable[VS_menuText_OFFSET_equip]);
         menuItem->state = menuItemStateSlideX;
         menuItem->targetPosition0 = 180;
         menuItem->highlighted = 1;
@@ -1212,7 +1212,7 @@ static int equipMenu(int initialize)
     }
 
     if (state == topMenu) {
-        menuItem = vs_battle_setMenuItem(31, 180, 18, 140, 8,
+        menuItem = vs_battle_setMenuItem(31, 180, 18, 140, menuItemBgTeal,
             (char*)&menuTextTable[menuTextTable[VS_menuText_INDEX_equipWeapon
                                                 + vs_mainMenu_getConfirmedRow()]]);
         menuItem->highlighted = 1;
@@ -1496,8 +1496,8 @@ int vs_menu3_exec(u_char* state)
 
         int category = (menuCursorRow(vsSubmenuItemCategory) - 1) & 7;
 
-        vs_MenuItem* menuitem = vs_battle_setMenuItem(
-            31, row + 180, 34, 140, 8, (char*)&menuTextTable[menuTextTable[category]]);
+        vs_MenuItem* menuitem = vs_battle_setMenuItem(31, row + 180, 34, 140,
+            menuItemBgTeal, (char*)&menuTextTable[menuTextTable[category]]);
         menuitem->highlighted = 1;
 
         if (category != 7) {

@@ -126,20 +126,17 @@ static int getSelectedRow(void)
     return row;
 }
 
-static UNUSED void func_80102E48(char* text);
-void func_80102E48(char* text)
+static UNUSED void func_80102E48(char* text)
 {
-    vs_MenuItem* menuItem;
-
-    menuItem = vs_battle_setMenuItem(10, 320, 34, 0x8C, 9, text);
+    // BUG: `9` as a background color is undefined
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(10, 320, 34, 140, 9, text);
     menuItem->state = 2;
     menuItem->targetPosition0 = 180;
     menuItem->highlighted = 1;
     menuItem->fontColor = 1;
 }
 
-static UNUSED void func_80102E9C(void);
-void func_80102E9C(void) { vs_mainMenu_clearMenuExcept(8); }
+static UNUSED func_80102E9C(void) { vs_mainMenu_clearMenuExcept(8); }
 
 static void menuReady(void) { vs_mainmenu_ready(); }
 

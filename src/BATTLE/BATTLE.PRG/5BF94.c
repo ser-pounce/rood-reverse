@@ -2765,7 +2765,7 @@ int func_800C930C(int mode)
             }
 
             vs_battle_setMenuItem(mode, vs_battle_rowAnimationSteps[step] + 194,
-                selected * 16 + 18, 126, mode == 10 ? 24 : 0,
+                selected * 16 + 18, 126, mode == 10 ? menuItemBgOlive : menuItemBgBlue,
                 (char*)&vs_battle_menuStrings[vs_battle_menuStrings[mode]]);
             ++selected;
             mask = vs_battle_menuLockFlags;
@@ -2780,7 +2780,8 @@ int func_800C930C(int mode)
 
     if (vs_main_buttonsPressed.all & PADRright) {
         vs_battle_playMenuSelectSfx();
-        items[selected].backgroundColor = items[selected].highlighted = 1;
+        items[selected].highlighted = 1;
+        items[selected].backgroundColor = menuItemBgBlueTealBlend;
         vs_battle_textBoxes[7].state = 0;
         return selected + 1;
     }

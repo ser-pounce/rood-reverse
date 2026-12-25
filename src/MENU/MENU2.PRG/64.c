@@ -239,7 +239,7 @@ static int abilityMenu(void)
     if (abilityMenuState < 10) {
 
         menuItem = vs_battle_setMenuItem(abilityMenuState + 20, 320,
-            (abilityMenuState * 16) + 50, 0x7E, 0,
+            (abilityMenuState * 16) + 50, 0x7E, menuItemBgBlue,
             (char*)&abilityText[(firstAbility + abilityMenuState) * 64]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 194;
@@ -455,8 +455,8 @@ static int abilityMenu(void)
                 }
 
                 for (i = 0;;) {
-                    menuItem = vs_battle_setMenuItem(i + 20, 194, i * 16 + 50, 0x7E, 0,
-                        (char*)(abilityText + ((firstAbility + i) << 6)));
+                    menuItem = vs_battle_setMenuItem(i + 20, 194, i * 16 + 50, 0x7E,
+                        menuItemBgBlue, (char*)(abilityText + ((firstAbility + i) << 6)));
                     menuItem->gradientState = abilityBuf[i + firstAbility];
 
                     if ((i == 0) && (firstAbility != 0)) {
@@ -698,7 +698,8 @@ int vs_menu2_exec(u_char* state)
 
             int type = vs_battle_shortcutInvoked - 7;
 
-            vs_battle_setMenuItem(vs_battle_shortcutInvoked + 3, 0x140, 0x22, 0x8C, 8,
+            vs_battle_setMenuItem(vs_battle_shortcutInvoked + 3, 0x140, 0x22, 0x8C,
+                menuItemBgTeal,
                 (char*)&battleAbilityStrings[battleAbilityStrings[type * 3]])
                 ->highlighted = 1;
 

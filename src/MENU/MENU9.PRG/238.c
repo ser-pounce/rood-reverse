@@ -227,9 +227,9 @@ VS_HIDDEN(getSelectedRow);
 /**
  * Unused, possibly copied from another menu.
  */
-static UNUSED void setMenuRow10(char* text);
-static void setMenuRow10(char* text)
+static UNUSED void setMenuRow10(char* text)
 {
+    // BUG: `9` as a background color is undefined
     vs_MenuItem* menuItem = vs_battle_setMenuItem(10, 320, 34, 140, 9, text);
     menuItem->state = menuItemStateSlideX;
     menuItem->targetPosition0 = 180;

@@ -485,7 +485,7 @@ static int promptYesNo(int initParams)
     u_int buttons;
 
     if (initParams != 0) {
-        menuItem = vs_battle_setMenuItem(0x1E, 320, 146, 0x7E, 0,
+        menuItem = vs_battle_setMenuItem(0x1E, 320, 146, 0x7E, menuItemBgBlue,
             (char*)&containerStrings[VS_container_OFFSET_yesOption]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 194;
@@ -496,7 +496,7 @@ static int promptYesNo(int initParams)
     }
     switch (state) {
     case init:
-        menuItem = vs_battle_setMenuItem(0x1F, 320, 162, 0x7E, 0,
+        menuItem = vs_battle_setMenuItem(0x1F, 320, 162, 0x7E, menuItemBgBlue,
             (char*)&containerStrings[VS_container_OFFSET_noOption]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 194;
@@ -719,7 +719,7 @@ int vs_menu7_saveContainerMenu(u_char* state)
                 initMemcard(1);
                 vs_mainMenu_toggleBackgroundFade(1);
                 vs_mainMenu_setMenuCommand(menuActionMenu);
-                menuItem = vs_battle_setMenuItem(0, 0x140, 0x12, 0x7E, 8,
+                menuItem = vs_battle_setMenuItem(0, 0x140, 0x12, 0x7E, menuItemBgTeal,
                     (char*)&containerStrings[VS_container_OFFSET_container]);
                 menuItem->state = 2;
                 menuItem->targetPosition0 = 180;

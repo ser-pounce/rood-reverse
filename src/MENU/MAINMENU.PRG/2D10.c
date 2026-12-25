@@ -65,7 +65,7 @@ vs_MenuItem* vs_mainMenu_initWeaponDetailsRow(int row, int weaponIndex, int slid
 
         int x = 320 - xOffset;
         menuItem = vs_battle_setMenuItem(
-            menuItemId, x, (row * 16) + 18, xOffset, 0, menuText[0]);
+            menuItemId, x, (row * 16) + 18, xOffset, menuItemBgBlue, menuText[0]);
         menuItem->unselectable = menuText[1] == NULL;
 
         if (slide & 1) {
@@ -112,8 +112,8 @@ vs_MenuItem* vs_mainMenu_initShieldDetailsRow(int row, int shieldIndex, int slid
 
     if (xOffset != 0) {
 
-        menuItem = vs_battle_setMenuItem(
-            row + 10, 0x140 - xOffset, (row * 16) + 18, xOffset, 0, (char*)menuText[0]);
+        menuItem = vs_battle_setMenuItem(row + 10, 0x140 - xOffset, (row * 16) + 18,
+            xOffset, menuItemBgBlue, (char*)menuText[0]);
         menuItem->unselectable = menuText[1] == 0;
 
         if (slide & 1) {

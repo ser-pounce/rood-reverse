@@ -163,9 +163,9 @@ int vs_mainMenu_actionInputProcessed(void)
  */
 static vs_MenuItem* renderActionRow(int row, int x)
 {
-    vs_MenuItem* menuItem =
-        vs_battle_setMenuItem(row + 32, x, ((row + menuActionsPageOffset) * 16) + 18, 126,
-            0, (char*)((ItemsText*)sortItemsTextBuf)[itemActionListOffset + row].name);
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(row + 32, x,
+        ((row + menuActionsPageOffset) * 16) + 18, 126, menuItemBgBlue,
+        (char*)((ItemsText*)sortItemsTextBuf)[itemActionListOffset + row].name);
 
     int flags = ((ItemsText*)sortItemsTextBuf)[itemActionListOffset + row].menuRowFlags;
 
@@ -913,12 +913,13 @@ static vs_MenuItem* initItemRow(int row, int x)
 {
     int temp_v1;
     vs_MenuItem* menuItem = vs_battle_setMenuItem(row + (subMenuLevel * 10), x,
-        ((row + subMenuLevel) * 16) + 18, menuRowExtraWidth + 126, 0,
+        ((row + subMenuLevel) * 16) + 18, menuRowExtraWidth + 126, menuItemBgBlue,
         (char*)((ItemsText*)itemsText)[subMenuPage + row].name);
 
     int flags = ((ItemsText*)itemsText)[subMenuPage + row].menuRowFlags;
 
     menuItem->unselectable = flags & 1;
+    // Adds menuItemBgOlive to rows flagged rowTypeSecondary
     menuItem->backgroundColor += (flags & 2) * 12;
 
     temp_v1 = (flags >> 3) & 1;

@@ -88,7 +88,7 @@ static int topLevelMenuTransition(int category)
         vs_mainMenu_toggleBackgroundFade(1);
         vs_mainMenu_setMenuCommand(menuActionMenu);
 
-        menuItem = vs_battle_setMenuItem(3, 320, 18, 0x7E, 8,
+        menuItem = vs_battle_setMenuItem(3, 320, 18, 0x7E, menuItemBgTeal,
             (char*)&vs_battle_menuStrings
                 [vs_battle_menuStrings[VS_menuStrings_INDEX_items]]);
         menuItem->state = 2;
@@ -177,9 +177,10 @@ static int topLevelMenuTransition(int category)
 
         int itemCategory = (menuCursorRow(vsSubmenuItemCategory) - 1) & 7;
 
-        vs_MenuItem* menuItem = vs_battle_setMenuItem(31, stepValue + 180, 34, 140, 8,
-            (char*)&menuTextTable[menuTextTable[itemCategory
-                                                + VS_menuText_INDEX_weapons]]);
+        vs_MenuItem* menuItem =
+            vs_battle_setMenuItem(31, stepValue + 180, 34, 140, menuItemBgTeal,
+                (char*)&menuTextTable[menuTextTable[itemCategory
+                                                    + VS_menuText_INDEX_weapons]]);
         menuItem->highlighted = 1;
 
         if (itemCategory != 7) {
@@ -329,7 +330,7 @@ static int disassembleItem(int itemIndex)
         break;
 
     case initOptionYes:
-        menuItem = vs_battle_setMenuItem(0x1E, 0x140, 0x92, 0x7E, 0,
+        menuItem = vs_battle_setMenuItem(0x1E, 0x140, 0x92, 0x7E, menuItemBgBlue,
             (char*)&menuTextTable[VS_menuText_OFFSET_optionYes]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 0xC2;
@@ -337,7 +338,7 @@ static int disassembleItem(int itemIndex)
         break;
 
     case initOptionNo:
-        menuItem = vs_battle_setMenuItem(0x1F, 0x140, 0xA2, 0x7E, 0,
+        menuItem = vs_battle_setMenuItem(0x1F, 0x140, 0xA2, 0x7E, menuItemBgBlue,
             (char*)&menuTextTable[VS_menuText_OFFSET_optionNo]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 0xC2;
@@ -574,16 +575,16 @@ static int consolidateMiscItems(int lootIndex)
         break;
 
     case 1:
-        menuItem = vs_battle_setMenuItem(
-            30, 320, 146, 0x7E, 0, (char*)&menuTextTable[VS_menuText_OFFSET_optionYes]);
+        menuItem = vs_battle_setMenuItem(30, 320, 146, 0x7E, menuItemBgBlue,
+            (char*)&menuTextTable[VS_menuText_OFFSET_optionYes]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 194;
         state = 2;
         break;
 
     case 2:
-        menuItem = vs_battle_setMenuItem(
-            31, 320, 162, 0x7E, 0, (char*)&menuTextTable[VS_menuText_OFFSET_optionNo]);
+        menuItem = vs_battle_setMenuItem(31, 320, 162, 0x7E, menuItemBgBlue,
+            (char*)&menuTextTable[VS_menuText_OFFSET_optionNo]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 194;
         vs_battle_printfArgs.strings[0] = vs_mainMenu_itemNames[itemId];
@@ -1221,54 +1222,54 @@ static void displayCurrentLoot(int x)
         case itemCategoryWeapon: {
             vs_InventoryWeapon* weapon = &inventory->weapons[index];
             vs_InventoryBlade* blade = &inventory->blades[weapon->blade - 1];
-            menuItem =
-                vs_battle_setMenuItem(32 + i, 24 - x, 50 + i * 16, 152, 0, weapon->name);
+            menuItem = vs_battle_setMenuItem(
+                32 + i, 24 - x, 50 + i * 16, 152, menuItemBgBlue, weapon->name);
             menuItem->rowIcon = blade->category;
             menuItem->material = blade->material;
             break;
         }
         case itemCategoryBlade: {
             vs_InventoryBlade* blade2 = &inventory->blades[index];
-            menuItem = vs_battle_setMenuItem(
-                32 + i, 24 - x, 50 + i * 16, 152, 0, vs_mainMenu_itemNames[blade2->id]);
+            menuItem = vs_battle_setMenuItem(32 + i, 24 - x, 50 + i * 16, 152,
+                menuItemBgBlue, vs_mainMenu_itemNames[blade2->id]);
             menuItem->rowIcon = blade2->category;
             menuItem->material = blade2->material;
             break;
         }
         case itemCategoryGrip: {
             vs_InventoryGrip* grip = &inventory->grips[index];
-            menuItem = vs_battle_setMenuItem(
-                32 + i, 24 - x, 50 + i * 16, 152, 0, vs_mainMenu_itemNames[grip->id]);
+            menuItem = vs_battle_setMenuItem(32 + i, 24 - x, 50 + i * 16, 152,
+                menuItemBgBlue, vs_mainMenu_itemNames[grip->id]);
             menuItem->rowIcon = grip->category + 10;
             break;
         }
         case itemCategoryShield: {
             vs_InventoryShield* shield = &inventory->shields[index];
-            menuItem = vs_battle_setMenuItem(32 + i, 24 - x, 50 + i * 16, 152, 0,
-                vs_mainMenu_itemNames[shield->base.id]);
+            menuItem = vs_battle_setMenuItem(32 + i, 24 - x, 50 + i * 16, 152,
+                menuItemBgBlue, vs_mainMenu_itemNames[shield->base.id]);
             menuItem->rowIcon = 15;
             menuItem->material = shield->base.material;
             break;
         }
         case itemCategoryArmor: {
             vs_InventoryArmor* armor = &inventory->armor[index];
-            menuItem = vs_battle_setMenuItem(
-                32 + i, 24 - x, 50 + i * 16, 152, 0, vs_mainMenu_itemNames[armor->id]);
+            menuItem = vs_battle_setMenuItem(32 + i, 24 - x, 50 + i * 16, 152,
+                menuItemBgBlue, vs_mainMenu_itemNames[armor->id]);
             menuItem->rowIcon = armor->category + 0xE;
             menuItem->material = armor->material;
             break;
         }
         case itemCategoryGem: {
             vs_InventoryGem* gem = &inventory->gems[index];
-            menuItem = vs_battle_setMenuItem(
-                32 + i, 24 - x, 50 + i * 16, 152, 0, vs_mainMenu_itemNames[gem->id]);
+            menuItem = vs_battle_setMenuItem(32 + i, 24 - x, 50 + i * 16, 152,
+                menuItemBgBlue, vs_mainMenu_itemNames[gem->id]);
             menuItem->rowIcon = 22;
             break;
         }
         case itemCategoryMisc: {
             vs_InventoryMisc* misc = &inventory->misc[index];
-            menuItem = vs_battle_setMenuItem(
-                32 + i, 24 - x, 50 + i * 16, 152, 0, vs_mainMenu_itemNames[misc->id]);
+            menuItem = vs_battle_setMenuItem(32 + i, 24 - x, 50 + i * 16, 152,
+                menuItemBgBlue, vs_mainMenu_itemNames[misc->id]);
             menuItem->count = misc->count;
             menuItem->fontColor = (misc->id < 458) ^ 1;
             break;
@@ -1299,7 +1300,7 @@ static void displayCurrentLoot(int x)
         temp_v1_3 = loot->state;
 
         if (temp_v1_3 == 2) {
-            menuItem->backgroundColor = 0x18;
+            menuItem->backgroundColor = menuItemBgOlive;
         }
 
         if (temp_v1_3 > 2) {
@@ -1414,7 +1415,7 @@ static int discardItems(int init)
 
     switch (state) {
     case 0:
-        menuItem = vs_battle_setMenuItem(30, 0x140, 0x92, 0x7E, 0,
+        menuItem = vs_battle_setMenuItem(30, 0x140, 0x92, 0x7E, menuItemBgBlue,
             (char*)&menuTextTable[VS_menuText_OFFSET_optionYes]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 0xC2;
@@ -1422,8 +1423,8 @@ static int discardItems(int init)
         break;
 
     case 1:
-        menuItem = vs_battle_setMenuItem(
-            31, 0x140, 0xA2, 0x7E, 0, (char*)&menuTextTable[VS_menuText_OFFSET_optionNo]);
+        menuItem = vs_battle_setMenuItem(31, 0x140, 0xA2, 0x7E, menuItemBgBlue,
+            (char*)&menuTextTable[VS_menuText_OFFSET_optionNo]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 0xC2;
 
@@ -1539,7 +1540,7 @@ static int organizeInventory(LootListItem* loot)
         }
 
         if (availableAction != 0) {
-            menuItem = vs_battle_setMenuItem(30, 0x140, 0x92, 0x7E, 0,
+            menuItem = vs_battle_setMenuItem(30, 0x140, 0x92, 0x7E, menuItemBgBlue,
                 (char*)&menuTextTable[menuTextTable[(availableAction + 4) * 2]]);
             menuItem->state = 2;
             menuItem->targetPosition0 = 0xC2;
@@ -1550,7 +1551,7 @@ static int organizeInventory(LootListItem* loot)
 
     switch (state) {
     case 0:
-        menuItem = vs_battle_setMenuItem(31, 0x140, 0xA2, 0x7E, 0,
+        menuItem = vs_battle_setMenuItem(31, 0x140, 0xA2, 0x7E, menuItemBgBlue,
             (char*)&menuTextTable[VS_menuText_OFFSET_organizeInventory]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 0xC2;

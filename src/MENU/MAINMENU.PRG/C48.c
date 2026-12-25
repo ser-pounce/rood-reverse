@@ -271,8 +271,8 @@ void vs_mainMenu_enterSubmenu(int row, int level)
     menuItem->targetPosition0 = 180;
     menuItem->targetPosition1 = (level * 16) + 18;
 
-    if (menuItem->backgroundColor == 0) {
-        menuItem->backgroundColor = 1;
+    if (menuItem->backgroundColor == menuItemBgBlue) {
+        menuItem->backgroundColor = menuItemBgBlueTealBlend;
     }
 }
 
@@ -391,7 +391,7 @@ void vs_mainMenu_exec(int arg0)
                         state = (vs_battle_menuLockFlags & vsMenuLockBreakArts) != 0;
                     }
 
-                    vs_battle_setMenuItem(selectedMenu - 1, 320, 18, 140, 8,
+                    vs_battle_setMenuItem(selectedMenu - 1, 320, 18, 140, menuItemBgTeal,
                         (char*)&vs_battle_menuStrings[vs_battle_menuStrings[selectedMenu
                                                                             - 1]])
                         ->unselectable = state;
@@ -430,8 +430,8 @@ void vs_mainMenu_exec(int arg0)
                 menuItem->targetPosition0 = 18;
 
                 if (selectedMenu == 5) {
-                    menuItem = vs_battle_setMenuItem(
-                        4, 320, 18, 140, 8, vs_battle_characterState->stats->name);
+                    menuItem = vs_battle_setMenuItem(4, 320, 18, 140, menuItemBgTeal,
+                        vs_battle_characterState->stats->name);
                     menuItem->state = 2;
                     menuItem->targetPosition0 = 0xB4;
                     menuItem->highlighted = state;
@@ -505,7 +505,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
 
     switch (state) {
     case init:
-        menuItem = vs_battle_setMenuItem(0, 320, 18, 140, 8,
+        menuItem = vs_battle_setMenuItem(0, 320, 18, 140, menuItemBgTeal,
             (char*)&vs_battle_menuStrings
                 [vs_battle_menuStrings[VS_menuStrings_INDEX_items]]);
         menuItem->state = menuItemStateSlideX;
@@ -523,7 +523,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
             break;
         }
 
-        menuItem = vs_battle_setMenuItem(10, 320, 34, 140, 8, misc);
+        menuItem = vs_battle_setMenuItem(10, 320, 34, 140, menuItemBgTeal, misc);
         menuItem->state = menuItemStateSlideX;
         menuItem->targetPosition0 = 180;
         menuItem->highlighted = 1;

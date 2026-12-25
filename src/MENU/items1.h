@@ -42,7 +42,7 @@ static void switchItemStatusPage(int row, char* text[], u_int rowType, int page)
 
     vs_battle_playMenuChangeSfx();
 
-    menuItem = vs_battle_setMenuItem(row, 155, 18, 165, 0, text[0]);
+    menuItem = vs_battle_setMenuItem(row, 155, 18, 165, menuItemBgBlue, text[0]);
     menuItem->highlighted = 1;
     menuItem->rowIcon = (rowType >> 0x1A);
     menuItem->material = (rowType >> 0x10) & 7;
@@ -1272,7 +1272,8 @@ static int discardMenu(int params)
             discardTemplate[i] = '0';
         }
 
-        menuItem = vs_battle_setMenuItem(34, -126, 130, 126, 0, discardTemplate);
+        menuItem =
+            vs_battle_setMenuItem(34, -126, 130, 126, menuItemBgBlue, discardTemplate);
         menuItem->state = 5;
         menuItem->targetPosition0 = 0;
 
@@ -1306,7 +1307,7 @@ static int discardMenu(int params)
             discardTemplate[i] = ' ';
         }
 
-        vs_battle_setMenuItem(34, 0, 130, 126, 0, discardTemplate);
+        vs_battle_setMenuItem(34, 0, 130, 126, menuItemBgBlue, discardTemplate);
 
         state = determineDiscardAmount;
         // Fallthrough
@@ -1323,7 +1324,7 @@ static int discardMenu(int params)
             discardTemplate[3] = i & 0xF;
             discardTemplate[2] = i >> 4;
 
-            vs_battle_setMenuItem(34, 0, 130, 126, 0, discardTemplate);
+            vs_battle_setMenuItem(34, 0, 130, 126, menuItemBgBlue, discardTemplate);
 
             if (vs_main_buttonsPressed.all & (PADRup | PADRdown)) {
 

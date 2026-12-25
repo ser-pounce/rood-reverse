@@ -609,8 +609,8 @@ static int switchCurrentActor(int init)
 
         selectedActor = init & 0xF;
 
-        vs_battle_setMenuItem(
-            4, 180, 18, 140, 8, vs_battle_actors[selectedActor - 1]->stats->name)
+        vs_battle_setMenuItem(4, 180, 18, 140, menuItemBgTeal,
+            vs_battle_actors[selectedActor - 1]->stats->name)
             ->highlighted = 1;
 
         return 0;
@@ -1321,7 +1321,7 @@ static void setActiveRow(int row)
 static void animateEquipmentDetailTransition(int selectedRow)
 {
     char icon;
-    vs_MenuItem* menuItem = vs_battle_setMenuItem(32, -164, 18, 164, 8,
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(32, -164, 18, 164, menuItemBgTeal,
         (char*)&statusStrings[statusStrings[selectedRow < 2
                                                 ? selectedRow + VS_status_INDEX_weapon
                                                 : VS_status_INDEX_armor]]);
@@ -1399,8 +1399,8 @@ static void setWeaponRow(int row, vs_UiWeapon* weapon, int init)
     vs_mainMenu_deactivateMenuItem(row + 20);
 
     if (xOffset != 0) {
-        vs_MenuItem* menuItem = vs_battle_setMenuItem(
-            row + 20, 320 - xOffset, (row * 16) + 18, xOffset, 0, menuText[0]);
+        vs_MenuItem* menuItem = vs_battle_setMenuItem(row + 20, 320 - xOffset,
+            (row * 16) + 18, xOffset, menuItemBgBlue, menuText[0]);
 
         menuItem->unselectable = menuText[1] == 0;
 
@@ -1444,8 +1444,8 @@ static void setShieldRow(int row, vs_UiShield* shield, int init)
     vs_mainMenu_deactivateMenuItem(row + 20);
 
     if (gemSlot != 0) {
-        vs_MenuItem* meuItem = vs_battle_setMenuItem(
-            row + 20, 320 - gemSlot, (row * 16) + 18, gemSlot, 0, menuText[0]);
+        vs_MenuItem* meuItem = vs_battle_setMenuItem(row + 20, 320 - gemSlot,
+            (row * 16) + 18, gemSlot, menuItemBgBlue, menuText[0]);
         meuItem->unselectable = menuText[1] == 0;
 
         if (init & 1) {
@@ -1705,14 +1705,15 @@ static int equipmentDetailScreen(int row)
                     break;
                 }
 
-                menuItem = vs_battle_setMenuItem(var_s2 + 10, 155, 18, 165, 0, sp18[0]);
+                menuItem = vs_battle_setMenuItem(
+                    var_s2 + 10, 155, 18, 165, menuItemBgBlue, sp18[0]);
                 menuItem->highlighted = 1;
                 menuItem->rowIcon = (sp48 >> 0x1A);
                 menuItem->material = ((sp48 & 0xFFFF0000) >> 16) & 7;
 
                 vs_mainmenu_setInformationMessage(sp18[1]);
 
-                menuItem = vs_battle_setMenuItem(0x20, 0x10, 0x12, 0xA4, 8,
+                menuItem = vs_battle_setMenuItem(0x20, 0x10, 0x12, 0xA4, menuItemBgTeal,
                     (char*)&statusStrings
                         [statusStrings[var_s2 < 2 ? (var_s2 + VS_status_INDEX_weapon)
                                                   : VS_status_INDEX_armor]]);

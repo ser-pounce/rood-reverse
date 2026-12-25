@@ -127,8 +127,8 @@ static int weaponArtsMenu(int typeCursorMem)
         forceCursorMemory = typeCursorMem >> 4;
         typeCursorMem &= 0xF;
         weaponType = typeCursorMem;
-        menuItem = vs_battle_setMenuItem(
-            10, 320, 34, 0x7E, 8, (char*)&strings[strings[(weaponType - 1) * 3]]);
+        menuItem = vs_battle_setMenuItem(10, 320, 34, 0x7E, menuItemBgTeal,
+            (char*)&strings[strings[(weaponType - 1) * 3]]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 180;
         menuItem->highlighted = 1;
@@ -271,8 +271,8 @@ static int weaponCategoriesMenu(int initialize)
     static int selectedRow = 0;
 
     if (initialize != 0) {
-        vs_MenuItem* menuItem = vs_battle_setMenuItem(
-            10, 320, 34, 0x7E, 8, (char*)&strings[VS_strings_OFFSET_viewArts]);
+        vs_MenuItem* menuItem = vs_battle_setMenuItem(10, 320, 34, 0x7E, menuItemBgTeal,
+            (char*)&strings[VS_strings_OFFSET_viewArts]);
         menuItem->state = 2;
         menuItem->targetPosition0 = 180;
         menuItem->highlighted = 1;
@@ -342,7 +342,7 @@ static int weaponCategoriesMenu(int initialize)
  */
 static void setMenuHeader(void)
 {
-    vs_MenuItem* menuItem = vs_battle_setMenuItem(1, 320, 18, 0x8C, 8,
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(1, 320, 18, 0x8C, menuItemBgTeal,
         (char*)&vs_battle_menuStrings
             [vs_battle_menuStrings[VS_menuStrings_INDEX_breakArts]]);
 

@@ -32,7 +32,7 @@ static int teleportMenu(int init)
 
     char const* menuStrings[SAVE_POINT_COUNT * 2];
     int rowTypes[SAVE_POINT_COUNT];
-    int nearestSavePoint;
+    int currentSavePoint;
     int i;
     int rowCount;
     int savePointState;
@@ -69,9 +69,9 @@ static int teleportMenu(int init)
             rowTypes[rowCount] =
                 (savePointState == 2) | (currentMp < teleportCosts[rowCount]);
 
-            if (teleportCosts[rowCount] == 15) {
+            if (teleportCosts[rowCount] == teleportBaseCost) {
                 rowTypes[rowCount] |= rowTypeEmphasized;
-                nearestSavePoint = rowCount;
+                currentSavePoint = rowCount;
             }
 
             if (savePointState == 2) {
@@ -90,15 +90,15 @@ static int teleportMenu(int init)
             }
         }
 
-        if ((rowCount < 9) || (nearestSavePoint < 8)) {
-            menuCursorRow(vsSubmenuTeleport) = nearestSavePoint;
+        if ((rowCount < 9) || (currentSavePoint < 8)) {
+            menuCursorRow(vsSubmenuTeleport) = currentSavePoint;
             menuCursorPage(vsSubmenuTeleport) = 0;
-        } else if (nearestSavePoint >= (rowCount - 7)) {
-            menuCursorRow(vsSubmenuTeleport) = nearestSavePoint - (rowCount - 8);
+        } else if (currentSavePoint >= (rowCount - 7)) {
+            menuCursorRow(vsSubmenuTeleport) = currentSavePoint - (rowCount - 8);
             menuCursorPage(vsSubmenuTeleport) = rowCount - 8;
         } else {
             menuCursorRow(vsSubmenuTeleport) = 3;
-            menuCursorPage(vsSubmenuTeleport) = nearestSavePoint - 3;
+            menuCursorPage(vsSubmenuTeleport) = currentSavePoint - 3;
         }
 
         savePointState = vs_main_settings.cursorMemory;

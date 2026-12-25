@@ -150,7 +150,7 @@ int getTeleportCost(int targetSavePointId)
         targetSavePointId = closestSavePointId;
     }
 
-    cost = 15;
+    cost = teleportBaseCost;
 
     for (j = i; j < targetSavePointId; ++j) {
         static char savePointCosts[SAVE_POINT_COUNT] = { [0 ... SAVE_POINT_COUNT - 2] =

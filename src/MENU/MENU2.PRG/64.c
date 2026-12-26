@@ -25,7 +25,7 @@ static void setRiskCost(int id)
     int i;
     int cost;
 
-    vs_mainmenu_setActionCost(1, "RISK", 8, 0);
+    vs_mainmenu_setActionCost(1, "RISK", uiMargin, 0);
 
     cost = vs_main_actions[id].cost;
     stringBuffer[15] = 0;

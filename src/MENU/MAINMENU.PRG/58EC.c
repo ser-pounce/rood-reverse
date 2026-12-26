@@ -435,7 +435,8 @@ static void renderMenuCommand(void)
 
     if (action != 0) {
         prim = vs_battle_setSprite((1 << 8) | 128,
-            (312 - (menuActionSizes[action] & 0xFF)) | ((actionYPos - 4) << 16),
+            (uiScreenWidth - uiMargin - (menuActionSizes[action] & 0xFF))
+                | ((actionYPos - 4) << 16),
             menuActionSizes[action], vs_scratch.frontOt);
         prim[1] = vs_uiTpageCmd(tex0, clut4Bit, semiTransparencyFull, ditheringOff);
         prim[4] = menuActionUvs[action] | vs_uiGetUV0ClutAt(0, 0, VS_UI_CLUT_1);

@@ -5,6 +5,7 @@
 #include "uiEquipment.h"
 #include "src/SLUS_010.40/cd.h"
 #include "src/SLUS_010.40/memory.h"
+#include "src/include/uiTexture.h"
 #include <sys/types.h>
 #include <libgte.h>
 
@@ -55,9 +56,11 @@ enum menuItemBackground {
     menuItemBgOlive = 24
 };
 
+enum uiLayout { uiScreenWidth = 320, uiScreenHeight = 240, uiMargin = 8 };
+
 enum menuLayout {
-    menuStartX = 320,
-    menuTopY = 18,
+    menuStartX = uiScreenWidth,
+    menuTopY = uiMargin + vs_uiH(menuCommandMenu),
     menuRowHeight = 16,
 
     menuTitleX = 180,

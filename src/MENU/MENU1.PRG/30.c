@@ -22,7 +22,7 @@ static void setHPCost(int id)
     int cost;
 
     flags = vs_battle_getActionFlags(0, id);
-    vs_mainmenu_setActionCost(1, "HP", 8, (flags >> 1) & 1);
+    vs_mainmenu_setActionCost(1, "HP", uiMargin, (flags >> 1) & 1);
 
     cost = vs_main_actions[id].cost;
     digitBuffer[15] = 0;

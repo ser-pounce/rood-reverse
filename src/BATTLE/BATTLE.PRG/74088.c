@@ -37,7 +37,7 @@ void func_800DC888(func_800DC888_t* arg0)
     if (D_800F5900->sourceEffects.kind == 0) {
         vs_Action* action = &vs_main_actions[D_800F5900->actionIndex];
 
-        row = &arg0[D_800F5900->sourceEffects.unk0.hit.targetActor];
+        row = &arg0[D_800F5900->sourceEffects.affected.actor.id];
 
         switch (action->type) {
         case actionTypeSpell:
@@ -59,9 +59,11 @@ void func_800DC888(func_800DC888_t* arg0)
             i < 0 ? &D_800F5900->sourceEffects : &D_800F5900->targetEffects[i];
 
         if (entry->kind == 0) {
-            row = &arg0[entry->unk0.hit.targetActor];
-            func_800DC30C(&row->unk4, &row->unk6, entry->unk0.hit.hp, entry->hpEffect);
-            func_800DC30C(&row->unk8, &row->unkA, entry->unk0.hit.mp, entry->mpEffect);
+            row = &arg0[entry->affected.actor.id];
+            func_800DC30C(
+                &row->unk4, &row->unk6, entry->affected.actor.hp, entry->hpEffect);
+            func_800DC30C(
+                &row->unk8, &row->unkA, entry->affected.actor.mp, entry->mpEffect);
             func_800DC30C(
                 &row->unk10, &row->unk12, entry->weaponDp, entry->weaponDpEffect);
             func_800DC30C(&row->unk14, &row->unk16, entry->armorDp, entry->armorDpEffect);
@@ -106,8 +108,8 @@ void func_800DCBD8(func_800DCAA0_t* arg0)
     for (i = 0; i < D_800F5900->targetCount; ++i) {
         ActionEffects* entry = &D_800F5900->targetEffects[i];
         if ((entry->kind == 0)
-            && (id == D_800F5900->targetEffects[i].unk0.hit.targetActor)) {
-            hitChance = D_800F5900->targetEffects[i].unk0.hit.hitChance;
+            && (id == D_800F5900->targetEffects[i].affected.actor.id)) {
+            hitChance = D_800F5900->targetEffects[i].affected.actor.hitChance;
             break;
         }
     }
@@ -264,14 +266,14 @@ void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
         return;
     }
 
-    source = arg1->sourceEffects.unk0.hit.targetActor;
+    source = arg1->sourceEffects.affected.actor.id;
     action = arg1->actionIndex;
     other = D_800F5878[source];
 
     for (i = 0; i < arg1->targetCount; ++i) {
         ActionEffects* entry = &arg1->targetEffects[i];
 
-        if (entry->kind || entry->unk0.hit.targetActor != id || source == id) {
+        if (entry->kind || entry->affected.actor.id != id || source == id) {
             continue;
         }
 
@@ -294,7 +296,7 @@ void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
         }
 
         if (D_800F5920 != NULL && source == 0 && entry->hpEffect != 2
-            && entry->unk0.hit.hp > 0) {
+            && entry->affected.actor.hp > 0) {
             D_800F5920->unkA = 0;
         }
 
@@ -887,7 +889,7 @@ void func_800DEB10(ActionOutcome* arg0)
         return;
     }
 
-    entry = D_800F5878[arg0->sourceEffects.unk0.hit.targetActor];
+    entry = D_800F5878[arg0->sourceEffects.affected.actor.id];
     temp_t1 = entry->unk54;
 
     if (entry == NULL) {
@@ -910,7 +912,7 @@ void func_800DEB10(ActionOutcome* arg0)
                 ActionEffects* elem = &arg0->targetEffects[j];
 
                 if (elem->kind == 0) {
-                    D_800F45E0_t* actor = D_800F45E0[elem->unk0.hit.targetActor];
+                    D_800F45E0_t* actor = D_800F45E0[elem->affected.actor.id];
 
                     if ((actor == NULL) || ((0x14 >> actor->unk16C.actorId) & 1)) {
                         func_800E4CE8(entry);
@@ -950,7 +952,7 @@ int func_800DEC88(void* arg0)
             func_800DD604(state);
 
             if (action != NULL && action->sourceEffects.kind == 0
-                && action->sourceEffects.unk0.hit.targetActor == state->unk88) {
+                && action->sourceEffects.affected.actor.id == state->unk88) {
                 state->unk9A = 0;
             }
         }
@@ -989,7 +991,7 @@ void func_800DEEA4(ActionOutcome* arg0)
 {
     if (arg0 != NULL) {
         if (arg0->sourceEffects.kind == 0) {
-            func_800E78F4_t* entry = D_800F5878[arg0->sourceEffects.unk0.hit.targetActor];
+            func_800E78F4_t* entry = D_800F5878[arg0->sourceEffects.affected.actor.id];
 
             if (entry != NULL) {
                 entry->unk9A = 0;

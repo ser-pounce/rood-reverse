@@ -13,13 +13,13 @@ enum actorReaction {
 };
 
 typedef struct {
-    u_char targetActor;
-    signed char targetLimb;
+    u_char id;
+    signed char limb;
     u_char hitChance;
     u_char reaction;
     short hp;
     short mp;
-} func_8008631C_t2;
+} AffectedActor;
 
 typedef struct {
     short hp;
@@ -28,9 +28,9 @@ typedef struct {
 
 typedef struct {
     union {
-        func_8008631C_t2 hit;
+        AffectedActor actor;
         SVECTOR position;
-    } unk0;
+    } affected;
     short risk;
     short strength;
     short intelligence;

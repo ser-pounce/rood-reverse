@@ -77,7 +77,7 @@ void renderScrollableMenuItem(vs_MenuItem* menuItem)
 
     state = menuItem->state;
 
-    if ((state == 1) && (menuItem->x < 128u)) {
+    if ((state == menuItemStateIdle) && (menuItem->x < 128u)) {
 
         var_s0 = navigationAnimState >> 2;
 
@@ -230,10 +230,10 @@ VS_HIDDEN(getSelectedRow);
 static UNUSED void setMenuRow10(char* text)
 {
     // BUG: `9` as a background color is undefined
-    vs_MenuItem* menuItem =
-        vs_battle_setMenuItem(10, menuStartX, menuSubtitleY, menuTitleWidth, 9, text);
-    menuItem->state = menuItemStateSlideX;
-    menuItem->targetPosition0 = menuTitleX;
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(
+        menuItemsLevel1, menuStartX, menuSubtitleY, menuTitleWidth, 9, text);
+    menuItem->state = menuItemStateSlideRightEdge;
+    menuItem->targetPosition = menuTitleX;
     menuItem->highlighted = 1;
     menuItem->fontColor = 1;
 }

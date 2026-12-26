@@ -1494,7 +1494,7 @@ static void renderTitleMenu(int animState)
         }
     }
 
-    vs_battle_getMenuItem(0)->state = 0;
+    vs_battle_getMenuItem(0)->state = menuItemStateInactive;
 }
 
 /**
@@ -1736,7 +1736,7 @@ static void renderEnemyMenu(int animState)
         }
     }
 
-    vs_battle_getMenuItem(0)->state = 0;
+    vs_battle_getMenuItem(0)->state = menuItemStateInactive;
 }
 
 /**
@@ -1787,7 +1787,7 @@ static void renderEnemyDetailScreen(int animState, int state)
 
         vs_battle_renderMenuItem(vs_battle_setMenuItem(0, temp_s2 + 184, 166, 256,
             menuItemBgBlue, &monBinData[selectedEnemy].name[2]));
-        vs_battle_getMenuItem(0)->state = 0;
+        vs_battle_getMenuItem(0)->state = menuItemStateInactive;
 
         temp_s4 = animState * 16;
         scratch = VS_SCRATCH;
@@ -2017,7 +2017,7 @@ static void renderBossRushDetails(int animState)
         }
     }
 
-    vs_battle_getMenuItem(0)->state = 0;
+    vs_battle_getMenuItem(0)->state = menuItemStateInactive;
 }
 
 /**
@@ -2170,8 +2170,8 @@ static void leaveBossRushMenu(void)
     for (i = 0; i < 8; ++i, ++p) {
         if (p->animationState == 0) {
             vs_MenuItem* menuItem = vs_battle_getMenuItem(i);
-            menuItem->state = 2;
-            menuItem->targetPosition0 = 320;
+            menuItem->state = menuItemStateSlideRightEdge;
+            menuItem->targetPosition = 320;
         } else {
             p->animationState = -1;
         }
@@ -2213,10 +2213,10 @@ static void renderBossRushRecords(int selected)
                     menuTopY + (i + 2) * menuRowHeight, 0x88, menuItemBgBlue,
                     var_s1->title);
                 menuItem->unselectable = var_s1->disabled;
-                menuItem->state = 2;
-                menuItem->targetPosition0 = menuRowX;
+                menuItem->state = menuItemStateSlideRightEdge;
+                menuItem->targetPosition = menuRowX;
             }
-        } else if (vs_battle_getMenuItem(i)->state == 1) {
+        } else if (vs_battle_getMenuItem(i)->state == menuItemStateIdle) {
             ++var_s7;
         }
     }

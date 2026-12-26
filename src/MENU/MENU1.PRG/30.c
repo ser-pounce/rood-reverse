@@ -22,7 +22,7 @@ static void setHPCost(int id)
     int cost;
 
     flags = vs_battle_getActionFlags(0, id);
-    vs_mainmenu_setActionCost(1, "HP", 8, (flags >> 1) & 1);
+    vs_mainmenu_setActionCost(actionCostLabel, "HP", uiMargin, (flags >> 1) & 1);
 
     cost = vs_main_actions[id].cost;
     digitBuffer[15] = 0;
@@ -36,9 +36,9 @@ static void setHPCost(int id)
     } while (cost != 0);
 
     --i;
-    digitBuffer[i] = '#';
+    digitBuffer[i] = rawTextAlignRight;
 
-    vs_mainmenu_setActionCost(0, &digitBuffer[i], 72, (flags >> 1) & 1);
+    vs_mainmenu_setActionCost(actionCostValue, &digitBuffer[i], 72, (flags >> 1) & 1);
 }
 
 /**
@@ -84,7 +84,7 @@ static void setNextArtUnlockPointsRemaining(int xOffset, int weaponCategory, int
     } while (points != 0);
 
     pointsStr = pointsBuf + i;
-    pointsStr[0] = '#';
+    pointsStr[0] = rawTextAlignRight;
 
     vs_battle_renderTextRaw("NEXT", pos, NULL);
     vs_battle_renderTextRaw(pointsStr, pos + 96, NULL);
@@ -95,6 +95,8 @@ static u_short strings[] = {
 };
 
 enum drawArtsListOpt { opt_forceCursorMemory = 0x10 };
+
+enum { artsViewArts = 0xFFFF };
 
 /**
  * Displays and manages the list of arts for the selected weapon category.
@@ -127,10 +129,10 @@ static int weaponArtsMenu(int typeCursorMem)
         forceCursorMemory = typeCursorMem >> 4;
         typeCursorMem &= 0xF;
         weaponType = typeCursorMem;
-        menuItem = vs_battle_setMenuItem(10, menuStartX, menuSubtitleY, menuRowWidth,
-            menuItemBgTeal, (char*)&strings[strings[(weaponType - 1) * 3]]);
-        menuItem->state = 2;
-        menuItem->targetPosition0 = menuTitleX;
+        menuItem = vs_battle_setMenuItem(menuItemsLevel1, menuStartX, menuSubtitleY,
+            menuRowWidth, menuItemBgTeal, (char*)&strings[strings[(weaponType - 1) * 3]]);
+        menuItem->state = menuItemStateSlideRightEdge;
+        menuItem->targetPosition = menuTitleX;
         menuItem->highlighted = 1;
         menuItem->rowIcon = typeCursorMem;
         state = init;
@@ -182,7 +184,7 @@ static int weaponArtsMenu(int typeCursorMem)
             menuStrings[rowCount * 2 + 1] =
                 (char*)&strings[VS_strings_OFFSET_viewArtsDesc];
             rowTypes[rowCount] = rowTypeSecondary;
-            actionIds[rowCount] = 0xFFFF;
+            actionIds[rowCount] = artsViewArts;
             ++rowCount;
         }
 
@@ -223,7 +225,7 @@ static int weaponArtsMenu(int typeCursorMem)
                 selectedRow = menuSelectionQuit;
             }
 
-            if (selectedRow == 0xFFFF) {
+            if (selectedRow == artsViewArts) {
                 vs_mainMenu_clearMenuExcept(1);
             } else {
                 vs_mainMenu_dismissMenu();
@@ -232,7 +234,7 @@ static int weaponArtsMenu(int typeCursorMem)
             state = returnSelection;
         } else {
             i = actionIds[vs_mainMenu_getConfirmedRow()];
-            if (i != 0xFFFF) {
+            if (i != artsViewArts) {
                 setHPCost(i);
             }
         }
@@ -272,10 +274,11 @@ static int weaponCategoriesMenu(int initialize)
     static int selectedRow = 0;
 
     if (initialize != 0) {
-        vs_MenuItem* menuItem = vs_battle_setMenuItem(10, menuStartX, menuSubtitleY,
-            menuRowWidth, menuItemBgTeal, (char*)&strings[VS_strings_OFFSET_viewArts]);
-        menuItem->state = 2;
-        menuItem->targetPosition0 = menuTitleX;
+        vs_MenuItem* menuItem = vs_battle_setMenuItem(menuItemsLevel1, menuStartX,
+            menuSubtitleY, menuRowWidth, menuItemBgTeal,
+            (char*)&strings[VS_strings_OFFSET_viewArts]);
+        menuItem->state = menuItemStateSlideRightEdge;
+        menuItem->targetPosition = menuTitleX;
         menuItem->highlighted = 1;
         state = init;
         return 0;
@@ -349,8 +352,8 @@ static void setMenuHeader(void)
             (char*)&vs_battle_menuStrings
                 [vs_battle_menuStrings[VS_menuStrings_INDEX_breakArts]]);
 
-    menuItem->state = 2;
-    menuItem->targetPosition0 = menuTitleX;
+    menuItem->state = menuItemStateSlideRightEdge;
+    menuItem->targetPosition = menuTitleX;
     menuItem->highlighted = 1;
 
     vs_mainMenu_setMenuCommand(menuActionMenu);
@@ -403,7 +406,7 @@ int vs_menu1_exec(u_char* state)
         }
 
         if (selectedRow > 0) {
-            if (selectedRow == menuSelectionBack) {
+            if (selectedRow == artsViewArts) {
                 *state = weaponCategoryMenu;
                 weaponCategoriesMenu(1);
             } else {

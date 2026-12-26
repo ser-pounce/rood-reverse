@@ -1250,10 +1250,10 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
         c -= ' ';
 
         if (c >= '[' - ' ') {
-            if (c == '[' - ' ') {
+            if (c == rawTextKern - ' ') {
                 --x;
             }
-        } else if (c - ('#' - ' ') < 2u) {
+        } else if (c - (rawTextAlignRight - ' ') < 2u) {
             u_char const* scan;
             u_char ch;
 
@@ -1277,7 +1277,7 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
                 }
             }
 
-            x -= width >> (c - ('#' - ' '));
+            x -= width >> (c - (rawTextAlignRight - ' '));
         } else {
             width = (D_800EB7B4[c >> 1] >> ((c << 2) & 4)) & 0xF;
 
@@ -2558,7 +2558,7 @@ vs_MenuItem* vs_battle_setMenuItem(
     u_int c;
 
     menuItem = &vs_battle_menuItems[row];
-    menuItem->state = 1;
+    menuItem->state = menuItemStateIdle;
     menuItem->w = w;
     menuItem->backgroundColor = backgroundColor;
 
@@ -2635,7 +2635,7 @@ void vs_battle_renderMenuItem(vs_MenuItem* menuItem)
     int bgColor = menuItem->backgroundColor;
     char* text = menuItem->text;
 
-    if (menuItem->state != 0) {
+    if (menuItem->state != menuItemStateInactive) {
         int temp_v1;
         int x;
         int c;
@@ -2905,7 +2905,7 @@ void updateMenu(void)
         }
 
         if ((var_s0 >= 0x1F) || (temp_s1 == 0)) {
-            for (i = 0; i < 10; ++i) {
+            for (i = 0; i < menuItemsPerLevel; ++i) {
                 vs_battle_renderMenuItem(var_s2);
                 ++var_s2;
             }

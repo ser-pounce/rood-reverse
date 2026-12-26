@@ -138,13 +138,16 @@ enum vs_mainMenu_icons { mainMenuIconGem = 22 };
  */
 void vs_mainMenu_renderMenuRowIcon(int icon, int x, int y);
 
+enum actionCostSlot { actionCostValue, actionCostLabel };
+
 /**
  * Populates one of two elements for displaying action costs.
  *
- * @param index 0 is intended for the cost type, 1 for the value.
+ * @param slot The element to populate: the cost type label or its value.
  * @param disabled Displays value in gray.
  */
-void vs_mainmenu_setActionCost(int index, char const* text, int xOffset, int disabled);
+void vs_mainmenu_setActionCost(
+    enum actionCostSlot slot, char const* text, int xOffset, int disabled);
 
 /**
  * Renders the brownish, chisel-shaped background used behind command buttons.
@@ -227,7 +230,8 @@ enum vsSubmenu {
  * Packs the rowInfo argument of vs_mainmenu_setMenuRows.
  *
  * @param id Submenu identifier, indexes the cursor memory.
- * @param level Menu level, 0-2. The rows are the menu items starting at level * 10.
+ * @param level Menu level, 0-2. The rows are the menu items starting at
+ * level * menuItemsPerLevel.
  * @param extraWidth Widens each row to the left by this many pixels.
  */
 #define menuRowInfo(id, level, extraWidth) \
@@ -272,7 +276,7 @@ int vs_mainMenu_getConfirmedRow(void);
 
 enum vs_mainMenu_menuSelection {
     menuSelectionConfirm,
-    menuSelectionBack = 0xFFFF,
+    menuSelectionCancel = -1,
     menuSelectionQuit = -2
 };
 

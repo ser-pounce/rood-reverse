@@ -164,7 +164,7 @@ int vs_mainMenu_actionInputProcessed(void)
  */
 static vs_MenuItem* renderActionRow(int row, int x)
 {
-    vs_MenuItem* menuItem = vs_battle_setMenuItem(row + 32, x,
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(row + menuItemsSecondary, x,
         menuTopY + (row + menuActionsPageOffset) * menuRowHeight, menuRowWidth,
         menuItemBgBlue, ((ItemsText*)sortItemsTextBuf)[itemActionListOffset + row].name);
 
@@ -190,8 +190,8 @@ void vs_mainMenu_renderItemActionMenu(void)
 
     if (vs_mainMenu_actionMenuState < 10) {
         menuItem = renderActionRow(vs_mainMenu_actionMenuState, -194);
-        menuItem->state = 5;
-        menuItem->targetPosition0 = 0;
+        menuItem->state = menuItemStateSlideLeftEdge;
+        menuItem->targetPosition = 0;
 
         ++vs_mainMenu_actionMenuState;
 
@@ -210,7 +210,7 @@ void vs_mainMenu_renderItemActionMenu(void)
 
     } else {
 
-        menuItem = vs_battle_getMenuItem(selectedItemAction + 32);
+        menuItem = vs_battle_getMenuItem(selectedItemAction + menuItemsSecondary);
 
         vs_mainmenu_setInformationMessage(
             (char*)(sortItemsTextBuf
@@ -328,7 +328,7 @@ void vs_mainMenu_renderItemActionMenu(void)
 
                     for (i = 0; i < actionCount; ++i) {
                         gradientStates[i + previousOffset] =
-                            vs_battle_getMenuItem(i + 32)->gradientState;
+                            vs_battle_getMenuItem(i + menuItemsSecondary)->gradientState;
                     }
 
                     for (i = 0;;) {
@@ -351,7 +351,7 @@ void vs_mainMenu_renderItemActionMenu(void)
                 }
             }
 
-            menuItem = vs_battle_getMenuItem(selectedItemAction + 32);
+            menuItem = vs_battle_getMenuItem(selectedItemAction + menuItemsSecondary);
             menuItem->highlighted = 1;
             cursorAnimStep =
                 vs_mainMenu_renderCursor(cursorAnimStep, vs_getXY(0, menuItem->y - 8));
@@ -435,7 +435,8 @@ static void renderMenuCommand(void)
 
     if (action != 0) {
         prim = vs_battle_setSprite((1 << 8) | 128,
-            (312 - (menuActionSizes[action] & 0xFF)) | ((actionYPos - 4) << 16),
+            (uiScreenWidth - uiMargin - (menuActionSizes[action] & 0xFF))
+                | ((actionYPos - 4) << 16),
             menuActionSizes[action], vs_scratch.frontOt);
         prim[1] = vs_uiTpageCmd(tex0, clut4Bit, semiTransparencyFull, ditheringOff);
         prim[4] = menuActionUvs[action] | vs_uiGetUV0ClutAt(0, 0, VS_UI_CLUT_1);
@@ -525,7 +526,7 @@ int vs_mainMenu_renderIntColor(int value, int xy, int color, u_long* before)
 
     do {
         bcd = vs_battle_toBCD(bcd);
-        buf = ((bcd & 0xF) << 8) | ('0' << 8) | '#';
+        buf = ((bcd & 0xF) << 8) | ('0' << 8) | rawTextAlignRight;
 
         vs_battle_renderTextRawColor((char*)&buf, xy, color, before);
 
@@ -534,7 +535,7 @@ int vs_mainMenu_renderIntColor(int value, int xy, int color, u_long* before)
     } while (bcd != 0);
 
     if (value < 0) {
-        buf = ('-' << 8) | '#';
+        buf = ('-' << 8) | rawTextAlignRight;
         vs_battle_renderTextRawColor((char*)&buf, xy + 1, color, before);
     }
 
@@ -651,14 +652,15 @@ void vs_mainMenu_renderMenuRowIcon(int icon, int x, int y)
     }
 }
 
-void vs_mainmenu_setActionCost(int index, char const* text, int xOffset, int disabled)
+void vs_mainmenu_setActionCost(
+    enum actionCostSlot slot, char const* text, int xOffset, int disabled)
 {
     vs_mainMenu_displayActionCost = 1;
 
-    vs_battle_rMemcpy(&textHeaders[index], text, 14);
+    vs_battle_rMemcpy(&textHeaders[slot], text, 14);
 
-    textHeaders[index].disabled = disabled;
-    textHeaders[index].x = xOffset;
+    textHeaders[slot].disabled = disabled;
+    textHeaders[slot].x = xOffset;
 }
 
 /**
@@ -901,7 +903,8 @@ int vs_mainMenu_storeCursor(void)
     menuCursorRow(currentSubMenuId) = selectedRow;
     menuCursorPage(currentSubMenuId) = subMenuPage;
 
-    return (selectedRow + subMenuPage) | ((selectedRow + (subMenuLevel * 10)) << 8);
+    return (selectedRow + subMenuPage)
+         | ((selectedRow + (subMenuLevel * menuItemsPerLevel)) << 8);
 }
 
 int vs_mainMenu_getConfirmedRow(void) { return selectedRow + subMenuPage; }
@@ -914,7 +917,8 @@ int vs_mainmenu_getSelectedRow(void) { return itemsText != NULL ? -1 : selectedR
 static vs_MenuItem* initItemRow(int row, int x)
 {
     int temp_v1;
-    vs_MenuItem* menuItem = vs_battle_setMenuItem(row + (subMenuLevel * 10), x,
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(
+        row + (subMenuLevel * menuItemsPerLevel), x,
         menuTopY + (row + subMenuLevel) * menuRowHeight, menuRowExtraWidth + menuRowWidth,
         menuItemBgBlue, ((ItemsText*)itemsText)[subMenuPage + row].name);
 
@@ -975,9 +979,9 @@ void vs_mainMenu_renderItemsList(void)
 
         menuItem = initItemRow(vs_mainMenu_itemsListRow, 320);
 
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         ++vs_mainMenu_itemsListRow;
-        menuItem->targetPosition0 = 194 - menuRowExtraWidth;
+        menuItem->targetPosition = 194 - menuRowExtraWidth;
 
         if (vs_mainMenu_itemsListRow == subMenuRowCount) {
             vs_mainMenu_itemsListRow = 16;
@@ -993,7 +997,8 @@ void vs_mainMenu_renderItemsList(void)
         }
     } else {
 
-        menuItem = vs_battle_getMenuItem(selectedRow + (subMenuLevel * 10));
+        menuItem =
+            vs_battle_getMenuItem(selectedRow + (subMenuLevel * menuItemsPerLevel));
         vs_mainmenu_setInformationMessage(
             (char*)(itemsText + (((selectedRow + subMenuPage) * 64) + 16)));
 
@@ -1134,7 +1139,8 @@ void vs_mainMenu_renderItemsList(void)
 
                     for (i = 0; i < var_s1; ++i) {
                         gradientStates[i + page] =
-                            vs_battle_getMenuItem(i + (subMenuLevel * 10))->gradientState;
+                            vs_battle_getMenuItem(i + (subMenuLevel * menuItemsPerLevel))
+                                ->gradientState;
                     }
 
                     for (i = 0;;) {
@@ -1156,7 +1162,8 @@ void vs_mainMenu_renderItemsList(void)
                 }
             }
 
-            vs_battle_getMenuItem(selectedRow + (subMenuLevel * 10))->highlighted = 1;
+            vs_battle_getMenuItem(selectedRow + (subMenuLevel * menuItemsPerLevel))
+                ->highlighted = 1;
 
             cursorAnimStep = vs_mainMenu_renderCursor(cursorAnimStep,
                 (180 - menuRowExtraWidth)
@@ -1358,13 +1365,13 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
 
     if (menuItem->x == 0) {
 
-        for (i = 32; i < 40; ++i) {
-            if (vs_battle_getMenuItem(i)->state >= 2) {
+        for (i = menuItemsSecondary; i < menuItemCount; ++i) {
+            if (vs_battle_getMenuItem(i)->state >= menuItemStateSlideRightEdge) {
                 break;
             }
         }
 
-        if (i == 40) {
+        if (i == menuItemCount) {
             prim = before - 2;
             vs_battle_setSpriteDefaultTexPage(
                 128, vs_getXY_2(126, menuItem->y + var_s3), vs_getWH(16, 16), prim)[4] =
@@ -1374,13 +1381,13 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
 
     } else {
 
-        for (i = 0; i < 32; ++i) {
-            if (vs_battle_getMenuItem(i)->state >= 2) {
+        for (i = 0; i < menuItemsSecondary; ++i) {
+            if (vs_battle_getMenuItem(i)->state >= menuItemStateSlideRightEdge) {
                 break;
             }
         }
 
-        if (i == 32) {
+        if (i == menuItemsSecondary) {
             vs_battle_setSpriteDefaultTexPage(128,
                 vs_getXY_2(menuItem->x - 14, menuItem->y + var_s3), vs_getWH(16, 16),
                 before - 2)[4] = vs_uiGetUV0Clut(scroll * 16 + vs_uiU(pagePrevious),
@@ -1464,7 +1471,7 @@ static void renderMenuItems(void)
     int i;
     vs_MenuItem* menuItem = vs_battle_menuItems;
 
-    for (i = 0; i < 40; ++i, ++menuItem) {
+    for (i = 0; i < menuItemCount; ++i, ++menuItem) {
         int var_v1;
         u_long* before;
         int target;
@@ -1473,17 +1480,17 @@ static void renderMenuItems(void)
 
         int j = menuItem->state;
 
-        if (j == 0) {
+        if (j == menuItemStateInactive) {
             continue;
         }
 
         switch (j) {
-        case 1:
+        case menuItemStateIdle:
             break;
 
-        case 2:
+        case menuItemStateSlideRightEdge:
             origin = menuItem->x;
-            target = menuItem->targetPosition0;
+            target = menuItem->targetPosition;
 
             if (origin < target) {
 
@@ -1517,14 +1524,14 @@ static void renderMenuItems(void)
             menuItem->x = origin;
 
             if (origin == target) {
-                menuItem->state = 1;
+                menuItem->state = menuItemStateIdle;
             }
 
             break;
 
-        case 3:
+        case menuItemStateSlideY:
             origin = menuItem->y;
-            target = menuItem->targetPosition0;
+            target = menuItem->targetPosition;
 
             if (origin < target) {
 
@@ -1550,14 +1557,14 @@ static void renderMenuItems(void)
             menuItem->y = origin;
 
             if (origin == target) {
-                menuItem->state = 1;
+                menuItem->state = menuItemStateIdle;
             }
 
             break;
 
-        case 4:
+        case menuItemStateSlideXY:
             origin = menuItem->x;
-            target = menuItem->targetPosition0;
+            target = menuItem->targetPosition;
 
             if (origin != target) {
 
@@ -1576,7 +1583,7 @@ static void renderMenuItems(void)
             } else {
 
                 origin = menuItem->y;
-                target = menuItem->targetPosition1;
+                target = menuItem->targetY;
 
                 if (origin != target) {
                     for (j = 1; j < 16; ++j) {
@@ -1588,14 +1595,14 @@ static void renderMenuItems(void)
                 }
 
                 if (menuItem->y == target) {
-                    menuItem->state = 1;
+                    menuItem->state = menuItemStateIdle;
                 }
             }
             break;
 
-        case 5:
+        case menuItemStateSlideLeftEdge:
             origin = menuItem->x;
-            target = menuItem->targetPosition0;
+            target = menuItem->targetPosition;
 
             if (target < origin) {
 
@@ -1606,7 +1613,7 @@ static void renderMenuItems(void)
                 }
 
                 if (-menuItem->w >= origin) {
-                    menuItem->state = 0;
+                    menuItem->state = menuItemStateInactive;
                 }
 
             } else {
@@ -1626,9 +1633,9 @@ static void renderMenuItems(void)
 
             if (origin == target) {
                 if (origin < 0) {
-                    menuItem->state = 0;
+                    menuItem->state = menuItemStateInactive;
                 } else {
-                    menuItem->state = 1;
+                    menuItem->state = menuItemStateIdle;
                 }
             }
             break;

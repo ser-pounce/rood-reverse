@@ -33,7 +33,7 @@ static void setMPCost(int id)
     }
 
     flags = vs_battle_getActionFlags(0, id);
-    vs_mainmenu_setActionCost(1, "MP", 8, (flags >> 1) & 1);
+    vs_mainmenu_setActionCost(actionCostLabel, "MP", uiMargin, (flags >> 1) & 1);
 
     cost = vs_main_actions[id].cost;
     MPCostTextBuffer[15] = NULL;
@@ -43,7 +43,7 @@ static void setMPCost(int id)
     if (variableCost != 0) {
         i = 13;
         MPCostTextBuffer[14] = '-';
-        MPCostTextBuffer[13] = '[';
+        MPCostTextBuffer[13] = rawTextKern;
     }
 
     do {
@@ -51,14 +51,14 @@ static void setMPCost(int id)
         MPCostTextBuffer[--i] = (cost & 0xF) + '0';
         cost >>= 4;
         if (variableCost != 0) {
-            MPCostTextBuffer[--i] = '[';
+            MPCostTextBuffer[--i] = rawTextKern;
         }
     } while (cost != 0);
 
-    MPCostTextBuffer[--i] = '#';
+    MPCostTextBuffer[--i] = rawTextAlignRight;
 
     vs_mainmenu_setActionCost(
-        0, &MPCostTextBuffer[i], variableCost * 4 + 72, (flags >> 1) & 1);
+        actionCostValue, &MPCostTextBuffer[i], variableCost * 4 + 72, (flags >> 1) & 1);
 }
 
 static char MPCostDirectTextBuffer[16];
@@ -71,7 +71,7 @@ void setMPCostDirect(int costDecimal, int disabled)
     int cost;
     int i;
 
-    vs_mainmenu_setActionCost(1, "MP", 8, disabled);
+    vs_mainmenu_setActionCost(actionCostLabel, "MP", uiMargin, disabled);
 
     cost = costDecimal;
     i = 15;
@@ -83,9 +83,9 @@ void setMPCostDirect(int costDecimal, int disabled)
         cost >>= 4;
     } while (cost != 0);
 
-    MPCostDirectTextBuffer[--i] = '#';
+    MPCostDirectTextBuffer[--i] = rawTextAlignRight;
 
-    vs_mainmenu_setActionCost(0, &MPCostDirectTextBuffer[i], 72, disabled);
+    vs_mainmenu_setActionCost(actionCostValue, &MPCostDirectTextBuffer[i], 72, disabled);
 }
 
 u_short magicStrings[] = {
@@ -171,8 +171,8 @@ enum spellClass {
 #define SPELL_COUNT(CLASS) ((int)sizeof(vs_battle_##CLASS##SpellIds))
 
 #define SPELL_MENU_SHORTCUT(CLASS)                                                       \
-    if (initShortcutInvoked != 0) {                                                      \
-        shortcutInvoked = initShortcutInvoked == 2;                                      \
+    if (mode != spellMenuRun) {                                                          \
+        forceCursorMemory = mode == spellMenuResume;                                     \
         vs_mainMenu_enterSubmenu(spellClass_##CLASS, 1);                                 \
         state = init;                                                                    \
                                                                                          \
@@ -219,7 +219,7 @@ enum spellClass {
                                                                                          \
         i = vs_main_settings.cursorMemory;                                               \
                                                                                          \
-        if (shortcutInvoked != 0) {                                                      \
+        if (forceCursorMemory != 0) {                                                    \
             vs_main_settings.cursorMemory = 1;                                           \
         }                                                                                \
                                                                                          \
@@ -234,42 +234,41 @@ enum spellClass {
 static char warlockAvailableSpells[18];
 static u_char levelCursorAnimStep;
 
-#define SPELL_LEVEL_COUNT 4
+enum { spellLevelCount = 4, levelButtonY = 100, levelLabelPadding = 3 };
 
-#define LEVEL_BUTTON_X(level) (96 + (level) * 32)
-#define LEVEL_BUTTON_Y 100
-#define LEVEL_BUTTON_POS(level) (LEVEL_BUTTON_X(level) | vs_getXY(0, LEVEL_BUTTON_Y))
-#define LEVEL_LABEL_GLYPH(fromEnd)                                                       \
-    prim[-3 - 5 * (fromEnd)] =                                                           \
-        (u_short)prim[-3 - 5 * (fromEnd)] | (vs_uiGetClutAt(VS_UI_CLUT_1) << 16);        \
-    prim[-5 - 5 * (fromEnd)] |= (primSemiTrans << 24)
-#define LEVEL_LABEL_MODE(glyphCount)                                                     \
-    prim[-2 - 5 * (glyphCount)] =                                                        \
+#define LEVEL_BUTTON_X(level)                                                            \
+    ((uiScreenWidth - spellLevelCount * vs_uiW(levelButton)) / 2                         \
+        + (level) * vs_uiW(levelButton))
+#define LEVEL_BUTTON_POS(level) (LEVEL_BUTTON_X(level) | vs_getXY(0, levelButtonY))
+#define LEVEL_LABEL_FADE(prim, fromEnd)                                                  \
+    (prim)[-3 - 5 * (fromEnd)] =                                                         \
+        (u_short)(prim)[-3 - 5 * (fromEnd)] | (vs_uiGetClutAt(VS_UI_CLUT_1) << 16);      \
+    (prim)[-5 - 5 * (fromEnd)] |= (primSemiTrans << 24)
+#define LEVEL_LABEL_MODE(prim, glyphCount)                                               \
+    (prim)[-2 - 5 * (glyphCount)] =                                                      \
         vs_uiTpageCmd(tex0, clut4Bit, semiTransparencyFull, ditheringOff)
-#define LEVEL_LABEL_POS(level, xOffset) \
-    ((99 + (xOffset) + (level) * 32) | vs_getXY(0, 103))
+#define LEVEL_LABEL_POS(level, xOffset)                                                  \
+    ((LEVEL_BUTTON_X(level) + levelLabelPadding + (xOffset))                             \
+        | vs_getXY(0, levelButtonY + levelLabelPadding))
 
 /**
  * Displays and manages Warlock magic menu.
  *
- * @param initShortcutInvoked
- * - 1 = initialize for main menu
- * - 2 = initialize for shortcut
- * - 0 = Process menu
- * @return The selected row, negative if user cancelled, 0 otherwise.
+ * @param mode See enum spellMenuMode
+ * @return The selected action id, -1 if cancelled, or -2 if menu is quit
  */
-int warlockMagicMenu(u_int initShortcutInvoked)
+int warlockMagicMenu(enum spellMenuMode mode)
 {
     enum state { init, handleInput, returnIfReady, levelledSpellInit, levelledSpell };
 
     static char levelledSpells[] = { spell_explosion, spell_thunderburst,
         spell_flameSphere, spell_gaeaStrike, spell_avalanche, spell_radialSurge,
         spell_meteor };
-    static char* spellLevels[] = { "LV1", "LV2", "LV3", "LV4", "--" };
+    static char const* spellLevels[] = { "LV1", "LV2", "LV3", "LV4", "--" };
 
     static u_int state;
     static int selectedRow;
-    static int shortcutInvoked;
+    static int forceCursorMemory;
 
     int rowCount;
     int i;
@@ -290,11 +289,11 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
             vs_mainMenu_displayActionCost = 0;
 
-            if (vs_battle_shortcutInvoked && (selectedRow == -1)) {
-                selectedRow = -2;
+            if (vs_battle_shortcutInvoked && (selectedRow == menuSelectionCancel)) {
+                selectedRow = menuSelectionQuit;
             }
 
-            if (selectedRow == -1) {
+            if (selectedRow == menuSelectionCancel) {
                 vs_mainMenu_clearMenuExcept(0);
 
                 state = returnIfReady;
@@ -360,7 +359,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
         if (vs_main_actions[selectedRow + 2].unlocked) {
             i = 3;
             if (vs_main_actions[selectedRow + 3].unlocked) {
-                i = SPELL_LEVEL_COUNT;
+                i = spellLevelCount;
             }
         }
 
@@ -391,7 +390,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
             vs_mainMenu_dismissMenu();
 
-            selectedRow = -2;
+            selectedRow = menuSelectionQuit;
             state = returnIfReady;
 
             break;
@@ -401,7 +400,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
             vs_battle_playMenuLeaveSfx();
 
-            for (i = 20; i < 30; ++i) {
+            for (i = menuItemsLevel2; i < menuItemAux0; ++i) {
                 vs_mainMenu_menuItemFlyoutRight(i);
             }
 
@@ -446,7 +445,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
         ot = vs_scratch.depthOt - 4;
 
-        for (level = 0; level < SPELL_LEVEL_COUNT; ++level) {
+        for (level = 0; level < spellLevelCount; ++level) {
 
             int levelLocked = 0;
 
@@ -475,7 +474,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
                 levelLocked = 1;
 
                 vs_battle_renderTextRaw(
-                    spellLevels[SPELL_LEVEL_COUNT], LEVEL_LABEL_POS(level, 3), NULL);
+                    spellLevels[spellLevelCount], LEVEL_LABEL_POS(level, 3), NULL);
 
                 prim = vs_battle_setSpriteDefaultTexPage(
                     0, LEVEL_BUTTON_POS(level), vs_uiWH(levelButton), ot);
@@ -483,19 +482,19 @@ int warlockMagicMenu(u_int initShortcutInvoked)
                 prim[4] = vs_uiUV0Clut(levelButtonInactive);
             }
 
-            LEVEL_LABEL_GLYPH(0);
-            LEVEL_LABEL_GLYPH(1);
+            LEVEL_LABEL_FADE(prim, 0);
+            LEVEL_LABEL_FADE(prim, 1);
 
             if (levelLocked != 0) {
-                LEVEL_LABEL_MODE(2);
+                LEVEL_LABEL_MODE(prim, 2);
             } else {
-                LEVEL_LABEL_MODE(3);
-                LEVEL_LABEL_GLYPH(2);
+                LEVEL_LABEL_MODE(prim, 3);
+                LEVEL_LABEL_FADE(prim, 2);
             }
         }
 
         prim = vs_battle_setSpriteDefaultTexPage(128,
-            vs_getXY(LEVEL_BUTTON_X(0) - vs_uiW(levelArrow), LEVEL_BUTTON_Y),
+            vs_getXY(LEVEL_BUTTON_X(0) - vs_uiW(levelArrow), levelButtonY),
             vs_uiWH(levelArrow), ot);
         prim[4] = vs_uiUV0Clut(levelArrow);
 
@@ -503,18 +502,18 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
         prim[0] = vs_getTag(u_long[9], *ot);
         prim[1] = vs_getRGB0(primPolyFT4, 128, 128, 128);
-        prim[2] = vs_getXY(LEVEL_BUTTON_X(SPELL_LEVEL_COUNT), LEVEL_BUTTON_Y);
+        prim[2] = vs_getXY(LEVEL_BUTTON_X(spellLevelCount), levelButtonY);
         prim[3] =
             vs_uiGetUV0ClutAt(vs_uiU2(levelArrow) - 1, vs_uiV(levelArrow), VS_UI_CLUT_13);
-        prim[4] = vs_getXY(
-            LEVEL_BUTTON_X(SPELL_LEVEL_COUNT) + vs_uiW(levelArrow), LEVEL_BUTTON_Y);
+        prim[4] =
+            vs_getXY(LEVEL_BUTTON_X(spellLevelCount) + vs_uiW(levelArrow), levelButtonY);
         prim[5] = vs_getUV1Tpage(vs_uiU(levelArrow) - 1, vs_uiV(levelArrow), 768,
             clut4Bit, semiTransparencyHalf, ditheringOff);
-        prim[6] = vs_getXY(
-            LEVEL_BUTTON_X(SPELL_LEVEL_COUNT), LEVEL_BUTTON_Y + vs_uiH(levelArrow));
+        prim[6] =
+            vs_getXY(LEVEL_BUTTON_X(spellLevelCount), levelButtonY + vs_uiH(levelArrow));
         prim[7] = vs_getUV(vs_uiU2(levelArrow) - 1, vs_uiV2(levelArrow));
-        prim[8] = vs_getXY(LEVEL_BUTTON_X(SPELL_LEVEL_COUNT) + vs_uiW(levelArrow),
-            LEVEL_BUTTON_Y + vs_uiH(levelArrow));
+        prim[8] = vs_getXY(LEVEL_BUTTON_X(spellLevelCount) + vs_uiW(levelArrow),
+            levelButtonY + vs_uiH(levelArrow));
         prim[9] = vs_getUV(vs_uiU(levelArrow) - 1, vs_uiV2(levelArrow));
 
         *ot = vs_getTagAddr(prim);
@@ -528,7 +527,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 }
 
 #undef LEVEL_BUTTON_POS
-#undef LEVEL_LABEL_GLYPH
+#undef LEVEL_LABEL_FADE
 #undef LEVEL_LABEL_MODE
 #undef LEVEL_LABEL_POS
 
@@ -540,13 +539,13 @@ int warlockMagicMenu(u_int initShortcutInvoked)
  */
 #define SPELL_MENU(CLASS)                                                                \
 static char CLASS##AvailableSpells[SPELL_COUNT(CLASS)];                                  \
-int CLASS##MagicMenu(u_int initShortcutInvoked)                                          \
+int CLASS##MagicMenu(enum spellMenuMode mode)                                            \
 {                                                                                        \
     enum state { init, handleInput, returnIfReady };                                     \
                                                                                          \
     static int state;                                                                    \
     static int selectedRow;                                                              \
-    static int shortcutInvoked;                                                          \
+    static int forceCursorMemory;                                                        \
                                                                                          \
     int i;                                                                               \
     int rowCount;                                                                        \
@@ -565,11 +564,11 @@ int CLASS##MagicMenu(u_int initShortcutInvoked)                                 
                                                                                          \
             vs_mainMenu_displayActionCost = 0;                                           \
                                                                                          \
-            if (vs_battle_shortcutInvoked && (selectedRow == -1)) {                      \
-                selectedRow = -2;                                                        \
+            if (vs_battle_shortcutInvoked && (selectedRow == menuSelectionCancel)) {     \
+                selectedRow = menuSelectionQuit;                                         \
             }                                                                            \
                                                                                          \
-            if (selectedRow == -1) {                                                     \
+            if (selectedRow == menuSelectionCancel) {                                    \
                 vs_mainMenu_clearMenuExcept(0);                                          \
             } else {                                                                     \
                 if (selectedRow > 0) {                                                   \
@@ -600,33 +599,24 @@ int CLASS##MagicMenu(u_int initShortcutInvoked)                                 
 /**
  * Displays and manages Shaman magic menu.
  *
- * @param initShortcutInvoked
- * - 1 = initialize for main menu
- * - 2 = initialize for shortcut
- * - 0 = Process menu
- * @return The selected row, -1 if user cancelled, 0 otherwise
+ * @param mode See enum spellMenuMode
+ * @return The selected action id, -1 if cancelled, or -2 if menu is quit
  */
 SPELL_MENU(shaman)
 
 /**
  * Displays and manages Sorcerer magic menu.
  *
- * @param initShortcutInvoked
- * - 1 = initialize for main menu
- * - 2 = initialize for shortcut
- * - 0 = Process menu
- * @return The selected row, -1 if user cancelled, 0 otherwise
+ * @param mode See enum spellMenuMode
+ * @return The selected action id, -1 if cancelled, or -2 if menu is quit
  */
 SPELL_MENU(sorcerer)
 
 /**
  * Displays and manages Enchanter magic menu.
  *
- * @param initShortcutInvoked
- * - 1 = initialize for main menu
- * - 2 = initialize for shortcut
- * - 0 = Process menu
- * @return The selected row, -1 if user cancelled, 0 otherwise
+ * @param mode See enum spellMenuMode
+ * @return The selected action id, -1 if cancelled, or -2 if menu is quit
  */
 SPELL_MENU(enchanter)
 

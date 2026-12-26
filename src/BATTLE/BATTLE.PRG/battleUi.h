@@ -5,6 +5,7 @@
 #include "uiEquipment.h"
 #include "src/SLUS_010.40/cd.h"
 #include "src/SLUS_010.40/memory.h"
+#include "src/include/uiTexture.h"
 #include <sys/types.h>
 #include <libgte.h>
 
@@ -38,13 +39,24 @@ enum warlockSpellIds_e {
 
 enum menuItemScrollable { menuItem_scrollNone, menuItem_scrollUp, menuItem_scrollDown };
 
+enum menuItemSlot {
+    menuItemsPerLevel = 10,
+    menuItemsLevel0 = 0,
+    menuItemsLevel1 = menuItemsPerLevel,
+    menuItemsLevel2 = 2 * menuItemsPerLevel,
+    menuItemAux0 = 3 * menuItemsPerLevel,
+    menuItemAux1,
+    menuItemsSecondary = 32,
+    menuItemCount = 40
+};
+
 enum menuItemState {
     menuItemStateInactive,
     menuItemStateIdle,
-    menuItemStateSlideX,
+    menuItemStateSlideRightEdge,
     menuItemStateSlideY,
     menuItemStateSlideXY,
-    menuItemStateDismiss = 5
+    menuItemStateSlideLeftEdge = 5
 };
 
 enum menuItemBackground {
@@ -55,9 +67,11 @@ enum menuItemBackground {
     menuItemBgOlive = 24
 };
 
+enum uiLayout { uiScreenWidth = 320, uiScreenHeight = 240, uiMargin = 8 };
+
 enum menuLayout {
-    menuStartX = 320,
-    menuTopY = 18,
+    menuStartX = uiScreenWidth,
+    menuTopY = uiMargin + vs_uiH(menuCommandMenu),
     menuRowHeight = 16,
 
     menuTitleX = 180,
@@ -90,8 +104,8 @@ typedef struct {
     u_short max;
     short x;
     short y;
-    short targetPosition0;
-    short targetPosition1;
+    short targetPosition;
+    short targetY;
     char text[32];
     char* subText;
 } vs_MenuItem;
@@ -197,6 +211,13 @@ typedef struct {
 
 int vs_battle_setTextBox(int, char*);
 char* vs_battle_printf(char*, char*);
+
+enum rawTextControl {
+    rawTextAlignRight = '#',
+    rawTextAlignCenter = '$',
+    rawTextKern = '['
+};
+
 /**
  * Renders ASCII text and chains it to the provided OT.
  */

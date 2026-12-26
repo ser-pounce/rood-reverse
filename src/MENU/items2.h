@@ -186,12 +186,12 @@ static void restoreItemMenu(int itemCategory)
         vs_mainMenu_renderItemsList();
     }
 
-    for (i = 20; i < 40; ++i) {
+    for (i = menuItemsLevel2; i < menuItemCount; ++i) {
         vs_MenuItem* menuItem = vs_battle_getMenuItem(i);
 
-        if (menuItem->state == 2) {
-            menuItem->state = 1;
-            menuItem->x = menuItem->targetPosition0;
+        if (menuItem->state == menuItemStateSlideRightEdge) {
+            menuItem->state = menuItemStateIdle;
+            menuItem->x = menuItem->targetPosition;
         }
 
         menuItem->highlighted =
@@ -258,8 +258,8 @@ loop_1:
             if (menuItem->x > 204) {
                 menuItem->x -= 24;
             }
-            menuItem->state = 2;
-            menuItem->targetPosition0 = 180;
+            menuItem->state = menuItemStateSlideRightEdge;
+            menuItem->targetPosition = menuTitleX;
         }
 
         toggleMenuUi(1);
@@ -376,12 +376,12 @@ loop_1:
         if (noItems) {
             if (vs_main_buttonsPressed.all & PADRup) {
                 vs_battle_playMenuLeaveSfx();
-                return -2;
+                return menuSelectionQuit;
             }
 
             if (vs_main_buttonsPressed.all & PADRdown) {
                 vs_battle_playMenuLeaveSfx();
-                return -1;
+                return menuSelectionCancel;
             }
 
             if (vs_main_buttonsPressed.all & (PADRright | PADRleft)) {
@@ -553,8 +553,8 @@ loop_1:
                 menuItem->x -= 24;
             }
 
-            menuItem->state = 2;
-            menuItem->targetPosition0 = 180;
+            menuItem->state = menuItemStateSlideRightEdge;
+            menuItem->targetPosition = menuTitleX;
         }
 
         state = waitInit;
@@ -619,8 +619,8 @@ loop_1:
             break;
         }
 
-        if (i != -1) {
-            return -2;
+        if (i != menuSelectionCancel) {
+            return menuSelectionQuit;
         }
 
         state = none;
@@ -633,8 +633,8 @@ loop_1:
             break;
         }
 
-        if (i == -2) {
-            return -2;
+        if (i == menuSelectionQuit) {
+            return menuSelectionQuit;
         }
 
         secondaryTitleEnabled = 1;
@@ -646,8 +646,8 @@ loop_1:
                 if (menuItem->x > 204) {
                     menuItem->x -= 24;
                 }
-                menuItem->state = 2;
-                menuItem->targetPosition0 = 180;
+                menuItem->state = menuItemStateSlideRightEdge;
+                menuItem->targetPosition = menuTitleX;
             }
         }
 
@@ -896,10 +896,10 @@ loop_1:
                 vs_mainMenu_flyoutLeftExcept(0x28);
 #endif
 
-                if (index == -2) {
+                if (index == menuSelectionQuit) {
                     vs_mainMenu_clearMenuExcept(3);
 
-                    return -2;
+                    return menuSelectionQuit;
                 }
 
                 vs_mainMenu_initInformationBox();
@@ -942,8 +942,8 @@ loop_1:
             vs_mainMenu_flyoutLeftExcept(40);
             vs_mainMenu_clearMenuExcept(3);
 
-            if (i == -2) {
-                return -2;
+            if (i == menuSelectionQuit) {
+                return menuSelectionQuit;
             }
 
             state = waitInit;
@@ -959,8 +959,8 @@ loop_1:
             vs_mainMenu_flyoutLeftExcept(40);
             vs_mainMenu_clearMenuExcept(3);
 
-            if (i == -2) {
-                return -2;
+            if (i == menuSelectionQuit) {
+                return menuSelectionQuit;
             }
 
             state = waitInit;

@@ -385,12 +385,12 @@ static int confirmationScreen(int init)
     case 0:
     case 1:
     case 2: {
-        vs_MenuItem* menuItem = vs_battle_setMenuItem(state + 20, menuStartX,
+        vs_MenuItem* menuItem = vs_battle_setMenuItem(state + menuItemsLevel2, menuStartX,
             (state * 16) + 128, menuRowWidth, menuItemBgBlue,
             (char*)&renderRenameMenuStrings
                 [renderRenameMenuStrings[state + VS_rename_INDEX_optionYes]]);
-        menuItem->state = 2;
-        menuItem->targetPosition0 = menuRowX;
+        menuItem->state = menuItemStateSlideRightEdge;
+        menuItem->targetPosition = menuRowX;
         ++state;
         break;
     }
@@ -401,13 +401,14 @@ static int confirmationScreen(int init)
 
     case 4:
         for (i = 0; i < 3; ++i) {
-            vs_battle_getMenuItem(i + 20)->highlighted = (selectedRow ^ i) == 0;
+            vs_battle_getMenuItem(i + menuItemsLevel2)->highlighted =
+                (selectedRow ^ i) == 0;
         }
 
         if (vs_main_buttonsPressed.all & (PADRright | PADRdown)) {
 
             for (i = 0; i < 3; ++i) {
-                vs_mainMenu_menuItemFlyoutRight(i + 20);
+                vs_mainMenu_menuItemFlyoutRight(i + menuItemsLevel2);
             }
 
             if (vs_main_buttonsPressed.all & PADRdown) {
@@ -876,7 +877,7 @@ int vs_menu8_execRename(char* state)
 
     case 2:
         if (renameMenuInput(0) != 0) {
-            vs_mainMenu_menuItemFlyoutRight(0xA);
+            vs_mainMenu_menuItemFlyoutRight(menuItemsLevel1);
             vs_mainMenu_menuItemFlyoutLeft(0);
             vs_mainMenu_initInformationBox();
 

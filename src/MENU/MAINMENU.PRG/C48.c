@@ -215,11 +215,11 @@ int vs_mainMenu_getEquipmentMaxStats(void* item, u_int itemCategory)
 
 void vs_mainMenu_menuItemFlyoutLeft(int row)
 {
-    vs_MenuItem* menuItem = vs_battle_getMenuItem(row + 32);
+    vs_MenuItem* menuItem = vs_battle_getMenuItem(row + menuItemsSecondary);
 
     if (menuItem->state != menuItemStateInactive) {
-        menuItem->state = menuItemStateDismiss;
-        menuItem->targetPosition0 = -menuItem->w;
+        menuItem->state = menuItemStateSlideLeftEdge;
+        menuItem->targetPosition = -menuItem->w;
     }
 }
 
@@ -239,8 +239,8 @@ void vs_mainMenu_menuItemFlyoutRight(int row)
     vs_MenuItem* menuItem = vs_battle_getMenuItem(row);
 
     if (menuItem->state != menuItemStateInactive) {
-        menuItem->state = menuItemStateSlideX;
-        menuItem->targetPosition0 = 320;
+        menuItem->state = menuItemStateSlideRightEdge;
+        menuItem->targetPosition = 320;
     }
 }
 
@@ -248,7 +248,7 @@ void vs_mainMenu_clearMenuExcept(enum vs_mainMenu_menuItemIds id)
 {
     int i;
 
-    for (i = 0; i < 32; ++i) {
+    for (i = 0; i < menuItemsSecondary; ++i) {
         if (i != id) {
             vs_mainMenu_menuItemFlyoutRight(i);
         }
@@ -260,14 +260,14 @@ void vs_mainMenu_enterSubmenu(int row, int level)
     vs_MenuItem* menuItem;
     int i;
 
-    for (i = level * 10; i < 30; ++i) {
+    for (i = level * menuItemsPerLevel; i < menuItemAux0; ++i) {
         vs_mainMenu_menuItemFlyoutRight(i);
     }
 
-    menuItem = vs_battle_getMenuItem(row + (level * 10));
-    menuItem->state = 4;
-    menuItem->targetPosition0 = menuTitleX;
-    menuItem->targetPosition1 = menuTopY + level * menuRowHeight;
+    menuItem = vs_battle_getMenuItem(row + (level * menuItemsPerLevel));
+    menuItem->state = menuItemStateSlideXY;
+    menuItem->targetPosition = menuTitleX;
+    menuItem->targetY = menuTopY + level * menuRowHeight;
 
     if (menuItem->backgroundColor == menuItemBgBlue) {
         menuItem->backgroundColor = menuItemBgBlueTealBlend;
@@ -279,8 +279,8 @@ int vs_mainmenu_ready(void)
     int i;
     vs_MenuItem* menuItem = vs_battle_getMenuItem(0);
 
-    for (i = 0; i < 40; ++i) {
-        if (menuItem->state > 1) {
+    for (i = 0; i < menuItemCount; ++i) {
+        if (menuItem->state > menuItemStateIdle) {
             return 0;
         }
         ++menuItem;
@@ -404,15 +404,15 @@ void vs_mainMenu_exec(int arg0)
                 vs_mainMenu_setMenuCommand(menuActionMenu);
                 vs_mainMenu_clearMenuExcept(selectedMenu - 1);
 
-                menuItem->state = menuItemStateSlideX;
-                menuItem->targetPosition0 = menuTitleX;
+                menuItem->state = menuItemStateSlideRightEdge;
+                menuItem->targetPosition = menuTitleX;
                 menuItem->highlighted = 1;
 
                 if (selectedMenu == 5) {
 
                     vs_mainMenu_setBackgroundRenderPriority(-2, 128);
 
-                    menuItem->targetPosition0 = 320;
+                    menuItem->targetPosition = 320;
                 }
 
                 *submenuState = 1;
@@ -421,19 +421,19 @@ void vs_mainMenu_exec(int arg0)
             case 1:
                 state = menuItem->state;
 
-                if (state != 1) {
+                if (state != menuItemStateIdle) {
                     break;
                 }
 
                 menuItem->state = menuItemStateSlideY;
-                menuItem->targetPosition0 = 18;
+                menuItem->targetPosition = menuTopY;
 
                 if (selectedMenu == 5) {
                     menuItem =
                         vs_battle_setMenuItem(4, menuStartX, menuTopY, menuTitleWidth,
                             menuItemBgTeal, vs_battle_characterState->stats->name);
-                    menuItem->state = 2;
-                    menuItem->targetPosition0 = menuTitleX;
+                    menuItem->state = menuItemStateSlideRightEdge;
+                    menuItem->targetPosition = menuTitleX;
                     menuItem->highlighted = state;
                 }
 
@@ -509,9 +509,9 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
             vs_battle_setMenuItem(0, menuStartX, menuTopY, menuTitleWidth, menuItemBgTeal,
                 (char*)&vs_battle_menuStrings
                     [vs_battle_menuStrings[VS_menuStrings_INDEX_items]]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->highlighted = 1;
-        menuItem->targetPosition0 = menuTitleX;
+        menuItem->targetPosition = menuTitleX;
         menuItem->unselectable = (vs_battle_menuLockFlags & vsMenuLockItems) != 0;
         state = waitTitle;
 
@@ -524,10 +524,10 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
             break;
         }
 
-        menuItem = vs_battle_setMenuItem(
-            10, menuStartX, menuSubtitleY, menuTitleWidth, menuItemBgTeal, misc);
-        menuItem->state = menuItemStateSlideX;
-        menuItem->targetPosition0 = menuTitleX;
+        menuItem = vs_battle_setMenuItem(menuItemsLevel1, menuStartX, menuSubtitleY,
+            menuTitleWidth, menuItemBgTeal, misc);
+        menuItem->state = menuItemStateSlideRightEdge;
+        menuItem->targetPosition = menuTitleX;
         menuItem->highlighted = 1;
         state = initItemRows;
         break;

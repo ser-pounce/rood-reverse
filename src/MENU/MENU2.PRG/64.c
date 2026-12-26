@@ -42,7 +42,7 @@ static void setRiskCost(int id)
     --i;
     stringBuffer[i] = rawTextAlignRight;
 
-    vs_mainmenu_setActionCost(actionCostValue, &stringBuffer[i], 72, 0);
+    vs_mainmenu_setActionCost(actionCostValue, &stringBuffer[i], actionCostValueX, 0);
 }
 
 u_short battleAbilityStrings[] = {

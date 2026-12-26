@@ -704,18 +704,18 @@ static void renderAbilityCost(void)
         poly[2] = vs_getRGB0(primPolyG4, 8, 8, 32);
         poly[3] = x0 | (160 << 16);
         poly[4] = vs_getRGB888(64, 48, 102);
-        poly[5] = (x1 + 80) | (160 << 16);
+        poly[5] = (x1 + actionCostWidth) | (160 << 16);
         poly[6] = vs_getRGB888(8, 8, 32);
         poly[7] = x0 | (171 << 16);
         poly[8] = vs_getRGB888(64, 48, 102);
-        poly[9] = (x1 + 80) | (171 << 16);
+        poly[9] = (x1 + actionCostWidth) | (171 << 16);
         poly[10] = vs_getTpage(0, 0, clut4Bit, semiTransparencyHalf, ditheringOff);
 
         *scratch = vs_getTagAddr(poly);
         vs_scratch.nextPrim = poly + 11;
 
-        vs_battle_addTile(
-            scratch, vs_getRGB0(primTile, 0, 0, 0), x0 | (162 << 16), vs_getWH(82, 11));
+        vs_battle_addTile(scratch, vs_getRGB0(primTile, 0, 0, 0), x0 | (162 << 16),
+            vs_getWH(actionCostWidth + 2, 11));
     }
 }
 

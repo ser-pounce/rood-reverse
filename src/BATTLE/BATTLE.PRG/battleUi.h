@@ -84,6 +84,8 @@ enum menuLayout {
     menuRowWidth = menuStartX - menuRowX
 };
 
+enum { actionCostWidth = 80, actionCostValueX = actionCostWidth - uiMargin };
+
 typedef struct {
     u_char state;
     u_char w;

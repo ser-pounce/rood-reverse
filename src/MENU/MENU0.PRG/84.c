@@ -57,8 +57,8 @@ static void setMPCost(int id)
 
     MPCostTextBuffer[--i] = rawTextAlignRight;
 
-    vs_mainmenu_setActionCost(
-        actionCostValue, &MPCostTextBuffer[i], variableCost * 4 + 72, (flags >> 1) & 1);
+    vs_mainmenu_setActionCost(actionCostValue, &MPCostTextBuffer[i],
+        variableCost * 4 + actionCostValueX, (flags >> 1) & 1);
 }
 
 static char MPCostDirectTextBuffer[16];
@@ -85,7 +85,8 @@ void setMPCostDirect(int costDecimal, int disabled)
 
     MPCostDirectTextBuffer[--i] = rawTextAlignRight;
 
-    vs_mainmenu_setActionCost(actionCostValue, &MPCostDirectTextBuffer[i], 72, disabled);
+    vs_mainmenu_setActionCost(
+        actionCostValue, &MPCostDirectTextBuffer[i], actionCostValueX, disabled);
 }
 
 u_short magicStrings[] = {

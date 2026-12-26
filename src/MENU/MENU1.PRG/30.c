@@ -38,7 +38,8 @@ static void setHPCost(int id)
     --i;
     digitBuffer[i] = rawTextAlignRight;
 
-    vs_mainmenu_setActionCost(actionCostValue, &digitBuffer[i], 72, (flags >> 1) & 1);
+    vs_mainmenu_setActionCost(
+        actionCostValue, &digitBuffer[i], actionCostValueX, (flags >> 1) & 1);
 }
 
 /**

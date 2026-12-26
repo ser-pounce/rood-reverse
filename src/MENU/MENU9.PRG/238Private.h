@@ -5,5 +5,5 @@
 
 void toggleMenuAction(int enable);
 void renderScrollableMenuItem(vs_MenuItem* menuItem);
-void setRows(int rowCount, int absoluteRow, char* text[]);
+void setRows(int rowCount, int absoluteRow, char const* text[]);
 int getSelectedRow(void);

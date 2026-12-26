@@ -2550,7 +2550,7 @@ void vs_battle_initInformationTextBox(enum informationTextBoxHeader header)
 vs_MenuItem* vs_battle_getMenuItem(int id) { return vs_battle_menuItems + id; }
 
 vs_MenuItem* vs_battle_setMenuItem(
-    int row, int x, int y, int w, int backgroundColor, char* text)
+    int row, int x, int y, int w, int backgroundColor, char const* text)
 {
     vs_MenuItem* menuItem;
     vs_MenuItem* var_a0;
@@ -2765,7 +2765,8 @@ int func_800C930C(int mode)
             }
 
             vs_battle_setMenuItem(mode, vs_battle_rowAnimationSteps[step] + 194,
-                selected * 16 + 18, 126, mode == 10 ? 24 : 0,
+                menuTopY + selected * menuRowHeight, menuRowWidth,
+                mode == 10 ? menuItemBgOlive : menuItemBgBlue,
                 (char*)&vs_battle_menuStrings[vs_battle_menuStrings[mode]]);
             ++selected;
             mask = vs_battle_menuLockFlags;
@@ -2780,7 +2781,8 @@ int func_800C930C(int mode)
 
     if (vs_main_buttonsPressed.all & PADRright) {
         vs_battle_playMenuSelectSfx();
-        items[selected].backgroundColor = items[selected].highlighted = 1;
+        items[selected].highlighted = 1;
+        items[selected].backgroundColor = menuItemBgBlueTealBlend;
         vs_battle_textBoxes[7].state = 0;
         return selected + 1;
     }
@@ -3436,7 +3438,7 @@ void func_800CAB40(void)
     } else {
         vs_battle_menuState.currentMenu = vs_battle_menuState.returnState;
         vs_battle_submenuStates[vs_battle_menuState.returnState & 0xF] =
-            vs_battle_menuState.executeAbilityType;
+            vs_battle_menuState.resumeState;
     }
     if (D_800F4FDB == 0) {
         func_8007DFF0(0x1A, 3, 6);
@@ -3523,7 +3525,7 @@ int openMenu(int menuId, int mode)
                 }
             }
 
-            if (vs_main_stateFlags.unkB5 != 0) {
+            if (vs_main_stateFlags.teleportationState != teleportationNotLearned) {
                 var_a1 |= 1;
             }
             if (vs_main_stateFlags.introState >= 3) {
@@ -5751,8 +5753,7 @@ int vs_battle_randUniformInt(int arg0, int arg1)
     return arg0;
 }
 
-UNUSED int absMax3(int arg0, int arg1, int arg2);
-int absMax3(int arg0, int arg1, int arg2)
+static UNUSED int absMax3(int arg0, int arg1, int arg2)
 {
     int var_v0;
     int new_var = 0;
@@ -5772,8 +5773,7 @@ int absMax3(int arg0, int arg1, int arg2)
     return arg0;
 }
 
-UNUSED int absMax2(int arg0, int arg1);
-int absMax2(int arg0, int arg1)
+static UNUSED int absMax2(int arg0, int arg1)
 {
     int abs0 = arg0 >= 0 ? arg0 : -arg0;
 
@@ -5835,8 +5835,7 @@ int func_800CFE1C(short* arg0, int arg1)
     return (((arg0[1] - new_var) * arg1) >> 7) + new_var;
 }
 
-UNUSED void addSVectorToVector(SVECTOR* svec, VECTOR* vec, VECTOR* out);
-void addSVectorToVector(SVECTOR* svec, VECTOR* vec, VECTOR* out)
+static UNUSED void addSVectorToVector(SVECTOR* svec, VECTOR* vec, VECTOR* out)
 {
     int v = svec->vy;
     out->vx = vec->vx + svec->vx;

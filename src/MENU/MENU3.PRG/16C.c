@@ -25,7 +25,7 @@ static char miscActions[64];
 
 #include "src/MENU/items2.h"
 
-static char* itemsText;
+static ItemsText* itemsText;
 static int selectedItemRow;
 static u_char state;
 static char menuRowCount;
@@ -35,7 +35,7 @@ static char equippedItem;
 /**
  * Allocates and initializes the menu rows.
  */
-static void populateMenuRows(int count, u_short** menuText, int* rowTypes)
+static void populateMenuRows(int count, char const* menuText[], int* rowTypes)
 {
     int i;
     int j;
@@ -46,45 +46,44 @@ static void populateMenuRows(int count, u_short** menuText, int* rowTypes)
     selectedItemRow = 0;
     state = 1;
 
-    if (itemsText && itemsText) { }
-
     itemsText = vs_main_allocHeapR(count * 128);
 
     for (i = 0; i < count; ++i) {
-        u_short* text;
+        u_short const* text;
 
-        ((ItemsText*)itemsText)[i].menuRowFlags = rowTypes[i];
+        itemsText[i].menuRowFlags = rowTypes[i];
 
-        text = menuText[i * 2];
+        text = (u_short const*)menuText[i * 2];
 
         if (text != NULL) {
             for (j = 0; j < 13; j++) {
                 ((u_short*)itemsText)[i * 64 + j] = text[j];
             }
-            ((u_short*)(i * 128 + itemsText))[13] =
+            ((u_short*)itemsText[i].name)[13] =
                 vs_char_terminator << 8 | vs_char_terminator;
         } else {
-            ((u_short*)(i * 128 + itemsText))[0] =
+            ((u_short*)itemsText[i].name)[0] =
                 vs_char_terminator << 8 | vs_char_terminator;
         }
 
-        text = menuText[i * 2 + 1];
+        text = (u_short const*)menuText[i * 2 + 1];
 
         if (text != NULL) {
-            ((ItemsText*)itemsText)[i].description[0] = vs_char_chunkSize;
+            ((u_short*)itemsText[i].description)[0] = vs_char_chunkSize;
             for (j = 0; j < 46; ++j) {
-                ((u_short*)(itemsText))[i * 64 + j + 17] = text[j];
+                ((u_short*)itemsText)[i * 64 + j + 17] = text[j];
             }
-            ((ItemsText*)itemsText)[i].description[47] =
+            ((u_short*)itemsText[i].description)[47] =
                 vs_char_terminator << 8 | vs_char_terminator;
         } else {
-            ((ItemsText*)itemsText)[i].description[0] =
+            ((u_short*)itemsText[i].description)[0] =
                 vs_char_terminator << 8 | vs_char_terminator;
         }
     }
 
     j = rowTypes[0];
-    menuItem = vs_battle_setMenuItem(20, 155, 18, 165, 0, (char*)itemsText);
+    menuItem =
+        vs_battle_setMenuItem(20, 155, menuTopY, 165, menuItemBgBlue, itemsText->name);
     menuItem->unselectable = j & 1;
     menuItem->rowIcon = j >> 26;
     menuItem->material = (j >> 16) & 7;
@@ -120,11 +119,11 @@ static void processEquipSubMenu(int hasSfx)
             return;
         }
 
-        menuItem = vs_battle_setMenuItem(
-            state + 20, 320, (state * 16) + 18, 151, 0, itemsText + (state << 7));
+        menuItem = vs_battle_setMenuItem(state + 20, menuStartX,
+            menuTopY + state * menuRowHeight, 151, menuItemBgBlue, itemsText[state].name);
         menuItem->state = 2;
         menuItem->targetPosition0 = 0xA9;
-        temp_s0 = ((ItemsText*)itemsText)[state].menuRowFlags;
+        temp_s0 = itemsText[state].menuRowFlags;
         menuItem->unselectable = temp_s0 & 1;
         menuItem->rowIcon = (temp_s0 >> 0x1A);
 
@@ -150,7 +149,9 @@ static void processEquipSubMenu(int hasSfx)
     temp_s4 = selectedItemRow + temp_s6;
 
     menuItem = vs_battle_getMenuItem(selectedItemRow + 20);
-    vs_mainmenu_setInformationMessage(itemsText + ((temp_s4 << 7) + 0x20));
+    // &itemsText[temp_s4].description doesn't match
+    vs_mainmenu_setInformationMessage(
+        (char*)itemsText + (temp_s4 * sizeof(ItemsText) + 0x20));
 
     switch (state) {
     case 16:
@@ -255,10 +256,11 @@ static void processEquipSubMenu(int hasSfx)
                 }
 
                 for (i = 1;;) {
-                    menuItem = vs_battle_setMenuItem(i + 0x14, 0xA9, 0x12 + i * 0x10,
-                        0x97, 0, itemsText + ((i + itemsFirstRow) << 7));
+                    menuItem = vs_battle_setMenuItem(i + 0x14, 0xA9,
+                        menuTopY + i * menuRowHeight, 0x97, menuItemBgBlue,
+                        itemsText[i + itemsFirstRow].name);
                     menuItem->gradientState = buf[i + itemsFirstRow];
-                    temp_s0 = ((ItemsText*)itemsText)[i + itemsFirstRow].menuRowFlags;
+                    temp_s0 = itemsText[i + itemsFirstRow].menuRowFlags;
                     menuItem->unselectable = temp_s0 & 1;
                     menuItem->rowIcon = temp_s0 >> 0x1A;
 
@@ -285,8 +287,7 @@ static void processEquipSubMenu(int hasSfx)
                 }
             }
 
-            temp_s0 =
-                ((ItemsText*)itemsText)[selectedItemRow + itemsFirstRow].menuRowFlags;
+            temp_s0 = itemsText[selectedItemRow + itemsFirstRow].menuRowFlags;
             equippedItem = (temp_s0 >> 19) & 0x7F;
         }
 
@@ -389,14 +390,14 @@ static int equipAccessoryMenu(int initialize)
         {
             int count = itemCount + 1;
             char textBuf[count * 96];
-            u_short* menuText[count * 2];
+            char const* menuText[count * 2];
             int rowTypes[count];
             int rowCount;
 
             if (!hasAccessory) {
                 for (i = 0; i < 2; ++i) {
                     menuText[i] =
-                        &menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
+                        (char*)&menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
                 }
                 rowTypes[0] = rowTypeDisabled;
             } else {
@@ -407,8 +408,8 @@ static int equipAccessoryMenu(int initialize)
                     if (index && (vs_main_inventory.armor[index - 1].limb == 7)) {
 
                         vs_mainMenu_setArmorRowFromInventory(
-                            &vs_main_inventory.armor[index - 1], (char**)menuText,
-                            rowTypes, textBuf);
+                            &vs_main_inventory.armor[index - 1], menuText, rowTypes,
+                            textBuf);
 
                         rowTypes[0] |= index << 19;
                     }
@@ -425,9 +426,8 @@ static int equipAccessoryMenu(int initialize)
                     && (vs_main_inventory.armor[index - 1].limb == 0)) {
 
                     vs_mainMenu_setArmorRowFromInventory(
-                        &vs_main_inventory.armor[index - 1],
-                        (char**)&menuText[rowCount * 2], &rowTypes[rowCount],
-                        textBuf + rowCount * 96);
+                        &vs_main_inventory.armor[index - 1], &menuText[rowCount * 2],
+                        &rowTypes[rowCount], textBuf + rowCount * 96);
 
                     rowTypes[rowCount] |= index << 19;
                     ++rowCount;
@@ -549,13 +549,13 @@ static int equipWeaponMenu(int initialize)
         }
         {
             char textBuf[(count + 1) * 96];
-            u_short* menuText[(count + 1) * 2];
+            char const* menuText[(count + 1) * 2];
             int rowTypes[(count + 1)];
 
             if (!hasWeapon) {
                 for (i = 0; i < 2; ++i) {
                     menuText[i] =
-                        &menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
+                        (char*)&menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
                 }
                 rowTypes[0] = rowTypeDisabled;
             } else {
@@ -567,8 +567,8 @@ static int equipWeaponMenu(int initialize)
                         && (vs_main_inventory.weapons[index - 1].isEquipped != 0)) {
 
                         vs_mainMenu_setWeaponRowFromInventory(
-                            &vs_main_inventory.weapons[index - 1], (char**)menuText,
-                            rowTypes, textBuf);
+                            &vs_main_inventory.weapons[index - 1], menuText, rowTypes,
+                            textBuf);
 
                         rowTypes[0] |= index << 0x13;
                     }
@@ -588,7 +588,7 @@ static int equipWeaponMenu(int initialize)
                     if (weapon->isEquipped == 0) {
 
                         vs_mainMenu_setWeaponRowFromInventory(weapon,
-                            (char**)&menuText[rowCount * 2], &rowTypes[rowCount],
+                            &menuText[rowCount * 2], &rowTypes[rowCount],
                             textBuf + rowCount * 96);
 
                         rowTypes[rowCount] |= index << 0x13;
@@ -729,13 +729,13 @@ static int equipShieldMenu(int initialize)
         }
         {
             char textBuf[(count + 1) * 96];
-            u_short* menuText[(count + 1) * 2];
+            char const* menuText[(count + 1) * 2];
             int rowTypes[(count + 1)];
 
             if (!hasShield) {
                 for (i = 0; i < 2; ++i) {
                     menuText[i] =
-                        &menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
+                        (char*)&menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
                 }
                 rowTypes[0] = rowTypeDisabled;
             } else {
@@ -747,8 +747,8 @@ static int equipShieldMenu(int initialize)
                         && (vs_main_inventory.shields[index - 1].isEquipped != 0)) {
 
                         vs_mainMenu_setShieldRowFromInventory(
-                            &vs_main_inventory.shields[index - 1], (char**)menuText,
-                            rowTypes, textBuf);
+                            &vs_main_inventory.shields[index - 1], menuText, rowTypes,
+                            textBuf);
 
                         rowTypes[0] |= index << 0x13;
                     }
@@ -763,7 +763,7 @@ static int equipShieldMenu(int initialize)
                     if (vs_main_inventory.shields[index - 1].isEquipped == 0) {
                         vs_mainMenu_setShieldRowFromInventory(
                             &vs_main_inventory.shields[index - 1],
-                            (char**)&menuText[rowCount * 2], &rowTypes[rowCount],
+                            &menuText[rowCount * 2], &rowTypes[rowCount],
                             textBuf + rowCount * 96);
                         rowTypes[rowCount] |= index << 0x13;
                         ++rowCount;
@@ -910,13 +910,13 @@ static int equipArmorMenu(int initBodyPart)
         }
         {
             char textBuf[(count + 1) * 96];
-            u_short* menuText[(count + 1) * 2];
+            char const* menuText[(count + 1) * 2];
             int rowTypes[(count + 1)];
 
             if (!hasArmor) {
                 for (i = 0; i < 2; ++i) {
                     menuText[i] =
-                        &menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
+                        (char*)&menuTextTable[menuTextTable[VS_menuText_INDEX_none + i]];
                 }
                 rowTypes[0] = rowTypeDisabled;
             } else {
@@ -928,8 +928,8 @@ static int equipArmorMenu(int initBodyPart)
                         && (vs_main_inventory.armor[index - 1].limb == bodyPart)) {
 
                         vs_mainMenu_setArmorRowFromInventory(
-                            &vs_main_inventory.armor[index - 1], (char**)menuText,
-                            rowTypes, textBuf);
+                            &vs_main_inventory.armor[index - 1], menuText, rowTypes,
+                            textBuf);
 
                         rowTypes[0] |= index << 0x13;
                     }
@@ -948,9 +948,8 @@ static int equipArmorMenu(int initBodyPart)
                     && (vs_main_inventory.armor[index - 1].limb == 0)) {
 
                     vs_mainMenu_setArmorRowFromInventory(
-                        &vs_main_inventory.armor[index - 1],
-                        (char**)&menuText[rowCount * 2], &rowTypes[rowCount],
-                        textBuf + rowCount * 0x60);
+                        &vs_main_inventory.armor[index - 1], &menuText[rowCount * 2],
+                        &rowTypes[rowCount], textBuf + rowCount * 0x60);
 
                     rowTypes[rowCount] |= index << 0x13;
                     ++rowCount;
@@ -1053,9 +1052,10 @@ static int equipMenu(int initialize)
     static int selectedRow;
     static char state;
 
-    char* rowStrings[16];
-    int rowTypes[8];
-    char buf[768];
+    enum { ROWS = 8 };
+    char const* rowStrings[ROWS * 2];
+    int rowTypes[ROWS];
+    char buf[ROWS][96];
     int j;
     int i;
     vs_MenuItem* menuItem;
@@ -1077,10 +1077,10 @@ static int equipMenu(int initialize)
             break;
         }
 
-        menuItem = vs_battle_setMenuItem(
-            31, 320, 18, 126, 8, (char*)&menuTextTable[VS_menuText_OFFSET_equip]);
+        menuItem = vs_battle_setMenuItem(31, menuStartX, menuTopY, menuRowWidth,
+            menuItemBgTeal, (char*)&menuTextTable[VS_menuText_OFFSET_equip]);
         menuItem->state = menuItemStateSlideX;
-        menuItem->targetPosition0 = 180;
+        menuItem->targetPosition0 = menuTitleX;
         menuItem->highlighted = 1;
         state = initMenu;
         // Fallthrough
@@ -1092,7 +1092,7 @@ static int equipMenu(int initialize)
 
         selectedItemCategoryIconOnTop = 1;
 
-        for (i = 0; i < 8; ++i) {
+        for (i = 0; i < ROWS; ++i) {
             for (j = 0; j < 2; ++j) {
                 rowStrings[i * 2 + j] =
                     (char*)&menuTextTable[menuTextTable[VS_menuText_INDEX_none + j]];
@@ -1105,7 +1105,7 @@ static int equipMenu(int initialize)
         for (j = 0; j < 8; ++j, ++weapon) {
             if (weapon->isEquipped != 0) {
                 vs_mainMenu_setWeaponRowFromInventory(
-                    weapon, (char**)rowStrings, rowTypes, buf);
+                    weapon, (char const**)rowStrings, rowTypes, buf[0]);
                 break;
             }
         }
@@ -1115,29 +1115,29 @@ static int equipMenu(int initialize)
         for (j = 0; j < 8; ++j, ++shield) {
             if (shield->isEquipped != 0) {
                 vs_mainMenu_setShieldRowFromInventory(
-                    shield, &rowStrings[2], &rowTypes[1], buf + 96);
+                    shield, &rowStrings[2], &rowTypes[1], buf[1]);
                 break;
             }
         }
 
-        for (i = 2; i < 8; ++i) {
+        for (i = 2; i < ROWS; ++i) {
             vs_InventoryArmor* armor = vs_main_inventory.armor;
 
             for (j = 0; j < 16; ++j, ++armor) {
                 if (((i != 7) + armor->limb) == i) {
                     vs_mainMenu_setArmorRowFromInventory(
-                        armor, &rowStrings[i * 2], &rowTypes[i], &buf[i * 96]);
+                        armor, &rowStrings[i * 2], &rowTypes[i], buf[i]);
                     break;
                 }
             }
         }
 
-        for (i = 0; i < 8; ++i) {
+        for (i = 0; i < ROWS; ++i) {
             rowTypes[i] |= equipMenuRowTypes[i] << 9;
         }
 
         vs_mainmenu_setMenuRows(
-            8, menuRowInfo(vsSubmenuEquip, 1, 25), &rowStrings[0], rowTypes);
+            ROWS, menuRowInfo(vsSubmenuEquip, 1, 25), &rowStrings[0], rowTypes);
         state = topMenu;
 
         break;
@@ -1212,7 +1212,8 @@ static int equipMenu(int initialize)
     }
 
     if (state == topMenu) {
-        menuItem = vs_battle_setMenuItem(31, 180, 18, 140, 8,
+        menuItem = vs_battle_setMenuItem(31, menuTitleX, menuTopY, menuTitleWidth,
+            menuItemBgTeal,
             (char*)&menuTextTable[menuTextTable[VS_menuText_INDEX_equipWeapon
                                                 + vs_mainMenu_getConfirmedRow()]]);
         menuItem->highlighted = 1;
@@ -1235,7 +1236,8 @@ int vs_menu3_exec(u_char* state)
         itemsTop,
         equip,
         quit = 9,
-        quitToBattle
+        quitToBattle,
+        resumeAfterItem = 13
     };
 
     static char D_80109649 = 0;
@@ -1319,7 +1321,7 @@ int vs_menu3_exec(u_char* state)
                 vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
                 func_8008A4DC(1);
 
-                vs_battle_menuState.executeAbilityType = 13;
+                vs_battle_menuState.resumeState = resumeAfterItem;
                 *state = 12;
 
                 func_800CB654(0);
@@ -1473,7 +1475,7 @@ int vs_menu3_exec(u_char* state)
 
         break;
 
-    case 13:
+    case resumeAfterItem:
         D_80109649 = 1;
         *state = none;
 
@@ -1496,8 +1498,9 @@ int vs_menu3_exec(u_char* state)
 
         int category = (menuCursorRow(vsSubmenuItemCategory) - 1) & 7;
 
-        vs_MenuItem* menuitem = vs_battle_setMenuItem(
-            31, row + 180, 34, 140, 8, (char*)&menuTextTable[menuTextTable[category]]);
+        vs_MenuItem* menuitem =
+            vs_battle_setMenuItem(31, row + menuTitleX, menuSubtitleY, menuTitleWidth,
+                menuItemBgTeal, (char*)&menuTextTable[menuTextTable[category]]);
         menuitem->highlighted = 1;
 
         if (category != 7) {

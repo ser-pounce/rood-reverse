@@ -47,6 +47,29 @@ enum menuItemState {
     menuItemStateDismiss = 5
 };
 
+enum menuItemBackground {
+    menuItemBgBlue = 0,
+    menuItemBgBlueTealBlend = 1,
+    menuItemBgTeal = 8,
+    menuItemBgPurple = 16,
+    menuItemBgOlive = 24
+};
+
+enum menuLayout {
+    menuStartX = 320,
+    menuTopY = 18,
+    menuRowHeight = 16,
+
+    menuTitleX = 180,
+    menuTitleWidth = menuStartX - menuTitleX,
+
+    menuSubtitleY = menuTopY + menuRowHeight,
+
+    menuRowIndent = 14,
+    menuRowX = menuTitleX + menuRowIndent,
+    menuRowWidth = menuStartX - menuRowX
+};
+
 typedef struct {
     u_char state;
     u_char w;
@@ -83,7 +106,7 @@ enum menuStates {
 typedef struct {
     char currentMenu;
     char returnState;
-    char executeAbilityType;
+    char resumeState;
     char loading;
     vs_CdQueueSlot* cdQueue;
 } vs_MenuState;
@@ -219,7 +242,7 @@ vs_MenuItem* vs_battle_getMenuItem(int row);
  * @return The populated row.
  */
 vs_MenuItem* vs_battle_setMenuItem(
-    int row, int x, int y, int w, int backgroundColor, char* text);
+    int row, int x, int y, int w, int backgroundColor, char const* text);
 void vs_battle_renderMenuItem(vs_MenuItem*);
 int func_800C930C(int);
 /**

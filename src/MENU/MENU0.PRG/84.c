@@ -1,6 +1,7 @@
 #include "common.h"
 #include "84.h"
 #include "src/SLUS_010.40/actions.h"
+#include "src/SLUS_010.40/gameFlags.h"
 #include "src/SLUS_010.40/gameState.h"
 #include "src/SLUS_010.40/pad.h"
 #include "src/BATTLE/BATTLE.PRG/mpd.h"
@@ -106,7 +107,7 @@ u_short teleportationStrings[] = {
 /**
  * Teleport destinations, ordered by save point. Unused entries are zero.
  */
-int savePointData[SAVE_POINT_COUNT] = { SAVE_POINT(0x01B, 5, 3), SAVE_POINT(0x00E, 1, 8),
+int savePointData[savePointCount] = { SAVE_POINT(0x01B, 5, 3), SAVE_POINT(0x00E, 1, 8),
     SAVE_POINT(0x199, 3, 4), SAVE_POINT(0x01C, 12, 12), SAVE_POINT(0x028, 12, 7),
     SAVE_POINT(0x0CD, 2, 4), SAVE_POINT(0x035, 7, 15), SAVE_POINT(0x093, 6, 8),
     SAVE_POINT(0x0CE, 0, 6), SAVE_POINT(0x106, 8, 9), SAVE_POINT(0x111, 8, 9),
@@ -136,7 +137,7 @@ int getTeleportCost(int targetSavePointId)
     int roomId = vs_battle_getCurrentRoomId();
 
     do {
-        for (i = 0; i < SAVE_POINT_COUNT; ++i) {
+        for (i = 0; i < savePointCount; ++i) {
             if ((savePointData[i] & 0xFFFF) == roomId) {
                 break;
             }
@@ -150,11 +151,10 @@ int getTeleportCost(int targetSavePointId)
         targetSavePointId = closestSavePointId;
     }
 
-    cost = 15;
+    cost = teleportBaseCost;
 
     for (j = i; j < targetSavePointId; ++j) {
-        static char savePointCosts[SAVE_POINT_COUNT] = { [0 ... SAVE_POINT_COUNT - 2] =
-                                                             4 };
+        static char savePointCosts[savePointCount] = { [0 ... savePointCount - 2] = 4 };
         cost += savePointCosts[j];
     }
 
@@ -181,7 +181,7 @@ enum spellClass {
 
 #define SPELL_MENU_INIT(CLASS, SPELL_NAME)                                               \
     {                                                                                    \
-        char* menuStrings[SPELL_COUNT(CLASS) * 2];                                       \
+        char const* menuStrings[SPELL_COUNT(CLASS) * 2];                                 \
         int rowTypes[SPELL_COUNT(CLASS)];                                                \
                                                                                          \
         if (!vs_battle_shortcutInvoked && !vs_mainmenu_ready()) {                        \

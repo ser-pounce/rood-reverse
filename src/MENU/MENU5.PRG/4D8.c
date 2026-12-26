@@ -138,7 +138,7 @@ static int currentMapRow = -1;
  *
  * - Bit 7: Disables highlighting the current map
  */
-static void configureMapMenu(int rowCount, int currentMap, char* menuText[])
+static void configureMapMenu(int rowCount, int currentMap, char const* menuText[])
 {
     int rowTypes[rowCount];
     int i;
@@ -200,10 +200,11 @@ static int mapSelection(void)
 
 static void setMenuItemMapName(char* mapName, char fontColor)
 {
-    vs_MenuItem* menuItem = vs_battle_setMenuItem(10, 320, 34, 0x8C, 8, mapName);
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(
+        10, menuStartX, menuSubtitleY, menuTitleWidth, menuItemBgTeal, mapName);
 
     menuItem->state = 2;
-    menuItem->targetPosition0 = 0xB4;
+    menuItem->targetPosition0 = menuTitleX;
     menuItem->highlighted = 1;
     menuItem->fontColor = fontColor;
 }
@@ -211,8 +212,7 @@ static void setMenuItemMapName(char* mapName, char fontColor)
 /**
  * Clears all rows except the title, unused.
  */
-static UNUSED void clearMenu(void);
-static void clearMenu(void) { vs_mainMenu_clearMenuExcept(5); }
+static UNUSED void clearMenu(void) { vs_mainMenu_clearMenuExcept(5); }
 
 static void menuReady(void) { vs_mainmenu_ready(); }
 
@@ -993,7 +993,7 @@ static int mapSelectionMenu(int initialize)
     static int state;
     static int selectedMap;
 
-    char* menuText[64];
+    char const* menuText[64];
     int mapCount;
     int currentMap;
     int i;
@@ -1055,8 +1055,7 @@ static int mapSelectionMenu(int initialize)
 /**
  * Unused, purpose unclear.
  */
-static UNUSED void func_8010467C(int* data);
-static void func_8010467C(int* data)
+static UNUSED void func_8010467C(int* data)
 {
     int count;
     int i;
@@ -2261,9 +2260,9 @@ static void renderDoorName(int x, int y, int doorId)
     insertLine(x, y, linePivotX, mapLabelY + 8);
     insertLine(linePivotX, mapLabelY + 8, 194, mapLabelY + 8);
 
-    menuItem =
-        vs_battle_setMenuItem(0, 194, mapLabelY, 128, 0, (char*)&doors[doors[doorId]]);
-    menuItem->backgroundColor = 16;
+    menuItem = vs_battle_setMenuItem(
+        0, menuRowX, mapLabelY, 128, menuItemBgBlue, (char*)&doors[doors[doorId]]);
+    menuItem->backgroundColor = menuItemBgPurple;
 
     mapLabelY -= 16;
 
@@ -2453,9 +2452,9 @@ static void renderConnectingMapName(int x, int y, int mapId)
         mapId = VS_connectingMaps_INDEX_notVisited;
     }
 
-    menuItem = vs_battle_setMenuItem(
-        0, 178, mapLabelY, 144, 0, (char*)&connectingMaps[connectingMaps[mapId]]);
-    menuItem->backgroundColor = 8;
+    menuItem = vs_battle_setMenuItem(0, 178, mapLabelY, 144, menuItemBgBlue,
+        (char*)&connectingMaps[connectingMaps[mapId]]);
+    menuItem->backgroundColor = menuItemBgTeal;
 
     mapLabelY -= 16;
 

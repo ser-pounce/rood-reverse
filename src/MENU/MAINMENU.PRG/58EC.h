@@ -2,9 +2,9 @@
 #include "src/BATTLE/BATTLE.PRG/5BF94.h"
 
 typedef struct {
-    u_short name[14];
+    char name[28];
     int menuRowFlags;
-    u_short description[48];
+    char description[96];
 } ItemsText;
 
 enum vs_mainMenu_actionsMenuActions { actionMenuDiscard = 4, actionMenuSort = 45 };
@@ -18,7 +18,7 @@ enum vs_mainMenu_actionsMenuActions { actionMenuDiscard = 4, actionMenuSort = 45
  * memory.
  */
 void vs_mainMenu_addMenuActions(
-    int count, int subMenuId, char* menuText[], int rowTypes[]);
+    int count, int subMenuId, char const* menuText[], int rowTypes[]);
 
 /**
  * Returns the currently highlighted action.
@@ -87,7 +87,7 @@ void vs_mainMenu_initInformationBox(void);
 /**
  * Copies the text to display in the info box.
  */
-void vs_mainmenu_setInformationMessage(char* message);
+void vs_mainmenu_setInformationMessage(char const* message);
 
 enum vs_mainMenu_buttonIDs {
     buttonIdTriangle,
@@ -251,7 +251,8 @@ enum vs_mainMenu_rowTypeFlags {
  * @param strings Pairs of strings for the menu and info text box.
  * @param rowTypes Packed row style flags.
  */
-void vs_mainmenu_setMenuRows(int rowCount, int rowInfo, char* strings[], int rowTypes[]);
+void vs_mainmenu_setMenuRows(
+    int rowCount, int rowInfo, char const* strings[], int rowTypes[]);
 
 /**
  * Stores the currently selected row for later cursor retrieval.

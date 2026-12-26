@@ -19,7 +19,7 @@
 
 enum copyContainerFlags { copyContainerFlagsCopy = 0x10 };
 static int copyContainerItem(int, vs_ContainerData*, int, vs_ContainerData*);
-static int func_80106C64(int, char**, int*, char*);
+static int func_80106C64(int, char const**, int*, char*);
 
 void vs_menuD_initUiWeapon(
     vs_UiWeapon* target, vs_InventoryWeapon* source, vs_ContainerData* container)
@@ -773,12 +773,12 @@ static void func_80104034(int arg0, int arg1)
     vs_mainMenu_renderEquipStats(1);
 }
 
-static void func_80104078(int arg0, char** arg1, u_int arg2, int arg3)
+static void func_80104078(int arg0, char const* arg1[], u_int arg2, int arg3)
 {
     vs_MenuItem* menuItem;
 
     vs_battle_playMenuChangeSfx();
-    menuItem = vs_battle_setMenuItem(arg0, 0x9B, 0x12, 0xA5, 0, arg1[0]);
+    menuItem = vs_battle_setMenuItem(arg0, 0x9B, menuTopY, 0xA5, menuItemBgBlue, arg1[0]);
     menuItem->highlighted = 1;
     menuItem->rowIcon = (arg2 >> 0x1A);
     menuItem->material = (arg2 >> 0x10) & 7;
@@ -807,8 +807,8 @@ static void func_80104170(int arg0)
     }
 }
 
-static void setWeaponUi(
-    vs_ContainerData* container, char** rowStrings, int* rowTypes, char* buf, int index)
+static void setWeaponUi(vs_ContainerData* container, char const* rowStrings[],
+    int* rowTypes, char* buf, int index)
 {
     vs_UiWeapon weapon;
 
@@ -817,8 +817,8 @@ static void setWeaponUi(
     rowStrings[0] = container->weapons[index].name;
 }
 
-static void setShieldUi(
-    vs_ContainerData* container, char** rowStrings, int* rowTypes, char* buf, int index)
+static void setShieldUi(vs_ContainerData* container, char const* rowStrings[],
+    int* rowTypes, char* buf, int index)
 {
     vs_UiShield shield;
 
@@ -836,7 +836,7 @@ static int weaponNavigation(int weaponIndex)
 
     enum state { init, animate, handleInput, exit };
 
-    char* text[2];
+    char const* text[2];
     int rowId;
     int selectedWeapon;
     int i;
@@ -908,7 +908,7 @@ static int bladeNavigation(int bladeIndex)
 
     enum state { init, animate, handleInput, exit };
 
-    char* text[2];
+    char const* text[2];
     int sp18;
     int selectedBlade;
     int temp_v0_3;
@@ -972,7 +972,7 @@ static int gripNavigation(int arg0)
     static u_char D_80109A3C;
     static char D_80109A3D;
 
-    char* sp10[2];
+    char const* sp10[2];
     int sp18;
     int temp_v0_2;
     int temp_v0_3;
@@ -1042,7 +1042,7 @@ static int shieldNavigation(int arg0)
     static u_char D_80109A41;
     static char D_80109A42;
 
-    char* sp18[2];
+    char const* sp18[2];
     int sp20;
     int temp_v0_2;
     int i;
@@ -1114,7 +1114,7 @@ static int armorNavigation(int arg0)
     static char D_80109A45;
     static u_char D_80109A46;
 
-    char* sp10[2];
+    char const* sp10[2];
     int sp18;
     int temp_v0_2;
     int temp_v0_3;
@@ -1180,7 +1180,7 @@ static int gemNavigation(int arg0)
     static u_char D_80109A49;
     static u_char D_80109A4A;
 
-    char* sp10[2];
+    char const* sp10[2];
     int sp18;
     int temp_v0_2;
     int temp_v0_3;
@@ -1620,8 +1620,9 @@ static int displaySortMenu(int arg0)
 
     enum state { init, display };
 
-    char* sp10[48];
-    int spD0[24];
+    enum { ROWS = 24 };
+    char const* sp10[ROWS * 2];
+    int spD0[ROWS];
     int i;
     char* new_var;
 
@@ -1705,10 +1706,11 @@ static int discardMenu(int arg0)
     static char discardCount;
     static char maxAmount;
 
-    char* discardOneText[4];
-    int discardOneRowTypes[2];
-    char* discardMultipleText[4];
-    int discardMultipleRowTypes[2];
+    enum { ROWS = 2 };
+    char const* discardOneText[ROWS * 2];
+    int discardOneRowTypes[ROWS];
+    char const* discardMultipleText[ROWS * 2];
+    int discardMultipleRowTypes[ROWS];
     int i;
     int temp_v0_7;
     int var_v0;
@@ -1737,7 +1739,7 @@ static int discardMenu(int arg0)
         }
         break;
     case discardOneInit:
-        for (i = 0; i < 2; ++i) {
+        for (i = 0; i < ROWS; ++i) {
             discardOneText[i * 2] = (char*)&vs_mainMenu_itemHelp
                 [vs_mainMenu_itemHelp[i + VS_ITEMHELP_BIN_INDEX_confirmYes]];
             discardOneText[i * 2 + 1] = (char*)&vs_mainMenu_itemHelp[vs_mainMenu_itemHelp
@@ -1746,7 +1748,7 @@ static int discardMenu(int arg0)
         }
 
         vs_mainMenu_addMenuActions(
-            2, actionMenuDiscard, discardOneText, discardOneRowTypes);
+            ROWS, actionMenuDiscard, discardOneText, discardOneRowTypes);
         state = discardOne;
         break;
     case discardMultipleInit:
@@ -1762,7 +1764,8 @@ static int discardMenu(int arg0)
             countTemplate[i] = 0;
         }
 
-        menuItem = vs_battle_setMenuItem(0x22, -0x7E, 0x82, 0x7E, 0, countTemplate);
+        menuItem = vs_battle_setMenuItem(
+            0x22, -0x7E, 0x82, menuRowWidth, menuItemBgBlue, countTemplate);
         menuItem->state = 5;
         menuItem->targetPosition0 = 0;
         discardStep = 0;
@@ -1794,7 +1797,7 @@ static int discardMenu(int arg0)
 #pragma vsstring(end)
         }
 
-        vs_battle_setMenuItem(0x22, 0, 0x82, 0x7E, 0, countTemplate);
+        vs_battle_setMenuItem(0x22, 0, 0x82, menuRowWidth, menuItemBgBlue, countTemplate);
         state = determineDiscardAmount;
         // Fallthrough
     case determineDiscardAmount:
@@ -1804,7 +1807,8 @@ static int discardMenu(int arg0)
             i = vs_battle_toBCD(i >> 4);
             countTemplate[3] = i & 0xF;
             countTemplate[2] = i >> 4;
-            vs_battle_setMenuItem(0x22, 0, 0x82, 0x7E, 0, countTemplate);
+            vs_battle_setMenuItem(
+                0x22, 0, 0x82, menuRowWidth, menuItemBgBlue, countTemplate);
             if (vs_main_buttonsPressed.all & (PADRup | PADRdown)) {
                 vs_battle_playMenuLeaveSfx();
                 if ((vs_main_buttonsPressed.all & PADRup)) {
@@ -1881,7 +1885,7 @@ static int discardMenu(int arg0)
         break;
     case discardMultipleConfirm:
         if (vs_mainmenu_ready() != 0) {
-            for (i = 0; i < 2; ++i) {
+            for (i = 0; i < ROWS; ++i) {
                 discardMultipleText[i * 2] = (char*)&vs_mainMenu_itemHelp
                     [vs_mainMenu_itemHelp[i + VS_ITEMHELP_BIN_INDEX_confirmYes]];
                 discardMultipleText[i * 2 + 1] =
@@ -1890,7 +1894,7 @@ static int discardMenu(int arg0)
             }
 
             vs_mainMenu_addMenuActions(
-                2, actionMenuDiscard, discardMultipleText, discardMultipleRowTypes);
+                ROWS, actionMenuDiscard, discardMultipleText, discardMultipleRowTypes);
             state = discardMultiple;
         }
         break;
@@ -2141,7 +2145,8 @@ static void func_80106A50(void)
     }
 }
 
-static int func_80106C64(int itemCategory, char** text, int* rowTypes, char* textBuf)
+static int func_80106C64(
+    int itemCategory, char const** text, int* rowTypes, char* textBuf)
 {
     int itemCount;
     u_short* indices;
@@ -2206,7 +2211,7 @@ static int func_80106C64(int itemCategory, char** text, int* rowTypes, char* tex
             rowTypes[i] |= rowType;
         }
     } else {
-        char** t;
+        char const** t;
         int* r;
         indices = getContainerIndicesOffset(itemCategory, vs_menuD_containerData);
         if (itemCategory == 6) {
@@ -2333,8 +2338,9 @@ static int func_801072B0(int arg0)
     static int D_80109A58;
     static char D_80109A5C;
 
-    char* sp10[4];
-    int sp20[2];
+    enum { ROWS = 2 };
+    char const* sp10[ROWS * 2];
+    int sp20[ROWS];
     int i;
     int temp_s0;
 
@@ -2351,13 +2357,13 @@ static int func_801072B0(int arg0)
 
     switch (temp_s0) {
     case 0:
-        for (i = 0; i < 2; ++i) {
+        for (i = 0; i < ROWS; ++i) {
             sp10[i * 2] = (char*)&menuTextTable[menuTextTable[8 + i]];
             sp10[i * 2 + 1] = (char*)&menuTextTable[menuTextTable[D_80109A7A + 10]];
             sp20[i] = 0;
         }
 
-        vs_mainMenu_addMenuActions(2, 3, sp10, sp20);
+        vs_mainMenu_addMenuActions(ROWS, 3, sp10, sp20);
         D_80109A5C = 1;
         break;
     case 1:
@@ -2411,9 +2417,9 @@ static int func_80107490(int arg0)
     int* temp_s1_3;
     int* temp_s1_4;
     int* temp_s6;
-    char** temp_s0_2;
-    char** temp_s3_7;
-    char** temp_s5;
+    char const** temp_s0_2;
+    char const** temp_s3_7;
+    char const** temp_s5;
     u_short* temp_s1;
     void* temp_v0_19;
     void* temp_v0_7;
@@ -2681,7 +2687,7 @@ loop_1:
                     temp_v0_11->x = (u_short)temp_v0_11->x - 0x18;
                 }
                 temp_v0_11->state = 2;
-                temp_v0_11->targetPosition0 = 0xB4;
+                temp_v0_11->targetPosition0 = menuTitleX;
             }
             D_80109A68 = 1;
         }
@@ -2852,7 +2858,7 @@ loop_1:
         ++temp_s2;
         D_80109A60[temp_s2] = 5;
         vs_mainMenu_addMenuActions(
-            temp_s2, var_s4 + 0x59, (char**)&sp10, (int*)vs_battle_rowTypeBuf);
+            temp_s2, var_s4 + 0x59, (char const**)&sp10, (int*)vs_battle_rowTypeBuf);
         D_80109A68 = 9;
         break;
     case 9:
@@ -3066,11 +3072,11 @@ static int func_801089BC(int arg0)
     switch (D_80109A70) {
     case 0:
     case 1:
-        temp_v0_2 =
-            vs_battle_setMenuItem(D_80109A70 + 0xA, 0x140, (D_80109A70 * 0x10) + 0x22,
-                0x7E, 0, (char*)&menuTextTable[menuTextTable[D_80109A70 * 2 + 12]]);
+        temp_v0_2 = vs_battle_setMenuItem(D_80109A70 + 0xA, menuStartX,
+            menuTopY + (D_80109A70 + 1) * menuRowHeight, menuRowWidth, menuItemBgBlue,
+            (char*)&menuTextTable[menuTextTable[D_80109A70 * 2 + 12]]);
         temp_v0_2->state = 2;
-        temp_v0_2->targetPosition0 = 0xC2;
+        temp_v0_2->targetPosition0 = menuRowX;
         ++D_80109A70;
         break;
     case 2:
@@ -3182,7 +3188,8 @@ int vs_menuD_exec(u_char* arg0)
         if (D_80109A74 != 0) {
             if (D_80109A74 < 3) {
                 vs_mainMenu_clearMenuExcept(0);
-                vs_battle_setMenuItem(0, 0xB4, 0x12, 0x8C, 8,
+                vs_battle_setMenuItem(0, menuTitleX, menuTopY, menuTitleWidth,
+                    menuItemBgTeal,
                     (char*)&menuTextTable[menuTextTable[D_80109A74 + 0xF]])
                     ->highlighted = 1;
                 *arg0 = 4;
@@ -3204,8 +3211,8 @@ int vs_menuD_exec(u_char* arg0)
             if (D_80109A74 == -2) {
                 *arg0 = 6;
             } else {
-                vs_battle_setMenuItem(0, 0xB4, 0x12, 0x8C, 8,
-                    (char*)&menuTextTable[VS_menuText_OFFSET_container])
+                vs_battle_setMenuItem(0, menuTitleX, menuTopY, menuTitleWidth,
+                    menuItemBgTeal, (char*)&menuTextTable[VS_menuText_OFFSET_container])
                     ->highlighted = 1;
                 D_80109A78 = 5;
                 *arg0 = 2;
@@ -3249,7 +3256,8 @@ int vs_menuD_exec(u_char* arg0)
         if (D_80109A81 == 0) {
             if (*arg0 != 6) {
                 int itemCategory = ((menuCursorRow(vsSubmenuTransferCategory) - 1) & 7);
-                menuItem = vs_battle_setMenuItem(0x1F, i + 0xB4, 0x22, 0x8C, 8,
+                menuItem = vs_battle_setMenuItem(0x1F, i + menuTitleX, menuSubtitleY,
+                    menuTitleWidth, menuItemBgTeal,
                     (char*)&menuTextTable[menuTextTable[itemCategory + 0x12
                                                         + (itemCategory == 7
                                                             && D_80109A7A != 0)]]);

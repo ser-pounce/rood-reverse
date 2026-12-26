@@ -24,14 +24,14 @@ vs_MenuItem* vs_mainMenu_initShieldDetailsRow(int row, int shieldIndex, int slid
  * and sets the row type to display the correct category and material.
  */
 void vs_mainMenu_setWeaponRow(
-    vs_UiWeapon* weapon, char* menuText[], int* rowType, void* buf);
+    vs_UiWeapon* weapon, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Identical to `vs_mainMenu_setWeaponRow`, but operates on a
  * `vs_InventoryWeapon`. Also sets `menuText[0]` to the weapon name.
  */
 void vs_mainMenu_setWeaponRowFromInventory(
-    vs_InventoryWeapon* weapon, char* menuText[], int* rowType, void* buf);
+    vs_InventoryWeapon* weapon, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Assigns the blade name to `menuText[0]`, prints the blade's description
@@ -39,7 +39,7 @@ void vs_mainMenu_setWeaponRowFromInventory(
  * display the correct category and material.
  */
 void vs_mainMenu_setBladeRow(
-    vs_InventoryBlade* blade, char* menuText[], int* rowType, void* buf);
+    vs_InventoryBlade* blade, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Assigns the grip name to `menuText[0]`, prints the grip's description
@@ -47,7 +47,7 @@ void vs_mainMenu_setBladeRow(
  * display the correct category.
  */
 void vs_mainMenu_setGripRow(
-    vs_InventoryGrip* grip, char* menuText[], int* rowType, void* buf);
+    vs_InventoryGrip* grip, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Assigns the shield name to `menuText[0]`, prints the shield's description
@@ -55,14 +55,14 @@ void vs_mainMenu_setGripRow(
  * display the correct category and material.
  */
 void vs_mainMenu_setShieldRow(
-    vs_UiShield* shield, char* menuText[], int* rowType, void* buf);
+    vs_UiShield* shield, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Identical to `vs_mainMenu_setShieldRow`, but operates on a
  * `vs_InventoryShield`.
  */
 void vs_mainMenu_setShieldRowFromInventory(
-    vs_InventoryShield* shield, char* menuText[], int* rowType, void* buf);
+    vs_InventoryShield* shield, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Assigns the armor name to `menuText[0]`, prints the armor's description
@@ -70,14 +70,14 @@ void vs_mainMenu_setShieldRowFromInventory(
  * display the correct category and material.
  */
 void vs_mainMenu_setArmorRow(
-    vs_UiArmor* armor, char* menuText[], int* rowType, void* buf);
+    vs_UiArmor* armor, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Identical to `vs_mainMenu_setArmorRow`, but operates on a
  * `vs_InventoryArmor`.
  */
 void vs_mainMenu_setArmorRowFromInventory(
-    vs_InventoryArmor* shield, char* menuText[], int* rowType, void* buf);
+    vs_InventoryArmor* shield, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Assigns the gem name to `menuText[0]`, prints the gem's description
@@ -85,7 +85,7 @@ void vs_mainMenu_setArmorRowFromInventory(
  * display the correct category.
  */
 void vs_mainMenu_setGemRow(
-    vs_InventoryGem* gem, char* menuText[], int* rowType, void* buf);
+    vs_InventoryGem* gem, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Assigns the item name to `menuText[0]`, prints the item's description
@@ -93,7 +93,7 @@ void vs_mainMenu_setGemRow(
  * display the item count.
  */
 void vs_mainMenu_setMiscRow(
-    vs_InventoryMisc* misc, char* menuText[], int* rowType, void* buf);
+    vs_InventoryMisc* misc, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Resets the Dp/Pp bars, and the numeric stats on the bottom right.

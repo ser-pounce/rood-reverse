@@ -238,11 +238,11 @@ static int abilityMenu(void)
 
     if (abilityMenuState < 10) {
 
-        menuItem = vs_battle_setMenuItem(abilityMenuState + 20, 320,
-            (abilityMenuState * 16) + 50, 0x7E, 0,
-            (char*)&abilityText[(firstAbility + abilityMenuState) * 64]);
+        menuItem = vs_battle_setMenuItem(abilityMenuState + 20, menuStartX,
+            menuTopY + (abilityMenuState + 2) * menuRowHeight, menuRowWidth,
+            menuItemBgBlue, (char*)&abilityText[(firstAbility + abilityMenuState) * 64]);
         menuItem->state = 2;
-        menuItem->targetPosition0 = 194;
+        menuItem->targetPosition0 = menuRowX;
 
         if ((abilityMenuState == init) && (firstAbility != 0)) {
             menuItem->isScrollable = 1;
@@ -455,7 +455,8 @@ static int abilityMenu(void)
                 }
 
                 for (i = 0;;) {
-                    menuItem = vs_battle_setMenuItem(i + 20, 194, i * 16 + 50, 0x7E, 0,
+                    menuItem = vs_battle_setMenuItem(i + 20, menuRowX,
+                        menuTopY + (i + 2) * menuRowHeight, menuRowWidth, menuItemBgBlue,
                         (char*)(abilityText + ((firstAbility + i) << 6)));
                     menuItem->gradientState = abilityBuf[i + firstAbility];
 
@@ -678,8 +679,9 @@ int vs_menu2_exec(u_char* state)
     static char menuAnimating;
     static u_char pointsAnimStep;
 
-    char* menuStrings[4];
-    int rowTypes[2];
+    enum { ROWS = 2 };
+    char const* menuStrings[ROWS * 2];
+    int rowTypes[ROWS];
     int temp_s0;
     int val;
 
@@ -698,7 +700,8 @@ int vs_menu2_exec(u_char* state)
 
             int type = vs_battle_shortcutInvoked - 7;
 
-            vs_battle_setMenuItem(vs_battle_shortcutInvoked + 3, 0x140, 0x22, 0x8C, 8,
+            vs_battle_setMenuItem(vs_battle_shortcutInvoked + 3, menuStartX,
+                menuSubtitleY, menuTitleWidth, menuItemBgTeal,
                 (char*)&battleAbilityStrings[battleAbilityStrings[type * 3]])
                 ->highlighted = 1;
 
@@ -749,7 +752,7 @@ int vs_menu2_exec(u_char* state)
             }
 
             vs_mainmenu_setMenuRows(
-                2, menuRowInfo(vsSubmenuBattleAbilities, 1, 0), menuStrings, rowTypes);
+                ROWS, menuRowInfo(vsSubmenuBattleAbilities, 1, 0), menuStrings, rowTypes);
 
             vs_main_settings.cursorMemory = val;
             *state = selectType;

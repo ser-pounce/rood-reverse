@@ -220,8 +220,8 @@ static void renderRenameMenu(int xOffset)
         }
     }
 
-    vs_battle_setMenuItem(29, xOffset + 156, 48, 164, 0, namePlaceHolder)->highlighted =
-        1;
+    vs_battle_setMenuItem(29, xOffset + 156, 48, 164, menuItemBgBlue, namePlaceHolder)
+        ->highlighted = 1;
 
     for (j = 0; j < 20; ++j) {
         counter = nameInputBuf[j];
@@ -385,12 +385,12 @@ static int confirmationScreen(int init)
     case 0:
     case 1:
     case 2: {
-        vs_MenuItem* menuItem =
-            vs_battle_setMenuItem(state + 20, 320, (state * 16) + 128, 0x7E, 0,
-                (char*)&renderRenameMenuStrings
-                    [renderRenameMenuStrings[state + VS_rename_INDEX_optionYes]]);
+        vs_MenuItem* menuItem = vs_battle_setMenuItem(state + 20, menuStartX,
+            (state * 16) + 128, menuRowWidth, menuItemBgBlue,
+            (char*)&renderRenameMenuStrings
+                [renderRenameMenuStrings[state + VS_rename_INDEX_optionYes]]);
         menuItem->state = 2;
-        menuItem->targetPosition0 = 194;
+        menuItem->targetPosition0 = menuRowX;
         ++state;
         break;
     }

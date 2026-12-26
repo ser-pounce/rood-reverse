@@ -70,8 +70,7 @@ static void fadeMenuUpper(void);
 static void fadeMenuLower(void);
 static void drawControlsBg(int x, int y, int w, int h);
 
-static UNUSED void func_80102C94(int arg0);
-void func_80102C94(int arg0)
+static UNUSED void func_80102C94(int arg0)
 {
     if (arg0 != 0) {
         vs_mainMenu_setMenuCommand(menuActionMenu);
@@ -82,7 +81,7 @@ void func_80102C94(int arg0)
     vs_mainMenu_hideMenu = 1;
 }
 
-static void setMenuRows(int rowCount, int highlightedRow, char** strings)
+static void setMenuRows(int rowCount, int highlightedRow, char const* strings[])
 {
     int rowTypes[rowCount];
     int i;
@@ -126,20 +125,18 @@ static int getSelectedRow(void)
     return row;
 }
 
-static UNUSED void func_80102E48(char* text);
-void func_80102E48(char* text)
+static UNUSED void func_80102E48(char* text)
 {
-    vs_MenuItem* menuItem;
-
-    menuItem = vs_battle_setMenuItem(10, 320, 34, 0x8C, 9, text);
+    // BUG: `9` as a background color is undefined
+    vs_MenuItem* menuItem =
+        vs_battle_setMenuItem(10, menuStartX, menuSubtitleY, menuTitleWidth, 9, text);
     menuItem->state = 2;
-    menuItem->targetPosition0 = 180;
+    menuItem->targetPosition0 = menuTitleX;
     menuItem->highlighted = 1;
     menuItem->fontColor = 1;
 }
 
-static UNUSED void func_80102E9C(void);
-void func_80102E9C(void) { vs_mainMenu_clearMenuExcept(8); }
+static void UNUSED func_80102E9C(void) { vs_mainMenu_clearMenuExcept(8); }
 
 static void menuReady(void) { vs_mainmenu_ready(); }
 
@@ -466,7 +463,7 @@ static int topMenu(int init)
 {
     enum state { initRows, selectRow };
 
-    char* strings[28];
+    char const* strings[28];
     int i;
 
     if (init != 0) {

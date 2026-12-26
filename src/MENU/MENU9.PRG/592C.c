@@ -299,8 +299,7 @@ void vs_menu9_freeZudFile(void)
     zudBuffer = NULL;
 }
 
-static UNUSED void noop(void);
-static void noop(void) { }
+static UNUSED void noop(void) { }
 
 VS_HIDDEN(vs_menu9_loadZudFile);
 VS_HIDDEN(vs_menu9_parseZudFile);

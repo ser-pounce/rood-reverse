@@ -1104,7 +1104,7 @@ static int topMenu(int initialize)
     static int state;
     static int selectedRow;
 
-    char* menuText[8];
+    char const* menuText[8];
     int i;
 
     if (initialize != 0) {
@@ -1470,7 +1470,7 @@ static void renderTitleMenu(int animState)
             }
         }
 
-        menuItem = vs_battle_setMenuItem(0, row->x, y, 200, 0, row->title);
+        menuItem = vs_battle_setMenuItem(0, row->x, y, 200, menuItemBgBlue, row->title);
 
         if (row->unk1 == 0) {
             menuItem->fontColor = 3;
@@ -1709,9 +1709,9 @@ static void renderEnemyMenu(int animState)
         }
 
         if (enemy->unlocked != 0) {
-            menuItem = vs_battle_setMenuItem(0, x, y, 200, 0, enemy->name);
+            menuItem = vs_battle_setMenuItem(0, x, y, 200, menuItemBgBlue, enemy->name);
         } else {
-            menuItem = vs_battle_setMenuItem(0, x, y, 0xC8, 0,
+            menuItem = vs_battle_setMenuItem(0, x, y, 0xC8, menuItemBgBlue,
                 (char*)&miscInfo[miscInfo[VS_miscInfo_INDEX_enemyNameNone]]);
             menuItem->fontColor = 3;
         }
@@ -1785,8 +1785,8 @@ static void renderEnemyDetailScreen(int animState, int state)
     if (hideUi == 0) {
         temp_s2 = (8 - animState) * 16;
 
-        vs_battle_renderMenuItem(vs_battle_setMenuItem(
-            0, temp_s2 + 184, 166, 256, 0, &monBinData[selectedEnemy].name[2]));
+        vs_battle_renderMenuItem(vs_battle_setMenuItem(0, temp_s2 + 184, 166, 256,
+            menuItemBgBlue, &monBinData[selectedEnemy].name[2]));
         vs_battle_getMenuItem(0)->state = 0;
 
         temp_s4 = animState * 16;
@@ -1949,7 +1949,8 @@ static void renderBossRushDetails(int animState)
                 cursorAnimStep, ((row->x - 0xC) & 0xFFFF) | ((var_s4 - 8) << 0x10));
         }
 
-        menuItem = vs_battle_setMenuItem(0, row->x, var_s4, 0x8E, 0, row->title);
+        menuItem =
+            vs_battle_setMenuItem(0, row->x, var_s4, 0x8E, menuItemBgBlue, row->title);
         menuItem->gradientState = row->animationState;
 
         if ((i == 0) && (new_var->recordTimePage != 0)) {
@@ -1998,7 +1999,8 @@ static void renderBossRushDetails(int animState)
         --s5;
         sp18[0] = 0xFA;
         sp18[1] = v1 - (row->x - 0x72);
-        menuItem = vs_battle_setMenuItem(0, row->x + 0x8E, var_s4, 0x8E, 0, sp18);
+        menuItem =
+            vs_battle_setMenuItem(0, row->x + 0x8E, var_s4, 0x8E, menuItemBgBlue, sp18);
         menuItem->gradientState = 8 - row->animationState;
 
         if ((i == 0) && (new_var->recordTimePage != 0)) {
@@ -2207,11 +2209,12 @@ static void renderBossRushRecords(int selected)
     for (i = 0; i < 8; ++i, ++var_s1) {
         if (var_s1->animationState != 0) {
             if (!(--var_s1->animationState)) {
-                menuItem = vs_battle_setMenuItem(
-                    i, 0x140, 0x32 + i * 0x10, 0x88, 0, var_s1->title);
+                menuItem = vs_battle_setMenuItem(i, menuStartX,
+                    menuTopY + (i + 2) * menuRowHeight, 0x88, menuItemBgBlue,
+                    var_s1->title);
                 menuItem->unselectable = var_s1->disabled;
                 menuItem->state = 2;
-                menuItem->targetPosition0 = 0xC2;
+                menuItem->targetPosition0 = menuRowX;
             }
         } else if (vs_battle_getMenuItem(i)->state == 1) {
             ++var_s7;

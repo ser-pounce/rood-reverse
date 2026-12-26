@@ -775,8 +775,8 @@ void func_800C1DC4(D_800EB9B8_unk990* arg0)
         gradient = 8;
     }
     color0 = 8 - gradient;
-    color0 = vs_battle_uiGradientStop(color0, arg0->unk7 * 8, 0x80);
-    color1 = vs_battle_uiGradientStop(gradient, arg0->unk7 * 8, 0x80);
+    color0 = vs_battle_uiGradientStop(color0, arg0->unk7 * menuItemBgTeal, 0x80);
+    color1 = vs_battle_uiGradientStop(gradient, arg0->unk7 * menuItemBgTeal, 0x80);
 
     xy = arg0->unk4;
     isLeft = xy < 160;

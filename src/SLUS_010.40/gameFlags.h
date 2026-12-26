@@ -25,6 +25,14 @@ enum MenuFSubmenu {
     menuFCubePuzzleQuit,
 };
 
+enum teleportationState {
+    teleportationNotLearned,
+    teleportationAvailable,
+    teleportationBlocked
+};
+
+enum { savePointCount = 48 };
+
 typedef struct {
     char clearCount;
     char difficulty;
@@ -46,11 +54,9 @@ typedef struct {
     char scriptScratch[16];
     // Map flags, cleared when a map loads, except on the first load after entering the
     // battle overlay
-    char unk20;
-    char unk21[0x1F];
+    char mapFlags[32];
     // Zone flags, cleared when a zone loads, with the same exception
-    char unk40;
-    char unk41[0x3F];
+    char zoneFlags[64];
     char unk80[0x20];
     char puzzleTimerHundredths;
     char puzzleTimerSeconds;
@@ -71,7 +77,7 @@ typedef struct {
     char savedCameraZoom;
     char specialOpResult;
     char unkB2[3];
-    char unkB5;
+    char teleportationState;
     char menuFSubmenu;
     char magicUsed;
     char battleAbilitiesUsed;
@@ -108,7 +114,7 @@ typedef struct {
     char unk11E[23];
     char mapPaling[32];
     char unk135;
-    char savePointStates[48];
+    char savePointStates[savePointCount];
     char unk186[48];
     char unk1B6[393]; // Start of inventory flags?
     char unk33F[65];

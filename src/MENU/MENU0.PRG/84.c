@@ -98,12 +98,12 @@ u_short teleportationStrings[] = {
 
 /**
  * Packs a teleport destination.
- * Bits 0-15: Location ID (index into the zone/map table)
+ * Bits 0-15: Room ID (index into the zone/map table)
  * Bits 16-23: Spawn tile X
  * Bits 24-31: Spawn tile Z
  */
-#define SAVE_POINT(locationId, tileX, tileZ)                                             \
-    (((tileZ) << 24) | ((tileX) << 16) | (locationId))
+#define SAVE_POINT(roomId, tileX, tileZ)                                             \
+    (((tileZ) << 24) | ((tileX) << 16) | (roomId))
 
 /**
  * Teleport destinations, ordered by save point. Unused entries are zero.

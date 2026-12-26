@@ -4441,7 +4441,7 @@ void func_800735F8(vs_MenuResult* arg0)
         vs_battle_getActorPosition(0, &sp18);
         func_8006F4B0(&sp18.unk0);
         vs_battle_setStateFlag(0xB7, 1);
-        func_8007C694(arg0->params.teleport.locationId, arg0->params.teleport.tileX,
+        func_8007C694(arg0->params.teleport.roomId, arg0->params.teleport.tileX,
             arg0->params.teleport.tileZ, 0, 8);
         if (vs_battle_characterState->stats->currentMP >= arg0->params.teleport.mpCost) {
             vs_battle_characterState->stats->currentMP -= arg0->params.teleport.mpCost;
@@ -8894,7 +8894,7 @@ int func_8007C694(int arg0, int arg1, int arg2, int effect, int speed)
     return 1;
 }
 
-int getLocationId(int zoneId, int mapId)
+int getRoomId(int zoneId, int mapId)
 {
     int i;
 
@@ -8909,7 +8909,7 @@ int getLocationId(int zoneId, int mapId)
 
 int vs_battle_getCurrentRoomId(void)
 {
-    return getLocationId(zoneContext.zndId, zoneContext.mapId);
+    return getRoomId(zoneContext.zndId, zoneContext.mapId);
 }
 
 void playActorSfx(int arg0, int arg1)
@@ -16002,10 +16002,10 @@ void vs_battle_setRoomsUnk0(vs_Scene* scene)
     int roomCount = scene->roomCount;
 
     for (i = 0; i < roomCount; ++i, ++room) {
-        int locationId = getLocationId(room->zoneId, room->mapId - 1);
-        if (locationId > 0) {
+        int roomId = getRoomId(room->zoneId, room->mapId - 1);
+        if (roomId > 0) {
             room->visited =
-                vs_main_mapStatus.roomFlags[locationId >> 5] & (1 << (locationId & 0x1F));
+                vs_main_mapStatus.roomFlags[roomId >> 5] & (1 << (roomId & 0x1F));
         } else {
             room->visited = 0;
         }

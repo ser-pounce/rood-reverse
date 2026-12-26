@@ -144,7 +144,7 @@ static int teleportMenu(int init)
             int savePointId = availableSavePoints[selectedRow - 1];
 
             i = savePointData[savePointId] + 1;
-            dest.locationId = i;
+            dest.roomId = i;
             dest.tileX = i >> 16;
             dest.tileZ = i >> 24;
             dest.mpCost = teleportCosts[selectedRow - 1];

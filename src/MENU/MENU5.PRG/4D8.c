@@ -32,11 +32,11 @@
 
 static int loadArmFile(void);
 static int menuManager(void);
-static void snapMapToRoom(vs_Scene* scene, int roomId);
+static void snapMapToRoom(vs_Scene* scene, int roomIndex);
 static void scaleRoomVertices(vs_Scene* scene, int factor);
 static int getCurrentRoomIndex(vs_Scene* scene);
 static void updateRoomIndex(int searchForward);
-static void setCenterpoint(vs_Scene* scene, int roomId);
+static void setCenterpoint(vs_Scene* scene, int roomIndex);
 static void smoothMapToCenterpoint(vs_Scene* scene);
 static void renderScreen(void);
 static void setCamera(void);
@@ -1517,7 +1517,7 @@ static int renderRoom(int roomIndex, void* roomData, int arg2, int arg3)
     return 1;
 }
 
-static void snapMapToRoom(vs_Scene* scene, int roomId)
+static void snapMapToRoom(vs_Scene* scene, int roomIndex)
 {
     SVECTOR maxCorner;
     SVECTOR minCorner;
@@ -1537,7 +1537,7 @@ static void snapMapToRoom(vs_Scene* scene, int roomId)
     minCorner.vy = -0x8000;
     minCorner.vz = -0x8000;
 
-    roomVertices = room[roomId].dataAddress;
+    roomVertices = room[roomIndex].dataAddress;
     roomCount = scene->roomCount;
     vertexCount = roomVertices->vertexCount;
     vector = roomVertices->vertices;
@@ -1584,7 +1584,7 @@ static void snapMapToRoom(vs_Scene* scene, int roomId)
     centerPoint.vy = 0;
 }
 
-static void setCenterpoint(vs_Scene* scene, int roomId)
+static void setCenterpoint(vs_Scene* scene, int roomIndex)
 {
     SVECTOR maxCorner;
     SVECTOR minCorner;
@@ -1603,7 +1603,7 @@ static void setCenterpoint(vs_Scene* scene, int roomId)
     minCorner.vy = -0x8000;
     minCorner.vz = -0x8000;
 
-    roomVertices = room[roomId].dataAddress;
+    roomVertices = room[roomIndex].dataAddress;
     roomCount = scene->roomCount;
     vertexCount = roomVertices->vertexCount;
     vector = roomVertices->vertices;

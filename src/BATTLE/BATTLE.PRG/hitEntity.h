@@ -2,11 +2,21 @@
 #include <sys/types.h>
 #include <libgte.h>
 
+enum actorReaction {
+    reactionDamage,
+    reactionCritical,
+    reaction2,
+    reaction3,
+    reactionMiss,
+    reactionRecovery,
+    reactionNone
+};
+
 typedef struct {
     u_char targetActor;
     signed char targetLimb;
     u_char hitThreshold;
-    u_char unk3;
+    u_char reaction;
     short hp;
     short mp;
 } func_8008631C_t2;

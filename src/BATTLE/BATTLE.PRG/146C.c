@@ -1580,7 +1580,7 @@ void startActorTrail(int actor, int bone) { startTrailEffect(actor, bone, 0, 0);
 
 void stopActorTrails(int actor, int bone) { fadeOutTrails(actor, bone); }
 
-void func_8006C4C4(int effectId, ActionEffects* arg1, int targetLimb)
+void func_8006C4C4(int effectId, ActionEffects* arg1, int reaction)
 {
     VisualEffectRequest sp10;
     ActionOutcome* temp_s0 = &D_800F19CC->unk854[D_800F19CC->unk0 & 3];
@@ -1595,7 +1595,7 @@ void func_8006C4C4(int effectId, ActionEffects* arg1, int targetLimb)
     if (arg1->kind == 0) {
         sp10.targets[0].type = 4;
         sp10.targets[0].value.actor.actor = arg1->unk0.hit.targetActor;
-        sp10.targets[0].value.actor.unk1 = targetLimb;
+        sp10.targets[0].value.actor.unk1 = reaction;
         sp10.targets[0].value.actor.part =
             findBoneIndex(arg1->unk0.hit.targetActor, arg1->unk0.hit.targetLimb, 2);
     } else {
@@ -1627,11 +1627,11 @@ int func_8006C5AC(int arg0)
             sp20.vz = sp10.unk0.unk4.vz;
             sp20.vy = sp10.unk0.unk4.vy;
 
-            switch (temp_s3->targetEffects[i].unk0.hit.unk3) {
-            case 0:
-            case 1:
-            case 2:
-            case 4:
+            switch (temp_s3->targetEffects[i].unk0.hit.reaction) {
+            case reactionDamage:
+            case reactionCritical:
+            case reaction2:
+            case reactionMiss:
                 switch (vs_battle_actors[arg0]->equippedWeaponCategory) {
                 case 1:
                     vs_main_panSfx(0x7E, 0x47, &sp20);
@@ -1685,11 +1685,11 @@ int func_8006C5AC(int arg0)
 
                 break;
 
-            case 3:
+            case reaction3:
                 vs_main_panSfx(0x7E, 0x33, &sp20);
                 break;
 
-            case 5:
+            case reactionRecovery:
                 break;
             }
         }
@@ -1715,40 +1715,40 @@ int func_8006C84C(int arg0)
                     == 3) {
 
                     func_8006C4C4(temp_s0->actionIndex, &temp_s0->targetEffects[i],
-                        temp_s0->targetEffects[i].unk0.hit.unk3);
+                        temp_s0->targetEffects[i].unk0.hit.reaction);
 
                 } else {
-                    switch (temp_s0->targetEffects[i].unk0.hit.unk3) {
-                    case 0:
-                    case 2:
-                    case 5:
+                    switch (temp_s0->targetEffects[i].unk0.hit.reaction) {
+                    case reactionDamage:
+                    case reaction2:
+                    case reactionRecovery:
                         if (temp_s0->actionIndex < 0x16) {
                             func_8006C4C4(1, &temp_s0->targetEffects[i],
-                                temp_s0->targetEffects[i].unk0.hit.unk3);
+                                temp_s0->targetEffects[i].unk0.hit.reaction);
                         } else {
                             func_8006C4C4(temp_s0->actionIndex,
                                 &temp_s0->targetEffects[i],
-                                temp_s0->targetEffects[i].unk0.hit.unk3);
+                                temp_s0->targetEffects[i].unk0.hit.reaction);
                         }
                         break;
 
-                    case 1:
+                    case reactionCritical:
                         func_8006C4C4(0x27, &temp_s0->targetEffects[i],
-                            temp_s0->targetEffects[i].unk0.hit.unk3);
+                            temp_s0->targetEffects[i].unk0.hit.reaction);
                         break;
 
-                    case 3:
-                    case 4:
-                    case 6:
+                    case reaction3:
+                    case reactionMiss:
+                    case reactionNone:
                         func_8006C4C4(0x26, &temp_s0->targetEffects[i],
-                            temp_s0->targetEffects[i].unk0.hit.unk3);
+                            temp_s0->targetEffects[i].unk0.hit.reaction);
                         break;
                     }
                 }
 
             } else {
                 func_8006C4C4(temp_s0->actionIndex, &temp_s0->targetEffects[i],
-                    temp_s0->targetEffects[i].unk0.hit.unk3);
+                    temp_s0->targetEffects[i].unk0.hit.reaction);
             }
 
         } else {
@@ -1774,18 +1774,18 @@ void func_8006CA20(int arg0, SVECTOR* arg1)
     if ((temp_s0->sourceEffects.unk0.hit.targetActor == arg0)
         && (temp_s0->sourceEffects.kind == 0)) {
 
-        switch (temp_s0->sourceEffects.unk0.hit.unk3) {
-        case 2:
-        case 3:
-        case 4:
+        switch (temp_s0->sourceEffects.unk0.hit.reaction) {
+        case reaction2:
+        case reaction3:
+        case reactionMiss:
             break;
 
-        case 0:
-        case 1:
+        case reactionDamage:
+        case reactionCritical:
             func_8009EA14(arg0, &temp_s0->unk844);
             break;
 
-        case 5:
+        case reactionRecovery:
             if (arg0 == 0) {
                 func_8009E070(0, NULL, 6);
             }
@@ -1809,16 +1809,16 @@ void func_8006CB04(int arg0, SVECTOR* arg1)
         for (i = 0; i < temp_s2->targetCount; i++) {
             if ((temp_s2->targetEffects[i].unk0.hit.targetActor == arg0)
                 && (temp_s2->targetEffects[i].kind == 0)) {
-                switch (temp_s2->targetEffects[i].unk0.hit.unk3) {
-                case 0:
-                case 1:
+                switch (temp_s2->targetEffects[i].unk0.hit.reaction) {
+                case reactionDamage:
+                case reactionCritical:
                     var_s1 = 0;
                     break;
-                case 5:
+                case reactionRecovery:
                     var_s1 = 5;
                     break;
-                case 3:
-                case 4:
+                case reaction3:
+                case reactionMiss:
                     if ((D_800E8194[vs_main_actions[temp_s2->actionIndex].unk2_4] == 0)
                         && (var_s1 == 6)) {
                         var_s1 = 4;
@@ -13063,7 +13063,7 @@ void func_800856F8(void* arg0) { vs_main_bzero(arg0, 0x84C); }
 void func_80085718(ActionEffects* arg0)
 {
     vs_main_bzero(arg0, sizeof *arg0);
-    arg0->unk0.hit.unk3 = 6;
+    arg0->unk0.hit.reaction = reactionNone;
     *(&arg0->removeStatuses + 1) = 0;
 }
 
@@ -13196,25 +13196,25 @@ void func_80085A34(ActionEffects* arg0)
             arg0->unk0.hit.hitThreshold = 0;
         }
 
-        if (arg0->unk0.hit.unk3 == 6) {
+        if (arg0->unk0.hit.reaction == reactionNone) {
             // The 2-bit effect fields from hpEffect on, read as one word
             var_a1 = *(u_int*)(&arg0->removeStatuses + 1);
             if (var_a1 != 0) {
                 for (i = 0; i < 9; var_a1 /= 4, ++i) {
                     switch (var_a1 & 3) {
                     case 2:
-                        arg0->unk0.hit.unk3 = 5;
+                        arg0->unk0.hit.reaction = reactionRecovery;
                         return;
                     case 1:
-                        arg0->unk0.hit.unk3 = 0;
+                        arg0->unk0.hit.reaction = reactionDamage;
                         return;
                     case 3:
-                        arg0->unk0.hit.unk3 = 1;
+                        arg0->unk0.hit.reaction = reactionCritical;
                         return;
                     }
                 }
             } else if ((arg0->inflictStatuses | arg0->removeStatuses) == 0) {
-                arg0->unk0.hit.unk3 = 4;
+                arg0->unk0.hit.reaction = reactionMiss;
                 arg0->unk0.hit.hitThreshold = 0;
             }
         }
@@ -13338,7 +13338,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
 
                 if (arg3 && stats->unk956_0) {
                     func_80085718(entry);
-                    entry->unk0.hit.unk3 = 4;
+                    entry->unk0.hit.reaction = reactionMiss;
                 }
 
                 func_80085008(entry);
@@ -13411,7 +13411,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
                             limb = entry->unk0.hit.targetLimb;
                             func_80085718(entry);
                             entry->unk0.hit.targetActor = target;
-                            entry->unk0.hit.unk3 = 4;
+                            entry->unk0.hit.reaction = reactionMiss;
                             entry->unk0.hit.targetLimb = limb;
                         }
 
@@ -13419,7 +13419,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
                             limb = entry->unk0.hit.targetLimb;
                             target = entry->unk0.hit.targetActor;
                             func_80085718(entry);
-                            entry->unk0.hit.unk3 = 4;
+                            entry->unk0.hit.reaction = reactionMiss;
                             entry->unk0.hit.targetActor = target;
                             entry->unk0.hit.targetLimb = limb;
                         }
@@ -14062,7 +14062,7 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
     targetActorId = arg0->unk0.hit.targetActor;
     stats = vs_battle_actors[targetActorId]->stats;
 
-    if (arg0->unk0.hit.unk3 == 4) {
+    if (arg0->unk0.hit.reaction == reactionMiss) {
         func_80087578(targetActorId, arg0->unk0.hit.targetLimb, 0, 2);
     }
 

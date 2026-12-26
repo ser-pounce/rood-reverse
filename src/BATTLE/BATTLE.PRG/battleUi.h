@@ -90,8 +90,8 @@ typedef struct {
     u_short max;
     short x;
     short y;
-    short targetPosition0;
-    short targetPosition1;
+    short targetPosition;
+    short targetY;
     char text[32];
     char* subText;
 } vs_MenuItem;

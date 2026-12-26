@@ -390,7 +390,7 @@ static int confirmationScreen(int init)
             (char*)&renderRenameMenuStrings
                 [renderRenameMenuStrings[state + VS_rename_INDEX_optionYes]]);
         menuItem->state = 2;
-        menuItem->targetPosition0 = menuRowX;
+        menuItem->targetPosition = menuRowX;
         ++state;
         break;
     }

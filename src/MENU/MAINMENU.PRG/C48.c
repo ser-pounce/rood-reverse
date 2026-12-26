@@ -219,7 +219,7 @@ void vs_mainMenu_menuItemFlyoutLeft(int row)
 
     if (menuItem->state != menuItemStateInactive) {
         menuItem->state = menuItemStateDismiss;
-        menuItem->targetPosition0 = -menuItem->w;
+        menuItem->targetPosition = -menuItem->w;
     }
 }
 
@@ -240,7 +240,7 @@ void vs_mainMenu_menuItemFlyoutRight(int row)
 
     if (menuItem->state != menuItemStateInactive) {
         menuItem->state = menuItemStateSlideX;
-        menuItem->targetPosition0 = 320;
+        menuItem->targetPosition = 320;
     }
 }
 
@@ -266,8 +266,8 @@ void vs_mainMenu_enterSubmenu(int row, int level)
 
     menuItem = vs_battle_getMenuItem(row + (level * 10));
     menuItem->state = 4;
-    menuItem->targetPosition0 = menuTitleX;
-    menuItem->targetPosition1 = menuTopY + level * menuRowHeight;
+    menuItem->targetPosition = menuTitleX;
+    menuItem->targetY = menuTopY + level * menuRowHeight;
 
     if (menuItem->backgroundColor == menuItemBgBlue) {
         menuItem->backgroundColor = menuItemBgBlueTealBlend;
@@ -405,14 +405,14 @@ void vs_mainMenu_exec(int arg0)
                 vs_mainMenu_clearMenuExcept(selectedMenu - 1);
 
                 menuItem->state = menuItemStateSlideX;
-                menuItem->targetPosition0 = menuTitleX;
+                menuItem->targetPosition = menuTitleX;
                 menuItem->highlighted = 1;
 
                 if (selectedMenu == 5) {
 
                     vs_mainMenu_setBackgroundRenderPriority(-2, 128);
 
-                    menuItem->targetPosition0 = 320;
+                    menuItem->targetPosition = 320;
                 }
 
                 *submenuState = 1;
@@ -426,14 +426,14 @@ void vs_mainMenu_exec(int arg0)
                 }
 
                 menuItem->state = menuItemStateSlideY;
-                menuItem->targetPosition0 = 18;
+                menuItem->targetPosition = 18;
 
                 if (selectedMenu == 5) {
                     menuItem =
                         vs_battle_setMenuItem(4, menuStartX, menuTopY, menuTitleWidth,
                             menuItemBgTeal, vs_battle_characterState->stats->name);
                     menuItem->state = 2;
-                    menuItem->targetPosition0 = menuTitleX;
+                    menuItem->targetPosition = menuTitleX;
                     menuItem->highlighted = state;
                 }
 
@@ -511,7 +511,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
                     [vs_battle_menuStrings[VS_menuStrings_INDEX_items]]);
         menuItem->state = menuItemStateSlideX;
         menuItem->highlighted = 1;
-        menuItem->targetPosition0 = menuTitleX;
+        menuItem->targetPosition = menuTitleX;
         menuItem->unselectable = (vs_battle_menuLockFlags & vsMenuLockItems) != 0;
         state = waitTitle;
 
@@ -527,7 +527,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
         menuItem = vs_battle_setMenuItem(
             10, menuStartX, menuSubtitleY, menuTitleWidth, menuItemBgTeal, misc);
         menuItem->state = menuItemStateSlideX;
-        menuItem->targetPosition0 = menuTitleX;
+        menuItem->targetPosition = menuTitleX;
         menuItem->highlighted = 1;
         state = initItemRows;
         break;

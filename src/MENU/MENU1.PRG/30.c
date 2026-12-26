@@ -130,7 +130,7 @@ static int weaponArtsMenu(int typeCursorMem)
         menuItem = vs_battle_setMenuItem(10, menuStartX, menuSubtitleY, menuRowWidth,
             menuItemBgTeal, (char*)&strings[strings[(weaponType - 1) * 3]]);
         menuItem->state = 2;
-        menuItem->targetPosition0 = menuTitleX;
+        menuItem->targetPosition = menuTitleX;
         menuItem->highlighted = 1;
         menuItem->rowIcon = typeCursorMem;
         state = init;
@@ -275,7 +275,7 @@ static int weaponCategoriesMenu(int initialize)
         vs_MenuItem* menuItem = vs_battle_setMenuItem(10, menuStartX, menuSubtitleY,
             menuRowWidth, menuItemBgTeal, (char*)&strings[VS_strings_OFFSET_viewArts]);
         menuItem->state = 2;
-        menuItem->targetPosition0 = menuTitleX;
+        menuItem->targetPosition = menuTitleX;
         menuItem->highlighted = 1;
         state = init;
         return 0;
@@ -350,7 +350,7 @@ static void setMenuHeader(void)
                 [vs_battle_menuStrings[VS_menuStrings_INDEX_breakArts]]);
 
     menuItem->state = 2;
-    menuItem->targetPosition0 = menuTitleX;
+    menuItem->targetPosition = menuTitleX;
     menuItem->highlighted = 1;
 
     vs_mainMenu_setMenuCommand(menuActionMenu);

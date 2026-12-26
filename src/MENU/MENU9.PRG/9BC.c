@@ -2171,7 +2171,7 @@ static void leaveBossRushMenu(void)
         if (p->animationState == 0) {
             vs_MenuItem* menuItem = vs_battle_getMenuItem(i);
             menuItem->state = 2;
-            menuItem->targetPosition0 = 320;
+            menuItem->targetPosition = 320;
         } else {
             p->animationState = -1;
         }
@@ -2214,7 +2214,7 @@ static void renderBossRushRecords(int selected)
                     var_s1->title);
                 menuItem->unselectable = var_s1->disabled;
                 menuItem->state = 2;
-                menuItem->targetPosition0 = menuRowX;
+                menuItem->targetPosition = menuRowX;
             }
         } else if (vs_battle_getMenuItem(i)->state == 1) {
             ++var_s7;

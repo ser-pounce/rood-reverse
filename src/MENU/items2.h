@@ -191,7 +191,7 @@ static void restoreItemMenu(int itemCategory)
 
         if (menuItem->state == 2) {
             menuItem->state = 1;
-            menuItem->x = menuItem->targetPosition0;
+            menuItem->x = menuItem->targetPosition;
         }
 
         menuItem->highlighted =
@@ -259,7 +259,7 @@ loop_1:
                 menuItem->x -= 24;
             }
             menuItem->state = 2;
-            menuItem->targetPosition0 = 180;
+            menuItem->targetPosition = 180;
         }
 
         toggleMenuUi(1);
@@ -554,7 +554,7 @@ loop_1:
             }
 
             menuItem->state = 2;
-            menuItem->targetPosition0 = 180;
+            menuItem->targetPosition = 180;
         }
 
         state = waitInit;
@@ -647,7 +647,7 @@ loop_1:
                     menuItem->x -= 24;
                 }
                 menuItem->state = 2;
-                menuItem->targetPosition0 = 180;
+                menuItem->targetPosition = 180;
             }
         }
 

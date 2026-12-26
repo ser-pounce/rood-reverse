@@ -191,7 +191,7 @@ void vs_mainMenu_renderItemActionMenu(void)
     if (vs_mainMenu_actionMenuState < 10) {
         menuItem = renderActionRow(vs_mainMenu_actionMenuState, -194);
         menuItem->state = 5;
-        menuItem->targetPosition0 = 0;
+        menuItem->targetPosition = 0;
 
         ++vs_mainMenu_actionMenuState;
 
@@ -977,7 +977,7 @@ void vs_mainMenu_renderItemsList(void)
 
         menuItem->state = menuItemStateSlideX;
         ++vs_mainMenu_itemsListRow;
-        menuItem->targetPosition0 = 194 - menuRowExtraWidth;
+        menuItem->targetPosition = 194 - menuRowExtraWidth;
 
         if (vs_mainMenu_itemsListRow == subMenuRowCount) {
             vs_mainMenu_itemsListRow = 16;
@@ -1483,7 +1483,7 @@ static void renderMenuItems(void)
 
         case 2:
             origin = menuItem->x;
-            target = menuItem->targetPosition0;
+            target = menuItem->targetPosition;
 
             if (origin < target) {
 
@@ -1524,7 +1524,7 @@ static void renderMenuItems(void)
 
         case 3:
             origin = menuItem->y;
-            target = menuItem->targetPosition0;
+            target = menuItem->targetPosition;
 
             if (origin < target) {
 
@@ -1557,7 +1557,7 @@ static void renderMenuItems(void)
 
         case 4:
             origin = menuItem->x;
-            target = menuItem->targetPosition0;
+            target = menuItem->targetPosition;
 
             if (origin != target) {
 
@@ -1576,7 +1576,7 @@ static void renderMenuItems(void)
             } else {
 
                 origin = menuItem->y;
-                target = menuItem->targetPosition1;
+                target = menuItem->targetY;
 
                 if (origin != target) {
                     for (j = 1; j < 16; ++j) {
@@ -1595,7 +1595,7 @@ static void renderMenuItems(void)
 
         case 5:
             origin = menuItem->x;
-            target = menuItem->targetPosition0;
+            target = menuItem->targetPosition;
 
             if (target < origin) {
 

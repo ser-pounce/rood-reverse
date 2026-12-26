@@ -93,11 +93,11 @@ static void startMenuTransition(int id)
 
     menuItem = vs_battle_getMenuItem(31);
     menuItem->state = menuItemStateSlideY;
-    menuItem->targetPosition0 = 18;
+    menuItem->targetPosition = 18;
 
     menuItem = vs_battle_getMenuItem(id);
     menuItem->state = menuItemStateSlideX;
-    menuItem->targetPosition0 = 155;
+    menuItem->targetPosition = 155;
     menuItem->highlighted = 1;
     menuItem->subText = NULL;
 }
@@ -109,12 +109,12 @@ static void continueMenuTransition(int id)
 {
     vs_MenuItem* menuItem = vs_battle_getMenuItem(31);
     menuItem->state = menuItemStateSlideX;
-    menuItem->targetPosition0 = 16;
+    menuItem->targetPosition = 16;
     menuItem->w = 164;
 
     menuItem = vs_battle_getMenuItem(id);
     menuItem->state = menuItemStateSlideY;
-    menuItem->targetPosition0 = 18;
+    menuItem->targetPosition = 18;
 }
 
 #ifdef ITEMMENU

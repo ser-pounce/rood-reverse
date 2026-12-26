@@ -740,11 +740,11 @@ static void func_80103F64(int arg0)
 
     menuItem = vs_battle_getMenuItem(0x1F);
     menuItem->state = 3;
-    menuItem->targetPosition0 = 0x12;
+    menuItem->targetPosition = 0x12;
 
     menuItem = vs_battle_getMenuItem(arg0);
     menuItem->state = 2;
-    menuItem->targetPosition0 = 0x9B;
+    menuItem->targetPosition = 0x9B;
     menuItem->highlighted = 1;
     menuItem->subText = NULL;
     menuItem->unselectable = 0;
@@ -756,12 +756,12 @@ static void func_80103FD4(int arg0)
 
     menuItem = vs_battle_getMenuItem(0x1F);
     menuItem->state = 2;
-    menuItem->targetPosition0 = 0x10;
+    menuItem->targetPosition = 0x10;
     menuItem->w = 0xA4;
 
     menuItem = vs_battle_getMenuItem(arg0);
     menuItem->state = 3;
-    menuItem->targetPosition0 = 0x12;
+    menuItem->targetPosition = 0x12;
 }
 
 static void func_80104034(int arg0, int arg1)
@@ -1767,7 +1767,7 @@ static int discardMenu(int arg0)
         menuItem = vs_battle_setMenuItem(
             0x22, -0x7E, 0x82, menuRowWidth, menuItemBgBlue, countTemplate);
         menuItem->state = 5;
-        menuItem->targetPosition0 = 0;
+        menuItem->targetPosition = 0;
         discardStep = 0;
         discardCount = 0;
         state = clearTemplate;
@@ -2325,7 +2325,7 @@ static void func_801071D8(int arg0)
 
         if (temp_v0->state == 2) {
             temp_v0->state = 1;
-            temp_v0->x = temp_v0->targetPosition0;
+            temp_v0->x = temp_v0->targetPosition;
         }
 
         temp_v0_2 = i ^ (menuCursorRow(vsSubmenuTransferItemList(arg0)) + 20);
@@ -2687,7 +2687,7 @@ loop_1:
                     temp_v0_11->x = (u_short)temp_v0_11->x - 0x18;
                 }
                 temp_v0_11->state = 2;
-                temp_v0_11->targetPosition0 = menuTitleX;
+                temp_v0_11->targetPosition = menuTitleX;
             }
             D_80109A68 = 1;
         }
@@ -3076,7 +3076,7 @@ static int func_801089BC(int arg0)
             menuTopY + (D_80109A70 + 1) * menuRowHeight, menuRowWidth, menuItemBgBlue,
             (char*)&menuTextTable[menuTextTable[D_80109A70 * 2 + 12]]);
         temp_v0_2->state = 2;
-        temp_v0_2->targetPosition0 = menuRowX;
+        temp_v0_2->targetPosition = menuRowX;
         ++D_80109A70;
         break;
     case 2:

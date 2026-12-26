@@ -122,7 +122,7 @@ static void processEquipSubMenu(int hasSfx)
         menuItem = vs_battle_setMenuItem(state + 20, menuStartX,
             menuTopY + state * menuRowHeight, 151, menuItemBgBlue, itemsText[state].name);
         menuItem->state = 2;
-        menuItem->targetPosition0 = 0xA9;
+        menuItem->targetPosition = 0xA9;
         temp_s0 = itemsText[state].menuRowFlags;
         menuItem->unselectable = temp_s0 & 1;
         menuItem->rowIcon = (temp_s0 >> 0x1A);
@@ -1080,7 +1080,7 @@ static int equipMenu(int initialize)
         menuItem = vs_battle_setMenuItem(31, menuStartX, menuTopY, menuRowWidth,
             menuItemBgTeal, (char*)&menuTextTable[VS_menuText_OFFSET_equip]);
         menuItem->state = menuItemStateSlideX;
-        menuItem->targetPosition0 = menuTitleX;
+        menuItem->targetPosition = menuTitleX;
         menuItem->highlighted = 1;
         state = initMenu;
         // Fallthrough

@@ -488,7 +488,7 @@ static int promptYesNo(int initParams)
         menuItem = vs_battle_setMenuItem(0x1E, menuStartX, 146, menuRowWidth,
             menuItemBgBlue, (char*)&containerStrings[VS_container_OFFSET_yesOption]);
         menuItem->state = 2;
-        menuItem->targetPosition0 = menuRowX;
+        menuItem->targetPosition = menuRowX;
         state = init;
         selectedOption = (initParams - 1) & 1;
         cancelWithMenuButton = initParams >> 2;
@@ -499,7 +499,7 @@ static int promptYesNo(int initParams)
         menuItem = vs_battle_setMenuItem(0x1F, menuStartX, 162, menuRowWidth,
             menuItemBgBlue, (char*)&containerStrings[VS_container_OFFSET_noOption]);
         menuItem->state = 2;
-        menuItem->targetPosition0 = menuRowX;
+        menuItem->targetPosition = menuRowX;
         state = animWait;
         break;
     case animWait:
@@ -723,7 +723,7 @@ int vs_menu7_saveContainerMenu(u_char* state)
                     menuItemBgTeal,
                     (char*)&containerStrings[VS_container_OFFSET_container]);
                 menuItem->state = 2;
-                menuItem->targetPosition0 = menuTitleX;
+                menuItem->targetPosition = menuTitleX;
                 menuItem->highlighted = 1;
                 *state = 2;
             } else {

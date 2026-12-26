@@ -71,7 +71,7 @@ vs_MenuItem* vs_mainMenu_initWeaponDetailsRow(int row, int weaponIndex, int slid
         if (slide & 1) {
             menuItem->x = 320;
             menuItem->state = menuItemStateSlideX;
-            menuItem->targetPosition0 = x;
+            menuItem->targetPosition = x;
         }
 
         menuItem->rowIcon = (u_int)rowType >> 0x1A;
@@ -119,7 +119,7 @@ vs_MenuItem* vs_mainMenu_initShieldDetailsRow(int row, int shieldIndex, int slid
         if (slide & 1) {
             menuItem->x = 320;
             menuItem->state = menuItemStateSlideX;
-            menuItem->targetPosition0 = 320 - xOffset;
+            menuItem->targetPosition = 320 - xOffset;
         }
 
         menuItem->rowIcon = 0x16;

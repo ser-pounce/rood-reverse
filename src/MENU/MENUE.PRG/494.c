@@ -131,7 +131,7 @@ static UNUSED void func_80102E48(char* text)
     vs_MenuItem* menuItem =
         vs_battle_setMenuItem(10, menuStartX, menuSubtitleY, menuTitleWidth, 9, text);
     menuItem->state = 2;
-    menuItem->targetPosition0 = menuTitleX;
+    menuItem->targetPosition = menuTitleX;
     menuItem->highlighted = 1;
     menuItem->fontColor = 1;
 }

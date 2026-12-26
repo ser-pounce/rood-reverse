@@ -242,7 +242,7 @@ static int abilityMenu(void)
             menuTopY + (abilityMenuState + 2) * menuRowHeight, menuRowWidth,
             menuItemBgBlue, (char*)&abilityText[(firstAbility + abilityMenuState) * 64]);
         menuItem->state = 2;
-        menuItem->targetPosition0 = menuRowX;
+        menuItem->targetPosition = menuRowX;
 
         if ((abilityMenuState == init) && (firstAbility != 0)) {
             menuItem->isScrollable = 1;

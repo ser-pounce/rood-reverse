@@ -204,7 +204,7 @@ static void setMenuItemMapName(char* mapName, char fontColor)
         10, menuStartX, menuSubtitleY, menuTitleWidth, menuItemBgTeal, mapName);
 
     menuItem->state = 2;
-    menuItem->targetPosition0 = menuTitleX;
+    menuItem->targetPosition = menuTitleX;
     menuItem->highlighted = 1;
     menuItem->fontColor = fontColor;
 }

@@ -94,10 +94,10 @@ typedef struct {
 } PFileActorCommandEvent;
 
 typedef struct {
-    ActionEffectTarget* unk0;
-    ActionEffectTarget* unk4;
-    ActionEffectTarget* unk8;
-    ActionEffectTarget* unkC;
+    VisualEffectTarget* unk0;
+    VisualEffectTarget* unk4;
+    VisualEffectTarget* unk8;
+    VisualEffectTarget* unkC;
     int unk10;
     char* unk14;
     int unk18;
@@ -272,7 +272,7 @@ extern int func_800CE174(func_800D4910_t*, u_int, int);
 void func_800CE67C(void);
 EffectInstance* func_800CE83C(D_800F53B8_t2*);
 int func_800CE9B0(void);
-char func_800CF218(ActionEffectRequest* arg0, int arg1, int arg2);
+char func_800CF218(VisualEffectRequest* arg0, int arg1, int arg2);
 void func_800CF478(int arg0);
 void func_800CF484(int arg0, EffectInstance* arg1);
 int func_800CF49C();
@@ -398,7 +398,7 @@ UNUSED u_char D_800F5220[4];
 int D_800F5224;
 int D_800F5228;
 u_char D_800F522C;
-ActionEffectRequest D_800F5230;
+VisualEffectRequest D_800F5230;
 char D_800F5318;
 u_int D_800F531C;
 int D_800F5320[4];
@@ -406,7 +406,7 @@ int D_800F5330[33];
 int D_800F53B4;
 EffectInstance* D_800F53B8;
 EffectInstance* D_800F53BC;
-ActionEffectRequest D_800F53C0;
+VisualEffectRequest D_800F53C0;
 char D_800F54A8;
 char D_800F54A9;
 UNUSED u_char D_800F54AC[4];
@@ -5369,7 +5369,7 @@ int func_800CF060(void)
     return temp_s1 | temp_s0;
 }
 
-int func_800CF0E8(ActionEffectRequest* arg0, int arg1, int arg2)
+int func_800CF0E8(VisualEffectRequest* arg0, int arg1, int arg2)
 {
     D_800F5230 = *arg0;
 
@@ -5404,7 +5404,7 @@ void cancelEffects(void)
     }
 }
 
-char func_800CF218(ActionEffectRequest* arg0, int arg1, int arg2)
+char func_800CF218(VisualEffectRequest* arg0, int arg1, int arg2)
 {
     D_800F53B8_t2 spawn;
     UNUSED int _[4];
@@ -5457,7 +5457,7 @@ char func_800CF218(ActionEffectRequest* arg0, int arg1, int arg2)
     return token;
 }
 
-int func_800CF3F8(ActionEffectRequest* arg0, int arg1)
+int func_800CF3F8(VisualEffectRequest* arg0, int arg1)
 {
     UNUSED int _[4];
     func_800D7890(0);
@@ -5466,7 +5466,7 @@ int func_800CF3F8(ActionEffectRequest* arg0, int arg1)
     return func_800CF218(arg0, 0, arg1);
 }
 
-int func_800CF458(ActionEffectRequest* arg0, int arg1, int arg2)
+int func_800CF458(VisualEffectRequest* arg0, int arg1, int arg2)
 {
     return func_800CF218(arg0, arg1, arg2);
 }
@@ -5593,7 +5593,7 @@ void func_800CF70C(EffectInstance* arg0, func_800D4910_t* arg1)
 
 void startTrailEffect(int actor, int bone, int color, int texture)
 {
-    ActionEffectRequest request;
+    VisualEffectRequest request;
 
     request.effectId = 54;
     request.count = 1;
@@ -5625,7 +5625,7 @@ void fadeOutTrails(UNUSED int actor, UNUSED int bone)
 
 void func_800CF8BC(void)
 {
-    ActionEffectRequest request;
+    VisualEffectRequest request;
 
     request.effectId = 56;
     request.count = 1;
@@ -8122,7 +8122,7 @@ int updateTargetActorColorTrack(
     }
 
     if (allTargets != 0) {
-        ActionEffectRequest* effect = &D_800F5230;
+        VisualEffectRequest* effect = &D_800F5230;
 
         for (i = 0; i < D_800F5230.count; ++i) {
             if ((effect->targets[i].type == 4)

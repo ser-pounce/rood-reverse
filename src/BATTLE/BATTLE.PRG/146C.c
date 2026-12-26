@@ -1582,7 +1582,7 @@ void stopActorTrails(int actor, int bone) { fadeOutTrails(actor, bone); }
 
 void func_8006C4C4(int effectId, ActionEffects* arg1, int targetLimb)
 {
-    ActionEffectRequest sp10;
+    VisualEffectRequest sp10;
     ActionOutcome* temp_s0 = &D_800F19CC->unk854[D_800F19CC->unk0 & 3];
 
     sp10.effectId = effectId;
@@ -2890,7 +2890,7 @@ int stepCameraTransition(void)
 
 void func_8006F450(SVECTOR* position)
 {
-    ActionEffectRequest request;
+    VisualEffectRequest request;
 
     request.effectId = 36;
     request.count = 1;
@@ -2906,7 +2906,7 @@ void func_8006F450(SVECTOR* position)
 
 void func_8006F4B0(ActorLocation* arg0)
 {
-    ActionEffectRequest request;
+    VisualEffectRequest request;
 
     request.effectId = 33;
     request.count = 1;
@@ -3018,7 +3018,7 @@ int isArtOrAbilityUnlocked(void)
 
 void func_8006F848(void)
 {
-    ActionEffectRequest request;
+    VisualEffectRequest request;
 
     request.effectId = 20;
     request.count = 1;
@@ -3643,7 +3643,7 @@ void func_80070F28(int arg0)
 void func_8007138C(void)
 {
     vs_ObjectData object;
-    ActionEffectRequest request;
+    VisualEffectRequest request;
     vs_ActorPosition actorPosition;
     SVECTOR soundPosition;
     ActionOutcome* action;
@@ -4380,7 +4380,7 @@ void endBattleCameraTransition(void)
 
 void func_800733F8(int arg0)
 {
-    ActionEffectRequest request;
+    VisualEffectRequest request;
 
     request.effectId = arg0;
     D_800F196C = 4;
@@ -4676,7 +4676,7 @@ int func_80073AFC(MpdRoomSectionA* arg0)
 
 void func_80073D30(MpdRoomSectionA* arg0, vs_ActorPosition* arg1, int targetStats)
 {
-    ActionEffectRequest request;
+    VisualEffectRequest request;
 
     D_800F19CC->unk8.sourceEffects.kind = 3;
     D_800F19CC->unk8.targetCount = 1;
@@ -8583,7 +8583,7 @@ int setSwitchZoneMusic(int enable) { return zoneContext.switchMusic = enable; }
 
 void startEffect(int effectId, int actorId)
 {
-    ActionEffectRequest request;
+    VisualEffectRequest request;
     int i;
 
     int count = 0;

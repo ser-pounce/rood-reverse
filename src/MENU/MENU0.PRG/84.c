@@ -171,8 +171,8 @@ enum spellClass {
 #define SPELL_COUNT(CLASS) ((int)sizeof(vs_battle_##CLASS##SpellIds))
 
 #define SPELL_MENU_SHORTCUT(CLASS)                                                       \
-    if (initShortcutInvoked != 0) {                                                      \
-        shortcutInvoked = initShortcutInvoked == 2;                                      \
+    if (mode != spellMenuRun) {                                                          \
+        forceCursorMemory = mode == spellMenuResume;                                     \
         vs_mainMenu_enterSubmenu(spellClass_##CLASS, 1);                                 \
         state = init;                                                                    \
                                                                                          \
@@ -219,7 +219,7 @@ enum spellClass {
                                                                                          \
         i = vs_main_settings.cursorMemory;                                               \
                                                                                          \
-        if (shortcutInvoked != 0) {                                                      \
+        if (forceCursorMemory != 0) {                                                    \
             vs_main_settings.cursorMemory = 1;                                           \
         }                                                                                \
                                                                                          \
@@ -252,13 +252,10 @@ static u_char levelCursorAnimStep;
 /**
  * Displays and manages Warlock magic menu.
  *
- * @param initShortcutInvoked
- * - 1 = initialize for main menu
- * - 2 = initialize for shortcut
- * - 0 = Process menu
+ * @param mode See enum spellMenuMode
  * @return The selected row, negative if user cancelled, 0 otherwise.
  */
-int warlockMagicMenu(u_int initShortcutInvoked)
+int warlockMagicMenu(enum spellMenuMode mode)
 {
     enum state { init, handleInput, returnIfReady, levelledSpellInit, levelledSpell };
 
@@ -269,7 +266,7 @@ int warlockMagicMenu(u_int initShortcutInvoked)
 
     static u_int state;
     static int selectedRow;
-    static int shortcutInvoked;
+    static int forceCursorMemory;
 
     int rowCount;
     int i;
@@ -540,13 +537,13 @@ int warlockMagicMenu(u_int initShortcutInvoked)
  */
 #define SPELL_MENU(CLASS)                                                                \
 static char CLASS##AvailableSpells[SPELL_COUNT(CLASS)];                                  \
-int CLASS##MagicMenu(u_int initShortcutInvoked)                                          \
+int CLASS##MagicMenu(enum spellMenuMode mode)                                            \
 {                                                                                        \
     enum state { init, handleInput, returnIfReady };                                     \
                                                                                          \
     static int state;                                                                    \
     static int selectedRow;                                                              \
-    static int shortcutInvoked;                                                          \
+    static int forceCursorMemory;                                                        \
                                                                                          \
     int i;                                                                               \
     int rowCount;                                                                        \
@@ -600,10 +597,7 @@ int CLASS##MagicMenu(u_int initShortcutInvoked)                                 
 /**
  * Displays and manages Shaman magic menu.
  *
- * @param initShortcutInvoked
- * - 1 = initialize for main menu
- * - 2 = initialize for shortcut
- * - 0 = Process menu
+ * @param mode See enum spellMenuMode
  * @return The selected row, -1 if user cancelled, 0 otherwise
  */
 SPELL_MENU(shaman)
@@ -611,10 +605,7 @@ SPELL_MENU(shaman)
 /**
  * Displays and manages Sorcerer magic menu.
  *
- * @param initShortcutInvoked
- * - 1 = initialize for main menu
- * - 2 = initialize for shortcut
- * - 0 = Process menu
+ * @param mode See enum spellMenuMode
  * @return The selected row, -1 if user cancelled, 0 otherwise
  */
 SPELL_MENU(sorcerer)
@@ -622,10 +613,7 @@ SPELL_MENU(sorcerer)
 /**
  * Displays and manages Enchanter magic menu.
  *
- * @param initShortcutInvoked
- * - 1 = initialize for main menu
- * - 2 = initialize for shortcut
- * - 0 = Process menu
+ * @param mode See enum spellMenuMode
  * @return The selected row, -1 if user cancelled, 0 otherwise
  */
 SPELL_MENU(enchanter)

@@ -258,7 +258,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, func_800E5A9C_t* arg1)
         }
     }
 
-    arg0->unkB2 = arg1->unk0_10 + 1;
+    arg0->moveRange = arg1->unk0_10 + 1;
     arg0->unkB0 = D_800F17C8[arg1->unk0_8][0];
     step = arg0->unk94 > 128 ? 32 : 128;
 

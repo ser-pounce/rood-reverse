@@ -510,29 +510,29 @@ alabel func_800E4288
      nop
 alabel func_800E42D4
     sra        $a0, 7
-    bgez       $zero, func_800E42EC
+    bgez       $zero, getMovementHeight
      sra       $a1, 7
-alabel func_800E42E0
+alabel getMovementTileHeight
     sll        $a1, $a0, 8
     srl        $a1, 24
     and        $a0, 0xFF
-alabel func_800E42EC
+alabel getMovementHeight
     addu       $at, $ra, $zero
-    jal        func_800E4320
+    jal        getRawMovementHeight
      nop
     addu       $ra, $at, $zero
     sll        $v0, 17
     jr         $ra
      sra       $v0, 17
-alabel func_800E4308
+alabel getRawMovementTileHeight
     sll        $a1, $a0, 8
     srl        $a1, 24
-    bgez       $zero, func_800E4320
+    bgez       $zero, getRawMovementHeight
      and       $a0, 0xFF
 alabel func_800E4318
     sra        $a0, 7
     sra        $a1, 7
-alabel func_800E4320
+alabel getRawMovementHeight
     sll        $v1, $a0, 1
     lw         $a2, 0x1F8003BC
     sll        $v0, $a1, 6
@@ -790,7 +790,7 @@ alabel func_800E4690
     srl        $a1, $t1, 16
     and        $a1, 0xFF
     addu       $t3, $a0, $zero
-    jal        func_800E4320
+    jal        getRawMovementHeight
      addu      $t4, $a1, $zero
     lui        $a0, (0x1F8003EC >> 16)
     addu       $a0, $t2
@@ -802,7 +802,7 @@ alabel func_800E4690
     sll        $a1, $t2, 26
     sra        $a1, 30
     add        $a0, $t3, $a0
-    jal        func_800E4320
+    jal        getRawMovementHeight
      add       $a1, $t4, $a1
     sll        $t2, $v0, 17
     sra        $t2, 17
@@ -1000,7 +1000,7 @@ alabel func_800E4904
     sb         $a2, 0xF6($s0)
   33:
     bgez       $zero, 38f
-alabel func_800E49D8
+alabel probeBeyondObstacle
      lui       $t0, (0x1F8003F4 >> 16)
     addu       $sp, -0x20
     sw         $ra, 0x10($sp)
@@ -1012,10 +1012,10 @@ alabel func_800E49D8
     beqz       $t0, 37f
      addu      $t9, $a0, $zero
     addu       $t1, $a2, $zero
-    jal        func_800E42E0
+    jal        getMovementTileHeight
      addu      $s1, $a1, $zero
     addu       $t2, $v0, $zero
-    jal        func_800E4308
+    jal        getRawMovementTileHeight
      addu      $a0, $s1, $zero
     bltz       $v0, 37f
      sll       $a0, $v0, 17
@@ -1044,7 +1044,7 @@ alabel func_800E49D8
     sra        $t6, 30
   35:
     addu       $a0, $t7, $t5
-    jal        func_800E42EC
+    jal        getMovementHeight
      addu      $a1, $t8, $t6
     slt        $a2, $v0, $t2
     bnez       $a2, 36f
@@ -1449,7 +1449,7 @@ alabel func_800E5030
     mult       $a1, $a1
     addu       $t9, $ra, $zero
     addu       $t8, $a0, $zero
-    jal        func_800E42E0
+    jal        getMovementTileHeight
      addu      $a0, $t6, $zero
     lh         $t0, 0x4C($t8)
     and        $a0, $t6, 0xFF

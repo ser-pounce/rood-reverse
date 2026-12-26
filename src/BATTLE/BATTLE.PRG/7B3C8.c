@@ -360,21 +360,39 @@ void func_800E4288(void* dst, int size)
     }
 }
 
-int func_800E42D4(int x, int z) { return func_800E42EC(x >> 7, z >> 7); }
+int func_800E42D4(int x, int z) { return getMovementHeight(x >> 7, z >> 7); }
 
-int func_800E42E0(vs_TilePosition tile) { return func_800E42EC(tile.x, tile.z); }
+int getMovementTileHeight(vs_TilePosition tile)
+{
+    return getMovementHeight(tile.x, tile.z);
+}
 
-int func_800E42EC(int x, int z) { return (func_800E4320(x, z) << 17) >> 17; }
+// Movement compares the low 15 bits as a signed height.
+static int signedMovementHeight(int height)
+{
+    return (height & 0x3FFF) - (height & 0x4000);
+}
 
-static int func_800E4308(vs_TilePosition tile) { return func_800E4320(tile.x, tile.z); }
+int getMovementHeight(int x, int z)
+{
+    return signedMovementHeight(getRawMovementHeight(x, z));
+}
 
-int func_800E4318(int x, int z) { return func_800E4320(x >> 7, z >> 7); }
+static int getRawMovementTileHeight(vs_TilePosition tile)
+{
+    return getRawMovementHeight(tile.x, tile.z);
+}
 
-int func_800E4320(int x, int z)
+int func_800E4318(int x, int z) { return getRawMovementHeight(x >> 7, z >> 7); }
+
+int getRawMovementHeight(int x, int z)
 {
     int cell = (*VS_SCRATCH_AT(u_short(**)[32], 0x3BC))[z][x];
 
-    return ((cell << 22) >> 16) - ((cell & 0x1C00) >> 3);
+    int baseHeight = (cell & 0x1FF) - (cell & 0x200);
+    int offset = (cell >> 10) & 7;
+
+    return baseHeight * 64 - offset * 128;
 }
 
 void func_800E4358(func_800E78F4_t* state)
@@ -424,7 +442,7 @@ static int func_800E4478(int x, int y, int z)
     z >>= 7;
 
     if (!((*VS_SCRATCH_AT(u_short(**)[32], 0x3BC))[z][x] & 0x2000)) {
-        height = func_800E42EC(x, z);
+        height = getMovementHeight(x, z);
     }
 
     return y < height;
@@ -507,8 +525,8 @@ int func_800E4690(vs_TilePosition tile, int direction)
 {
     int x = tile.x;
     int z = tile.z;
-    int from = func_800E42EC(x, z);
-    int to = func_800E4320(x + VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[direction].dx,
+    int from = getMovementHeight(x, z);
+    int to = getRawMovementHeight(x + VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[direction].dx,
         z + VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[direction].dz);
 
     if (to < 0) {
@@ -647,11 +665,12 @@ void func_800E4904(func_800E78F4_t* state)
     state->unkF6 *= 2;
 }
 
-u_int func_800E49D8(func_800E78F4_t* state, u_int target, int direction, int limit)
+u_int probeBeyondObstacle(func_800E78F4_t* state, u_int target, int direction, int limit)
 {
     vs_TileWord tile;
-    int height;
-    int next;
+    int actorHeight;
+    int rawHeight;
+    int obstacleHeight;
     int steps;
     int i;
     int x;
@@ -664,22 +683,23 @@ u_int func_800E49D8(func_800E78F4_t* state, u_int target, int direction, int lim
     }
 
     tile.value = target;
-    height = func_800E42E0(state->unk34);
-    next = func_800E4308(tile.fields);
-
-    if (next < 0 || height >= (next << 17) >> 17) {
+    actorHeight = getMovementTileHeight(state->unk34);
+    rawHeight = getRawMovementTileHeight(tile.fields);
+    if (rawHeight < 0) {
         return 0;
     }
 
-    height = (next << 17) >> 17;
+    obstacleHeight = signedMovementHeight(rawHeight);
+    if (actorHeight >= obstacleHeight) {
+        return 0;
+    }
 
     if (limit == 0) {
         return 0;
     }
 
-    // Potential bug in original, needs investigating.
-    // The cap is tested against the constant 2 in place of the compare, so steps is
-    // always limit - 1.
+    // The adjacent tile counts toward the limit, but the do-while still probes
+    // one tile beyond it when the limit is one.
     steps = limit - 1;
     x = tile.fields.x;
     z = tile.fields.z;
@@ -689,7 +709,8 @@ u_int func_800E49D8(func_800E78F4_t* state, u_int target, int direction, int lim
         nx = x + VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[direction].dx;
         nz = z + VS_SCRATCH_AT(D_800F16EC_t*, 0x3EC)[direction].dz;
 
-        if (func_800E42EC(nx, nz) < height) {
+        // Only the first tile below the obstacle is considered, even if rejected.
+        if (getMovementHeight(nx, nz) < obstacleHeight) {
             target = (target & 0xFF00FF00) | (nz << 16) | nx;
             tile.value = target;
 
@@ -948,7 +969,7 @@ void func_800E4FE0(func_800E78F4_t* state, int arg1)
 
 void func_800E5030(func_800E78F4_t* state, int range)
 {
-    int height = func_800E42E0(state->unk168);
+    int height = getMovementTileHeight(state->unk168);
 
     if (func_800E4660(state->unk168.x * 128 + 64 - state->unk4C.vx,
             height - state->unk4C.vy, state->unk168.z * 128 + 64 - state->unk4C.vz)
@@ -1024,7 +1045,7 @@ static void func_800E51C8(int id, func_800E78F4_t* copy)
     vs_main_memcpy(copy, D_800F5878[id], sizeof *copy);
     copy->unk88 = id;
     copy->unkB0 = 320;
-    copy->unkB2 = 3;
+    copy->moveRange = 3;
     copy->unk190 = (func_800E78F4_path_t) { 0 };
     copy->unk19A = 0;
     copy->unk29 = 3;
@@ -1199,10 +1220,10 @@ VS_HIDDEN(func_800E40F0);
 VS_HIDDEN(func_800E4180);
 VS_HIDDEN(func_800E4288);
 VS_HIDDEN(func_800E42D4);
-VS_HIDDEN(func_800E42E0);
-VS_HIDDEN(func_800E42EC);
+VS_HIDDEN(getMovementTileHeight);
+VS_HIDDEN(getMovementHeight);
 VS_HIDDEN(func_800E4318);
-VS_HIDDEN(func_800E4320);
+VS_HIDDEN(getRawMovementHeight);
 VS_HIDDEN(func_800E4358);
 VS_HIDDEN(func_800E437C);
 VS_HIDDEN(func_800E44E8);
@@ -1216,7 +1237,7 @@ VS_HIDDEN(func_800E47E4);
 VS_HIDDEN(func_800E48A8);
 VS_HIDDEN(func_800E48F8);
 VS_HIDDEN(func_800E4904);
-VS_HIDDEN(func_800E49D8);
+VS_HIDDEN(probeBeyondObstacle);
 VS_HIDDEN(func_800E4B10);
 VS_HIDDEN(func_800E4B18);
 VS_HIDDEN(func_800E4B2C);

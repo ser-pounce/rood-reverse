@@ -211,7 +211,7 @@ void func_80094844(short*, D_800F1BAC_t*);
 void func_80094AF8(D_800F1BAC_t*);
 void func_80094B0C(int, int, D_800F1BAC_t*);
 int func_80094E18(int, int, D_800F1BAC_t*);
-void func_8009506C(int, int, D_800F1BAC_t*);
+static void renderMissLabel(int, int, D_800F1BAC_t*);
 void func_80095258(int, int, D_800F1BAC_t*);
 void func_800957D0(int, int, int);
 static void renderBattleAbilityTimingLabel(int, int, D_800F1BAC_t*);
@@ -1798,7 +1798,7 @@ void func_800941FC(void)
                 func_80094844(screen, label);
 
                 if (label->unkE == 2) {
-                    func_8009506C(screen[0], screen[1], label);
+                    renderMissLabel(screen[0], screen[1], label);
                 } else {
                     func_80094B0C(screen[0], screen[1], label);
                 }
@@ -1837,7 +1837,7 @@ void func_800941FC(void)
 
                 if (label->unk8.u8[1] != 0 || D_800F227A == 0) {
                     if (label->unkE == 2) {
-                        func_8009506C(screen[0], screen[1], label);
+                        renderMissLabel(screen[0], screen[1], label);
                     } else {
                         func_80095258(screen[0], screen[1], label);
                     }
@@ -1863,7 +1863,7 @@ void func_800941FC(void)
             }
             break;
         case 3:
-            func_8009506C(screen[0], screen[1], label);
+            renderMissLabel(screen[0], screen[1], label);
             label->unkB += vs_gametime_vblanksPerFrame / 2;
 
             if (label->unkB >= 31) {
@@ -2120,7 +2120,7 @@ int func_80094E18(int x, int y, D_800F1BAC_t* p)
     return width;
 }
 
-void func_8009506C(int arg0, int arg1, D_800F1BAC_t* arg2)
+static void renderMissLabel(int x, int y, D_800F1BAC_t* label)
 {
     POLY_FT4* prim;
     int step;
@@ -2128,24 +2128,23 @@ void func_8009506C(int arg0, int arg1, D_800F1BAC_t* arg2)
     int y1;
     int i;
 
-    if (arg2->unkB < 4) {
-        step = arg2->unkB;
-    } else if (arg2->unkB >= 27) {
-        step = 30 - arg2->unkB;
+    if (label->unkB < 4) {
+        step = label->unkB;
+    } else if (label->unkB >= 27) {
+        step = 30 - label->unkB;
     } else {
         step = 4;
     }
 
-    arg0 -= 16;
-    y0 = arg1 - D_800E8634[step];
-    y1 = arg1 + D_800E8634[step];
+    x -= 16;
+    y0 = y - D_800E8634[step];
+    y1 = y + D_800E8634[step];
     prim = VS_SCRATCH->nextPrim;
 
     for (i = 0; i < 4; ++i) {
-        if ((arg0 < 320) && ((arg0 + D_800E8640[i].w) >= 0)) {
+        if ((x < 320) && ((x + D_800E8640[i].w) >= 0)) {
             setPolyFT4(prim);
-            setXY4(prim, arg0, y0, arg0 + D_800E8640[i].w, y0, arg0, y1,
-                arg0 + D_800E8640[i].w, y1);
+            setXY4(prim, x, y0, x + D_800E8640[i].w, y0, x, y1, x + D_800E8640[i].w, y1);
             setShadeTex(prim, 1);
             setUV4(prim, D_800E8640[i].x, D_800E8640[i].y,
                 D_800E8640[i].x + D_800E8640[i].w, D_800E8640[i].y, D_800E8640[i].x,
@@ -2157,7 +2156,7 @@ void func_8009506C(int arg0, int arg1, D_800F1BAC_t* arg2)
             AddPrim(VS_SCRATCH->depthOt - 20, prim++);
         }
 
-        arg0 += D_800E8640[i].w;
+        x += D_800E8640[i].w;
     }
 
     VS_SCRATCH->nextPrim = prim;

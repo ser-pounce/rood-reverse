@@ -100,19 +100,19 @@ void func_800DCAA0(
 void func_800DCBD8(func_800DCAA0_t* arg0)
 {
     int i;
-    int threshold = 0;
+    int hitChance = 0;
     int id = arg0->unkC_0;
 
     for (i = 0; i < D_800F5900->targetCount; ++i) {
         ActionEffects* entry = &D_800F5900->targetEffects[i];
         if ((entry->kind == 0)
             && (id == D_800F5900->targetEffects[i].unk0.hit.targetActor)) {
-            threshold = D_800F5900->targetEffects[i].unk0.hit.hitThreshold;
+            hitChance = D_800F5900->targetEffects[i].unk0.hit.hitChance;
             break;
         }
     }
 
-    arg0->unkC_19 = threshold + (threshold >> 2) + (threshold >> 5);
+    arg0->unkC_19 = hitChance + (hitChance >> 2) + (hitChance >> 5);
 }
 
 // RCS id of the original source file, followed by two stray padding bytes.

@@ -15,7 +15,7 @@ enum actorReaction {
 typedef struct {
     u_char targetActor;
     signed char targetLimb;
-    u_char hitThreshold;
+    u_char hitChance;
     u_char reaction;
     short hp;
     short mp;

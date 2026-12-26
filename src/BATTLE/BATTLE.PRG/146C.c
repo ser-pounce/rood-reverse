@@ -2979,7 +2979,7 @@ void func_8006F630(D_800F19CC_t5* arg0, ActionOutcome* arg1, ActionEffects* arg2
         break;
     }
 
-    arg0->unkE = arg2->unk0.hit.hitThreshold;
+    arg0->unkE = arg2->unk0.hit.hitChance;
     arg0->unk10 = arg2->inflictStatuses & 0x1FFFFFE0;
     arg0->unk14 = vs_main_actions[arg1->actionIndex].unk2_4;
     arg0->unk15 = arg1->unk3;
@@ -10204,47 +10204,47 @@ int doesAttackHit(vs_Action* action, ActionEffects* source, ActionEffects* targe
     int hitNumber, int addVariance)
 {
     int chance;
-    int threshold;
+    int hitChance;
 
     if ((target->kind == 0)
         && (vs_battle_actors[target->unk0.hit.targetActor]->stats->unk957 == 0x80)) {
-        threshold = 100;
+        hitChance = 100;
     } else {
-        threshold = hitFunctions[action->hitParams[hitNumber].hitFunction](
+        hitChance = hitFunctions[action->hitParams[hitNumber].hitFunction](
             action, source, target, hitNumber, addVariance);
         if ((action->type == actionTypeSpell)
             && (vs_battle_actors[target->unk0.hit.targetActor]->stats->statuses < 0)) {
-            threshold = 0;
+            hitChance = 0;
         }
     }
 
     if (D_800F1A00 == 0) {
-        threshold = 255;
+        hitChance = 255;
     }
 
-    if (threshold != 255) {
+    if (hitChance != 255) {
         if (target->kind == 0) {
             if (vs_battle_actors[target->unk0.hit.targetActor]->stats->statuses
                 & vsBattleStatusLeftArmDown) {
-                threshold *= 2;
+                hitChance *= 2;
             }
         }
-        if (threshold > 100) {
-            threshold = 100;
+        if (hitChance > 100) {
+            hitChance = 100;
         }
     }
 
-    if ((hitNumber == 0) || (target->unk0.hit.hitThreshold == 255)) {
-        target->unk0.hit.hitThreshold = threshold;
+    if ((hitNumber == 0) || (target->unk0.hit.hitChance == 255)) {
+        target->unk0.hit.hitChance = hitChance;
     }
 
     chance = vs_main_getRand(100);
 
-    if (threshold != 255) {
+    if (hitChance != 255) {
         if ((source->kind == 0) && (source->unk0.hit.targetActor == 0)) {
-            threshold += 10;
+            hitChance += 10;
         }
-        return chance < threshold;
+        return chance < hitChance;
     }
 
     return 0;
@@ -13192,8 +13192,8 @@ void func_80085A34(ActionEffects* arg0)
     u_int var_a1;
 
     if (arg0->kind == 0) {
-        if (arg0->unk0.hit.hitThreshold == 255) {
-            arg0->unk0.hit.hitThreshold = 0;
+        if (arg0->unk0.hit.hitChance == 255) {
+            arg0->unk0.hit.hitChance = 0;
         }
 
         if (arg0->unk0.hit.reaction == reactionNone) {
@@ -13215,7 +13215,7 @@ void func_80085A34(ActionEffects* arg0)
                 }
             } else if ((arg0->inflictStatuses | arg0->removeStatuses) == 0) {
                 arg0->unk0.hit.reaction = reactionMiss;
-                arg0->unk0.hit.hitThreshold = 0;
+                arg0->unk0.hit.hitChance = 0;
             }
         }
     }
@@ -13427,7 +13427,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
                         func_80085008(entry);
                     }
                 } else if (hit == 0) {
-                    entry->unk0.hit.hitThreshold = 0xFF;
+                    entry->unk0.hit.hitChance = 0xFF;
                 }
             }
             break;

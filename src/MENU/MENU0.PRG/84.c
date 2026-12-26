@@ -234,20 +234,22 @@ enum spellClass {
 static char warlockAvailableSpells[18];
 static u_char levelCursorAnimStep;
 
-#define SPELL_LEVEL_COUNT 4
+enum { spellLevelCount = 4, levelButtonY = 100, levelLabelPadding = 3 };
 
-#define LEVEL_BUTTON_X(level) (96 + (level) * 32)
-#define LEVEL_BUTTON_Y 100
-#define LEVEL_BUTTON_POS(level) (LEVEL_BUTTON_X(level) | vs_getXY(0, LEVEL_BUTTON_Y))
-#define LEVEL_LABEL_GLYPH(fromEnd)                                                       \
-    prim[-3 - 5 * (fromEnd)] =                                                           \
-        (u_short)prim[-3 - 5 * (fromEnd)] | (vs_uiGetClutAt(VS_UI_CLUT_1) << 16);        \
-    prim[-5 - 5 * (fromEnd)] |= (primSemiTrans << 24)
-#define LEVEL_LABEL_MODE(glyphCount)                                                     \
-    prim[-2 - 5 * (glyphCount)] =                                                        \
+#define LEVEL_BUTTON_X(level)                                                            \
+    ((uiScreenWidth - spellLevelCount * vs_uiW(levelButton)) / 2                         \
+        + (level) * vs_uiW(levelButton))
+#define LEVEL_BUTTON_POS(level) (LEVEL_BUTTON_X(level) | vs_getXY(0, levelButtonY))
+#define LEVEL_LABEL_FADE(prim, fromEnd)                                                  \
+    (prim)[-3 - 5 * (fromEnd)] =                                                         \
+        (u_short)(prim)[-3 - 5 * (fromEnd)] | (vs_uiGetClutAt(VS_UI_CLUT_1) << 16);      \
+    (prim)[-5 - 5 * (fromEnd)] |= (primSemiTrans << 24)
+#define LEVEL_LABEL_MODE(prim, glyphCount)                                               \
+    (prim)[-2 - 5 * (glyphCount)] =                                                      \
         vs_uiTpageCmd(tex0, clut4Bit, semiTransparencyFull, ditheringOff)
-#define LEVEL_LABEL_POS(level, xOffset) \
-    ((99 + (xOffset) + (level) * 32) | vs_getXY(0, 103))
+#define LEVEL_LABEL_POS(level, xOffset)                                                  \
+    ((LEVEL_BUTTON_X(level) + levelLabelPadding + (xOffset))                             \
+        | vs_getXY(0, levelButtonY + levelLabelPadding))
 
 /**
  * Displays and manages Warlock magic menu.
@@ -262,7 +264,7 @@ int warlockMagicMenu(enum spellMenuMode mode)
     static char levelledSpells[] = { spell_explosion, spell_thunderburst,
         spell_flameSphere, spell_gaeaStrike, spell_avalanche, spell_radialSurge,
         spell_meteor };
-    static char* spellLevels[] = { "LV1", "LV2", "LV3", "LV4", "--" };
+    static char const* spellLevels[] = { "LV1", "LV2", "LV3", "LV4", "--" };
 
     static u_int state;
     static int selectedRow;
@@ -357,7 +359,7 @@ int warlockMagicMenu(enum spellMenuMode mode)
         if (vs_main_actions[selectedRow + 2].unlocked) {
             i = 3;
             if (vs_main_actions[selectedRow + 3].unlocked) {
-                i = SPELL_LEVEL_COUNT;
+                i = spellLevelCount;
             }
         }
 
@@ -443,7 +445,7 @@ int warlockMagicMenu(enum spellMenuMode mode)
 
         ot = vs_scratch.depthOt - 4;
 
-        for (level = 0; level < SPELL_LEVEL_COUNT; ++level) {
+        for (level = 0; level < spellLevelCount; ++level) {
 
             int levelLocked = 0;
 
@@ -472,7 +474,7 @@ int warlockMagicMenu(enum spellMenuMode mode)
                 levelLocked = 1;
 
                 vs_battle_renderTextRaw(
-                    spellLevels[SPELL_LEVEL_COUNT], LEVEL_LABEL_POS(level, 3), NULL);
+                    spellLevels[spellLevelCount], LEVEL_LABEL_POS(level, 3), NULL);
 
                 prim = vs_battle_setSpriteDefaultTexPage(
                     0, LEVEL_BUTTON_POS(level), vs_uiWH(levelButton), ot);
@@ -480,19 +482,19 @@ int warlockMagicMenu(enum spellMenuMode mode)
                 prim[4] = vs_uiUV0Clut(levelButtonInactive);
             }
 
-            LEVEL_LABEL_GLYPH(0);
-            LEVEL_LABEL_GLYPH(1);
+            LEVEL_LABEL_FADE(prim, 0);
+            LEVEL_LABEL_FADE(prim, 1);
 
             if (levelLocked != 0) {
-                LEVEL_LABEL_MODE(2);
+                LEVEL_LABEL_MODE(prim, 2);
             } else {
-                LEVEL_LABEL_MODE(3);
-                LEVEL_LABEL_GLYPH(2);
+                LEVEL_LABEL_MODE(prim, 3);
+                LEVEL_LABEL_FADE(prim, 2);
             }
         }
 
         prim = vs_battle_setSpriteDefaultTexPage(128,
-            vs_getXY(LEVEL_BUTTON_X(0) - vs_uiW(levelArrow), LEVEL_BUTTON_Y),
+            vs_getXY(LEVEL_BUTTON_X(0) - vs_uiW(levelArrow), levelButtonY),
             vs_uiWH(levelArrow), ot);
         prim[4] = vs_uiUV0Clut(levelArrow);
 
@@ -500,18 +502,18 @@ int warlockMagicMenu(enum spellMenuMode mode)
 
         prim[0] = vs_getTag(u_long[9], *ot);
         prim[1] = vs_getRGB0(primPolyFT4, 128, 128, 128);
-        prim[2] = vs_getXY(LEVEL_BUTTON_X(SPELL_LEVEL_COUNT), LEVEL_BUTTON_Y);
+        prim[2] = vs_getXY(LEVEL_BUTTON_X(spellLevelCount), levelButtonY);
         prim[3] =
             vs_uiGetUV0ClutAt(vs_uiU2(levelArrow) - 1, vs_uiV(levelArrow), VS_UI_CLUT_13);
-        prim[4] = vs_getXY(
-            LEVEL_BUTTON_X(SPELL_LEVEL_COUNT) + vs_uiW(levelArrow), LEVEL_BUTTON_Y);
+        prim[4] =
+            vs_getXY(LEVEL_BUTTON_X(spellLevelCount) + vs_uiW(levelArrow), levelButtonY);
         prim[5] = vs_getUV1Tpage(vs_uiU(levelArrow) - 1, vs_uiV(levelArrow), 768,
             clut4Bit, semiTransparencyHalf, ditheringOff);
-        prim[6] = vs_getXY(
-            LEVEL_BUTTON_X(SPELL_LEVEL_COUNT), LEVEL_BUTTON_Y + vs_uiH(levelArrow));
+        prim[6] =
+            vs_getXY(LEVEL_BUTTON_X(spellLevelCount), levelButtonY + vs_uiH(levelArrow));
         prim[7] = vs_getUV(vs_uiU2(levelArrow) - 1, vs_uiV2(levelArrow));
-        prim[8] = vs_getXY(LEVEL_BUTTON_X(SPELL_LEVEL_COUNT) + vs_uiW(levelArrow),
-            LEVEL_BUTTON_Y + vs_uiH(levelArrow));
+        prim[8] = vs_getXY(LEVEL_BUTTON_X(spellLevelCount) + vs_uiW(levelArrow),
+            levelButtonY + vs_uiH(levelArrow));
         prim[9] = vs_getUV(vs_uiU(levelArrow) - 1, vs_uiV2(levelArrow));
 
         *ot = vs_getTagAddr(prim);
@@ -525,7 +527,7 @@ int warlockMagicMenu(enum spellMenuMode mode)
 }
 
 #undef LEVEL_BUTTON_POS
-#undef LEVEL_LABEL_GLYPH
+#undef LEVEL_LABEL_FADE
 #undef LEVEL_LABEL_MODE
 #undef LEVEL_LABEL_POS
 

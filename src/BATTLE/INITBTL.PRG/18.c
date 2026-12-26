@@ -319,55 +319,55 @@ static void func_800F9AB0(void) { }
 
 static int func_800F9AB8(void) { return vs_battle_getEmptyObjectDataSlot(); }
 
-static void func_800F9AD8(void)
+static void restoreCharacterSnapshot(void)
 {
     int j;
     int i;
     vs_ActorStats* stats = vs_battle_characterState->stats;
-    vs_CharacterSnapshotStats* s1 = &vs_main_characterSnapshot.stats;
+    vs_CharacterSnapshotStats* snapshot = &vs_main_characterSnapshot.stats;
 
-    stats->currentHP = s1->currentHP;
-    stats->maxHP = s1->maxHP;
-    stats->currentMP = s1->currentMP;
-    stats->maxMP = s1->maxMP;
-    stats->strength = s1->strength;
-    stats->totalStrength = s1->totalStrength;
-    stats->intelligence = s1->intelligence;
-    stats->totalIntelligence = s1->totalIntelligence;
-    stats->agility = s1->agility;
-    stats->totalAgility = s1->totalAgility;
-    stats->risk = s1->risk;
-    stats->actionDelay = s1->actionDelay;
+    stats->currentHP = snapshot->currentHP;
+    stats->maxHP = snapshot->maxHP;
+    stats->currentMP = snapshot->currentMP;
+    stats->maxMP = snapshot->maxMP;
+    stats->strength = snapshot->strength;
+    stats->totalStrength = snapshot->totalStrength;
+    stats->intelligence = snapshot->intelligence;
+    stats->totalIntelligence = snapshot->totalIntelligence;
+    stats->agility = snapshot->agility;
+    stats->totalAgility = snapshot->totalAgility;
+    stats->risk = snapshot->risk;
+    stats->actionDelay = snapshot->actionDelay;
 
-    func_80086FA8(s1->statuses, stats);
+    func_80086FA8(snapshot->statuses, stats);
 
     for (i = 0; i < 8; ++i) {
-        stats->statusTimers[i] = s1->statusTimers[i];
+        stats->statusTimers[i] = snapshot->statusTimers[i];
     }
 
     for (i = 0; i < 6; ++i) {
-        stats->limbs[i].hp = s1->limbs[i].hp;
-        stats->limbs[i].maxHp = s1->limbs[i].maxHp;
+        stats->limbs[i].hp = snapshot->limbs[i].hp;
+        stats->limbs[i].maxHp = snapshot->limbs[i].maxHp;
 
         for (j = 0; j < 4; ++j) {
-            stats->limbs[i].types[j] = s1->limbs[i].types[j];
+            stats->limbs[i].types[j] = snapshot->limbs[i].types[j];
         }
 
         for (j = 0; j < 8; ++j) {
-            stats->limbs[i].affinities[j] = s1->limbs[i].affinities[j];
+            stats->limbs[i].affinities[j] = snapshot->limbs[i].affinities[j];
         }
     }
 
-    vs_battle_characterState->weaponDrawn = s1->weaponDrawn;
+    vs_battle_characterState->weaponDrawn = snapshot->weaponDrawn;
 
-    if (s1->weaponDrawn & 1) {
+    if (snapshot->weaponDrawn & 1) {
         func_8009D934(0, 1, 2);
         func_800CB660(1);
     }
 
     vs_main_characterSnapshot.stats.restorePending = 0;
-    vs_battle_cameraCurrentSpherical.delta.pitch = s1->cameraPitch;
-    vs_battle_cameraCurrentSpherical.initialDistance = s1->cameraDistance;
+    vs_battle_cameraCurrentSpherical.delta.pitch = snapshot->cameraPitch;
+    vs_battle_cameraCurrentSpherical.initialDistance = snapshot->cameraDistance;
 }
 
 static void func_800F9CCC(void)
@@ -466,7 +466,7 @@ static void func_800F9CCC(void)
     vs_battle_nop0(vs_battle_characterState->stats);
 
     if (vs_main_characterSnapshot.stats.restorePending != 0) {
-        func_800F9AD8();
+        restoreCharacterSnapshot();
     }
 
     func_800F9AB0();

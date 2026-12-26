@@ -213,7 +213,7 @@ void func_80094B0C(int, int, D_800F1BAC_t*);
 int func_80094E18(int, int, D_800F1BAC_t*);
 static void renderMissLabel(int, int, D_800F1BAC_t*);
 void func_80095258(int, int, D_800F1BAC_t*);
-void func_800957D0(int, int, int);
+static void renderStatusTextStrike(int, int, int);
 static void renderBattleAbilityTimingLabel(int, int, D_800F1BAC_t*);
 static void renderChainCountLabel(int, int, D_800F1BAC_t*);
 void func_80095C18(int, int);
@@ -2203,7 +2203,7 @@ void func_80095258(int x, int y, D_800F1BAC_t* p)
             width = 4;
         }
 
-        func_800957D0(x, y, width);
+        renderStatusTextStrike(x, y, width);
     }
 
     width = 0;
@@ -2264,21 +2264,20 @@ void func_80095258(int x, int y, D_800F1BAC_t* p)
     VS_SCRATCH->nextPrim = prim;
 }
 
-void func_800957D0(int arg0, int arg1, int arg2)
+static void renderStatusTextStrike(int x, int y, int frame)
 {
     vs_Scratch* p = VS_SCRATCH;
     POLY_FT4* prim = (POLY_FT4*)p->nextPrim;
 
     setlen(prim, 9);
     setcode(prim, 0x2C);
-    arg0 -= 8;
-    arg2 <<= 4;
-    setXY4(
-        prim, arg0, arg1 - 5, arg0 + 16, arg1 - 5, arg0, arg1 + 5, arg0 + 16, arg1 + 5);
-    setUV4(prim, arg2 + vs_uiU(statusTextStrike), vs_uiV(statusTextStrike),
-        arg2 + vs_uiU2(statusTextStrike), vs_uiV(statusTextStrike),
-        arg2 + vs_uiU(statusTextStrike), vs_uiV2(statusTextStrike),
-        arg2 + vs_uiU2(statusTextStrike), vs_uiV2(statusTextStrike));
+    x -= 8;
+    frame <<= 4;
+    setXY4(prim, x, y - 5, x + 16, y - 5, x, y + 5, x + 16, y + 5);
+    setUV4(prim, frame + vs_uiU(statusTextStrike), vs_uiV(statusTextStrike),
+        frame + vs_uiU2(statusTextStrike), vs_uiV(statusTextStrike),
+        frame + vs_uiU(statusTextStrike), vs_uiV2(statusTextStrike),
+        frame + vs_uiU2(statusTextStrike), vs_uiV2(statusTextStrike));
     prim->tpage = 0x17;
     prim->clut = 0x373E;
     setShadeTex(prim, 1);

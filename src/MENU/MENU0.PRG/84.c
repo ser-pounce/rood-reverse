@@ -255,7 +255,7 @@ enum { spellLevelCount = 4, levelButtonY = 100, levelLabelPadding = 3 };
  * Displays and manages Warlock magic menu.
  *
  * @param mode See enum spellMenuMode
- * @return The selected row, negative if user cancelled, 0 otherwise.
+ * @return The selected action id, -1 if cancelled, or -2 if menu is quit
  */
 int warlockMagicMenu(enum spellMenuMode mode)
 {
@@ -600,7 +600,7 @@ int CLASS##MagicMenu(enum spellMenuMode mode)                                   
  * Displays and manages Shaman magic menu.
  *
  * @param mode See enum spellMenuMode
- * @return The selected row, -1 if user cancelled, 0 otherwise
+ * @return The selected action id, -1 if cancelled, or -2 if menu is quit
  */
 SPELL_MENU(shaman)
 
@@ -608,7 +608,7 @@ SPELL_MENU(shaman)
  * Displays and manages Sorcerer magic menu.
  *
  * @param mode See enum spellMenuMode
- * @return The selected row, -1 if user cancelled, 0 otherwise
+ * @return The selected action id, -1 if cancelled, or -2 if menu is quit
  */
 SPELL_MENU(sorcerer)
 
@@ -616,7 +616,7 @@ SPELL_MENU(sorcerer)
  * Displays and manages Enchanter magic menu.
  *
  * @param mode See enum spellMenuMode
- * @return The selected row, -1 if user cancelled, 0 otherwise
+ * @return The selected action id, -1 if cancelled, or -2 if menu is quit
  */
 SPELL_MENU(enchanter)
 

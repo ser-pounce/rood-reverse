@@ -39,6 +39,17 @@ enum warlockSpellIds_e {
 
 enum menuItemScrollable { menuItem_scrollNone, menuItem_scrollUp, menuItem_scrollDown };
 
+enum menuItemSlot {
+    menuItemsPerLevel = 10,
+    menuItemsLevel0 = 0,
+    menuItemsLevel1 = menuItemsPerLevel,
+    menuItemsLevel2 = 2 * menuItemsPerLevel,
+    menuItemAux0 = 3 * menuItemsPerLevel,
+    menuItemAux1,
+    menuItemsSecondary = 32,
+    menuItemCount = 40
+};
+
 enum menuItemState {
     menuItemStateInactive,
     menuItemStateIdle,

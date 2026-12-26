@@ -238,7 +238,7 @@ static int abilityMenu(void)
 
     if (abilityMenuState < 10) {
 
-        menuItem = vs_battle_setMenuItem(abilityMenuState + 20, menuStartX,
+        menuItem = vs_battle_setMenuItem(abilityMenuState + menuItemsLevel2, menuStartX,
             menuTopY + (abilityMenuState + 2) * menuRowHeight, menuRowWidth,
             menuItemBgBlue, (char*)&abilityText[(firstAbility + abilityMenuState) * 64]);
         menuItem->state = menuItemStateSlideRightEdge;
@@ -263,7 +263,7 @@ static int abilityMenu(void)
         return 0;
     }
 
-    vs_battle_getMenuItem(highlightedAbility + 20);
+    vs_battle_getMenuItem(highlightedAbility + menuItemsLevel2);
     vs_mainmenu_setInformationMessage(
         (char*)(abilityText + (((highlightedAbility + firstAbility) << 6) + 16)));
 
@@ -369,7 +369,7 @@ static int abilityMenu(void)
             mapAbility(selectedAbilityType, 2, selectedAbility);
         }
 
-        vs_battle_getMenuItem(highlightedAbility + 20)->highlighted = 0;
+        vs_battle_getMenuItem(highlightedAbility + menuItemsLevel2)->highlighted = 0;
 
         if (vs_main_buttonsPressed.all & PADRdown) {
 
@@ -451,11 +451,11 @@ static int abilityMenu(void)
 
                 for (i = 0; i < ability; ++i) {
                     abilityBuf[i + previousFirstAbility] =
-                        vs_battle_getMenuItem(i + 20)->gradientState;
+                        vs_battle_getMenuItem(i + menuItemsLevel2)->gradientState;
                 }
 
                 for (i = 0;;) {
-                    menuItem = vs_battle_setMenuItem(i + 20, menuRowX,
+                    menuItem = vs_battle_setMenuItem(i + menuItemsLevel2, menuRowX,
                         menuTopY + (i + 2) * menuRowHeight, menuRowWidth, menuItemBgBlue,
                         (char*)(abilityText + ((firstAbility + i) << 6)));
                     menuItem->gradientState = abilityBuf[i + firstAbility];
@@ -478,7 +478,7 @@ static int abilityMenu(void)
             }
         }
 
-        vs_battle_getMenuItem(highlightedAbility + 20)->highlighted = 1;
+        vs_battle_getMenuItem(highlightedAbility + menuItemsLevel2)->highlighted = 1;
         cursorAnimStep = vs_battle_drawCursor(cursorAnimStep, highlightedAbility + 2);
 
         if (selectedAbilityType == abilityTypeChain) {

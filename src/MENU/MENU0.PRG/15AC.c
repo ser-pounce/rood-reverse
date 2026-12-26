@@ -359,8 +359,8 @@ int vs_menu0_exec(u_char* state)
 
     case resumeWarlockMenu:
         setMenuHeader();
-        vs_battle_setMenuItem(10, menuStartX, menuSubtitleY, menuRowWidth, menuItemBgTeal,
-            (char*)(magicStrings + VS_magic_OFFSET_warlock))
+        vs_battle_setMenuItem(menuItemsLevel1, menuStartX, menuSubtitleY, menuRowWidth,
+            menuItemBgTeal, (char*)(magicStrings + VS_magic_OFFSET_warlock))
             ->highlighted = 1;
         warlockMagicMenu(spellMenuResume);
 

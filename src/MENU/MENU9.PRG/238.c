@@ -230,8 +230,8 @@ VS_HIDDEN(getSelectedRow);
 static UNUSED void setMenuRow10(char* text)
 {
     // BUG: `9` as a background color is undefined
-    vs_MenuItem* menuItem =
-        vs_battle_setMenuItem(10, menuStartX, menuSubtitleY, menuTitleWidth, 9, text);
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(
+        menuItemsLevel1, menuStartX, menuSubtitleY, menuTitleWidth, 9, text);
     menuItem->state = menuItemStateSlideRightEdge;
     menuItem->targetPosition = menuTitleX;
     menuItem->highlighted = 1;

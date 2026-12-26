@@ -48,7 +48,7 @@ static void switchItemStatusPage(int row, char const* text[], u_int rowType, int
     menuItem->material = (rowType >> 0x10) & 7;
 
     vs_mainmenu_setInformationMessage(text[1]);
-    vs_battle_getMenuItem(31)->itemPage = page + 1;
+    vs_battle_getMenuItem(menuItemAux1)->itemPage = page + 1;
 }
 
 /**
@@ -656,7 +656,7 @@ static int itemStatusDispatcher(int itemInfo)
         exitToBattle = 0;
 
         vs_mainMenu_resetStatusViewCursor();
-        vs_battle_getMenuItem(31)->itemPage = page & 0xFF;
+        vs_battle_getMenuItem(menuItemAux1)->itemPage = page & 0xFF;
         vs_mainMenu_setMenuCommand(menuActionNone);
     }
 
@@ -1274,8 +1274,8 @@ static int discardMenu(int params)
             discardTemplate[i] = '0';
         }
 
-        menuItem = vs_battle_setMenuItem(
-            34, -126, 130, menuRowWidth, menuItemBgBlue, discardTemplate);
+        menuItem = vs_battle_setMenuItem(menuItemsSecondary + 2, -126, 130, menuRowWidth,
+            menuItemBgBlue, discardTemplate);
         menuItem->state = menuItemStateSlideLeftEdge;
         menuItem->targetPosition = 0;
 
@@ -1309,7 +1309,8 @@ static int discardMenu(int params)
             discardTemplate[i] = ' ';
         }
 
-        vs_battle_setMenuItem(34, 0, 130, menuRowWidth, menuItemBgBlue, discardTemplate);
+        vs_battle_setMenuItem(menuItemsSecondary + 2, 0, 130, menuRowWidth,
+            menuItemBgBlue, discardTemplate);
 
         state = determineDiscardAmount;
         // Fallthrough
@@ -1326,8 +1327,8 @@ static int discardMenu(int params)
             discardTemplate[3] = i & 0xF;
             discardTemplate[2] = i >> 4;
 
-            vs_battle_setMenuItem(
-                34, 0, 130, menuRowWidth, menuItemBgBlue, discardTemplate);
+            vs_battle_setMenuItem(menuItemsSecondary + 2, 0, 130, menuRowWidth,
+                menuItemBgBlue, discardTemplate);
 
             if (vs_main_buttonsPressed.all & (PADRup | PADRdown)) {
 

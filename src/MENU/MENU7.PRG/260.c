@@ -485,7 +485,7 @@ static int promptYesNo(int initParams)
     u_int buttons;
 
     if (initParams != 0) {
-        menuItem = vs_battle_setMenuItem(0x1E, menuStartX, 146, menuRowWidth,
+        menuItem = vs_battle_setMenuItem(menuItemAux0, menuStartX, 146, menuRowWidth,
             menuItemBgBlue, (char*)&containerStrings[VS_container_OFFSET_yesOption]);
         menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
@@ -496,7 +496,7 @@ static int promptYesNo(int initParams)
     }
     switch (state) {
     case init:
-        menuItem = vs_battle_setMenuItem(0x1F, menuStartX, 162, menuRowWidth,
+        menuItem = vs_battle_setMenuItem(menuItemAux1, menuStartX, 162, menuRowWidth,
             menuItemBgBlue, (char*)&containerStrings[VS_container_OFFSET_noOption]);
         menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
@@ -506,8 +506,8 @@ static int promptYesNo(int initParams)
         state += vs_mainmenu_ready();
         break;
     case handleInput:
-        vs_battle_getMenuItem(30 + selectedOption)->highlighted = 1;
-        vs_battle_getMenuItem(31 - selectedOption)->highlighted = 0;
+        vs_battle_getMenuItem(menuItemAux0 + selectedOption)->highlighted = 1;
+        vs_battle_getMenuItem(menuItemAux1 - selectedOption)->highlighted = 0;
         buttons = vs_main_buttonsPressed.all;
         if (cancelWithMenuButton == 0) {
             if (buttons & PADRup) {

@@ -186,7 +186,7 @@ static void restoreItemMenu(int itemCategory)
         vs_mainMenu_renderItemsList();
     }
 
-    for (i = 20; i < 40; ++i) {
+    for (i = menuItemsLevel2; i < menuItemCount; ++i) {
         vs_MenuItem* menuItem = vs_battle_getMenuItem(i);
 
         if (menuItem->state == menuItemStateSlideRightEdge) {

@@ -60,7 +60,7 @@ static void renderItemCategory(int animationStep, int highlightSelected)
 
         if (i == selectedCategory && highlightSelected == 1) {
 
-            vs_MenuItem* menuItem = vs_battle_getMenuItem(31);
+            vs_MenuItem* menuItem = vs_battle_getMenuItem(menuItemAux1);
 
             if (x >= (menuItem->x - 12)) {
                 menuItem->rowIcon = i + 24;
@@ -91,7 +91,7 @@ static void startMenuTransition(int id)
 
     vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
 
-    menuItem = vs_battle_getMenuItem(31);
+    menuItem = vs_battle_getMenuItem(menuItemAux1);
     menuItem->state = menuItemStateSlideY;
     menuItem->targetPosition = menuTopY;
 
@@ -107,7 +107,7 @@ static void startMenuTransition(int id)
  */
 static void continueMenuTransition(int id)
 {
-    vs_MenuItem* menuItem = vs_battle_getMenuItem(31);
+    vs_MenuItem* menuItem = vs_battle_getMenuItem(menuItemAux1);
     menuItem->state = menuItemStateSlideRightEdge;
     menuItem->targetPosition = 16;
     menuItem->w = 164;

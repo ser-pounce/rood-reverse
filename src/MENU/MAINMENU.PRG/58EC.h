@@ -230,7 +230,8 @@ enum vsSubmenu {
  * Packs the rowInfo argument of vs_mainmenu_setMenuRows.
  *
  * @param id Submenu identifier, indexes the cursor memory.
- * @param level Menu level, 0-2. The rows are the menu items starting at level * 10.
+ * @param level Menu level, 0-2. The rows are the menu items starting at
+ * level * menuItemsPerLevel.
  * @param extraWidth Widens each row to the left by this many pixels.
  */
 #define menuRowInfo(id, level, extraWidth) \

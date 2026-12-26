@@ -57,7 +57,7 @@ vs_MenuItem* vs_mainMenu_initWeaponDetailsRow(int row, int weaponIndex, int slid
         }
     }
 
-    menuItemId = row + 10;
+    menuItemId = row + menuItemsLevel1;
 
     vs_mainMenu_deactivateMenuItem(menuItemId);
 
@@ -108,11 +108,11 @@ vs_MenuItem* vs_mainMenu_initShieldDetailsRow(int row, int shieldIndex, int slid
         xOffset = 0;
     }
 
-    vs_mainMenu_deactivateMenuItem(row + 10);
+    vs_mainMenu_deactivateMenuItem(row + menuItemsLevel1);
 
     if (xOffset != 0) {
 
-        menuItem = vs_battle_setMenuItem(row + 10, 0x140 - xOffset,
+        menuItem = vs_battle_setMenuItem(row + menuItemsLevel1, 0x140 - xOffset,
             menuTopY + row * menuRowHeight, xOffset, menuItemBgBlue, (char*)menuText[0]);
         menuItem->unselectable = menuText[1] == 0;
 
@@ -608,7 +608,7 @@ static char const* weaponStatusView(int row)
     vs_mainMenu_equipmentSubtype = 1;
     vs_mainMenu_currentStatusViewItem = weaponId;
 
-    vs_battle_getMenuItem(row + 10)->highlighted = 1;
+    vs_battle_getMenuItem(row + menuItemsLevel1)->highlighted = 1;
 
     // BUG: Returns stack temporary
     return menuText[1];
@@ -691,7 +691,7 @@ static char const* shieldStatusView(int arg0)
     vs_mainMenu_equipmentSubtype = 8;
     vs_mainMenu_currentStatusViewItem = temp_s2;
 
-    vs_battle_getMenuItem(arg0 + 10)->highlighted = 1;
+    vs_battle_getMenuItem(arg0 + menuItemsLevel1)->highlighted = 1;
 
     // BUG: Returns stack temporary
     return menuText[1];
@@ -786,7 +786,7 @@ static int isUiElementReachable(int selectedElement)
     case 11:
     case 12:
         if ((subType & 8) && (vs_mainMenu_currentStatusViewItem != 0)) {
-            var_a0 = (selectedElement - 10)
+            var_a0 = (selectedElement - menuItemsLevel1)
                    < vs_mainMenu_shields[vs_mainMenu_currentStatusViewItem - 1]
                          .base.gemSlots;
             break;

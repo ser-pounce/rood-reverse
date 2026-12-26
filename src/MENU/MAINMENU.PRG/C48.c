@@ -215,7 +215,7 @@ int vs_mainMenu_getEquipmentMaxStats(void* item, u_int itemCategory)
 
 void vs_mainMenu_menuItemFlyoutLeft(int row)
 {
-    vs_MenuItem* menuItem = vs_battle_getMenuItem(row + 32);
+    vs_MenuItem* menuItem = vs_battle_getMenuItem(row + menuItemsSecondary);
 
     if (menuItem->state != menuItemStateInactive) {
         menuItem->state = menuItemStateSlideLeftEdge;
@@ -248,7 +248,7 @@ void vs_mainMenu_clearMenuExcept(enum vs_mainMenu_menuItemIds id)
 {
     int i;
 
-    for (i = 0; i < 32; ++i) {
+    for (i = 0; i < menuItemsSecondary; ++i) {
         if (i != id) {
             vs_mainMenu_menuItemFlyoutRight(i);
         }
@@ -260,11 +260,11 @@ void vs_mainMenu_enterSubmenu(int row, int level)
     vs_MenuItem* menuItem;
     int i;
 
-    for (i = level * 10; i < 30; ++i) {
+    for (i = level * menuItemsPerLevel; i < menuItemAux0; ++i) {
         vs_mainMenu_menuItemFlyoutRight(i);
     }
 
-    menuItem = vs_battle_getMenuItem(row + (level * 10));
+    menuItem = vs_battle_getMenuItem(row + (level * menuItemsPerLevel));
     menuItem->state = menuItemStateSlideXY;
     menuItem->targetPosition = menuTitleX;
     menuItem->targetY = menuTopY + level * menuRowHeight;
@@ -279,7 +279,7 @@ int vs_mainmenu_ready(void)
     int i;
     vs_MenuItem* menuItem = vs_battle_getMenuItem(0);
 
-    for (i = 0; i < 40; ++i) {
+    for (i = 0; i < menuItemCount; ++i) {
         if (menuItem->state > menuItemStateIdle) {
             return 0;
         }
@@ -524,8 +524,8 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
             break;
         }
 
-        menuItem = vs_battle_setMenuItem(
-            10, menuStartX, menuSubtitleY, menuTitleWidth, menuItemBgTeal, misc);
+        menuItem = vs_battle_setMenuItem(menuItemsLevel1, menuStartX, menuSubtitleY,
+            menuTitleWidth, menuItemBgTeal, misc);
         menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuTitleX;
         menuItem->highlighted = 1;

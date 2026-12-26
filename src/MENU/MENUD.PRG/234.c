@@ -716,7 +716,7 @@ static void func_80103E24(int arg0, int arg1)
         int temp_s0 = (((i + 1) & 7) * 0x10) + 0x20;
 
         if ((i == temp_s4) && (arg1 == 1)) {
-            temp_v0 = vs_battle_getMenuItem(0x1F);
+            temp_v0 = vs_battle_getMenuItem(menuItemAux1);
             if (temp_s0 >= (temp_v0->x - 0xC)) {
                 temp_v0->rowIcon = i + 0x18;
                 continue;
@@ -738,7 +738,7 @@ static void func_80103F64(int arg0)
 
     vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
 
-    menuItem = vs_battle_getMenuItem(0x1F);
+    menuItem = vs_battle_getMenuItem(menuItemAux1);
     menuItem->state = menuItemStateSlideY;
     menuItem->targetPosition = menuTopY;
 
@@ -754,7 +754,7 @@ static void func_80103FD4(int arg0)
 {
     vs_MenuItem* menuItem;
 
-    menuItem = vs_battle_getMenuItem(0x1F);
+    menuItem = vs_battle_getMenuItem(menuItemAux1);
     menuItem->state = menuItemStateSlideRightEdge;
     menuItem->targetPosition = 0x10;
     menuItem->w = 0xA4;
@@ -783,7 +783,7 @@ static void func_80104078(int arg0, char const* arg1[], u_int arg2, int arg3)
     menuItem->rowIcon = (arg2 >> 0x1A);
     menuItem->material = (arg2 >> 0x10) & 7;
     vs_mainmenu_setInformationMessage(arg1[1]);
-    vs_battle_getMenuItem(0x1F)->itemPage = arg3 + 1;
+    vs_battle_getMenuItem(menuItemAux1)->itemPage = arg3 + 1;
 }
 
 static int func_80104114(int arg0, int arg1)
@@ -1248,7 +1248,7 @@ static int func_80105008(int arg0)
         D_80109A81 = 1;
         D_80109A84 = 0;
         vs_mainMenu_resetStatusViewCursor();
-        vs_battle_getMenuItem(0x1F)->itemPage = var_s0 & 0xFF;
+        vs_battle_getMenuItem(menuItemAux1)->itemPage = var_s0 & 0xFF;
         vs_mainMenu_setMenuCommand(menuActionNone);
     }
 
@@ -1764,8 +1764,8 @@ static int discardMenu(int arg0)
             countTemplate[i] = 0;
         }
 
-        menuItem = vs_battle_setMenuItem(
-            0x22, -0x7E, 0x82, menuRowWidth, menuItemBgBlue, countTemplate);
+        menuItem = vs_battle_setMenuItem(menuItemsSecondary + 2, -0x7E, 0x82,
+            menuRowWidth, menuItemBgBlue, countTemplate);
         menuItem->state = menuItemStateSlideLeftEdge;
         menuItem->targetPosition = 0;
         discardStep = 0;
@@ -1797,7 +1797,8 @@ static int discardMenu(int arg0)
 #pragma vsstring(end)
         }
 
-        vs_battle_setMenuItem(0x22, 0, 0x82, menuRowWidth, menuItemBgBlue, countTemplate);
+        vs_battle_setMenuItem(
+            menuItemsSecondary + 2, 0, 0x82, menuRowWidth, menuItemBgBlue, countTemplate);
         state = determineDiscardAmount;
         // Fallthrough
     case determineDiscardAmount:
@@ -1807,8 +1808,8 @@ static int discardMenu(int arg0)
             i = vs_battle_toBCD(i >> 4);
             countTemplate[3] = i & 0xF;
             countTemplate[2] = i >> 4;
-            vs_battle_setMenuItem(
-                0x22, 0, 0x82, menuRowWidth, menuItemBgBlue, countTemplate);
+            vs_battle_setMenuItem(menuItemsSecondary + 2, 0, 0x82, menuRowWidth,
+                menuItemBgBlue, countTemplate);
             if (vs_main_buttonsPressed.all & (PADRup | PADRdown)) {
                 vs_battle_playMenuLeaveSfx();
                 if ((vs_main_buttonsPressed.all & PADRup)) {
@@ -2319,7 +2320,7 @@ static void func_801071D8(int arg0)
         vs_mainMenu_renderItemsList();
     }
 
-    for (i = 20; i < 40; ++i) {
+    for (i = menuItemsLevel2; i < menuItemCount; ++i) {
 
         vs_MenuItem* temp_v0 = vs_battle_getMenuItem(i);
 
@@ -3072,7 +3073,7 @@ static int func_801089BC(int arg0)
     switch (D_80109A70) {
     case 0:
     case 1:
-        temp_v0_2 = vs_battle_setMenuItem(D_80109A70 + 0xA, menuStartX,
+        temp_v0_2 = vs_battle_setMenuItem(D_80109A70 + menuItemsLevel1, menuStartX,
             menuTopY + (D_80109A70 + 1) * menuRowHeight, menuRowWidth, menuItemBgBlue,
             (char*)&menuTextTable[menuTextTable[D_80109A70 * 2 + 12]]);
         temp_v0_2->state = 2;
@@ -3086,7 +3087,7 @@ static int func_801089BC(int arg0)
         var_s1 = ((u_short*)D_800F4EE8.cursorMemories)[vsSubmenuTransferTop];
 
         for (i = 0; i < 2; ++i) {
-            vs_battle_getMenuItem(i + 0xA)->highlighted = i == var_s1;
+            vs_battle_getMenuItem(i + menuItemsLevel1)->highlighted = i == var_s1;
         }
         if (vs_main_buttonsPressed.all & 0x10) {
             vs_battle_playMenuLeaveSfx();
@@ -3256,8 +3257,8 @@ int vs_menuD_exec(u_char* arg0)
         if (D_80109A81 == 0) {
             if (*arg0 != 6) {
                 int itemCategory = ((menuCursorRow(vsSubmenuTransferCategory) - 1) & 7);
-                menuItem = vs_battle_setMenuItem(0x1F, i + menuTitleX, menuSubtitleY,
-                    menuTitleWidth, menuItemBgTeal,
+                menuItem = vs_battle_setMenuItem(menuItemAux1, i + menuTitleX,
+                    menuSubtitleY, menuTitleWidth, menuItemBgTeal,
                     (char*)&menuTextTable[menuTextTable[itemCategory + 0x12
                                                         + (itemCategory == 7
                                                             && D_80109A7A != 0)]]);

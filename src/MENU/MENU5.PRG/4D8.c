@@ -200,8 +200,8 @@ static int mapSelection(void)
 
 static void setMenuItemMapName(char* mapName, char fontColor)
 {
-    vs_MenuItem* menuItem = vs_battle_setMenuItem(
-        10, menuStartX, menuSubtitleY, menuTitleWidth, menuItemBgTeal, mapName);
+    vs_MenuItem* menuItem = vs_battle_setMenuItem(menuItemsLevel1, menuStartX,
+        menuSubtitleY, menuTitleWidth, menuItemBgTeal, mapName);
 
     menuItem->state = menuItemStateSlideRightEdge;
     menuItem->targetPosition = menuTitleX;

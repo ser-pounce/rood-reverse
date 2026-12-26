@@ -2905,7 +2905,7 @@ void updateMenu(void)
         }
 
         if ((var_s0 >= 0x1F) || (temp_s1 == 0)) {
-            for (i = 0; i < 10; ++i) {
+            for (i = 0; i < menuItemsPerLevel; ++i) {
                 vs_battle_renderMenuItem(var_s2);
                 ++var_s2;
             }

@@ -400,7 +400,7 @@ int warlockMagicMenu(enum spellMenuMode mode)
 
             vs_battle_playMenuLeaveSfx();
 
-            for (i = 20; i < 30; ++i) {
+            for (i = menuItemsLevel2; i < menuItemAux0; ++i) {
                 vs_mainMenu_menuItemFlyoutRight(i);
             }
 

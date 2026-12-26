@@ -619,7 +619,7 @@ loop_1:
             break;
         }
 
-        if (i != -1) {
+        if (i != menuSelectionCancel) {
             return menuSelectionQuit;
         }
 

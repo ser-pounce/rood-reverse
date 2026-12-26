@@ -200,6 +200,13 @@ typedef struct {
 
 int vs_battle_setTextBox(int, char*);
 char* vs_battle_printf(char*, char*);
+
+enum rawTextControl {
+    rawTextAlignRight = '#',
+    rawTextAlignCenter = '$',
+    rawTextKern = '['
+};
+
 /**
  * Renders ASCII text and chains it to the provided OT.
  */

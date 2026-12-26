@@ -1250,10 +1250,10 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
         c -= ' ';
 
         if (c >= '[' - ' ') {
-            if (c == '[' - ' ') {
+            if (c == rawTextKern - ' ') {
                 --x;
             }
-        } else if (c - ('#' - ' ') < 2u) {
+        } else if (c - (rawTextAlignRight - ' ') < 2u) {
             u_char const* scan;
             u_char ch;
 
@@ -1277,7 +1277,7 @@ void vs_battle_renderTextRawColor(char const* text, int x, int color, u_long* ne
                 }
             }
 
-            x -= width >> (c - ('#' - ' '));
+            x -= width >> (c - (rawTextAlignRight - ' '));
         } else {
             width = (D_800EB7B4[c >> 1] >> ((c << 2) & 4)) & 0xF;
 

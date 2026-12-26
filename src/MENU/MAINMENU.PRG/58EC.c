@@ -526,7 +526,7 @@ int vs_mainMenu_renderIntColor(int value, int xy, int color, u_long* before)
 
     do {
         bcd = vs_battle_toBCD(bcd);
-        buf = ((bcd & 0xF) << 8) | ('0' << 8) | '#';
+        buf = ((bcd & 0xF) << 8) | ('0' << 8) | rawTextAlignRight;
 
         vs_battle_renderTextRawColor((char*)&buf, xy, color, before);
 
@@ -535,7 +535,7 @@ int vs_mainMenu_renderIntColor(int value, int xy, int color, u_long* before)
     } while (bcd != 0);
 
     if (value < 0) {
-        buf = ('-' << 8) | '#';
+        buf = ('-' << 8) | rawTextAlignRight;
         vs_battle_renderTextRawColor((char*)&buf, xy + 1, color, before);
     }
 

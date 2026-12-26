@@ -40,7 +40,7 @@ static void setRiskCost(int id)
     } while (cost != 0);
 
     --i;
-    stringBuffer[i] = '#';
+    stringBuffer[i] = rawTextAlignRight;
 
     vs_mainmenu_setActionCost(actionCostValue, &stringBuffer[i], 72, 0);
 }
@@ -652,7 +652,7 @@ static void setNextAbilityUnlockPointsRemaining(int row)
     } while (points != 0);
 
     pointsStr = pointsBuf + i;
-    *pointsStr = '#';
+    *pointsStr = rawTextAlignRight;
 
     vs_battle_renderTextRaw("NEXT", pos, 0);
     vs_battle_renderTextRaw(pointsStr, pos + 0x60, 0);

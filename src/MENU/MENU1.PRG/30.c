@@ -36,7 +36,7 @@ static void setHPCost(int id)
     } while (cost != 0);
 
     --i;
-    digitBuffer[i] = '#';
+    digitBuffer[i] = rawTextAlignRight;
 
     vs_mainmenu_setActionCost(actionCostValue, &digitBuffer[i], 72, (flags >> 1) & 1);
 }
@@ -84,7 +84,7 @@ static void setNextArtUnlockPointsRemaining(int xOffset, int weaponCategory, int
     } while (points != 0);
 
     pointsStr = pointsBuf + i;
-    pointsStr[0] = '#';
+    pointsStr[0] = rawTextAlignRight;
 
     vs_battle_renderTextRaw("NEXT", pos, NULL);
     vs_battle_renderTextRaw(pointsStr, pos + 96, NULL);

@@ -43,7 +43,7 @@ static void setMPCost(int id)
     if (variableCost != 0) {
         i = 13;
         MPCostTextBuffer[14] = '-';
-        MPCostTextBuffer[13] = '[';
+        MPCostTextBuffer[13] = rawTextKern;
     }
 
     do {
@@ -51,11 +51,11 @@ static void setMPCost(int id)
         MPCostTextBuffer[--i] = (cost & 0xF) + '0';
         cost >>= 4;
         if (variableCost != 0) {
-            MPCostTextBuffer[--i] = '[';
+            MPCostTextBuffer[--i] = rawTextKern;
         }
     } while (cost != 0);
 
-    MPCostTextBuffer[--i] = '#';
+    MPCostTextBuffer[--i] = rawTextAlignRight;
 
     vs_mainmenu_setActionCost(
         actionCostValue, &MPCostTextBuffer[i], variableCost * 4 + 72, (flags >> 1) & 1);
@@ -83,7 +83,7 @@ void setMPCostDirect(int costDecimal, int disabled)
         cost >>= 4;
     } while (cost != 0);
 
-    MPCostDirectTextBuffer[--i] = '#';
+    MPCostDirectTextBuffer[--i] = rawTextAlignRight;
 
     vs_mainmenu_setActionCost(actionCostValue, &MPCostDirectTextBuffer[i], 72, disabled);
 }

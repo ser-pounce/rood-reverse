@@ -1011,7 +1011,7 @@ int vs_menu7_dataMenu(u_char* state)
             } else {
                 func_8008A4DC(1);
                 vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                if (row == -2) {
+                if (row == menuSelectionQuit) {
                     *state = 12;
                 } else {
                     *state = 11;

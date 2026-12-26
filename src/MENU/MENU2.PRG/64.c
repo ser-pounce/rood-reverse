@@ -781,7 +781,7 @@ int vs_menu2_exec(u_char* state)
 
             vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
 
-            if (val != -2) {
+            if (val != menuSelectionQuit) {
                 *state = exitToMainMenu;
             } else {
                 *state = exitToBattle;

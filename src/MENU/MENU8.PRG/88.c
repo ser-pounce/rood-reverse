@@ -90,7 +90,7 @@ static int simpleMapOptionMenu(int init)
             break;
         }
 
-        if (selectedRow == -2) {
+        if (selectedRow == menuSelectionQuit) {
             vs_mainMenu_dismissMenu();
         } else {
             vs_mainMenu_clearMenuExcept(7);
@@ -151,7 +151,7 @@ static int simpleMapOptionMenu(int init)
                 break;                                                                   \
             }                                                                            \
                                                                                          \
-            if (selectedRow == -2) {                                                     \
+            if (selectedRow == menuSelectionQuit) {                                      \
                 vs_mainMenu_dismissMenu();                                               \
             } else {                                                                     \
                 vs_mainMenu_clearMenuExcept(7);                                          \
@@ -231,7 +231,7 @@ static int vibrationOptionMenu(int init)
             break;
         }
 
-        if (selectedRow == -2) {
+        if (selectedRow == menuSelectionQuit) {
             vs_mainMenu_dismissMenu();
         } else {
             if (selectedRow == currentState) {
@@ -392,7 +392,7 @@ int vs_menu8_exec(u_char* state)
                     return 0;
                 }
 
-            } else if (i == -2) {
+            } else if (i == menuSelectionQuit) {
                 vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
                 *state = exitToBattle;
             } else {

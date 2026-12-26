@@ -2071,7 +2071,7 @@ static int equipmentScreen(int element)
 
         if (i != 0) {
             if (i < 0) {
-                return -2;
+                return menuSelectionQuit;
             }
             menuCursorRow(vsSubmenuStatusEquipment) = i - 1;
             equipmentScreenState = waitActorInit;
@@ -2679,7 +2679,7 @@ int vs_menu4_exec(u_char* state)
         userInput = equipmentScreen(0);
 
         if (userInput != 0) {
-            if (userInput != -2) {
+            if (userInput != menuSelectionQuit) {
                 animWait = 8;
                 *state = waitForMenu;
             } else {

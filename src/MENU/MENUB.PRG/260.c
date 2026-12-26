@@ -1472,7 +1472,7 @@ static int discardItems(int init)
 
             vs_battle_playMenuLeaveSfx();
 
-            return -1;
+            return menuSelectionCancel;
         }
 
         if (vs_main_buttonRepeat & (PADLup | PADLdown)) {
@@ -1581,7 +1581,7 @@ static int organizeInventory(LootListItem* loot)
 
             if (vs_main_buttonsPressed.all & PADRdown) {
                 vs_battle_playMenuLeaveSfx();
-                return -1;
+                return menuSelectionCancel;
             }
 
             vs_battle_playMenuSelectSfx();

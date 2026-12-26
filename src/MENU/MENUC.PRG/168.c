@@ -439,7 +439,7 @@ static int leaveItemSlotSelection(int arg0)
 
     vs_mainMenu_setMenuCommand(menuActionMenu);
 
-    return vs_main_buttonsPressed.all & PADRup ? -2 : -1;
+    return vs_main_buttonsPressed.all & PADRup ? menuSelectionQuit : menuSelectionCancel;
 }
 
 static u_short* itemsList;
@@ -902,8 +902,8 @@ static int assembleBladeMenu(int params)
 
         if (selectedRow != 0) {
             vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-            if (selectedRow == -2) {
-                return -2;
+            if (selectedRow == menuSelectionQuit) {
+                return menuSelectionQuit;
             }
             if (selectedRow > 0) {
                 selectedRow = availableItems[selectedRow - 1];
@@ -1024,8 +1024,8 @@ static int assembleGripMenu(int params)
 
         if (D_8010BC04 != 0) {
             vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-            if (D_8010BC04 == -2) {
-                return -2;
+            if (D_8010BC04 == menuSelectionQuit) {
+                return menuSelectionQuit;
             }
             if (D_8010BC04 > 0) {
                 D_8010BC04 = availableItems[D_8010BC04 - 1];
@@ -1133,8 +1133,8 @@ static int attachGem(int params)
 
         if (D_8010BC0C != 0) {
             vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-            if (D_8010BC0C == -2) {
-                return -2;
+            if (D_8010BC0C == menuSelectionQuit) {
+                return menuSelectionQuit;
             }
             if (D_8010BC0C > 0) {
                 D_8010BC0C = availableItems[D_8010BC0C - 1];
@@ -1476,7 +1476,7 @@ static int assembleMenu(int arg0)
         if (submenuResult == 0) {
             break;
         }
-        if (submenuResult != -2) {
+        if (submenuResult != menuSelectionQuit) {
             if (submenuResult > 0) {
 
                 *(int*)gemInfo = 0;
@@ -1509,7 +1509,7 @@ static int assembleMenu(int arg0)
         if (submenuResult == 0) {
             break;
         }
-        if (submenuResult != -2) {
+        if (submenuResult != menuSelectionQuit) {
             if (submenuResult > 0) {
                 *(int*)gemInfo = 0;
                 for (itemInfo = 13; itemInfo < 16; ++itemInfo) {
@@ -1539,7 +1539,7 @@ static int assembleMenu(int arg0)
         if (submenuResult == 0) {
             break;
         }
-        if (submenuResult != -2) {
+        if (submenuResult != menuSelectionQuit) {
             if (submenuResult > 0) {
                 if (submenuResult == gemInfo[selectedOption - 2]) {
                     gemInfo[selectedOption - 2] = 0;
@@ -1927,7 +1927,7 @@ static int attachGemsMenu(int arg0)
     case 6:
         itemInfo = attachGem(0);
         if (itemInfo != 0) {
-            if (itemInfo != -2) {
+            if (itemInfo != menuSelectionQuit) {
                 var_s2 = combiningItem + 1;
                 weapon = &vs_main_inventory.weapons[var_s2 - 1];
                 shield = &vs_main_inventory.shields[var_s2 - 1];
@@ -2082,7 +2082,7 @@ static int attachGemsTopMenu(int arg0)
     case 2:
         i = attachGemsMenu(0);
         if (i != 0) {
-            if (i != -1) {
+            if (i != menuSelectionCancel) {
                 return i;
             }
             state = 3;
@@ -2264,7 +2264,7 @@ static int disassembleMenu(int arg0)
                 disassembleWeapon(combiningItem);
             }
             if (state == 5) {
-                return -1;
+                return menuSelectionCancel;
             }
             if (isShield != 0) {
                 vs_mainMenu_unequipShield();
@@ -2282,7 +2282,7 @@ static int disassembleMenu(int arg0)
         break;
     case 7:
         if (loadObject(isShield) == 0) {
-            return -1;
+            return menuSelectionCancel;
         }
         break;
     }
@@ -2361,7 +2361,7 @@ static int disassembleTopMenu(int arg0)
         if (selection == 0) {
             break;
         }
-        if (selection != -1) {
+        if (selection != menuSelectionCancel) {
             return selection;
         }
         state = 3;
@@ -2556,7 +2556,7 @@ static int repairMenu(int arg0)
         } else {
             if (i == 3) {
                 vs_battle_playMenuLeaveSfx();
-                return -2;
+                return menuSelectionQuit;
             }
             vs_mainMenu_initInformationBox();
             vs_mainMenu_menuItemFlyoutRight(14);
@@ -2645,7 +2645,7 @@ static int repairMenu(int arg0)
             vs_battle_playMenuLeaveSfx();
             vs_mainMenu_menuItemFlyoutRight(0xE);
             if (vs_main_buttonsPressed.all & PADRup) {
-                return -2;
+                return menuSelectionQuit;
             }
             vs_mainMenu_initInformationBox();
             state = 4;
@@ -2906,8 +2906,8 @@ static int selectBlade(int arg0)
         selectedRow = getSelectedRow() + 1;
         if (selectedRow != 0) {
             vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-            if (selectedRow == -2) {
-                return -2;
+            if (selectedRow == menuSelectionQuit) {
+                return menuSelectionQuit;
             }
             if (selectedRow > 0) {
                 selectedRow = availableItems[selectedRow - 1];
@@ -3198,7 +3198,7 @@ static int combineBladeMenu(int arg0)
             break;
         }
 
-        if (itemId == -2) {
+        if (itemId == menuSelectionQuit) {
             return leaveItemSlotSelection(1);
         }
 
@@ -3314,7 +3314,7 @@ static int combineBladeMenu(int arg0)
 
     case 6:
         if (loadObject(0) == 0) {
-            return -1;
+            return menuSelectionCancel;
         }
         break;
     }
@@ -3533,8 +3533,8 @@ static int selectShields(int arg0)
 
             vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
 
-            if (D_8010BC68 == -2) {
-                return -2;
+            if (D_8010BC68 == menuSelectionQuit) {
+                return menuSelectionQuit;
             }
             if (D_8010BC68 > 0) {
                 D_8010BC68 = availableItems[D_8010BC68 - 1];
@@ -3827,7 +3827,7 @@ static int combineShieldMenu(int arg0)
             break;
         }
 
-        if (temp_s2 != -2) {
+        if (temp_s2 != menuSelectionQuit) {
             if (temp_s2 > 0) {
                 var_s1 = D_8010BC6F - 1;
                 if (temp_s2 == itemsToCombine[D_8010BC6F - 1]) {
@@ -3933,7 +3933,7 @@ static int combineShieldMenu(int arg0)
 
     case 6:
         if (loadObject(1) == 0) {
-            return -1;
+            return menuSelectionCancel;
         }
         break;
     }
@@ -4111,8 +4111,8 @@ static int initUiArmor(int arg0)
         D_8010BC74 = getSelectedRow() + 1;
         if (D_8010BC74 != 0) {
             vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-            if (D_8010BC74 == -2) {
-                return -2;
+            if (D_8010BC74 == menuSelectionQuit) {
+                return menuSelectionQuit;
             }
             if (D_8010BC74 > 0) {
                 D_8010BC74 = availableItems[D_8010BC74 - 1];
@@ -4347,7 +4347,7 @@ static int combineArmorMenu(int arg0)
         if (itemId == 0) {
             break;
         }
-        if (itemId == -2) {
+        if (itemId == menuSelectionQuit) {
             return leaveItemSlotSelection(1);
         }
         if (itemId > 0) {
@@ -4534,7 +4534,7 @@ static int combineTopMenu(int arg0)
             if (i != 0) {
                 vs_main_freeHeapR(sydDataBuf);
                 sydDataBuf = NULL;
-                if (i == -1) {
+                if (i == menuSelectionCancel) {
                     state = 5;
                     break;
                 }
@@ -4637,7 +4637,7 @@ int vs_menuC_exec(u_char* state)
         if (i != 0) {
             if (i < 0) {
                 vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                if (i == -2) {
+                if (i == menuSelectionQuit) {
                     vs_battle_textBoxes[7].state = 0;
                     *state = 0xB;
                 } else {
@@ -4679,7 +4679,7 @@ int vs_menuC_exec(u_char* state)
     case 4:
         i = assembleMenu(0);
         if (i != 0) {
-            if (i != -2) {
+            if (i != menuSelectionQuit) {
                 *state = 0xA;
                 if (i == 1) {
                     vs_battle_menuState.currentMenu = 8;
@@ -4695,7 +4695,7 @@ int vs_menuC_exec(u_char* state)
     case 5:
         i = attachGemsTopMenu(0);
         if (i != 0) {
-            if (i == -2) {
+            if (i == menuSelectionQuit) {
                 *state = 0xB;
             } else {
                 *state = 0xA;
@@ -4705,7 +4705,7 @@ int vs_menuC_exec(u_char* state)
     case 6:
         i = disassembleTopMenu(0);
         if (i != 0) {
-            if (i == -2) {
+            if (i == menuSelectionQuit) {
                 *state = 0xB;
             } else {
                 *state = 0xA;
@@ -4715,7 +4715,7 @@ int vs_menuC_exec(u_char* state)
     case 7:
         i = renameWeaponMenu(0);
         if (i != 0) {
-            if (i != -2) {
+            if (i != menuSelectionQuit) {
                 *state = 0xA;
                 if (i == 1) {
                     vs_battle_menuState.currentMenu = 8;
@@ -4728,7 +4728,7 @@ int vs_menuC_exec(u_char* state)
     case 8:
         i = repairMenu(0);
         if (i != 0) {
-            if (i == -2) {
+            if (i == menuSelectionQuit) {
                 *state = 0xB;
             } else {
                 *state = 0xA;
@@ -4738,7 +4738,7 @@ int vs_menuC_exec(u_char* state)
     case 9:
         i = combineTopMenu(0);
         if (i != 0) {
-            if (i == -2) {
+            if (i == menuSelectionQuit) {
                 *state = 0xB;
             } else {
                 *state = 0xA;

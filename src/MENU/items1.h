@@ -675,7 +675,7 @@ static int itemStatusDispatcher(int itemInfo)
             return page;
         }
 
-        return -2;
+        return menuSelectionQuit;
     }
 
     if (vs_mainmenu_ready() != 0) {
@@ -1334,15 +1334,15 @@ static int discardMenu(int params)
                 vs_battle_playMenuLeaveSfx();
 
                 if (vs_main_buttonsPressed.all & PADRup) {
-                    return -2;
+                    return menuSelectionQuit;
                 }
 
-                return -1;
+                return menuSelectionCancel;
             }
             if (discardCount == 0) {
                 vs_battle_playMenuLeaveSfx();
 
-                return -1;
+                return menuSelectionCancel;
             }
 
             vs_battle_playMenuSelectSfx();

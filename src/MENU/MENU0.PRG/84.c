@@ -289,11 +289,11 @@ int warlockMagicMenu(enum spellMenuMode mode)
 
             vs_mainMenu_displayActionCost = 0;
 
-            if (vs_battle_shortcutInvoked && (selectedRow == -1)) {
-                selectedRow = -2;
+            if (vs_battle_shortcutInvoked && (selectedRow == menuSelectionCancel)) {
+                selectedRow = menuSelectionQuit;
             }
 
-            if (selectedRow == -1) {
+            if (selectedRow == menuSelectionCancel) {
                 vs_mainMenu_clearMenuExcept(0);
 
                 state = returnIfReady;
@@ -390,7 +390,7 @@ int warlockMagicMenu(enum spellMenuMode mode)
 
             vs_mainMenu_dismissMenu();
 
-            selectedRow = -2;
+            selectedRow = menuSelectionQuit;
             state = returnIfReady;
 
             break;
@@ -564,11 +564,11 @@ int CLASS##MagicMenu(enum spellMenuMode mode)                                   
                                                                                          \
             vs_mainMenu_displayActionCost = 0;                                           \
                                                                                          \
-            if (vs_battle_shortcutInvoked && (selectedRow == -1)) {                      \
-                selectedRow = -2;                                                        \
+            if (vs_battle_shortcutInvoked && (selectedRow == menuSelectionCancel)) {     \
+                selectedRow = menuSelectionQuit;                                         \
             }                                                                            \
                                                                                          \
-            if (selectedRow == -1) {                                                     \
+            if (selectedRow == menuSelectionCancel) {                                    \
                 vs_mainMenu_clearMenuExcept(0);                                          \
             } else {                                                                     \
                 if (selectedRow > 0) {                                                   \

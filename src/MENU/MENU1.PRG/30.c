@@ -96,6 +96,8 @@ static u_short strings[] = {
 
 enum drawArtsListOpt { opt_forceCursorMemory = 0x10 };
 
+enum { artsViewArts = 0xFFFF };
+
 /**
  * Displays and manages the list of arts for the selected weapon category.
  *
@@ -182,7 +184,7 @@ static int weaponArtsMenu(int typeCursorMem)
             menuStrings[rowCount * 2 + 1] =
                 (char*)&strings[VS_strings_OFFSET_viewArtsDesc];
             rowTypes[rowCount] = rowTypeSecondary;
-            actionIds[rowCount] = 0xFFFF;
+            actionIds[rowCount] = artsViewArts;
             ++rowCount;
         }
 
@@ -223,7 +225,7 @@ static int weaponArtsMenu(int typeCursorMem)
                 selectedRow = menuSelectionQuit;
             }
 
-            if (selectedRow == 0xFFFF) {
+            if (selectedRow == artsViewArts) {
                 vs_mainMenu_clearMenuExcept(1);
             } else {
                 vs_mainMenu_dismissMenu();
@@ -232,7 +234,7 @@ static int weaponArtsMenu(int typeCursorMem)
             state = returnSelection;
         } else {
             i = actionIds[vs_mainMenu_getConfirmedRow()];
-            if (i != 0xFFFF) {
+            if (i != artsViewArts) {
                 setHPCost(i);
             }
         }
@@ -403,7 +405,7 @@ int vs_menu1_exec(u_char* state)
         }
 
         if (selectedRow > 0) {
-            if (selectedRow == menuSelectionBack) {
+            if (selectedRow == artsViewArts) {
                 *state = weaponCategoryMenu;
                 weaponCategoriesMenu(1);
             } else {

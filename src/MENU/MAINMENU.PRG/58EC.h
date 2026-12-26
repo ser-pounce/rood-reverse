@@ -275,7 +275,7 @@ int vs_mainMenu_getConfirmedRow(void);
 
 enum vs_mainMenu_menuSelection {
     menuSelectionConfirm,
-    menuSelectionBack = 0xFFFF,
+    menuSelectionCancel = -1,
     menuSelectionQuit = -2
 };
 

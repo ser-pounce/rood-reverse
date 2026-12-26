@@ -376,12 +376,12 @@ loop_1:
         if (noItems) {
             if (vs_main_buttonsPressed.all & PADRup) {
                 vs_battle_playMenuLeaveSfx();
-                return -2;
+                return menuSelectionQuit;
             }
 
             if (vs_main_buttonsPressed.all & PADRdown) {
                 vs_battle_playMenuLeaveSfx();
-                return -1;
+                return menuSelectionCancel;
             }
 
             if (vs_main_buttonsPressed.all & (PADRright | PADRleft)) {
@@ -620,7 +620,7 @@ loop_1:
         }
 
         if (i != -1) {
-            return -2;
+            return menuSelectionQuit;
         }
 
         state = none;
@@ -633,8 +633,8 @@ loop_1:
             break;
         }
 
-        if (i == -2) {
-            return -2;
+        if (i == menuSelectionQuit) {
+            return menuSelectionQuit;
         }
 
         secondaryTitleEnabled = 1;
@@ -896,10 +896,10 @@ loop_1:
                 vs_mainMenu_flyoutLeftExcept(0x28);
 #endif
 
-                if (index == -2) {
+                if (index == menuSelectionQuit) {
                     vs_mainMenu_clearMenuExcept(3);
 
-                    return -2;
+                    return menuSelectionQuit;
                 }
 
                 vs_mainMenu_initInformationBox();
@@ -942,8 +942,8 @@ loop_1:
             vs_mainMenu_flyoutLeftExcept(40);
             vs_mainMenu_clearMenuExcept(3);
 
-            if (i == -2) {
-                return -2;
+            if (i == menuSelectionQuit) {
+                return menuSelectionQuit;
             }
 
             state = waitInit;
@@ -959,8 +959,8 @@ loop_1:
             vs_mainMenu_flyoutLeftExcept(40);
             vs_mainMenu_clearMenuExcept(3);
 
-            if (i == -2) {
-                return -2;
+            if (i == menuSelectionQuit) {
+                return menuSelectionQuit;
             }
 
             state = waitInit;

@@ -119,7 +119,7 @@ static int teleportMenu(int init)
 
             vs_mainMenu_displayActionCost = 0;
 
-            if (selectedRow == (-1)) {
+            if (selectedRow == menuSelectionCancel) {
                 vs_mainMenu_clearMenuExcept(0);
             } else {
                 vs_mainMenu_dismissMenu();
@@ -379,7 +379,7 @@ int vs_menu0_exec(u_char* state)
             vs_battle_menuState.resumeState = resumeWarlockMenu;
             *state = executeMagic;
         } else {
-            if (i == -2) {
+            if (i == menuSelectionQuit) {
                 *state = exit;
             } else {
                 *state = initSubmenu;
@@ -410,7 +410,7 @@ int vs_menu0_exec(u_char* state)
             vs_battle_menuState.resumeState = resumeShamanMenu;
             *state = executeMagic;
         } else {
-            if (i == -2) {
+            if (i == menuSelectionQuit) {
                 *state = exit;
             } else {
                 *state = initSubmenu;
@@ -441,7 +441,7 @@ int vs_menu0_exec(u_char* state)
             vs_battle_menuState.resumeState = resumeSorcererMenu;
             *state = executeMagic;
         } else {
-            if (i == -2) {
+            if (i == menuSelectionQuit) {
                 *state = exit;
             } else {
                 *state = initSubmenu;
@@ -472,7 +472,7 @@ int vs_menu0_exec(u_char* state)
             vs_battle_menuState.resumeState = resumeEnchanterMenu;
             *state = executeMagic;
         } else {
-            if (i == -2) {
+            if (i == menuSelectionQuit) {
                 *state = exit;
             } else {
                 *state = initSubmenu;
@@ -493,7 +493,7 @@ int vs_menu0_exec(u_char* state)
             vs_battle_menuResult.params.value = i - 1;
             *state = exit;
         } else {
-            if (i == -2) {
+            if (i == menuSelectionQuit) {
                 *state = exit;
             } else {
                 *state = initSubmenu;

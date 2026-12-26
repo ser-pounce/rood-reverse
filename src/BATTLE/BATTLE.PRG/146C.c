@@ -397,21 +397,21 @@ D_800F1DD4_t* D_800F1DD4;
 
 void func_80069C6C(int arg0)
 {
-    ActionEffects* new_var2;
+    ActionEffects* effects;
 
     if (arg0 != 0) {
         return;
     }
 
-    new_var2 = &D_800F19CC->unk854[D_800F19CC->unk0 & 3].sourceEffects;
+    effects = &D_800F19CC->unk854[D_800F19CC->unk0 & 3].sourceEffects;
 
-    if (new_var2->unk0.hit.targetActor == 0) {
+    if (effects->unk0.hit.targetActor == 0) {
         return;
     }
 
 #ifndef NON_MATCHING
     {
-        int hasTarget = new_var2->unk0.hit.targetActor != 0;
+        int hasTarget = effects->unk0.hit.targetActor != 0;
         if (!hasTarget) {
             return;
         }
@@ -10717,7 +10717,7 @@ void func_80080000(vs_Action* action, ActionEffects* entity, short baseValue)
         for (i = 0; i < 6; ++i) {
             if (stats->limbs[i].maxHp != 0) {
                 armorDpAdjustmentAmounts[i] = baseValue / limbs;
-                entity->limbs[i].effects.value0 += armorDpAdjustmentAmounts[i];
+                entity->limbs[i].hp += armorDpAdjustmentAmounts[i];
             }
         }
         break;
@@ -10727,7 +10727,7 @@ void func_80080000(vs_Action* action, ActionEffects* entity, short baseValue)
         for (i = 0; i < 6; ++i) {
             armorDpAdjustmentAmounts[i] =
                 (baseValue * stats->dpSplash[entity->unk0.hit.targetLimb][i]) / 100;
-            entity->limbs[i].effects.value0 += armorDpAdjustmentAmounts[i];
+            entity->limbs[i].hp += armorDpAdjustmentAmounts[i];
         }
         break;
     case 6:
@@ -10735,7 +10735,7 @@ void func_80080000(vs_Action* action, ActionEffects* entity, short baseValue)
     case 11:
     case 12:
         armorDpAdjustmentAmounts[entity->unk0.hit.targetLimb] = baseValue;
-        entity->limbs[entity->unk0.hit.targetLimb].effects.value0 += baseValue;
+        entity->limbs[entity->unk0.hit.targetLimb].hp += baseValue;
         break;
     }
 }
@@ -10758,8 +10758,7 @@ void func_800801E0(vs_Action* action, ActionEffects* entity, short amount)
                 int temp_lo = (amount * (stats->limbs[i].maxHp - stats->limbs[i].hp))
                             / limbDamageTaken;
                 armorDpAdjustmentAmounts[i] = temp_lo;
-                entity->limbs[i].effects.value0 =
-                    entity->limbs[i].effects.value0 + ((temp_lo << 0x10) >> 0xF);
+                entity->limbs[i].hp = entity->limbs[i].hp + ((temp_lo << 0x10) >> 0xF);
             }
         }
     }
@@ -12588,7 +12587,7 @@ int func_800842AC(UNUSED vs_Action* arg0, UNUSED ActionEffects* arg1, ActionEffe
     UNUSED int arg3, UNUSED int arg4)
 {
     arg2->armorDp = arg2->unk0.hit.hp * 2;
-    arg2->limbs[arg2->unk0.hit.targetLimb].effects.value1 = arg2->unk0.hit.hp * 2;
+    arg2->limbs[arg2->unk0.hit.targetLimb].armorDp = arg2->unk0.hit.hp * 2;
     arg2->armorDpEffect = 1;
 }
 
@@ -12899,7 +12898,7 @@ int func_80084F40(
     vs_Action* arg0, ActionEffects* arg1, ActionEffects* arg2, int arg3, int arg4)
 {
     short temp_v0 = calculateStatChange(arg0, arg1, arg2, arg3, arg4);
-    arg2->limbs[6].effects.value0 += temp_v0;
+    arg2->weaponDp += temp_v0;
     arg2->weaponDpEffect = 2;
 }
 
@@ -14080,7 +14079,7 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
 
         for (i = 0; i < 6; ++i) {
 
-            stats->limbs[i].hp += arg0->limbs[i].effects.value0;
+            stats->limbs[i].hp += arg0->limbs[i].hp;
 
             if (stats->limbs[i].maxHp < stats->limbs[i].hp) {
                 stats->limbs[i].hp = stats->limbs[i].maxHp;
@@ -14102,13 +14101,13 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
         }
 
         for (i = 0; i < 6; ++i) {
-            if (stats->limbs[i].hp > arg0->limbs[i].effects.value0) {
-                stats->limbs[i].hp -= arg0->limbs[i].effects.value0;
+            if (stats->limbs[i].hp > arg0->limbs[i].hp) {
+                stats->limbs[i].hp -= arg0->limbs[i].hp;
             } else {
                 stats->limbs[i].hp = 0;
             }
-            if (stats->limbs[i].armor.currentDp > arg0->limbs[i].effects.value1) {
-                stats->limbs[i].armor.currentDp -= arg0->limbs[i].effects.value1;
+            if (stats->limbs[i].armor.currentDp > arg0->limbs[i].armorDp) {
+                stats->limbs[i].armor.currentDp -= arg0->limbs[i].armorDp;
             } else {
                 stats->limbs[i].armor.currentDp = 0;
             }

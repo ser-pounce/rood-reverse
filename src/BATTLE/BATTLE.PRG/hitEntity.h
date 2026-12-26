@@ -12,8 +12,8 @@ typedef struct {
 } func_8008631C_t2;
 
 typedef struct {
-    short value0;
-    short value1;
+    short hp;
+    short armorDp;
 } LimbEffects;
 
 typedef struct {
@@ -44,10 +44,7 @@ typedef struct {
     u_int shieldPpEffect : 2;
     u_int unk1C_26 : 2;
     u_int unk1C_28 : 4;
-    union {
-        LimbEffects effects;
-        u_int hp;
-    } limbs[6];
+    LimbEffects limbs[6];
     short weaponDp;
     short weaponPp;
     short armorDp;

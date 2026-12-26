@@ -25,6 +25,8 @@ enum MenuFSubmenu {
     menuFCubePuzzleQuit,
 };
 
+enum savePointState { savePointUndiscovered, savePointAvailable, savePointDisabled };
+
 enum teleportationState {
     teleportationNotLearned,
     teleportationAvailable,

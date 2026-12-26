@@ -57,7 +57,7 @@ static int teleportMenu(int init)
 
             savePointState = vs_main_stateFlags.savePointStates[i];
 
-            if (savePointState == 0) {
+            if (savePointState == savePointUndiscovered) {
                 continue;
             }
 
@@ -66,15 +66,15 @@ static int teleportMenu(int init)
             menuStrings[(rowCount * 2) + 1] = (char*)(&teleportationStrings
                     [teleportationStrings[i * 2 + VS_teleportation_INDEX_locations + 1]]);
             teleportCosts[rowCount] = getTeleportCost(i);
-            rowTypes[rowCount] =
-                (savePointState == 2) | (currentMp < teleportCosts[rowCount]);
+            rowTypes[rowCount] = (savePointState == savePointDisabled)
+                               | (currentMp < teleportCosts[rowCount]);
 
             if (teleportCosts[rowCount] == teleportBaseCost) {
                 rowTypes[rowCount] |= rowTypeEmphasized;
                 currentSavePoint = rowCount;
             }
 
-            if (savePointState == 2) {
+            if (savePointState == savePointDisabled) {
                 menuStrings[(rowCount * 2) + 1] =
                     (char*)(teleportationStrings
                             + VS_teleportation_OFFSET_teleportationDisabled);
@@ -264,7 +264,7 @@ int vs_menu0_exec(u_char* state)
         if (vs_main_stateFlags.teleportationState != teleportationNotLearned) {
 
             for (j = 0; j < savePointCount; ++j) {
-                if (vs_main_stateFlags.savePointStates[j] != 0) {
+                if (vs_main_stateFlags.savePointStates[j] != savePointUndiscovered) {
                     break;
                 }
             }

@@ -42,8 +42,10 @@ enum submenuState { submenuShow, submenuSelect, submenuClose };
 /**
  * Runs the simple map setting submenu.
  *
- * @return Zero while initializing or waiting, -2 when returning to battle, or
- * the selected option row plus one.
+ * @param init nonzero when initializing menu.
+ *
+ * @return 0 while inconclusive, -1 if submenu is cancelled, -2 on return to battle,
+ *         the (1-indexed) selected row otherwise.
  */
 static int simpleMapOptionMenu(int init)
 {
@@ -112,13 +114,13 @@ static int simpleMapOptionMenu(int init)
 /**
  * Defines the function running a two option setting submenu.
  *
- * The generated function returns zero while initializing or waiting, -2 when returning
- * to battle, or the selected option row plus one.
- *
  * @param name Function name
  * @param strings Name of the first option's entry in menuStringTable
  * @param subMenu Submenu id
  * @param currentOption Row of the current setting
+ *
+ * @return 0 while inconclusive, -1 if submenu is cancelled, -2 on return to battle,
+ *         the (1-indexed) selected row otherwise.
  */
 #define TOGGLE_MENU(name, strings, subMenu, currentOption)                               \
     static int name(int init)                                                            \
@@ -193,8 +195,10 @@ TOGGLE_MENU(soundOptionMenu, stereo, vsSubmenuOptionSound, vs_main_settings.mono
 /**
  * Runs the vibration setting submenu.
  *
- * @return Zero while initializing or waiting, -2 when returning to battle, or
- * the selected option row plus one.
+ * @param init nonzero when initializing menu.
+ *
+ * @return 0 while inconclusive, -1 if submenu is cancelled, -2 on return to battle,
+ *         the (1-indexed) selected row otherwise.
  */
 static int vibrationOptionMenu(int init)
 {
@@ -325,7 +329,7 @@ int vs_menu8_exec(u_char* state)
             ROWS, menuRowInfo(vsSubmenuOptions, 1, 0), menuStrings, rowTypes);
 
         vs_main_settings.cursorMemory = i;
-        *state = 5;
+        *state = handleInput;
 
         break;
     }

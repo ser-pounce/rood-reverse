@@ -77,7 +77,7 @@ void renderScrollableMenuItem(vs_MenuItem* menuItem)
 
     state = menuItem->state;
 
-    if ((state == 1) && (menuItem->x < 128u)) {
+    if ((state == menuItemStateIdle) && (menuItem->x < 128u)) {
 
         var_s0 = navigationAnimState >> 2;
 

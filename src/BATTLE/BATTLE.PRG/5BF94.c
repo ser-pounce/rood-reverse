@@ -2558,7 +2558,7 @@ vs_MenuItem* vs_battle_setMenuItem(
     u_int c;
 
     menuItem = &vs_battle_menuItems[row];
-    menuItem->state = 1;
+    menuItem->state = menuItemStateIdle;
     menuItem->w = w;
     menuItem->backgroundColor = backgroundColor;
 
@@ -2635,7 +2635,7 @@ void vs_battle_renderMenuItem(vs_MenuItem* menuItem)
     int bgColor = menuItem->backgroundColor;
     char* text = menuItem->text;
 
-    if (menuItem->state != 0) {
+    if (menuItem->state != menuItemStateInactive) {
         int temp_v1;
         int x;
         int c;

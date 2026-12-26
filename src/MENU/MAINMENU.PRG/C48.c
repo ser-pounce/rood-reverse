@@ -265,7 +265,7 @@ void vs_mainMenu_enterSubmenu(int row, int level)
     }
 
     menuItem = vs_battle_getMenuItem(row + (level * 10));
-    menuItem->state = 4;
+    menuItem->state = menuItemStateSlideXY;
     menuItem->targetPosition = menuTitleX;
     menuItem->targetY = menuTopY + level * menuRowHeight;
 
@@ -280,7 +280,7 @@ int vs_mainmenu_ready(void)
     vs_MenuItem* menuItem = vs_battle_getMenuItem(0);
 
     for (i = 0; i < 40; ++i) {
-        if (menuItem->state > 1) {
+        if (menuItem->state > menuItemStateIdle) {
             return 0;
         }
         ++menuItem;
@@ -421,18 +421,18 @@ void vs_mainMenu_exec(int arg0)
             case 1:
                 state = menuItem->state;
 
-                if (state != 1) {
+                if (state != menuItemStateIdle) {
                     break;
                 }
 
                 menuItem->state = menuItemStateSlideY;
-                menuItem->targetPosition = 18;
+                menuItem->targetPosition = menuTopY;
 
                 if (selectedMenu == 5) {
                     menuItem =
                         vs_battle_setMenuItem(4, menuStartX, menuTopY, menuTitleWidth,
                             menuItemBgTeal, vs_battle_characterState->stats->name);
-                    menuItem->state = 2;
+                    menuItem->state = menuItemStateSlideX;
                     menuItem->targetPosition = menuTitleX;
                     menuItem->highlighted = state;
                 }

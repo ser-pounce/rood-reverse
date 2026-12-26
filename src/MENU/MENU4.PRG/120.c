@@ -1328,7 +1328,7 @@ static void animateEquipmentDetailTransition(int selectedRow)
                                                 ? selectedRow + VS_status_INDEX_weapon
                                                 : VS_status_INDEX_armor]]);
 
-    menuItem->state = 5;
+    menuItem->state = menuItemStateDismiss;
     menuItem->targetPosition = 16;
     menuItem->highlighted = 1;
 
@@ -1343,8 +1343,8 @@ static void animateEquipmentDetailTransition(int selectedRow)
     menuItem->rowIcon = icon;
 
     menuItem = vs_battle_getMenuItem(selectedRow + 10);
-    menuItem->state = 3;
-    menuItem->targetPosition = 18;
+    menuItem->state = menuItemStateSlideY;
+    menuItem->targetPosition = menuTopY;
 }
 
 /**
@@ -1408,7 +1408,7 @@ static void setWeaponRow(int row, vs_UiWeapon* weapon, int init)
 
         if (init & 1) {
             menuItem->x = 320;
-            menuItem->state = 2;
+            menuItem->state = menuItemStateSlideX;
             menuItem->targetPosition = 320 - xOffset;
         }
 
@@ -1452,7 +1452,7 @@ static void setShieldRow(int row, vs_UiShield* shield, int init)
 
         if (init & 1) {
             meuItem->x = 320;
-            meuItem->state = 2;
+            meuItem->state = menuItemStateSlideX;
             meuItem->targetPosition = 320 - gemSlot;
         }
 
@@ -2057,7 +2057,7 @@ static int equipmentScreen(int element)
             menuItem = vs_battle_getMenuItem(4);
 
             if (menuItem->x >= 181) {
-                menuItem->state = 2;
+                menuItem->state = menuItemStateSlideX;
                 menuItem->targetPosition = menuTitleX;
                 menuItem->highlighted = 1;
             }

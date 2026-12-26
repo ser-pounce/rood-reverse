@@ -190,7 +190,7 @@ void vs_mainMenu_renderItemActionMenu(void)
 
     if (vs_mainMenu_actionMenuState < 10) {
         menuItem = renderActionRow(vs_mainMenu_actionMenuState, -194);
-        menuItem->state = 5;
+        menuItem->state = menuItemStateDismiss;
         menuItem->targetPosition = 0;
 
         ++vs_mainMenu_actionMenuState;
@@ -1359,7 +1359,7 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
     if (menuItem->x == 0) {
 
         for (i = 32; i < 40; ++i) {
-            if (vs_battle_getMenuItem(i)->state >= 2) {
+            if (vs_battle_getMenuItem(i)->state >= menuItemStateSlideX) {
                 break;
             }
         }
@@ -1375,7 +1375,7 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
     } else {
 
         for (i = 0; i < 32; ++i) {
-            if (vs_battle_getMenuItem(i)->state >= 2) {
+            if (vs_battle_getMenuItem(i)->state >= menuItemStateSlideX) {
                 break;
             }
         }
@@ -1473,15 +1473,15 @@ static void renderMenuItems(void)
 
         int j = menuItem->state;
 
-        if (j == 0) {
+        if (j == menuItemStateInactive) {
             continue;
         }
 
         switch (j) {
-        case 1:
+        case menuItemStateIdle:
             break;
 
-        case 2:
+        case menuItemStateSlideX:
             origin = menuItem->x;
             target = menuItem->targetPosition;
 
@@ -1517,12 +1517,12 @@ static void renderMenuItems(void)
             menuItem->x = origin;
 
             if (origin == target) {
-                menuItem->state = 1;
+                menuItem->state = menuItemStateIdle;
             }
 
             break;
 
-        case 3:
+        case menuItemStateSlideY:
             origin = menuItem->y;
             target = menuItem->targetPosition;
 
@@ -1550,12 +1550,12 @@ static void renderMenuItems(void)
             menuItem->y = origin;
 
             if (origin == target) {
-                menuItem->state = 1;
+                menuItem->state = menuItemStateIdle;
             }
 
             break;
 
-        case 4:
+        case menuItemStateSlideXY:
             origin = menuItem->x;
             target = menuItem->targetPosition;
 
@@ -1588,12 +1588,12 @@ static void renderMenuItems(void)
                 }
 
                 if (menuItem->y == target) {
-                    menuItem->state = 1;
+                    menuItem->state = menuItemStateIdle;
                 }
             }
             break;
 
-        case 5:
+        case menuItemStateDismiss:
             origin = menuItem->x;
             target = menuItem->targetPosition;
 
@@ -1606,7 +1606,7 @@ static void renderMenuItems(void)
                 }
 
                 if (-menuItem->w >= origin) {
-                    menuItem->state = 0;
+                    menuItem->state = menuItemStateInactive;
                 }
 
             } else {
@@ -1626,9 +1626,9 @@ static void renderMenuItems(void)
 
             if (origin == target) {
                 if (origin < 0) {
-                    menuItem->state = 0;
+                    menuItem->state = menuItemStateInactive;
                 } else {
-                    menuItem->state = 1;
+                    menuItem->state = menuItemStateIdle;
                 }
             }
             break;

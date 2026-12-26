@@ -166,7 +166,7 @@ static void setMenuHeader(void)
     vs_MenuItem* menuItem = vs_battle_setMenuItem(0, menuStartX, menuTopY, menuTitleWidth,
         menuItemBgTeal,
         (char*)&vs_battle_menuStrings[vs_battle_menuStrings[VS_menuStrings_INDEX_magic]]);
-    menuItem->state = 2;
+    menuItem->state = menuItemStateSlideX;
     menuItem->targetPosition = menuTitleX;
     menuItem->highlighted = 1;
 

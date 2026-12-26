@@ -121,7 +121,7 @@ static void processEquipSubMenu(int hasSfx)
 
         menuItem = vs_battle_setMenuItem(state + 20, menuStartX,
             menuTopY + state * menuRowHeight, 151, menuItemBgBlue, itemsText[state].name);
-        menuItem->state = 2;
+        menuItem->state = menuItemStateSlideX;
         menuItem->targetPosition = 0xA9;
         temp_s0 = itemsText[state].menuRowFlags;
         menuItem->unselectable = temp_s0 & 1;

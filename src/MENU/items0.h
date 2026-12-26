@@ -93,7 +93,7 @@ static void startMenuTransition(int id)
 
     menuItem = vs_battle_getMenuItem(31);
     menuItem->state = menuItemStateSlideY;
-    menuItem->targetPosition = 18;
+    menuItem->targetPosition = menuTopY;
 
     menuItem = vs_battle_getMenuItem(id);
     menuItem->state = menuItemStateSlideX;
@@ -114,7 +114,7 @@ static void continueMenuTransition(int id)
 
     menuItem = vs_battle_getMenuItem(id);
     menuItem->state = menuItemStateSlideY;
-    menuItem->targetPosition = 18;
+    menuItem->targetPosition = menuTopY;
 }
 
 #ifdef ITEMMENU

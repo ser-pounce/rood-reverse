@@ -203,7 +203,7 @@ static void setMenuItemMapName(char* mapName, char fontColor)
     vs_MenuItem* menuItem = vs_battle_setMenuItem(
         10, menuStartX, menuSubtitleY, menuTitleWidth, menuItemBgTeal, mapName);
 
-    menuItem->state = 2;
+    menuItem->state = menuItemStateSlideX;
     menuItem->targetPosition = menuTitleX;
     menuItem->highlighted = 1;
     menuItem->fontColor = fontColor;
@@ -2267,7 +2267,7 @@ static void renderDoorName(int x, int y, int doorId)
     mapLabelY -= 16;
 
     vs_battle_renderMenuItem(menuItem);
-    vs_battle_getMenuItem(0)->state = 0;
+    vs_battle_getMenuItem(0)->state = menuItemStateInactive;
 }
 
 static void insertLine(int x0, int y0, int x1, int y1)
@@ -2459,7 +2459,7 @@ static void renderConnectingMapName(int x, int y, int mapId)
     mapLabelY -= 16;
 
     vs_battle_renderMenuItem(menuItem);
-    vs_battle_getMenuItem(0)->state = 0;
+    vs_battle_getMenuItem(0)->state = menuItemStateInactive;
 }
 
 static void addMapLabel(int x, int y, int type, int labelId)

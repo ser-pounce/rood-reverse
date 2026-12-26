@@ -228,7 +228,7 @@ static int battleAbilityUnlocked(int initialize)
                 menuItemBgTeal,
                 (char*)&battleAbilityMenuStrings
                     [VS_battleAbilitiesMenu_OFFSET_chainAbilities]);
-            menuItem->state = 2;
+            menuItem->state = menuItemStateSlideX;
             menuItem->targetPosition = menuTitleX;
             menuItem->highlighted = 1;
             state = chainOnly;
@@ -239,7 +239,7 @@ static int battleAbilityUnlocked(int initialize)
                 menuItemBgTeal,
                 (char*)&battleAbilityMenuStrings
                     [VS_battleAbilitiesMenu_OFFSET_defenseAbilities]);
-            menuItem->state = 2;
+            menuItem->state = menuItemStateSlideX;
             menuItem->targetPosition = menuTitleX;
             menuItem->highlighted = 1;
             state = defenseOnly;

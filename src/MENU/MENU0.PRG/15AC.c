@@ -216,8 +216,9 @@ int vs_menu0_exec(u_char* state)
         if (i != 0) {
             enum shortcutMagicMenu { warlock = 1, shaman, sorcerer, enchanter };
 
-            vs_battle_setMenuItem(i + 9, menuStartX, menuSubtitleY, menuTitleWidth,
-                menuItemBgTeal, (char*)&magicStrings[magicStrings[(i * 3) - 3]])
+            vs_battle_setMenuItem(menuItemsLevel1 + i - 1, menuStartX, menuSubtitleY,
+                menuTitleWidth, menuItemBgTeal,
+                (char*)&magicStrings[magicStrings[(i * 3) - 3]])
                 ->highlighted = 1;
 
             switch (i) {

@@ -270,11 +270,9 @@ int VS_GRID_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
                 prim->poly.v2 = prim->poly.v3 = v[row + 1];
                 prim->poly.tpage = state->tpage;
                 prim->poly.clut = state->clut;
-                prim->tag =
-                    (((u_long*)vs_scratch.depthOt)[depth] & 0xFFFFFF) | 0x0B000000;
-                ((u_long*)vs_scratch.depthOt)[depth] =
-                    (((u_long*)vs_scratch.depthOt)[depth] & 0xFF000000)
-                    | ((u_long)prim & 0xFFFFFF);
+                prim->tag = (vs_scratch.depthOt[depth] & 0xFFFFFF) | 0x0B000000;
+                vs_scratch.depthOt[depth] =
+                    (vs_scratch.depthOt[depth] & 0xFF000000) | ((u_long)prim & 0xFFFFFF);
             }
         }
 

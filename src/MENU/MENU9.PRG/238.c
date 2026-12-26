@@ -59,7 +59,7 @@ void renderScrollableMenuItem(vs_MenuItem* menuItem)
     }
 
     xy = *(int*)&menuItem->x;
-    before = vs_scratch.frontOt + 8;
+    before = vs_scratch.frontOt + 2;
     w = menuItem->w;
     animState = menuItem->gradientState;
     isScrollable = menuItem->isScrollable - 1;

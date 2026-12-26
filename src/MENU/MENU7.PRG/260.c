@@ -917,7 +917,7 @@ static void drawPlayTime(void)
     if (time[3] >= 100) {
         *(int*)&time = 0;
         time[3] = 0;
-        vs_battle_renderTextRaw("1", 0xC800D8, vs_scratch.depthOt - 0x14);
+        vs_battle_renderTextRaw("1", 0xC800D8, vs_scratch.depthOt - 5);
     } else {
         time[0] = ((((time[0] << 14) + vs_battle_getRandBits(15)) * 5u) >> 14) / 3;
     }
@@ -927,8 +927,8 @@ static void drawPlayTime(void)
         playTime[9 - i * 3] = (digits >> 4) + 48;
         playTime[10 - i * 3] = (digits & 0xF) + 48;
     }
-    vs_battle_renderTextRaw(playTime, 0xC800E0, vs_scratch.depthOt - 0x14);
-    vs_battle_renderTextRaw("PLAY    TIME", 0xBC00E0, vs_scratch.depthOt - 0x14);
+    vs_battle_renderTextRaw(playTime, 0xC800E0, vs_scratch.depthOt - 5);
+    vs_battle_renderTextRaw("PLAY    TIME", 0xBC00E0, vs_scratch.depthOt - 5);
 }
 
 /**

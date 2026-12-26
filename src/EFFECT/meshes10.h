@@ -228,10 +228,9 @@ int VS_MESH10_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
             *(u_short*)&prim->poly.u2 = *(u_short*)((u_char*)uv + VS_MESH10_FACES[i][5]);
             prim->poly.tpage = texture->tpage;
             prim->poly.clut = texture->clut;
-            prim->tag = (((u_long*)vs_scratch.depthOt)[depth] & 0xFFFFFF) | 0x0B000000;
-            ((u_long*)vs_scratch.depthOt)[depth] =
-                (((u_long*)vs_scratch.depthOt)[depth] & 0xFF000000)
-                | ((u_long)prim & 0xFFFFFF);
+            prim->tag = (vs_scratch.depthOt[depth] & 0xFFFFFF) | 0x0B000000;
+            vs_scratch.depthOt[depth] =
+                (vs_scratch.depthOt[depth] & 0xFF000000) | ((u_long)prim & 0xFFFFFF);
         }
 
         VS_SPAWN_ATTACHED_PARTICLES(effect, scratch, instance, actorMatrix, anchor)

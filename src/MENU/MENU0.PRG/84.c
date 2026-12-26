@@ -442,7 +442,7 @@ int warlockMagicMenu(enum spellMenuMode mode)
 
         setMPCost(selectedRow + i);
 
-        ot = vs_scratch.depthOt - 4;
+        ot = vs_scratch.depthOt - 1;
 
         for (level = 0; level < spellLevelCount; ++level) {
 

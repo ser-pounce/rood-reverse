@@ -15477,11 +15477,11 @@ void func_8008A3A0(void)
     int i;
 
     for (i = 0; i < 2; ++i) {
-        vs_scratch.depthOt = vs_main_ot[vs_main_frameBuf] + 0x10;
+        vs_scratch.depthOt = vs_main_ot[vs_main_frameBuf] + 4;
         ClearOTagR(vs_scratch.depthOt, 0x800);
         func_8007DF40();
         drawScreenTransition(vs_scratch.depthOt);
-        func_8007629C(vs_scratch.depthOt + 0x1FFC);
+        func_8007629C(vs_scratch.depthOt + 0x7FF);
     }
 
     DrawSync(0);
@@ -15840,7 +15840,7 @@ void func_8008AC78(void)
     SetRotMatrix(&mapMatrix);
     drawArea = VS_SCRATCH->nextPrim;
     SetDrawArea(drawArea, &vs_main_drawEnv[(vs_main_frameBuf + 1) & 1].clip);
-    AddPrim((u_long*)VS_SCRATCH->depthOt + 5, drawArea);
+    AddPrim(VS_SCRATCH->depthOt + 5, drawArea);
     ++drawArea;
     VS_SCRATCH->nextPrim = drawArea;
 
@@ -15862,7 +15862,7 @@ void func_8008AC78(void)
     SetRotMatrix(&VS_SCRATCH->viewMatrix);
     drawArea = VS_SCRATCH->nextPrim;
     SetDrawArea(drawArea, &mapArea);
-    AddPrim((u_long*)VS_SCRATCH->depthOt + 5, drawArea);
+    AddPrim(VS_SCRATCH->depthOt + 5, drawArea);
     ++drawArea;
     VS_SCRATCH->nextPrim = drawArea;
 
@@ -15874,14 +15874,14 @@ void func_8008AC78(void)
     setLineG4(border);
     setXY4(border, 215, 155, 313, 155, 313, 220, 215, 220);
     setSemiTrans(border, 1);
-    AddPrim((u_long*)VS_SCRATCH->depthOt + 5, border++);
+    AddPrim(VS_SCRATCH->depthOt + 5, border++);
     // Retain the frame pointer for the color update below.
     nextLine = (LINE_G2*)border--;
     setLineG2(nextLine);
     setSemiTrans(nextLine, 1);
     setXY2(nextLine, 215, 220, 215, 155);
     edge = nextLine++;
-    AddPrim((u_long*)VS_SCRATCH->depthOt + 5, edge);
+    AddPrim(VS_SCRATCH->depthOt + 5, edge);
     VS_SCRATCH->nextPrim = nextLine;
     insertTPage(5, getTPage(0, 3, 0, 0));
 
@@ -16752,7 +16752,7 @@ void func_8008CEB0(void)
         setPolyF4(polygon);
         setSemiTrans(polygon, 1);
         setRGB0(polygon, shade / 2 + 16, shade / 2 + 16, shade / 2 + 16);
-        AddPrim((u_long*)VS_SCRATCH->depthOt + depth, polygon++);
+        AddPrim(VS_SCRATCH->depthOt + depth, polygon++);
         VS_SCRATCH->nextPrim = polygon;
         insertTPage(depth, getTPage(0, 2, 0, 0));
     }
@@ -17622,7 +17622,7 @@ void func_8008EC48(VECTOR* arg0)
         }
         setTPage(prim, 0, 0, 64, 256);
         setClut(prim, 784, 226);
-        AddPrim(VS_SCRATCH->depthOt + 0x1FFC, prim++);
+        AddPrim(VS_SCRATCH->depthOt + 0x7FF, prim++);
         VS_SCRATCH->nextPrim = prim;
     } else {
         angles = arg0;
@@ -17813,7 +17813,7 @@ void func_8008F440(void)
                     setSemiTrans(line, 1);
                     setRGB0(line, 96, 96, 128);
                     setRGB1(line, 32, 32, 100);
-                    AddPrim((u_long*)VS_SCRATCH->depthOt + depth, line++);
+                    AddPrim(VS_SCRATCH->depthOt + depth, line++);
                     VS_SCRATCH->nextPrim = line;
                     insertTPage(depth, getTPage(0, 3, 0, 0));
                     particle->unkE = 0;
@@ -17862,7 +17862,7 @@ void func_8008F440(void)
                 setRGB0(splash, 128, 128, 128);
                 setTPage(splash, 0, 3, 64, 256);
                 setClut(splash, 1008, 226);
-                AddPrim((u_long*)VS_SCRATCH->depthOt + depth, splash++);
+                AddPrim(VS_SCRATCH->depthOt + depth, splash++);
                 VS_SCRATCH->nextPrim = splash;
                 if (D_800F1BA4 == 0) {
                     particle->unkD += vs_gametime_vblanksPerFrame >> 1;
@@ -17945,7 +17945,7 @@ void func_8008FAC8(void)
         setRGB0(prim, 32, 8, 32);
         setRGB3(prim, 32, 8, 32);
         setRGB2(prim, 0, 0, 0);
-        AddPrim((u_long*)VS_SCRATCH->depthOt + depth, prim++);
+        AddPrim(VS_SCRATCH->depthOt + depth, prim++);
         VS_SCRATCH->nextPrim = prim;
         insertTPage(depth, getTPage(0, 1, 0, 0));
     }
@@ -18016,7 +18016,7 @@ void func_8008FDC4(void)
                             setWH(prim, 1, 1);
                         }
                         setRGB0(prim, 255, 255, 255);
-                        AddPrim((u_long*)VS_SCRATCH->depthOt + depth, prim++);
+                        AddPrim(VS_SCRATCH->depthOt + depth, prim++);
                         particle->unkE = 0;
                     }
                     projection = x + (rsin(i << 5) >> 6);
@@ -18032,7 +18032,7 @@ void func_8008FDC4(void)
                             setWH(prim, 1, 1);
                         }
                         setRGB0(prim, 255, 255, 255);
-                        AddPrim((u_long*)VS_SCRATCH->depthOt + depth, prim++);
+                        AddPrim(VS_SCRATCH->depthOt + depth, prim++);
                         particle->unkE = 0;
                     }
                     if (particle->unkE == 0) {
@@ -18067,7 +18067,7 @@ void func_8008FDC4(void)
                 setWH(prim, 2, 2);
                 setRGB0(prim, 128 - (particle->unkD << 4), 128 - (particle->unkD << 4),
                     128 - (particle->unkD << 4));
-                AddPrim((u_long*)VS_SCRATCH->depthOt + depth, prim++);
+                AddPrim(VS_SCRATCH->depthOt + depth, prim++);
                 VS_SCRATCH->nextPrim = prim;
                 insertTPage(depth, getTPage(0, 3, 0, 0));
                 if (D_800F1BA4 == 0) {
@@ -18173,7 +18173,7 @@ void func_80090434(void)
                 setWH(prim, 1, 1);
             }
             setRGB0(prim, color, color, color);
-            AddPrim((u_long*)VS_SCRATCH->depthOt + 4, prim++);
+            AddPrim(VS_SCRATCH->depthOt + 4, prim++);
             cursor += sizeof(TILE);
         }
         if (((u_short)particle->unk8 < 320) && ((u_short)particle->unkA < 240)) {
@@ -18187,7 +18187,7 @@ void func_80090434(void)
                 setWH(prim, 1, 1);
             }
             setRGB0(prim, color, color, color);
-            AddPrim((u_long*)VS_SCRATCH->depthOt + 4, prim++);
+            AddPrim(VS_SCRATCH->depthOt + 4, prim++);
             cursor += sizeof(TILE);
             setTile(prim);
             setXY0(prim, x - ((x - particle->unk8) * 2), y - ((y - particle->unkA) * 2));
@@ -18199,7 +18199,7 @@ void func_80090434(void)
                 setWH(prim, 1, 1);
             }
             setRGB0(prim, color, color, color);
-            AddPrim((u_long*)VS_SCRATCH->depthOt + 4, prim++);
+            AddPrim(VS_SCRATCH->depthOt + 4, prim++);
             cursor += sizeof(TILE);
         }
         if (D_800F1BA4 == 0) {

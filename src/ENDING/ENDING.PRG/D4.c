@@ -206,7 +206,7 @@ static void renderPhantomPain(CreditsElement* element)
             poly->clut = getClut(896, 83);
             poly->tpage = getTPage(clut4Bit, semiTransparencyFull, 896, 0);
             poly->r0 = poly->g0 = poly->b0 = brightness;
-            AddPrim(VS_SCRATCH->depthOt + 12, poly++);
+            AddPrim(VS_SCRATCH->depthOt + 3, poly++);
         }
     }
 
@@ -279,8 +279,8 @@ static void renderFin(CreditsElement* element)
     setClut(sprt, 896, 82);
 
     p = VS_SCRATCH;
-    setaddr(sprt, ((u_long*)p->depthOt)[1]);
-    setaddr(p->depthOt + 4, sprt++);
+    setaddr(sprt, p->depthOt[1]);
+    setaddr(p->depthOt + 1, sprt++);
     p->nextPrim = sprt;
     p->nextPrim = insertTpage(getTPage(clut4Bit, semiTransparencyFull, 896, 0), 1);
 }
@@ -356,8 +356,8 @@ static void renderVagrantStory(CreditsElement* element)
     sprt->r0 = sprt->g0 = sprt->b0 = brightness;
 
     p = VS_SCRATCH;
-    setaddr(sprt, getaddr(p->depthOt + 12));
-    setaddr(p->depthOt + 12, sprt++);
+    setaddr(sprt, getaddr(p->depthOt + 3));
+    setaddr(p->depthOt + 3, sprt++);
     p->nextPrim = sprt;
 
     sprt = insertTpage(getTPage(clut4Bit, semiTransparencyFull, 896, 0), 3);
@@ -370,8 +370,8 @@ static void renderVagrantStory(CreditsElement* element)
     setClut(sprt, 896, 81);
     sprt->r0 = sprt->g0 = sprt->b0 = brightness;
 
-    setaddr(sprt, getaddr(p->depthOt + 12));
-    setaddr(p->depthOt + 12, sprt++);
+    setaddr(sprt, getaddr(p->depthOt + 3));
+    setaddr(p->depthOt + 3, sprt++);
 
     p->nextPrim = sprt;
     p->nextPrim = insertTpage(getTPage(clut4Bit, semiTransparencySubtract, 896, 0), 3);
@@ -562,7 +562,7 @@ static void renderllustration(CreditsElement* element)
     setClut(sprt, 0, clutY);
     sprt->r0 = sprt->g0 = sprt->b0 = brightness;
 
-    AddPrim(p->depthOt + 0x10, sprt++);
+    AddPrim(p->depthOt + 4, sprt++);
 
     p->nextPrim = sprt;
     sprt = insertTpage(getTPage(1, 2, tpageX, 256), 4);
@@ -575,7 +575,7 @@ static void renderllustration(CreditsElement* element)
     setClut(sprt, 0, clutY);
     sprt->r0 = sprt->g0 = sprt->b0 = brightness;
 
-    AddPrim(p->depthOt + 0x10, sprt++);
+    AddPrim(p->depthOt + 4, sprt++);
 
     p->nextPrim = sprt;
     p->nextPrim = insertTpage(getTPage(1, 2, tpageX + 64, 256), 4);
@@ -683,7 +683,7 @@ static void renderText(CreditsElement* element)
             setClut(sprt, 960, 480);
             x += glyphWidth - 1;
             sprt->r0 = sprt->g0 = sprt->b0 = masterBrightness;
-            addPrim(VS_SCRATCH->depthOt + 12, sprt);
+            addPrim(VS_SCRATCH->depthOt + 3, sprt);
             ++sprt;
         }
     }
@@ -701,7 +701,7 @@ static void renderText(CreditsElement* element)
         setWH(sprt, 16, 3);
         setClut(sprt, 960, 480);
         sprt->r0 = sprt->g0 = sprt->b0 = masterBrightness;
-        AddPrim(scratch->depthOt + 12, sprt++);
+        AddPrim(scratch->depthOt + 3, sprt++);
 
         poly = (POLY_FT4*)sprt;
         SetPolyFT4(poly);
@@ -718,7 +718,7 @@ static void renderText(CreditsElement* element)
         poly->clut = getClut(960, 480);
         poly->x1 = poly->x3 = x;
         poly->r0 = poly->g0 = poly->b0 = masterBrightness;
-        AddPrim(scratch->depthOt + 12, poly++);
+        AddPrim(scratch->depthOt + 3, poly++);
 
         sprt = (SPRT*)poly;
         SetSprt(sprt);
@@ -727,7 +727,7 @@ static void renderText(CreditsElement* element)
         setWH(sprt, 16, 3);
         setClut(sprt, 960, 480);
         sprt->r0 = sprt->g0 = sprt->b0 = masterBrightness;
-        AddPrim(scratch->depthOt + 12, sprt++);
+        AddPrim(scratch->depthOt + 3, sprt++);
     }
 
     VS_SCRATCH->nextPrim = sprt;
@@ -763,8 +763,8 @@ static void renderCopyright(CreditsElement* element)
     setClut(sprt, 960, 64);
     sprt->r0 = sprt->g0 = sprt->b0 = masterBrightness;
 
-    setaddr(sprt, ((u_long*)p->depthOt)[3]);
-    setaddr(p->depthOt + 12, sprt++);
+    setaddr(sprt, p->depthOt[3]);
+    setaddr(p->depthOt + 3, sprt++);
     p->nextPrim = sprt;
     p->nextPrim = insertTpage(getTPage(clut4Bit, semiTransparencyFull, 960, 0), 3);
 }
@@ -787,7 +787,7 @@ static void renderBackground(UNUSED CreditsElement* element)
     setWH(sprt, 256, 204);
     setClut(sprt, 780, 255);
     sprt->r0 = sprt->g0 = sprt->b0 = masterBrightness;
-    AddPrim(data->depthOt + 0x1FFC, sprt++);
+    AddPrim(data->depthOt + 0x7FF, sprt++);
     data->nextPrim = sprt;
 
     sprt = (SPRT*)insertTpage(getTPage(clut4Bit, semiTransparencyFull, 768, 0), 0x7FF);
@@ -797,7 +797,7 @@ static void renderBackground(UNUSED CreditsElement* element)
     setWH(sprt, 64, 204);
     setClut(sprt, 780, 255);
     sprt->r0 = sprt->g0 = sprt->b0 = masterBrightness;
-    AddPrim(data->depthOt + 0x1FFC, sprt++);
+    AddPrim(data->depthOt + 0x7FF, sprt++);
     data->nextPrim = sprt;
 
     // Fade top & bottom
@@ -810,7 +810,7 @@ static void renderBackground(UNUSED CreditsElement* element)
     poly->r0 = poly->r1 = poly->g0 = poly->g1 = poly->b0 = poly->b1 = 255;
     poly->r2 = poly->r3 = poly->g2 = poly->g3 = poly->b2 = poly->b3 = 0;
     setSemiTrans(poly, 1);
-    AddPrim(data->depthOt + 8, poly++);
+    AddPrim(data->depthOt + 2, poly++);
 
     SetPolyG4(poly);
     poly->x0 = poly->x2 = 0;
@@ -820,7 +820,7 @@ static void renderBackground(UNUSED CreditsElement* element)
     poly->r0 = poly->r1 = poly->g0 = poly->g1 = poly->b0 = poly->b1 = 0;
     poly->r2 = poly->r3 = poly->g2 = poly->g3 = poly->b2 = poly->b3 = 255;
     setSemiTrans(poly, 1);
-    AddPrim(data->depthOt + 8, poly++);
+    AddPrim(data->depthOt + 2, poly++);
 
     // Add letterboxing
     tile = (TILE*)poly;
@@ -828,20 +828,20 @@ static void renderBackground(UNUSED CreditsElement* element)
     tile->r0 = tile->g0 = tile->b0 = 0;
     setWH(tile, 320, 10);
     setXY0(tile, 0, 0);
-    AddPrim(data->depthOt + 8, tile++);
+    AddPrim(data->depthOt + 2, tile++);
 
     // TODO: Top bar added twice, this can probably go
     SetTile(tile);
     tile->r0 = tile->g0 = tile->b0 = 0;
     setWH(tile, 320, 10);
     setXY0(tile, 0, 0);
-    AddPrim(data->depthOt + 8, tile++);
+    AddPrim(data->depthOt + 2, tile++);
 
     SetTile(tile);
     tile->r0 = tile->g0 = tile->b0 = 0;
     setWH(tile, 320, 10);
     setXY0(tile, 0, 214);
-    AddPrim(data->depthOt + 8, tile++);
+    AddPrim(data->depthOt + 2, tile++);
     data->nextPrim = tile;
 
     data->nextPrim = insertTpage(getTPage(clut8Bit, semiTransparencySubtract, 0, 0), 2);
@@ -1057,7 +1057,7 @@ static void renderCredits(void)
             skipInvoked = 1;
         }
 
-        drawScreen((u_long*)VS_SCRATCH->depthOt + 0x7FF);
+        drawScreen(VS_SCRATCH->depthOt + 0x7FF);
 
         ++currentCreditsFrame;
     }
@@ -1075,7 +1075,7 @@ static void* insertTpage(int tPage, int otOffset)
     drTpage = scratch->nextPrim;
 
     SetDrawTPage(drTpage, 0, 1, tPage & 0xFFFF);
-    AddPrim(scratch->depthOt + (otOffset * 4), drTpage++);
+    AddPrim(scratch->depthOt + otOffset, drTpage++);
 
     return drTpage;
 }
@@ -1451,8 +1451,8 @@ static UNUSED void renderDebugString(short x, short y, int clut, char const* str
             setClut(sprt, 960, clut + 32);
 
             ot = VS_SCRATCH;
-            setaddr(sprt, *((u_long*)ot->depthOt) & 0xFFFFFF);
-            setaddr(((u_long*)ot->depthOt), sprt);
+            setaddr(sprt, *ot->depthOt & 0xFFFFFF);
+            setaddr(ot->depthOt, sprt);
 
             ++sprt;
         }
@@ -1601,13 +1601,13 @@ static void updateClearGameStats(void) { do_updateClearGameStats(); }
  */
 static void beginFrame(void)
 {
-    void* temp_a0;
+    u_long* temp_a0;
 
     vs_main_processPadState();
     temp_a0 = vs_main_ot[vs_main_frameBuf];
-    vs_scratch.frontOt = temp_a0 + 8;
-    vs_scratch.depthOt = temp_a0 + 0x48;
-    ClearOTagR((u_long*)temp_a0, 0x822);
+    vs_scratch.frontOt = temp_a0 + 2;
+    vs_scratch.depthOt = temp_a0 + 0x12;
+    ClearOTagR(temp_a0, 0x822);
     vs_scratch.nextPrim = vs_main_prims[vs_main_frameBuf];
 }
 
@@ -1764,14 +1764,14 @@ static void congratulationsScreen(void)
     do {
         beginFrame();
         done = initCongratulationsScreen();
-        drawScreen((u_long*)VS_SCRATCH->depthOt + 0x7FF);
+        drawScreen(VS_SCRATCH->depthOt + 0x7FF);
     } while (done == 0);
 
     do {
         beginFrame();
         done = renderCongratulationsScreen();
         VSync(0);
-        drawScreen((u_long*)VS_SCRATCH->depthOt + 0x7FF);
+        drawScreen(VS_SCRATCH->depthOt + 0x7FF);
     } while (done == 0);
 }
 
@@ -2016,7 +2016,7 @@ static void fadeIn(int timer)
         setRGB0(poly, brightness, brightness, brightness);
         setClut(poly, 0, 0);
         poly->tpage = (i + 16) | getTPage(3, 0, 0, 0);
-        AddPrim(VS_SCRATCH->depthOt + 0x1FF8, poly++);
+        AddPrim(VS_SCRATCH->depthOt + 0x7FE, poly++);
     }
 
     VS_SCRATCH->nextPrim = poly;

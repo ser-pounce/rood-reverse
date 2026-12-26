@@ -633,7 +633,7 @@ void vs_mainMenu_renderMenuRowIcon(int icon, int x, int y)
 
     if (fade == 0) {
         u_long* prim = vs_battle_setSpriteDefaultTexPage(
-            64 << brightness, vs_getXY_2(x, y), vs_getWH(16, 16), vs_scratch.frontOt + 4);
+            64 << brightness, vs_getXY_2(x, y), vs_getWH(16, 16), vs_scratch.frontOt + 1);
 
         prim[4] = vs_uiGetUV0ClutAt(iconUvs[icon], 0, VS_UI_CLUT_16);
 
@@ -648,7 +648,7 @@ void vs_mainMenu_renderMenuRowIcon(int icon, int x, int y)
         }
 
         renderFeatheredIcon(fade, vs_getXY_2(x, y),
-            vs_uiGetUV0ClutAt(iconUvs[icon], 0, VS_UI_CLUT_16), vs_scratch.frontOt + 4);
+            vs_uiGetUV0ClutAt(iconUvs[icon], 0, VS_UI_CLUT_16), vs_scratch.frontOt + 1);
     }
 }
 
@@ -670,7 +670,7 @@ static void renderAbilityCost(void)
 {
     static u_char animState = 8;
 
-    u_long* scratch = vs_scratch.depthOt - 4;
+    u_long* scratch = vs_scratch.depthOt - 1;
 
     if (vs_mainMenu_displayActionCost != 0) {
         if (animState != 0) {
@@ -723,7 +723,7 @@ void vs_mainmenu_renderButtonBackground(int x, int y, int w, int h)
 {
     int i;
     u_long* var_t2 = vs_scratch.nextPrim;
-    u_long* temp_v1 = vs_scratch.depthOt - 0xC;
+    u_long* temp_v1 = vs_scratch.depthOt - 3;
 
     for (i = 0; i < h; ++i) {
         var_t2[0] = vs_getTag(u_long[6], temp_v1[0]);
@@ -1186,7 +1186,7 @@ static void renderBackground(int brightness)
     u_long* prim;
 
     int uCoord = 0;
-    u_long* before = vs_scratch.depthOt + backgroundOtOffset * 4;
+    u_long* before = vs_scratch.depthOt + backgroundOtOffset;
 
     if (vs_main_frameBuf == 0) {
         uCoord = 320;
@@ -1344,7 +1344,7 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
     }
 
     xy = *(int*)&menuItem->x;
-    before = vs_scratch.frontOt + 8;
+    before = vs_scratch.frontOt + 2;
     wh = menuItem->w;
     gradientState = menuItem->gradientState;
     scroll = menuItem->isScrollable - 1;
@@ -1646,7 +1646,7 @@ static void renderMenuItems(void)
         }
 
         j = menuItem->max;
-        before = vs_scratch.frontOt + 8;
+        before = vs_scratch.frontOt + 2;
 
         if (j != 0) {
             int xy;

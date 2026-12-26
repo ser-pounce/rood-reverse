@@ -855,7 +855,7 @@ int vs_main_startState;
 int sp2;
 u_short sfxData[0x2C00];
 u_int vs_main_buttonsReleased;
-void* vs_main_ot[2];
+u_long* vs_main_ot[2];
 int resetEnabled;
 u_int buttonHeldFrameCount[32];
 Disk disk;

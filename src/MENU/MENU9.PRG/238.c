@@ -232,7 +232,7 @@ static UNUSED void setMenuRow10(char* text)
     // BUG: `9` as a background color is undefined
     vs_MenuItem* menuItem =
         vs_battle_setMenuItem(10, menuStartX, menuSubtitleY, menuTitleWidth, 9, text);
-    menuItem->state = menuItemStateSlideX;
+    menuItem->state = menuItemStateSlideRightEdge;
     menuItem->targetPosition = menuTitleX;
     menuItem->highlighted = 1;
     menuItem->fontColor = 1;

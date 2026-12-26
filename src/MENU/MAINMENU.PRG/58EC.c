@@ -190,7 +190,7 @@ void vs_mainMenu_renderItemActionMenu(void)
 
     if (vs_mainMenu_actionMenuState < 10) {
         menuItem = renderActionRow(vs_mainMenu_actionMenuState, -194);
-        menuItem->state = menuItemStateDismiss;
+        menuItem->state = menuItemStateSlideLeftEdge;
         menuItem->targetPosition = 0;
 
         ++vs_mainMenu_actionMenuState;
@@ -975,7 +975,7 @@ void vs_mainMenu_renderItemsList(void)
 
         menuItem = initItemRow(vs_mainMenu_itemsListRow, 320);
 
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         ++vs_mainMenu_itemsListRow;
         menuItem->targetPosition = 194 - menuRowExtraWidth;
 
@@ -1359,7 +1359,7 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
     if (menuItem->x == 0) {
 
         for (i = 32; i < 40; ++i) {
-            if (vs_battle_getMenuItem(i)->state >= menuItemStateSlideX) {
+            if (vs_battle_getMenuItem(i)->state >= menuItemStateSlideRightEdge) {
                 break;
             }
         }
@@ -1375,7 +1375,7 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
     } else {
 
         for (i = 0; i < 32; ++i) {
-            if (vs_battle_getMenuItem(i)->state >= menuItemStateSlideX) {
+            if (vs_battle_getMenuItem(i)->state >= menuItemStateSlideRightEdge) {
                 break;
             }
         }
@@ -1481,7 +1481,7 @@ static void renderMenuItems(void)
         case menuItemStateIdle:
             break;
 
-        case menuItemStateSlideX:
+        case menuItemStateSlideRightEdge:
             origin = menuItem->x;
             target = menuItem->targetPosition;
 
@@ -1593,7 +1593,7 @@ static void renderMenuItems(void)
             }
             break;
 
-        case menuItemStateDismiss:
+        case menuItemStateSlideLeftEdge:
             origin = menuItem->x;
             target = menuItem->targetPosition;
 

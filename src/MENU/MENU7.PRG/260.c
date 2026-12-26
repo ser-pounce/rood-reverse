@@ -487,7 +487,7 @@ static int promptYesNo(int initParams)
     if (initParams != 0) {
         menuItem = vs_battle_setMenuItem(0x1E, menuStartX, 146, menuRowWidth,
             menuItemBgBlue, (char*)&containerStrings[VS_container_OFFSET_yesOption]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
         state = init;
         selectedOption = (initParams - 1) & 1;
@@ -498,7 +498,7 @@ static int promptYesNo(int initParams)
     case init:
         menuItem = vs_battle_setMenuItem(0x1F, menuStartX, 162, menuRowWidth,
             menuItemBgBlue, (char*)&containerStrings[VS_container_OFFSET_noOption]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
         state = animWait;
         break;
@@ -722,7 +722,7 @@ int vs_menu7_saveContainerMenu(u_char* state)
                 menuItem = vs_battle_setMenuItem(0, menuStartX, menuTopY, menuRowWidth,
                     menuItemBgTeal,
                     (char*)&containerStrings[VS_container_OFFSET_container]);
-                menuItem->state = menuItemStateSlideX;
+                menuItem->state = menuItemStateSlideRightEdge;
                 menuItem->targetPosition = menuTitleX;
                 menuItem->highlighted = 1;
                 *state = 2;

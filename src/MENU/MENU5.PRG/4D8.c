@@ -203,7 +203,7 @@ static void setMenuItemMapName(char* mapName, char fontColor)
     vs_MenuItem* menuItem = vs_battle_setMenuItem(
         10, menuStartX, menuSubtitleY, menuTitleWidth, menuItemBgTeal, mapName);
 
-    menuItem->state = menuItemStateSlideX;
+    menuItem->state = menuItemStateSlideRightEdge;
     menuItem->targetPosition = menuTitleX;
     menuItem->highlighted = 1;
     menuItem->fontColor = fontColor;

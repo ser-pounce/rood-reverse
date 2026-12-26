@@ -241,7 +241,7 @@ static int abilityMenu(void)
         menuItem = vs_battle_setMenuItem(abilityMenuState + 20, menuStartX,
             menuTopY + (abilityMenuState + 2) * menuRowHeight, menuRowWidth,
             menuItemBgBlue, (char*)&abilityText[(firstAbility + abilityMenuState) * 64]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
 
         if ((abilityMenuState == init) && (firstAbility != 0)) {

@@ -743,7 +743,7 @@ static void func_80103F64(int arg0)
     menuItem->targetPosition = menuTopY;
 
     menuItem = vs_battle_getMenuItem(arg0);
-    menuItem->state = menuItemStateSlideX;
+    menuItem->state = menuItemStateSlideRightEdge;
     menuItem->targetPosition = 0x9B;
     menuItem->highlighted = 1;
     menuItem->subText = NULL;
@@ -755,7 +755,7 @@ static void func_80103FD4(int arg0)
     vs_MenuItem* menuItem;
 
     menuItem = vs_battle_getMenuItem(0x1F);
-    menuItem->state = menuItemStateSlideX;
+    menuItem->state = menuItemStateSlideRightEdge;
     menuItem->targetPosition = 0x10;
     menuItem->w = 0xA4;
 
@@ -1766,7 +1766,7 @@ static int discardMenu(int arg0)
 
         menuItem = vs_battle_setMenuItem(
             0x22, -0x7E, 0x82, menuRowWidth, menuItemBgBlue, countTemplate);
-        menuItem->state = menuItemStateDismiss;
+        menuItem->state = menuItemStateSlideLeftEdge;
         menuItem->targetPosition = 0;
         discardStep = 0;
         discardCount = 0;
@@ -2323,7 +2323,7 @@ static void func_801071D8(int arg0)
 
         vs_MenuItem* temp_v0 = vs_battle_getMenuItem(i);
 
-        if (temp_v0->state == menuItemStateSlideX) {
+        if (temp_v0->state == menuItemStateSlideRightEdge) {
             temp_v0->state = menuItemStateIdle;
             temp_v0->x = temp_v0->targetPosition;
         }
@@ -2686,7 +2686,7 @@ loop_1:
                 if (temp_v0_11->x >= 0xCD) {
                     temp_v0_11->x = (u_short)temp_v0_11->x - 0x18;
                 }
-                temp_v0_11->state = menuItemStateSlideX;
+                temp_v0_11->state = menuItemStateSlideRightEdge;
                 temp_v0_11->targetPosition = menuTitleX;
             }
             D_80109A68 = 1;

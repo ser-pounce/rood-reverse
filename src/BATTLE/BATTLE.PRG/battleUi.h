@@ -41,10 +41,10 @@ enum menuItemScrollable { menuItem_scrollNone, menuItem_scrollUp, menuItem_scrol
 enum menuItemState {
     menuItemStateInactive,
     menuItemStateIdle,
-    menuItemStateSlideX,
+    menuItemStateSlideRightEdge,
     menuItemStateSlideY,
     menuItemStateSlideXY,
-    menuItemStateDismiss = 5
+    menuItemStateSlideLeftEdge = 5
 };
 
 enum menuItemBackground {

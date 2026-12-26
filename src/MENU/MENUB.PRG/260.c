@@ -92,7 +92,7 @@ static int topLevelMenuTransition(int category)
             vs_battle_setMenuItem(3, menuStartX, menuTopY, menuRowWidth, menuItemBgTeal,
                 (char*)&vs_battle_menuStrings
                     [vs_battle_menuStrings[VS_menuStrings_INDEX_items]]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuTitleX;
         menuItem->highlighted = 1;
         state = 1;
@@ -333,7 +333,7 @@ static int disassembleItem(int itemIndex)
     case initOptionYes:
         menuItem = vs_battle_setMenuItem(0x1E, menuStartX, 0x92, menuRowWidth,
             menuItemBgBlue, (char*)&menuTextTable[VS_menuText_OFFSET_optionYes]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
         state = initOptionNo;
         break;
@@ -341,7 +341,7 @@ static int disassembleItem(int itemIndex)
     case initOptionNo:
         menuItem = vs_battle_setMenuItem(0x1F, menuStartX, 0xA2, menuRowWidth,
             menuItemBgBlue, (char*)&menuTextTable[VS_menuText_OFFSET_optionNo]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
         vs_battle_printfArgs.strings[0] =
             disassembleItemCategory == 0
@@ -578,7 +578,7 @@ static int consolidateMiscItems(int lootIndex)
     case 1:
         menuItem = vs_battle_setMenuItem(30, menuStartX, 146, menuRowWidth,
             menuItemBgBlue, (char*)&menuTextTable[VS_menuText_OFFSET_optionYes]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
         state = 2;
         break;
@@ -586,7 +586,7 @@ static int consolidateMiscItems(int lootIndex)
     case 2:
         menuItem = vs_battle_setMenuItem(31, menuStartX, 162, menuRowWidth,
             menuItemBgBlue, (char*)&menuTextTable[VS_menuText_OFFSET_optionNo]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
         vs_battle_printfArgs.strings[0] = vs_mainMenu_itemNames[itemId];
 
@@ -1424,7 +1424,7 @@ static int discardItems(int init)
     case 0:
         menuItem = vs_battle_setMenuItem(30, menuStartX, 0x92, menuRowWidth,
             menuItemBgBlue, (char*)&menuTextTable[VS_menuText_OFFSET_optionYes]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
         state = 1;
         break;
@@ -1432,7 +1432,7 @@ static int discardItems(int init)
     case 1:
         menuItem = vs_battle_setMenuItem(31, menuStartX, 0xA2, menuRowWidth,
             menuItemBgBlue, (char*)&menuTextTable[VS_menuText_OFFSET_optionNo]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
 
         vs_battle_initInformationTextBox(1);
@@ -1550,7 +1550,7 @@ static int organizeInventory(LootListItem* loot)
             menuItem =
                 vs_battle_setMenuItem(30, menuStartX, 0x92, menuRowWidth, menuItemBgBlue,
                     (char*)&menuTextTable[menuTextTable[(availableAction + 4) * 2]]);
-            menuItem->state = menuItemStateSlideX;
+            menuItem->state = menuItemStateSlideRightEdge;
             menuItem->targetPosition = menuRowX;
         }
 
@@ -1561,7 +1561,7 @@ static int organizeInventory(LootListItem* loot)
     case 0:
         menuItem = vs_battle_setMenuItem(31, menuStartX, 0xA2, menuRowWidth,
             menuItemBgBlue, (char*)&menuTextTable[VS_menuText_OFFSET_organizeInventory]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
         state = 1;
         break;

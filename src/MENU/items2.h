@@ -189,7 +189,7 @@ static void restoreItemMenu(int itemCategory)
     for (i = 20; i < 40; ++i) {
         vs_MenuItem* menuItem = vs_battle_getMenuItem(i);
 
-        if (menuItem->state == menuItemStateSlideX) {
+        if (menuItem->state == menuItemStateSlideRightEdge) {
             menuItem->state = menuItemStateIdle;
             menuItem->x = menuItem->targetPosition;
         }
@@ -258,7 +258,7 @@ loop_1:
             if (menuItem->x > 204) {
                 menuItem->x -= 24;
             }
-            menuItem->state = menuItemStateSlideX;
+            menuItem->state = menuItemStateSlideRightEdge;
             menuItem->targetPosition = menuTitleX;
         }
 
@@ -553,7 +553,7 @@ loop_1:
                 menuItem->x -= 24;
             }
 
-            menuItem->state = menuItemStateSlideX;
+            menuItem->state = menuItemStateSlideRightEdge;
             menuItem->targetPosition = menuTitleX;
         }
 
@@ -646,7 +646,7 @@ loop_1:
                 if (menuItem->x > 204) {
                     menuItem->x -= 24;
                 }
-                menuItem->state = menuItemStateSlideX;
+                menuItem->state = menuItemStateSlideRightEdge;
                 menuItem->targetPosition = menuTitleX;
             }
         }

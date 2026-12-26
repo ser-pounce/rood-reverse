@@ -1276,7 +1276,7 @@ static int discardMenu(int params)
 
         menuItem = vs_battle_setMenuItem(
             34, -126, 130, menuRowWidth, menuItemBgBlue, discardTemplate);
-        menuItem->state = menuItemStateDismiss;
+        menuItem->state = menuItemStateSlideLeftEdge;
         menuItem->targetPosition = 0;
 
         discardStep = 0;

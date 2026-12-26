@@ -389,7 +389,7 @@ static int confirmationScreen(int init)
             (state * 16) + 128, menuRowWidth, menuItemBgBlue,
             (char*)&renderRenameMenuStrings
                 [renderRenameMenuStrings[state + VS_rename_INDEX_optionYes]]);
-        menuItem->state = menuItemStateSlideX;
+        menuItem->state = menuItemStateSlideRightEdge;
         menuItem->targetPosition = menuRowX;
         ++state;
         break;

@@ -70,7 +70,7 @@ vs_MenuItem* vs_mainMenu_initWeaponDetailsRow(int row, int weaponIndex, int slid
 
         if (slide & 1) {
             menuItem->x = 320;
-            menuItem->state = menuItemStateSlideX;
+            menuItem->state = menuItemStateSlideRightEdge;
             menuItem->targetPosition = x;
         }
 
@@ -118,7 +118,7 @@ vs_MenuItem* vs_mainMenu_initShieldDetailsRow(int row, int shieldIndex, int slid
 
         if (slide & 1) {
             menuItem->x = 320;
-            menuItem->state = menuItemStateSlideX;
+            menuItem->state = menuItemStateSlideRightEdge;
             menuItem->targetPosition = 320 - xOffset;
         }
 

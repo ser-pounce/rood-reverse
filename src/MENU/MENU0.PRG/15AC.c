@@ -196,7 +196,7 @@ int vs_menu0_exec(u_char* state)
         exit
     };
 
-    enum { CLASSES = 4, ROWS = CLASSES + 1 };
+    enum { CLASSES = 4, ROWS = CLASSES + 1, stringsPerClass = 3 };
     char const* menuStrings[ROWS * 2];
     int rowTypes[ROWS];
     int selectedRow;
@@ -218,7 +218,8 @@ int vs_menu0_exec(u_char* state)
 
             vs_battle_setMenuItem(menuItemsLevel1 + i - 1, menuStartX, menuSubtitleY,
                 menuTitleWidth, menuItemBgTeal,
-                (char*)&magicStrings[magicStrings[(i * 3) - 3]])
+                (char*)&magicStrings[magicStrings[i * stringsPerClass - stringsPerClass
+                                                  + VS_magic_INDEX_warlock]])
                 ->highlighted = 1;
 
             switch (i) {
@@ -250,15 +251,17 @@ int vs_menu0_exec(u_char* state)
     case initSubmenu:
         for (i = 0; i < CLASSES; ++i) {
             menuStrings[i * 2] =
-                (char*)&magicStrings[magicStrings[i * 3 + VS_magic_INDEX_warlock]];
+                (char*)&magicStrings[magicStrings[i * stringsPerClass
+                                                  + VS_magic_INDEX_warlock]];
             menuStrings[i * 2 + 1] =
-                (char*)&magicStrings[magicStrings[i * 3 + VS_magic_INDEX_warlockDesc]];
+                (char*)&magicStrings[magicStrings[i * stringsPerClass
+                                                  + VS_magic_INDEX_warlockDesc]];
             rowTypes[i] = 0;
 
             if (vs_battle_isSpellClassUnlocked(i) == 0) {
                 rowTypes[i] |= rowTypeDisabled;
                 menuStrings[i * 2 + 1] =
-                    (char*)&magicStrings[magicStrings[i * 3
+                    (char*)&magicStrings[magicStrings[i * stringsPerClass
                                                       + VS_magic_INDEX_warlockLocked]];
             }
         }

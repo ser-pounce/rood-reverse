@@ -819,8 +819,7 @@ void vs_mainmenu_setMenuRows(
         page = menuCursorPage(subMenuId);
     }
 
-    temp_v1_2 = 10;
-    temp_v1_2 = rowCount - temp_v1_2 + rowInfo;
+    temp_v1_2 = rowCount - menuVisibleRows(rowInfo);
 
     if (temp_v1_2 < 0) {
         i += page;
@@ -849,7 +848,7 @@ void vs_mainmenu_setMenuRows(
 
         if (var_v0 != 0) {
             var_a0 = rowCount << 7;
-            if (i == (9 - rowInfo)) {
+            if (i == (menuVisibleRows(rowInfo) - 1)) {
                 i -= 1;
                 page += 1;
                 ;
@@ -987,7 +986,7 @@ void vs_mainMenu_renderItemsList(void)
             vs_mainMenu_itemsListRow = 16;
         }
 
-        if (vs_mainMenu_itemsListRow == (10 - subMenuLevel)) {
+        if (vs_mainMenu_itemsListRow == menuVisibleRows(subMenuLevel)) {
 
             if ((vs_mainMenu_itemsListRow + subMenuPage) < subMenuRowCount) {
                 menuItem->isScrollable = menuItem_scrollDown;
@@ -1062,7 +1061,7 @@ void vs_mainMenu_renderItemsList(void)
 
             if (vs_main_buttonRepeat & PADLup) {
 
-                if (subMenuRowCount <= (10 - subMenuLevel)) {
+                if (subMenuRowCount <= menuVisibleRows(subMenuLevel)) {
 
                     if (selectedRow == 0) {
                         selectedRow = subMenuRowCount - 1;
@@ -1074,8 +1073,8 @@ void vs_mainMenu_renderItemsList(void)
 
                     if (selectedRow == 0) {
                         if (vs_main_buttonsPressed.all & PADLup) {
-                            selectedRow = 9 - subMenuLevel;
-                            subMenuPage = subMenuLevel + (subMenuRowCount + 246);
+                            selectedRow = menuVisibleRows(subMenuLevel) - 1;
+                            subMenuPage = subMenuLevel + (subMenuRowCount - 10);
                         }
                     } else {
                         --selectedRow;
@@ -1090,7 +1089,7 @@ void vs_mainMenu_renderItemsList(void)
 
             if (vs_main_buttonRepeat & PADLdown) {
 
-                if (subMenuRowCount <= (10 - subMenuLevel)) {
+                if (subMenuRowCount <= menuVisibleRows(subMenuLevel)) {
 
                     if (selectedRow == (subMenuRowCount - 1)) {
                         selectedRow = 0;
@@ -1098,9 +1097,10 @@ void vs_mainMenu_renderItemsList(void)
                         ++selectedRow;
                     }
 
-                } else if (subMenuPage == (subMenuRowCount + (subMenuLevel - 10))) {
+                } else if (subMenuPage
+                           == (subMenuRowCount - menuVisibleRows(subMenuLevel))) {
 
-                    if (selectedRow == (9 - subMenuLevel)) {
+                    if (selectedRow == (menuVisibleRows(subMenuLevel) - 1)) {
 
                         if (vs_main_buttonsPressed.all & PADLdown) {
                             selectedRow = 0;
@@ -1111,7 +1111,7 @@ void vs_mainMenu_renderItemsList(void)
                         ++selectedRow;
                     }
 
-                } else if (selectedRow == (8 - subMenuLevel)) {
+                } else if (selectedRow == (menuVisibleRows(subMenuLevel) - 2)) {
                     ++subMenuPage;
                 } else {
                     ++selectedRow;
@@ -1131,7 +1131,7 @@ void vs_mainMenu_renderItemsList(void)
                     }
 
                     var_s1 = subMenuRowCount;
-                    temp_v1 = 10 - subMenuLevel;
+                    temp_v1 = menuVisibleRows(subMenuLevel);
 
                     if (temp_v1 < var_s1) {
                         var_s1 = temp_v1;
@@ -1152,7 +1152,7 @@ void vs_mainMenu_renderItemsList(void)
                             break;
                         }
 
-                        if (i == (10 - subMenuLevel)) {
+                        if (i == menuVisibleRows(subMenuLevel)) {
                             if ((i + subMenuPage) < subMenuRowCount) {
                                 menuItem->isScrollable = menuItem_scrollDown;
                             }

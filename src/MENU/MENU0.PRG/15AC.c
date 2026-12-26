@@ -90,12 +90,13 @@ static int teleportMenu(int init)
             }
         }
 
-        if ((rowCount < 9) || (currentSavePoint < 8)) {
+        if ((rowCount <= menuVisibleRows(2)) || (currentSavePoint < menuVisibleRows(2))) {
             menuCursorRow(vsSubmenuTeleport) = currentSavePoint;
             menuCursorPage(vsSubmenuTeleport) = 0;
-        } else if (currentSavePoint >= (rowCount - 7)) {
-            menuCursorRow(vsSubmenuTeleport) = currentSavePoint - (rowCount - 8);
-            menuCursorPage(vsSubmenuTeleport) = rowCount - 8;
+        } else if (currentSavePoint >= (rowCount - (menuVisibleRows(2) - 1))) {
+            menuCursorRow(vsSubmenuTeleport) =
+                currentSavePoint - (rowCount - menuVisibleRows(2));
+            menuCursorPage(vsSubmenuTeleport) = rowCount - menuVisibleRows(2);
         } else {
             menuCursorRow(vsSubmenuTeleport) = 3;
             menuCursorPage(vsSubmenuTeleport) = currentSavePoint - 3;

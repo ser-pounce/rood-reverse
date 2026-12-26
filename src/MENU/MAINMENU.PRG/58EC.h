@@ -226,6 +226,8 @@ enum vsSubmenu {
 #define vsSubmenuTransferItemList(category) \
     (vsSubmenuTransferItemListBase + (category))
 
+#define menuVisibleRows(level) (10 - (level))
+
 /**
  * Packs the rowInfo argument of vs_mainmenu_setMenuRows.
  *

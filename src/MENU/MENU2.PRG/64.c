@@ -88,7 +88,7 @@ static int initAbilityMenu(int abilityCount, int abilityType, u_short** menuText
         j = menuCursorPage(abilityType);
     }
 
-    abilitiesOverflowCount = abilityCount - 8;
+    abilitiesOverflowCount = abilityCount - menuVisibleRows(2);
 
     if (abilitiesOverflowCount < 0) {
 
@@ -279,7 +279,7 @@ static int abilityMenu(void)
         selectedAbility = highlightedAbility + firstAbility;
         previousFirstAbility = firstAbility;
 
-        if (menuAbilityCount < 9) {
+        if (menuAbilityCount <= menuVisibleRows(2)) {
             for (i = 0; i < menuAbilityCount; ++i) {
                 if (selectedAbilityType == abilityTypeChain) {
 
@@ -384,7 +384,7 @@ static int abilityMenu(void)
         }
 
         if (vs_main_buttonRepeat & PADLup) {
-            if (menuAbilityCount < 9) {
+            if (menuAbilityCount <= menuVisibleRows(2)) {
                 if (highlightedAbility == 0) {
                     highlightedAbility = menuAbilityCount - 1;
                 } else {
@@ -394,8 +394,8 @@ static int abilityMenu(void)
                 if (firstAbility == 0) {
                     if (highlightedAbility == 0) {
                         if (vs_main_buttonsPressed.all & PADLup) {
-                            highlightedAbility = 7;
-                            firstAbility = menuAbilityCount - 8;
+                            highlightedAbility = menuVisibleRows(2) - 1;
+                            firstAbility = menuAbilityCount - menuVisibleRows(2);
                         }
                     } else {
                         --highlightedAbility;
@@ -411,15 +411,15 @@ static int abilityMenu(void)
         }
 
         if (vs_main_buttonRepeat & PADLdown) {
-            if (menuAbilityCount < 9) {
+            if (menuAbilityCount <= menuVisibleRows(2)) {
                 if (highlightedAbility == (menuAbilityCount - 1)) {
                     highlightedAbility = 0;
                 } else {
                     ++highlightedAbility;
                 }
             } else {
-                if (firstAbility == (menuAbilityCount - 8)) {
-                    if (highlightedAbility == 7) {
+                if (firstAbility == (menuAbilityCount - menuVisibleRows(2))) {
+                    if (highlightedAbility == menuVisibleRows(2) - 1) {
                         if (vs_main_buttonsPressed.all & PADLdown) {
                             highlightedAbility = 0;
                             firstAbility = 0;
@@ -427,7 +427,7 @@ static int abilityMenu(void)
                     } else {
                         ++highlightedAbility;
                     }
-                } else if (highlightedAbility == 6) {
+                } else if (highlightedAbility == menuVisibleRows(2) - 2) {
                     ++firstAbility;
                 } else {
                     ++highlightedAbility;
@@ -445,7 +445,7 @@ static int abilityMenu(void)
                 }
 
                 ability = menuAbilityCount;
-                if (menuAbilityCount >= 9) {
+                if (menuAbilityCount > menuVisibleRows(2)) {
                     ability = 8;
                 }
 
@@ -469,7 +469,7 @@ static int abilityMenu(void)
                     if (i == menuAbilityCount) {
                         break;
                     } else if (i == 8) {
-                        if ((firstAbility + 8) < menuAbilityCount) {
+                        if ((firstAbility + menuVisibleRows(2)) < menuAbilityCount) {
                             menuItem->isScrollable = 2;
                         }
                         break;

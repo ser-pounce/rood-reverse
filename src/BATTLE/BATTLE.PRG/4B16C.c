@@ -860,7 +860,7 @@ void func_800B3CF0(
     u_short tpage = scratch->tpage;
     u_short clut = scratch->clut;
     u_char* nextPrim = VS_SCRATCH->nextPrim;
-    u_long* ot = (u_long*)VS_SCRATCH->depthOt - 1;
+    u_long* ot = VS_SCRATCH->depthOt - 1;
     u_char* poly = model->polyOffset;
     CVECTOR shade = *color;
 
@@ -892,7 +892,7 @@ void func_800B4594(
     u_short tpage = scratch->tpage;
     u_short clut = scratch->clut;
     u_char* nextPrim = VS_SCRATCH->nextPrim;
-    u_long* ot = (u_long*)VS_SCRATCH->depthOt - 1;
+    u_long* ot = VS_SCRATCH->depthOt - 1;
     u_char* poly = model->polyOffset;
     CVECTOR unusedColor;
 
@@ -1098,7 +1098,7 @@ void func_800B516C(
     u_short tpage = scratch->tpage;
     u_short baseClut = scratch->clut;
     u_char* nextPrim = VS_SCRATCH->nextPrim;
-    u_long* ot = (u_long*)VS_SCRATCH->depthOt - 1;
+    u_long* ot = VS_SCRATCH->depthOt - 1;
     u_char* poly = model->polyOffset;
     u_short* counts = (u_short*)model->unk0;
     u_char overlayMask = base->unk64.unk0;
@@ -1172,7 +1172,7 @@ void func_800B5C30(
     u_short tpage = scratch->tpage;
     u_short baseClut = scratch->clut;
     u_char* nextPrim = VS_SCRATCH->nextPrim;
-    u_long* ot = (u_long*)VS_SCRATCH->depthOt - 1;
+    u_long* ot = VS_SCRATCH->depthOt - 1;
     u_char* poly = model->polyOffset;
     u_short* counts = (u_short*)model->unk0;
     u_char overlayMask = base->unk64.unk0;

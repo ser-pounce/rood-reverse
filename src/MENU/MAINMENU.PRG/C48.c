@@ -699,7 +699,7 @@ static void renderStatPage(int xOffset)
     u_long* prim;
     int a0;
 
-    u_long* before = vs_scratch.depthOt - 0xC;
+    u_long* before = vs_scratch.depthOt - 3;
     statPage = vs_mainMenu_itemStatPage;
 
     switch (statPage) {
@@ -1036,7 +1036,7 @@ void vs_mainMenu_renderEquipStats(int animate)
 
     position = vs_getXY(248, 126);
     stats = vs_battle_actors[D_80102488[3]]->stats;
-    temp_s4 = vs_scratch.depthOt - 0x18;
+    temp_s4 = vs_scratch.depthOt - 6;
 
     if (animate != 0) {
         if (statsAnimation != animate) {
@@ -1130,7 +1130,7 @@ void vs_mainMenu_renderDpPpBars(int flags)
     static char state = 1;
     static char target = 0;
 
-    void* before = vs_scratch.depthOt - 0xC;
+    void* before = vs_scratch.depthOt - 3;
 
     if (flags != 0) {
 

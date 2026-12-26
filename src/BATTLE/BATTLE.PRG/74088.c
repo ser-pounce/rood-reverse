@@ -26,7 +26,7 @@ int D_800F58F0;
 int D_800F58F4;
 func_800DCAA0_t* D_800F58F8;
 static UNUSED int D_800F58FC;
-static D_800F19CC_t2* D_800F5900;
+static ActionOutcome* D_800F5900;
 
 u_char (*D_800F5904)[256];
 void func_800DC888(func_800DC888_t* arg0)
@@ -34,10 +34,10 @@ void func_800DC888(func_800DC888_t* arg0)
     int i;
     func_800DC888_t* row;
 
-    if (D_800F5900->unk4.kind == 0) {
+    if (D_800F5900->sourceEffects.kind == 0) {
         vs_Action* action = &vs_main_actions[D_800F5900->actionIndex];
 
-        row = &arg0[D_800F5900->unk4.unk0.hit.targetActor];
+        row = &arg0[D_800F5900->sourceEffects.affected.actor.id];
 
         switch (action->type) {
         case actionTypeSpell:
@@ -55,12 +55,15 @@ void func_800DC888(func_800DC888_t* arg0)
     }
 
     for (i = -1; i < D_800F5900->targetCount; ++i) {
-        HitEntity* entry = i < 0 ? &D_800F5900->unk4 : &D_800F5900->targets[i];
+        ActionEffects* entry =
+            i < 0 ? &D_800F5900->sourceEffects : &D_800F5900->targetEffects[i];
 
         if (entry->kind == 0) {
-            row = &arg0[entry->unk0.hit.targetActor];
-            func_800DC30C(&row->unk4, &row->unk6, entry->unk0.hit.hp, entry->hpEffect);
-            func_800DC30C(&row->unk8, &row->unkA, entry->unk0.hit.mp, entry->mpEffect);
+            row = &arg0[entry->affected.actor.id];
+            func_800DC30C(
+                &row->unk4, &row->unk6, entry->affected.actor.hp, entry->hpEffect);
+            func_800DC30C(
+                &row->unk8, &row->unkA, entry->affected.actor.mp, entry->mpEffect);
             func_800DC30C(
                 &row->unk10, &row->unk12, entry->weaponDp, entry->weaponDpEffect);
             func_800DC30C(&row->unk14, &row->unk16, entry->armorDp, entry->armorDpEffect);
@@ -99,18 +102,19 @@ void func_800DCAA0(
 void func_800DCBD8(func_800DCAA0_t* arg0)
 {
     int i;
-    int threshold = 0;
+    int hitChance = 0;
     int id = arg0->unkC_0;
 
     for (i = 0; i < D_800F5900->targetCount; ++i) {
-        HitEntity* entry = &D_800F5900->targets[i];
-        if ((entry->kind == 0) && (id == D_800F5900->targets[i].unk0.hit.targetActor)) {
-            threshold = D_800F5900->targets[i].unk0.hit.hitThreshold;
+        ActionEffects* entry = &D_800F5900->targetEffects[i];
+        if ((entry->kind == 0)
+            && (id == D_800F5900->targetEffects[i].affected.actor.id)) {
+            hitChance = D_800F5900->targetEffects[i].affected.actor.hitChance;
             break;
         }
     }
 
-    arg0->unkC_19 = threshold + (threshold >> 2) + (threshold >> 5);
+    arg0->unkC_19 = hitChance + (hitChance >> 2) + (hitChance >> 5);
 }
 
 // RCS id of the original source file, followed by two stray padding bytes.
@@ -234,7 +238,7 @@ void func_800DCC94(
     arg1->unk0 = arg1->unk0 * 128 + arg1->unkC_19;
 }
 
-void func_800DD000(func_800E78F4_t* arg0, D_800F19CC_t2* arg1)
+void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
 {
     int id;
     int source;
@@ -244,7 +248,7 @@ void func_800DD000(func_800E78F4_t* arg0, D_800F19CC_t2* arg1)
     vs_Action* info;
     func_800E78F4_t* other;
 
-    if (arg1 == NULL || arg1->unk4.kind) {
+    if (arg1 == NULL || arg1->sourceEffects.kind) {
         return;
     }
 
@@ -262,14 +266,14 @@ void func_800DD000(func_800E78F4_t* arg0, D_800F19CC_t2* arg1)
         return;
     }
 
-    source = arg1->unk4.unk0.hit.targetActor;
+    source = arg1->sourceEffects.affected.actor.id;
     action = arg1->actionIndex;
     other = D_800F5878[source];
 
     for (i = 0; i < arg1->targetCount; ++i) {
-        HitEntity* entry = &arg1->targets[i];
+        ActionEffects* entry = &arg1->targetEffects[i];
 
-        if (entry->kind || entry->unk0.hit.targetActor != id || source == id) {
+        if (entry->kind || entry->affected.actor.id != id || source == id) {
             continue;
         }
 
@@ -292,7 +296,7 @@ void func_800DD000(func_800E78F4_t* arg0, D_800F19CC_t2* arg1)
         }
 
         if (D_800F5920 != NULL && source == 0 && entry->hpEffect != 2
-            && entry->unk0.hit.hp > 0) {
+            && entry->affected.actor.hp > 0) {
             D_800F5920->unkA = 0;
         }
 
@@ -870,7 +874,7 @@ void func_800DE3E4(func_800E78F4_t* arg0)
     }
 }
 
-void func_800DEB10(D_800F19CC_t2* arg0)
+void func_800DEB10(ActionOutcome* arg0)
 {
     int i;
     int j;
@@ -881,11 +885,11 @@ void func_800DEB10(D_800F19CC_t2* arg0)
         return;
     }
 
-    if (arg0->unk4.kind != 0) {
+    if (arg0->sourceEffects.kind != 0) {
         return;
     }
 
-    entry = D_800F5878[arg0->unk4.unk0.hit.targetActor];
+    entry = D_800F5878[arg0->sourceEffects.affected.actor.id];
     temp_t1 = entry->unk54;
 
     if (entry == NULL) {
@@ -905,10 +909,10 @@ void func_800DEB10(D_800F19CC_t2* arg0)
             && (temp_t1->commandArgs.u16[1] == temp_a2->unk4_3)) {
             entry->unkFB = temp_a2->unkC_0;
             for (j = 0; j < arg0->targetCount; ++j) {
-                HitEntity* elem = &arg0->targets[j];
+                ActionEffects* elem = &arg0->targetEffects[j];
 
                 if (elem->kind == 0) {
-                    D_800F45E0_t* actor = D_800F45E0[elem->unk0.hit.targetActor];
+                    D_800F45E0_t* actor = D_800F45E0[elem->affected.actor.id];
 
                     if ((actor == NULL) || ((0x14 >> actor->unk16C.actorId) & 1)) {
                         func_800E4CE8(entry);
@@ -924,7 +928,7 @@ void func_800DEB10(D_800F19CC_t2* arg0)
 
 int func_800DEC88(void* arg0)
 {
-    D_800F19CC_t2* action = arg0;
+    ActionOutcome* action = arg0;
     func_800DEC88_t* heap;
     Actor* actor;
 
@@ -947,8 +951,8 @@ int func_800DEC88(void* arg0)
             func_800E685C(state->unk88, actor->stats->unk31, actor->stats->unk33);
             func_800DD604(state);
 
-            if (action != NULL && action->unk4.kind == 0
-                && action->unk4.unk0.hit.targetActor == state->unk88) {
+            if (action != NULL && action->sourceEffects.kind == 0
+                && action->sourceEffects.affected.actor.id == state->unk88) {
                 state->unk9A = 0;
             }
         }
@@ -983,11 +987,11 @@ int func_800DEC88(void* arg0)
     return 0;
 }
 
-void func_800DEEA4(D_800F19CC_t2* arg0)
+void func_800DEEA4(ActionOutcome* arg0)
 {
     if (arg0 != NULL) {
-        if (arg0->unk4.kind == 0) {
-            func_800E78F4_t* entry = D_800F5878[arg0->unk4.unk0.hit.targetActor];
+        if (arg0->sourceEffects.kind == 0) {
+            func_800E78F4_t* entry = D_800F5878[arg0->sourceEffects.affected.actor.id];
 
             if (entry != NULL) {
                 entry->unk9A = 0;

@@ -123,10 +123,9 @@ void VS_PARTICLE_RENDER_FUNCTION(EffectDefinition* effect, func_800FA098_arg1* s
             prim->line.code = primLineF2SemiTrans;
             prim->line.tag = _get_mode(0, 0, blendMode << 5);
             prim->drawMode = _get_mode(0, 1, 0);
-            prim->tag = (((u_long*)vs_scratch.depthOt)[depth] & 0xFFFFFF) | 0x05000000;
-            ((u_long*)vs_scratch.depthOt)[depth] =
-                (((u_long*)vs_scratch.depthOt)[depth] & 0xFF000000)
-                | ((u_long)prim & 0xFFFFFF);
+            prim->tag = (vs_scratch.depthOt[depth] & 0xFFFFFF) | 0x05000000;
+            vs_scratch.depthOt[depth] =
+                (vs_scratch.depthOt[depth] & 0xFF000000) | ((u_long)prim & 0xFFFFFF);
             *(int*)&prim->line.r0 = *(int*)&color;
             *(int*)&prim->line.x0 = screen[segment];
             *(int*)&prim->line.x1 = screen[segment + 1];

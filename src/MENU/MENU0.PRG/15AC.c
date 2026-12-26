@@ -57,7 +57,7 @@ static int teleportMenu(int init)
 
             savePointState = vs_main_stateFlags.savePointStates[i];
 
-            if (savePointState == 0) {
+            if (savePointState == savePointUndiscovered) {
                 continue;
             }
 
@@ -66,15 +66,15 @@ static int teleportMenu(int init)
             menuStrings[(rowCount * 2) + 1] = (char*)(&teleportationStrings
                     [teleportationStrings[i * 2 + VS_teleportation_INDEX_locations + 1]]);
             teleportCosts[rowCount] = getTeleportCost(i);
-            rowTypes[rowCount] =
-                (savePointState == 2) | (currentMp < teleportCosts[rowCount]);
+            rowTypes[rowCount] = (savePointState == savePointDisabled)
+                               | (currentMp < teleportCosts[rowCount]);
 
             if (teleportCosts[rowCount] == teleportBaseCost) {
                 rowTypes[rowCount] |= rowTypeEmphasized;
                 currentSavePoint = rowCount;
             }
 
-            if (savePointState == 2) {
+            if (savePointState == savePointDisabled) {
                 menuStrings[(rowCount * 2) + 1] =
                     (char*)(teleportationStrings
                             + VS_teleportation_OFFSET_teleportationDisabled);
@@ -90,12 +90,13 @@ static int teleportMenu(int init)
             }
         }
 
-        if ((rowCount < 9) || (currentSavePoint < 8)) {
+        if ((rowCount <= menuVisibleRows(2)) || (currentSavePoint < menuVisibleRows(2))) {
             menuCursorRow(vsSubmenuTeleport) = currentSavePoint;
             menuCursorPage(vsSubmenuTeleport) = 0;
-        } else if (currentSavePoint >= (rowCount - 7)) {
-            menuCursorRow(vsSubmenuTeleport) = currentSavePoint - (rowCount - 8);
-            menuCursorPage(vsSubmenuTeleport) = rowCount - 8;
+        } else if (currentSavePoint >= (rowCount - (menuVisibleRows(2) - 1))) {
+            menuCursorRow(vsSubmenuTeleport) =
+                currentSavePoint - (rowCount - menuVisibleRows(2));
+            menuCursorPage(vsSubmenuTeleport) = rowCount - menuVisibleRows(2);
         } else {
             menuCursorRow(vsSubmenuTeleport) = 3;
             menuCursorPage(vsSubmenuTeleport) = currentSavePoint - 3;
@@ -144,7 +145,7 @@ static int teleportMenu(int init)
             int savePointId = availableSavePoints[selectedRow - 1];
 
             i = savePointData[savePointId] + 1;
-            dest.locationId = i;
+            dest.roomId = i;
             dest.tileX = i >> 16;
             dest.tileZ = i >> 24;
             dest.mpCost = teleportCosts[selectedRow - 1];
@@ -195,7 +196,7 @@ int vs_menu0_exec(u_char* state)
         exit
     };
 
-    enum { CLASSES = 4, ROWS = CLASSES + 1 };
+    enum { CLASSES = 4, ROWS = CLASSES + 1, stringsPerClass = 3 };
     char const* menuStrings[ROWS * 2];
     int rowTypes[ROWS];
     int selectedRow;
@@ -215,8 +216,10 @@ int vs_menu0_exec(u_char* state)
         if (i != 0) {
             enum shortcutMagicMenu { warlock = 1, shaman, sorcerer, enchanter };
 
-            vs_battle_setMenuItem(i + 9, menuStartX, menuSubtitleY, menuTitleWidth,
-                menuItemBgTeal, (char*)&magicStrings[magicStrings[(i * 3) - 3]])
+            vs_battle_setMenuItem(menuItemsLevel1 + i - 1, menuStartX, menuSubtitleY,
+                menuTitleWidth, menuItemBgTeal,
+                (char*)&magicStrings[magicStrings[i * stringsPerClass - stringsPerClass
+                                                  + VS_magic_INDEX_warlock]])
                 ->highlighted = 1;
 
             switch (i) {
@@ -248,15 +251,17 @@ int vs_menu0_exec(u_char* state)
     case initSubmenu:
         for (i = 0; i < CLASSES; ++i) {
             menuStrings[i * 2] =
-                (char*)&magicStrings[magicStrings[i * 3 + VS_magic_INDEX_warlock]];
+                (char*)&magicStrings[magicStrings[i * stringsPerClass
+                                                  + VS_magic_INDEX_warlock]];
             menuStrings[i * 2 + 1] =
-                (char*)&magicStrings[magicStrings[i * 3 + VS_magic_INDEX_warlockDesc]];
+                (char*)&magicStrings[magicStrings[i * stringsPerClass
+                                                  + VS_magic_INDEX_warlockDesc]];
             rowTypes[i] = 0;
 
             if (vs_battle_isSpellClassUnlocked(i) == 0) {
                 rowTypes[i] |= rowTypeDisabled;
                 menuStrings[i * 2 + 1] =
-                    (char*)&magicStrings[magicStrings[i * 3
+                    (char*)&magicStrings[magicStrings[i * stringsPerClass
                                                       + VS_magic_INDEX_warlockLocked]];
             }
         }
@@ -264,7 +269,7 @@ int vs_menu0_exec(u_char* state)
         if (vs_main_stateFlags.teleportationState != teleportationNotLearned) {
 
             for (j = 0; j < savePointCount; ++j) {
-                if (vs_main_stateFlags.savePointStates[j] != 0) {
+                if (vs_main_stateFlags.savePointStates[j] != savePointUndiscovered) {
                     break;
                 }
             }

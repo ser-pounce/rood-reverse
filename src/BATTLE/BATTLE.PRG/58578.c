@@ -760,7 +760,7 @@ int func_800C1D84(void)
 void func_800C1DC4(D_800EB9B8_unk990* arg0)
 {
     int gradient = arg0->unk2;
-    u_long* nextPrim = vs_scratch.frontOt - (arg0->unk1 * 4 - 8);
+    u_long* nextPrim = vs_scratch.frontOt - (arg0->unk1 - 2);
     int color0;
     int color1;
     int isLeft;
@@ -1106,7 +1106,7 @@ void renderAoeCursor(SVECTOR* position, int arg1)
     int xy;
     int i;
     u_long* prim;
-    u_long* ot = vs_scratch.depthOt - 4;
+    u_long* ot = vs_scratch.depthOt - 1;
 
     gte_ldv0(position);
     gte_rtps2();
@@ -2045,7 +2045,7 @@ void func_800C2E24(SVECTOR* position, MATRIX* m, int scale)
                 u_long* ot;
 
                 posY = vs_getRGB0Raw(primLineF2SemiTrans, (y0 >> 1) << 8);
-                ot = (u_long*)vs_scratch.depthOt + z;
+                ot = vs_scratch.depthOt + z;
                 z = fx0 >> 16;
                 x = spanCounts[y0];
 

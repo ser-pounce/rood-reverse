@@ -1181,7 +1181,7 @@ static int equipMenu(int initialize)
 
         ashleyRenderState = 1;
 
-        continueMenuTransition(selectedRow + 9);
+        continueMenuTransition(menuItemsLevel1 + selectedRow - 1);
 
         itemCategoryIconsEnabled = 0;
         statusCommandState = 0;

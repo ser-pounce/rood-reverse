@@ -1923,7 +1923,7 @@ void renderTextureFadeIn(int x, int y, int texIndex, int brightness)
 
     scratch = VS_SCRATCH;
 
-    AddPrim(scratch->depthOt - 0x1C, poly++);
+    AddPrim(scratch->depthOt - 7, poly++);
 
     scratch->nextPrim = poly;
 }
@@ -1960,7 +1960,7 @@ void renderTextureFadeInClut(int x, int y, int texIndex, int brightness, int clu
 
     scratch = VS_SCRATCH;
 
-    AddPrim(scratch->depthOt - 0x1C, poly++);
+    AddPrim(scratch->depthOt - 7, poly++);
 
     scratch->nextPrim = poly;
 }
@@ -2050,7 +2050,7 @@ static void renderStatWheel(int x, int y, int timer, int arg3)
         area = p->nextPrim;
 
         SetDrawArea(area, &vs_main_drawEnv[(vs_main_frameBuf + 1) & 1].clip);
-        AddPrim(p->depthOt - 0x1C, area++);
+        AddPrim(p->depthOt - 7, area++);
 
         p->nextPrim = area;
 
@@ -2124,7 +2124,7 @@ static void renderStatWheel(int x, int y, int timer, int arg3)
         area = q->nextPrim;
 
         SetDrawArea(area, &sp18);
-        AddPrim(q->depthOt - 0x1C, area++);
+        AddPrim(q->depthOt - 7, area++);
 
         q->nextPrim = area;
     }
@@ -2176,7 +2176,7 @@ void renderPressButtonPrompt(int x, int y, int arg2, int arg3)
 
     p = VS_SCRATCH;
 
-    AddPrim(p->depthOt - 0x1C, poly++);
+    AddPrim(p->depthOt - 7, poly++);
 
     p->nextPrim = poly;
 }
@@ -2210,7 +2210,7 @@ static void renderAnimatedStatWheel(int x, int y, int texId)
             setClut(poly, 816, 511);
             poly->tpage = disMap[texId].tpage | getTPage(0, semiTransparencyFull, 0, 0);
 
-            AddPrim(p->depthOt - 0x1C, poly++);
+            AddPrim(p->depthOt - 7, poly++);
 
             setPolyFT4(poly);
             setXY4(
@@ -2224,7 +2224,7 @@ static void renderAnimatedStatWheel(int x, int y, int texId)
             poly->tpage =
                 disMap[texId].tpage | getTPage(0, semiTransparencySubtract, 0, 0);
 
-            AddPrim(p->depthOt - 0x1C, poly++);
+            AddPrim(p->depthOt - 7, poly++);
 
         } else if (y >= 206) {
 
@@ -2239,7 +2239,7 @@ static void renderAnimatedStatWheel(int x, int y, int texId)
             setClut(poly, 816, 511);
             poly->tpage = disMap[texId].tpage | getTPage(0, semiTransparencyFull, 0, 0);
 
-            AddPrim(p->depthOt - 0x1C, poly++);
+            AddPrim(p->depthOt - 7, poly++);
 
             setPolyFT4(poly);
             setXY4(
@@ -2252,7 +2252,7 @@ static void renderAnimatedStatWheel(int x, int y, int texId)
             poly->tpage =
                 disMap[texId].tpage | getTPage(0, semiTransparencySubtract, 0, 0);
 
-            AddPrim(p->depthOt - 0x1C, poly++);
+            AddPrim(p->depthOt - 7, poly++);
 
         } else {
             setRGB0(poly, 128, 128, 128);
@@ -2260,7 +2260,7 @@ static void renderAnimatedStatWheel(int x, int y, int texId)
             setClut(poly, 800, 511);
             poly->tpage = disMap[texId].tpage;
 
-            AddPrim(p->depthOt - 0x1C, poly++);
+            AddPrim(p->depthOt - 7, poly++);
         }
     }
 

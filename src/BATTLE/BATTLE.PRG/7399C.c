@@ -295,7 +295,7 @@ void func_800DC784(func_800E78F4_t* arg0, int arg1)
     arg0->unk1A4[arg1] = state;
 }
 
-void func_800DC810(D_800F19CC_t2* arg0)
+void func_800DC810(ActionOutcome* arg0)
 {
     Actor* actor = vs_battle_actors[0];
 

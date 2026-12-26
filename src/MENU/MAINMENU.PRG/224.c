@@ -182,8 +182,6 @@ int func_800F9EB8(MATRIX* arg0)
     int _[2];
     int i;
     D_800F4538_t* temp_s1;
-    int new_var2;
-    int new_var3;
     temp_s1 = D_800F4538[1];
 
     if (temp_s1 == NULL) {
@@ -219,8 +217,7 @@ int func_800F9EB8(MATRIX* arg0)
 
     if (temp_s1->unk17FD != 0) {
         vs_Scratch* p = VS_SCRATCH;
-        new_var2 = (temp_s1->unk6F4.otDepth * 4) + 0xC0;
-        p->depthOt += new_var2;
+        p->depthOt += temp_s1->unk6F4.otDepth + 0x30;
 
         applyVector(&temp_s1->unk0.position, temp_s1->unk6F4.x, temp_s1->unk6F4.y,
             temp_s1->unk6F4.z, +=);
@@ -229,8 +226,7 @@ int func_800F9EB8(MATRIX* arg0)
         func_800B28A8(temp_s1, arg0, temp_s1->unk17FD);
 
         p = VS_SCRATCH;
-        new_var3 = (temp_s1->unk6F4.otDepth * 4) + 0xC0;
-        p->depthOt -= new_var3;
+        p->depthOt -= temp_s1->unk6F4.otDepth + 0x30;
 
         applyVector(&temp_s1->unk0.position, temp_s1->unk6F4.x, temp_s1->unk6F4.y,
             temp_s1->unk6F4.z, -=);

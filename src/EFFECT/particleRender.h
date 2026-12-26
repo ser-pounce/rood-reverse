@@ -188,11 +188,9 @@ void VS_PARTICLE_RENDER_FUNCTION(EffectDefinition* effect, func_800FA098_arg1* s
                 prim->poly.code = primPolyGT4SemiTrans;
                 prim->poly.tag = _get_mode(0, 0, 0);
                 prim->drawMode = _get_mode(0, 1, 0);
-                prim->tag =
-                    (((u_long*)vs_scratch.depthOt)[value] & 0xFFFFFF) | 0x0E000000;
-                ((u_long*)vs_scratch.depthOt)[value] =
-                    (((u_long*)vs_scratch.depthOt)[value] & 0xFF000000)
-                    | ((u_long)prim & 0xFFFFFF);
+                prim->tag = (vs_scratch.depthOt[value] & 0xFFFFFF) | 0x0E000000;
+                vs_scratch.depthOt[value] =
+                    (vs_scratch.depthOt[value] & 0xFF000000) | ((u_long)prim & 0xFFFFFF);
                 *(int*)&prim->poly.r0 = *(int*)&color;
                 *(int*)&prim->poly.r1 = *(int*)&color;
                 *(int*)&prim->poly.r2 = *(int*)&color;
@@ -269,10 +267,9 @@ void VS_PARTICLE_RENDER_FUNCTION(EffectDefinition* effect, func_800FA098_arg1* s
         prim->poly.code = primPolyGT4SemiTrans;
         prim->poly.tag = _get_mode(0, 0, 0);
         prim->drawMode = _get_mode(0, 1, 0);
-        prim->tag = (((u_long*)vs_scratch.depthOt)[value] & 0xFFFFFF) | 0x0E000000;
-        ((u_long*)vs_scratch.depthOt)[value] =
-            (((u_long*)vs_scratch.depthOt)[value] & 0xFF000000)
-            | ((u_long)prim & 0xFFFFFF);
+        prim->tag = (vs_scratch.depthOt[value] & 0xFFFFFF) | 0x0E000000;
+        vs_scratch.depthOt[value] =
+            (vs_scratch.depthOt[value] & 0xFF000000) | ((u_long)prim & 0xFFFFFF);
         *(int*)&prim->poly.r0 = *(int*)&color;
         *(int*)&prim->poly.r1 = *(int*)&color;
         *(int*)&prim->poly.r2 = *(int*)&color;

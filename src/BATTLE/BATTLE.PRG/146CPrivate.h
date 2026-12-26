@@ -104,7 +104,7 @@ int freeOverlayBuffer(int owner);
 int itemIdIsInInventory(int);
 int func_8008631C(int arg0, int arg1, int targetActor, int targetLimb, void* arg4);
 int func_800863A4(int arg0, int arg1, int targetActor, int arg3, SVECTOR* arg4,
-    SVECTOR* arg5, D_800F19CC_t2* arg6);
+    SVECTOR* arg5, ActionOutcome* arg6);
 int func_80089104(void);
 int setTileBlocked(int, int, int, int);
 void setEnteredDoor(int door);

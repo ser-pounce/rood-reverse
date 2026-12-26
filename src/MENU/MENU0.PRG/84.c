@@ -171,23 +171,10 @@ enum spellClass {
 
 #define SPELL_COUNT(CLASS) ((int)sizeof(vs_battle_##CLASS##SpellIds))
 
-#define SPELL_MENU_SHORTCUT(CLASS)                                                       \
-    if (mode != spellMenuRun) {                                                          \
-        forceCursorMemory = mode == spellMenuResume;                                     \
-        vs_mainMenu_enterSubmenu(spellClass_##CLASS, 1);                                 \
-        state = init;                                                                    \
-                                                                                         \
-        return 0;                                                                        \
-    }
-
-#define SPELL_MENU_INIT(CLASS, SPELL_NAME)                                               \
+#define SHOW_SPELL_ROWS(CLASS, SPELL_NAME, i, rowCount, forceCursorMemory)               \
     {                                                                                    \
         char const* menuStrings[SPELL_COUNT(CLASS) * 2];                                 \
         int rowTypes[SPELL_COUNT(CLASS)];                                                \
-                                                                                         \
-        if (!vs_battle_shortcutInvoked && !vs_mainmenu_ready()) {                        \
-            break;                                                                       \
-        }                                                                                \
                                                                                          \
         rowCount = 0;                                                                    \
                                                                                          \
@@ -229,7 +216,6 @@ enum spellClass {
             menuStrings, rowTypes);                                                      \
                                                                                          \
         vs_main_settings.cursorMemory = i;                                               \
-        state = handleInput;                                                             \
     }
 
 static char warlockAvailableSpells[18];
@@ -274,12 +260,24 @@ int warlockMagicMenu(enum spellMenuMode mode)
     int rowCount;
     int i;
 
-    SPELL_MENU_SHORTCUT(warlock)
+    if (mode != spellMenuRun) {
+        forceCursorMemory = mode == spellMenuResume;
+        vs_mainMenu_enterSubmenu(spellClass_warlock, 1);
+        state = init;
+
+        return 0;
+    }
 
     switch (state) {
     case init:
-        SPELL_MENU_INIT(
-            warlock, (char*)&magicStrings[magicStrings[i + VS_magic_INDEX_warlockSpells]])
+        if (!vs_battle_shortcutInvoked && !vs_mainmenu_ready()) {
+            break;
+        }
+
+        SHOW_SPELL_ROWS(warlock,
+            (char*)&magicStrings[magicStrings[i + VS_magic_INDEX_warlockSpells]], i,
+            rowCount, forceCursorMemory)
+        state = handleInput;
         break;
 
     case handleInput:
@@ -551,11 +549,23 @@ int CLASS##MagicMenu(enum spellMenuMode mode)                                   
     int i;                                                                               \
     int rowCount;                                                                        \
                                                                                          \
-    SPELL_MENU_SHORTCUT(CLASS)                                                           \
+    if (mode != spellMenuRun) {                                                          \
+        forceCursorMemory = mode == spellMenuResume;                                     \
+        vs_mainMenu_enterSubmenu(spellClass_##CLASS, 1);                                 \
+        state = init;                                                                    \
+                                                                                         \
+        return 0;                                                                        \
+    }                                                                                    \
                                                                                          \
     switch (state) {                                                                     \
     case init:                                                                           \
-        SPELL_MENU_INIT(CLASS, vs_main_actions[actionId].name)                           \
+        if (!vs_battle_shortcutInvoked && !vs_mainmenu_ready()) {                        \
+            break;                                                                       \
+        }                                                                                \
+                                                                                         \
+        SHOW_SPELL_ROWS(CLASS, vs_main_actions[actionId].name, i, rowCount,              \
+            forceCursorMemory)                                                           \
+        state = handleInput;                                                             \
         break;                                                                           \
                                                                                          \
     case handleInput:                                                                    \

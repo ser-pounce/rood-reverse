@@ -33,7 +33,7 @@ static void setMPCost(int id)
     }
 
     flags = vs_battle_getActionFlags(0, id);
-    vs_mainmenu_setActionCost(1, "MP", uiMargin, (flags >> 1) & 1);
+    vs_mainmenu_setActionCost(actionCostLabel, "MP", uiMargin, (flags >> 1) & 1);
 
     cost = vs_main_actions[id].cost;
     MPCostTextBuffer[15] = NULL;
@@ -58,7 +58,7 @@ static void setMPCost(int id)
     MPCostTextBuffer[--i] = '#';
 
     vs_mainmenu_setActionCost(
-        0, &MPCostTextBuffer[i], variableCost * 4 + 72, (flags >> 1) & 1);
+        actionCostValue, &MPCostTextBuffer[i], variableCost * 4 + 72, (flags >> 1) & 1);
 }
 
 static char MPCostDirectTextBuffer[16];
@@ -71,7 +71,7 @@ void setMPCostDirect(int costDecimal, int disabled)
     int cost;
     int i;
 
-    vs_mainmenu_setActionCost(1, "MP", uiMargin, disabled);
+    vs_mainmenu_setActionCost(actionCostLabel, "MP", uiMargin, disabled);
 
     cost = costDecimal;
     i = 15;
@@ -85,7 +85,7 @@ void setMPCostDirect(int costDecimal, int disabled)
 
     MPCostDirectTextBuffer[--i] = '#';
 
-    vs_mainmenu_setActionCost(0, &MPCostDirectTextBuffer[i], 72, disabled);
+    vs_mainmenu_setActionCost(actionCostValue, &MPCostDirectTextBuffer[i], 72, disabled);
 }
 
 u_short magicStrings[] = {

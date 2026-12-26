@@ -652,14 +652,15 @@ void vs_mainMenu_renderMenuRowIcon(int icon, int x, int y)
     }
 }
 
-void vs_mainmenu_setActionCost(int index, char const* text, int xOffset, int disabled)
+void vs_mainmenu_setActionCost(
+    enum actionCostSlot slot, char const* text, int xOffset, int disabled)
 {
     vs_mainMenu_displayActionCost = 1;
 
-    vs_battle_rMemcpy(&textHeaders[index], text, 14);
+    vs_battle_rMemcpy(&textHeaders[slot], text, 14);
 
-    textHeaders[index].disabled = disabled;
-    textHeaders[index].x = xOffset;
+    textHeaders[slot].disabled = disabled;
+    textHeaders[slot].x = xOffset;
 }
 
 /**

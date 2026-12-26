@@ -25,7 +25,7 @@ static void setRiskCost(int id)
     int i;
     int cost;
 
-    vs_mainmenu_setActionCost(1, "RISK", uiMargin, 0);
+    vs_mainmenu_setActionCost(actionCostLabel, "RISK", uiMargin, 0);
 
     cost = vs_main_actions[id].cost;
     stringBuffer[15] = 0;
@@ -42,7 +42,7 @@ static void setRiskCost(int id)
     --i;
     stringBuffer[i] = '#';
 
-    vs_mainmenu_setActionCost(0, &stringBuffer[i], 72, 0);
+    vs_mainmenu_setActionCost(actionCostValue, &stringBuffer[i], 72, 0);
 }
 
 u_short battleAbilityStrings[] = {

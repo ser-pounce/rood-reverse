@@ -446,7 +446,7 @@ void func_80069D78(void)
         ((vs_scratch.firstPersonViewFacing & 0x7FFF) | (renderAllGeometry << 0x10));
 }
 
-static void clearZoneEnemyCache(void)
+static void clearSavedZoneEnemies(void)
 {
     vs_main_savedZoneEnemiesIndex = 0;
     vs_main_bzero(vs_main_savedZoneEnemies, sizeof vs_main_savedZoneEnemies);
@@ -14807,7 +14807,7 @@ void func_80088CAC(void)
     if (vs_main_battleTimer.lifetime == battleTimerClearOnSceneChange) {
         stopBattleTimer();
     }
-    clearZoneEnemyCache();
+    clearSavedZoneEnemies();
 }
 
 void loadMpdLbas(void* arg0, int size)

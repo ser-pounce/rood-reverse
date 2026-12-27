@@ -1803,44 +1803,44 @@ void func_8006CB04(int arg0, SVECTOR* arg1)
 
     if (arg0 < 0x10) {
         int i;
-        int var_s1 = 6;
-        ActionOutcome* temp_s2 = &D_800F19CC->unk854[D_800F19CC->unk0 & 3];
+        int reaction = reactionNone;
+        ActionOutcome* outcome = &D_800F19CC->unk854[D_800F19CC->unk0 & 3];
 
-        for (i = 0; i < temp_s2->targetCount; i++) {
-            if ((temp_s2->targetEffects[i].affected.actor.id == arg0)
-                && (temp_s2->targetEffects[i].kind == 0)) {
-                switch (temp_s2->targetEffects[i].affected.actor.reaction) {
+        for (i = 0; i < outcome->targetCount; i++) {
+            if ((outcome->targetEffects[i].affected.actor.id == arg0)
+                && (outcome->targetEffects[i].kind == 0)) {
+                switch (outcome->targetEffects[i].affected.actor.reaction) {
                 case reactionDamage:
                 case reactionCritical:
-                    var_s1 = 0;
+                    reaction = reactionDamage;
                     break;
                 case reactionRecovery:
-                    var_s1 = 5;
+                    reaction = reactionRecovery;
                     break;
                 case reaction3:
                 case reactionMiss:
-                    if ((D_800E8194[vs_main_actions[temp_s2->actionIndex].unk2_4] == 0)
-                        && (var_s1 == 6)) {
-                        var_s1 = 4;
+                    if ((D_800E8194[vs_main_actions[outcome->actionIndex].unk2_4] == 0)
+                        && (reaction == reactionNone)) {
+                        reaction = reactionMiss;
                     }
                     break;
                 }
-                applyBattleAbilityEffect(&temp_s2->targetEffects[i]);
+                applyBattleAbilityEffect(&outcome->targetEffects[i]);
                 applied = 1;
             }
         }
 
-        switch (var_s1) {
-        case 0:
+        switch (reaction) {
+        case reactionDamage:
             func_8009EA14(arg0, &D_800F19CC->unk29A0.unk8.vec);
             return;
-        case 5:
+        case reactionRecovery:
             if (arg0 == 0) {
                 func_8009E070(0, NULL, 6);
                 return;
             }
             break;
-        case 4:
+        case reactionMiss:
             func_8009DDF4(arg0, &D_800F19CC->unk29A0.unk8.vec);
             return;
         }
@@ -1856,8 +1856,11 @@ void func_8006CB04(int arg0, SVECTOR* arg1)
         }
     }
 
-    // HACK: Needed to stop applied from being optimized out
-    __asm__("" ::"r"(applied));
+#ifndef NON_MATCHING
+    if (applied > 1) {
+        applied = 0;
+    }
+#endif
 }
 
 void func_8006CD60(u_int* arg0, int arg1, int arg2)

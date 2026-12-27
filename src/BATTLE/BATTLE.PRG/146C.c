@@ -446,12 +446,18 @@ void func_80069D78(void)
         ((vs_scratch.firstPersonViewFacing & 0x7FFF) | (renderAllGeometry << 0x10));
 }
 
+/*
+ * Wipes the entire saved enemy state for all zones.
+ */
 static void clearSavedZoneEnemies(void)
 {
     vs_main_savedZoneEnemiesIndex = 0;
     vs_main_bzero(vs_main_savedZoneEnemies, sizeof vs_main_savedZoneEnemies);
 }
 
+/*
+ * Resets the saved enemy state for a single zone.
+ */
 static void forgetZoneEnemies(int mapId, int zndId)
 {
     int i;
@@ -465,6 +471,12 @@ static void forgetZoneEnemies(int mapId, int zndId)
     }
 }
 
+/**
+ * Looks up the saved state of an enemy in the current zone.
+ *
+ * @param spawnIndex The enemy's index in the zone's spawn data.
+ * @return The enemy's saved state, or NULL if not stored.
+ */
 static vs_SavedEnemyState* findSavedEnemy(int spawnIndex)
 {
     int i;
@@ -480,6 +492,13 @@ static vs_SavedEnemyState* findSavedEnemy(int spawnIndex)
     return enemy;
 }
 
+/**
+ * Returns a slot for storing an enemy's state, preferentially reusing one
+ * already assigned for this enemy.
+ *
+ * @param spawnIndex The enemy's index in the zone's spawn data.
+ * @return The enemy's existing entry, or the next slot.
+ */
 static vs_SavedEnemyState* getSavedEnemySlot(int spawnIndex)
 {
     int i;
@@ -506,48 +525,55 @@ static vs_SavedEnemyState* getSavedEnemySlot(int spawnIndex)
     return enemy;
 }
 
-void vs_battle_saveEnemyState(int actorId, int arg1)
+/**
+ * Saves an enemy's stats, statuses and position for the current zone. Does nothing for
+ * actors without a spawn index.
+ *
+ * @param actorId The actor to save.
+ * @param hidden Saved as the enemy's hidden value.
+ */
+void vs_battle_saveEnemyState(int actorId, int hidden)
 {
-    vs_ActorPosition sp10;
+    vs_ActorPosition position;
     int i;
-    vs_SavedEnemyState* temp_v0;
+    vs_SavedEnemyState* state;
     vs_ActorStats* stats;
-    Actor* temp_s0 = vs_battle_actors[actorId];
+    Actor* actor = vs_battle_actors[actorId];
 
-    if ((temp_s0 == NULL) || (temp_s0->unk27 == 0x80)) {
+    if ((actor == NULL) || (actor->unk27 == 0x80)) {
         return;
     }
 
-    stats = temp_s0->stats;
-    temp_v0 = getSavedEnemySlot(temp_s0->unk27);
-    temp_v0->index = temp_s0->unk27 + 1;
-    temp_v0->currentHP = stats->currentHP;
-    temp_v0->maxHP = stats->maxHP;
-    temp_v0->currentMP = stats->currentMP;
-    temp_v0->maxMP = stats->maxMP;
-    temp_v0->strength = stats->totalStrength;
-    temp_v0->intelligence = stats->totalIntelligence;
-    temp_v0->agility = stats->totalAgility;
+    stats = actor->stats;
+    state = getSavedEnemySlot(actor->unk27);
+    state->index = actor->unk27 + 1;
+    state->currentHP = stats->currentHP;
+    state->maxHP = stats->maxHP;
+    state->currentMP = stats->currentMP;
+    state->maxMP = stats->maxMP;
+    state->strength = stats->totalStrength;
+    state->intelligence = stats->totalIntelligence;
+    state->agility = stats->totalAgility;
 
     for (i = 0; i < 6; ++i) {
-        temp_v0->limbHP[i] = stats->limbs[i].hp;
+        state->limbHP[i] = stats->limbs[i].hp;
     }
 
-    temp_v0->statuses = stats->statuses;
+    state->statuses = stats->statuses;
 
     if (vs_battle_getActorFlags(actorId) & 0x01000000) {
-        temp_v0->hidden = arg1;
-        temp_v0->currentHP = 1;
+        state->hidden = hidden;
+        state->currentHP = 1;
     } else {
-        temp_v0->hidden = arg1;
+        state->hidden = hidden;
     }
 
-    temp_v0->actorState = func_800E6694(actorId);
+    state->actorState = func_800E6694(actorId);
 
-    vs_battle_getActorPosition(actorId, &sp10);
-    func_800A36E0(actorId, stats->unk30, &sp10);
+    vs_battle_getActorPosition(actorId, &position);
+    func_800A36E0(actorId, stats->unk30, &position);
 
-    temp_v0->tile = sp10.unk0.unk0;
+    state->tile = position.unk0.unk0;
 }
 
 int insertCombatant(Actor* actor)

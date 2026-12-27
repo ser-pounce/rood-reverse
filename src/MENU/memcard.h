@@ -605,7 +605,7 @@ static int applyLoadedSaveFile(int apply)
         sizeof vs_main_inventoryIndices);
     rMemcpy(&vs_main_spawnPoint, &spmcimg[1].spawnPoint, sizeof vs_main_spawnPoint);
     rMemcpy(&vs_main_scoredata, &spmcimg[1].scoreData, sizeof vs_main_scoredata);
-    vs_main_zoneEnemyCacheIndex = s4->zoneEnemyCacheIndex;
+    vs_main_savedZoneEnemiesIndex = s4->zoneEnemyCacheIndex;
     rMemcpy(
         vs_main_zoneEnemyCache, spmcimg[1].zoneEnemyCache, sizeof vs_main_zoneEnemyCache);
     spmcimg2 = &vs_main_artsStatus;
@@ -716,7 +716,7 @@ static void packageGameSaveData(int targetFile)
     rMemcpy(&savedata->scoreData, &vs_main_scoredata, sizeof savedata->scoreData);
     rMemcpy(&savedata->containerData, &savedata2->containerData,
         sizeof savedata->containerData);
-    savedata->zoneEnemyCacheIndex = vs_main_zoneEnemyCacheIndex;
+    savedata->zoneEnemyCacheIndex = vs_main_savedZoneEnemiesIndex;
     rMemcpy(savedata->zoneEnemyCache, vs_main_zoneEnemyCache,
         sizeof savedata->zoneEnemyCache);
     rMemcpy(&savedata->artsStatus, &vs_main_artsStatus, sizeof savedata->artsStatus);

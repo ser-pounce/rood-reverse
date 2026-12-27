@@ -448,7 +448,7 @@ void func_80069D78(void)
 
 static void clearZoneEnemyCache(void)
 {
-    vs_main_zoneEnemyCacheIndex = 0;
+    vs_main_savedZoneEnemiesIndex = 0;
     vs_main_bzero(vs_main_zoneEnemyCache, sizeof vs_main_zoneEnemyCache);
 }
 
@@ -471,9 +471,9 @@ static vs_SavedEnemyState* findSavedEnemy(int spawnIndex)
     vs_SavedEnemyState* enemy = NULL;
 
     for (i = 0; i < 8; ++i) {
-        if (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i].index
+        if (vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].state[i].index
             == (spawnIndex + 1)) {
-            enemy = &vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i];
+            enemy = &vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].state[i];
         }
     }
 
@@ -488,20 +488,20 @@ static vs_SavedEnemyState* getSavedEnemySlot(int arg0)
     var_a3 = NULL;
 
     for (i = 0; i < 8; ++i) {
-        if (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i].index
+        if (vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].state[i].index
             == (arg0 + 1)) {
-            var_a3 = &vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i];
+            var_a3 = &vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].state[i];
             break;
         }
     }
 
     if (var_a3 == NULL) {
-        i = vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].nextSlot;
-        var_a3 = &vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i];
-        ++vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].nextSlot;
+        i = vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].nextSlot;
+        var_a3 = &vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].state[i];
+        ++vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].nextSlot;
 
-        if (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].nextSlot >= 8) {
-            vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].nextSlot = 0;
+        if (vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].nextSlot >= 8) {
+            vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].nextSlot = 0;
         }
     }
 
@@ -6513,9 +6513,9 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         object.dataAddr = zud->model + (u_long)zud;
         object.modelId = zoneContext.zndEnemies[zudIndex].unk0[2];
 
-        if ((vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].zndId
+        if ((vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].zndId
                 == zoneContext.zndId)
-            && (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].mapId
+            && (vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].mapId
                 == zoneContext.mapId)
             && ((saved = findSavedEnemy(spawn->index)) != NULL)) {
             object.unkC.x = saved->tile.x;
@@ -6633,9 +6633,9 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
 
         actor->unk38 = init->unk2C;
 
-        if ((vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].zndId
+        if ((vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].zndId
                 == zoneContext.zndId)
-            && (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].mapId
+            && (vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].mapId
                 == zoneContext.mapId)
             && ((saved = findSavedEnemy(spawn->index)) != NULL)) {
             actor->stats->currentHP = saved->currentHP;
@@ -15238,7 +15238,7 @@ static void selectZoneEnemyCache(void)
             && (vs_main_zoneEnemyCache[j].zndId == zoneContext.zndId)
             && (vs_main_zoneEnemyCache[j].mapId == zoneContext.mapId)) {
             var_s4 = 1;
-            vs_main_zoneEnemyCacheIndex = j;
+            vs_main_savedZoneEnemiesIndex = j;
             for (i = 0; i < zoneContext.mpdEnemyCount; ++i) {
                 temp_s2 = &zoneContext.mpdEnemies[i];
                 temp_v0 = findSavedEnemy(i);
@@ -15257,20 +15257,20 @@ static void selectZoneEnemyCache(void)
                 i = j;
             }
         }
-        vs_main_zoneEnemyCacheIndex = i;
+        vs_main_savedZoneEnemiesIndex = i;
         vs_main_bzero(&vs_main_zoneEnemyCache[i], sizeof vs_main_zoneEnemyCache[i]);
     }
 
     for (i = 0; i < 4; ++i) {
-        if (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].lru
+        if (vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].lru
             < vs_main_zoneEnemyCache[i].lru) {
             --vs_main_zoneEnemyCache[i].lru;
         }
     }
 
-    vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].lru = 4;
-    vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].zndId = zoneContext.zndId;
-    vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].mapId = zoneContext.mapId;
+    vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].lru = 4;
+    vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].zndId = zoneContext.zndId;
+    vs_main_zoneEnemyCache[vs_main_savedZoneEnemiesIndex].mapId = zoneContext.mapId;
 }
 
 void loadMpdEnemySection(void* data, u_int dataLen)

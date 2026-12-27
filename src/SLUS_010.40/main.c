@@ -1033,7 +1033,7 @@ char vs_main_actionsLearned[32];
 vs_MapStatus vs_main_mapStatus;
 vs_Settings vs_main_settings;
 vs_ArtsStatus vs_main_artsStatus;
-int vs_main_zoneEnemyCacheIndex;
+int vs_main_savedZoneEnemiesIndex;
 vs_CharacterSnapshot vs_main_characterSnapshot;
 vs_Inventory vs_main_inventory;
 vs_Warp vs_main_spawnPoint;

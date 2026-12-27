@@ -1703,7 +1703,7 @@ static void initGameData(void)
     vs_main_bzero(&vs_main_mapStatus, sizeof vs_main_mapStatus);
     vs_main_bzero(&vs_main_gametime, sizeof vs_main_gametime);
     vs_main_bzero(&vs_main_scoredata, sizeof vs_main_scoredata);
-    vs_main_zoneEnemyCacheIndex = 0;
+    vs_main_savedZoneEnemiesIndex = 0;
     vs_main_bzero(vs_main_zoneEnemyCache, sizeof vs_main_zoneEnemyCache);
     vs_main_bzero(&vs_main_artsStatus, sizeof vs_main_artsStatus);
 

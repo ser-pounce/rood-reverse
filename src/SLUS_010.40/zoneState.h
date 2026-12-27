@@ -52,7 +52,7 @@ typedef struct {
 
 // Avoids breaking .bss order
 #ifndef VS_MAIN_INCLUDE
-extern int vs_main_zoneEnemyCacheIndex;
+extern int vs_main_savedZoneEnemiesIndex;
 extern vs_Warp vs_main_spawnPoint;
 extern vs_ZoneEnemyCache vs_main_zoneEnemyCache[4];
 #endif

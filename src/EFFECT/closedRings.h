@@ -310,10 +310,9 @@ int VS_CLOSED_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
                 prim->poly.tpage = texture->tpage;
                 prim->poly.clut = texture->clut;
                 prim->tag =
-                    (((u_long*)vs_scratch.depthOt)[VS_CLOSED_RING_OT_SLOT] & 0xFFFFFF)
-                    | 0x0E000000;
-                ((u_long*)vs_scratch.depthOt)[VS_CLOSED_RING_OT_SLOT] =
-                    (((u_long*)vs_scratch.depthOt)[VS_CLOSED_RING_OT_SLOT] & 0xFF000000)
+                    (vs_scratch.depthOt[VS_CLOSED_RING_OT_SLOT] & 0xFFFFFF) | 0x0E000000;
+                vs_scratch.depthOt[VS_CLOSED_RING_OT_SLOT] =
+                    (vs_scratch.depthOt[VS_CLOSED_RING_OT_SLOT] & 0xFF000000)
                     | (((u_long)prim) & 0xFFFFFF);
             }
 
@@ -346,10 +345,10 @@ int VS_CLOSED_RING_FUNCTION(func_800D4910_t* arg0, u_int arg1, int arg2)
             VS_CLOSED_RING_UV(drawRow, drawColumn)
             prim->poly.tpage = texture->tpage;
             prim->poly.clut = texture->clut;
-            prim->tag = (((u_long*)vs_scratch.depthOt)[VS_CLOSED_RING_OT_SLOT] & 0xFFFFFF)
-                      | 0x0E000000;
-            ((u_long*)vs_scratch.depthOt)[VS_CLOSED_RING_OT_SLOT] =
-                (((u_long*)vs_scratch.depthOt)[VS_CLOSED_RING_OT_SLOT] & 0xFF000000)
+            prim->tag =
+                (vs_scratch.depthOt[VS_CLOSED_RING_OT_SLOT] & 0xFFFFFF) | 0x0E000000;
+            vs_scratch.depthOt[VS_CLOSED_RING_OT_SLOT] =
+                (vs_scratch.depthOt[VS_CLOSED_RING_OT_SLOT] & 0xFF000000)
                 | (((u_long)prim) & 0xFFFFFF);
         }
 

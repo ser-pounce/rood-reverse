@@ -2,25 +2,35 @@
 #include <sys/types.h>
 #include <libgte.h>
 
-typedef struct {
-    u_char targetActor;
-    signed char targetLimb;
-    u_char hitThreshold;
-    u_char unk3;
-    short hp;
-    short mp;
-} func_8008631C_t2;
+enum actorReaction {
+    reactionDamage,
+    reactionCritical,
+    reaction2,
+    reaction3,
+    reactionMiss,
+    reactionRecovery,
+    reactionNone
+};
 
 typedef struct {
-    short value0;
-    short value1;
+    u_char id;
+    signed char limb;
+    u_char hitChance;
+    u_char reaction;
+    short hp;
+    short mp;
+} AffectedActor;
+
+typedef struct {
+    short hp;
+    short armorDp;
 } LimbEffects;
 
 typedef struct {
     union {
-        func_8008631C_t2 hit;
+        AffectedActor actor;
         SVECTOR position;
-    } unk0;
+    } affected;
     short risk;
     short strength;
     short intelligence;
@@ -44,24 +54,21 @@ typedef struct {
     u_int shieldPpEffect : 2;
     u_int unk1C_26 : 2;
     u_int unk1C_28 : 4;
-    union {
-        LimbEffects effects;
-        u_int hp;
-    } limbs[6];
+    LimbEffects limbs[6];
     short weaponDp;
     short weaponPp;
     short armorDp;
     short shieldPp;
     int kind;
-} HitEntity;
+} ActionEffects;
 
 typedef struct {
     u_short actionIndex;
     char unk2;
     char unk3;
-    HitEntity unk4;
+    ActionEffects sourceEffects;
     u_short unk48;
     u_short targetCount;
-    HitEntity targets[30];
+    ActionEffects targetEffects[30];
     SVECTOR unk844;
-} D_800F19CC_t2;
+} ActionOutcome;

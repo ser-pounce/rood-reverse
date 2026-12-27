@@ -5,7 +5,7 @@
 
 // Avoids breaking .bss order
 #ifndef VS_MAIN_INCLUDE
-extern void* vs_main_ot[2];
+extern u_long* vs_main_ot[2];
 extern short vs_main_screenX;
 extern short vs_main_screenWidth;
 extern short vs_main_screenY;

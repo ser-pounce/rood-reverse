@@ -29,7 +29,7 @@ static void drawOk(int row, int brightness)
 {
     vs_battle_renderTextRawColor("OK", vs_getXY(175, row * 16 + 32),
         ((rsin(brightness * 8) >> 5) + 64) * vs_getRGB888(1, 1, 1),
-        vs_scratch.depthOt - 0xC);
+        vs_scratch.depthOt - 3);
 }
 
 /**
@@ -1773,7 +1773,7 @@ static int attachGemsMenu(int arg0)
             menuItem->state = menuItemStateSlideRightEdge;
             menuItem->w = 164;
             menuItem->targetPosition = 16;
-            menuItem = vs_battle_getMenuItem(selectedRow + 9);
+            menuItem = vs_battle_getMenuItem(menuItemsLevel1 + selectedRow - 1);
             menuItem->state = menuItemStateSlideXY;
             menuItem->targetPosition = 155;
             menuItem->targetY = menuTopY;
@@ -1791,7 +1791,7 @@ static int attachGemsMenu(int arg0)
             menuItem->rowIcon = var_a2;
 
             copyMenuItem(0, menuItemsSecondary);
-            copyMenuItem(selectedRow + 9, menuItemsLevel1);
+            copyMenuItem(menuItemsLevel1 + selectedRow - 1, menuItemsLevel1);
 
             var_s2 = availableItems[selectedRow];
             combiningItem = var_s2 - 1;
@@ -2200,7 +2200,7 @@ static int disassembleMenu(int arg0)
         menuItem->state = menuItemStateSlideRightEdge;
         menuItem->w = 164;
         menuItem->targetPosition = 16;
-        menuItem = vs_battle_getMenuItem(selectedRow + 9);
+        menuItem = vs_battle_getMenuItem(menuItemsLevel1 + selectedRow - 1);
         menuItem->state = menuItemStateSlideXY;
         menuItem->targetPosition = 155;
         menuItem->targetY = menuTopY;
@@ -2212,7 +2212,7 @@ static int disassembleMenu(int arg0)
         }
         vs_battle_getMenuItem(0)->rowIcon = isShield != 0 ? 27 : 24;
         copyMenuItem(0, menuItemsSecondary);
-        copyMenuItem(selectedRow + 9, menuItemsLevel1);
+        copyMenuItem(menuItemsLevel1 + selectedRow - 1, menuItemsLevel1);
         selectedItem = availableItems[selectedRow];
         combiningItem = selectedItem - 1;
         if (isShield != 0) {
@@ -2451,7 +2451,7 @@ static int renameWeaponMenu(int arg0)
         menuItem->state = menuItemStateSlideRightEdge;
         menuItem->w = 164;
         menuItem->targetPosition = 16;
-        menuItem = vs_battle_getMenuItem(selectedRow + 9);
+        menuItem = vs_battle_getMenuItem(menuItemsLevel1 + selectedRow - 1);
         menuItem->state = menuItemStateSlideXY;
         menuItem->targetPosition = 155;
         menuItem->targetY = menuTopY;
@@ -2461,7 +2461,7 @@ static int renameWeaponMenu(int arg0)
         if (vs_mainmenu_ready() != 0) {
             vs_battle_getMenuItem(0)->rowIcon = 24;
             copyMenuItem(0, menuItemsSecondary);
-            copyMenuItem(selectedRow + 9, menuItemsLevel1);
+            copyMenuItem(menuItemsLevel1 + selectedRow - 1, menuItemsLevel1);
             itemId = availableItems[selectedRow];
             combiningItem = itemId - 1;
             vs_mainMenu_setStatsFromWeapon(itemId);

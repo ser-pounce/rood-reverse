@@ -739,7 +739,7 @@ static void renderStatBar(int colorIndex, int current, int max, int xy)
     current <<= 6;
 
     vs_battle_renderStatBar(
-        colorIndex & 0xFF, ((current + max) - 1) / max, vs_scratch.depthOt - 0xC, xy);
+        colorIndex & 0xFF, ((current + max) - 1) / max, vs_scratch.depthOt - 3, xy);
 }
 
 /**
@@ -750,7 +750,7 @@ static void renderBasicStats(void)
     int i;
     int y;
     vs_ActorStats* stats = vs_battle_actors[selectedActor - 1]->stats;
-    u_long* insertBefore = vs_scratch.depthOt - 0xC;
+    u_long* insertBefore = vs_scratch.depthOt - 3;
 
     switch (renderBasicStatsState) {
     case 0:
@@ -940,14 +940,14 @@ static void renderStatusIcons(vs_ActorStats* stats, int animationStep)
             if (i >= new_var) {
                 // Element indicator
                 vs_battle_setSpriteDefaultTexPage(128, ((x + 8) & 0xFFFF) | y,
-                    vs_getWH(8, 8), vs_scratch.depthOt - 8)[4] =
+                    vs_getWH(8, 8), vs_scratch.depthOt - 2)[4] =
                     ((((i & 3) * 8) + vs_uiUV(elementAir))
                         | (vs_uiGetClutAt(VS_UI_CLUT_18) << 16));
             }
 
             // Nasty match hack
             stats = (vs_ActorStats*)vs_battle_setSpriteDefaultTexPage(
-                128, (x & 0xFFFF) | y, vs_getWH(16, 16), vs_scratch.depthOt - 8);
+                128, (x & 0xFFFF) | y, vs_getWH(16, 16), vs_scratch.depthOt - 2);
 
             // 0x0F0F906A = Flags for toggling the icon palette
             ((u_long*)stats)[4] =

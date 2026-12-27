@@ -650,10 +650,9 @@ static void VS_TRAIL_RENDER_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1*
                 setcode(&prim->poly, primPolyGT4SemiTrans);
                 prim->poly.tag = _get_mode(0, 0, 0);
                 prim->drawMode = _get_mode(0, 1, 0);
-                prim->tag = (((u_long*)vs_scratch.depthOt)[dx] & 0xFFFFFF) | 0x0E000000;
-                ((u_long*)vs_scratch.depthOt)[dx] =
-                    (((u_long*)vs_scratch.depthOt)[dx] & 0xFF000000)
-                    | ((u_long)prim & 0xFFFFFF);
+                prim->tag = (vs_scratch.depthOt[dx] & 0xFFFFFF) | 0x0E000000;
+                vs_scratch.depthOt[dx] =
+                    (vs_scratch.depthOt[dx] & 0xFF000000) | ((u_long)prim & 0xFFFFFF);
                 memcpy(&prim->poly.r0, &quad.poly.r0, 4);
                 memcpy(&prim->poly.r1, &quad.poly.r1, 4);
                 memcpy(&prim->poly.r2, &quad.poly.r0, 4);
@@ -702,9 +701,9 @@ static void VS_TRAIL_RENDER_FUNCTION(EffectDefinition* arg0, func_800FA098_arg1*
         setcode(&prim->poly, primPolyGT4SemiTrans);
         prim->poly.tag = _get_mode(0, 0, 0);
         prim->drawMode = _get_mode(0, 1, 0);
-        prim->tag = (((u_long*)vs_scratch.depthOt)[dx] & 0xFFFFFF) | 0x0E000000;
-        ((u_long*)vs_scratch.depthOt)[dx] =
-            (((u_long*)vs_scratch.depthOt)[dx] & 0xFF000000) | ((u_long)prim & 0xFFFFFF);
+        prim->tag = (vs_scratch.depthOt[dx] & 0xFFFFFF) | 0x0E000000;
+        vs_scratch.depthOt[dx] =
+            (vs_scratch.depthOt[dx] & 0xFF000000) | ((u_long)prim & 0xFFFFFF);
         memcpy(&prim->poly.r0, &quad.poly.r0, 4);
         memcpy(&prim->poly.r1, &quad.poly.r1, 4);
         memcpy(&prim->poly.r2, &quad.poly.r0, 4);

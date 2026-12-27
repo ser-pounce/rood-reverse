@@ -147,7 +147,7 @@ static void renderRenameMenu(int xOffset)
     // Seemingly no purpose, perhaps an unimplemented animation
     static char D_80105EF4 = 0;
 
-    u_int* sp18;
+    u_long* sp18;
     int x;
     int y;
     int j;
@@ -156,7 +156,7 @@ static void renderRenameMenu(int xOffset)
     u_long* prim;
     int counter;
 
-    sp18 = (u_int*)vs_scratch.depthOt - 1;
+    sp18 = vs_scratch.depthOt - 1;
 
     vs_mainmenu_renderButton(buttonIdCross, (-xOffset + 16), 50, 0);
     vs_mainmenu_renderButton(buttonIdSquare, (-xOffset + 16), 66, 0);
@@ -214,7 +214,7 @@ static void renderRenameMenu(int xOffset)
 
         while ((j = *commandString++) != vs_char_terminator) {
             vs_battle_printVariableWidthFontChar(
-                j, x - xOffset, 84 - (i * 16), vs_scratch.depthOt - 0x14);
+                j, x - xOffset, 84 - (i * 16), vs_scratch.depthOt - 5);
 
             x += 6;
         }
@@ -231,7 +231,7 @@ static void renderRenameMenu(int xOffset)
             int new_var3 = (j * 6 + 0xA2);
 
             vs_battle_printVariableWidthFontChar(
-                counter, xOffset + new_var3, 0x30, vs_scratch.frontOt - 8);
+                counter, xOffset + new_var3, 0x30, vs_scratch.frontOt - 2);
         }
     }
 
@@ -278,7 +278,7 @@ static void renderRenameMenu(int xOffset)
         prim[8] = 0;
         prim[9] = vs_getRGB888(0, 1, 30);
 
-        ((u_long*)vs_scratch.frontOt)[0] = vs_getTagAddr(prim);
+        vs_scratch.frontOt[0] = vs_getTagAddr(prim);
         vs_scratch.nextPrim = prim + 10;
 
         if (++D_80105EF4 >= 12) {
@@ -294,7 +294,7 @@ static void renderRenameMenu(int xOffset)
             int temp_s8 = (xOffset + 0x82);
 
             vs_battle_printVariableWidthFontChar(commandString[i * 15 + j],
-                temp_s8 + j * 12, (i * 16) + 78, vs_scratch.frontOt - 8);
+                temp_s8 + j * 12, (i * 16) + 78, vs_scratch.frontOt - 2);
         }
     }
 

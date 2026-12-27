@@ -89,7 +89,7 @@ typedef struct {
 } func_800DCAA0_t;
 
 typedef struct {
-    D_800F19CC_t2 unk0;
+    ActionOutcome unk0;
     char unk84C[0x180];
     func_800DCAA0_t unk9CC[3][16];
     u_char unkD8C[16][256];
@@ -507,7 +507,7 @@ int func_800DC48C(int, int);
 void func_800DC4F0(func_800DCAA0_t*, vs_Action*);
 void func_800DC574(func_800E78F4_t*, int);
 void func_800DC784(func_800E78F4_t*, int);
-void func_800DC810(D_800F19CC_t2*);
+void func_800DC810(ActionOutcome*);
 void func_800DEEFC(func_800E78F4_t*, int);
 void func_800DFA54(int, int, int, vs_TilePosition*);
 int func_800DFBCC(func_800E78F4_t*, int, int);

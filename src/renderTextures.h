@@ -47,7 +47,7 @@ void renderTextureFadeInTint(int x, int y, int texId, CVECTOR colors[])
 
     p = VS_SCRATCH;
 
-    AddPrim(p->depthOt - 0x1C, poly++);
+    AddPrim(p->depthOt - 7, poly++);
 
     p->nextPrim = poly;
 }
@@ -121,7 +121,7 @@ void renderTexturePopIn(int x, int y, int texId, CVECTOR colors[])
 
         p = VS_SCRATCH;
 
-        AddPrim(p->depthOt - 0x1C, poly++);
+        AddPrim(p->depthOt - 7, poly++);
 
         p->nextPrim = poly;
     }
@@ -158,7 +158,7 @@ void renderTextureWipe(int x, int y, int texId, CVECTOR colors[], int maxX)
 
         scratch = VS_SCRATCH;
 
-        AddPrim(scratch->depthOt - 0x1C, poly++);
+        AddPrim(scratch->depthOt - 7, poly++);
 
         scratch->nextPrim = poly;
         return;
@@ -223,7 +223,7 @@ void renderTextureWipe(int x, int y, int texId, CVECTOR colors[], int maxX)
 
             scratch = VS_SCRATCH;
 
-            AddPrim(scratch->depthOt - 0x1C, poly++);
+            AddPrim(scratch->depthOt - 7, poly++);
         }
 
         scratch = VS_SCRATCH;

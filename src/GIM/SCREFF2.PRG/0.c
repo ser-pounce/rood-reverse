@@ -251,19 +251,19 @@ static int func_800F9DF8(int arg0, int arg1)
          | ((((((rsin(arg0 << 6) * arg1) >> 0xC) * var_s1) >> 6) + 0x70) << 0x10);
 }
 
-static int* func_800F9EBC(int arg0, int arg1, int* arg2, void** arg3)
+static int* func_800F9EBC(int arg0, int arg1, int* arg2, u_long* arg3)
 {
     int var_s2;
 
     for (var_s2 = arg1; var_s2 < arg1 + 4; ++var_s2) {
-        arg2[0] = ((u_long)*arg3 & 0xFFFFFF) | 0x06000000;
+        arg2[0] = (*arg3 & 0xFFFFFF) | 0x06000000;
         arg2[1] = 0x32FFFFFF;
         arg2[2] = arg0;
         arg2[3] = 0xA0A0A0;
         arg2[4] = func_800F9DF8(var_s2 + 1, 0x80);
         arg2[5] = 0xA0A0A0;
         arg2[6] = func_800F9DF8(var_s2, 0x80);
-        *arg3 = (void*)vs_getTagAddr(arg2);
+        *arg3 = vs_getTagAddr(arg2);
         arg2 += 7;
     }
     return arg2;
@@ -274,7 +274,7 @@ void drawScreenEdgeGlow(void)
 {
     int* var_s2;
     int i;
-    void** temp_s4;
+    u_long* temp_s4;
 
     temp_s4 = vs_scratch.frontOt;
     var_s2 = func_800F9EBC(0xE00140, 6, vs_scratch.nextPrim, temp_s4);
@@ -283,7 +283,7 @@ void drawScreenEdgeGlow(void)
     var_s2 = func_800F9EBC(0x140, 0x36, var_s2, temp_s4);
 
     for (i = 0; i < 0x40; ++i) {
-        var_s2[0] = ((u_long)*temp_s4 & 0xFFFFFF) | 0x09000000;
+        var_s2[0] = (*temp_s4 & 0xFFFFFF) | 0x09000000;
         var_s2[1] = 0xE1000220;
         var_s2[2] = 0x3AA0A0A0;
         var_s2[3] = func_800F9DF8(i + 1, 0x80);
@@ -293,7 +293,7 @@ void drawScreenEdgeGlow(void)
         var_s2[7] = func_800F9DF8(i + 1, 0x60);
         var_s2[8] = 0;
         var_s2[9] = func_800F9DF8(i, 0x60);
-        *temp_s4 = (void*)vs_getTagAddr(var_s2);
+        *temp_s4 = vs_getTagAddr(var_s2);
         var_s2 += 10;
     }
     vs_scratch.nextPrim = var_s2;

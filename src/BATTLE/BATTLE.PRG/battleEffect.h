@@ -20,17 +20,17 @@ typedef struct {
         } actor;
         SVECTOR position;
     } value;
-} ActionEffectTarget;
+} VisualEffectTarget;
 
 typedef struct {
     u_short effectId;
     u_char count;
     u_char otherCount;
-    ActionEffectTarget source;
-    ActionEffectTarget targets[16];
+    VisualEffectTarget source;
+    VisualEffectTarget targets[16];
     u_char others[16];
     SVECTOR position;
-} ActionEffectRequest;
+} VisualEffectRequest;
 
 typedef struct func_800D4910_t func_800D4910_t;
 
@@ -268,7 +268,7 @@ typedef struct {
     void* sfxBank;
     void* sampleStream;
     int sampleStreamSlot;
-    ActionEffectRequest* unkD0;
+    VisualEffectRequest* unkD0;
 } D_800F569C_t;
 
 typedef struct {
@@ -351,10 +351,10 @@ typedef struct {
 } D_800F53B8_t4;
 
 typedef struct {
-    ActionEffectTarget unk0;
-    ActionEffectTarget unkC;
-    ActionEffectTarget unk18;
-    ActionEffectTarget unk24;
+    VisualEffectTarget unk0;
+    VisualEffectTarget unkC;
+    VisualEffectTarget unk18;
+    VisualEffectTarget unk24;
     D_800F53B8_t4* unk30;
     func_800D4910_t* unk34;
     short unk38;

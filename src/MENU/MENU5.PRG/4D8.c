@@ -32,11 +32,11 @@
 
 static int loadArmFile(void);
 static int menuManager(void);
-static void snapMapToRoom(vs_Scene* scene, int roomId);
+static void snapMapToRoom(vs_Scene* scene, int roomIndex);
 static void scaleRoomVertices(vs_Scene* scene, int factor);
 static int getCurrentRoomIndex(vs_Scene* scene);
 static void updateRoomIndex(int searchForward);
-static void setCenterpoint(vs_Scene* scene, int roomId);
+static void setCenterpoint(vs_Scene* scene, int roomIndex);
 static void smoothMapToCenterpoint(vs_Scene* scene);
 static void renderScreen(void);
 static void setCamera(void);
@@ -930,7 +930,7 @@ static void renderScreen(void)
     stp = pScratch->nextPrim;
 
     SetDrawStp(stp, 1);
-    AddPrim(pScratch->depthOt + 0x1FFC, stp++);
+    AddPrim(pScratch->depthOt + 0x7FF, stp++);
 
     flags = &vs_main_stateFlags;
     scene = currentScene;
@@ -1196,7 +1196,7 @@ static int renderRoom(int roomIndex, void* roomData, int arg2, int arg3)
         DpqColor(&colorIn, var_s1[var_s3[2]][3], &colorOut0);
         setRGB2(polyG3, colorOut0.r, colorOut0.g, colorOut0.b);
 
-        AddPrim((int*)VS_SCRATCH->depthOt + sp38, polyG3++);
+        AddPrim(VS_SCRATCH->depthOt + sp38, polyG3++);
 
         var_s3 += 4;
     }
@@ -1242,7 +1242,7 @@ static int renderRoom(int roomIndex, void* roomData, int arg2, int arg3)
         DpqColor(&colorIn, var_s1[var_s3[2]][3], &colorOut0);
         setRGB3(polyG4, colorOut0.r, colorOut0.g, colorOut0.b);
 
-        AddPrim((int*)VS_SCRATCH->depthOt + sp38, polyG4++);
+        AddPrim(VS_SCRATCH->depthOt + sp38, polyG4++);
 
         var_s3 += 4;
     }
@@ -1379,7 +1379,7 @@ static int renderRoom(int roomIndex, void* roomData, int arg2, int arg3)
         setRGB0(lineG2, colorOut0.r, colorOut0.g, colorOut0.b);
         setRGB1(lineG2, colorOut1.r, colorOut1.g, colorOut1.b);
 
-        AddPrim((int*)VS_SCRATCH->depthOt + sp38, lineG2++);
+        AddPrim(VS_SCRATCH->depthOt + sp38, lineG2++);
     }
 
     tile = (TILE*)lineG2;
@@ -1470,7 +1470,7 @@ static int renderRoom(int roomIndex, void* roomData, int arg2, int arg3)
                         ((var_s1[var_s3[0]][0] - 8) & 0xFFFF)
                             | ((var_s1[var_s3[0]][1] << 16) + 0xFFF80000),
                         *((menuFramesCounter & 0xF) + (new_var = ashleyIconBrightness)),
-                        VS_SCRATCH->depthOt + 32);
+                        VS_SCRATCH->depthOt + 8);
                     break;
 
                 case 1:
@@ -1498,7 +1498,7 @@ static int renderRoom(int roomIndex, void* roomData, int arg2, int arg3)
                 setWH(tile, 3, 1);
                 setRGB0(tile, colorIn.r, colorIn.g, colorIn.b);
 
-                AddPrim((int*)VS_SCRATCH->depthOt + sp38, tile++);
+                AddPrim(VS_SCRATCH->depthOt + sp38, tile++);
 
                 setTile(tile);
                 setXY0(tile, var_s1[var_s3[0]][0], var_s1[var_s3[0]][1] - 1);
@@ -1507,7 +1507,7 @@ static int renderRoom(int roomIndex, void* roomData, int arg2, int arg3)
 
                 s2 = VS_SCRATCH;
 
-                AddPrim(((int*)s2->depthOt) + sp38, tile++);
+                AddPrim(s2->depthOt + sp38, tile++);
             }
         }
     }
@@ -1517,7 +1517,7 @@ static int renderRoom(int roomIndex, void* roomData, int arg2, int arg3)
     return 1;
 }
 
-static void snapMapToRoom(vs_Scene* scene, int roomId)
+static void snapMapToRoom(vs_Scene* scene, int roomIndex)
 {
     SVECTOR maxCorner;
     SVECTOR minCorner;
@@ -1537,7 +1537,7 @@ static void snapMapToRoom(vs_Scene* scene, int roomId)
     minCorner.vy = -0x8000;
     minCorner.vz = -0x8000;
 
-    roomVertices = room[roomId].dataAddress;
+    roomVertices = room[roomIndex].dataAddress;
     roomCount = scene->roomCount;
     vertexCount = roomVertices->vertexCount;
     vector = roomVertices->vertices;
@@ -1584,7 +1584,7 @@ static void snapMapToRoom(vs_Scene* scene, int roomId)
     centerPoint.vy = 0;
 }
 
-static void setCenterpoint(vs_Scene* scene, int roomId)
+static void setCenterpoint(vs_Scene* scene, int roomIndex)
 {
     SVECTOR maxCorner;
     SVECTOR minCorner;
@@ -1603,7 +1603,7 @@ static void setCenterpoint(vs_Scene* scene, int roomId)
     minCorner.vy = -0x8000;
     minCorner.vz = -0x8000;
 
-    roomVertices = room[roomId].dataAddress;
+    roomVertices = room[roomIndex].dataAddress;
     roomCount = scene->roomCount;
     vertexCount = roomVertices->vertexCount;
     vector = roomVertices->vertices;
@@ -1811,7 +1811,7 @@ static void darkenBackground(void)
     setWH(sprt, 192, 240);
     setUV0(sprt, 0, 0);
     setClut(sprt, 0, 0);
-    AddPrim(pScratch1->depthOt + 0x7FE * 4, sprt++);
+    AddPrim(pScratch1->depthOt + 0x7FE, sprt++);
     VS_SCRATCH->nextPrim = sprt;
 
     if (vs_main_frameBuf != 0) {
@@ -1830,7 +1830,7 @@ static void darkenBackground(void)
     setClut(sprt, 0, 0);
 
     pScratch2 = VS_SCRATCH;
-    AddPrim(pScratch2->depthOt + 0x7FE * 4, sprt++);
+    AddPrim(pScratch2->depthOt + 0x7FE, sprt++);
     pScratch2->nextPrim = sprt;
 
     if (vs_main_frameBuf != 0) {
@@ -1924,7 +1924,7 @@ static void applyPalingScreenEffect(void)
         setUV0(sprt, 0, y);
         setClut(sprt, 0, 0);
 
-        AddPrim(new_var->depthOt + 0x20, sprt++);
+        AddPrim(new_var->depthOt + 8, sprt++);
 
         new_var->nextPrim = sprt;
 
@@ -1959,7 +1959,7 @@ static void applyPalingScreenEffect(void)
         setWH(sprt, 128, 1);
         setUV0(sprt, 0, y);
 
-        AddPrim(new_var->depthOt + 0x20, sprt++);
+        AddPrim(new_var->depthOt + 8, sprt++);
 
         new_var->nextPrim = sprt;
 
@@ -1984,7 +1984,7 @@ static void drawUIControlsBackground(int x, int y, int w, int h)
         setXY2(line, x, i, x + lineW - 1, i);
         setRGB0(line, 0x40, 0x38, 0x20);
         setRGB1(line, 0x10, 0x10, 8);
-        AddPrim((int*)VS_SCRATCH->depthOt + 7, line++);
+        AddPrim(VS_SCRATCH->depthOt + 7, line++);
     }
     x += 2;
     y += 2;
@@ -1993,7 +1993,7 @@ static void drawUIControlsBackground(int x, int y, int w, int h)
     setXY4(poly, x, y, x + w - 1, y, x, y + h - 1, x + w - h, y + h - 1);
     setRGB0(poly, 0, 0, 0);
     pScratch = VS_SCRATCH;
-    AddPrim(pScratch->depthOt + 28, poly++);
+    AddPrim(pScratch->depthOt + 7, poly++);
     pScratch->nextPrim = poly;
 }
 
@@ -2038,11 +2038,11 @@ static void drawUIControls(void)
         int index = uiXOffset;
         vs_Scratch* s1 = VS_SCRATCH;
 
-        vs_mainmenu_renderButton(buttonIdL1, index + 8, 15, s1->depthOt + 24);
-        vs_mainmenu_renderButton(buttonIdR1, uiXOffset + 64, 15, s1->depthOt + 24);
-        vs_mainmenu_renderButton(buttonIdL2, uiXOffset + 8, 33, s1->depthOt + 24);
-        vs_mainmenu_renderButton(buttonIdR2, uiXOffset + 8, 52, s1->depthOt + 24);
-        vs_mainmenu_renderButton(buttonIdCircle, uiXOffset + 8, 70, s1->depthOt + 24);
+        vs_mainmenu_renderButton(buttonIdL1, index + 8, 15, s1->depthOt + 6);
+        vs_mainmenu_renderButton(buttonIdR1, uiXOffset + 64, 15, s1->depthOt + 6);
+        vs_mainmenu_renderButton(buttonIdL2, uiXOffset + 8, 33, s1->depthOt + 6);
+        vs_mainmenu_renderButton(buttonIdR2, uiXOffset + 8, 52, s1->depthOt + 6);
+        vs_mainmenu_renderButton(buttonIdCircle, uiXOffset + 8, 70, s1->depthOt + 6);
 
         switch (menuCommandsState) {
         case 0: {
@@ -2050,15 +2050,15 @@ static void drawUIControls(void)
             vs_Scratch* s0 = VS_SCRATCH;
 
             vs_battle_renderTextRawColor(
-                "BACK", v, vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                "BACK", v, vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             vs_battle_renderTextRawColor("NEXT", vs_getXY(uiXOffset + 84, 18),
-                vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             vs_battle_renderTextRawColor("ROTATION", vs_getXY(uiXOffset + 28, 36),
-                vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             vs_battle_renderTextRawColor("ZOOM", vs_getXY(uiXOffset + 28, 54),
-                vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             vs_battle_renderTextRawColor("MENU", vs_getXY(uiXOffset + 28, 72),
-                vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             break;
         }
 
@@ -2067,15 +2067,15 @@ static void drawUIControls(void)
             vs_Scratch* s0 = VS_SCRATCH;
 
             vs_battle_renderTextRawColor(
-                "BACK", v, vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                "BACK", v, vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             vs_battle_renderTextRawColor("NEXT", vs_getXY(uiXOffset + 84, 18),
-                vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             vs_battle_renderTextRawColor("ROTATION", vs_getXY(uiXOffset + 28, 36),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("ZOOM", vs_getXY(uiXOffset + 28, 54),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("MENU", vs_getXY(uiXOffset + 28, 72),
-                vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             break;
         }
 
@@ -2084,15 +2084,15 @@ static void drawUIControls(void)
             vs_Scratch* s0 = VS_SCRATCH;
 
             vs_battle_renderTextRawColor(
-                "BACK", v, vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                "BACK", v, vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("NEXT", vs_getXY(uiXOffset + 84, 18),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("ROTATION", vs_getXY(uiXOffset + 28, 36),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("ZOOM", vs_getXY(uiXOffset + 28, 54),
-                vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             vs_battle_renderTextRawColor("MENU", vs_getXY(uiXOffset + 28, 72),
-                vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             break;
         }
 
@@ -2101,15 +2101,15 @@ static void drawUIControls(void)
             vs_Scratch* s0 = VS_SCRATCH;
 
             vs_battle_renderTextRawColor(
-                "BACK", v, vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                "BACK", v, vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("NEXT", vs_getXY(uiXOffset + 84, 18),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("ROTATION", vs_getXY(uiXOffset + 28, 36),
-                vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             vs_battle_renderTextRawColor("ZOOM", vs_getXY(uiXOffset + 28, 54),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("MENU", vs_getXY(uiXOffset + 28, 72),
-                vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             break;
         }
 
@@ -2118,15 +2118,15 @@ static void drawUIControls(void)
             vs_Scratch* s0 = VS_SCRATCH;
 
             vs_battle_renderTextRawColor(
-                "BACK", v, vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                "BACK", v, vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("NEXT", vs_getXY(uiXOffset + 84, 18),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("ROTATION", vs_getXY(uiXOffset + 28, 36),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("ZOOM", vs_getXY(uiXOffset + 28, 54),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("MENU", vs_getXY(uiXOffset + 28, 72),
-                vs_getRGB888(128, 128, 128), s0->depthOt + 24);
+                vs_getRGB888(128, 128, 128), s0->depthOt + 6);
             break;
         }
 
@@ -2135,15 +2135,15 @@ static void drawUIControls(void)
             vs_Scratch* s0 = VS_SCRATCH;
 
             vs_battle_renderTextRawColor(
-                "BACK", v, vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                "BACK", v, vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("NEXT", vs_getXY(uiXOffset + 84, 18),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("ROTATION", vs_getXY(uiXOffset + 28, 36),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("ZOOM", vs_getXY(uiXOffset + 28, 54),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             vs_battle_renderTextRawColor("MENU", vs_getXY(uiXOffset + 28, 72),
-                vs_getRGB888(32, 32, 32), s0->depthOt + 24);
+                vs_getRGB888(32, 32, 32), s0->depthOt + 6);
             break;
         }
         }
@@ -2159,7 +2159,7 @@ static void drawUIControls(void)
 
     } else {
         vs_battle_renderTextRawColor("JAMMING", vs_getXY(uiXOffset + 28, 18),
-            vs_getRGB888(128, 128, 128), VS_SCRATCH->depthOt + 24);
+            vs_getRGB888(128, 128, 128), VS_SCRATCH->depthOt + 6);
     }
 }
 
@@ -2188,7 +2188,7 @@ static void renderIcon(int id, int x, int y)
     vs_uiSetTPage(poly, 0, tex0);
     vs_uiSetClutAt(poly, VS_UI_CLUT_1);
 
-    AddPrim(scratch->depthOt + 28, poly++);
+    AddPrim(scratch->depthOt + 7, poly++);
     scratch->nextPrim = poly;
 }
 
@@ -2215,7 +2215,7 @@ static void func_80107630(int x, int y, int id)
 
     temp = s6 & 0x7F;
 
-    AddPrim(new_var->depthOt + 28, poly++);
+    AddPrim(new_var->depthOt + 7, poly++);
 
     y += rect0->h;
     rect1 = &lockLabelRects[id];
@@ -2229,7 +2229,7 @@ static void func_80107630(int x, int y, int id)
     vs_uiSetTPage(poly, 0, tex0);
     vs_uiSetClutAt(poly, VS_UI_CLUT_2);
 
-    AddPrim(new_var->depthOt + 28, poly++);
+    AddPrim(new_var->depthOt + 7, poly++);
 
     new_var->nextPrim = poly;
 
@@ -2279,7 +2279,7 @@ static void insertLine(int x0, int y0, int x1, int y1)
     setXY2(line, x0, y0, x1, y1);
     setRGB0(line, 128, 128, 128);
 
-    AddPrim((u_long*)p->depthOt + 8, line++);
+    AddPrim(p->depthOt + 8, line++);
 
     p->nextPrim = line;
 }
@@ -2324,7 +2324,7 @@ static void renderCompass(int x, int y, int angle)
 
         new_var3 = VS_SCRATCH;
 
-        AddPrim(new_var3->depthOt + 28, poly++);
+        AddPrim(new_var3->depthOt + 7, poly++);
     }
 
     computeRotatedRect(x, y, 39, 39, angle + 0x200);
@@ -2349,7 +2349,7 @@ static void renderCompass(int x, int y, int angle)
 
         new_var3 = VS_SCRATCH;
 
-        AddPrim(new_var3->depthOt + 0x18, poly++);
+        AddPrim(new_var3->depthOt + 6, poly++);
 
         setPolyFT4(poly);
         setSemiTrans(poly, 1);
@@ -2371,7 +2371,7 @@ static void renderCompass(int x, int y, int angle)
 
         new_var3 = VS_SCRATCH;
 
-        AddPrim(new_var3->depthOt + 0x18, poly++);
+        AddPrim(new_var3->depthOt + 6, poly++);
     }
 
     computeRotatedRect(x, y, 15, 15, (angle - cameraAngles.vz) + 0x200);
@@ -2393,7 +2393,7 @@ static void renderCompass(int x, int y, int angle)
     new_var2 = VS_SCRATCH;
     new_var3 = VS_SCRATCH;
 
-    AddPrim(new_var3->depthOt + 0x18, poly++);
+    AddPrim(new_var3->depthOt + 6, poly++);
 
     new_var2->nextPrim = poly;
 }

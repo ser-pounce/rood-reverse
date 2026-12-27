@@ -924,23 +924,23 @@ static void updateLootList(void)
 
     if (i >= lootListCount) {
         i = lootListCount - 1;
-        lootListOffset = lootListCount - 8;
-        selectedLoot = 7;
+        lootListOffset = lootListCount - menuVisibleRows(2);
+        selectedLoot = menuVisibleRows(2) - 1;
     }
 
-    if (lootListCount < 9) {
+    if (lootListCount <= menuVisibleRows(2)) {
         selectedLoot = i;
         lootListOffset = 0;
         return;
     }
 
-    newOffset = lootListCount - 8;
+    newOffset = lootListCount - menuVisibleRows(2);
     if (newOffset < lootListOffset) {
         lootListOffset = newOffset;
         selectedLoot = i - newOffset;
     }
 
-    if ((selectedLoot == 7) && (i != (lootListCount - 1))) {
+    if ((selectedLoot == menuVisibleRows(2) - 1) && (i != (lootListCount - 1))) {
         selectedLoot -= 1;
         lootListOffset = lootListOffset + 1;
     }
@@ -1211,8 +1211,8 @@ static void displayCurrentLoot(int x)
         menuItem->state = menuItemStateInactive;
     }
 
-    if (count > 8) {
-        count = 8;
+    if (count > menuVisibleRows(2)) {
+        count = menuVisibleRows(2);
     }
 
     for (i = 0; i < count;) {
@@ -1300,7 +1300,8 @@ static void displayCurrentLoot(int x)
             }
         }
 
-        if ((i == 7) && (lootListOffset != (lootListCount - 8))) {
+        if ((i == menuVisibleRows(2) - 1)
+            && (lootListOffset != (lootListCount - menuVisibleRows(2)))) {
             menuItem->isScrollable = 2;
         }
 
@@ -1760,7 +1761,7 @@ static int processLootMenu(int initialize)
             i = lootIndex;
 
             if (vs_main_buttonRepeat & PADLup) {
-                if (lootListCount < 9) {
+                if (lootListCount <= menuVisibleRows(2)) {
                     if (selectedLoot == 0) {
                         selectedLoot = lootListCount - 1;
                     } else {
@@ -1770,8 +1771,8 @@ static int processLootMenu(int initialize)
                     if (lootListOffset == 0) {
                         if (selectedLoot == 0) {
                             if (vs_main_buttonsPressed.all & PADLup) {
-                                selectedLoot = 7;
-                                lootListOffset = lootListCount - 8;
+                                selectedLoot = menuVisibleRows(2) - 1;
+                                lootListOffset = lootListCount - menuVisibleRows(2);
                             }
                         } else {
                             --selectedLoot;
@@ -1787,14 +1788,14 @@ static int processLootMenu(int initialize)
             }
 
             if (vs_main_buttonRepeat & PADLdown) {
-                if (lootListCount < 9) {
+                if (lootListCount <= menuVisibleRows(2)) {
                     if (selectedLoot == (lootListCount - 1)) {
                         selectedLoot = 0;
                     } else {
                         ++selectedLoot;
                     }
-                } else if (lootListOffset == (lootListCount - 8)) {
-                    if (selectedLoot == 7) {
+                } else if (lootListOffset == (lootListCount - menuVisibleRows(2))) {
+                    if (selectedLoot == menuVisibleRows(2) - 1) {
                         if (vs_main_buttonsPressed.all & PADLdown) {
                             selectedLoot = 0;
                             lootListOffset = 0;
@@ -1802,7 +1803,7 @@ static int processLootMenu(int initialize)
                     } else {
                         ++selectedLoot;
                     }
-                } else if (selectedLoot == 6) {
+                } else if (selectedLoot == menuVisibleRows(2) - 2) {
                     ++lootListOffset;
                 } else {
                     ++selectedLoot;

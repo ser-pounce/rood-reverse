@@ -507,7 +507,7 @@ void renderBackground(BackgroundLayout* arg0, int arg1, int arg2, int arg3)
             prim->tpage = arg3 | (tile->colors[1].cd << 7);
             prim->clut = getClut(768, 238);
             buffer += sizeof(POLY_GT4);
-            AddPrim(VS_SCRATCH->depthOt + 0x1FFC, prim++);
+            AddPrim(VS_SCRATCH->depthOt + 0x7FF, prim++);
         }
     }
 
@@ -516,7 +516,7 @@ void renderBackground(BackgroundLayout* arg0, int arg1, int arg2, int arg3)
     setRGB0(background, 0, 0, 0);
     setXY0(background, 0, 0);
     setWH(background, 320, 240);
-    AddPrim(VS_SCRATCH->depthOt + 0x1FFC, background);
+    AddPrim(VS_SCRATCH->depthOt + 0x7FF, background);
     VS_SCRATCH->nextPrim = background + 1;
 }
 
@@ -2081,7 +2081,7 @@ void func_80094B0C(int x, int y, D_800F1BAC_t* p)
             vs_uiV2(digitLarge));
         vs_uiSetTPage(prim, 0, tex0);
         vs_uiSetClut(prim, digitLarge);
-        AddPrim(VS_SCRATCH->depthOt - 20, prim++);
+        AddPrim(VS_SCRATCH->depthOt - 5, prim++);
     }
 
     VS_SCRATCH->nextPrim = prim;
@@ -2103,7 +2103,7 @@ int func_80094E18(int x, int y, D_800F1BAC_t* p)
     vs_uiSetTPage(prim, 0, tex1);
     vs_uiSetClutAt(prim, VS_UI_CLUT_11);
     sign = (sign & 0x8000) ? 0 : 8;
-    AddPrim(VS_SCRATCH->depthOt - 20, prim++);
+    AddPrim(VS_SCRATCH->depthOt - 5, prim++);
     x += rect->w + 4;
     setPolyFT4(prim);
     setXY4(prim, x, y - vs_uiH(fontMinus) / 2, x + vs_uiW(fontMinus),
@@ -2115,7 +2115,7 @@ int func_80094E18(int x, int y, D_800F1BAC_t* p)
     vs_uiSetTPage(prim, 0, tex0);
     vs_uiSetClut(prim, fontMinus);
     setShadeTex(prim, 1);
-    AddPrim(VS_SCRATCH->depthOt - 20, prim++);
+    AddPrim(VS_SCRATCH->depthOt - 5, prim++);
     VS_SCRATCH->nextPrim = prim;
     return width;
 }
@@ -2153,7 +2153,7 @@ static void renderMissLabel(int x, int y, D_800F1BAC_t* label)
             setSemiTrans(prim, 1);
             vs_uiSetTPage(prim, 0, tex0);
             vs_uiSetClutAt(prim, VS_UI_CLUT_2);
-            AddPrim(VS_SCRATCH->depthOt - 20, prim++);
+            AddPrim(VS_SCRATCH->depthOt - 5, prim++);
         }
 
         x += D_800E8640[i].w;
@@ -2255,7 +2255,7 @@ void func_80095258(int x, int y, D_800F1BAC_t* p)
                 vs_uiSetClutAt(prim, VS_UI_CLUT_11);
             }
 
-            AddPrim(VS_SCRATCH->depthOt - 20, prim++);
+            AddPrim(VS_SCRATCH->depthOt - 5, prim++);
         }
 
         x += rects[i]->w;
@@ -2281,7 +2281,7 @@ static void renderStatusTextStrike(int x, int y, int frame)
     prim->tpage = 0x17;
     prim->clut = 0x373E;
     setShadeTex(prim, 1);
-    AddPrim((u_long*)p->depthOt - 5, prim++);
+    AddPrim(p->depthOt - 5, prim++);
     p->nextPrim = prim;
 }
 
@@ -2305,10 +2305,10 @@ static void renderBattleAbilityTimingLabel(int x, int y, D_800F1BAC_t* label)
 
     if (label->unkC != 2) {
         vs_battle_renderTextRawColor(timing[label->unkC], vs_getXY_2(x, y),
-            colors[label->unkC], VS_SCRATCH->depthOt - 16);
+            colors[label->unkC], VS_SCRATCH->depthOt - 4);
     } else {
         vs_battle_renderTextRawColor(success[label->displayTextLen], vs_getXY_2(x, y),
-            vs_getRGB888(64, 128, 64), VS_SCRATCH->depthOt - 16);
+            vs_getRGB888(64, 128, 64), VS_SCRATCH->depthOt - 4);
     }
 }
 
@@ -2330,7 +2330,7 @@ static void renderChainCountLabel(int x, int y, D_800F1BAC_t* label)
     }
 
     vs_battle_renderTextRawColor(
-        text, vs_getXY_2(x, y), vs_getRGB888(160, 64, 16), VS_SCRATCH->depthOt - 16);
+        text, vs_getXY_2(x, y), vs_getRGB888(160, 64, 16), VS_SCRATCH->depthOt - 4);
 }
 
 void func_80095B70(int arg0) { D_800F2270 = arg0; }
@@ -2398,7 +2398,7 @@ void func_80095C18(int actor, int kind)
             z = 2047;
         }
 
-        ot = (u_long*)VS_SCRATCH->depthOt + z;
+        ot = VS_SCRATCH->depthOt + z;
         side = (D_800F2274 >> actor) & 1;
 
         switch (kind) {
@@ -2649,7 +2649,7 @@ static void renderOffscreenPointer(SVECTOR* position, int direction)
         vs_uiV2(offscreenPointer) - 1);
     vs_uiSetTPage(prim, 0, tex0);
     vs_uiSetClutAt(prim, VS_UI_CLUT_13);
-    AddPrim(VS_SCRATCH->depthOt - 16, prim++);
+    AddPrim(VS_SCRATCH->depthOt - 4, prim++);
     VS_SCRATCH->nextPrim = prim;
 }
 
@@ -2747,7 +2747,7 @@ void func_8009695C(int x, int y, D_800F1BAC_t* p)
         D_80069144[p->unkE].y + D_80069144[p->unkE].h);
     vs_uiSetTPage(prim, 0, tex0);
     vs_uiSetClutAt(prim, VS_UI_CLUT_1);
-    AddPrim(VS_SCRATCH->depthOt + 8, prim++);
+    AddPrim(VS_SCRATCH->depthOt + 2, prim++);
 
     x += D_80069144[p->unkE].w + 2;
     setPolyFT4(prim);
@@ -2761,7 +2761,7 @@ void func_8009695C(int x, int y, D_800F1BAC_t* p)
         D_8006917C[p->unkA].y + D_8006917C[p->unkA].h);
     vs_uiSetTPage(prim, 0, tex0);
     vs_uiSetClutAt(prim, VS_UI_CLUT_1);
-    AddPrim(VS_SCRATCH->depthOt + 8, prim++);
+    AddPrim(VS_SCRATCH->depthOt + 2, prim++);
 
     x += D_8006917C[p->unkA].w + 2;
     setPolyFT4(prim);
@@ -2773,7 +2773,7 @@ void func_8009695C(int x, int y, D_800F1BAC_t* p)
         positive * 8 + vs_uiU2(signMinus), vs_uiV2(signMinus));
     vs_uiSetTPage(prim, 0, tex0);
     vs_uiSetClutAt(prim, VS_UI_CLUT_1);
-    AddPrim(VS_SCRATCH->depthOt + 8, prim++);
+    AddPrim(VS_SCRATCH->depthOt + 2, prim++);
 
     x += 2;
     x += p->displayTextLen * 5;
@@ -2796,7 +2796,7 @@ void func_8009695C(int x, int y, D_800F1BAC_t* p)
             vs_uiV2(digitSmall));
         vs_uiSetTPage(prim, 0, tex0);
         vs_uiSetClut(prim, digitSmall);
-        AddPrim(VS_SCRATCH->depthOt + 8, prim++);
+        AddPrim(VS_SCRATCH->depthOt + 2, prim++);
     }
 
     VS_SCRATCH->nextPrim = prim;
@@ -2843,7 +2843,7 @@ static void renderBattleAbilityTimingCue(void)
     setRGB0(prim, 0xF0, 0x40, 0x20);
     vs_uiSetTPage(prim, 0, tex1);
     vs_uiSetClutAt(prim, VS_UI_CLUT_9);
-    AddPrim((u_long*)p->depthOt - 5, prim++);
+    AddPrim(p->depthOt - 5, prim++);
     p->nextPrim = prim;
 }
 

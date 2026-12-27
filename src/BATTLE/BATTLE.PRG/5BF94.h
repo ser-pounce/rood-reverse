@@ -58,7 +58,7 @@ extern vs_TextBox vs_battle_textBoxes[];
 extern u_char vs_battle_miscItemInvoked;
 extern PrintfArgs vs_battle_printfArgs;
 extern vs_MenuState vs_battle_menuState;
-extern ActionEffectRequest D_800F5230;
+extern VisualEffectRequest D_800F5230;
 extern EffectInstance* D_800F53BC;
 extern short D_800F54D0;
 extern D_800F54D8_t D_800F5520[2];

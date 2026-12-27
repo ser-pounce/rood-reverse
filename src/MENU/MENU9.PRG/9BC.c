@@ -1240,7 +1240,7 @@ static void renderEnemyInfoBg(int x, int y, int w, int h, int color)
         setRGB1(
             line, bgColorStops1[color].r, bgColorStops1[color].g, bgColorStops1[color].b);
 
-        AddPrim(VS_SCRATCH->depthOt + 0x1C, line++);
+        AddPrim(VS_SCRATCH->depthOt + 7, line++);
     }
 
     x += 2;
@@ -1253,7 +1253,7 @@ static void renderEnemyInfoBg(int x, int y, int w, int h, int color)
 
     scratch = VS_SCRATCH;
 
-    AddPrim(scratch->depthOt + 0x1C, poly++);
+    AddPrim(scratch->depthOt + 7, poly++);
 
     scratch->nextPrim = poly;
 
@@ -1293,7 +1293,7 @@ static void renderGradientQuad(int x, int y, int w, int h, int color)
     setRGB2(polyG4, r0, g0, b0);
     setRGB3(polyG4, r1, g1, b1);
 
-    AddPrim(scratch->depthOt + 0x1C, polyG4++);
+    AddPrim(scratch->depthOt + 7, polyG4++);
 
     x += 2;
     y += 2;
@@ -1303,7 +1303,7 @@ static void renderGradientQuad(int x, int y, int w, int h, int color)
     setXY4(polyF4, x, y, (x + w) - 1, y, x, (y + h) - 1, (x + w) - 1, (y + h) - 1);
     setRGB0(polyF4, 0, 0, 0);
 
-    AddPrim(scratch->depthOt + 0x1C, polyF4++);
+    AddPrim(scratch->depthOt + 7, polyF4++);
 
     scratch->nextPrim = polyF4;
 
@@ -1328,7 +1328,7 @@ static void renderFooterBg(int x)
     setRGB3(polyG4, 128, 128, 128);
     setSemiTrans(polyG4, 1);
 
-    AddPrim(scratch->depthOt + 0x1C, polyG4++);
+    AddPrim(scratch->depthOt + 7, polyG4++);
 
     polyF4 = (POLY_F4*)polyG4;
 
@@ -1336,7 +1336,7 @@ static void renderFooterBg(int x)
     setXY4(polyF4, 0, x + 8, 320, x + 8, 0, 240, 320, 240);
     setRGB0(polyF4, 0, 0, 0);
 
-    AddPrim(scratch->depthOt + 0x1C, polyF4++);
+    AddPrim(scratch->depthOt + 7, polyF4++);
 
     scratch->nextPrim = polyF4;
 
@@ -1375,14 +1375,14 @@ static void renderTopMenu(int animStep)
     scratch = VS_SCRATCH;
 
     vs_battle_renderTextRawColor("SCORE", (((animStep * 16) - 120) & 0xFFFF) | (16 << 16),
-        vs_getRGB888(128, 128, 128), scratch->depthOt + 0x1C);
+        vs_getRGB888(128, 128, 128), scratch->depthOt + 7);
     vs_battle_renderTextRawColor(sp28, ((animStep * 16) & 0xFFFF) | (16 << 16),
-        vs_getRGB888(128, 128, 128), scratch->depthOt + 0x1C);
+        vs_getRGB888(128, 128, 128), scratch->depthOt + 7);
 
     renderGradientQuad((animStep * 16) - 128, 16, 136, 12, 2);
     vs_battle_renderTextRawColor("RISK   BREAKER   RANK",
         (((animStep * 16) - 120) & 0xFFFF) | (184 << 16), vs_getRGB888(128, 128, 128),
-        scratch->depthOt + 0x1C);
+        scratch->depthOt + 7);
 
     renderGradientQuad((animStep * 16) - 128, 184, 136, 12, 1);
     renderFooterBg(236 - (animStep * 6));
@@ -1792,23 +1792,23 @@ static void renderEnemyDetailScreen(int animState, int state)
         temp_s4 = animState * 16;
         scratch = VS_SCRATCH;
 
-        vs_mainmenu_renderButton(buttonIdL2, temp_s4 - 120, 15, scratch->depthOt + 24);
+        vs_mainmenu_renderButton(buttonIdL2, temp_s4 - 120, 15, scratch->depthOt + 6);
 
         temp_s0 = (temp_s4 - 100) & 0xFFFF;
 
         vs_battle_renderTextRawColor(
-            "ROTATION", temp_s0 | (18 << 16), rotationColor, scratch->depthOt + 24);
+            "ROTATION", temp_s0 | (18 << 16), rotationColor, scratch->depthOt + 6);
 
         temp_s6 = temp_s4 - 112;
 
         renderEnemyInfoBg(temp_s6, 18, 96, 12, 3);
-        vs_mainmenu_renderButton(buttonIdR2, temp_s4 - 120, 34, scratch->depthOt + 24);
+        vs_mainmenu_renderButton(buttonIdR2, temp_s4 - 120, 34, scratch->depthOt + 6);
         vs_battle_renderTextRawColor(
-            "ZOOM", temp_s0 | (36 << 16), zoomColor, scratch->depthOt + 24);
+            "ZOOM", temp_s0 | (36 << 16), zoomColor, scratch->depthOt + 6);
         renderEnemyInfoBg(temp_s6, 36, 78, 12, 3);
         sprintf(sp60, "NO.   %03d/%03d", selectedEnemy + 1, 78);
-        vs_battle_renderTextRawColor(sp60, ((temp_s4 - 120) & 0xFFFF) | 0xA00000,
-            0x808080, scratch->depthOt + 0x1C);
+        vs_battle_renderTextRawColor(
+            sp60, ((temp_s4 - 120) & 0xFFFF) | 0xA00000, 0x808080, scratch->depthOt + 7);
         renderGradientQuad(temp_s4 - 128, 160, 100, 12, 2);
         vs_battle_renderTextRawColor(enemyClassName[monBinData[selectedEnemy].classId],
             ((temp_s2 + 188) & 0xFFFF) | 0x9B0000, 0x808080, NULL);
@@ -1832,7 +1832,7 @@ static void renderScreenEdgeFade(void)
     setRGB3(poly, 0, 0, 0);
     setSemiTrans(poly, 1);
 
-    AddPrim(scratch->depthOt + 0x20, poly++);
+    AddPrim(scratch->depthOt + 8, poly++);
 
     setPolyG4(poly);
     setXY4(poly, 256, 0, 320, 0, 256, 240, 320, 240);
@@ -1842,7 +1842,7 @@ static void renderScreenEdgeFade(void)
     setRGB3(poly, 128, 128, 128);
     setSemiTrans(poly, 1);
 
-    AddPrim(scratch->depthOt + 32, poly++);
+    AddPrim(scratch->depthOt + 8, poly++);
 
     scratch->nextPrim = poly;
 
@@ -2253,14 +2253,14 @@ static void renderBossRushRecords(int selected)
 
     p = VS_SCRATCH;
     vs_battle_renderTextRawColor("PLAYER TIME", vs_getXY((selected * 0x10) - 0x78, 0x20),
-        0x808080, p->depthOt + 0x1C);
+        0x808080, p->depthOt + 7);
     renderGradientQuad((selected * 0x10) - 0x80, 0x20, 0x60, 0xC, 1);
     vs_battle_renderTextRawColor(
-        "1ST", vs_getXY((selected * 0x10) - 0x68, 0x32), 0x808080, p->depthOt + 0x1C);
+        "1ST", vs_getXY((selected * 0x10) - 0x68, 0x32), 0x808080, p->depthOt + 7);
     vs_battle_renderTextRawColor(
-        "2ND", vs_getXY((selected * 0x10) - 0x68, 0x50), 0x808080, p->depthOt + 0x1C);
+        "2ND", vs_getXY((selected * 0x10) - 0x68, 0x50), 0x808080, p->depthOt + 7);
     vs_battle_renderTextRawColor(
-        "3RD", vs_getXY((selected * 0x10) - 0x68, 0x6E), 0x808080, p->depthOt + 0x1C);
+        "3RD", vs_getXY((selected * 0x10) - 0x68, 0x6E), 0x808080, p->depthOt + 7);
 
     for (j = 0; j < 3; ++j) {
 
@@ -2272,33 +2272,33 @@ static void renderBossRushRecords(int selected)
             q = VS_SCRATCH;
             vs_battle_renderTextRawColor(sp28,
                 vs_getXY_2((selected * 16) - 40, 50 + j * 30), vs_getRGB(128, 128, 128),
-                q->depthOt + 0x1C);
+                q->depthOt + 7);
             sprintf(sp28, "ROUND    %d",
                 vs_main_scoredata.bossTimeTrialScores[sp38][j].round + 1);
             vs_battle_renderTextRawColor(sp28,
                 vs_getXY_2((selected * 16) - 60, 62 + j * 30), vs_getRGB(128, 128, 128),
-                q->depthOt + 0x1C);
+                q->depthOt + 7);
         } else {
             q = VS_SCRATCH;
             vs_battle_renderTextRawColor("$--:--:--",
                 vs_getXY_2((selected * 16) - 40, 50 + j * 30), vs_getRGB(80, 80, 80),
-                q->depthOt + 0x1C);
+                q->depthOt + 7);
         }
     }
 
     renderGradientQuad((selected * 0x10) - 0x70, 0x32, 0x80, 0x54, 2);
     r = VS_SCRATCH;
     vs_battle_renderTextRawColor("REFERENCE TIME", vs_getXY(selected * 16 - 0x78, 0x8C),
-        vs_getRGB(128, 128, 128), r->depthOt + 0x1C);
+        vs_getRGB(128, 128, 128), r->depthOt + 7);
     renderGradientQuad((selected * 0x10) - 0x80, 0x8C, 0x70, 0xC, 1);
 
     if ((var_s7 == 8) && (selected == var_s7)) {
         if (sp3C->disabled != 0) {
             vs_battle_renderTextRawColor(
-                "$--:--:--", vs_getXY(88, 158), vs_getRGB(80, 80, 80), r->depthOt + 0x1C);
+                "$--:--:--", vs_getXY(88, 158), vs_getRGB(80, 80, 80), r->depthOt + 7);
         } else {
             vs_battle_renderTextRawColor(timeAttackReferenceTimes[sp38],
-                vs_getXY(88, 158), vs_getRGB(128, 128, 128), r->depthOt + 0x1C);
+                vs_getXY(88, 158), vs_getRGB(128, 128, 128), r->depthOt + 7);
         }
     }
     renderGradientQuad((selected * 0x10) - 0x70, 0x9E, 0x80, 0xC, 2);

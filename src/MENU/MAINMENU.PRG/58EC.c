@@ -633,7 +633,7 @@ void vs_mainMenu_renderMenuRowIcon(int icon, int x, int y)
 
     if (fade == 0) {
         u_long* prim = vs_battle_setSpriteDefaultTexPage(
-            64 << brightness, vs_getXY_2(x, y), vs_getWH(16, 16), vs_scratch.frontOt + 4);
+            64 << brightness, vs_getXY_2(x, y), vs_getWH(16, 16), vs_scratch.frontOt + 1);
 
         prim[4] = vs_uiGetUV0ClutAt(iconUvs[icon], 0, VS_UI_CLUT_16);
 
@@ -648,7 +648,7 @@ void vs_mainMenu_renderMenuRowIcon(int icon, int x, int y)
         }
 
         renderFeatheredIcon(fade, vs_getXY_2(x, y),
-            vs_uiGetUV0ClutAt(iconUvs[icon], 0, VS_UI_CLUT_16), vs_scratch.frontOt + 4);
+            vs_uiGetUV0ClutAt(iconUvs[icon], 0, VS_UI_CLUT_16), vs_scratch.frontOt + 1);
     }
 }
 
@@ -670,7 +670,7 @@ static void renderAbilityCost(void)
 {
     static u_char animState = 8;
 
-    u_long* scratch = vs_scratch.depthOt - 4;
+    u_long* scratch = vs_scratch.depthOt - 1;
 
     if (vs_mainMenu_displayActionCost != 0) {
         if (animState != 0) {
@@ -704,18 +704,18 @@ static void renderAbilityCost(void)
         poly[2] = vs_getRGB0(primPolyG4, 8, 8, 32);
         poly[3] = x0 | (160 << 16);
         poly[4] = vs_getRGB888(64, 48, 102);
-        poly[5] = (x1 + 80) | (160 << 16);
+        poly[5] = (x1 + actionCostWidth) | (160 << 16);
         poly[6] = vs_getRGB888(8, 8, 32);
         poly[7] = x0 | (171 << 16);
         poly[8] = vs_getRGB888(64, 48, 102);
-        poly[9] = (x1 + 80) | (171 << 16);
+        poly[9] = (x1 + actionCostWidth) | (171 << 16);
         poly[10] = vs_getTpage(0, 0, clut4Bit, semiTransparencyHalf, ditheringOff);
 
         *scratch = vs_getTagAddr(poly);
         vs_scratch.nextPrim = poly + 11;
 
-        vs_battle_addTile(
-            scratch, vs_getRGB0(primTile, 0, 0, 0), x0 | (162 << 16), vs_getWH(82, 11));
+        vs_battle_addTile(scratch, vs_getRGB0(primTile, 0, 0, 0), x0 | (162 << 16),
+            vs_getWH(actionCostWidth + 2, 11));
     }
 }
 
@@ -723,7 +723,7 @@ void vs_mainmenu_renderButtonBackground(int x, int y, int w, int h)
 {
     int i;
     u_long* var_t2 = vs_scratch.nextPrim;
-    u_long* temp_v1 = vs_scratch.depthOt - 0xC;
+    u_long* temp_v1 = vs_scratch.depthOt - 3;
 
     for (i = 0; i < h; ++i) {
         var_t2[0] = vs_getTag(u_long[6], temp_v1[0]);
@@ -819,8 +819,7 @@ void vs_mainmenu_setMenuRows(
         page = menuCursorPage(subMenuId);
     }
 
-    temp_v1_2 = 10;
-    temp_v1_2 = rowCount - temp_v1_2 + rowInfo;
+    temp_v1_2 = rowCount - menuVisibleRows(rowInfo);
 
     if (temp_v1_2 < 0) {
         i += page;
@@ -849,7 +848,7 @@ void vs_mainmenu_setMenuRows(
 
         if (var_v0 != 0) {
             var_a0 = rowCount << 7;
-            if (i == (9 - rowInfo)) {
+            if (i == (menuVisibleRows(rowInfo) - 1)) {
                 i -= 1;
                 page += 1;
                 ;
@@ -987,7 +986,7 @@ void vs_mainMenu_renderItemsList(void)
             vs_mainMenu_itemsListRow = 16;
         }
 
-        if (vs_mainMenu_itemsListRow == (10 - subMenuLevel)) {
+        if (vs_mainMenu_itemsListRow == menuVisibleRows(subMenuLevel)) {
 
             if ((vs_mainMenu_itemsListRow + subMenuPage) < subMenuRowCount) {
                 menuItem->isScrollable = menuItem_scrollDown;
@@ -1062,7 +1061,7 @@ void vs_mainMenu_renderItemsList(void)
 
             if (vs_main_buttonRepeat & PADLup) {
 
-                if (subMenuRowCount <= (10 - subMenuLevel)) {
+                if (subMenuRowCount <= menuVisibleRows(subMenuLevel)) {
 
                     if (selectedRow == 0) {
                         selectedRow = subMenuRowCount - 1;
@@ -1074,8 +1073,8 @@ void vs_mainMenu_renderItemsList(void)
 
                     if (selectedRow == 0) {
                         if (vs_main_buttonsPressed.all & PADLup) {
-                            selectedRow = 9 - subMenuLevel;
-                            subMenuPage = subMenuLevel + (subMenuRowCount + 246);
+                            selectedRow = menuVisibleRows(subMenuLevel) - 1;
+                            subMenuPage = subMenuLevel + (subMenuRowCount - 10);
                         }
                     } else {
                         --selectedRow;
@@ -1090,7 +1089,7 @@ void vs_mainMenu_renderItemsList(void)
 
             if (vs_main_buttonRepeat & PADLdown) {
 
-                if (subMenuRowCount <= (10 - subMenuLevel)) {
+                if (subMenuRowCount <= menuVisibleRows(subMenuLevel)) {
 
                     if (selectedRow == (subMenuRowCount - 1)) {
                         selectedRow = 0;
@@ -1098,9 +1097,10 @@ void vs_mainMenu_renderItemsList(void)
                         ++selectedRow;
                     }
 
-                } else if (subMenuPage == (subMenuRowCount + (subMenuLevel - 10))) {
+                } else if (subMenuPage
+                           == (subMenuRowCount - menuVisibleRows(subMenuLevel))) {
 
-                    if (selectedRow == (9 - subMenuLevel)) {
+                    if (selectedRow == (menuVisibleRows(subMenuLevel) - 1)) {
 
                         if (vs_main_buttonsPressed.all & PADLdown) {
                             selectedRow = 0;
@@ -1111,7 +1111,7 @@ void vs_mainMenu_renderItemsList(void)
                         ++selectedRow;
                     }
 
-                } else if (selectedRow == (8 - subMenuLevel)) {
+                } else if (selectedRow == (menuVisibleRows(subMenuLevel) - 2)) {
                     ++subMenuPage;
                 } else {
                     ++selectedRow;
@@ -1131,7 +1131,7 @@ void vs_mainMenu_renderItemsList(void)
                     }
 
                     var_s1 = subMenuRowCount;
-                    temp_v1 = 10 - subMenuLevel;
+                    temp_v1 = menuVisibleRows(subMenuLevel);
 
                     if (temp_v1 < var_s1) {
                         var_s1 = temp_v1;
@@ -1152,7 +1152,7 @@ void vs_mainMenu_renderItemsList(void)
                             break;
                         }
 
-                        if (i == (10 - subMenuLevel)) {
+                        if (i == menuVisibleRows(subMenuLevel)) {
                             if ((i + subMenuPage) < subMenuRowCount) {
                                 menuItem->isScrollable = menuItem_scrollDown;
                             }
@@ -1186,7 +1186,7 @@ static void renderBackground(int brightness)
     u_long* prim;
 
     int uCoord = 0;
-    u_long* before = vs_scratch.depthOt + backgroundOtOffset * 4;
+    u_long* before = vs_scratch.depthOt + backgroundOtOffset;
 
     if (vs_main_frameBuf == 0) {
         uCoord = 320;
@@ -1344,7 +1344,7 @@ static void renderScrollableRow(vs_MenuItem* menuItem)
     }
 
     xy = *(int*)&menuItem->x;
-    before = vs_scratch.frontOt + 8;
+    before = vs_scratch.frontOt + 2;
     wh = menuItem->w;
     gradientState = menuItem->gradientState;
     scroll = menuItem->isScrollable - 1;
@@ -1646,7 +1646,7 @@ static void renderMenuItems(void)
         }
 
         j = menuItem->max;
-        before = vs_scratch.frontOt + 8;
+        before = vs_scratch.frontOt + 2;
 
         if (j != 0) {
             int xy;

@@ -465,18 +465,19 @@ static void forgetZoneEnemies(int mapId, int zndId)
     }
 }
 
-static vs_SavedEnemyState* findSavedEnemy(int arg0)
+static vs_SavedEnemyState* findSavedEnemy(int spawnIndex)
 {
     int i;
-    void* var_a3 = NULL;
+    vs_SavedEnemyState* enemy = NULL;
 
     for (i = 0; i < 8; ++i) {
         if (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i].index
-            == (arg0 + 1)) {
-            var_a3 = &vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i];
+            == (spawnIndex + 1)) {
+            enemy = &vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i];
         }
     }
-    return var_a3;
+
+    return enemy;
 }
 
 static vs_SavedEnemyState* getSavedEnemySlot(int arg0)

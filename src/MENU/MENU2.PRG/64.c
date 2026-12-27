@@ -446,7 +446,7 @@ static int abilityMenu(void)
 
                 ability = menuAbilityCount;
                 if (menuAbilityCount > menuVisibleRows(2)) {
-                    ability = 8;
+                    ability = menuVisibleRows(2);
                 }
 
                 for (i = 0; i < ability; ++i) {
@@ -468,7 +468,7 @@ static int abilityMenu(void)
 
                     if (i == menuAbilityCount) {
                         break;
-                    } else if (i == 8) {
+                    } else if (i == menuVisibleRows(2)) {
                         if ((firstAbility + menuVisibleRows(2)) < menuAbilityCount) {
                             menuItem->isScrollable = 2;
                         }

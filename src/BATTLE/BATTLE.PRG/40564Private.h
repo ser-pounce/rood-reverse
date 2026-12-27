@@ -41,7 +41,7 @@ void func_800AC500(D_800F4538_t* arg0);
 void processActorMove(int arg0, D_800F4538_t* arg1);
 void func_800AC690(int, D_800F4538_t*);
 void func_800ACF54(D_800F4538_t*);
-void func_800AD62C(int actorId, int* pan, int* volume, UNUSED int arg3);
+void getActorSfxPanVolume(int, int*, int*, UNUSED int);
 
 typedef struct func_800AAE9C {
     u_char unk0;

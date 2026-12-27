@@ -3811,11 +3811,11 @@ void setActorSfxOverride(int arg0, SfxOverride* arg1)
             temp_v1 = temp_s0->unk17E4.mode;
 
             if (temp_v1 == sfxOverrideOff) {
-                func_800AD62C(arg0, &sp10, &sp14, arg0);
+                getActorSfxPanVolume(arg0, &sp10, &sp14, arg0);
                 temp_s0->unk17E4.pan = sp10;
                 temp_s0->unk17E4.volume = sp14;
             } else if (temp_v1 == temp_a2) {
-                func_800AD62C(arg0, &sp10, &sp14, arg0);
+                getActorSfxPanVolume(arg0, &sp10, &sp14, arg0);
                 if (temp_s0->unk17E4.pan == 0) {
                     temp_s0->unk17E4.pan = sp10;
                 }

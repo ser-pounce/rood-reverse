@@ -2840,33 +2840,34 @@ void* func_800AD494(void* arg0, int arg1, u_short** arg2)
     return p;
 }
 
-void func_800AD62C(int arg0, int* arg1, int* arg2, UNUSED int arg3)
+void getActorSfxPanVolume(int actorId, int* pan, int* volume, UNUSED int arg3)
 {
     int temp_v0;
-    D_800F4538_t* temp_s0 = D_800F4538[arg0];
+    D_800F4538_t* temp_s0 = D_800F4538[actorId];
 
     if (temp_s0->unk17E4.mode == sfxOverrideMute) {
-        *arg1 = 0x80;
-        if (arg2 != NULL) {
-            *arg2 = 0;
+        *pan = 0x80;
+
+        if (volume != NULL) {
+            *volume = 0;
         }
     } else {
         if (temp_s0->unk0.unk9_0 || temp_s0->unk0.unk9_4 || !temp_s0->unk0.unk9_7
             || temp_s0->unk0.unkA_0 || temp_s0->unk0.unkA_3 || temp_s0->unk0.unkA_5) {
-            getActorScreenPoint(arg0, 0xFF, &temp_s0->unk6FC, 0);
+            getActorScreenPoint(actorId, 0xFF, &temp_s0->unk6FC, 0);
         }
 
         temp_v0 = vs_main_computeSfxPan(*(int*)&temp_s0->unk6FC, temp_s0->unk6FC.vz);
-        *arg1 = temp_v0 >> 0x10;
+        *pan = temp_v0 >> 0x10;
 
         if (temp_s0->unk17E4.pan != 0) {
-            *arg1 = temp_s0->unk17E4.pan;
+            *pan = temp_s0->unk17E4.pan;
         }
 
-        if (arg2 != NULL) {
-            *arg2 = temp_v0 & 0xFFFF;
+        if (volume != NULL) {
+            *volume = temp_v0 & 0xFFFF;
             if (temp_s0->unk17E4.volume != 0) {
-                *arg2 = temp_s0->unk17E4.volume;
+                *volume = temp_s0->unk17E4.volume;
             }
         }
     }
@@ -2911,4 +2912,4 @@ VS_HIDDEN(func_800AC500);
 VS_HIDDEN(processActorMove);
 VS_HIDDEN(func_800AC690);
 VS_HIDDEN(func_800ACF54);
-VS_HIDDEN(func_800AD62C);
+VS_HIDDEN(getActorSfxPanVolume);

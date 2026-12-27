@@ -15223,7 +15223,7 @@ void func_80089888(void)
     func_800E6158();
 }
 
-static void selectZoneEnemyCache(void)
+static void selectSavedZoneEnemies(void)
 {
     int j;
     int i;
@@ -15420,7 +15420,7 @@ void func_80089DC0(int arg0)
 
     zoneContext.mpd.data = NULL;
 
-    selectZoneEnemyCache();
+    selectSavedZoneEnemies();
     func_80089888();
     func_80089114();
     func_800A35A8();

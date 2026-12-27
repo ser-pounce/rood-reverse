@@ -54,5 +54,5 @@ typedef struct {
 #ifndef VS_MAIN_INCLUDE
 extern int vs_main_savedZoneEnemiesIndex;
 extern vs_Warp vs_main_spawnPoint;
-extern vs_ZoneEnemyCache vs_main_zoneEnemyCache[4];
+extern vs_ZoneEnemyCache vs_main_savedZoneEnemies[4];
 #endif

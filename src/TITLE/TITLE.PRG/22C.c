@@ -1704,7 +1704,7 @@ static void initGameData(void)
     vs_main_bzero(&vs_main_gametime, sizeof vs_main_gametime);
     vs_main_bzero(&vs_main_scoredata, sizeof vs_main_scoredata);
     vs_main_savedZoneEnemiesIndex = 0;
-    vs_main_bzero(vs_main_zoneEnemyCache, sizeof vs_main_zoneEnemyCache);
+    vs_main_bzero(vs_main_savedZoneEnemies, sizeof vs_main_savedZoneEnemies);
     vs_main_bzero(&vs_main_artsStatus, sizeof vs_main_artsStatus);
 
     for (i = 0; i < 8; ++i) {

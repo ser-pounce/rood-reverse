@@ -25,7 +25,7 @@ typedef struct {
     char zndId;
     u_short mapId;
     u_int nextSlot;
-    vs_SavedEnemyState state[8];
+    vs_SavedEnemyState enemies[8];
 } vs_ZoneEnemyCache;
 
 typedef struct {

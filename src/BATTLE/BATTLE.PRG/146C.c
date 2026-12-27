@@ -459,8 +459,8 @@ static void forgetZoneEnemies(int mapId, int zndId)
     for (i = 0; i < 4; ++i) {
         if ((vs_main_savedZoneEnemies[i].mapId == mapId)
             && (vs_main_savedZoneEnemies[i].zndId == zndId)) {
-            vs_main_bzero(vs_main_savedZoneEnemies[i].state,
-                sizeof vs_main_savedZoneEnemies[i].state);
+            vs_main_bzero(vs_main_savedZoneEnemies[i].enemies,
+                sizeof vs_main_savedZoneEnemies[i].enemies);
         }
     }
 }
@@ -471,9 +471,9 @@ static vs_SavedEnemyState* findSavedEnemy(int spawnIndex)
     vs_SavedEnemyState* enemy = NULL;
 
     for (i = 0; i < 8; ++i) {
-        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].state[i].index
+        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i].index
             == (spawnIndex + 1)) {
-            enemy = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].state[i];
+            enemy = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i];
         }
     }
 
@@ -488,16 +488,16 @@ static vs_SavedEnemyState* getSavedEnemySlot(int arg0)
     var_a3 = NULL;
 
     for (i = 0; i < 8; ++i) {
-        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].state[i].index
+        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i].index
             == (arg0 + 1)) {
-            var_a3 = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].state[i];
+            var_a3 = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i];
             break;
         }
     }
 
     if (var_a3 == NULL) {
         i = vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].nextSlot;
-        var_a3 = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].state[i];
+        var_a3 = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i];
         ++vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].nextSlot;
 
         if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].nextSlot >= 8) {

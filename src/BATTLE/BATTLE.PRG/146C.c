@@ -480,32 +480,30 @@ static vs_SavedEnemyState* findSavedEnemy(int spawnIndex)
     return enemy;
 }
 
-static vs_SavedEnemyState* getSavedEnemySlot(int arg0)
+static vs_SavedEnemyState* getSavedEnemySlot(int spawnIndex)
 {
     int i;
-    void* var_a3;
-
-    var_a3 = NULL;
+    vs_SavedEnemyState* enemy = NULL;
 
     for (i = 0; i < 8; ++i) {
         if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i].index
-            == (arg0 + 1)) {
-            var_a3 = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i];
+            == (spawnIndex + 1)) {
+            enemy = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i];
             break;
         }
     }
 
-    if (var_a3 == NULL) {
+    if (enemy == NULL) {
         i = vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].nextSlot;
-        var_a3 = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i];
+        enemy = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i];
         ++vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].nextSlot;
 
-        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].nextSlot >= 8) {
+        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].nextSlot > 7) {
             vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].nextSlot = 0;
         }
     }
 
-    return var_a3;
+    return enemy;
 }
 
 void vs_battle_saveEnemyState(int actorId, int arg1)

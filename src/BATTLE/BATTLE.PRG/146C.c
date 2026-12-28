@@ -6306,7 +6306,7 @@ void setActorWeaponModel(Actor* actor, int actorId, int wepId, int isShield, int
 
     if (wepId != 0xFF) {
         int temp_s0 = (actorId * 2) + isShield;
-        func_8009AA84(temp_s0);
+        vs_battle_unloadWep(temp_s0);
         if (wepId != 0) {
             sp10.dataType = 3;
             sp10.index = temp_s0;

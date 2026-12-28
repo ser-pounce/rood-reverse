@@ -247,7 +247,7 @@ extern int D_800F18F4;
 extern int D_800F196C;
 extern void* D_800F19CC;
 
-static void func_800F9818(void)
+static void initUnlockedActions(void)
 {
     int i;
     int var_v0;
@@ -545,7 +545,7 @@ void func_800FA35C(UNUSED int startState)
     loadSystemDat();
     func_800E6EAC();
     vs_main_resetPadAct();
-    func_800F9818();
+    initUnlockedActions();
     zoneContext.unk68 = 0;
     zoneContext.unk38 = 0;
     zoneContext.mapId = 0;

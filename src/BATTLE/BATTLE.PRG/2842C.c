@@ -212,7 +212,7 @@ void func_80094AF8(D_800F1BAC_t*);
 void func_80094B0C(int, int, D_800F1BAC_t*);
 int func_80094E18(int, int, D_800F1BAC_t*);
 static void renderMissLabel(int, int, D_800F1BAC_t*);
-void func_80095258(int, int, D_800F1BAC_t*);
+static void renderStatusLabel(int, int, D_800F1BAC_t*);
 static void renderStatusTextStrike(int, int, int);
 static void renderBattleAbilityTimingLabel(int, int, D_800F1BAC_t*);
 static void renderChainCountLabel(int, int, D_800F1BAC_t*);
@@ -1839,7 +1839,7 @@ void func_800941FC(void)
                     if (label->unkE == 2) {
                         renderMissLabel(screen[0], screen[1], label);
                     } else {
-                        func_80095258(screen[0], screen[1], label);
+                        renderStatusLabel(screen[0], screen[1], label);
                     }
                 }
 
@@ -2162,7 +2162,7 @@ static void renderMissLabel(int x, int y, D_800F1BAC_t* label)
     VS_SCRATCH->nextPrim = prim;
 }
 
-void func_80095258(int x, int y, D_800F1BAC_t* p)
+static void renderStatusLabel(int x, int y, D_800F1BAC_t* label)
 {
     short slide[] = { 32, 14, 6, 2 };
     short fade[] = { 5, 9, 13, 15 };
@@ -2172,32 +2172,34 @@ void func_80095258(int x, int y, D_800F1BAC_t* p)
     int i;
     POLY_FT4* prim;
 
-    if (D_800690B4[p->unkC].count == 0) {
+    if (D_800690B4[label->unkC].count == 0) {
         return;
     }
-    if (p->unkB < 4) {
-        step = p->unkB;
 
-        if (!(p->unkE & 1)) {
+    if (label->unkB < 4) {
+        step = label->unkB;
+
+        if (!(label->unkE & 1)) {
             x += slide[step];
         }
-    } else if (p->unkB < 6) {
+    } else if (label->unkB < 6) {
         step = 5;
-    } else if (p->unkB >= 27) {
-        step = 30 - p->unkB;
+    } else if (label->unkB >= 27) {
+        step = 30 - label->unkB;
 
-        if (!(p->unkE & 1)) {
+        if (!(label->unkE & 1)) {
             x -= slide[step];
         }
     } else {
         step = 4;
 
-        if (p->unkB >= 25) {
+        if (label->unkB >= 25) {
             step = 5;
         }
     }
-    if ((p->unkE & 1) && p->unkB >= 15) {
-        width = p->unkB - 15;
+
+    if ((label->unkE & 1) && (label->unkB >= 15)) {
+        width = label->unkB - 15;
 
         if (width > 4) {
             width = 4;
@@ -2208,22 +2210,22 @@ void func_80095258(int x, int y, D_800F1BAC_t* p)
 
     width = 0;
 
-    for (i = 0; i < D_800690B4[p->unkC].count; ++i) {
-        rects[i] = &D_80068FAC[D_800690B4[p->unkC].labels[i]];
+    for (i = 0; i < D_800690B4[label->unkC].count; ++i) {
+        rects[i] = &D_80068FAC[D_800690B4[label->unkC].labels[i]];
         width += rects[i]->w;
     }
 
     x -= width / 2;
 
-    if (p->unkE & 1) {
+    if (label->unkE & 1) {
         width = 0;
     } else {
-        width = D_800690B4[p->unkC].color;
+        width = D_800690B4[label->unkC].color;
     }
 
     prim = VS_SCRATCH->nextPrim;
 
-    for (i = 0; i < D_800690B4[p->unkC].count; ++i) {
+    for (i = 0; i < D_800690B4[label->unkC].count; ++i) {
         if (x < 320 && x + rects[i]->w >= 0) {
             setPolyFT4(prim);
             setXY4(

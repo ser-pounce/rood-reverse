@@ -3782,7 +3782,7 @@ void func_800CB654(int arg0) { D_800EB9AF = arg0; }
 
 void func_800CB660(int arg0) { D_800EB9CC = arg0; }
 
-vs_MenuResult* func_800CB66C(void) { return &vs_battle_menuResult; }
+vs_MenuResult* getMenuResult(void) { return &vs_battle_menuResult; }
 
 void loadScreff2(int arg0)
 {
@@ -8601,7 +8601,7 @@ VS_HIDDEN(unloadGim);
 VS_HIDDEN(updateMenu);
 VS_HIDDEN(func_800CAB40);
 VS_HIDDEN(func_800CB23C);
-VS_HIDDEN(func_800CB66C);
+VS_HIDDEN(getMenuResult);
 VS_HIDDEN(freeMenuItems);
 VS_HIDDEN(func_800CB158);
 VS_HIDDEN(func_800CB18C);

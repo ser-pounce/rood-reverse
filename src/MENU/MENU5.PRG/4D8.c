@@ -53,10 +53,7 @@ static void applyPalingScreenEffect(void);
  */
 static void drawUIControls(void);
 
-/**
- * Unclear special rendering.
- */
-static void func_80107630(int x, int y, int arg2);
+static void renderLockedDoor(int x, int y, int id);
 
 /**
  * Prepends a line to the ot at the top of the scratch memory.
@@ -86,7 +83,7 @@ static void addMapLabel(int x, int y, int type, int doorId);
 static void renderMapLabels(void);
 
 /**
- * Some sort of flag retrieval, related to func_80107630.
+ * Some sort of flag retrieval, related to renderLockedDoor.
  */
 static int func_8010839C(int arg0, int arg1, int arg2);
 
@@ -1394,7 +1391,7 @@ static int renderRoom(int roomIndex, void* roomData, int arg2, int arg3)
         if ((var_s3[3] != 0) && (func_8010839C(var_s3[3], arg2, arg3) != 0)
             && (roomIndex == currentRoomIndex)) {
 
-            func_80107630(var_s1[var_s3[0]][0], var_s1[var_s3[0]][1] - 0xE, var_s3[3]);
+            renderLockedDoor(var_s1[var_s3[0]][0], var_s1[var_s3[0]][1] - 0xE, var_s3[3]);
 
             tile = VS_SCRATCH->nextPrim;
             sp3C = 1;
@@ -2192,48 +2189,48 @@ static void renderIcon(int id, int x, int y)
     scratch->nextPrim = poly;
 }
 
-static void func_80107630(int x, int y, int id)
+static void renderLockedDoor(int x, int y, int id)
 {
-    RECT* rect0;
-    RECT* rect1;
-    int temp;
-    vs_Scratch* new_var = VS_SCRATCH;
-    POLY_FT4* poly = new_var->nextPrim;
-    int s6 = (id - 1);
+    RECT* icon;
+    RECT* label;
+    int doorId;
+    vs_Scratch* scratch = VS_SCRATCH;
+    POLY_FT4* poly = scratch->nextPrim;
+    int doorIndex = id - 1;
 
     id = vs_main_stateFlags.unk33F[id] & 1;
-    rect0 = &lockIconRects[id];
+    icon = &lockIconRects[id];
 
     setPolyFT4(poly);
     setShadeTex(poly, 1);
-    setXY4(poly, x - (rect0->w / 2), y, rect0->w + (x - rect0->w / 2), y,
-        x - (rect0->w / 2), rect0->h + y, rect0->w + (x - rect0->w / 2), rect0->h + y);
-    setUV4(poly, rect0->x, rect0->y, rect0->x + rect0->w, rect0->y, rect0->x,
-        rect0->y + rect0->h, rect0->x + rect0->w, rect0->y + rect0->h);
+    setXY4(poly, x - icon->w / 2, y, icon->w + (x - icon->w / 2), y, x - icon->w / 2,
+        icon->h + y, icon->w + (x - icon->w / 2), icon->h + y);
+    setUV4(poly, icon->x, icon->y, icon->x + icon->w, icon->y, icon->x, icon->y + icon->h,
+        icon->x + icon->w, icon->y + icon->h);
     vs_uiSetTPage(poly, 0, tex0);
     vs_uiSetClutAt(poly, VS_UI_CLUT_13);
 
-    temp = s6 & 0x7F;
+    doorId = doorIndex & 0x7F;
 
-    AddPrim(new_var->depthOt + 7, poly++);
+    AddPrim(scratch->depthOt + 7, poly++);
 
-    y += rect0->h;
-    rect1 = &lockLabelRects[id];
+    y += icon->h;
+    label = &lockLabelRects[id];
 
     setPolyFT4(poly);
     setShadeTex(poly, 1);
-    setXY4(poly, x - (rect1->w / 2), y, rect1->w + (x - rect1->w / 2), y,
-        x - (rect1->w / 2), rect1->h + y, rect1->w + (x - rect1->w / 2), rect1->h + y);
-    setUV4(poly, rect1->x, rect1->y, rect1->x + rect1->w, rect1->y, rect1->x,
-        rect1->y + rect1->h, rect1->x + rect1->w, rect1->y + rect1->h);
+    setXY4(poly, x - label->w / 2, y, label->w + (x - label->w / 2), y, x - label->w / 2,
+        label->h + y, label->w + (x - label->w / 2), label->h + y);
+    setUV4(poly, label->x, label->y, label->x + label->w, label->y, label->x,
+        label->y + label->h, label->x + label->w, label->y + label->h);
     vs_uiSetTPage(poly, 0, tex0);
     vs_uiSetClutAt(poly, VS_UI_CLUT_2);
 
-    AddPrim(new_var->depthOt + 7, poly++);
+    AddPrim(scratch->depthOt + 7, poly++);
 
-    new_var->nextPrim = poly;
+    scratch->nextPrim = poly;
 
-    addMapLabel(x, y, 0, temp);
+    addMapLabel(x, y, 0, doorId);
 }
 
 /**

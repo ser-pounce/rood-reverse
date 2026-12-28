@@ -13,7 +13,7 @@ int loadObject(int arg0)
     D_800F4538_t* new_var = D_800F4538[0];
 
     if (arg0 == 1) {
-        func_8009AA84(1);
+        vs_battle_unloadWep(1);
         func_800FA2CC();
         return 0;
     }
@@ -24,7 +24,7 @@ int loadObject(int arg0)
             return 0;
         }
 
-        func_8009AA84(0);
+        vs_battle_unloadWep(0);
         func_800FA3FC(10);
 
         ++vs_battle_loadObjectDataState;

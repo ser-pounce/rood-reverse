@@ -203,7 +203,7 @@ void func_80086FA8(int, vs_ActorStats*);
  */
 int vs_battle_getActionFlags(int actorId, int actionId);
 
-int func_8009AA84(int);
+int vs_battle_unloadWep(int);
 int func_8009CC20(int, int);
 int func_8009CFB0(int);
 void func_8009D468(int);

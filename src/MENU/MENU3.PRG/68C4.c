@@ -22,10 +22,10 @@ int loadObjectData(int category, int wepId, int material)
     case 0:
         if (category == 0) {
 
-            func_8009AA84(1);
+            vs_battle_unloadWep(1);
 
             if ((i = wepId) && isTwoHandedWeaponCategory(temp_s1->unk5B1)) {
-                func_8009AA84(0);
+                vs_battle_unloadWep(0);
                 func_800FA3FC(10);
             }
         } else {
@@ -33,10 +33,10 @@ int loadObjectData(int category, int wepId, int material)
                 func_800FA3FC(category);
             }
 
-            func_8009AA84(0);
+            vs_battle_unloadWep(0);
 
             if (vs_battle_wepModels[3] && isTwoHandedWeaponCategory(category)) {
-                func_8009AA84(1);
+                vs_battle_unloadWep(1);
             }
         }
 

@@ -24,12 +24,6 @@ typedef struct {
     int words[2];
 } func_800A6798_t;
 
-enum BonePoint {
-    bonePointRoot,
-    bonePointTip,
-    bonePointMidpoint,
-};
-
 static int func_800A3500(int, int);
 static int func_800A17BC(int, int, void*, int*);
 static int getBonePosition(int, int, SVECTOR*, enum BonePoint);
@@ -358,18 +352,18 @@ static int func_800A1B28(int arg0, int arg1, SVECTOR* arg2, int arg3)
     return 0;
 }
 
-int func_800A1B9C(int arg0, int arg1, SVECTOR* arg2, int arg3)
+int getLimbPosition(int actorId, int limb, SVECTOR* position, enum BonePoint point)
 {
-    int var_v0 = findBoneIndex(arg0, arg1, 2);
+    int result = findBoneIndex(actorId, limb, 2);
 
-    if (var_v0 < 0) {
-        return var_v0;
+    if (result < 0) {
+        return result;
     }
 
-    var_v0 = getBonePosition(arg0, var_v0, arg2, arg3);
+    result = getBonePosition(actorId, result, position, point);
 
-    if (var_v0 < 0) {
-        return var_v0;
+    if (result < 0) {
+        return result;
     }
 
     return 0;
@@ -3959,7 +3953,7 @@ VS_HIDDEN(func_800A1648);
 VS_HIDDEN(func_800A1720);
 VS_HIDDEN(func_800A1AF8);
 VS_HIDDEN(getActorPoint);
-VS_HIDDEN(func_800A1B9C);
+VS_HIDDEN(getLimbPosition);
 VS_HIDDEN(func_800A2574);
 VS_HIDDEN(func_800A2C48);
 VS_HIDDEN(func_800A36E0);

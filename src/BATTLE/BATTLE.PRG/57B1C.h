@@ -43,7 +43,6 @@ typedef struct {
 } MenuShapeVertex;
 
 void func_800C031C(void);
-int func_800C0758(int phase, int segments, int index);
 MATRIX* func_800C085C(u_char* scale, int angle);
 void func_800C05B4(void);
 void func_800C06E0(void);

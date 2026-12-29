@@ -59,7 +59,7 @@ typedef struct {
 } func_800E5698_t;
 
 void func_800E5EC0(int, int, int);
-void func_800E72D0(void);
+void restoreAiState(void);
 void func_800E7660(func_800E78F4_t*);
 
 static int (*D_800F1790[])(func_800E78F4_t*) = {
@@ -483,7 +483,7 @@ int func_800E6178(Actor* actor, short arg1)
     state->unk124 = actor->unk9;
     state->unk38 = (vs_TilePosition) { -1, -1, -1, -1 };
     state->unk42 = arg1;
-    func_800E72D0();
+    restoreAiState();
 
     if (state->unk88) {
         while (func_800DEC88(NULL)) { }

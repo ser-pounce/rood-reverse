@@ -397,7 +397,7 @@ D_800F1DD4_t* D_800F1DD4;
 
 void func_80069C6C(int arg0)
 {
-    ActionEffects* effects;
+    ActionEffects const* effects;
 
     if (arg0 != 0) {
         return;
@@ -537,8 +537,8 @@ void vs_battle_saveEnemyState(int actorId, int hidden)
     vs_ActorPosition position;
     int i;
     vs_SavedEnemyState* state;
-    vs_ActorStats* stats;
-    Actor* actor = vs_battle_actors[actorId];
+    vs_ActorStats const* stats;
+    Actor const* actor = vs_battle_actors[actorId];
 
     if ((actor == NULL) || (actor->unk27 == 0x80)) {
         return;
@@ -568,7 +568,7 @@ void vs_battle_saveEnemyState(int actorId, int hidden)
         state->hidden = hidden;
     }
 
-    state->actorState = func_800E6694(actorId);
+    state->aiState = packAiState(actorId);
 
     vs_battle_getActorPosition(actorId, &position);
     func_800A36E0(actorId, stats->unk30, &position);
@@ -6676,7 +6676,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
             }
 
             func_80086FA8(saved->statuses, actor->stats);
-            i = func_800E6178(actor, saved->actorState);
+            i = func_800E6178(actor, saved->aiState);
         } else {
             i = func_800E6178(actor, -1);
         }

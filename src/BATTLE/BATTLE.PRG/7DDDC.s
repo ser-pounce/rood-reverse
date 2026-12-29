@@ -67,7 +67,7 @@ glabel func_800E65DC
      sw        $v0, (0x1F8003DC & 0xFFFF)($a3)
 endlabel func_800E65DC
 
-glabel func_800E6694
+glabel packAiState
     la         $t0, D_800F5878
     sll        $a0, 2
     addu       $t0, $a0
@@ -95,7 +95,7 @@ glabel func_800E6694
   .L800E66F8:
     jr         $ra
      or        $v0, $t6
-endlabel func_800E6694
+endlabel packAiState
 
 glabel func_800E6700
     la         $a1, vs_battle_actors
@@ -926,7 +926,7 @@ alabel func_800E71DC
   28:
     bgez       $zero, func_800DB888
      addu      $v0, $s5, $zero
-alabel func_800E72D0
+alabel restoreAiState
     addu       $sp, -0x30
     sw         $s0, 0x10($sp)
     sw         $ra, 0x18($sp)

@@ -36,7 +36,7 @@ void func_800E65DC(void)
     memcpy(VS_SCRATCH_AT(char*, 0x3DC), D_800F58BC->unk4, sizeof D_800F58BC->unk4);
 }
 
-short func_800E6694(int actorId)
+short packAiState(int actorId)
 {
     func_800E78F4_t* state = D_800F5878[actorId];
 
@@ -523,7 +523,7 @@ static int func_800E71DC(int x, int z)
     return fallback;
 }
 
-void func_800E72D0(void)
+void restoreAiState(void)
 {
     Actor* actor = vs_battle_actors[0];
     func_800E78F4_t* state;
@@ -681,7 +681,7 @@ void func_800E7660(UNUSED func_800E78F4_t* arg0)
 
 #endif
 
-VS_HIDDEN(func_800E6694);
+VS_HIDDEN(packAiState);
 VS_HIDDEN(func_800E6700);
 VS_HIDDEN(func_800E68EC);
 VS_HIDDEN(func_800E6B24);

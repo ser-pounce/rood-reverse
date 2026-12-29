@@ -6,7 +6,7 @@
 typedef struct {
     u_char index;
     u_char hidden;
-    short actorState;
+    short aiState;
     short currentHP;
     short maxHP;
     short currentMP;

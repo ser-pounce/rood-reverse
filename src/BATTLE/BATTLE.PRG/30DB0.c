@@ -4026,7 +4026,7 @@ int detachActor(int arg0, int arg1)
     // BUG: no return value, in practice it isn't read by the only caller.
 }
 
-int func_800A0024(int arg0, ActorLocation* arg1)
+int func_800A0024(int arg0, vs_ActorPosition* arg1)
 {
     D_800F45E0_t* temp_s0;
     int var_v0_2;
@@ -4050,16 +4050,16 @@ int func_800A0024(int arg0, ActorLocation* arg1)
         return -1;
     }
 
-    arg1->unk0 = temp_s0->unk0.currentTile;
-    arg1->unk0.extra = temp_s0->unk16C.unk2;
+    arg1->tile = temp_s0->unk0.currentTile;
+    arg1->tile.extra = temp_s0->unk16C.unk2;
     var_v0_2 =
         func_800A6EE8(&temp_s0->unk0.position, 0, 0, 0) - temp_s0->unk0.position.vy;
     if (var_v0_2 < 0) {
         var_v0_2 += 0x7F;
     }
-    arg1->unk0.surface = var_v0_2 >> 7;
-    memcpy(&arg1->unk4.vx, &temp_s0->unk0.position.vx, 4);
-    memcpy(&arg1->unk4.vz, &temp_s0->unk0.position.vz, 4);
+    arg1->tile.surface = var_v0_2 >> 7;
+    memcpy(&arg1->position.vx, &temp_s0->unk0.position.vx, 4);
+    memcpy(&arg1->position.vz, &temp_s0->unk0.position.vz, 4);
     return 0;
 }
 
@@ -4582,10 +4582,10 @@ int vs_battle_getActorPosition(int actorId, vs_ActorPosition* position)
         return -1;
     }
 
-    position->unk0.unk0 = var_v1->currentTile;
-    memcpy(&position->unk0.unk4.vx, &var_v1->position.vx, 4);
-    memcpy(&position->unk0.unk4.vz, &var_v1->position.vz, 4);
-    position->unk0.unk4.pad = var_v1->facing;
+    position->tile = var_v1->currentTile;
+    memcpy(&position->position.vx, &var_v1->position.vx, 4);
+    memcpy(&position->position.vz, &var_v1->position.vz, 4);
+    position->position.pad = var_v1->facing;
     return 0;
 }
 

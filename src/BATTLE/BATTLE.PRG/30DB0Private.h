@@ -49,7 +49,7 @@ int func_8009FD5C(int, int, int);
 int func_8009FE74(int arg0, int arg1);
 void attachActor(int, int, int, int);
 int detachActor(int arg0, int arg1);
-int func_800A0024(int arg0, ActorLocation* arg1);
+int func_800A0024(int arg0, vs_ActorPosition* arg1);
 int func_800A0104(int index, int material);
 int queueActorAnimation(int, int, int, int);
 int setActorAnimationFromFrame(int, int, int, int);

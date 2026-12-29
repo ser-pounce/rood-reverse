@@ -1238,10 +1238,10 @@ void vs_main_captureSaveState(void)
 
     vs_battle_getActorPosition(0, &position);
 
-    vs_main_spawnPoint.x = position.unk0.unk0.x;
-    vs_main_spawnPoint.z = position.unk0.unk0.z;
-    vs_main_spawnPoint.triggerTile.arrivalSurface = position.unk0.unk0.surface;
-    vs_main_spawnPoint.facing = position.unk0.unk0.extra >> 6;
+    vs_main_spawnPoint.x = position.tile.x;
+    vs_main_spawnPoint.z = position.tile.z;
+    vs_main_spawnPoint.triggerTile.arrivalSurface = position.tile.surface;
+    vs_main_spawnPoint.facing = position.tile.extra >> 6;
     // On a saved spawn point this field holds the scene id, not an unlock flag.
     vs_main_spawnPoint.unlockFlag = (u_short)zoneContext.unk68;
 

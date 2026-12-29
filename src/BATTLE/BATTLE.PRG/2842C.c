@@ -209,7 +209,7 @@ int func_80093364(func_80092F74_t* arg0);
 int func_8009406C(int, int, int, int);
 void func_80094844(short*, D_800F1BAC_t*);
 void func_80094AF8(D_800F1BAC_t*);
-static void renderNumberLabel(int, int, D_800F1BAC_t*);
+static void renderActorStatChangeLabel(int, int, D_800F1BAC_t*);
 int func_80094E18(int, int, D_800F1BAC_t*);
 static void renderMissLabel(int, int, D_800F1BAC_t*);
 static void renderStatusLabel(int, int, D_800F1BAC_t*);
@@ -1800,7 +1800,7 @@ void func_800941FC(void)
                 if (label->unkE == 2) {
                     renderMissLabel(screen[0], screen[1], label);
                 } else {
-                    renderNumberLabel(screen[0], screen[1], label);
+                    renderActorStatChangeLabel(screen[0], screen[1], label);
                 }
 
                 label->unkB += vs_gametime_vblanksPerFrame / 2;
@@ -2020,7 +2020,7 @@ void func_80094AF8(D_800F1BAC_t* arg0)
     --arg0->unk0.pad;
 }
 
-static void renderNumberLabel(int x, int y, D_800F1BAC_t* label)
+static void renderActorStatChangeLabel(int x, int y, D_800F1BAC_t* label)
 {
     CVECTOR colors[] = { { 128, 128, 128, 0 }, { 0, 128, 0, 0 }, { 128, 0, 128, 0 },
         { 0, 128, 128, 0 } };

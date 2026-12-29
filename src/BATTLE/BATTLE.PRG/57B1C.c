@@ -1,6 +1,6 @@
 #include "common.h"
 #include "579C0.h"
-#include "57B1C.h"
+#include "57B1CPrivate.h"
 #include "58578Private.h"
 #include "5BF94Private.h"
 #include "battleUi.h"
@@ -144,7 +144,7 @@ void func_800C0738(void)
     }
 }
 
-int func_800C0758(int phase, int segments, int index)
+int appendArcVertices(int phase, int segments, int index)
 {
     short* sine = VS_SCRATCH_AT(void*, 0x3B0);
     short (*basis)[4] = VS_SCRATCH_AT(void*, 0x398);
@@ -366,3 +366,5 @@ void func_800C0B50(func_800C1564_t* arg0, int arg1)
         }
     }
 }
+
+VS_HIDDEN(appendArcVertices);

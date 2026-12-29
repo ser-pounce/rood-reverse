@@ -4909,7 +4909,7 @@ int func_800744B8(void)
         return 0;
     }
     updateMenu();
-    temp_v0 = func_800CB66C();
+    temp_v0 = getMenuResult();
     if (temp_v0->state == menuResultStateOpen) {
         return 1;
     }
@@ -7410,7 +7410,7 @@ void func_800793C0(void)
 void func_800797BC(void)
 {
     updateMenu();
-    if (func_800CB66C()->state != menuResultStateOpen) {
+    if (getMenuResult()->state != menuResultStateOpen) {
         func_8006C40C();
         freeMenuItems();
         func_8006F89C();
@@ -7427,7 +7427,7 @@ void func_8007980C(void)
 void func_8007983C(void)
 {
     updateMenu();
-    if ((func_800CB66C()->state != menuResultStateOpen) && (func_800CB45C() == 0)) {
+    if ((getMenuResult()->state != menuResultStateOpen) && (func_800CB45C() == 0)) {
         func_8006C40C();
         freeMenuItems();
         func_800CB50C();
@@ -7695,7 +7695,7 @@ void vs_battle_exec(void)
                         case 5:
                             if (cameraMode == 1) {
                                 updateMenu();
-                                menu = func_800CB66C();
+                                menu = getMenuResult();
                                 D_800F18EC = menu;
 
                                 if (menu->state == menuResultStateReady) {
@@ -8366,7 +8366,7 @@ void func_8007B7DC()
 void func_8007B834(void)
 {
     updateMenu();
-    if (func_800CB66C()->state != menuResultStateOpen) {
+    if (getMenuResult()->state != menuResultStateOpen) {
         func_8007B470();
         freeMenuItems();
         func_8007B764();
@@ -8376,7 +8376,7 @@ void func_8007B834(void)
 void func_8007B884(void)
 {
     updateMenu();
-    if (func_800CB66C()->state != menuResultStateOpen) {
+    if (getMenuResult()->state != menuResultStateOpen) {
         if (D_800F1864 != 0) {
             func_8007B470();
         }
@@ -8399,7 +8399,7 @@ void func_8007B908(void)
 void func_8007B938(void)
 {
     updateMenu();
-    if ((func_800CB66C()->state != menuResultStateOpen) && (func_800CB45C() == 0)) {
+    if ((getMenuResult()->state != menuResultStateOpen) && (func_800CB45C() == 0)) {
         func_8007B470();
         freeMenuItems();
         func_800CB50C();

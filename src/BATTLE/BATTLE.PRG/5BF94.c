@@ -3133,12 +3133,13 @@ int func_800C9EB8(int arg0)
 
 void func_800C9F88(void) { D_800EBC78 = 1; }
 
-void func_800C9F98(int arg0, int arg1)
+static void renderQuickMenuBullet(int xy, int brightnessTransparency)
 {
-    u_long* temp_v0 = vs_battle_setSpriteDefaultTexPage(
-        arg1, arg0, vs_uiWH(quickMenuBullet), vs_scratch.frontOt);
-    temp_v0[1] = 0xE1000017;
-    temp_v0[4] = vs_uiUV0Clut(quickMenuBullet);
+    u_long* prim = vs_battle_setSpriteDefaultTexPage(
+        brightnessTransparency, xy, vs_uiWH(quickMenuBullet), vs_scratch.frontOt);
+
+    prim[1] = _get_mode(0, 0, vs_uiGetTPage(0, 0, tex1));
+    prim[4] = vs_uiUV0Clut(quickMenuBullet);
 }
 
 void func_800C9FE8(void)
@@ -3163,7 +3164,7 @@ void func_800C9FE8(void)
         for (i = 0; i < 4; ++i) {
             temp_v0 = func_800C9EB8(i + 4);
             if (temp_v0 != 0) {
-                func_800C9F98(
+                renderQuickMenuBullet(
                     ((temp_s3 + D_800EBC98[i]) & 0xFFFF) | (D_800EBC98[i + 4] << 0x10),
                     temp_v0);
                 temp_v0_2 = vs_battle_setSpriteDefaultTexPage(temp_v0,
@@ -3181,7 +3182,7 @@ void func_800C9FE8(void)
         for (i = 0; i < 4; ++i) {
             temp_v0 = func_800C9EB8(i);
             if (temp_v0 != 0) {
-                func_800C9F98(
+                renderQuickMenuBullet(
                     ((temp_s3 + D_800EBCC0[i]) & 0xFFFF) | (D_800EBCC0[i + 4] << 0x10),
                     temp_v0);
                 temp_v0_2 = vs_battle_setSpriteDefaultTexPage(temp_v0,

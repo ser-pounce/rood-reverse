@@ -6,7 +6,7 @@
 #include "40564Private.h"
 #include "battleUi.h"
 #include "579C0.h"
-#include "57B1C.h"
+#include "57B1CPrivate.h"
 #include "src/MENU/MAINMENU.PRG/224.h"
 #include "5BF94Private.h"
 #include "cameraPrivate.h"
@@ -1038,7 +1038,7 @@ void func_800C253C(int type)
             if (i == 0) {
                 i = 0x20;
             }
-            index = func_800C0758((command >> 6) & 0x1C, i, index);
+            index = appendArcVertices((command >> 6) & 0x1C, i, index);
             break;
         case 1:
             index = func_800C2368(command & 0x3FF, ((command >> 10) & 7) + 1, index);

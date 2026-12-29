@@ -73,12 +73,12 @@ typedef struct {
     u_short totalIntelligence;
     u_short agility;
     u_short totalAgility;
-    char unk2E;
-    char unk2F;
+    char baseWalkSpeed;
+    char baseRunSpeed;
     char unk30;
-    char unk31;
+    char walkSpeed;
     char unk32;
-    char unk33;
+    char runSpeed;
     u_int unk34 : 8;
     u_int unk35 : 8;
     u_int unk36 : 8;

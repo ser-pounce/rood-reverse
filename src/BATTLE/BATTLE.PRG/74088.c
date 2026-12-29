@@ -949,7 +949,7 @@ int func_800DEC88(void* arg0)
             state->unkE8 = 0;
             state->unkE7 = 0;
             state->unk19A = 0;
-            func_800E685C(state->unk88, actor->stats->unk31, actor->stats->unk33);
+            func_800E685C(state->unk88, actor->stats->walkSpeed, actor->stats->runSpeed);
             func_800DD604(state);
 
             if (action != NULL && action->sourceEffects.kind == 0

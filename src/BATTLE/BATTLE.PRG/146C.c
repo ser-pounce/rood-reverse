@@ -2600,7 +2600,7 @@ int func_8006E7F0(void)
     if (((vs_battle_screenTransitionStep - 1) < 2U)
         || (vs_battle_screenTransitionStep == 4)) {
         if (vs_battle_spawnPoint.faceCamera) {
-            func_800B64A8(0, vs_battle_spawnPoint.facing << 10, stats->unk31 * ONE / 2);
+            func_800B64A8(0, vs_battle_spawnPoint.facing << 10, stats->walkSpeed * ONE / 2);
         } else {
             func_800B64A8(0, 0, 0);
         }
@@ -2671,33 +2671,33 @@ int func_8006E7F0(void)
                     (ratan2(D_800F1A50[1], D_800F1A50[3])
                         + vs_battle_cameraCurrentSpherical.values.yaw + ONE / 2)
                         & 0xFFF,
-                    stats->unk31 * ONE);
+                    stats->walkSpeed * ONE);
             } else if (vs_main_buttonsPreviousState & PADR2) {
                 if (vs_main_buttonsPressed.all & PADRleft) {
                     func_800A48CC(0,
                         (ratan2(D_800F1A50[1], D_800F1A50[3])
                             + vs_battle_cameraCurrentSpherical.values.yaw + ONE / 2)
                             & 0xFFF,
-                        stats->unk31 * ONE);
+                        stats->walkSpeed * ONE);
                 } else {
                     func_800B64A8(0,
                         (ratan2(D_800F1A50[1], D_800F1A50[3])
                             + vs_battle_cameraCurrentSpherical.values.yaw + ONE / 2)
                             & 0xFFF,
-                        stats->unk31 * ONE);
+                        stats->walkSpeed * ONE);
                 }
             } else if (vs_main_buttonsPressed.all & PADRleft) {
                 func_800A48CC(0,
                     (ratan2(D_800F1A50[1], D_800F1A50[3])
                         + vs_battle_cameraCurrentSpherical.values.yaw + ONE / 2)
                         & 0xFFF,
-                    stats->unk33 * ONE);
+                    stats->runSpeed * ONE);
             } else {
                 func_800B64A8(0,
                     (ratan2(D_800F1A50[1], D_800F1A50[3])
                         + vs_battle_cameraCurrentSpherical.values.yaw + ONE / 2)
                         & 0xFFF,
-                    stats->unk33 * ONE);
+                    stats->runSpeed * ONE);
             }
         } else if (!(temp_s1 & 0x80000) && (vs_main_buttonsPressed.all & PADRleft)) {
             func_800A48CC(0,
@@ -5579,11 +5579,11 @@ int func_80075554(void)
             setActorLook(i, -2, NULL, -1);
 
             if (actor->stats->unk32 == 2) {
-                state = actor->stats->unk33 << 12;
+                state = actor->stats->runSpeed << 12;
             } else if (actor->stats->unk32 == 0x40) {
-                state = actor->stats->unk33 << 12;
+                state = actor->stats->runSpeed << 12;
             } else {
-                state = actor->stats->unk31 << 12;
+                state = actor->stats->walkSpeed << 12;
             }
 
             if (actor->unkA < 16) {
@@ -5603,11 +5603,11 @@ int func_80075554(void)
             setActorLook(i, -2, NULL, -1);
 
             if (actor->stats->unk32 == 4) {
-                state = actor->stats->unk33 << 12;
+                state = actor->stats->runSpeed << 12;
             } else if (actor->stats->unk32 == 0x80) {
-                state = actor->stats->unk33 << 12;
+                state = actor->stats->runSpeed << 12;
             } else {
-                state = actor->stats->unk31 << 12;
+                state = actor->stats->walkSpeed << 12;
             }
 
             func_800B64CC(i, actor->commandArgs.s16[0], state, actor->commandArgs.s16[0]);
@@ -5669,9 +5669,9 @@ int func_80075554(void)
             setActorLook(i, -2, NULL, -1);
 
             if (actor->stats->unk32 == 0x10) {
-                state = actor->stats->unk33 << 12;
+                state = actor->stats->runSpeed << 12;
             } else {
-                state = actor->stats->unk31 << 12;
+                state = actor->stats->walkSpeed << 12;
             }
 
             VectorNormalSS((SVECTOR*)actor->commandArgs.s16, &offset);
@@ -5692,9 +5692,9 @@ int func_80075554(void)
             setActorLook(i, -2, NULL, -1);
 
             if (actor->stats->unk32 == 0x20) {
-                state = actor->stats->unk33 << 12;
+                state = actor->stats->runSpeed << 12;
             } else {
-                state = actor->stats->unk31 << 12;
+                state = actor->stats->walkSpeed << 12;
             }
 
             VectorNormalSS((SVECTOR*)actor->commandArgs.s16, &offset);
@@ -6083,8 +6083,8 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
     stats->agility = var_s0;
     stats->unk30 = init->unk24;
     stats->unk32 = init->unk26;
-    stats->unk31 = stats->unk2E = (init->walkSpeed * 9) / 10;
-    stats->unk33 = stats->unk2F = (init->runSpeed * 9) / 10;
+    stats->walkSpeed = stats->baseWalkSpeed = (init->walkSpeed * 9) / 10;
+    stats->runSpeed = stats->baseRunSpeed = (init->runSpeed * 9) / 10;
     stats->enemyClass = init->unk3_5;
     stats->reach = init->reach;
     stats->unk956_2 = init->unk23;
@@ -6226,8 +6226,8 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
         stats->unk32 = 4;
     }
 
-    stats->unk31 = 9;
-    stats->unk33 = 18;
+    stats->walkSpeed = 9;
+    stats->runSpeed = 18;
     stats->weapon.unk10B = 20;
     stats->weapon.range.range = 5;
     stats->weapon.range.unk1 = 4;
@@ -6634,7 +6634,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         }
 
         vs_battle_setActorAnimation(id, 0, 0, 0);
-        func_800A0AFC(id, actor->stats->unk31 * ONE, actor->stats->unk33 * ONE);
+        func_800A0AFC(id, actor->stats->walkSpeed * ONE, actor->stats->runSpeed * ONE);
 
         if (actor->role & actorRoleCombatant) {
             actor->next = vs_battle_actors[0]->next;
@@ -13658,20 +13658,20 @@ void func_80086754(int arg0, vs_ActorStats* stats)
         }
 
         if (!(stats->statuses & vsBattleStatusLegsDown)) {
-            stats->unk31 = stats->unk2E;
-            stats->unk33 = stats->unk2F;
+            stats->walkSpeed = stats->baseWalkSpeed;
+            stats->runSpeed = stats->baseRunSpeed;
         }
 
-        func_800E685C(stats->unk957, stats->unk31, stats->unk33);
+        func_800E685C(stats->unk957, stats->walkSpeed, stats->runSpeed);
     }
 
     if ((arg0 & 0x800)
         && !(stats->statuses & (vsBattleStatusNumbness | vsBattleStatusLegsDown))) {
 
-        stats->unk31 = stats->unk2E;
-        stats->unk33 = stats->unk2F;
+        stats->walkSpeed = stats->baseWalkSpeed;
+        stats->runSpeed = stats->baseRunSpeed;
 
-        func_800E685C(stats->unk957, stats->unk31, stats->unk33);
+        func_800E685C(stats->unk957, stats->walkSpeed, stats->runSpeed);
     }
 
     if (arg0 & 0x180000) {
@@ -13948,14 +13948,14 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
         & (vsBattleStatusQuicken | vsBattleStatusNumbness | vsBattleStatusLegsDown)) {
 
         if (stats->statuses & (vsBattleStatusNumbness | vsBattleStatusLegsDown)) {
-            stats->unk31 = (stats->unk2E >> 1);
-            stats->unk33 = stats->unk2F >> 1;
+            stats->walkSpeed = (stats->baseWalkSpeed >> 1);
+            stats->runSpeed = stats->baseRunSpeed >> 1;
         } else if (stats->statuses & 0x800) {
-            stats->unk31 = stats->unk2E + (stats->unk2E >> 2);
-            stats->unk33 = stats->unk2F + (stats->unk2F >> 2);
+            stats->walkSpeed = stats->baseWalkSpeed + (stats->baseWalkSpeed >> 2);
+            stats->runSpeed = stats->baseRunSpeed + (stats->baseRunSpeed >> 2);
         }
 
-        func_800E685C(stats->unk957, stats->unk31, stats->unk33);
+        func_800E685C(stats->unk957, stats->walkSpeed, stats->runSpeed);
     }
 
     if (arg0 & 0x80000) {

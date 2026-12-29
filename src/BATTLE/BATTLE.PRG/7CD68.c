@@ -427,8 +427,8 @@ int func_800E6178(Actor* actor, short arg1)
     stats = actor->stats;
     state->unk224 = stats->unk30;
     state->unk225 = stats->unk32;
-    state->unk226 = stats->unk31;
-    state->unk227 = stats->unk33;
+    state->unk226 = stats->walkSpeed;
+    state->unk227 = stats->runSpeed;
 
     if (state->unk224 & 8) {
         state->unkB4 = state->unk226 * 128;

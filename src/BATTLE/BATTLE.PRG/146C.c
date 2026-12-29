@@ -573,7 +573,7 @@ void vs_battle_saveEnemyState(int actorId, int hidden)
     state->aiState = packAiState(actorId);
 
     vs_battle_getActorPosition(actorId, &position);
-    func_800A36E0(actorId, stats->unk30, &position);
+    func_800A36E0(actorId, stats->walkType, &position);
 
     state->tile = position.tile;
 }
@@ -2600,7 +2600,8 @@ int func_8006E7F0(void)
     if (((vs_battle_screenTransitionStep - 1) < 2U)
         || (vs_battle_screenTransitionStep == 4)) {
         if (vs_battle_spawnPoint.faceCamera) {
-            func_800B64A8(0, vs_battle_spawnPoint.facing << 10, stats->walkSpeed * ONE / 2);
+            func_800B64A8(
+                0, vs_battle_spawnPoint.facing << 10, stats->walkSpeed * ONE / 2);
         } else {
             func_800B64A8(0, 0, 0);
         }
@@ -5578,9 +5579,9 @@ int func_80075554(void)
         case 9:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->stats->unk32 == 2) {
+            if (actor->stats->runType == 2) {
                 state = actor->stats->runSpeed << 12;
-            } else if (actor->stats->unk32 == 0x40) {
+            } else if (actor->stats->runType == 0x40) {
                 state = actor->stats->runSpeed << 12;
             } else {
                 state = actor->stats->walkSpeed << 12;
@@ -5602,9 +5603,9 @@ int func_80075554(void)
         case 10:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->stats->unk32 == 4) {
+            if (actor->stats->runType == 4) {
                 state = actor->stats->runSpeed << 12;
-            } else if (actor->stats->unk32 == 0x80) {
+            } else if (actor->stats->runType == 0x80) {
                 state = actor->stats->runSpeed << 12;
             } else {
                 state = actor->stats->walkSpeed << 12;
@@ -5668,7 +5669,7 @@ int func_80075554(void)
         case 16:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->stats->unk32 == 0x10) {
+            if (actor->stats->runType == 0x10) {
                 state = actor->stats->runSpeed << 12;
             } else {
                 state = actor->stats->walkSpeed << 12;
@@ -5691,7 +5692,7 @@ int func_80075554(void)
         case 17:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->stats->unk32 == 0x20) {
+            if (actor->stats->runType == 0x20) {
                 state = actor->stats->runSpeed << 12;
             } else {
                 state = actor->stats->walkSpeed << 12;
@@ -6081,8 +6082,8 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
 
     stats->totalAgility = var_s0;
     stats->agility = var_s0;
-    stats->unk30 = init->unk24;
-    stats->unk32 = init->unk26;
+    stats->walkType = init->walkType;
+    stats->runType = init->runType;
     stats->walkSpeed = stats->baseWalkSpeed = (init->walkSpeed * 9) / 10;
     stats->runSpeed = stats->baseRunSpeed = (init->runSpeed * 9) / 10;
     stats->enemyClass = init->unk3_5;
@@ -6216,14 +6217,14 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
     stats->actionDelay = 0;
 
     if (arg1 == 41) {
-        stats->unk30 = 16;
-        stats->unk32 = 32;
+        stats->walkType = 16;
+        stats->runType = 32;
     } else if (arg1 == 48) {
-        stats->unk30 = 2;
-        stats->unk32 = 8;
+        stats->walkType = 2;
+        stats->runType = 8;
     } else {
-        stats->unk30 = 2;
-        stats->unk32 = 4;
+        stats->walkType = 2;
+        stats->runType = 4;
     }
 
     stats->walkSpeed = 9;
@@ -6561,7 +6562,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         object.unk4 = actor->unk44;
         object.actorId = 0xFF;
         object.variant = spawn->variant & 1;
-        object.material = init->unk24;
+        object.material = init->walkType;
         vs_battle_populateDataSlot(&object);
 
         if (init->unk2 != 127) {

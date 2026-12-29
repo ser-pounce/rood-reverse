@@ -425,8 +425,8 @@ int func_800E6178(Actor* actor, short arg1)
     state->unk103 = 1;
     state->unk2A = findBoneIndex(id, 2, 3) >= 0;
     stats = actor->stats;
-    state->unk224 = stats->unk30;
-    state->unk225 = stats->unk32;
+    state->unk224 = stats->walkType;
+    state->unk225 = stats->runType;
     state->unk226 = stats->walkSpeed;
     state->unk227 = stats->runSpeed;
 

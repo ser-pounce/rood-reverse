@@ -75,9 +75,9 @@ typedef struct {
     u_short totalAgility;
     char baseWalkSpeed;
     char baseRunSpeed;
-    char unk30;
+    char walkType;
     char walkSpeed;
-    char unk32;
+    char runType;
     char runSpeed;
     u_int unk34 : 8;
     u_int unk35 : 8;

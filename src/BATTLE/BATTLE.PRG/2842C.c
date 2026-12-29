@@ -209,7 +209,7 @@ int func_80093364(func_80092F74_t* arg0);
 int func_8009406C(int, int, int, int);
 void func_80094844(short*, D_800F1BAC_t*);
 void func_80094AF8(D_800F1BAC_t*);
-void func_80094B0C(int, int, D_800F1BAC_t*);
+static void renderActorStatChangeLabel(int, int, D_800F1BAC_t*);
 int func_80094E18(int, int, D_800F1BAC_t*);
 static void renderMissLabel(int, int, D_800F1BAC_t*);
 static void renderStatusLabel(int, int, D_800F1BAC_t*);
@@ -1800,7 +1800,7 @@ void func_800941FC(void)
                 if (label->unkE == 2) {
                     renderMissLabel(screen[0], screen[1], label);
                 } else {
-                    func_80094B0C(screen[0], screen[1], label);
+                    renderActorStatChangeLabel(screen[0], screen[1], label);
                 }
 
                 label->unkB += vs_gametime_vblanksPerFrame / 2;
@@ -2020,7 +2020,7 @@ void func_80094AF8(D_800F1BAC_t* arg0)
     --arg0->unk0.pad;
 }
 
-void func_80094B0C(int x, int y, D_800F1BAC_t* p)
+static void renderActorStatChangeLabel(int x, int y, D_800F1BAC_t* label)
 {
     CVECTOR colors[] = { { 128, 128, 128, 0 }, { 0, 128, 0, 0 }, { 128, 0, 128, 0 },
         { 0, 128, 128, 0 } };
@@ -2032,25 +2032,25 @@ void func_80094B0C(int x, int y, D_800F1BAC_t* p)
     int i;
     POLY_FT4* prim;
 
-    if (p->unkE >= 3) {
-        if (!(p->unkC & 0x8000)) {
-            y -= p->unkB >> 1;
+    if (label->unkE >= 3) {
+        if (!(label->unkC & 0x8000)) {
+            y -= label->unkB >> 1;
         } else {
-            y += p->unkB >> 1;
+            y += label->unkB >> 1;
         }
 
-        i = func_80094E18(x, y, p);
+        i = func_80094E18(x, y, label);
         color = 0;
         offset = 0;
     } else {
-        if (p->unkB < 16) {
-            frame = p->unkB;
+        if (label->unkB < 16) {
+            frame = label->unkB;
         }
 
-        color = (p->unkE & 1) << 1;
-        i = p->displayTextLen * 3;
+        color = (label->unkE & 1) << 1;
+        i = label->displayTextLen * 3;
 
-        if (!(p->unkC & 0x8000)) {
+        if (!(label->unkC & 0x8000)) {
             offset = bounce[frame];
             ++color;
         } else {
@@ -2061,7 +2061,7 @@ void func_80094B0C(int x, int y, D_800F1BAC_t* p)
     x += i - 6;
     prim = VS_SCRATCH->nextPrim;
 
-    for (i = p->displayTextLen - 1; i >= 0; --i, x -= 6) {
+    for (i = label->displayTextLen - 1; i >= 0; --i, x -= 6) {
         int digitY = y + offset;
 
         offset /= 2;
@@ -2074,10 +2074,12 @@ void func_80094B0C(int x, int y, D_800F1BAC_t* p)
         setXY4(prim, x, digitY - 6, x + 8, digitY - 6, x, digitY + 6, x + 8, digitY + 6);
         setShadeTex(prim, 0);
         setRGB0(prim, colors[color].r, colors[color].g, colors[color].b);
-        setUV4(prim, (p->displayText[i] - '0') * 8 + vs_uiU(digitLarge),
-            vs_uiV(digitLarge), (p->displayText[i] - '0') * 8 + vs_uiU(digitLarge) + 8,
-            vs_uiV(digitLarge), (p->displayText[i] - '0') * 8 + vs_uiU(digitLarge),
-            vs_uiV2(digitLarge), (p->displayText[i] - '0') * 8 + vs_uiU(digitLarge) + 8,
+        setUV4(prim, (label->displayText[i] - '0') * 8 + vs_uiU(digitLarge),
+            vs_uiV(digitLarge),
+            (label->displayText[i] - '0') * 8 + vs_uiU(digitLarge) + 8,
+            vs_uiV(digitLarge), (label->displayText[i] - '0') * 8 + vs_uiU(digitLarge),
+            vs_uiV2(digitLarge),
+            (label->displayText[i] - '0') * 8 + vs_uiU(digitLarge) + 8,
             vs_uiV2(digitLarge));
         vs_uiSetTPage(prim, 0, tex0);
         vs_uiSetClut(prim, digitLarge);

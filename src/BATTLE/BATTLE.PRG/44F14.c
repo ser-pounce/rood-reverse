@@ -11,6 +11,7 @@
 #include "4DEA8Private.h"
 #include "5BF94Private.h"
 #include "6E4CCPrivate.h"
+#include "7DDDCPrivate.h"
 #include "battleUnk.h"
 #include "gpu.h"
 #include "src/SLUS_010.40/31724.h"

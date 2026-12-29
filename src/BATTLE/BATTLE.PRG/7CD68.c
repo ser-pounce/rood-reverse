@@ -1,6 +1,7 @@
 #include "common.h"
 #include "6E4CCPrivate.h"
 #include "74088Private.h"
+#include "7DDDCPrivate.h"
 #include "7EE98Private.h"
 #include "146CPrivate.h"
 #include "38C1CPrivate.h"
@@ -59,8 +60,6 @@ typedef struct {
 } func_800E5698_t;
 
 void func_800E5EC0(int, int, int);
-void restoreAiState(void);
-void func_800E7660(func_800E78F4_t*);
 
 static int (*D_800F1790[])(func_800E78F4_t*) = {
     func_800DBA4C,
@@ -354,8 +353,6 @@ void func_800E6098(void)
         }
     }
 }
-
-void func_800E6F9C(void);
 
 void func_800E6158(void) { func_800E6F9C(); }
 

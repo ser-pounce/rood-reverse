@@ -8,6 +8,7 @@
 #include "44F14Private.h"
 #include "4DEA8Private.h"
 #include "6E4CCPrivate.h"
+#include "7DDDCPrivate.h"
 #include "battleUnk.h"
 #include "entity.h"
 #include "src/SLUS_010.40/31724.h"

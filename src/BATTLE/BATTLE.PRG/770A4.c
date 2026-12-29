@@ -3,6 +3,7 @@
 #include "6E4CCPrivate.h"
 #include "146CPrivate.h"
 #include "4DEA8.h"
+#include "7DDDCPrivate.h"
 #include "battleUnk.h"
 #include "src/SLUS_010.40/32154.h"
 #include "src/SLUS_010.40/overlay.h"

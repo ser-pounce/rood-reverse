@@ -2,6 +2,7 @@
 #include "6E4CCPrivate.h"
 #include "74088Private.h"
 #include "146CPrivate.h"
+#include "7DDDCPrivate.h"
 #include "src/SLUS_010.40/memory.h"
 #include <rand.h>
 

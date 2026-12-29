@@ -1,6 +1,7 @@
 #include "common.h"
 #include "30DB0.h"
 #include "6E4CCPrivate.h"
+#include "7DDDCPrivate.h"
 #include "7EE98Private.h"
 #include "146C.h"
 #include "4DEA8.h"

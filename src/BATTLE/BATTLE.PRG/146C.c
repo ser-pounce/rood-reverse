@@ -14,6 +14,7 @@
 #include "5BF94Private.h"
 #include "6E4CCPrivate.h"
 #include "74088Private.h"
+#include "7DDDCPrivate.h"
 #include "battleUnk.h"
 #include "cameraPrivate.h"
 #include "entity.h"

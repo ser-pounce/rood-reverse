@@ -50,7 +50,7 @@ u_long* vs_battle_setSprite(int brightnessTransparency, int xy, int wh, u_long* 
     return prim;
 }
 
-void loadViewMatrix(void)
+void setViewMatrix(void)
 {
     SetRotMatrix(&vs_scratch.viewMatrix);
     SetTransMatrix(&vs_scratch.viewMatrix);
@@ -72,6 +72,6 @@ void vs_battle_playMenuChangeSfx(void)
     vs_main_playSfxDefault(0x7E, VS_SFX_MENUCHANGE);
 }
 
-VS_HIDDEN(loadViewMatrix);
+VS_HIDDEN(setViewMatrix);
 
 #endif

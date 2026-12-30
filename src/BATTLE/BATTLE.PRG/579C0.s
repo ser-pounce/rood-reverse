@@ -77,7 +77,7 @@ glabel vs_battle_setSprite
      sw        $t4, %lo(0x1F800000)($v1)
 endlabel vs_battle_setSprite
 
-glabel loadViewMatrix
+glabel setViewMatrix
     addu       $sp, -0x8
     sw         $ra, 0x0($sp)
     lui        $a0, %hi(vs_scratch + 0x14)
@@ -90,7 +90,7 @@ glabel loadViewMatrix
     nop
     jr         $ra
      addu      $sp, 0x8
-endlabel loadViewMatrix
+endlabel setViewMatrix
 
 glabel vs_battle_playSfx10
     j          .L800C02FC
@@ -125,4 +125,4 @@ glabel vs_battle_playMenuChangeSfx
      addu      $sp, 0x8
 endlabel vs_battle_playMenuChangeSfx
 
-.hidden loadViewMatrix
+.hidden setViewMatrix

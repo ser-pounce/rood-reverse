@@ -315,7 +315,7 @@ void func_800C0B50(func_800C1564_t* arg0, int arg1)
 
     ScaleMatrix(VS_SCRATCH_AT(MATRIX*, 0x398), &scale);
     func_80041C68(matrix, VS_SCRATCH_AT(MATRIX*, 0x398));
-    loadViewMatrix();
+    setViewMatrix();
 
     y = scratch[1];
     z = scratch[2];

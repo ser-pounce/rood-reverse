@@ -1,3 +1,3 @@
 #pragma once
 
-void loadViewMatrix(void);
+void setViewMatrix(void);

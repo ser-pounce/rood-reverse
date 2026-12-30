@@ -570,7 +570,7 @@ int func_800C4794(SVECTOR* arg0)
     }
 
     m = func_800C085C(D_800EB9B8->unk0[0].unk4.values, D_800EB9B8->unk0[0].unk2);
-    loadViewMatrix();
+    setViewMatrix();
 
     for (;;) {
         switch (D_800EB9B8->unk0[0].unk0 & 0x7F) {

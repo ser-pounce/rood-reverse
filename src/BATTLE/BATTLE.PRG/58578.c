@@ -5,7 +5,7 @@
 #include "30DB0Private.h"
 #include "40564Private.h"
 #include "battleUi.h"
-#include "579C0.h"
+#include "579C0Private.h"
 #include "57B1CPrivate.h"
 #include "src/MENU/MAINMENU.PRG/224.h"
 #include "5BF94Private.h"
@@ -224,7 +224,7 @@ void func_800C0D78(void)
         int j;
 
         *shape = D_800EB9B8->unk0[i];
-        func_800C02A8();
+        setViewMatrix();
         gte_ldv0(&shape->unk8);
         gte_rtps2();
         gte_stszotz(&D_800EB9B8->unk20);
@@ -829,7 +829,7 @@ void func_800C1DC4(D_800EB9B8_unk990* arg0)
         int ringXy;
 
         y += 4;
-        func_800C02A8();
+        setViewMatrix();
         gte_ldv0(&arg0->unk8);
         gte_rtps2();
         gte_stsxy(&sxy);

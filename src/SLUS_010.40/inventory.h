@@ -1,13 +1,6 @@
 #pragma once
+#include "range.h"
 #include <sys/types.h>
-
-typedef struct {
-    char range;
-    char unk1;
-    char unk2;
-    char attackShape : 3;
-    char attackShapeAngle : 5;
-} vs_Range;
 
 typedef struct {
     u_char id;

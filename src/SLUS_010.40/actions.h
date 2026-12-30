@@ -1,4 +1,5 @@
 #pragma once
+#include "range.h"
 #include <sys/types.h>
 
 enum actions_e { actions_daggerArt1 = 184 };
@@ -33,15 +34,8 @@ typedef struct {
     u_char type : 3;
     u_char unk2_4 : 4;
     u_char cost;
-    u_char rangeX;
-    u_char rangeY;
-    u_char rangeZ;
-    u_char shape : 3;
-    u_char angle : 5;
-    u_char aoe_0;
-    u_char aoe_8;
-    u_char aoe_16;
-    u_char aoe_24;
+    vs_Range range;
+    vs_Range aoe;
     u_char flags_0;
     u_int flagsD_0 : 4;
     u_int flagsD_4 : 2;

@@ -76,10 +76,10 @@ static vs_CharInitData D_800FAB18 = {
             .costType     = 2,
             .cost         = 1,
             .range        = {
-                .range            = 3,
-                .unk1             = 2,
-                .unk2             = 3,
-                .attackShape      = 1,
+                .x     = 3,
+                .y     = 2,
+                .z     = 3,
+                .shape = 1,
             },
             .classes      = {-1, -1, -2, -1, -1, -5},
             .affinities   = {8, 5, 5, -3, -3, 2, 2, 0},
@@ -423,18 +423,18 @@ static void func_800F9CCC(void)
         vs_battle_applyWeapon(&vs_battle_characterState->stats->weapon, NULL);
     }
 
-    vs_battle_characterState->stats->currentRange =
-        vs_battle_characterState->stats->weapon.range.range
+    vs_battle_characterState->stats->currentRange.x =
+        vs_battle_characterState->stats->weapon.range.x
         + vs_battle_characterState->stats->reach;
-    vs_battle_characterState->stats->unk39 =
-        vs_battle_characterState->stats->weapon.range.unk1
+    vs_battle_characterState->stats->currentRange.y =
+        vs_battle_characterState->stats->weapon.range.y
         + vs_battle_characterState->stats->reach;
-    vs_battle_characterState->stats->unk3A =
-        vs_battle_characterState->stats->weapon.range.unk2
+    vs_battle_characterState->stats->currentRange.z =
+        vs_battle_characterState->stats->weapon.range.z
         + vs_battle_characterState->stats->reach;
-    vs_battle_characterState->stats->currentAttackShapeAngle =
-        vs_battle_characterState->stats->weapon.range.attackShapeAngle;
-    vs_battle_characterState->stats->unk3B_0 = 1;
+    vs_battle_characterState->stats->currentRange.angle =
+        vs_battle_characterState->stats->weapon.range.angle;
+    vs_battle_characterState->stats->currentRange.shape = 1;
 
     if (shieldIndex != 0) {
         vs_battle_applyShield(&vs_battle_characterState->stats->shield,

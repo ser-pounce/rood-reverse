@@ -41,24 +41,6 @@ typedef struct {
     u_int unk0_30 : 2;
 } func_800E5A9C_t;
 
-typedef struct {
-    char rangeX;
-    char rangeY;
-    char rangeZ;
-    u_char shape : 3;
-    u_char angle : 5;
-} func_800E5568_t;
-
-typedef struct {
-    char unk0[0x38];
-    func_800E5568_t unk38;
-} func_800E5698_t2;
-
-typedef struct {
-    char unk0[0x5C];
-    func_800E5698_t2* unk5C;
-} func_800E5698_t;
-
 void func_800E5EC0(int, int, int);
 
 static int (*D_800F1790[])(func_800E78F4_t*) = {
@@ -90,7 +72,7 @@ static u_short D_800F17C8[][2] = {
 
 static u_char D_800F17D8[] = { 0, 4, 8, 16 };
 
-int func_800E5568(func_800E5568_t* arg0)
+int func_800E5568(vs_Range* arg0)
 {
     int (*fn)(int);
     int mask;
@@ -99,13 +81,13 @@ int func_800E5568(func_800E5568_t* arg0)
 
     mask = 1 << arg0->shape;
     if (mask & 0x16) {
-        r = arg0->rangeZ;
+        r = arg0->z;
         fn = rcos;
     } else if (mask & 0x8) {
-        r = arg0->rangeY;
+        r = arg0->y;
         fn = rcos;
     } else {
-        r = arg0->rangeY;
+        r = arg0->y;
         fn = rsin;
     }
     v = fn(arg0->angle << 7);
@@ -119,9 +101,9 @@ int func_800E5600(func_800E78F4_t* arg0, int actionId, u_int arg2)
     int v;
 
     if (action->flagsE.unk13 << 0x1D) {
-        r = action->aoe_8 << 5;
+        r = action->aoe.y << 5;
     } else if (action->flagsE.unk7 << 0x17) {
-        v = func_800E5568((func_800E5568_t*)&action->aoe_0);
+        v = func_800E5568(&action->aoe);
         if (v < arg2) {
             r = v;
         }
@@ -129,16 +111,16 @@ int func_800E5600(func_800E78F4_t* arg0, int actionId, u_int arg2)
     return r;
 }
 
-int func_800E5698(func_800E5698_t* arg0, int actionId)
+int func_800E5698(func_800E78F4_t* arg0, int actionId)
 {
     vs_Action* action = &vs_main_actions[actionId];
-    func_800E5568_t* range;
+    vs_Range* range;
     u_int v;
 
-    if (action->rangeX == 0xFF) {
-        range = &arg0->unk5C->unk38;
+    if (action->range.x == 0xFF) {
+        range = &arg0->unk5C->currentRange;
     } else {
-        range = (func_800E5568_t*)&action->rangeX;
+        range = &action->range;
     }
     v = func_800E5568(range);
     if (v > 0x20) {
@@ -164,7 +146,7 @@ void func_800E5710(func_800E78F4_t* arg0)
             func_800DD604_t* entry = &arg0->unk230[row][column];
             int mask = 1 << action->unk2_4;
 
-            entry->unk4 = func_800E5698((func_800E5698_t*)arg0, id);
+            entry->unk4 = func_800E5698(arg0, id);
             entry->unk0_8 = func_800E5600(arg0, id, SquareRoot0(entry->unk4));
             entry->unk0_5 = entry->unk4 > 0x51000 && !action->flagsE.unk13;
 

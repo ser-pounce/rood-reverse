@@ -394,7 +394,7 @@ void vs_mainMenu_setStatsFromWeapon(int weaponIndex)
             weapon->currentDp, weapon->maxDp, weapon->currentPp, weapon->maxPp);
         vs_mainMenu_setStrIntAgi(
             weapon->currentStr, weapon->currentInt, weapon->currentAgility, 1);
-        vs_mainMenu_setRangeRisk(weapon->range.range, weapon->risk, 0, 1);
+        vs_mainMenu_setRangeRisk(weapon->range.x, weapon->risk, 0, 1);
 
         vs_mainMenu_strIntAgi[4] = weapon->baseStr;
         vs_mainMenu_strIntAgi[5] = weapon->baseInt;
@@ -419,7 +419,7 @@ void vs_mainMenu_setStatsFromBlade(int bladeIndex)
 
     vs_mainMenu_setDpPp(blade->currentDp, blade->maxDp, blade->currentPp, blade->maxPp);
     vs_mainMenu_setStrIntAgi(blade->strength, blade->intelligence, blade->agility, 1);
-    vs_mainMenu_setRangeRisk(blade->range.range, blade->cost, 0, 1);
+    vs_mainMenu_setRangeRisk(blade->range.x, blade->cost, 0, 1);
 
     vs_mainMenu_equipmentSubtype = 2;
     vs_mainMenu_currentStatusViewItem = bladeIndex;

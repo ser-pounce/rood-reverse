@@ -1278,7 +1278,7 @@ static int getWeaponStat(int type, vs_UiWeapon* weapon)
     case 1:
         return -weapon->blade.material;
     case 2:
-        return weapon->range.range;
+        return weapon->range.x;
     case 3:
         return -weapon->damageType;
     case 4:
@@ -1494,7 +1494,7 @@ static int getEquipmentStat(int stat, vs_UiEquipment* item)
     case 1:
         return -item->material;
     case 2:
-        return item->range.range;
+        return item->range.x;
     case 3:
         return -item->damageType;
     case 4:

@@ -1088,11 +1088,11 @@ void vs_battle_equipWeapon(vs_InventoryWeapon* weapon)
     }
 
     stats = vs_battle_characterState->stats;
-    stats->currentRange = stats->weapon.range.range + stats->reach;
-    stats->unk39 = stats->weapon.range.unk1 + stats->reach;
-    stats->unk3A = stats->weapon.range.unk2 + stats->reach;
-    stats->currentAttackShapeAngle = stats->weapon.range.attackShapeAngle;
-    stats->unk3B_0 = 1;
+    stats->currentRange.x = stats->weapon.range.x + stats->reach;
+    stats->currentRange.y = stats->weapon.range.y + stats->reach;
+    stats->currentRange.z = stats->weapon.range.z + stats->reach;
+    stats->currentRange.angle = stats->weapon.range.angle;
+    stats->currentRange.shape = 1;
 
     func_8006B214();
     func_8006B270();
@@ -3871,11 +3871,11 @@ void func_800719FC(UNUSED int arg0)
 
     func_800A1AF8(D_800F19CC->unk8.sourceEffects.affected.actor.id, 0, &origin, 0);
     spec = &vs_main_actions[action];
-    D_800F19CC->unk29B0.unk0 = spec->shape;
+    D_800F19CC->unk29B0.unk0 = spec->range.shape;
     D_800F19CC->unk29B0.unk1 = 1;
-    D_800F19CC->unk29B0.unk4.values[0] = spec->rangeX;
-    D_800F19CC->unk29B0.unk4.values[1] = spec->rangeY;
-    D_800F19CC->unk29B0.unk4.values[2] = spec->rangeZ;
+    D_800F19CC->unk29B0.unk4.values[0] = spec->range.x;
+    D_800F19CC->unk29B0.unk4.values[1] = spec->range.y;
+    D_800F19CC->unk29B0.unk4.values[2] = spec->range.z;
     if (D_800F19CC->unk8.sourceEffects.affected.actor.id) {
         short dx;
         short dz;
@@ -3970,23 +3970,23 @@ void func_80071F68(int arg0)
     int j;
 
     D_800F19CC->unk2988 = arg0;
-    D_800F19CC->unk29A0.unk0 = vs_main_actions[action].shape;
+    D_800F19CC->unk29A0.unk0 = vs_main_actions[action].range.shape;
     spec = &vs_main_actions[action];
     D_800F19CC->unk29A0.unk1 = 1;
     vs_battle_getActorPosition(D_800F19CC->unk8.sourceEffects.affected.actor.id, &state);
     D_800F19CC->unk29A0.unk2 = state.position.pad;
     stats = vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]->stats;
 
-    if (spec->rangeX == 0xFF) {
-        D_800F19CC->unk29A0.unk4.values[0] = stats->currentRange;
-        D_800F19CC->unk29A0.unk4.values[1] = stats->unk39;
-        D_800F19CC->unk29A0.unk4.values[2] = stats->unk3A;
-        D_800F19CC->unk29A0.unk4.values[3] = stats->currentAttackShapeAngle * 8;
+    if (spec->range.x == 0xFF) {
+        D_800F19CC->unk29A0.unk4.values[0] = stats->currentRange.x;
+        D_800F19CC->unk29A0.unk4.values[1] = stats->currentRange.y;
+        D_800F19CC->unk29A0.unk4.values[2] = stats->currentRange.z;
+        D_800F19CC->unk29A0.unk4.values[3] = stats->currentRange.angle * 8;
     } else {
-        D_800F19CC->unk29A0.unk4.values[0] = spec->rangeX;
-        D_800F19CC->unk29A0.unk4.values[1] = spec->rangeY;
-        D_800F19CC->unk29A0.unk4.values[2] = spec->rangeZ;
-        D_800F19CC->unk29A0.unk4.values[3] = spec->angle * 8;
+        D_800F19CC->unk29A0.unk4.values[0] = spec->range.x;
+        D_800F19CC->unk29A0.unk4.values[1] = spec->range.y;
+        D_800F19CC->unk29A0.unk4.values[2] = spec->range.z;
+        D_800F19CC->unk29A0.unk4.values[3] = spec->range.angle * 8;
     }
 
     getActorPoint(D_800F19CC->unk8.sourceEffects.affected.actor.id, 250,
@@ -4120,6 +4120,7 @@ void func_80071F68(int arg0)
 
 void func_80072734(int arg0)
 {
+    int angle;
     vs_ActorPosition state;
     vs_ActorStats* stats =
         vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]->stats;
@@ -4129,7 +4130,7 @@ void func_80072734(int arg0)
     int i;
 
     D_800F19CC->unk2988 = arg0;
-    D_800F19CC->unk29A0.unk0 = vs_main_actions[action].shape;
+    D_800F19CC->unk29A0.unk0 = vs_main_actions[action].range.shape;
     spec = &vs_main_actions[action];
     D_800F19CC->unk29A0.unk1 = 2;
     vs_battle_getActorPosition(D_800F19CC->unk8.sourceEffects.affected.actor.id, &state);
@@ -4137,22 +4138,24 @@ void func_80072734(int arg0)
     count = 0;
 
     // BUG: the angle bits of the range word can never equal 0xFF
-    if ((*(u_int*)&spec->rangeX >> 27) == 0xFF) {
-        D_800F19CC->unk29A0.unk4.values[0] = stats->currentRange;
-        D_800F19CC->unk29A0.unk4.values[1] = stats->unk39;
-        D_800F19CC->unk29A0.unk4.values[2] = stats->unk3A;
-        D_800F19CC->unk29A0.unk4.values[3] = stats->currentAttackShapeAngle * 8;
+    angle = spec->range.angle;
+
+    if (angle == 0xFF) {
+        D_800F19CC->unk29A0.unk4.values[0] = stats->currentRange.x;
+        D_800F19CC->unk29A0.unk4.values[1] = stats->currentRange.y;
+        D_800F19CC->unk29A0.unk4.values[2] = stats->currentRange.z;
+        D_800F19CC->unk29A0.unk4.values[3] = stats->currentRange.angle * 8;
     } else {
-        D_800F19CC->unk29A0.unk4.values[0] = spec->rangeX;
-        D_800F19CC->unk29A0.unk4.values[1] = spec->rangeY;
-        D_800F19CC->unk29A0.unk4.values[2] = spec->rangeZ;
-        D_800F19CC->unk29A0.unk4.values[3] = spec->angle * 8;
+        D_800F19CC->unk29A0.unk4.values[0] = spec->range.x;
+        D_800F19CC->unk29A0.unk4.values[1] = spec->range.y;
+        D_800F19CC->unk29A0.unk4.values[2] = spec->range.z;
+        D_800F19CC->unk29A0.unk4.values[3] = spec->range.angle * 8;
         D_800F19CC->unk29B0.unk2 = 0;
-        D_800F19CC->unk29B0.unk0 = spec->aoe_24 & 7;
-        D_800F19CC->unk29B0.unk4.values[0] = spec->aoe_0;
-        D_800F19CC->unk29B0.unk4.values[1] = spec->aoe_8;
-        D_800F19CC->unk29B0.unk4.values[2] = spec->aoe_16;
-        D_800F19CC->unk29B0.unk4.values[3] = spec->aoe_24 & 0xF8;
+        D_800F19CC->unk29B0.unk0 = spec->aoe.shape;
+        D_800F19CC->unk29B0.unk4.values[0] = spec->aoe.x;
+        D_800F19CC->unk29B0.unk4.values[1] = spec->aoe.y;
+        D_800F19CC->unk29B0.unk4.values[2] = spec->aoe.z;
+        D_800F19CC->unk29B0.unk4.values[3] = spec->aoe.angle * 8;
 
         for (i = 0; i < 10; ++i) {
             u_int status = vs_battle_getActorFlags(i);
@@ -6097,11 +6100,11 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
     stats->unk956_0 = 0;
     stats->isAnalyzed = 0;
     vs_battle_applyWeaponStats(&stats->weapon, &init->weapon);
-    stats->currentRange = stats->weapon.range.range + stats->reach;
-    stats->unk39 = stats->weapon.range.unk1 + stats->reach;
-    stats->unk3A = stats->weapon.range.unk2 + stats->reach;
-    stats->currentAttackShapeAngle = stats->weapon.range.attackShapeAngle;
-    stats->unk3B_0 = 1;
+    stats->currentRange.x = stats->weapon.range.x + stats->reach;
+    stats->currentRange.y = stats->weapon.range.y + stats->reach;
+    stats->currentRange.z = stats->weapon.range.z + stats->reach;
+    stats->currentRange.angle = stats->weapon.range.angle;
+    stats->currentRange.shape = 1;
     vs_battle_applyShieldStats(&stats->shield, &init->shield);
     applyAccessoryStats(&stats->accessory, &init->accessory);
 
@@ -6232,11 +6235,11 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
     stats->walkSpeed = 9;
     stats->runSpeed = 18;
     stats->weapon.unk10B = 20;
-    stats->weapon.range.range = 5;
-    stats->weapon.range.unk1 = 4;
-    stats->weapon.range.unk2 = 5;
+    stats->weapon.range.x = 5;
+    stats->weapon.range.y = 4;
+    stats->weapon.range.z = 5;
     stats->unk956_0 = 0;
-    stats->weapon.range.attackShapeAngle = 0;
+    stats->weapon.range.angle = 0;
     temp_s1->unk27 = 128;
     temp_s1->unk29 = 0;
     temp_s1->defeated = 0;
@@ -13512,11 +13515,11 @@ int func_800863A4(int arg0, int arg1, int targetStats, int arg3, SVECTOR* arg4,
     switch (temp_v0) {
     case 11:
     case 12:
-        sp860.unk0 = vs_main_actions[arg0].shape;
+        sp860.unk0 = vs_main_actions[arg0].range.shape;
         sp860.unk1 = 1;
-        sp860.unk4.values[0] = vs_main_actions[arg0].rangeX;
-        sp860.unk4.values[1] = vs_main_actions[arg0].rangeY;
-        sp860.unk4.values[2] = vs_main_actions[arg0].rangeZ;
+        sp860.unk4.values[0] = vs_main_actions[arg0].range.x;
+        sp860.unk4.values[1] = vs_main_actions[arg0].range.y;
+        sp860.unk4.values[2] = vs_main_actions[arg0].range.z;
         temp_s1 = arg5->vx - arg4->vx;
         temp_s0 = arg5->vz - arg4->vz;
         sp860.unk2 = ratan2(temp_s1, temp_s0);
@@ -13532,13 +13535,13 @@ int func_800863A4(int arg0, int arg1, int targetStats, int arg3, SVECTOR* arg4,
     case 4:
     case 6:
     case 8:
-        sp860.unk0 = vs_main_actions[arg0].aoe_24 & 7;
+        sp860.unk0 = vs_main_actions[arg0].aoe.shape;
         sp860.unk1 = 1;
-        sp860.unk4.values[0] = vs_main_actions[arg0].aoe_0;
-        sp860.unk4.values[1] = vs_main_actions[arg0].aoe_8;
-        sp860.unk4.values[2] = vs_main_actions[arg0].aoe_16;
+        sp860.unk4.values[0] = vs_main_actions[arg0].aoe.x;
+        sp860.unk4.values[1] = vs_main_actions[arg0].aoe.y;
+        sp860.unk4.values[2] = vs_main_actions[arg0].aoe.z;
         sp860.unk2 = 0;
-        sp860.unk4.values[3] = vs_main_actions[arg0].aoe_24 & 0xF8;
+        sp860.unk4.values[3] = vs_main_actions[arg0].aoe.angle * 8;
         memcpy(&sp860.unk8, arg5, sizeof *arg5);
         break;
     }

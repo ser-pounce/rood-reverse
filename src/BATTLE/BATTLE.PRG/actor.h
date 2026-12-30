@@ -2,6 +2,7 @@
 #include "entity.h"
 #include "uiEquipment.h"
 #include "tilePosition.h"
+#include "src/SLUS_010.40/range.h"
 #include <sys/types.h>
 #include <libgte.h>
 
@@ -83,11 +84,7 @@ typedef struct {
     u_char defaultTargetLimb;
     u_int enemyClass : 3;
     u_int reach : 5;
-    u_int currentRange : 8;
-    u_int unk39 : 8;
-    u_int unk3A : 8;
-    u_int unk3B_0 : 3;
-    u_int currentAttackShapeAngle : 5;
+    vs_Range currentRange;
     vs_UiWeapon weapon;
     vs_UiShield shield;
     vs_UiAccessory accessory;

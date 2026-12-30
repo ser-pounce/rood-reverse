@@ -1307,7 +1307,7 @@ int func_800A38E0(int actorId)
     object = D_800F45E0[found];
     objectId = found;
 
-    if (object->unk16C.unk0_4 == 1) {
+    if (object->cubeState.magnetState == 1) {
         return -1;
     }
 
@@ -1328,7 +1328,7 @@ int func_800A38E0(int actorId)
         return -1;
     }
 
-    if (object->unk16C.actorId < cubeCarry) {
+    if (object->cubeState.cubeType < cubeCarry) {
         if (!func_800A3DB4(farX, farZ, object->unk0.position.vy)) {
             return -1;
         }
@@ -1460,10 +1460,11 @@ int func_800A3E6C(int actorId)
     object->unk0.unk34.vx = 0;
     object->unk0.unk34.vz = 0;
 
-    switch (object->unk16C.actorId) {
+    switch (object->cubeState.cubeType) {
     case cubeRolling:
     case cubeCounter:
-        object->unk16C.unk2 = D_800E8FD0[object->unk16C.unk2 * 4 + D_800F49E8];
+        object->cubeState.orientation =
+            D_800E8FD0[object->cubeState.orientation * 4 + D_800F49E8];
         // fallthrough
     case cubePush:
         step = D_800F49E8 < 2 ? -128 : 128;
@@ -1547,7 +1548,7 @@ void func_800A41D0(D_800F4538_t* actor, int mode)
     int facing;
 
     if (mode == 2) {
-        switch (object->unk16C.actorId) {
+        switch (object->cubeState.cubeType) {
         case cubeRolling:
         case cubeCounter:
             object->unk0.unk1A = 0xF9;
@@ -1562,7 +1563,7 @@ void func_800A41D0(D_800F4538_t* actor, int mode)
             break;
         }
 
-        object->unk16C.unk4 = 0;
+        object->cubeState.animFrame = 0;
         func_800E68A0(object);
         return;
     }
@@ -1603,7 +1604,7 @@ void func_800A41D0(D_800F4538_t* actor, int mode)
     func_800E4C28(object->unk0.currentTile.x, object->unk0.currentTile.z);
     func_800E68A0(object);
 
-    if (object->unk16C.unk0_4 == 2) {
+    if (object->cubeState.magnetState == 2) {
         func_800E68A0(object);
     }
 
@@ -2551,7 +2552,8 @@ check_move:
 
             if ((actor->unk5AC_28 != 0)
                 && (D_800F45E0[actor->unk5AC_28]->unk0.unk1A == 253)) {
-                for (tmp = D_800F45E0[actor->unk5AC_28]->unk16C.unk4; tmp < 15; ++tmp) {
+                for (tmp = D_800F45E0[actor->unk5AC_28]->cubeState.animFrame; tmp < 15;
+                    ++tmp) {
                     delta.vy += D_800E91AC[tmp];
                     actor->unk6EC += D_800E91AC[tmp];
                 }

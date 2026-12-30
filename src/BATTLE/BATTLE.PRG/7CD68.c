@@ -355,7 +355,8 @@ int func_800E6178(Actor* actor, short arg1)
     if (!actor->unk40) {
         D_800F45E0_t* object = (D_800F45E0_t*)actor->unk44;
 
-        if (object->unk16C.actorId == cubePush || object->unk16C.actorId == cubeCarry) {
+        if (object->cubeState.cubeType == cubePush
+            || object->cubeState.cubeType == cubeCarry) {
             int i;
 
             for (i = 0; i < 4; ++i) {

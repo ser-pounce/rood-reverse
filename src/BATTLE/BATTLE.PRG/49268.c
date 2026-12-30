@@ -24,7 +24,7 @@ void func_800B1A68(D_800F45E0_t* object, MATRIX* camera)
         scratch->offset.vz);
     gte_ldv0(&scratch->position);
     gte_rtv0tr2();
-    attachment = object->unk16C.actorId;
+    attachment = object->cubeState.cubeType;
 
     if (attachment >= cubeCarry) {
         MATRIX holderRotation;

@@ -528,7 +528,7 @@ int func_80099900(vs_ObjectData* arg0)
     for (i = 0; i < 16; ++i) {
         if ((i != arg0->index)
             && ((D_800F45E0[i] != NULL)
-                && (D_800F45E0[i]->unk16C.actorId == arg0->actorId))) {
+                && (D_800F45E0[i]->cubeState.cubeType == arg0->actorId))) {
             arg0->dataAddr = i;
             return 1;
         }
@@ -563,7 +563,7 @@ int func_8009998C(vs_ObjectData* arg0)
 
     for (i = 0; i < 16; ++i) {
         if ((i != arg0->index) && (D_800F45E0[i] != NULL)
-            && (D_800F45E0[i]->unk16C.actorId == arg0->actorId)) {
+            && (D_800F45E0[i]->cubeState.cubeType == arg0->actorId)) {
             arg0->dataAddr = i;
             var_v0_2 = 1;
             goto exit;
@@ -597,16 +597,16 @@ exit:
     var_s0 = s1->unk12C;
 
     s1->unk0.unkF = arg0->index;
-    s1->unk16C.actorId = arg0->actorId;
+    s1->cubeState.cubeType = arg0->actorId;
 
-    vs_main_memcpy(var_s0, (s1->unk16C.actorId * 32) + D_800F4448, sizeof s1->unk12C);
+    vs_main_memcpy(var_s0, (s1->cubeState.cubeType * 32) + D_800F4448, sizeof s1->unk12C);
     vs_main_loadClut(var_s0, 0xD, s1->unk0.unkF * 0x10, 0x10);
 
-    s1->unk16C.unk3 = 0xFF;
+    s1->cubeState.carrierActorId = 0xFF;
     s1->unk0.unk12 = 0xFF;
 
-    if (s1->unk16C.actorId == cubeCounter) {
-        s1->unk16C.unk1 = arg0->unk11;
+    if (s1->cubeState.cubeType == cubeCounter) {
+        s1->cubeState.pushesRemaining = arg0->unk11;
     }
 
     *(int*)&s1->unk0.unk54 = 0x808080;
@@ -625,20 +625,20 @@ exit:
         func_800A6EE8(&s1->unk0.position, 0, 0, 1) - (arg0->variant << 7);
     func_800A0104(arg0->index, arg0->material);
     func_800E6898(s1);
-    s1->unk16C.unk0_4 = 0;
+    s1->cubeState.magnetState = 0;
 
-    if (s1->unk16C.actorId > cubeCarry) {
+    if (s1->cubeState.cubeType > cubeCarry) {
 
         for (j = 0; j < arg0->index; ++j) {
             temp_a0 = D_800F45E0[j];
             if ((temp_a0 != NULL)
                 && VS_TILE_EQ(temp_a0->unk0.currentTile, s1->unk0.currentTile)
                 && (temp_a0->unk0.position.vy == (s1->unk0.position.vy + 0x80))
-                && (temp_a0->unk16C.actorId > cubeCarry)) {
-                if (temp_a0->unk16C.actorId != s1->unk16C.actorId) {
-                    s1->unk16C.unk0_4 = 1;
+                && (temp_a0->cubeState.cubeType > cubeCarry)) {
+                if (temp_a0->cubeState.cubeType != s1->cubeState.cubeType) {
+                    s1->cubeState.magnetState = 1;
                 } else {
-                    s1->unk16C.unk0_4 = 2;
+                    s1->cubeState.magnetState = 2;
                     s1->unk0.position.vy = s1->unk0.position.vy - 0x80;
                     func_800E6898(s1);
                 }
@@ -671,12 +671,12 @@ int func_80099D6C(int actorId)
     }
 
     sp10.index = actorId;
-    sp10.actorId = temp_s0->unk16C.actorId;
+    sp10.actorId = temp_s0->cubeState.cubeType;
 
     for (i = 0; i < 16; ++i) {
         vs_ObjectData* a2 = &sp10;
         if ((i != a2->index) && (D_800F45E0[i] != NULL)
-            && (D_800F45E0[i]->unk16C.actorId == a2->actorId)) {
+            && (D_800F45E0[i]->cubeState.cubeType == a2->actorId)) {
             a2->dataAddr = i;
             found = 1;
             goto exit;
@@ -3082,7 +3082,7 @@ void func_8009E700(int actorId, int animation)
         D_800F45E0_t* object = D_800F45E0[actorId];
 
         if (object != NULL && (object->unk0.unk1A == 0xF9 || object->unk0.unk1A == 0xFF)
-            && object->unk16C.unk4 == 0) {
+            && object->cubeState.animFrame == 0) {
             object->unk0.unk1A = 0;
         }
 
@@ -3615,7 +3615,7 @@ void startActorDeath(int actorId, void* context, int animate)
 
         if (object != NULL) {
             object->unk0.unk1A = 0xF7;
-            object->unk16C.unk4 = 0;
+            object->cubeState.animFrame = 0;
             func_800AE7D8(object, 50, 0);
         }
     }
@@ -3629,7 +3629,7 @@ void func_8009F530(int actorId)
     int i;
     D_800F45E0_t* temp_s0 = D_800F45E0[actorId];
 
-    temp_s0->unk16C.unk0_3 = 1;
+    temp_s0->cubeState.isDestroyed = 1;
     temp_s4 = func_800A91DC(temp_s0->unk0.currentTile.x, temp_s0->unk0.currentTile.z, 0);
     temp_v0 = func_8009F794(temp_s0);
 
@@ -3639,15 +3639,15 @@ void func_8009F530(int actorId)
         temp_s1->unk0.unk1A = 0xFC;
         func_800E68A0(temp_s1);
 
-        if (temp_s1->unk16C.unk0_4 == 2) {
+        if (temp_s1->cubeState.magnetState == 2) {
             func_800E68A0(temp_s1);
         }
 
         for (i = 0; i < 16; ++i) {
             temp_s0 = D_800F45E0[i];
             if ((temp_s0 != NULL) && (temp_s0 != temp_s1) && !(temp_s0->unk0.skip)) {
-                temp_s0->unk16C.unk3 = 0xFF;
-                if ((temp_s0->unk0.unk1A == 0) && !(temp_s0->unk16C.unk0_3)
+                temp_s0->cubeState.carrierActorId = 0xFF;
+                if ((temp_s0->unk0.unk1A == 0) && !(temp_s0->cubeState.isDestroyed)
                     && (temp_s0->unk0.unk12 == 0xFF)
                     && (temp_s0->unk0.currentTile.x == temp_s1->unk0.currentTile.x)) {
 
@@ -3655,7 +3655,7 @@ void func_8009F530(int actorId)
                         == temp_s1->unk0.currentTile.surface) {
                         if ((temp_s0->unk0.currentTile.z == temp_s1->unk0.currentTile.z)
                             && (temp_s0->unk0.position.vy <= temp_s1->unk0.position.vy)) {
-                            temp_s0->unk16C.unk3 = temp_v0;
+                            temp_s0->cubeState.carrierActorId = temp_v0;
                         }
                     }
                 }
@@ -3706,7 +3706,7 @@ int func_8009F794(D_800F45E0_t* arg0)
     for (i = 0; i < 16; ++i) {
         other = D_800F45E0[i];
         if ((other != NULL) && !(other->unk0.skip) && (other->unk0.unk1A == 0)
-            && !(other->unk16C.unk0_3) && (other->unk0.unk12 == 0xFF)
+            && !(other->cubeState.isDestroyed) && (other->unk0.unk12 == 0xFF)
             && VS_TILE_KEY_EQ(tile, other->unk0.currentTile)) {
             otherHeight = other->unk0.position.vy;
             if ((arg0->unk0.position.vy >= otherHeight) && (bestHeight < otherHeight)) {
@@ -3726,11 +3726,11 @@ int func_8009F858(int arg0)
         return -1;
     }
 
-    if (temp_a0->unk16C.actorId != cubeCounter) {
+    if (temp_a0->cubeState.cubeType != cubeCounter) {
         return -1;
     }
 
-    return temp_a0->unk16C.unk1;
+    return temp_a0->cubeState.pushesRemaining;
 }
 
 void func_8009F898(int arg0, int arg1, int arg2)
@@ -4042,7 +4042,7 @@ int func_800A0024(int arg0, vs_ActorPosition* arg1)
         return -1;
     }
 
-    if ((temp_s0->unk16C.unk0_3)) {
+    if ((temp_s0->cubeState.isDestroyed)) {
         return -1;
     }
 
@@ -4051,7 +4051,7 @@ int func_800A0024(int arg0, vs_ActorPosition* arg1)
     }
 
     arg1->tile = temp_s0->unk0.currentTile;
-    arg1->tile.extra = temp_s0->unk16C.unk2;
+    arg1->tile.extra = temp_s0->cubeState.orientation;
     var_v0_2 =
         func_800A6EE8(&temp_s0->unk0.position, 0, 0, 0) - temp_s0->unk0.position.vy;
     if (var_v0_2 < 0) {
@@ -4063,21 +4063,22 @@ int func_800A0024(int arg0, vs_ActorPosition* arg1)
     return 0;
 }
 
-int func_800A0104(int index, int material)
+int func_800A0104(int index, int orientation)
 {
     D_800F45E0_t* obj = D_800F45E0[index];
 
-    if ((obj == NULL) || (obj->unk16C.actorId >= cubePush)) {
+    if ((obj == NULL) || (obj->cubeState.cubeType >= cubePush)) {
         return -1;
     }
 
-    obj->unk16C.unk2 = material;
-    material *= 4;
-    VS_SCRATCH_AT(D_1F80035C_t*, 0x35C)->rotation.vx = D_800E9030[material] * (ONE / 4);
+    obj->cubeState.orientation = orientation;
+    orientation *= 4;
+    VS_SCRATCH_AT(D_1F80035C_t*, 0x35C)->rotation.vx =
+        D_800E9030[orientation] * (ONE / 4);
     VS_SCRATCH_AT(D_1F80035C_t*, 0x35C)->rotation.vy =
-        D_800E9030[material + 1] * (ONE / 4);
+        D_800E9030[orientation + 1] * (ONE / 4);
     VS_SCRATCH_AT(D_1F80035C_t*, 0x35C)->rotation.vz =
-        D_800E9030[material + 2] * (ONE / 4);
+        D_800E9030[orientation + 2] * (ONE / 4);
     RotMatrixYXZ_gte(&VS_SCRATCH_AT(D_1F80035C_t*, 0x35C)->rotation, &obj->bones[4]);
     obj->unk0.unk18 = 0;
     *(int*)&obj->unk0.unk24 = 0;

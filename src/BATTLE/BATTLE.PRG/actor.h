@@ -98,11 +98,13 @@ typedef struct {
     u_char isIndestructible : 1;
     u_char isAnalyzed : 1;
     u_char baseCooldown : 6;
-    u_char unk957;
+    u_char actorId;
     UiMisc miscItem;
     UiMisc unk95C;
     UiMiscRand unk960;
 } vs_ActorStats;
+
+enum { actorIdNonCombatant = 0x80 };
 
 enum ActorRole {
     actorRoleAshley = 1,

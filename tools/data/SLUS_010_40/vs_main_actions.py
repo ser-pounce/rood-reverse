@@ -65,7 +65,7 @@ def _format_action(action: VsMainActions.Action) -> list[str]:
         f"        .flags_0 = {action.flags_0},",
         f"        .flagsD_0 = {action.flags_d_0},",
         f"        .flagsD_4 = {action.flags_d_4},",
-        f"        .flagsD_6 = {int(action.flags_d_6)},",
+        f"        .checksLineOfSight = {int(action.checks_line_of_sight)},",
         f"        .unlocked = {int(action.unlocked)},",
         "        .flagsE = {",
         f"            .unk0 = {flags.unk0},",

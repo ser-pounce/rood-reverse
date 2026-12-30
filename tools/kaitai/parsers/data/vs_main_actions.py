@@ -55,7 +55,7 @@ class VsMainActions(KaitaiStruct):
             self.flags_0 = self._io.read_u1()
             self.flags_d_0 = self._io.read_bits_int_le(4)
             self.flags_d_4 = self._io.read_bits_int_le(2)
-            self.flags_d_6 = self._io.read_bits_int_le(1) != 0
+            self.checks_line_of_sight = self._io.read_bits_int_le(1) != 0
             self.unlocked = self._io.read_bits_int_le(1) != 0
             self.flags_e = VsMainActions.ActionFlags(self._io, self, self._root)
             self.unk10 = self._io.read_s4le()

@@ -48,7 +48,7 @@ types:
         type: b4
       - id: flags_d_4
         type: b2
-      - id: flags_d_6
+      - id: checks_line_of_sight
         type: b1
       - id: unlocked
         type: b1

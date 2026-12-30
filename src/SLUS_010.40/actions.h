@@ -45,7 +45,7 @@ typedef struct {
     u_char flags_0;
     u_int flagsD_0 : 4;
     u_int flagsD_4 : 2;
-    u_int flagsD_6 : 1;
+    int checksLineOfSight : 1;
     u_int unlocked : 1;
     vs_ActionFlags flagsE;
     int unk10;

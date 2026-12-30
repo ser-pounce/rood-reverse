@@ -13378,7 +13378,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
                 entry = &result->targetEffects[i];
                 redirected = 0;
 
-                if (arg3 && (*(int*)&spec->flags_0 & 0x4000)) {
+                if (arg3 && spec->checksLineOfSight) {
                     if (entry->kind == 0) {
                         func_80077F14(entry->affected.actor.id,
                             entry->affected.actor.limb, &position);

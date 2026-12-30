@@ -6152,13 +6152,13 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
         }
     }
 
-    stats->unk944 = init->unk28;
+    stats->immunities = init->immunities;
     {
         int v = 0x80000000;
         do {
             stats->statuses = 0;
 
-            if (stats->unk944 < 0) {
+            if (stats->immunities < 0) {
                 stats->statuses = v;
             }
         } while (0);
@@ -10291,7 +10291,7 @@ int hitPrerequisiteCanApplyEffect(int debuff, u_char* arg1)
     vs_StatusEffectParams* params = &vs_main_statusEffectParams[debuff];
     vs_ActorStats* stats = vs_battle_actors[*arg1]->stats;
 
-    if ((!(params->status & stats->unk944))
+    if ((!(params->status & stats->immunities))
         && (!(params->blockedByMask & stats->statuses))) {
         return 0;
     }
@@ -11308,7 +11308,8 @@ int applyStatus(int arg0, ActionEffects* entity)
         int temp_t0 = stats->statuses;
 
         if (!(temp_t0 & params->blockedByMask)) {
-            added = params->status & ~stats->unk944 & (~temp_t0 | params->replacesMask);
+            added =
+                params->status & ~stats->immunities & (~temp_t0 | params->replacesMask);
             entity->inflictStatuses |= added;
             cleared = params->replacesMask & stats->statuses;
             entity->removeStatuses |= cleared;

@@ -37,7 +37,7 @@ typedef struct {
     char walkSpeed;
     char runType;
     char runSpeed;
-    int unk28;
+    int immunities;
     int unk2C;
     char movementLimbs[2];
     char defaultTargetLimb;

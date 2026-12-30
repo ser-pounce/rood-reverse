@@ -91,7 +91,7 @@ typedef struct {
     vs_UiEquipment_limb limbs[6];
     Actor_unk8C0 armor[6][4];
     char dpSplash[6][6];
-    int unk944;
+    int immunities;
     int statuses;
     u_char statusTimers[8];
     u_short actionDelay;

@@ -40,7 +40,7 @@ typedef struct {
     int unk28;
     int unk2C;
     char movementLimbs[2];
-    char unk32;
+    char defaultTargetLimb;
     char unk33;
     vs_WeaponIntermediate weapon;
     vs_ShieldIntermediate shield;

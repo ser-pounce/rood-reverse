@@ -80,7 +80,7 @@ typedef struct {
     char runType;
     char runSpeed;
     u_char movementLimbs[2];
-    u_int unk36 : 8;
+    u_char defaultTargetLimb;
     u_int enemyClass : 3;
     u_int reach : 5;
     u_int currentRange : 8;

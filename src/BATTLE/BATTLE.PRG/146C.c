@@ -3242,7 +3242,7 @@ void func_8006FD1C(void)
         D_800F19CC->unk8.targetEffects[0] = saved;
         D_800F19CC->unk8.targetEffects[0].affected.actor.limb =
             vs_battle_actors[D_800F19CC->unk8.targetEffects[0].affected.actor.id]
-                ->stats->unk36;
+                ->stats->defaultTargetLimb;
         D_800F19CC->unk8.targetCount = 1;
         vs_battle_getActorPosition(saved.affected.actor.id, &position);
         D_800F19CC->unk8.unk844.vx = position.position.vx;
@@ -3394,7 +3394,9 @@ void func_8007053C(void)
             D_800F19CC->unk29C0[kept].unk0 = D_800F19CC->unk29C0[i].unk0;
             func_8008631C(action, D_800F19CC->unk8.sourceEffects.affected.actor.id,
                 D_800F19CC->unk29C0[kept].unk9,
-                vs_battle_actors[D_800F19CC->unk29C0[kept].unk9]->stats->unk36, &result);
+                vs_battle_actors[D_800F19CC->unk29C0[kept].unk9]
+                    ->stats->defaultTargetLimb,
+                &result);
             func_8006F630(&D_800F19CC->unk29C0[kept], &result, &result.targetEffects[0]);
             ++kept;
         }
@@ -3430,7 +3432,7 @@ void func_800708EC(void)
         if (D_800F19CC->unk8.targetEffects[0].affected.actor.limb == -1) {
             D_800F19CC->unk8.targetEffects[0].affected.actor.limb =
                 vs_battle_actors[D_800F19CC->unk8.targetEffects[0].affected.actor.id]
-                    ->stats->unk36;
+                    ->stats->defaultTargetLimb;
         }
     } else {
         D_800F19CC->unk8.targetEffects[0].kind = temp_v1 & 0x10 ? 4 : 1;
@@ -3468,7 +3470,7 @@ void func_80070B04(void)
             if (D_800F19CC->unk8.targetEffects[i].affected.actor.limb == -1) {
                 D_800F19CC->unk8.targetEffects[i].affected.actor.limb =
                     vs_battle_actors[D_800F19CC->unk8.targetEffects[i].affected.actor.id]
-                        ->stats->unk36;
+                        ->stats->defaultTargetLimb;
             }
         } else {
             D_800F19CC->unk8.targetEffects[i].kind = 1;
@@ -3771,7 +3773,7 @@ void func_8007138C(void)
                 request.targets[count].value.actor.part =
                     findBoneIndex(action->targetEffects[i].affected.actor.id,
                         vs_battle_actors[action->targetEffects[i].affected.actor.id]
-                            ->stats->unk36,
+                            ->stats->defaultTargetLimb,
                         2);
             } else {
                 request.targets[count].value.actor.part =
@@ -3942,7 +3944,7 @@ void func_800719FC(UNUSED int arg0)
                     D_800F19CC->unk29C0[count].unk9 = i;
                     func_8008631C(action,
                         D_800F19CC->unk8.sourceEffects.affected.actor.id, i,
-                        vs_battle_actors[i]->stats->unk36, &result);
+                        vs_battle_actors[i]->stats->defaultTargetLimb, &result);
                     func_8006F630(
                         &D_800F19CC->unk29C0[count], &result, &result.targetEffects[0]);
                     ++count;
@@ -4037,7 +4039,7 @@ void func_80071F68(int arg0)
                     D_800F19CC->unk29C0[count].unk9 = i;
                     func_8008631C(action,
                         D_800F19CC->unk8.sourceEffects.affected.actor.id, i,
-                        vs_battle_actors[i]->stats->unk36, &result);
+                        vs_battle_actors[i]->stats->defaultTargetLimb, &result);
                     func_8006F630(
                         &D_800F19CC->unk29C0[count], &result, &result.targetEffects[0]);
                     ++count;
@@ -4708,7 +4710,7 @@ void func_80073D30(MpdRoomSectionA* arg0, vs_ActorPosition* arg1, int targetStat
     D_800F19CC->unk8.targetEffects[0].kind = 0;
     D_800F19CC->unk8.targetEffects[0].affected.actor.id = targetStats;
     D_800F19CC->unk8.targetEffects[0].affected.actor.limb =
-        vs_battle_actors[targetStats]->stats->unk36;
+        vs_battle_actors[targetStats]->stats->defaultTargetLimb;
     D_800F19CC->unk4 = 1;
     D_800F19CC->unk0 = 0;
     D_800F19CC->unk29A0.unk8.vec.vx = arg1->position.vx;
@@ -6091,7 +6093,7 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
     stats->unk956_2 = init->unk23;
     stats->movementLimbs[0] = init->movementLimbs[0];
     stats->movementLimbs[1] = init->movementLimbs[1];
-    stats->unk36 = init->unk32;
+    stats->defaultTargetLimb = init->defaultTargetLimb;
     stats->unk956_0 = 0;
     stats->isAnalyzed = 0;
     vs_battle_applyWeaponStats(&stats->weapon, &init->weapon);
@@ -13401,7 +13403,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
                                     entry->affected.actor.id = impact.pad - 1;
                                     entry->affected.actor.limb =
                                         vs_battle_actors[entry->affected.actor.id]
-                                            ->stats->unk36;
+                                            ->stats->defaultTargetLimb;
                                     result->unk48 = 1;
                                 }
                             }
@@ -13576,7 +13578,7 @@ int func_800863A4(int arg0, int arg1, int targetStats, int arg3, SVECTOR* arg4,
         sp10.targetEffects[0].kind = 0;
         sp10.targetEffects[0].affected.actor.id = targetStats;
         sp10.targetEffects[0].affected.actor.limb =
-            vs_battle_actors[targetStats]->stats->unk36;
+            vs_battle_actors[targetStats]->stats->defaultTargetLimb;
         sp10.targetCount = 1;
         break;
     }

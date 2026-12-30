@@ -99,9 +99,8 @@ typedef struct {
     u_char isAnalyzed : 1;
     u_char baseCooldown : 6;
     u_char actorId;
-    UiMisc miscItem;
-    UiMisc unk95C;
-    UiMiscRand unk960;
+    UiMisc miscItems[2];
+    UiMiscRand randomMiscItem;
 } vs_ActorStats;
 
 enum { actorIdNonCombatant = 0x80 };

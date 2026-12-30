@@ -1424,8 +1424,8 @@ void dropLoot(Actor* enemy)
         }
     }
 
-    lootList->actorId |= dropMisc(&lootList->loot, &stats->miscItem);
-    lootList->actorId |= dropMiscRand(&lootList->loot, &stats->unk960);
+    lootList->actorId |= dropMisc(&lootList->loot, stats->miscItems);
+    lootList->actorId |= dropMiscRand(&lootList->loot, &stats->randomMiscItem);
 
     if (lootList->actorId != 0) {
 
@@ -6652,12 +6652,12 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         actor->unk27 = spawn->index;
         actor->unk29 = 0;
         actor->defeated = 0;
-        actor->stats->miscItem.id = spawn->itemId;
-        actor->stats->miscItem.count = spawn->itemCount;
-        actor->stats->unk95C.id = spawn->item2Id;
-        actor->stats->unk95C.count = spawn->item2Count;
-        actor->stats->unk960.id = spawn->item3Id;
-        actor->stats->unk960.dropRate = spawn->item3Count;
+        actor->stats->miscItems[0].id = spawn->itemIds[0];
+        actor->stats->miscItems[0].count = spawn->itemCounts[0];
+        actor->stats->miscItems[1].id = spawn->itemIds[1];
+        actor->stats->miscItems[1].count = spawn->itemCounts[1];
+        actor->stats->randomMiscItem.id = spawn->randomItemId;
+        actor->stats->randomMiscItem.dropRate = spawn->randomItemDropRate;
 
         do {
             *(ActorSpawnSettings*)(&actor->currentTile + 1) = spawn->settings;

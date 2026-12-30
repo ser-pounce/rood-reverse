@@ -7,7 +7,7 @@
 #include "40564Private.h"
 #include "44F14Private.h"
 #include "4DEA8Private.h"
-#include "579C0.h"
+#include "579C0Private.h"
 #include "57B1C.h"
 #include "58578Private.h"
 #include "6E4CCPrivate.h"
@@ -570,7 +570,7 @@ int func_800C4794(SVECTOR* arg0)
     }
 
     m = func_800C085C(D_800EB9B8->unk0[0].unk4.values, D_800EB9B8->unk0[0].unk2);
-    func_800C02A8();
+    loadViewMatrix();
 
     for (;;) {
         switch (D_800EB9B8->unk0[0].unk0 & 0x7F) {

@@ -1,5 +1,5 @@
 #include "common.h"
-#include "579C0.h"
+#include "579C0Private.h"
 #include "57B1CPrivate.h"
 #include "58578Private.h"
 #include "5BF94Private.h"
@@ -315,7 +315,7 @@ void func_800C0B50(func_800C1564_t* arg0, int arg1)
 
     ScaleMatrix(VS_SCRATCH_AT(MATRIX*, 0x398), &scale);
     func_80041C68(matrix, VS_SCRATCH_AT(MATRIX*, 0x398));
-    func_800C02A8();
+    loadViewMatrix();
 
     y = scratch[1];
     z = scratch[2];

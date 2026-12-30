@@ -4,6 +4,7 @@
 #include "74088Private.h"
 #undef VS_74088_INCLUDE
 #include "6E4CCPrivate.h"
+#include "7DDDCPrivate.h"
 #include "7EE98Private.h"
 #include "146CPrivate.h"
 #include "4DEA8Private.h"
@@ -638,8 +639,9 @@ void func_800DE030(int arg0)
             }
         }
 
-        if (stats->limbs[stats->unk34].hp >= 2 || stats->limbs[stats->unk35].hp >= 2) {
-            statuses &= ~vsBattleStatusLegsDown;
+        if (stats->limbs[stats->movementLimbs[0]].hp >= 2
+            || stats->limbs[stats->movementLimbs[1]].hp >= 2) {
+            statuses &= ~vsBattleStatusMovementDown;
         }
 
         amount = arg0 / 240;
@@ -948,7 +950,7 @@ int func_800DEC88(void* arg0)
             state->unkE8 = 0;
             state->unkE7 = 0;
             state->unk19A = 0;
-            func_800E685C(state->unk88, actor->stats->unk31, actor->stats->unk33);
+            func_800E685C(state->unk88, actor->stats->walkSpeed, actor->stats->runSpeed);
             func_800DD604(state);
 
             if (action != NULL && action->sourceEffects.kind == 0

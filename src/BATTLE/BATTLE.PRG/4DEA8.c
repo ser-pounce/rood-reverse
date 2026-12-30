@@ -172,7 +172,7 @@ typedef struct {
     SVECTOR shakeLookAt;
     SVECTOR shakeEye;
     vs_ActorPosition actorPosition;
-    UNUSED int _[2];
+    UNUSED int _[3];
     u_short attachedActor;
     VECTOR attachedPosition;
     ScreenEffectTween framebufferScale;
@@ -961,9 +961,9 @@ int vs_battle_script_1F_getActorTile(u_char* script, UNUSED short slot)
     }
 
     vs_battle_getActorPosition(actor, &position);
-    vs_battle_setStateFlag(flag, position.unk0.unk0.x);
-    vs_battle_setStateFlag(flag + 1, position.unk0.unk0.surface);
-    vs_battle_setStateFlag(flag + 2, position.unk0.unk0.z);
+    vs_battle_setStateFlag(flag, position.tile.x);
+    vs_battle_setStateFlag(flag + 1, position.tile.surface);
+    vs_battle_setStateFlag(flag + 2, position.tile.z);
 
     return scriptNext;
 }
@@ -1180,21 +1180,21 @@ int vs_battle_script_26_moveActorToCoordinate(u_char* script, UNUSED short slot)
 
     if (script[3] & 1) {
         vs_battle_getActorPosition(actor, &position);
-        applyVector(&position.unk0.unk4, x, y, z, +=);
+        applyVector(&position.position, x, y, z, +=);
     } else {
-        setVector(&position.unk0.unk4, x, y, z);
+        setVector(&position.position, x, y, z);
     }
 
     if (script[9] != 0xFF) {
-        position.unk0.unk4.pad = script[9] << 4;
+        position.position.pad = script[9] << 4;
     } else {
-        position.unk0.unk4.pad = -0x8000;
+        position.position.pad = -0x8000;
     }
 
     if (scriptSkipMode == scriptSkipping) {
-        moveActorToCoordinate(actor, &position.unk0.unk4, 0, 0);
+        moveActorToCoordinate(actor, &position.position, 0, 0);
     } else {
-        moveActorToCoordinate(actor, &position.unk0.unk4,
+        moveActorToCoordinate(actor, &position.position,
             script[10] != 0xFF ? script[10] : -1, script[11] != 0xFF ? script[11] : -1);
     }
 
@@ -1256,18 +1256,18 @@ int vs_battle_script_28_slideActorToCoordinate(u_char* script, UNUSED short slot
 
     if (script[3] & 1) {
         vs_battle_getActorPosition(actor, &position);
-        applyVector(&position.unk0.unk4, x, y, z, +=);
+        applyVector(&position.position, x, y, z, +=);
     } else {
-        setVector(&position.unk0.unk4, x, y, z);
+        setVector(&position.position, x, y, z);
     }
 
-    position.unk0.unk4.pad = -0x8000;
+    position.position.pad = -0x8000;
 
     if (scriptSkipMode == scriptSkipping) {
-        slideActorToCoordinate(actor, &position.unk0.unk4, 0);
+        slideActorToCoordinate(actor, &position.position, 0);
     } else {
         slideActorToCoordinate(
-            actor, &position.unk0.unk4, script[9] != 0xFF ? script[9] : -1);
+            actor, &position.position, script[9] != 0xFF ? script[9] : -1);
     }
 
     resetActorMotionState(actor);
@@ -1349,7 +1349,7 @@ int vs_battle_script_2B_turnActorToFacing(u_char* script, UNUSED short slot)
 
         vs_battle_getActorPosition(actor, &position);
 
-        angle = (script[3] << 4) - position.unk0.unk4.pad;
+        angle = (script[3] << 4) - position.position.pad;
 
         if (angle < -ONE / 2) {
             angle += ONE;
@@ -1396,7 +1396,7 @@ int vs_battle_script_2C_turnActorToFaceActor(u_char* script, UNUSED short slot)
     u_short actor = resolveActorId(getShort(script + 1));
 
     vs_battle_getActorPosition(resolveActorId(getShort(script + 3)), &position);
-    turnActorToFaceTile(actor, &position.unk0.unk0, script[5] != 0xFF ? script[5] : -1);
+    turnActorToFaceTile(actor, &position.tile, script[5] != 0xFF ? script[5] : -1);
 
     actorMoved[actor] = 1;
 
@@ -3684,8 +3684,8 @@ int vs_battle_script_B2_setFlagsToActorDistanceAndAngle(u_char* script, UNUSED s
     vs_battle_getActorPosition(resolveActorId(getShort(script + 1)), &first);
     vs_battle_getActorPosition(resolveActorId(getShort(script + 3)), &second);
 
-    dx = first.unk0.unk4.vx - second.unk0.unk4.vx;
-    dz = first.unk0.unk4.vz - second.unk0.unk4.vz;
+    dx = first.position.vx - second.position.vx;
+    dz = first.position.vz - second.position.vz;
     distance = SquareRoot0((dx * dx) + (dz * dz)) / script[5];
 
     vs_battle_setStateFlag(flag, distance < ONE / 16 ? distance : -1);
@@ -3775,8 +3775,8 @@ int vs_battle_script_B6_setFlagToActorDistance(u_char* script, UNUSED short slot
     vs_battle_getActorPosition(resolveActorId(getShort(script + 1)), &first);
     vs_battle_getActorPosition(resolveActorId(getShort(script + 3)), &second);
 
-    dx = first.unk0.unk4.vx - second.unk0.unk4.vx;
-    dz = first.unk0.unk4.vz - second.unk0.unk4.vz;
+    dx = first.position.vx - second.position.vx;
+    dz = first.position.vz - second.position.vz;
 
     vs_battle_setStateFlag(
         getShort(script + 5), SquareRoot0((dx * dx) + (dz * dz)) / 128);
@@ -4536,9 +4536,9 @@ void updateCameraAttachment(void)
         return;
     }
     vs_battle_getActorPosition(scriptCamera->attachedActor, &sp10);
-    scriptCamera->attachedPosition.vx = sp10.unk0.unk4.vx * ONE;
-    scriptCamera->attachedPosition.vy = sp10.unk0.unk4.vy * ONE;
-    scriptCamera->attachedPosition.vz = sp10.unk0.unk4.vz * ONE;
+    scriptCamera->attachedPosition.vx = sp10.position.vx * ONE;
+    scriptCamera->attachedPosition.vy = sp10.position.vy * ONE;
+    scriptCamera->attachedPosition.vz = sp10.position.vz * ONE;
 }
 
 static void applyCameraState(void)
@@ -4863,7 +4863,7 @@ int vs_battle_script_controlCameraChannel(u_char* script, UNUSED short unused)
 
         CAMERA_SCRATCH->s2.vz = 0;
         CAMERA_SCRATCH->s2.vx = 0;
-        CAMERA_SCRATCH->s2.vy = scriptCamera->actorPosition.unk0.unk4.pad;
+        CAMERA_SCRATCH->s2.vy = scriptCamera->actorPosition.position.pad;
 
         RotMatrix_gte(&CAMERA_SCRATCH->s2, &CAMERA_SCRATCH->matrix);
         readScriptVector(&CAMERA_SCRATCH->v1, script + 4);
@@ -6320,7 +6320,7 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
             case conditionPlayerOnTile:
                 vs_battle_getActorPosition(0, &position);
 
-                if (position.unk0.unk0.x == data[1] && position.unk0.unk0.z == data[2]) {
+                if (position.tile.x == data[1] && position.tile.z == data[2]) {
                     conditionMet = 1;
                 }
 
@@ -6330,10 +6330,9 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
             case conditionPlayerInRectangle:
                 vs_battle_getActorPosition(0, &position);
 
-                if (position.unk0.unk0.x >= data[1]
-                    && position.unk0.unk0.x < data[1] + data[3]
-                    && position.unk0.unk0.z >= data[2]
-                    && position.unk0.unk0.z < data[2] + data[4]) {
+                if (position.tile.x >= data[1] && position.tile.x < data[1] + data[3]
+                    && position.tile.z >= data[2]
+                    && position.tile.z < data[2] + data[4]) {
                     conditionMet = 1;
                 }
 
@@ -6486,10 +6485,10 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
                 break;
 
             case conditionUnk11:
-                if ((short)func_800A0024(data[1], &position.unk0) >= 0
-                    && position.unk0.unk0.x == data[2] && position.unk0.unk0.z == data[3]
-                    && (data[4] == 0 || -(position.unk0.unk4.vy / 128) + 1 == data[4])
-                    && (data[5] == 0 || (position.unk0.unk0.extra >> 2) + 1 == data[5])) {
+                if ((short)func_800A0024(data[1], &position) >= 0
+                    && position.tile.x == data[2] && position.tile.z == data[3]
+                    && (data[4] == 0 || -(position.position.vy / 128) + 1 == data[4])
+                    && (data[5] == 0 || (position.tile.extra >> 2) + 1 == data[5])) {
                     conditionMet = 1;
                 }
 
@@ -6520,7 +6519,7 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
 
                 vs_battle_getActorPosition(actorId, &position);
 
-                if (position.unk0.unk0.x == data[3] && position.unk0.unk0.z == data[4]) {
+                if (position.tile.x == data[3] && position.tile.z == data[4]) {
                     conditionMet = 1;
                 }
 
@@ -6537,10 +6536,9 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
 
                 vs_battle_getActorPosition(actorId, &position);
 
-                if (position.unk0.unk0.x >= data[3]
-                    && position.unk0.unk0.x < data[3] + data[5]
-                    && position.unk0.unk0.z >= data[4]
-                    && position.unk0.unk0.z < data[4] + data[6]) {
+                if (position.tile.x >= data[3] && position.tile.x < data[3] + data[5]
+                    && position.tile.z >= data[4]
+                    && position.tile.z < data[4] + data[6]) {
                     conditionMet = 1;
                 }
 

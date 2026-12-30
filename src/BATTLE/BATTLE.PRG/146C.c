@@ -14,6 +14,7 @@
 #include "5BF94Private.h"
 #include "6E4CCPrivate.h"
 #include "74088Private.h"
+#include "7DDDCPrivate.h"
 #include "battleUnk.h"
 #include "cameraPrivate.h"
 #include "entity.h"
@@ -91,6 +92,7 @@ typedef struct {
 typedef struct {
     MpdRoomSectionA* unk0;
     vs_ActorPosition unk4;
+    int unk10;
 } D_800F1910_t;
 
 typedef struct {
@@ -397,7 +399,7 @@ D_800F1DD4_t* D_800F1DD4;
 
 void func_80069C6C(int arg0)
 {
-    ActionEffects* effects;
+    ActionEffects const* effects;
 
     if (arg0 != 0) {
         return;
@@ -446,109 +448,134 @@ void func_80069D78(void)
         ((vs_scratch.firstPersonViewFacing & 0x7FFF) | (renderAllGeometry << 0x10));
 }
 
-static void clearZoneEnemyCache(void)
+/*
+ * Wipes the entire saved enemy state for all zones.
+ */
+static void clearSavedZoneEnemies(void)
 {
-    vs_main_zoneEnemyCacheIndex = 0;
-    vs_main_bzero(vs_main_zoneEnemyCache, sizeof vs_main_zoneEnemyCache);
+    vs_main_savedZoneEnemiesIndex = 0;
+    vs_main_bzero(vs_main_savedZoneEnemies, sizeof vs_main_savedZoneEnemies);
 }
 
+/*
+ * Resets the saved enemy state for a single zone.
+ */
 static void forgetZoneEnemies(int mapId, int zndId)
 {
     int i;
 
     for (i = 0; i < 4; ++i) {
-        if ((vs_main_zoneEnemyCache[i].mapId == mapId)
-            && (vs_main_zoneEnemyCache[i].zndId == zndId)) {
-            vs_main_bzero(
-                vs_main_zoneEnemyCache[i].state, sizeof vs_main_zoneEnemyCache[i].state);
+        if ((vs_main_savedZoneEnemies[i].mapId == mapId)
+            && (vs_main_savedZoneEnemies[i].zndId == zndId)) {
+            vs_main_bzero(vs_main_savedZoneEnemies[i].enemies,
+                sizeof vs_main_savedZoneEnemies[i].enemies);
         }
     }
 }
 
-static vs_SavedEnemyState* findSavedEnemy(int arg0)
+/**
+ * Looks up the saved state of an enemy in the current zone.
+ *
+ * @param spawnIndex The enemy's index in the zone's spawn data.
+ * @return The enemy's saved state, or NULL if not stored.
+ */
+static vs_SavedEnemyState* findSavedEnemy(int spawnIndex)
 {
     int i;
-    void* var_a3 = NULL;
+    vs_SavedEnemyState* enemy = NULL;
 
     for (i = 0; i < 8; ++i) {
-        if (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i].index
-            == (arg0 + 1)) {
-            var_a3 = &vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i];
+        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i].index
+            == (spawnIndex + 1)) {
+            enemy = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i];
         }
     }
-    return var_a3;
+
+    return enemy;
 }
 
-static vs_SavedEnemyState* getSavedEnemySlot(int arg0)
+/**
+ * Returns a slot for storing an enemy's state, preferentially reusing one
+ * already assigned for this enemy.
+ *
+ * @param spawnIndex The enemy's index in the zone's spawn data.
+ * @return The enemy's existing entry, or the next slot.
+ */
+static vs_SavedEnemyState* getSavedEnemySlot(int spawnIndex)
 {
     int i;
-    void* var_a3;
-
-    var_a3 = NULL;
+    vs_SavedEnemyState* enemy = NULL;
 
     for (i = 0; i < 8; ++i) {
-        if (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i].index
-            == (arg0 + 1)) {
-            var_a3 = &vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i];
+        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i].index
+            == (spawnIndex + 1)) {
+            enemy = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i];
             break;
         }
     }
 
-    if (var_a3 == NULL) {
-        i = vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].nextSlot;
-        var_a3 = &vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].state[i];
-        ++vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].nextSlot;
+    if (enemy == NULL) {
+        i = vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].nextSlot;
+        enemy = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i];
+        ++vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].nextSlot;
 
-        if (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].nextSlot >= 8) {
-            vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].nextSlot = 0;
+        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].nextSlot > 7) {
+            vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].nextSlot = 0;
         }
     }
 
-    return var_a3;
+    return enemy;
 }
 
-void vs_battle_saveEnemyState(int actorId, int arg1)
+/**
+ * Saves an enemy's stats, statuses and position for the current zone. Does nothing for
+ * actors without a spawn index.
+ *
+ * @param actorId The actor to save.
+ * @param hidden Saved as the enemy's hidden value.
+ */
+void vs_battle_saveEnemyState(int actorId, int hidden)
 {
-    vs_ActorPosition sp10;
+    vs_ActorPosition position;
     int i;
-    vs_SavedEnemyState* temp_v0;
-    vs_ActorStats* stats;
-    Actor* temp_s0 = vs_battle_actors[actorId];
+    vs_SavedEnemyState* state;
+    vs_ActorStats const* stats;
+    Actor const* actor = vs_battle_actors[actorId];
 
-    if ((temp_s0 == NULL) || (temp_s0->unk27 == 0x80)) {
+    if ((actor == NULL) || (actor->unk27 == 0x80)) {
         return;
     }
 
-    stats = temp_s0->stats;
-    temp_v0 = getSavedEnemySlot(temp_s0->unk27);
-    temp_v0->index = temp_s0->unk27 + 1;
-    temp_v0->currentHP = stats->currentHP;
-    temp_v0->maxHP = stats->maxHP;
-    temp_v0->currentMP = stats->currentMP;
-    temp_v0->maxMP = stats->maxMP;
-    temp_v0->strength = stats->totalStrength;
-    temp_v0->intelligence = stats->totalIntelligence;
-    temp_v0->agility = stats->totalAgility;
+    stats = actor->stats;
+    state = getSavedEnemySlot(actor->unk27);
+    state->index = actor->unk27 + 1;
+    state->currentHP = stats->currentHP;
+    state->maxHP = stats->maxHP;
+    state->currentMP = stats->currentMP;
+    state->maxMP = stats->maxMP;
+    state->strength = stats->totalStrength;
+    state->intelligence = stats->totalIntelligence;
+    state->agility = stats->totalAgility;
 
     for (i = 0; i < 6; ++i) {
-        temp_v0->limbHP[i] = stats->limbs[i].hp;
+        state->limbHP[i] = stats->limbs[i].hp;
     }
 
-    temp_v0->statuses = stats->statuses;
+    state->statuses = stats->statuses;
 
     if (vs_battle_getActorFlags(actorId) & 0x01000000) {
-        temp_v0->hidden = arg1;
-        temp_v0->currentHP = 1;
+        state->hidden = hidden;
+        state->currentHP = 1;
     } else {
-        temp_v0->hidden = arg1;
+        state->hidden = hidden;
     }
 
-    temp_v0->actorState = func_800E6694(actorId);
+    state->aiState = packAiState(actorId);
 
-    vs_battle_getActorPosition(actorId, &sp10);
-    func_800A36E0(actorId, stats->unk30, &sp10);
+    vs_battle_getActorPosition(actorId, &position);
+    func_800A36E0(actorId, stats->walkType, &position);
 
-    temp_v0->tile = sp10.unk0.unk0;
+    state->tile = position.tile;
 }
 
 int insertCombatant(Actor* actor)
@@ -1623,9 +1650,9 @@ int func_8006C5AC(int arg0)
             vs_battle_getActorPosition(
                 temp_s3->targetEffects[i].affected.actor.id, &sp10);
 
-            sp20.vx = sp10.unk0.unk4.vx;
-            sp20.vz = sp10.unk0.unk4.vz;
-            sp20.vy = sp10.unk0.unk4.vy;
+            sp20.vx = sp10.position.vx;
+            sp20.vz = sp10.position.vz;
+            sp20.vy = sp10.position.vy;
 
             switch (temp_s3->targetEffects[i].affected.actor.reaction) {
             case reactionDamage:
@@ -2520,10 +2547,10 @@ void func_8006E640(int arg0)
     UNUSED int _[2];
 
     vs_battle_getActorPosition(arg0, &sp10);
-    targetPos.vx = sp10.unk0.unk4.vx;
-    targetPos.vz = sp10.unk0.unk4.vz;
-    targetPos.vy = sp10.unk0.unk4.vy - 0x5A;
-    updateCulledGeometry(arg0, &sp10.unk0.unk0);
+    targetPos.vx = sp10.position.vx;
+    targetPos.vz = sp10.position.vz;
+    targetPos.vy = sp10.position.vy - 0x5A;
+    updateCulledGeometry(arg0, &sp10.tile);
     switch (cameraMode) {
     case 1:
     case 3:
@@ -2566,14 +2593,15 @@ int func_8006E7F0(void)
     vs_ActorStats* stats;
 
     vs_battle_getActorPosition(0, &position);
-    updateCulledGeometry(0, &position.unk0.unk0);
+    updateCulledGeometry(0, &position.tile);
     stats = vs_battle_characterState->stats;
     temp_s1 = vs_battle_getActorFlags(0);
 
     if (((vs_battle_screenTransitionStep - 1) < 2U)
         || (vs_battle_screenTransitionStep == 4)) {
         if (vs_battle_spawnPoint.faceCamera) {
-            func_800B64A8(0, vs_battle_spawnPoint.facing << 10, stats->unk31 * ONE / 2);
+            func_800B64A8(
+                0, vs_battle_spawnPoint.facing << 10, stats->walkSpeed * ONE / 2);
         } else {
             func_800B64A8(0, 0, 0);
         }
@@ -2644,33 +2672,33 @@ int func_8006E7F0(void)
                     (ratan2(D_800F1A50[1], D_800F1A50[3])
                         + vs_battle_cameraCurrentSpherical.values.yaw + ONE / 2)
                         & 0xFFF,
-                    stats->unk31 * ONE);
+                    stats->walkSpeed * ONE);
             } else if (vs_main_buttonsPreviousState & PADR2) {
                 if (vs_main_buttonsPressed.all & PADRleft) {
                     func_800A48CC(0,
                         (ratan2(D_800F1A50[1], D_800F1A50[3])
                             + vs_battle_cameraCurrentSpherical.values.yaw + ONE / 2)
                             & 0xFFF,
-                        stats->unk31 * ONE);
+                        stats->walkSpeed * ONE);
                 } else {
                     func_800B64A8(0,
                         (ratan2(D_800F1A50[1], D_800F1A50[3])
                             + vs_battle_cameraCurrentSpherical.values.yaw + ONE / 2)
                             & 0xFFF,
-                        stats->unk31 * ONE);
+                        stats->walkSpeed * ONE);
                 }
             } else if (vs_main_buttonsPressed.all & PADRleft) {
                 func_800A48CC(0,
                     (ratan2(D_800F1A50[1], D_800F1A50[3])
                         + vs_battle_cameraCurrentSpherical.values.yaw + ONE / 2)
                         & 0xFFF,
-                    stats->unk33 * ONE);
+                    stats->runSpeed * ONE);
             } else {
                 func_800B64A8(0,
                     (ratan2(D_800F1A50[1], D_800F1A50[3])
                         + vs_battle_cameraCurrentSpherical.values.yaw + ONE / 2)
                         & 0xFFF,
-                    stats->unk33 * ONE);
+                    stats->runSpeed * ONE);
             }
         } else if (!(temp_s1 & 0x80000) && (vs_main_buttonsPressed.all & PADRleft)) {
             func_800A48CC(0,
@@ -2696,9 +2724,9 @@ int func_8006EBF8(void)
     }
     vs_battle_getActorPosition(0, &sp10);
 
-    position.vx = sp10.unk0.unk4.vx << 0xC;
-    position.vy = (sp10.unk0.unk4.vy << 0xC) + 0xFFFA6000;
-    position.vz = sp10.unk0.unk4.vz << 0xC;
+    position.vx = sp10.position.vx << 0xC;
+    position.vy = (sp10.position.vy << 0xC) + 0xFFFA6000;
+    position.vz = sp10.position.vz << 0xC;
     snapLookAtToPosition(&position);
     setCameraPositionFromAngles(&vs_battle_cameraCurrentSpherical.values);
     return v;
@@ -2758,9 +2786,9 @@ void func_8006EC7C(void)
 
     func_800AA850(0, vs_battle_cameraCurrentSpherical.values.yaw & 0xFFF, 0);
     vs_battle_getActorPosition(0, &sp10);
-    vs_scratch.camera.position.vx = sp10.unk0.unk4.vx * ONE;
-    vs_scratch.camera.position.vz = sp10.unk0.unk4.vz * ONE;
-    vs_scratch.camera.position.vy = (sp10.unk0.unk4.vy - 180) * ONE;
+    vs_scratch.camera.position.vx = sp10.position.vx * ONE;
+    vs_scratch.camera.position.vz = sp10.position.vz * ONE;
+    vs_scratch.camera.position.vy = (sp10.position.vy - 180) * ONE;
     setCameraLookAtFromAngles(&vs_battle_cameraCurrentSpherical.values);
 }
 
@@ -2907,7 +2935,7 @@ void func_8006F450(SVECTOR* position)
     func_800CF3F8(&request, 0);
 }
 
-void func_8006F4B0(ActorLocation* arg0)
+void func_8006F4B0(vs_ActorPosition* arg0)
 {
     VisualEffectRequest request;
 
@@ -2917,9 +2945,9 @@ void func_8006F4B0(ActorLocation* arg0)
     request.otherCount = 0;
     request.source.value.actor.actor = 0;
     request.targets[0].type = 5;
-    request.targets[0].value.position.vx = arg0->unk0.x * 128 + 64;
-    request.targets[0].value.position.vz = arg0->unk0.z * 128 + 64;
-    request.targets[0].value.position.vy = arg0->unk4.vy;
+    request.targets[0].value.position.vx = arg0->tile.x * 128 + 64;
+    request.targets[0].value.position.vz = arg0->tile.z * 128 + 64;
+    request.targets[0].value.position.vy = arg0->position.vy;
     if (!(D_800F1868 & 2)) {
         func_800CF3F8(&request, 0);
     }
@@ -3217,9 +3245,9 @@ void func_8006FD1C(void)
                 ->stats->unk36;
         D_800F19CC->unk8.targetCount = 1;
         vs_battle_getActorPosition(saved.affected.actor.id, &position);
-        D_800F19CC->unk8.unk844.vx = position.unk0.unk4.vx;
-        D_800F19CC->unk8.unk844.vz = position.unk0.unk4.vz;
-        D_800F19CC->unk8.unk844.vy = position.unk0.unk4.vy;
+        D_800F19CC->unk8.unk844.vx = position.position.vx;
+        D_800F19CC->unk8.unk844.vz = position.position.vz;
+        D_800F19CC->unk8.unk844.vy = position.position.vy;
         ++D_800F19CC->unk0;
         action = &D_800F19CC->unk854[D_800F19CC->unk0 & 3];
         D_800F19CC->unk2C07 = 1;
@@ -3382,9 +3410,9 @@ void func_8007087C(ActionOutcome* arg0)
     vs_ActorPosition sp10;
 
     vs_battle_getActorPosition(arg0->sourceEffects.affected.actor.id, &sp10);
-    arg0->unk844.vx = sp10.unk0.unk4.vx + rsin(sp10.unk0.unk4.pad + ONE / 2);
-    arg0->unk844.vz = sp10.unk0.unk4.vz + rcos(sp10.unk0.unk4.pad + ONE / 2);
-    arg0->unk844.vy = sp10.unk0.unk4.vy;
+    arg0->unk844.vx = sp10.position.vx + rsin(sp10.position.pad + ONE / 2);
+    arg0->unk844.vz = sp10.position.vz + rcos(sp10.position.pad + ONE / 2);
+    arg0->unk844.vy = sp10.position.vy;
 }
 
 void func_800708EC(void)
@@ -3669,9 +3697,9 @@ void func_8007138C(void)
     }
 
     vs_battle_getActorPosition(action->sourceEffects.affected.actor.id, &actorPosition);
-    soundPosition.vx = actorPosition.unk0.unk4.vx;
-    soundPosition.vz = actorPosition.unk0.unk4.vz;
-    soundPosition.vy = actorPosition.unk0.unk4.vy;
+    soundPosition.vx = actorPosition.position.vx;
+    soundPosition.vz = actorPosition.position.vz;
+    soundPosition.vy = actorPosition.position.vy;
 
     if (action->actionIndex < 141) {
         func_8009E2E0(
@@ -3944,7 +3972,7 @@ void func_80071F68(int arg0)
     spec = &vs_main_actions[action];
     D_800F19CC->unk29A0.unk1 = 1;
     vs_battle_getActorPosition(D_800F19CC->unk8.sourceEffects.affected.actor.id, &state);
-    D_800F19CC->unk29A0.unk2 = state.unk0.unk4.pad;
+    D_800F19CC->unk29A0.unk2 = state.position.pad;
     stats = vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]->stats;
 
     if (spec->rangeX == 0xFF) {
@@ -4103,7 +4131,7 @@ void func_80072734(int arg0)
     spec = &vs_main_actions[action];
     D_800F19CC->unk29A0.unk1 = 2;
     vs_battle_getActorPosition(D_800F19CC->unk8.sourceEffects.affected.actor.id, &state);
-    D_800F19CC->unk29A0.unk2 = state.unk0.unk4.pad;
+    D_800F19CC->unk29A0.unk2 = state.position.pad;
     count = 0;
 
     // BUG: the angle bits of the range word can never equal 0xFF
@@ -4196,7 +4224,7 @@ void func_80072BA8(int action)
         D_800F19CC->unk29A0.unk0 = 1;
         D_800F19CC->unk29A0.unk1 = 3;
         vs_battle_getActorPosition(0, &state);
-        D_800F19CC->unk29A0.unk2 = state.unk0.unk4.pad;
+        D_800F19CC->unk29A0.unk2 = state.position.pad;
         D_800F19CC->unk29A0.unk4.values[0] = 4;
         D_800F19CC->unk29A0.unk4.values[1] = 4;
         D_800F19CC->unk29A0.unk4.values[2] = 4;
@@ -4207,7 +4235,7 @@ void func_80072BA8(int action)
         D_800F19CC->unk29B0.unk0 = 2;
         D_800F19CC->unk29B0.unk1 = 3;
         vs_battle_getActorPosition(1, &state);
-        D_800F19CC->unk29B0.unk2 = state.unk0.unk4.pad;
+        D_800F19CC->unk29B0.unk2 = state.position.pad;
         D_800F19CC->unk29B0.unk4.values[0] = 4;
         D_800F19CC->unk29B0.unk4.values[1] = 4;
         D_800F19CC->unk29B0.unk4.values[2] = 4;
@@ -4328,13 +4356,13 @@ void initBattleCameraTransition(void)
     vs_battle_cameraTransition->toFarClip = 0x2000;
     vs_battle_getActorPosition(0, &sp20);
 
-    vs_battle_cameraTransition->toSpherical.values.yaw = sp20.unk0.unk4.pad;
+    vs_battle_cameraTransition->toSpherical.values.yaw = sp20.position.pad;
     vs_battle_cameraTransition->toSpherical.values.pitch = 0;
     vs_battle_cameraTransition->toSpherical.values.distance =
         vs_battle_cameraCurrentSpherical.values.distance;
 
-    setVector(&sp10, sp20.unk0.unk4.vx * ONE, (sp20.unk0.unk4.vy - 0xB4) * ONE,
-        sp20.unk0.unk4.vz * ONE);
+    setVector(&sp10, sp20.position.vx * ONE, (sp20.position.vy - 0xB4) * ONE,
+        sp20.position.vz * ONE);
 
     computeCameraTransition(&sp10);
 
@@ -4465,7 +4493,7 @@ void func_800735F8(vs_MenuResult* arg0)
         return;
     case menuResultTeleport:
         vs_battle_getActorPosition(0, &sp18);
-        func_8006F4B0(&sp18.unk0);
+        func_8006F4B0(&sp18);
         vs_battle_setStateFlag(0xB7, 1);
         func_8007C694(arg0->params.teleport.roomId, arg0->params.teleport.tileX,
             arg0->params.teleport.tileZ, 0, 8);
@@ -4683,9 +4711,9 @@ void func_80073D30(MpdRoomSectionA* arg0, vs_ActorPosition* arg1, int targetStat
         vs_battle_actors[targetStats]->stats->unk36;
     D_800F19CC->unk4 = 1;
     D_800F19CC->unk0 = 0;
-    D_800F19CC->unk29A0.unk8.vec.vx = arg1->unk0.unk4.vx;
-    D_800F19CC->unk29A0.unk8.vec.vy = arg1->unk0.unk4.vy;
-    D_800F19CC->unk29A0.unk8.vec.vz = arg1->unk0.unk4.vz;
+    D_800F19CC->unk29A0.unk8.vec.vx = arg1->position.vx;
+    D_800F19CC->unk29A0.unk8.vec.vy = arg1->position.vy;
+    D_800F19CC->unk29A0.unk8.vec.vz = arg1->position.vz;
     func_80085B10(arg0->unk0.unk6 + 6, &D_800F19CC->unk854[0], &D_800F19CC->unk8, 1);
     request.effectId = arg0->unk0.unk6 + 6;
     request.source.type = 5;
@@ -4735,7 +4763,7 @@ void func_80073E30(MpdRoomSectionA* arg0, int arg1)
     func_8009E070(0, &sp10, 3);
 }
 
-void func_80073F7C(MpdRoomSectionA* arg0, ActorLocation* arg1, int arg2)
+void func_80073F7C(MpdRoomSectionA* arg0, vs_ActorPosition* arg1, int arg2)
 {
     int i;
 
@@ -4743,8 +4771,8 @@ void func_80073F7C(MpdRoomSectionA* arg0, ActorLocation* arg1, int arg2)
     cameraMode = 1;
     func_8006EF10();
     D_800F1910.unk0 = arg0;
-    D_800F1910.unk4.unk0 = *arg1;
-    D_800F1910.unk4.unkC = arg2;
+    D_800F1910.unk4 = *arg1;
+    D_800F1910.unk10 = arg2;
     for (i = 0; i < 16; ++i) {
         func_8009E5C4(i);
     }
@@ -4766,7 +4794,7 @@ void func_80074050(MpdRoomSectionA* arg0, int arg1)
     func_8006EF10();
     D_800F1910.unk0 = arg0;
     vs_battle_getActorPosition(arg1, &D_800F1910.unk4);
-    D_800F1910.unk4.unkC = arg1;
+    D_800F1910.unk10 = arg1;
 
     for (i = 0; i < 16; ++i) {
         func_8009E5C4(i);
@@ -4785,9 +4813,9 @@ int func_80074120(void)
 {
     SVECTOR sp10;
 
-    sp10.vx = (u_short)D_800F1910.unk4.unk0.unk4.vx;
-    sp10.vy = (u_short)D_800F1910.unk4.unk0.unk4.vy;
-    sp10.vz = (u_short)D_800F1910.unk4.unk0.unk4.vz;
+    sp10.vx = (u_short)D_800F1910.unk4.position.vx;
+    sp10.vy = (u_short)D_800F1910.unk4.position.vy;
+    sp10.vz = (u_short)D_800F1910.unk4.position.vz;
 
     if ((stepTowardTarget(&sp10, 0, 0x28) == 0)
         && (((vs_battle_getActorFlags(0) & 0x08000000) != 0))) {
@@ -4800,9 +4828,9 @@ int func_8007418C(void)
 {
     SVECTOR sp10;
 
-    sp10.vx = (u_short)D_800F1910.unk4.unk0.unk4.vx;
-    sp10.vy = (u_short)D_800F1910.unk4.unk0.unk4.vy;
-    sp10.vz = (u_short)D_800F1910.unk4.unk0.unk4.vz;
+    sp10.vx = (u_short)D_800F1910.unk4.position.vx;
+    sp10.vy = (u_short)D_800F1910.unk4.position.vy;
+    sp10.vz = (u_short)D_800F1910.unk4.position.vz;
     return stepTowardTarget(&sp10, 0, 0x28);
 }
 
@@ -4811,10 +4839,10 @@ void func_800741D4(void)
     cameraMode = 2;
     if (D_800F196C == 8) {
         vs_gametime_vblanksPerFrame = 4;
-        func_80073D30(D_800F1910.unk0, &D_800F1910.unk4, D_800F1910.unk4.unkC);
+        func_80073D30(D_800F1910.unk0, &D_800F1910.unk4, D_800F1910.unk10);
         return;
     }
-    func_80073E30(D_800F1910.unk0, D_800F1910.unk4.unkC);
+    func_80073E30(D_800F1910.unk0, D_800F1910.unk10);
 }
 
 int func_8007424C(void)
@@ -4854,13 +4882,13 @@ void func_80074314(void)
 int func_80074374(void)
 {
     SVECTOR sp10;
-    short sp18[6];
+    vs_ActorPosition sp18;
     int temp_s0;
 
-    vs_battle_getActorPosition(0, (vs_ActorPosition*)sp18);
-    sp10.vx = sp18[2];
-    sp10.vz = sp18[4];
-    sp10.vy = sp18[3] - 0x5A;
+    vs_battle_getActorPosition(0, &sp18);
+    sp10.vx = sp18.position.vx;
+    sp10.vz = sp18.position.vz;
+    sp10.vy = sp18.position.vy - 0x5A;
     temp_s0 = stepTowardTarget(&sp10, 1, 0x28);
 
     if (func_8009E480() != 0) {
@@ -4954,7 +4982,7 @@ void checkFirstPersonViewExit(void)
     firstPersonRendering = 0;
 
     vs_battle_getActorPosition(0, &sp10);
-    updateCulledGeometry(0, &sp10.unk0.unk0);
+    updateCulledGeometry(0, &sp10.tile);
     syncCameraAnglesFromPosition(&vs_battle_cameraTransition->toSpherical);
 
     if ((vs_battle_cameraTransition->toSpherical.values.yaw
@@ -4996,13 +5024,13 @@ void func_80074744(void)
 
 int func_80074798(vs_ActorPosition* arg0, u_char* arg1)
 {
-    int var_v1 = (arg0->unk0.unk4.pad + 0x200) & 0xFFF;
+    int var_v1 = (arg0->position.pad + 0x200) & 0xFFF;
     if (var_v1 < 0) {
         var_v1 += 0x3FF;
     }
-    arg1[0] = arg0->unk0.unk0.x;
-    arg1[2] = arg0->unk0.unk0.z;
-    arg1[1] = arg0->unk0.unk0.surface;
+    arg1[0] = arg0->tile.x;
+    arg1[2] = arg0->tile.z;
+    arg1[1] = arg0->tile.surface;
 
     var_v1 = var_v1 >> 0xA;
     switch (var_v1) {
@@ -5043,7 +5071,7 @@ MpdRoomSectionA* func_800748B8(int arg0)
     func_80074798(&sp10, sp20);
     temp_s1 = func_8008BC04(s0[0], s0[2], s0[1]);
     if (((((getTerrainHeight((s0[0] << 7) | 0x40, (s0[2] << 7) | 0x40) << 0x11) >> 0x11)
-             - sp10.unk0.unk4.vy)
+             - sp10.position.vy)
             + 0x3F)
         >= 0x7FU) {
         temp_s1 = NULL;
@@ -5068,7 +5096,7 @@ MpdRoomSection13* func_80074950(int arg0)
             int v = ((getTerrainHeight((s1[0] << 7) | 0x40, (s1[2] << 7) | 0x40) << 0x11)
                         >> 0x11)
                   + 0x60;
-            if (sp10.unk0.unk4.vy == v) {
+            if (sp10.position.vy == v) {
                 return temp_v0;
             }
         }
@@ -5125,9 +5153,9 @@ static void updateCulledGeometry(int arg0, vs_TilePosition* arg1)
     clearCulledGeometry();
 }
 
-int func_80074BAC(int actorIndex, ActorLocation* position)
+int func_80074BAC(int actorIndex, vs_ActorPosition* position)
 {
-    ActorLocation* coordinates = position;
+    vs_ActorPosition* coordinates = position;
     int flags = vs_battle_getActorFlags(actorIndex);
     u_int cellIndex;
     int actorOffset;
@@ -5143,7 +5171,7 @@ int func_80074BAC(int actorIndex, ActorLocation* position)
         cell = getRoomTile(0, 0, cellIndex >> 16);
     } else {
         cell = getRoomTile(
-            coordinates->unk0.x, coordinates->unk0.z, coordinates->unk0.surface);
+            coordinates->tile.x, coordinates->tile.z, coordinates->tile.surface);
     }
 
     if (vs_battle_screenTransitionStep != 0) {
@@ -5157,9 +5185,9 @@ int func_80074BAC(int actorIndex, ActorLocation* position)
     actorOffset = actorIndex * sizeof(*vs_battle_actors);
     actor = *(Actor**)((char*)vs_battle_actors + actorOffset);
 
-    if (coordinates->unk0.x != actor->currentTile.x
-        || coordinates->unk0.surface != actor->currentTile.surface
-        || coordinates->unk0.z != actor->currentTile.z
+    if (coordinates->tile.x != actor->currentTile.x
+        || coordinates->tile.surface != actor->currentTile.surface
+        || coordinates->tile.z != actor->currentTile.z
         || layer != actor->currentTile.extra || (flags & 0x70000)) {
         if (D_800F196C != 3) {
             MpdRoomSection9* trigger;
@@ -5167,12 +5195,12 @@ int func_80074BAC(int actorIndex, ActorLocation* position)
             if (cell->unk0_13
                 && requestEvent(eventTriggerStep, 0, 0, 0) == eventRequestMade) {
                 func_80073898();
-                actor->currentTile = coordinates->unk0;
+                actor->currentTile = coordinates->tile;
                 actor->currentTile.extra = layer;
 
                 if (cell->unk0_16) {
-                    trigger = func_8008D438(coordinates->unk0.x, coordinates->unk0.z,
-                        coordinates->unk0.surface);
+                    trigger = func_8008D438(coordinates->tile.x, coordinates->tile.z,
+                        coordinates->tile.surface);
 
                     if (trigger != NULL && trigger->unk6 == 16) {
                         func_8006F4B0(position);
@@ -5185,12 +5213,12 @@ int func_80074BAC(int actorIndex, ActorLocation* position)
 
             if (cell->unk0_16 && !(flags & 0x504000)) {
                 trigger = func_8008D438(
-                    coordinates->unk0.x, coordinates->unk0.z, coordinates->unk0.surface);
+                    coordinates->tile.x, coordinates->tile.z, coordinates->tile.surface);
 
                 if (trigger != NULL) {
                     if (trigger->unk6 != 16) {
                         func_80073F7C((MpdRoomSectionA*)trigger, position, actorIndex);
-                        actor->currentTile = coordinates->unk0;
+                        actor->currentTile = coordinates->tile;
                         actor->currentTile.extra = layer;
                         return 1;
                     }
@@ -5212,8 +5240,8 @@ int func_80074BAC(int actorIndex, ActorLocation* position)
                         doors = findDoorsAtTile(0, 0, cellIndex >> 16);
                     }
                 } else {
-                    doors = findDoorsAtTile(coordinates->unk0.x, coordinates->unk0.z,
-                        coordinates->unk0.surface);
+                    doors = findDoorsAtTile(coordinates->tile.x, coordinates->tile.z,
+                        coordinates->tile.surface);
                 }
 
                 if (doors != NULL) {
@@ -5239,13 +5267,13 @@ int func_80074BAC(int actorIndex, ActorLocation* position)
         }
 
         if (!(flags & 0x104000)) {
-            actor->currentTile = coordinates->unk0;
+            actor->currentTile = coordinates->tile;
         }
 
         actor->currentTile.extra = layer;
     }
 
-    if (result == 0 && cell->unk0_17 && position->unk4.vy >= 17) {
+    if (result == 0 && cell->unk0_17 && position->position.vy >= 17) {
         vs_Warp destination;
 
         flags = func_8008D418();
@@ -5253,11 +5281,11 @@ int func_80074BAC(int actorIndex, ActorLocation* position)
         if ((u_int)(flags + 1) >= 2) {
             destination.zndId = flags / 65536;
             destination.mpdId = flags % 65536;
-            destination.x = destination.triggerTile.x = coordinates->unk0.x;
-            destination.z = destination.triggerTile.z = coordinates->unk0.z;
-            destination.triggerTile.surface = coordinates->unk0.surface;
+            destination.x = destination.triggerTile.x = coordinates->tile.x;
+            destination.z = destination.triggerTile.z = coordinates->tile.z;
+            destination.triggerTile.surface = coordinates->tile.surface;
             destination.triggerTile.arrivalSurface = 7;
-            destination.facing = coordinates->unk0.extra >> 6;
+            destination.facing = coordinates->tile.extra >> 6;
             destination.walkForward = 0;
             destination.faceCamera = 0;
 
@@ -5294,7 +5322,7 @@ int func_80074BAC(int actorIndex, ActorLocation* position)
     return 0;
 }
 
-int func_800751B8(int arg0, ActorLocation* arg1)
+int func_800751B8(int arg0, vs_ActorPosition* arg1)
 {
     MpdRoomSection9* temp_v0_2;
     MpdTile* temp_s4;
@@ -5302,7 +5330,7 @@ int func_800751B8(int arg0, ActorLocation* arg1)
     u_int temp_a2;
     u_int temp_v0;
     Actor* temp_s0;
-    ActorLocation* s2 = arg1;
+    vs_ActorPosition* s2 = arg1;
     UNUSED int _[4];
 
     temp_v0 = vs_battle_getActorFlags(arg0);
@@ -5313,25 +5341,25 @@ int func_800751B8(int arg0, ActorLocation* arg1)
     if (temp_a2 != 0) {
         temp_s4 = getRoomTile(0, 0, temp_a2 >> 0x10);
     } else {
-        temp_s4 = getRoomTile(arg1->unk0.x, arg1->unk0.z, arg1->unk0.surface);
+        temp_s4 = getRoomTile(arg1->tile.x, arg1->tile.z, arg1->tile.surface);
     }
 
     if (vs_battle_screenTransitionStep == 0) {
         if (!(temp_v0 & 0x01000000)) {
             temp_s0 = vs_battle_actors[arg0];
 
-            if (s2->unk0.x != temp_s0->currentTile.x
-                || s2->unk0.surface != temp_s0->currentTile.surface
-                || s2->unk0.z != temp_s0->currentTile.z
+            if (s2->tile.x != temp_s0->currentTile.x
+                || s2->tile.surface != temp_s0->currentTile.surface
+                || s2->tile.z != temp_s0->currentTile.z
                 || temp_s3 != temp_s0->currentTile.extra || (temp_v0 & 0x70000)) {
                 if (D_800F196C != 3) {
                     if (temp_s4->unk0_16) {
                         if (!(temp_v0 & 0x16704000)) {
                             temp_v0_2 =
-                                func_8008D438(s2->unk0.x, s2->unk0.z, s2->unk0.surface);
+                                func_8008D438(s2->tile.x, s2->tile.z, s2->tile.surface);
                             if ((temp_v0_2 != NULL) && (temp_v0_2->unk6 != 0x10)) {
                                 func_80073F7C((MpdRoomSectionA*)temp_v0_2, arg1, arg0);
-                                memcpy(&temp_s0->currentTile, &s2->unk0,
+                                memcpy(&temp_s0->currentTile, &s2->tile,
                                     sizeof temp_s0->currentTile);
                                 temp_s0->currentTile.extra = temp_s3;
                                 return 3;
@@ -5340,12 +5368,12 @@ int func_800751B8(int arg0, ActorLocation* arg1)
                     }
                 }
                 if (!(temp_v0 & 0x504000)) {
-                    memcpy(&temp_s0->currentTile, &s2->unk0, sizeof temp_s0->currentTile);
+                    memcpy(&temp_s0->currentTile, &s2->tile, sizeof temp_s0->currentTile);
                 }
                 temp_s0->currentTile.extra = temp_s3;
             }
             if ((temp_s4->unk0_17)) {
-                if (arg1->unk4.vy >= 0x11) {
+                if (arg1->position.vy >= 0x11) {
                     vs_battle_actors[arg0]->stats->currentHP = 0;
                     func_800792E4(0, arg0, 0);
 
@@ -5539,8 +5567,8 @@ int func_80075554(void)
                     actor->commandArgs.s16[1] << 12, actor->commandArgs.s16[0]);
             } else {
                 vs_battle_getActorPosition(actor->unkA, &target);
-                angle = ratan2(target.unk0.unk4.vx - position.unk0.unk4.vx,
-                            target.unk0.unk4.vz - position.unk0.unk4.vz)
+                angle = ratan2(target.position.vx - position.position.vx,
+                            target.position.vz - position.position.vz)
                       + 0x800;
                 func_800B64CC(
                     i, actor->commandArgs.s16[0], actor->commandArgs.s16[1] << 12, angle);
@@ -5551,18 +5579,18 @@ int func_80075554(void)
         case 9:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->stats->unk32 == 2) {
-                state = actor->stats->unk33 << 12;
-            } else if (actor->stats->unk32 == 0x40) {
-                state = actor->stats->unk33 << 12;
+            if (actor->stats->runType == 2) {
+                state = actor->stats->runSpeed << 12;
+            } else if (actor->stats->runType == 0x40) {
+                state = actor->stats->runSpeed << 12;
             } else {
-                state = actor->stats->unk31 << 12;
+                state = actor->stats->walkSpeed << 12;
             }
 
             if (actor->unkA < 16) {
                 vs_battle_getActorPosition(actor->unkA, &target);
-                angle = ratan2(target.unk0.unk4.vx - position.unk0.unk4.vx,
-                            target.unk0.unk4.vz - position.unk0.unk4.vz)
+                angle = ratan2(target.position.vx - position.position.vx,
+                            target.position.vz - position.position.vz)
                       + 0x800;
                 func_800B64CC(i, actor->commandArgs.s16[0], state, angle);
             } else {
@@ -5575,12 +5603,12 @@ int func_80075554(void)
         case 10:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->stats->unk32 == 4) {
-                state = actor->stats->unk33 << 12;
-            } else if (actor->stats->unk32 == 0x80) {
-                state = actor->stats->unk33 << 12;
+            if (actor->stats->runType == 4) {
+                state = actor->stats->runSpeed << 12;
+            } else if (actor->stats->runType == 0x80) {
+                state = actor->stats->runSpeed << 12;
             } else {
-                state = actor->stats->unk31 << 12;
+                state = actor->stats->walkSpeed << 12;
             }
 
             func_800B64CC(i, actor->commandArgs.s16[0], state, actor->commandArgs.s16[0]);
@@ -5591,10 +5619,10 @@ int func_80075554(void)
         case 14:
         case 18:
             setActorLook(i, -2, NULL, -1);
-            target.unk0.unk4.vx = (actor->commandArgs.u8[0] << 7) + 64;
-            target.unk0.unk4.vz = (actor->commandArgs.u8[2] << 7) + 64;
-            angle = ratan2(target.unk0.unk4.vx - position.unk0.unk4.vx,
-                        target.unk0.unk4.vz - position.unk0.unk4.vz)
+            target.position.vx = (actor->commandArgs.u8[0] << 7) + 64;
+            target.position.vz = (actor->commandArgs.u8[2] << 7) + 64;
+            angle = ratan2(target.position.vx - position.position.vx,
+                        target.position.vz - position.position.vz)
                   + 0x800;
 
             switch (actor->unk9) {
@@ -5627,11 +5655,11 @@ int func_80075554(void)
             setActorLook(i, -2, NULL, -1);
 
             if (actor->unkA >= 16) {
-                angle = position.unk0.unk4.pad;
+                angle = position.position.pad;
             } else {
                 vs_battle_getActorPosition(actor->unkA, &target);
-                angle = ratan2((target.unk0.unk0.x - actor->commandArgs.u8[0]) << 12,
-                            (target.unk0.unk0.z - actor->commandArgs.u8[2]) << 12)
+                angle = ratan2((target.tile.x - actor->commandArgs.u8[0]) << 12,
+                            (target.tile.z - actor->commandArgs.u8[2]) << 12)
                       + 0x800;
             }
 
@@ -5641,10 +5669,10 @@ int func_80075554(void)
         case 16:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->stats->unk32 == 0x10) {
-                state = actor->stats->unk33 << 12;
+            if (actor->stats->runType == 0x10) {
+                state = actor->stats->runSpeed << 12;
             } else {
-                state = actor->stats->unk31 << 12;
+                state = actor->stats->walkSpeed << 12;
             }
 
             VectorNormalSS((SVECTOR*)actor->commandArgs.s16, &offset);
@@ -5653,8 +5681,8 @@ int func_80075554(void)
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
                 vs_battle_getActorPosition(actor->unkA, &target);
-                angle = ratan2(target.unk0.unk4.vx - position.unk0.unk4.vx,
-                            target.unk0.unk4.vz - position.unk0.unk4.vz)
+                angle = ratan2(target.position.vx - position.position.vx,
+                            target.position.vz - position.position.vz)
                       + 0x800;
             }
 
@@ -5664,10 +5692,10 @@ int func_80075554(void)
         case 17:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->stats->unk32 == 0x20) {
-                state = actor->stats->unk33 << 12;
+            if (actor->stats->runType == 0x20) {
+                state = actor->stats->runSpeed << 12;
             } else {
-                state = actor->stats->unk31 << 12;
+                state = actor->stats->walkSpeed << 12;
             }
 
             VectorNormalSS((SVECTOR*)actor->commandArgs.s16, &offset);
@@ -5676,8 +5704,8 @@ int func_80075554(void)
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
                 vs_battle_getActorPosition(actor->unkA, &target);
-                angle = ratan2(target.unk0.unk4.vx - position.unk0.unk4.vx,
-                            target.unk0.unk4.vz - position.unk0.unk4.vz)
+                angle = ratan2(target.position.vx - position.position.vx,
+                            target.position.vz - position.position.vz)
                       + 0x800;
             }
 
@@ -5685,16 +5713,16 @@ int func_80075554(void)
             state = 0;
             break;
         case 19:
-            offset.vx = actor->commandArgs.s32[0] / ONE - position.unk0.unk4.vx;
-            offset.vy = actor->commandArgs.s32[2] / ONE - position.unk0.unk4.vy;
-            offset.vz = actor->commandArgs.s32[1] / ONE - position.unk0.unk4.vz;
+            offset.vx = actor->commandArgs.s32[0] / ONE - position.position.vx;
+            offset.vy = actor->commandArgs.s32[2] / ONE - position.position.vy;
+            offset.vz = actor->commandArgs.s32[1] / ONE - position.position.vz;
 
             if (actor->unkA >= 16) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
                 vs_battle_getActorPosition(actor->unkA, &target);
-                angle = ratan2(target.unk0.unk4.vx - position.unk0.unk4.vx,
-                            target.unk0.unk4.vz - position.unk0.unk4.vz)
+                angle = ratan2(target.position.vx - position.position.vx,
+                            target.position.vz - position.position.vz)
                       + 0x800;
             }
 
@@ -5702,14 +5730,14 @@ int func_80075554(void)
             state = 0;
             break;
         case 6:
-            func_800B64CC(i, position.unk0.unk4.pad, 0, position.unk0.unk4.pad);
+            func_800B64CC(i, position.position.pad, 0, position.position.pad);
             offset.vy = actor->commandArgs.u16[0];
             offset.vx = 0;
             setActorLook(i, -4, &offset, actor->commandArgs.s16[1]);
             state = 0;
             break;
         case 7:
-            func_800B64CC(i, position.unk0.unk4.pad, 0, position.unk0.unk4.pad);
+            func_800B64CC(i, position.position.pad, 0, position.position.pad);
             offset.vy = actor->commandArgs.u16[0];
             offset.vx = 0;
             setActorLook(i, -4, &offset, ONE);
@@ -5717,14 +5745,14 @@ int func_80075554(void)
             break;
         case 22:
             if (actor->unkA >= 16) {
-                offset.vx = actor->commandArgs.s16[0] / ONE - position.unk0.unk4.vx;
-                offset.vy = actor->commandArgs.s16[1] / ONE - position.unk0.unk4.vy;
-                offset.vz = actor->commandArgs.s16[2] / ONE - position.unk0.unk4.vz;
+                offset.vx = actor->commandArgs.s16[0] / ONE - position.position.vx;
+                offset.vy = actor->commandArgs.s16[1] / ONE - position.position.vy;
+                offset.vz = actor->commandArgs.s16[2] / ONE - position.position.vz;
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
                 vs_battle_getActorPosition(actor->unkA, &target);
-                angle = ratan2(target.unk0.unk4.vx - position.unk0.unk4.vx,
-                            target.unk0.unk4.vz - position.unk0.unk4.vz)
+                angle = ratan2(target.position.vx - position.position.vx,
+                            target.position.vz - position.position.vz)
                       + 0x800;
             }
 
@@ -5733,14 +5761,14 @@ int func_80075554(void)
             break;
         case 21:
             if (actor->unkA >= 16) {
-                offset.vx = actor->commandArgs.u8[0] / ONE - position.unk0.unk0.x;
-                offset.vy = actor->commandArgs.u8[1] / ONE - position.unk0.unk0.surface;
-                offset.vz = actor->commandArgs.u8[2] / ONE - position.unk0.unk0.z;
+                offset.vx = actor->commandArgs.u8[0] / ONE - position.tile.x;
+                offset.vy = actor->commandArgs.u8[1] / ONE - position.tile.surface;
+                offset.vz = actor->commandArgs.u8[2] / ONE - position.tile.z;
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
                 vs_battle_getActorPosition(actor->unkA, &target);
-                angle = ratan2(target.unk0.unk4.vx - position.unk0.unk4.vx,
-                            target.unk0.unk4.vz - position.unk0.unk4.vz)
+                angle = ratan2(target.position.vx - position.position.vx,
+                            target.position.vz - position.position.vz)
                       + 0x800;
             }
 
@@ -5748,7 +5776,7 @@ int func_80075554(void)
             state = 0x40;
             break;
         case 20:
-            func_800A2574(i, position.unk0.unk4.pad);
+            func_800A2574(i, position.position.pad);
             state = 0x40;
             break;
         case 8:
@@ -5782,7 +5810,7 @@ int func_80075554(void)
         actor->unk8 = state;
 
         if (D_800F196C != 3) {
-            int result = func_800751B8(i, &position.unk0);
+            int result = func_800751B8(i, &position);
 
             if (result != 0) {
                 return result;
@@ -6054,15 +6082,15 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
 
     stats->totalAgility = var_s0;
     stats->agility = var_s0;
-    stats->unk30 = init->unk24;
-    stats->unk32 = init->unk26;
-    stats->unk31 = stats->unk2E = (init->walkSpeed * 9) / 10;
-    stats->unk33 = stats->unk2F = (init->runSpeed * 9) / 10;
+    stats->walkType = init->walkType;
+    stats->runType = init->runType;
+    stats->walkSpeed = stats->baseWalkSpeed = (init->walkSpeed * 9) / 10;
+    stats->runSpeed = stats->baseRunSpeed = (init->runSpeed * 9) / 10;
     stats->enemyClass = init->unk3_5;
     stats->reach = init->reach;
     stats->unk956_2 = init->unk23;
-    stats->unk34 = init->unk30;
-    stats->unk35 = init->unk31;
+    stats->movementLimbs[0] = init->movementLimbs[0];
+    stats->movementLimbs[1] = init->movementLimbs[1];
     stats->unk36 = init->unk32;
     stats->unk956_0 = 0;
     stats->isAnalyzed = 0;
@@ -6189,18 +6217,18 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
     stats->actionDelay = 0;
 
     if (arg1 == 41) {
-        stats->unk30 = 16;
-        stats->unk32 = 32;
+        stats->walkType = 16;
+        stats->runType = 32;
     } else if (arg1 == 48) {
-        stats->unk30 = 2;
-        stats->unk32 = 8;
+        stats->walkType = 2;
+        stats->runType = 8;
     } else {
-        stats->unk30 = 2;
-        stats->unk32 = 4;
+        stats->walkType = 2;
+        stats->runType = 4;
     }
 
-    stats->unk31 = 9;
-    stats->unk33 = 18;
+    stats->walkSpeed = 9;
+    stats->runSpeed = 18;
     stats->weapon.unk10B = 20;
     stats->weapon.range.range = 5;
     stats->weapon.range.unk1 = 4;
@@ -6512,9 +6540,9 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         object.dataAddr = zud->model + (u_long)zud;
         object.modelId = zoneContext.zndEnemies[zudIndex].unk0[2];
 
-        if ((vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].zndId
+        if ((vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].zndId
                 == zoneContext.zndId)
-            && (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].mapId
+            && (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].mapId
                 == zoneContext.mapId)
             && ((saved = findSavedEnemy(spawn->index)) != NULL)) {
             object.unkC.x = saved->tile.x;
@@ -6534,7 +6562,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         object.unk4 = actor->unk44;
         object.actorId = 0xFF;
         object.variant = spawn->variant & 1;
-        object.material = init->unk24;
+        object.material = init->walkType;
         vs_battle_populateDataSlot(&object);
 
         if (init->unk2 != 127) {
@@ -6607,7 +6635,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         }
 
         vs_battle_setActorAnimation(id, 0, 0, 0);
-        func_800A0AFC(id, actor->stats->unk31 * ONE, actor->stats->unk33 * ONE);
+        func_800A0AFC(id, actor->stats->walkSpeed * ONE, actor->stats->runSpeed * ONE);
 
         if (actor->role & actorRoleCombatant) {
             actor->next = vs_battle_actors[0]->next;
@@ -6632,9 +6660,9 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
 
         actor->unk38 = init->unk2C;
 
-        if ((vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].zndId
+        if ((vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].zndId
                 == zoneContext.zndId)
-            && (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].mapId
+            && (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].mapId
                 == zoneContext.mapId)
             && ((saved = findSavedEnemy(spawn->index)) != NULL)) {
             actor->stats->currentHP = saved->currentHP;
@@ -6651,7 +6679,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
             }
 
             func_80086FA8(saved->statuses, actor->stats);
-            i = func_800E6178(actor, saved->actorState);
+            i = func_800E6178(actor, saved->aiState);
         } else {
             i = func_800E6178(actor, -1);
         }
@@ -6674,9 +6702,9 @@ int isLookAtAtDestination(void)
     vs_ActorPosition sp30;
 
     vs_battle_getActorPosition(0, &sp30);
-    sp10.position.vx = sp30.unk0.unk4.vx * ONE;
-    sp10.position.vy = sp30.unk0.unk4.vy * ONE + 0xFFFA6000;
-    sp10.position.vz = sp30.unk0.unk4.vz * ONE;
+    sp10.position.vx = sp30.position.vx * ONE;
+    sp10.position.vy = sp30.position.vy * ONE + 0xFFFA6000;
+    sp10.position.vz = sp30.position.vz * ONE;
     if (sp10.position.vy > 0) {
         sp10.position.vy = 0;
     }
@@ -7518,7 +7546,7 @@ void vs_battle_exec(void)
                                 break;
                             }
 
-                            if (func_80074BAC(0, &position.unk0)) {
+                            if (func_80074BAC(0, &position)) {
                                 break;
                             }
 
@@ -8849,7 +8877,7 @@ void warpToMapThroughDoor(vs_Warp* warp, int effect, int speed)
 
     warpToMap(warp, effect, speed);
     vs_battle_getActorPosition(0, &sp10);
-    func_8008B960(sp10.unk0.unk0.x, sp10.unk0.unk0.z, sp10.unk0.unk0.surface);
+    func_8008B960(sp10.tile.x, sp10.tile.z, sp10.tile.surface);
 }
 
 /** Starts a warp to a map in another zone, with a screen transition. */
@@ -8873,7 +8901,7 @@ void warpToZoneThroughDoor(vs_Warp* warp, int effect, int speed)
 
     warpToZone(warp, effect, speed);
     vs_battle_getActorPosition(0, &sp10);
-    func_8008B960(sp10.unk0.unk0.x, sp10.unk0.unk0.z, sp10.unk0.unk0.surface);
+    func_8008B960(sp10.tile.x, sp10.tile.z, sp10.tile.surface);
 }
 
 int func_8007C694(int arg0, int arg1, int arg2, int effect, int speed)
@@ -8893,7 +8921,7 @@ int func_8007C694(int arg0, int arg1, int arg2, int effect, int speed)
 
     vs_battle_getActorPosition(0, &sp10);
 
-    temp_v1_2 = sp10.unk0.unk4.pad + 0x200;
+    temp_v1_2 = sp10.position.pad + 0x200;
     var_a0 = temp_v1_2 - ((temp_v1_2 / ONE) * ONE);
     if (var_a0 < 0) {
         var_a0 += 0x3FF;
@@ -9138,9 +9166,9 @@ void initialiseCameraFromSpherical(
         vs_battle_cameraCurrentSpherical.delta.mode = mode;
     }
     vs_battle_getActorPosition(0, &sp10);
-    outputLookAt->vx = sp10.unk0.unk4.vx << 0xC;
-    outputLookAt->vy = (sp10.unk0.unk4.vy << 0xC) + 0xFFFA6000;
-    outputLookAt->vz = sp10.unk0.unk4.vz << 0xC;
+    outputLookAt->vx = sp10.position.vx << 0xC;
+    outputLookAt->vy = (sp10.position.vy << 0xC) + 0xFFFA6000;
+    outputLookAt->vz = sp10.position.vz << 0xC;
     clampPositionToZoneBounds(outputLookAt, outputLookAt);
     computeSphericalOffset(
         outputPos, outputLookAt, &vs_battle_cameraCurrentSpherical.values);
@@ -12934,26 +12962,30 @@ void func_80085008(ActionEffects* arg0)
 
     switch (arg0->hpEffect) {
     case 2:
-        var_a2 = stats->limbs[stats->unk34].hp + arg0->limbs[stats->unk34].hp;
-        var_a1 = stats->limbs[stats->unk35].hp + arg0->limbs[stats->unk35].hp;
+        var_a2 = stats->limbs[stats->movementLimbs[0]].hp
+               + arg0->limbs[stats->movementLimbs[0]].hp;
+        var_a1 = stats->limbs[stats->movementLimbs[1]].hp
+               + arg0->limbs[stats->movementLimbs[1]].hp;
         break;
     case 3:
     case 1:
-        var_a2 = stats->limbs[stats->unk34].hp - arg0->limbs[stats->unk34].hp;
-        var_a1 = stats->limbs[stats->unk35].hp - arg0->limbs[stats->unk35].hp;
+        var_a2 = stats->limbs[stats->movementLimbs[0]].hp
+               - arg0->limbs[stats->movementLimbs[0]].hp;
+        var_a1 = stats->limbs[stats->movementLimbs[1]].hp
+               - arg0->limbs[stats->movementLimbs[1]].hp;
         break;
     default:
-        var_a2 = stats->limbs[stats->unk34].hp;
-        var_a1 = stats->limbs[stats->unk35].hp;
+        var_a2 = stats->limbs[stats->movementLimbs[0]].hp;
+        var_a1 = stats->limbs[stats->movementLimbs[1]].hp;
         break;
     }
-    if (!(stats->statuses & vsBattleStatusLegsDown)) {
-        if ((stats->unk34 | stats->unk35) != 0) {
+    if (!(stats->statuses & vsBattleStatusMovementDown)) {
+        if ((stats->movementLimbs[0] | stats->movementLimbs[1]) != 0) {
             var_v1 = 0;
-            if (stats->unk34 != 0) {
+            if (stats->movementLimbs[0] != 0) {
                 var_v1 = (var_a2 << 0x10) > 0x10000;
             }
-            if ((stats->unk35 != 0) && (var_a1 >= 2)) {
+            if ((stats->movementLimbs[1] != 0) && (var_a1 >= 2)) {
                 var_v1 = 1;
             }
             if (var_v1 == 0) {
@@ -12961,12 +12993,12 @@ void func_80085008(ActionEffects* arg0)
             }
         }
     } else {
-        if ((stats->unk34 | stats->unk35) != 0) {
+        if ((stats->movementLimbs[0] | stats->movementLimbs[1]) != 0) {
             var_v1 = 0;
-            if (stats->unk34 != 0) {
+            if (stats->movementLimbs[0] != 0) {
                 var_v1 = (var_a2 << 0x10) > 0x10000;
             }
-            if ((stats->unk35 != 0) && (var_a1 >= 2)) {
+            if ((stats->movementLimbs[1] != 0) && (var_a1 >= 2)) {
                 var_v1 = 1;
             }
             if (var_v1 != 0) {
@@ -13568,8 +13600,8 @@ void func_80086754(int arg0, vs_ActorStats* stats)
         }
     }
 
-    if (arg0 & (vsBattleStatusQuicken | vsBattleStatusLegsDown)) {
-        if (!(stats->statuses & (vsBattleStatusQuicken | vsBattleStatusLegsDown))) {
+    if (arg0 & (vsBattleStatusQuicken | vsBattleStatusMovementDown)) {
+        if (!(stats->statuses & (vsBattleStatusQuicken | vsBattleStatusMovementDown))) {
             stats->statusTimers[1] = 0;
         }
     }
@@ -13616,35 +13648,37 @@ void func_80086754(int arg0, vs_ActorStats* stats)
         stats->agility = stats->totalAgility;
     }
 
-    if (arg0 & (vsBattleStatusNumbness | vsBattleStatusLegsDown)) {
-        if (arg0 & vsBattleStatusLegsDown) {
+    if (arg0 & (vsBattleStatusNumbness | vsBattleStatusMovementDown)) {
+        if (arg0 & vsBattleStatusMovementDown) {
 
-            if ((stats->unk34 != 0) && (stats->limbs[stats->unk34].maxHp != 0)
-                && (stats->limbs[stats->unk34].hp < 2)) {
-                stats->limbs[stats->unk34].hp = 2;
+            if ((stats->movementLimbs[0] != 0)
+                && (stats->limbs[stats->movementLimbs[0]].maxHp != 0)
+                && (stats->limbs[stats->movementLimbs[0]].hp < 2)) {
+                stats->limbs[stats->movementLimbs[0]].hp = 2;
             }
 
-            if ((stats->unk35 != 0) && (stats->limbs[stats->unk35].maxHp != 0)
-                && (stats->limbs[stats->unk35].hp < 2)) {
-                stats->limbs[stats->unk35].hp = 2;
+            if ((stats->movementLimbs[1] != 0)
+                && (stats->limbs[stats->movementLimbs[1]].maxHp != 0)
+                && (stats->limbs[stats->movementLimbs[1]].hp < 2)) {
+                stats->limbs[stats->movementLimbs[1]].hp = 2;
             }
         }
 
-        if (!(stats->statuses & vsBattleStatusLegsDown)) {
-            stats->unk31 = stats->unk2E;
-            stats->unk33 = stats->unk2F;
+        if (!(stats->statuses & vsBattleStatusMovementDown)) {
+            stats->walkSpeed = stats->baseWalkSpeed;
+            stats->runSpeed = stats->baseRunSpeed;
         }
 
-        func_800E685C(stats->unk957, stats->unk31, stats->unk33);
+        func_800E685C(stats->unk957, stats->walkSpeed, stats->runSpeed);
     }
 
     if ((arg0 & 0x800)
-        && !(stats->statuses & (vsBattleStatusNumbness | vsBattleStatusLegsDown))) {
+        && !(stats->statuses & (vsBattleStatusNumbness | vsBattleStatusMovementDown))) {
 
-        stats->unk31 = stats->unk2E;
-        stats->unk33 = stats->unk2F;
+        stats->walkSpeed = stats->baseWalkSpeed;
+        stats->runSpeed = stats->baseRunSpeed;
 
-        func_800E685C(stats->unk957, stats->unk31, stats->unk33);
+        func_800E685C(stats->unk957, stats->walkSpeed, stats->runSpeed);
     }
 
     if (arg0 & 0x180000) {
@@ -13866,7 +13900,7 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
         stats->statusTimers[0] = vs_main_statusEffectParams[5].duration;
     }
 
-    if (arg0 & (vsBattleStatusQuicken | vsBattleStatusLegsDown)) {
+    if (arg0 & (vsBattleStatusQuicken | vsBattleStatusMovementDown)) {
         stats->statusTimers[1] = vs_main_statusEffectParams[11].duration;
     }
 
@@ -13918,17 +13952,17 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
     }
 
     if (arg0
-        & (vsBattleStatusQuicken | vsBattleStatusNumbness | vsBattleStatusLegsDown)) {
+        & (vsBattleStatusQuicken | vsBattleStatusNumbness | vsBattleStatusMovementDown)) {
 
-        if (stats->statuses & (vsBattleStatusNumbness | vsBattleStatusLegsDown)) {
-            stats->unk31 = (stats->unk2E >> 1);
-            stats->unk33 = stats->unk2F >> 1;
+        if (stats->statuses & (vsBattleStatusNumbness | vsBattleStatusMovementDown)) {
+            stats->walkSpeed = (stats->baseWalkSpeed >> 1);
+            stats->runSpeed = stats->baseRunSpeed >> 1;
         } else if (stats->statuses & 0x800) {
-            stats->unk31 = stats->unk2E + (stats->unk2E >> 2);
-            stats->unk33 = stats->unk2F + (stats->unk2F >> 2);
+            stats->walkSpeed = stats->baseWalkSpeed + (stats->baseWalkSpeed >> 2);
+            stats->runSpeed = stats->baseRunSpeed + (stats->baseRunSpeed >> 2);
         }
 
-        func_800E685C(stats->unk957, stats->unk31, stats->unk33);
+        func_800E685C(stats->unk957, stats->walkSpeed, stats->runSpeed);
     }
 
     if (arg0 & 0x80000) {
@@ -14415,7 +14449,8 @@ void func_80087EF4(vs_ActorStats* stats)
     }
 
     if ((stats->statusTimers[1] != 0) && (--stats->statusTimers[1] == 0)) {
-        statuses |= stats->statuses & (vsBattleStatusQuicken | vsBattleStatusLegsDown);
+        statuses |=
+            stats->statuses & (vsBattleStatusQuicken | vsBattleStatusMovementDown);
     }
 
     if ((stats->statusTimers[2] != 0) && (--stats->statusTimers[2] == 0)) {
@@ -14482,20 +14517,21 @@ void func_80087EF4(vs_ActorStats* stats)
         }
     }
 
-    if (stats->statuses & vsBattleStatusLegsDown) {
+    if (stats->statuses & vsBattleStatusMovementDown) {
 
         var_a0_2 = 0;
 
-        if (stats->unk34 != 0) {
-            var_a0_2 = stats->limbs[stats->unk34].hp >= 2;
+        if (stats->movementLimbs[0] != 0) {
+            var_a0_2 = stats->limbs[stats->movementLimbs[0]].hp >= 2;
         }
 
-        if ((stats->unk35 != 0) && (stats->limbs[stats->unk35].hp >= 2)) {
+        if ((stats->movementLimbs[1] != 0)
+            && (stats->limbs[stats->movementLimbs[1]].hp >= 2)) {
             var_a0_2 = 1;
         }
 
         if (var_a0_2 != 0) {
-            statuses |= vsBattleStatusLegsDown;
+            statuses |= vsBattleStatusMovementDown;
         }
     }
 
@@ -14509,7 +14545,7 @@ void func_80087EF4(vs_ActorStats* stats)
 
                     var_a0_2 = 0;
 
-                    if (stats->unk34 != 0) {
+                    if (stats->movementLimbs[0] != 0) {
                         var_a0_2 = stats->limbs[i].hp >= 2;
                     }
 
@@ -14806,7 +14842,7 @@ void func_80088CAC(void)
     if (vs_main_battleTimer.lifetime == battleTimerClearOnSceneChange) {
         stopBattleTimer();
     }
-    clearZoneEnemyCache();
+    clearSavedZoneEnemies();
 }
 
 void loadMpdLbas(void* arg0, int size)
@@ -15222,7 +15258,7 @@ void func_80089888(void)
     func_800E6158();
 }
 
-static void selectZoneEnemyCache(void)
+static void selectSavedZoneEnemies(void)
 {
     int j;
     int i;
@@ -15233,11 +15269,11 @@ static void selectZoneEnemyCache(void)
     var_s4 = 0;
 
     for (j = 0; j < 4; ++j) {
-        if ((vs_main_zoneEnemyCache[j].lru != 0)
-            && (vs_main_zoneEnemyCache[j].zndId == zoneContext.zndId)
-            && (vs_main_zoneEnemyCache[j].mapId == zoneContext.mapId)) {
+        if ((vs_main_savedZoneEnemies[j].lru != 0)
+            && (vs_main_savedZoneEnemies[j].zndId == zoneContext.zndId)
+            && (vs_main_savedZoneEnemies[j].mapId == zoneContext.mapId)) {
             var_s4 = 1;
-            vs_main_zoneEnemyCacheIndex = j;
+            vs_main_savedZoneEnemiesIndex = j;
             for (i = 0; i < zoneContext.mpdEnemyCount; ++i) {
                 temp_s2 = &zoneContext.mpdEnemies[i];
                 temp_v0 = findSavedEnemy(i);
@@ -15252,24 +15288,24 @@ static void selectZoneEnemyCache(void)
     if (var_s4 == 0) {
         i = 0;
         for (j = 0; j < 4; ++j) {
-            if (vs_main_zoneEnemyCache[j].lru < vs_main_zoneEnemyCache[i].lru) {
+            if (vs_main_savedZoneEnemies[j].lru < vs_main_savedZoneEnemies[i].lru) {
                 i = j;
             }
         }
-        vs_main_zoneEnemyCacheIndex = i;
-        vs_main_bzero(&vs_main_zoneEnemyCache[i], sizeof vs_main_zoneEnemyCache[i]);
+        vs_main_savedZoneEnemiesIndex = i;
+        vs_main_bzero(&vs_main_savedZoneEnemies[i], sizeof vs_main_savedZoneEnemies[i]);
     }
 
     for (i = 0; i < 4; ++i) {
-        if (vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].lru
-            < vs_main_zoneEnemyCache[i].lru) {
-            --vs_main_zoneEnemyCache[i].lru;
+        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].lru
+            < vs_main_savedZoneEnemies[i].lru) {
+            --vs_main_savedZoneEnemies[i].lru;
         }
     }
 
-    vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].lru = 4;
-    vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].zndId = zoneContext.zndId;
-    vs_main_zoneEnemyCache[vs_main_zoneEnemyCacheIndex].mapId = zoneContext.mapId;
+    vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].lru = 4;
+    vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].zndId = zoneContext.zndId;
+    vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].mapId = zoneContext.mapId;
 }
 
 void loadMpdEnemySection(void* data, u_int dataLen)
@@ -15419,7 +15455,7 @@ void func_80089DC0(int arg0)
 
     zoneContext.mpd.data = NULL;
 
-    selectZoneEnemyCache();
+    selectSavedZoneEnemies();
     func_80089888();
     func_80089114();
     func_800A35A8();
@@ -15474,9 +15510,9 @@ void func_80089DC0(int arg0)
 
     vs_battle_getActorPosition(0, &sp40);
 
-    sp20.vx = sp40.unk0.unk4.vx * ONE;
-    sp20.vy = sp40.unk0.unk4.vy * ONE - 90 * ONE;
-    sp20.vz = sp40.unk0.unk4.vz * ONE;
+    sp20.vx = sp40.position.vx * ONE;
+    sp20.vy = sp40.position.vy * ONE - 90 * ONE;
+    sp20.vz = sp40.position.vz * ONE;
 
     clampPositionToZoneBounds(&sp20, &lookAt);
 
@@ -15485,7 +15521,7 @@ void func_80089DC0(int arg0)
 
     setCameraPositionFromAngles(&vs_battle_cameraCurrentSpherical.values);
     vs_battle_getActorPosition(0, &sp40);
-    updateCulledGeometry(0, &sp40.unk0.unk0);
+    updateCulledGeometry(0, &sp40.tile);
     func_8007D360();
     vs_main_commitClut();
     func_800760CC(0x140, 0xF0, vs_main_projectionDistance, 0, 0, 0);
@@ -15579,7 +15615,7 @@ int vs_battle_getSavePointId(void)
 
     temp_v0_2 = vs_battle_getActorFlags(0);
     temp_a2 = temp_v0_2 & 0x70000;
-    s0 = &sp10.unk0.unk0;
+    s0 = &sp10.tile;
 
     if (temp_a2 != 0) {
         var_a0 = 0;

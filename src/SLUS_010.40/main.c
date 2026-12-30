@@ -527,7 +527,7 @@ vs_StatusEffectParams vs_main_statusEffectParams[] = {
     { .status = vsBattleStatusRightArmDown },
     { .status = vsBattleStatusLeftArmDown },
     { .status = vsBattleStatusBodyDown },
-    { .status = vsBattleStatusLegsDown, .replacesMask = vsBattleStatusQuicken },
+    { .status = vsBattleStatusMovementDown, .replacesMask = vsBattleStatusQuicken },
     {
         .status = vsBattleStatusStrDown,
         .duration = 15,
@@ -568,7 +568,7 @@ vs_StatusEffectParams vs_main_statusEffectParams[] = {
         .status = vsBattleStatusQuicken,
         .duration = 20,
         .replacesMask = vsBattleStatusQuicken,
-        .blockedByMask = vsBattleStatusLegsDown | vsBattleStatusNumbness,
+        .blockedByMask = vsBattleStatusMovementDown | vsBattleStatusNumbness,
     },
     { .status = vsBattleStatusSilent, .replacesMask = vsBattleStatusSilent },
     {
@@ -585,7 +585,7 @@ vs_StatusEffectParams vs_main_statusEffectParams[] = {
         .status = vsBattleStatusNumbness,
         .duration = 15,
         .replacesMask = vsBattleStatusQuicken | vsBattleStatusNumbness,
-        .blockedByMask = vsBattleStatusLegsDown,
+        .blockedByMask = vsBattleStatusMovementDown,
     },
     {
         .status = vsBattleStatusCurse,
@@ -1033,7 +1033,7 @@ char vs_main_actionsLearned[32];
 vs_MapStatus vs_main_mapStatus;
 vs_Settings vs_main_settings;
 vs_ArtsStatus vs_main_artsStatus;
-int vs_main_zoneEnemyCacheIndex;
+int vs_main_savedZoneEnemiesIndex;
 vs_CharacterSnapshot vs_main_characterSnapshot;
 vs_Inventory vs_main_inventory;
 vs_Warp vs_main_spawnPoint;
@@ -1238,10 +1238,10 @@ void vs_main_captureSaveState(void)
 
     vs_battle_getActorPosition(0, &position);
 
-    vs_main_spawnPoint.x = position.unk0.unk0.x;
-    vs_main_spawnPoint.z = position.unk0.unk0.z;
-    vs_main_spawnPoint.triggerTile.arrivalSurface = position.unk0.unk0.surface;
-    vs_main_spawnPoint.facing = position.unk0.unk0.extra >> 6;
+    vs_main_spawnPoint.x = position.tile.x;
+    vs_main_spawnPoint.z = position.tile.z;
+    vs_main_spawnPoint.triggerTile.arrivalSurface = position.tile.surface;
+    vs_main_spawnPoint.facing = position.tile.extra >> 6;
     // On a saved spawn point this field holds the scene id, not an unlock flag.
     vs_main_spawnPoint.unlockFlag = (u_short)zoneContext.unk68;
 
@@ -4787,7 +4787,7 @@ void vs_main_clutInit(void)
     }
 }
 
-vs_ZoneEnemyCache vs_main_zoneEnemyCache[4];
+vs_ZoneEnemyCache vs_main_savedZoneEnemies[4];
 vs_Flags vs_main_stateFlags;
 vs_InventoryIndices vs_main_inventoryIndices;
 

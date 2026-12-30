@@ -6,7 +6,7 @@
 typedef struct {
     u_char index;
     u_char hidden;
-    short actorState;
+    short aiState;
     short currentHP;
     short maxHP;
     short currentMP;
@@ -25,7 +25,7 @@ typedef struct {
     char zndId;
     u_short mapId;
     u_int nextSlot;
-    vs_SavedEnemyState state[8];
+    vs_SavedEnemyState enemies[8];
 } vs_ZoneEnemyCache;
 
 typedef struct {
@@ -52,7 +52,7 @@ typedef struct {
 
 // Avoids breaking .bss order
 #ifndef VS_MAIN_INCLUDE
-extern int vs_main_zoneEnemyCacheIndex;
+extern int vs_main_savedZoneEnemiesIndex;
 extern vs_Warp vs_main_spawnPoint;
-extern vs_ZoneEnemyCache vs_main_zoneEnemyCache[4];
+extern vs_ZoneEnemyCache vs_main_savedZoneEnemies[4];
 #endif

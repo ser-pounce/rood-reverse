@@ -6,6 +6,7 @@
 #include "38C1CPrivate.h"
 #include "44F14Private.h"
 #include "6E4CCPrivate.h"
+#include "7DDDCPrivate.h"
 #include "battleUnk.h"
 #include "entity.h"
 #include "src/SLUS_010.40/32154.h"
@@ -37,8 +38,6 @@ void func_800AAA88(int arg0, SVECTOR* arg1, int arg2);
 void func_800AA290(int, vs_TilePosition*, int, int);
 void func_800AA490(int, vs_TilePosition*, int, int);
 static int fadeClutColors(u_short*, int, int, enum FadeClutMode, u_short*);
-void func_800E6764(int);
-void func_800E6EB0(int);
 
 extern u_char D_800F2450[];
 extern u_char D_800E8F2C;

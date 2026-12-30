@@ -1,6 +1,7 @@
 #include "common.h"
 #include "6E4CCPrivate.h"
 #include "74088Private.h"
+#include "7DDDCPrivate.h"
 #include "7EE98Private.h"
 #include "146CPrivate.h"
 #include "38C1CPrivate.h"
@@ -59,8 +60,6 @@ typedef struct {
 } func_800E5698_t;
 
 void func_800E5EC0(int, int, int);
-void func_800E72D0(void);
-void func_800E7660(func_800E78F4_t*);
 
 static int (*D_800F1790[])(func_800E78F4_t*) = {
     func_800DBA4C,
@@ -355,8 +354,6 @@ void func_800E6098(void)
     }
 }
 
-void func_800E6F9C(void);
-
 void func_800E6158(void) { func_800E6F9C(); }
 
 int func_800E6178(Actor* actor, short arg1)
@@ -428,10 +425,10 @@ int func_800E6178(Actor* actor, short arg1)
     state->unk103 = 1;
     state->unk2A = findBoneIndex(id, 2, 3) >= 0;
     stats = actor->stats;
-    state->unk224 = stats->unk30;
-    state->unk225 = stats->unk32;
-    state->unk226 = stats->unk31;
-    state->unk227 = stats->unk33;
+    state->unk224 = stats->walkType;
+    state->unk225 = stats->runType;
+    state->unk226 = stats->walkSpeed;
+    state->unk227 = stats->runSpeed;
 
     if (state->unk224 & 8) {
         state->unkB4 = state->unk226 * 128;
@@ -483,7 +480,7 @@ int func_800E6178(Actor* actor, short arg1)
     state->unk124 = actor->unk9;
     state->unk38 = (vs_TilePosition) { -1, -1, -1, -1 };
     state->unk42 = arg1;
-    func_800E72D0();
+    restoreAiState();
 
     if (state->unk88) {
         while (func_800DEC88(NULL)) { }

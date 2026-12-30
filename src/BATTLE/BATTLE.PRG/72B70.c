@@ -2,6 +2,7 @@
 #include "6E4CCPrivate.h"
 #include "146C.h"
 #include "30DB0.h"
+#include "7DDDCPrivate.h"
 #include <abs.h>
 #include <libgte.h>
 

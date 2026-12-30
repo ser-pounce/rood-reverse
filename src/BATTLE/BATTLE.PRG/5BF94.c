@@ -6143,7 +6143,7 @@ void func_800D0C60(EffectInstance* arg0, func_800D0548_arg1* arg1)
     if (arg1->actor < 0x10U) {
         func_800A1720(arg1->actor, arg1->bone, &arg1->attachment, sp20);
         vs_battle_getActorPosition(arg1->actor, &sp10);
-        arg1->saved.pad = sp10.unk0.unk4.pad;
+        arg1->saved.pad = sp10.position.pad;
         return;
     }
 

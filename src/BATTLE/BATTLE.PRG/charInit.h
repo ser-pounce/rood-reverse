@@ -33,14 +33,13 @@ typedef struct {
     char intelligence;
     char agility;
     char unk23;
-    char unk24;
+    char walkType;
     char walkSpeed;
-    char unk26;
+    char runType;
     char runSpeed;
     int unk28;
     int unk2C;
-    char unk30;
-    char unk31;
+    char movementLimbs[2];
     char unk32;
     char unk33;
     vs_WeaponIntermediate weapon;

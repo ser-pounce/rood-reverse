@@ -2,6 +2,7 @@
 #include "6E4CCPrivate.h"
 #include "146C.h"
 #include "30DB0.h"
+#include "7DDDCPrivate.h"
 #include "actor.h"
 #include "entity.h"
 #include "scratch.h"
@@ -920,7 +921,7 @@ void func_800E4F14(func_800E78F4_t* state)
     // $zero, so Curse and EquDown (0x90000) are not tested.
     state->unk10[0] =
         (statuses
-            & (vsBattleStatusLegsDown | vsBattleStatusStrDown | vsBattleStatusIntDown
+            & (vsBattleStatusMovementDown | vsBattleStatusStrDown | vsBattleStatusIntDown
                 | vsBattleStatusAgiDown | vsBattleStatusParalysis | vsBattleStatusPoison
                 | vsBattleStatusNumbness))
         || (state->unk17 != 0 && (statuses & vsBattleStatusSilent));

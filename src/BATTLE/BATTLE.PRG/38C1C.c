@@ -7,6 +7,7 @@
 #include "44F14Private.h"
 #include "4B16C.h"
 #include "6E4CCPrivate.h"
+#include "7DDDCPrivate.h"
 #include "actor.h"
 #include "battleUnk.h"
 #include "entity.h"
@@ -45,7 +46,6 @@ static int func_800A6798(D_800F4538_t*, SVECTOR*, SVECTOR*);
 static int func_800A69B4(D_800F4538_t*);
 static int func_800A6AA0(D_800F4538_t*, int, UNUSED int);
 static int func_800A8B34(SVECTOR*, int);
-int func_800E75EC(void);
 
 static int D_800E90A8 = 0xFFFFFFFF;
 static u_char D_800E90AC[] = { 5, 5, 5, 10, 12, 12, 0, 0 };
@@ -1151,11 +1151,11 @@ void func_800A36E0(int actorId, int arg1, vs_ActorPosition* arg2)
 {
     D_800F4538_t* temp_a0 = D_800F4538[actorId];
     if (temp_a0 != NULL) {
-        arg2->unk0.unk0 = temp_a0->unk1868;
+        arg2->tile = temp_a0->unk1868;
         if (temp_a0->unk0.unkA_5 && ((arg1 == 0x10) || (arg1 == 0x20))) {
-            arg2->unk0.unk0 = temp_a0->unk0.currentTile;
+            arg2->tile = temp_a0->unk0.currentTile;
         }
-        arg2->unk0.unk0.extra = temp_a0->unk0.facing / 16;
+        arg2->tile.extra = temp_a0->unk0.facing / 16;
     }
 }
 

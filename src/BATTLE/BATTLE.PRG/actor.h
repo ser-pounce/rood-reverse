@@ -95,7 +95,7 @@ typedef struct {
     int statuses;
     u_char statusTimers[8];
     u_short actionDelay;
-    u_char unk956_0 : 1;
+    u_char isIndestructible : 1;
     u_char isAnalyzed : 1;
     u_char unk956_2 : 6;
     u_char unk957;

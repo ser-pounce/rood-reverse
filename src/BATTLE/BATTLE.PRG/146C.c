@@ -5927,16 +5927,16 @@ void func_8007647C(int arg0, int arg1)
 
     switch (arg1 & 0xFF) {
     case 1:
-        stats->unk956_0 = 1;
+        stats->isIndestructible = 1;
         func_80095B7C(arg0, 8);
         break;
     case 2:
         /* fallthrough */
     case 4:
-        stats->unk956_0 = 0;
+        stats->isIndestructible = 0;
         break;
     default:
-        stats->unk956_0 = 1;
+        stats->isIndestructible = 1;
     }
     temp_s1->unk27 = 0x80;
     temp_s1->unk29 = 0;
@@ -6097,7 +6097,7 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
     stats->movementLimbs[0] = init->movementLimbs[0];
     stats->movementLimbs[1] = init->movementLimbs[1];
     stats->defaultTargetLimb = init->defaultTargetLimb;
-    stats->unk956_0 = 0;
+    stats->isIndestructible = 0;
     stats->isAnalyzed = 0;
     vs_battle_applyWeaponStats(&stats->weapon, &init->weapon);
     stats->currentRange.x = stats->weapon.range.x + stats->reach;
@@ -6238,7 +6238,7 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
     stats->weapon.range.x = 5;
     stats->weapon.range.y = 4;
     stats->weapon.range.z = 5;
-    stats->unk956_0 = 0;
+    stats->isIndestructible = 0;
     stats->weapon.range.angle = 0;
     temp_s1->unk27 = 128;
     temp_s1->unk29 = 0;
@@ -13365,7 +13365,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
             if ((D_800F1A04 != 0) || (arg3 == 0)) {
                 func_80085390(spec, entry, entry, arg3, hit);
 
-                if (arg3 && stats->unk956_0) {
+                if (arg3 && stats->isIndestructible) {
                     func_80085718(entry);
                     entry->affected.actor.reaction = reactionMiss;
                 }
@@ -13436,7 +13436,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
                         target = entry->affected.actor.id;
 
                         if ((vs_battle_actors[target]->unk27 == 128) && (target != 0)
-                            && stats->unk956_0) {
+                            && stats->isIndestructible) {
                             limb = entry->affected.actor.limb;
                             func_80085718(entry);
                             entry->affected.actor.id = target;
@@ -13444,7 +13444,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
                             entry->affected.actor.limb = limb;
                         }
 
-                        if (arg3 && stats->unk956_0) {
+                        if (arg3 && stats->isIndestructible) {
                             limb = entry->affected.actor.limb;
                             target = entry->affected.actor.id;
                             func_80085718(entry);

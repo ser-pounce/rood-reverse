@@ -67,7 +67,7 @@ def _format_action(action: VsMainActions.Action) -> list[str]:
         f"            .shape = {action.aoe_24 & 7},",
         f"            .angle = {action.aoe_24 >> 3},",
         "        },",
-        f"        .flags_0 = {action.flags_0},",
+        f"        .cooldown = {action.cooldown},",
         f"        .flagsD_0 = {action.flags_d_0},",
         f"        .flagsD_4 = {action.flags_d_4},",
         f"        .checksLineOfSight = {int(action.checks_line_of_sight)},",

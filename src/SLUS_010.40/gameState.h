@@ -84,7 +84,7 @@ typedef struct {
     u_short agility;
     u_short totalAgility;
     u_short risk;
-    u_short actionDelay;
+    u_short cooldown;
     int statuses;
     char statusTimers[8];
     vs_CharacterSnapshotLimb limbs[6];

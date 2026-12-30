@@ -19,7 +19,7 @@ typedef struct {
     char costType : 3;
     char unk10_5 : 3;
     char unk11;
-    u_short unk12;
+    u_short cooldown;
     vs_Range range;
     signed char classes[8];
     signed char affinities[8];

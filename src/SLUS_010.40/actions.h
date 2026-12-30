@@ -36,7 +36,7 @@ typedef struct {
     u_char cost;
     vs_Range range;
     vs_Range aoe;
-    u_char flags_0;
+    u_char cooldown;
     u_int flagsD_0 : 4;
     u_int flagsD_4 : 2;
     int checksLineOfSight : 1;

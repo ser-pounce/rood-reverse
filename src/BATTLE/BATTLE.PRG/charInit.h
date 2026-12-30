@@ -32,7 +32,7 @@ typedef struct {
     char strength;
     char intelligence;
     char agility;
-    char unk23;
+    char baseCooldown;
     char walkType;
     char walkSpeed;
     char runType;

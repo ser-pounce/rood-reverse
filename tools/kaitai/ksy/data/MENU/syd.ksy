@@ -114,7 +114,7 @@ types:
         type: u1
       - id: cost
         type: u1
-      - id: unk6
+      - id: cooldown
         type: u1
       - id: unk7
         type: u1

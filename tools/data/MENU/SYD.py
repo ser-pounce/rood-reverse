@@ -21,7 +21,7 @@ BLADE_BYTE_FIELDS = (
     "damagetype",
     "costtype",
     "cost",
-    "unk6",
+    "cooldown",
     "unk7",
     "strength",
     "intelligence",

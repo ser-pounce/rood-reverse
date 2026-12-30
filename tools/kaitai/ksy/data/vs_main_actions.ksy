@@ -42,7 +42,7 @@ types:
         type: u1
       - id: aoe_24
         type: u1
-      - id: flags_0
+      - id: cooldown
         type: u1
       - id: flags_d_0
         type: b4

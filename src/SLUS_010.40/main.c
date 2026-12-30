@@ -1268,7 +1268,7 @@ void vs_main_captureSaveState(void)
     snapshot->stats.agility = stats->agility;
     snapshot->stats.totalAgility = stats->totalAgility;
     snapshot->stats.risk = stats->risk;
-    snapshot->stats.actionDelay = stats->actionDelay;
+    snapshot->stats.cooldown = stats->cooldown;
     snapshot->stats.statuses = stats->statuses;
 
     for (i = 0; i < 8; ++i) {

@@ -52,7 +52,7 @@ class VsMainActions(KaitaiStruct):
             self.aoe_8 = self._io.read_u1()
             self.aoe_16 = self._io.read_u1()
             self.aoe_24 = self._io.read_u1()
-            self.flags_0 = self._io.read_u1()
+            self.cooldown = self._io.read_u1()
             self.flags_d_0 = self._io.read_bits_int_le(4)
             self.flags_d_4 = self._io.read_bits_int_le(2)
             self.checks_line_of_sight = self._io.read_bits_int_le(1) != 0

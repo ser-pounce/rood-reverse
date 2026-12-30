@@ -53,7 +53,7 @@ static vs_CharInitData D_800FAB18 = {
     .strength          = 100,
     .intelligence      = 100,
     .agility           = 100,
-    .unk23             = 1,
+    .baseCooldown      = 1,
     .walkType          = 2,
     .walkSpeed         = 10,
     .runType           = 4,
@@ -337,7 +337,7 @@ static void restoreCharacterSnapshot(void)
     stats->agility = snapshot->agility;
     stats->totalAgility = snapshot->totalAgility;
     stats->risk = snapshot->risk;
-    stats->actionDelay = snapshot->actionDelay;
+    stats->cooldown = snapshot->cooldown;
 
     func_80086FA8(snapshot->statuses, stats);
 

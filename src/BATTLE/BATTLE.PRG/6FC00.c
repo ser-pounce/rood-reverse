@@ -390,7 +390,7 @@ void func_800D8EF4(void)
         state = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[id];
         state->unk1D[0] = 0;
         object = state->unk58;
-        state->unk90 = actor->stats->actionDelay;
+        state->unk90 = actor->stats->cooldown;
 
         if (flags & 0x20) {
             func_800D82CC(state);

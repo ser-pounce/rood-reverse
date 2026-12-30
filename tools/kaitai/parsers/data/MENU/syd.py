@@ -105,7 +105,7 @@ class Syd(KaitaiStruct):
             self.damagetype = self._io.read_u1()
             self.costtype = self._io.read_u1()
             self.cost = self._io.read_u1()
-            self.unk6 = self._io.read_u1()
+            self.cooldown = self._io.read_u1()
             self.unk7 = self._io.read_u1()
             self.strength = self._io.read_s1()
             self.intelligence = self._io.read_s1()

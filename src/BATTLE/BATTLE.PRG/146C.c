@@ -681,7 +681,7 @@ void vs_battle_applyWeaponStats(vs_UiWeapon* target, vs_WeaponIntermediate* sour
     target->actionType = source->blade.costType;
     target->damageTypeValue = source->grip.types[target->damageType];
     target->risk = source->blade.cost;
-    target->unk10B = source->blade.unk14;
+    target->cooldown = source->blade.cooldown;
     target->range = source->blade.range;
     target->currentDp = source->blade.currentDp;
     target->maxDp = source->blade.maxDp;
@@ -853,7 +853,7 @@ void vs_battle_copyInventoryBladeStats(vs_UiEquipment* target, vs_InventoryBlade
     target->cost = source->cost;
     target->damageType = source->damageType;
     target->costType = source->costType;
-    target->unk14 = source->unk12;
+    target->cooldown = source->cooldown;
     target->range = source->range;
     target->index = source->index;
 
@@ -1141,7 +1141,7 @@ void vs_battle_copyUiBladeStats(vs_InventoryBlade* target, vs_UiEquipment* sourc
     target->cost = source->cost;
     target->damageType = source->damageType & 3;
     target->costType = source->costType & 7;
-    target->unk12 = source->unk14;
+    target->cooldown = source->cooldown;
     target->range = source->range;
 
     tempBlade = target;
@@ -6093,7 +6093,7 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
     stats->runSpeed = stats->baseRunSpeed = (init->runSpeed * 9) / 10;
     stats->enemyClass = init->unk3_5;
     stats->reach = init->reach;
-    stats->unk956_2 = init->unk23;
+    stats->baseCooldown = init->baseCooldown;
     stats->movementLimbs[0] = init->movementLimbs[0];
     stats->movementLimbs[1] = init->movementLimbs[1];
     stats->defaultTargetLimb = init->defaultTargetLimb;
@@ -6168,7 +6168,7 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
         stats->statusTimers[i] = 0;
     }
 
-    stats->actionDelay = 0;
+    stats->cooldown = 0;
 }
 
 void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
@@ -6219,7 +6219,7 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
     stats->maxMP = 100;
     stats->currentMP = 100;
     stats->risk = 0;
-    stats->actionDelay = 0;
+    stats->cooldown = 0;
 
     if (arg1 == 41) {
         stats->walkType = 16;
@@ -6234,7 +6234,7 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
 
     stats->walkSpeed = 9;
     stats->runSpeed = 18;
-    stats->weapon.unk10B = 20;
+    stats->weapon.cooldown = 20;
     stats->weapon.range.x = 5;
     stats->weapon.range.y = 4;
     stats->weapon.range.z = 5;
@@ -7555,7 +7555,7 @@ void vs_battle_exec(void)
                                 break;
                             }
 
-                            if ((vs_battle_characterState->stats->actionDelay == 0)
+                            if ((vs_battle_characterState->stats->cooldown == 0)
                                 && !(status & 0x4000) && (D_800F1858 == 0)
                                 && (vs_main_buttonsPreviousState & PADL2)) {
                                 func_8007352C();
@@ -7563,7 +7563,7 @@ void vs_battle_exec(void)
                             }
 
                             if (D_800F1858 != 0) {
-                                if ((vs_battle_characterState->stats->actionDelay == 0)
+                                if ((vs_battle_characterState->stats->cooldown == 0)
                                     && !(status & 0x4000) && openMenu(0, 0)) {
                                     func_8007357C(0, 0);
                                     D_800F1858 = 0;
@@ -7571,7 +7571,7 @@ void vs_battle_exec(void)
                                 }
                             } else if ((vs_main_buttonsPressed.all & PADRup)
                                        && !(vs_main_buttonsPreviousState & PADL2)) {
-                                if ((vs_battle_characterState->stats->actionDelay == 0)
+                                if ((vs_battle_characterState->stats->cooldown == 0)
                                     && !(status & 0x4000)) {
                                     if (openMenu(0, 0)) {
                                         func_8007357C(0, 0);
@@ -7630,7 +7630,7 @@ void vs_battle_exec(void)
 
                                 if (vs_main_buttonsPressed.all & PADRright) {
                                     if (vs_battle_characterState->weaponDrawn & 1) {
-                                        if ((vs_battle_characterState->stats->actionDelay
+                                        if ((vs_battle_characterState->stats->cooldown
                                                 == 0)
                                             && !(vs_battle_characterState->stats->statuses
                                                  & 0x2000)) {
@@ -8763,7 +8763,7 @@ void fullyRestoreActor(int actorId)
             int i;
 
             stats->risk = 0;
-            stats->actionDelay = 0;
+            stats->cooldown = 0;
             stats->currentHP = stats->maxHP;
             stats->currentMP = stats->maxMP;
 
@@ -13208,11 +13208,11 @@ void func_800859B4(u_int arg0, vs_ActorStats* stats, int arg2)
     vs_Action* new_var = &vs_main_actions[arg0];
 
     if ((arg2 != 0) && ((arg0 - 0x16) >= 0x20)) {
-        if (new_var->flags_0 == 0xFF) {
-            stats->actionDelay += (stats->weapon.unk10B + stats->unk956_2) << 8;
+        if (new_var->cooldown == 0xFF) {
+            stats->cooldown += (stats->weapon.cooldown + stats->baseCooldown) << 8;
         } else {
-            int new_var2 = new_var->flags_0 + stats->unk956_2;
-            stats->actionDelay += new_var2 << 8;
+            int new_var2 = new_var->cooldown + stats->baseCooldown;
+            stats->cooldown += new_var2 << 8;
         }
     }
 }
@@ -14018,7 +14018,7 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
     }
 
     if (arg0 & 0x20000000) {
-        *(int*)&stats->actionDelay |= 0x20000;
+        stats->isAnalyzed = 1;
     }
 
     temp_a0 = arg0 & 0x01E00000;
@@ -14669,10 +14669,10 @@ int func_80088554(void)
 
                 if (stats != NULL) {
 
-                    if (stats->actionDelay > 35) {
-                        stats->actionDelay -= 35;
-                    } else if (stats->actionDelay != 0) {
-                        stats->actionDelay = 0;
+                    if (stats->cooldown > 35) {
+                        stats->cooldown -= 35;
+                    } else if (stats->cooldown != 0) {
+                        stats->cooldown = 0;
                     }
 
                     if ((D_800E8490 % 30 == 0) && (stats->currentHP != 0)) {
@@ -15646,7 +15646,7 @@ int vs_battle_getActionFlags(int actorId, int actionId)
 {
     vs_Action* action = &vs_main_actions[actionId];
     vs_ActorStats* stats = vs_battle_actors[actorId]->stats;
-    int ret = stats->actionDelay != 0;
+    int ret = stats->cooldown != 0;
 
     if (!(getActionCost(actionId, stats, 0) & 0xFF000000)) {
         ret |= 2;

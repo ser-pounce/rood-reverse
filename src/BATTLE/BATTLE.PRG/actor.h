@@ -94,10 +94,10 @@ typedef struct {
     int immunities;
     int statuses;
     u_char statusTimers[8];
-    u_short actionDelay;
+    u_short cooldown;
     u_char isIndestructible : 1;
     u_char isAnalyzed : 1;
-    u_char unk956_2 : 6;
+    u_char baseCooldown : 6;
     u_char unk957;
     UiMisc miscItem;
     UiMisc unk95C;

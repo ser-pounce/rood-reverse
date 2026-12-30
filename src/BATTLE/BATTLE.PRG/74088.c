@@ -639,8 +639,9 @@ void func_800DE030(int arg0)
             }
         }
 
-        if (stats->limbs[stats->unk34].hp >= 2 || stats->limbs[stats->unk35].hp >= 2) {
-            statuses &= ~vsBattleStatusLegsDown;
+        if (stats->limbs[stats->movementLimbs[0]].hp >= 2
+            || stats->limbs[stats->movementLimbs[1]].hp >= 2) {
+            statuses &= ~vsBattleStatusMovementDown;
         }
 
         amount = arg0 / 240;

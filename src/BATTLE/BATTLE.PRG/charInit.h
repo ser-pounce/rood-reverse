@@ -39,8 +39,7 @@ typedef struct {
     char runSpeed;
     int unk28;
     int unk2C;
-    char unk30;
-    char unk31;
+    char movementLimbs[2];
     char unk32;
     char unk33;
     vs_WeaponIntermediate weapon;

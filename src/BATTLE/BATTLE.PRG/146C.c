@@ -6089,8 +6089,8 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
     stats->enemyClass = init->unk3_5;
     stats->reach = init->reach;
     stats->unk956_2 = init->unk23;
-    stats->unk34 = init->unk30;
-    stats->unk35 = init->unk31;
+    stats->movementLimbs[0] = init->movementLimbs[0];
+    stats->movementLimbs[1] = init->movementLimbs[1];
     stats->unk36 = init->unk32;
     stats->unk956_0 = 0;
     stats->isAnalyzed = 0;
@@ -12962,26 +12962,30 @@ void func_80085008(ActionEffects* arg0)
 
     switch (arg0->hpEffect) {
     case 2:
-        var_a2 = stats->limbs[stats->unk34].hp + arg0->limbs[stats->unk34].hp;
-        var_a1 = stats->limbs[stats->unk35].hp + arg0->limbs[stats->unk35].hp;
+        var_a2 = stats->limbs[stats->movementLimbs[0]].hp
+               + arg0->limbs[stats->movementLimbs[0]].hp;
+        var_a1 = stats->limbs[stats->movementLimbs[1]].hp
+               + arg0->limbs[stats->movementLimbs[1]].hp;
         break;
     case 3:
     case 1:
-        var_a2 = stats->limbs[stats->unk34].hp - arg0->limbs[stats->unk34].hp;
-        var_a1 = stats->limbs[stats->unk35].hp - arg0->limbs[stats->unk35].hp;
+        var_a2 = stats->limbs[stats->movementLimbs[0]].hp
+               - arg0->limbs[stats->movementLimbs[0]].hp;
+        var_a1 = stats->limbs[stats->movementLimbs[1]].hp
+               - arg0->limbs[stats->movementLimbs[1]].hp;
         break;
     default:
-        var_a2 = stats->limbs[stats->unk34].hp;
-        var_a1 = stats->limbs[stats->unk35].hp;
+        var_a2 = stats->limbs[stats->movementLimbs[0]].hp;
+        var_a1 = stats->limbs[stats->movementLimbs[1]].hp;
         break;
     }
-    if (!(stats->statuses & vsBattleStatusLegsDown)) {
-        if ((stats->unk34 | stats->unk35) != 0) {
+    if (!(stats->statuses & vsBattleStatusMovementDown)) {
+        if ((stats->movementLimbs[0] | stats->movementLimbs[1]) != 0) {
             var_v1 = 0;
-            if (stats->unk34 != 0) {
+            if (stats->movementLimbs[0] != 0) {
                 var_v1 = (var_a2 << 0x10) > 0x10000;
             }
-            if ((stats->unk35 != 0) && (var_a1 >= 2)) {
+            if ((stats->movementLimbs[1] != 0) && (var_a1 >= 2)) {
                 var_v1 = 1;
             }
             if (var_v1 == 0) {
@@ -12989,12 +12993,12 @@ void func_80085008(ActionEffects* arg0)
             }
         }
     } else {
-        if ((stats->unk34 | stats->unk35) != 0) {
+        if ((stats->movementLimbs[0] | stats->movementLimbs[1]) != 0) {
             var_v1 = 0;
-            if (stats->unk34 != 0) {
+            if (stats->movementLimbs[0] != 0) {
                 var_v1 = (var_a2 << 0x10) > 0x10000;
             }
-            if ((stats->unk35 != 0) && (var_a1 >= 2)) {
+            if ((stats->movementLimbs[1] != 0) && (var_a1 >= 2)) {
                 var_v1 = 1;
             }
             if (var_v1 != 0) {
@@ -13596,8 +13600,8 @@ void func_80086754(int arg0, vs_ActorStats* stats)
         }
     }
 
-    if (arg0 & (vsBattleStatusQuicken | vsBattleStatusLegsDown)) {
-        if (!(stats->statuses & (vsBattleStatusQuicken | vsBattleStatusLegsDown))) {
+    if (arg0 & (vsBattleStatusQuicken | vsBattleStatusMovementDown)) {
+        if (!(stats->statuses & (vsBattleStatusQuicken | vsBattleStatusMovementDown))) {
             stats->statusTimers[1] = 0;
         }
     }
@@ -13644,21 +13648,23 @@ void func_80086754(int arg0, vs_ActorStats* stats)
         stats->agility = stats->totalAgility;
     }
 
-    if (arg0 & (vsBattleStatusNumbness | vsBattleStatusLegsDown)) {
-        if (arg0 & vsBattleStatusLegsDown) {
+    if (arg0 & (vsBattleStatusNumbness | vsBattleStatusMovementDown)) {
+        if (arg0 & vsBattleStatusMovementDown) {
 
-            if ((stats->unk34 != 0) && (stats->limbs[stats->unk34].maxHp != 0)
-                && (stats->limbs[stats->unk34].hp < 2)) {
-                stats->limbs[stats->unk34].hp = 2;
+            if ((stats->movementLimbs[0] != 0)
+                && (stats->limbs[stats->movementLimbs[0]].maxHp != 0)
+                && (stats->limbs[stats->movementLimbs[0]].hp < 2)) {
+                stats->limbs[stats->movementLimbs[0]].hp = 2;
             }
 
-            if ((stats->unk35 != 0) && (stats->limbs[stats->unk35].maxHp != 0)
-                && (stats->limbs[stats->unk35].hp < 2)) {
-                stats->limbs[stats->unk35].hp = 2;
+            if ((stats->movementLimbs[1] != 0)
+                && (stats->limbs[stats->movementLimbs[1]].maxHp != 0)
+                && (stats->limbs[stats->movementLimbs[1]].hp < 2)) {
+                stats->limbs[stats->movementLimbs[1]].hp = 2;
             }
         }
 
-        if (!(stats->statuses & vsBattleStatusLegsDown)) {
+        if (!(stats->statuses & vsBattleStatusMovementDown)) {
             stats->walkSpeed = stats->baseWalkSpeed;
             stats->runSpeed = stats->baseRunSpeed;
         }
@@ -13667,7 +13673,7 @@ void func_80086754(int arg0, vs_ActorStats* stats)
     }
 
     if ((arg0 & 0x800)
-        && !(stats->statuses & (vsBattleStatusNumbness | vsBattleStatusLegsDown))) {
+        && !(stats->statuses & (vsBattleStatusNumbness | vsBattleStatusMovementDown))) {
 
         stats->walkSpeed = stats->baseWalkSpeed;
         stats->runSpeed = stats->baseRunSpeed;
@@ -13894,7 +13900,7 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
         stats->statusTimers[0] = vs_main_statusEffectParams[5].duration;
     }
 
-    if (arg0 & (vsBattleStatusQuicken | vsBattleStatusLegsDown)) {
+    if (arg0 & (vsBattleStatusQuicken | vsBattleStatusMovementDown)) {
         stats->statusTimers[1] = vs_main_statusEffectParams[11].duration;
     }
 
@@ -13946,9 +13952,9 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
     }
 
     if (arg0
-        & (vsBattleStatusQuicken | vsBattleStatusNumbness | vsBattleStatusLegsDown)) {
+        & (vsBattleStatusQuicken | vsBattleStatusNumbness | vsBattleStatusMovementDown)) {
 
-        if (stats->statuses & (vsBattleStatusNumbness | vsBattleStatusLegsDown)) {
+        if (stats->statuses & (vsBattleStatusNumbness | vsBattleStatusMovementDown)) {
             stats->walkSpeed = (stats->baseWalkSpeed >> 1);
             stats->runSpeed = stats->baseRunSpeed >> 1;
         } else if (stats->statuses & 0x800) {
@@ -14443,7 +14449,8 @@ void func_80087EF4(vs_ActorStats* stats)
     }
 
     if ((stats->statusTimers[1] != 0) && (--stats->statusTimers[1] == 0)) {
-        statuses |= stats->statuses & (vsBattleStatusQuicken | vsBattleStatusLegsDown);
+        statuses |=
+            stats->statuses & (vsBattleStatusQuicken | vsBattleStatusMovementDown);
     }
 
     if ((stats->statusTimers[2] != 0) && (--stats->statusTimers[2] == 0)) {
@@ -14510,20 +14517,21 @@ void func_80087EF4(vs_ActorStats* stats)
         }
     }
 
-    if (stats->statuses & vsBattleStatusLegsDown) {
+    if (stats->statuses & vsBattleStatusMovementDown) {
 
         var_a0_2 = 0;
 
-        if (stats->unk34 != 0) {
-            var_a0_2 = stats->limbs[stats->unk34].hp >= 2;
+        if (stats->movementLimbs[0] != 0) {
+            var_a0_2 = stats->limbs[stats->movementLimbs[0]].hp >= 2;
         }
 
-        if ((stats->unk35 != 0) && (stats->limbs[stats->unk35].hp >= 2)) {
+        if ((stats->movementLimbs[1] != 0)
+            && (stats->limbs[stats->movementLimbs[1]].hp >= 2)) {
             var_a0_2 = 1;
         }
 
         if (var_a0_2 != 0) {
-            statuses |= vsBattleStatusLegsDown;
+            statuses |= vsBattleStatusMovementDown;
         }
     }
 
@@ -14537,7 +14545,7 @@ void func_80087EF4(vs_ActorStats* stats)
 
                     var_a0_2 = 0;
 
-                    if (stats->unk34 != 0) {
+                    if (stats->movementLimbs[0] != 0) {
                         var_a0_2 = stats->limbs[i].hp >= 2;
                     }
 

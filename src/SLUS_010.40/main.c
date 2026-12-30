@@ -527,7 +527,7 @@ vs_StatusEffectParams vs_main_statusEffectParams[] = {
     { .status = vsBattleStatusRightArmDown },
     { .status = vsBattleStatusLeftArmDown },
     { .status = vsBattleStatusBodyDown },
-    { .status = vsBattleStatusLegsDown, .replacesMask = vsBattleStatusQuicken },
+    { .status = vsBattleStatusMovementDown, .replacesMask = vsBattleStatusQuicken },
     {
         .status = vsBattleStatusStrDown,
         .duration = 15,
@@ -568,7 +568,7 @@ vs_StatusEffectParams vs_main_statusEffectParams[] = {
         .status = vsBattleStatusQuicken,
         .duration = 20,
         .replacesMask = vsBattleStatusQuicken,
-        .blockedByMask = vsBattleStatusLegsDown | vsBattleStatusNumbness,
+        .blockedByMask = vsBattleStatusMovementDown | vsBattleStatusNumbness,
     },
     { .status = vsBattleStatusSilent, .replacesMask = vsBattleStatusSilent },
     {
@@ -585,7 +585,7 @@ vs_StatusEffectParams vs_main_statusEffectParams[] = {
         .status = vsBattleStatusNumbness,
         .duration = 15,
         .replacesMask = vsBattleStatusQuicken | vsBattleStatusNumbness,
-        .blockedByMask = vsBattleStatusLegsDown,
+        .blockedByMask = vsBattleStatusMovementDown,
     },
     {
         .status = vsBattleStatusCurse,

@@ -18,15 +18,15 @@ typedef struct {
 
 // Bits 0-4 are set while the matching limb is down (HP below 2), see D_800E8200 and
 // D_800E8204. The effects are: head, cannot cast like Silent; right arm, damage dealt
-// halved; left arm, hit threshold doubled; body, risk recovers more slowly; legs,
-// movement speed halved.
+// halved; left arm, hit threshold doubled; body, risk recovers more slowly; movement
+// limbs, movement speed halved.
 // Bits 5-28 are the status effects and match the order of vs_main_statusEffectParams.
 enum statuses {
     vsBattleStatusHeadDown = 1 << 0,
     vsBattleStatusRightArmDown = 1 << 1,
     vsBattleStatusLeftArmDown = 1 << 2,
     vsBattleStatusBodyDown = 1 << 3,
-    vsBattleStatusLegsDown = 1 << 4,
+    vsBattleStatusMovementDown = 1 << 4,
     vsBattleStatusStrDown = 1 << 5,
     vsBattleStatusStrUp = 1 << 6,
     vsBattleStatusIntDown = 1 << 7,
@@ -79,8 +79,7 @@ typedef struct {
     char walkSpeed;
     char runType;
     char runSpeed;
-    u_int unk34 : 8;
-    u_int unk35 : 8;
+    u_char movementLimbs[2];
     u_int unk36 : 8;
     u_int enemyClass : 3;
     u_int reach : 5;

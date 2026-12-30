@@ -210,7 +210,7 @@ int func_8009406C(int, int, int, int);
 void func_80094844(short*, D_800F1BAC_t*);
 void func_80094AF8(D_800F1BAC_t*);
 static void renderActorStatChangeLabel(int, int, D_800F1BAC_t*);
-int func_80094E18(int, int, D_800F1BAC_t*);
+static int renderActorStatChangePrefix(int, int, D_800F1BAC_t*);
 static void renderMissLabel(int, int, D_800F1BAC_t*);
 static void renderStatusLabel(int, int, D_800F1BAC_t*);
 static void renderStatusTextStrike(int, int, int);
@@ -2039,7 +2039,7 @@ static void renderActorStatChangeLabel(int x, int y, D_800F1BAC_t* label)
             y += label->unkB >> 1;
         }
 
-        i = func_80094E18(x, y, label);
+        i = renderActorStatChangePrefix(x, y, label);
         color = 0;
         offset = 0;
     } else {
@@ -2089,14 +2089,14 @@ static void renderActorStatChangeLabel(int x, int y, D_800F1BAC_t* label)
     VS_SCRATCH->nextPrim = prim;
 }
 
-int func_80094E18(int x, int y, D_800F1BAC_t* p)
+static int renderActorStatChangePrefix(int x, int y, D_800F1BAC_t* label)
 {
-    RECT const* rect = &D_80068FAC[D_800E861C[p->unkE - 3]];
+    RECT const* rect = &D_80068FAC[D_800E861C[label->unkE - 3]];
     POLY_FT4* prim = VS_SCRATCH->nextPrim;
-    int sign = p->unkC;
-    int width = (p->displayTextLen * 6 + rect->w + 12) / 2;
+    int sign = label->unkC;
+    int halfWidth = (label->displayTextLen * 6 + rect->w + 12) / 2;
 
-    x -= width;
+    x -= halfWidth;
     setPolyFT4(prim);
     setXY4(prim, x, y - 6, x + rect->w, y - 6, x, y + 6, x + rect->w, y + 6);
     setShadeTex(prim, 1);
@@ -2119,7 +2119,7 @@ int func_80094E18(int x, int y, D_800F1BAC_t* p)
     setShadeTex(prim, 1);
     AddPrim(VS_SCRATCH->depthOt - 5, prim++);
     VS_SCRATCH->nextPrim = prim;
-    return width;
+    return halfWidth;
 }
 
 static void renderMissLabel(int x, int y, D_800F1BAC_t* label)

@@ -104,10 +104,10 @@ void func_800DC3E8(vs_ActorStats* src, vs_ActorStats* dst)
     dst->currentMP = src->currentMP;
     dst->maxMP = src->maxMP;
     dst->statuses = src->statuses;
-    dst->unk30 = src->unk30;
-    dst->unk31 = src->unk31;
-    dst->unk32 = src->unk32;
-    dst->unk33 = src->unk33;
+    dst->walkType = src->walkType;
+    dst->walkSpeed = src->walkSpeed;
+    dst->runType = src->runType;
+    dst->runSpeed = src->runSpeed;
     vs_main_memcpy(dst->limbs, src->limbs, sizeof dst->limbs);
 }
 

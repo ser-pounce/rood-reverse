@@ -916,7 +916,9 @@ void func_800DEB10(ActionOutcome* arg0)
                 if (elem->kind == 0) {
                     D_800F45E0_t* actor = D_800F45E0[elem->affected.actor.id];
 
-                    if ((actor == NULL) || ((0x14 >> actor->unk16C.actorId) & 1)) {
+                    if ((actor == NULL)
+                        || (((1 << cubePush | 1 << cubeCarry) >> actor->unk16C.actorId)
+                            & 1)) {
                         func_800E4CE8(entry);
                         return;
                     }

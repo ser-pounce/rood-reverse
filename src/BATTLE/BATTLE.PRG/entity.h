@@ -4,6 +4,16 @@
 #include <sys/types.h>
 #include <libgte.h>
 
+enum CubeType {
+    cubeRolling,
+    cubeCounter,
+    cubePush,
+    cubeFrictionless,
+    cubeCarry,
+    cubeMagnetBlue,
+    cubeMagnetRed,
+};
+
 typedef struct {
     u_char actorId : 3;
     u_char unk0_3 : 1;

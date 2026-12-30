@@ -5926,13 +5926,13 @@ void func_8007647C(int arg0, int arg1)
     }
 
     switch (arg1 & 0xFF) {
-    case 1:
+    case cubeCounter:
         stats->isIndestructible = 1;
         func_80095B7C(arg0, 8);
         break;
-    case 2:
+    case cubePush:
         /* fallthrough */
-    case 4:
+    case cubeCarry:
         stats->isIndestructible = 0;
         break;
     default:

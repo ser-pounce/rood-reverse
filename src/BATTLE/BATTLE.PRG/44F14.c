@@ -1995,13 +1995,13 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
         object->unk0.position.vy = step;
         object->unk0.unk34.vy += step - y;
         other = object->unk16C.actorId;
-        if (other >= 5) {
+        if (other >= cubeMagnetBlue) {
             object->unk16C.unk0_4 = 0;
             other =
                 func_800A91DC(object->unk0.currentTile.x, object->unk0.currentTile.z, 1);
             if (other) {
                 other = D_800F45E0[other]->unk16C.actorId;
-                if (other >= 5) {
+                if (other >= cubeMagnetBlue) {
                     if (other == object->unk16C.actorId) {
                         object->unk0.unk1A = 0xFD;
                         object->unk16C.unk4 = 0;
@@ -2025,7 +2025,7 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
         object->unk0.currentTile.z = object->unk0.position.vz / 128;
         func_800E6898(object);
         func_800E4C28(object->unk0.currentTile.x, object->unk0.currentTile.z);
-        if (object->unk16C.actorId == 1) {
+        if (object->unk16C.actorId == cubeCounter) {
             if (--object->unk16C.unk1 == 0) {
                 object->unk0.unk1A = 0xF8;
                 object->unk16C.unk4 = 0;

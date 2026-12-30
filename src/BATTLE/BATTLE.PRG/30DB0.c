@@ -605,7 +605,7 @@ exit:
     s1->unk16C.unk3 = 0xFF;
     s1->unk0.unk12 = 0xFF;
 
-    if (s1->unk16C.actorId == 1) {
+    if (s1->unk16C.actorId == cubeCounter) {
         s1->unk16C.unk1 = arg0->unk11;
     }
 
@@ -627,14 +627,14 @@ exit:
     func_800E6898(s1);
     s1->unk16C.unk0_4 = 0;
 
-    if (s1->unk16C.actorId > 4) {
+    if (s1->unk16C.actorId > cubeCarry) {
 
         for (j = 0; j < arg0->index; ++j) {
             temp_a0 = D_800F45E0[j];
             if ((temp_a0 != NULL)
                 && VS_TILE_EQ(temp_a0->unk0.currentTile, s1->unk0.currentTile)
                 && (temp_a0->unk0.position.vy == (s1->unk0.position.vy + 0x80))
-                && (temp_a0->unk16C.actorId > 4)) {
+                && (temp_a0->unk16C.actorId > cubeCarry)) {
                 if (temp_a0->unk16C.actorId != s1->unk16C.actorId) {
                     s1->unk16C.unk0_4 = 1;
                 } else {
@@ -3726,7 +3726,7 @@ int func_8009F858(int arg0)
         return -1;
     }
 
-    if (temp_a0->unk16C.actorId != 1) {
+    if (temp_a0->unk16C.actorId != cubeCounter) {
         return -1;
     }
 
@@ -4067,7 +4067,7 @@ int func_800A0104(int index, int material)
 {
     D_800F45E0_t* obj = D_800F45E0[index];
 
-    if ((obj == NULL) || (obj->unk16C.actorId >= 2)) {
+    if ((obj == NULL) || (obj->unk16C.actorId >= cubePush)) {
         return -1;
     }
 

@@ -3888,7 +3888,9 @@ void func_800719FC(UNUSED int arg0)
                     int part = findBoneIndex(i, limb, 2);
 
                     if (part >= 0) {
-                        func_800A1B9C(i, limb, &D_800F19CC->unk29C0[count].unk0, 0);
+                        getLimbPosition(
+                            i, limb, &D_800F19CC->unk29C0[count].unk0, bonePointRoot);
+
                         if (func_800C1564(
                                 &D_800F19CC->unk29B0, &D_800F19CC->unk29C0[count].unk0)) {
                             D_800F19CC->unk29C0[count].unk8 = func_800A1648(i, part, 0);
@@ -3980,7 +3982,8 @@ void func_80071F68(int arg0)
                     int part = findBoneIndex(i, j, 2);
 
                     if (part >= 0) {
-                        func_800A1B9C(i, j, &D_800F19CC->unk29C0[count].unk0, 0);
+                        getLimbPosition(
+                            i, j, &D_800F19CC->unk29C0[count].unk0, bonePointRoot);
 
                         if (func_800C1564(
                                 &D_800F19CC->unk29A0, &D_800F19CC->unk29C0[count].unk0)) {
@@ -4137,7 +4140,8 @@ void func_80072734(int arg0)
                         int part = findBoneIndex(i, limb, 2);
 
                         if (part >= 0) {
-                            func_800A1B9C(i, limb, &D_800F19CC->unk29C0[count].unk0, 0);
+                            getLimbPosition(
+                                i, limb, &D_800F19CC->unk29C0[count].unk0, bonePointRoot);
                             D_800F19CC->unk29C0[count].unk8 = func_800A1648(i, part, 0);
                             D_800F19CC->unk29C0[count].unkA = limb;
                             D_800F19CC->unk29C0[count].unk9 = i;
@@ -4214,7 +4218,7 @@ void func_80072BA8(int action)
         for (limb = 0, count = 0; limb < 6; ++limb) {
             part = findBoneIndex(1, limb, 2);
             if (part >= 0) {
-                func_800A1B9C(1, limb, &D_800F19CC->unk29C0[count].unk0, 0);
+                getLimbPosition(1, limb, &D_800F19CC->unk29C0[count].unk0, bonePointRoot);
                 D_800F19CC->unk29C0[count].unk8 = func_800A1648(1, part, 0);
                 D_800F19CC->unk29C0[count].unkA = limb;
                 D_800F19CC->unk29C0[count].unk9 = 1;
@@ -13513,7 +13517,7 @@ int func_800863A4(int arg0, int arg1, int targetStats, int arg3, SVECTOR* arg4,
         var_s2 = 0;
 
         for (i = 0; i < 6; ++i) {
-            if ((func_800A1B9C(targetStats, i, &sp870, 2) >= 0)
+            if ((getLimbPosition(targetStats, i, &sp870, bonePointMidpoint) >= 0)
                 && (func_800C1564(&sp860, &sp870) != 0)) {
                 sp10.targetEffects[var_s2].kind = 0;
                 sp10.targetEffects[var_s2].affected.actor.id = targetStats;

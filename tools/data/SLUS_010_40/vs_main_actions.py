@@ -4,6 +4,7 @@ from kaitaistruct import KaitaiStream
 
 from tools.etc.vsString import decode
 from tools.kaitai.parsers.data.vs_main_actions import VsMainActions
+from tools.kaitai.parsers.data.vs_range import VsRange
 
 ACTION_COUNT = 256
 ACTION_SIZE = 52
@@ -20,6 +21,16 @@ def _format_hit_params(params: VsMainActions.HitParams, indent: str) -> list[str
         f"{indent}    .type = {params.type},",
         f"{indent}    .affinity = {params.affinity},",
         f"{indent}}},",
+    ]
+
+
+def _format_range(value: VsRange, indent: str) -> list[str]:
+    return [
+        f"{indent}.x = {value.x},",
+        f"{indent}.y = {value.y},",
+        f"{indent}.z = {value.z},",
+        f"{indent}.shape = {value.shape},",
+        f"{indent}.angle = {value.angle},",
     ]
 
 
@@ -54,18 +65,10 @@ def _format_action(action: VsMainActions.Action) -> list[str]:
         f"        .unk2_4 = {action.unk2_4},",
         f"        .cost = {action.cost},",
         "        .range = {",
-        f"            .x = {action.range_x},",
-        f"            .y = {action.range_y},",
-        f"            .z = {action.range_z},",
-        f"            .shape = {action.shape},",
-        f"            .angle = {action.angle},",
+        *_format_range(action.range, "            "),
         "        },",
         "        .aoe = {",
-        f"            .x = {action.aoe_0},",
-        f"            .y = {action.aoe_8},",
-        f"            .z = {action.aoe_16},",
-        f"            .shape = {action.aoe_24 & 7},",
-        f"            .angle = {action.aoe_24 >> 3},",
+        *_format_range(action.aoe, "            "),
         "        },",
         f"        .cooldown = {action.cooldown},",
         f"        .flagsD_0 = {action.flags_d_0},",

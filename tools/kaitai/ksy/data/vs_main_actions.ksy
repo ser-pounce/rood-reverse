@@ -2,6 +2,7 @@ meta:
   id: vs_main_actions
   endian: le
   bit-endian: le
+  imports: [/vs_range]
 
 seq:
   - id: actions
@@ -24,24 +25,10 @@ types:
         type: b4
       - id: cost
         type: u1
-      - id: range_x
-        type: u1
-      - id: range_y
-        type: u1
-      - id: range_z
-        type: u1
-      - id: shape
-        type: b3
-      - id: angle
-        type: b5
-      - id: aoe_0
-        type: u1
-      - id: aoe_8
-        type: u1
-      - id: aoe_16
-        type: u1
-      - id: aoe_24
-        type: u1
+      - id: range
+        type: vs_range
+      - id: aoe
+        type: vs_range
       - id: cooldown
         type: u1
       - id: flags_d_0

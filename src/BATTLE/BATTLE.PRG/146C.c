@@ -5971,7 +5971,7 @@ Actor* func_800765B0(
     int var_v1_2;
     CubeActor_dat* temp_v0;
 
-    if (index == 0xFF) {
+    if (index == actorSlotNone) {
         for (i = 2; i < 16; ++i) {
             if (vs_battle_actors[i] == NULL) {
                 index = i;

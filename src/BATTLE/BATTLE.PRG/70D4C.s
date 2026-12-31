@@ -19,7 +19,7 @@ glabel func_800D954C
     sll        $t1, $a1, 8
     srl        $t1, 24
     addu       $a0, $t0, $zero
-    jal        func_800E42EC
+    jal        getMovementHeight
      addu      $a1, $t1, $zero
     sll        $a0, $t0, 7
     sll        $a1, $t1, 7
@@ -156,11 +156,11 @@ glabel func_800D96C8
     sll        $a1, 8
     srl        $a1, 24
     sub        $s3, $s1, $a0
-    jal        func_800E42EC
+    jal        getMovementHeight
      sub       $s5, $s2, $a1
     addu       $t6, $v0, $zero
     addu       $a0, $s1, $zero
-    jal        func_800E42EC
+    jal        getMovementHeight
      addu      $a1, $s2, $zero
     addu       $s6, $v0, $zero
     bgez       $s3, 12f

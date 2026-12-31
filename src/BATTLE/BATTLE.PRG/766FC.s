@@ -511,11 +511,11 @@ glabel func_800DEEFC
     addu       $t5, $ra, $zero
     addu       $t7, $a0, $zero
     addu       $t8, $a1, $zero
-    jal        func_800E42E0
+    jal        getMovementTileHeight
      lw        $a0, 0x34($t7)
     addu       $t6, $v0, $zero
     lw         $t9, 0x170($t7)
-    jal        func_800E42E0
+    jal        getMovementTileHeight
      addu      $a0, $t9, $zero
     lhu        $a0, 0xB0($t7)
     sub        $v0, $t6

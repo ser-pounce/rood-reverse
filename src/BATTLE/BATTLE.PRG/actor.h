@@ -114,6 +114,20 @@ enum ActorRole {
     actorRoleCombatant = actorRoleAshley | actorRoleFriendly | actorRoleEngagedEnemy,
 };
 
+typedef struct {
+    u_short unk30_0 : 4;
+    u_short unk30_4 : 5;
+    u_int unk30_9 : 5;
+    u_int unk30_14 : 2;
+    u_int unk30_16 : 6;
+    u_int unk30_22 : 5;
+    u_int unk30_27 : 5;
+    u_int unk34_0 : 12;
+    u_int unk34_12 : 2;
+    u_int unk34_14 : 1;
+    u_int unk34_15 : 17;
+} ActorAiSettings;
+
 typedef struct Actor {
     struct Actor* next;
     int slot;
@@ -144,17 +158,7 @@ typedef struct Actor {
     u_char unk2A;
     u_char unk2B;
     vs_TilePosition currentTile;
-    u_short unk30_0 : 4;
-    u_short unk30_4 : 5;
-    u_int unk30_9 : 5;
-    u_int unk30_14 : 2;
-    u_int unk30_16 : 6;
-    u_int unk30_22 : 5;
-    u_int unk30_27 : 5;
-    u_int unk34_0 : 12;
-    u_int unk34_12 : 2;
-    u_int unk34_14 : 1;
-    u_int unk34_15 : 17;
+    ActorAiSettings aiSettings;
     int unk38;
     vs_ActorStats* stats;
     int unk40;

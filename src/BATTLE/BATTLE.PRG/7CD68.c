@@ -14,11 +14,6 @@
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
 typedef struct {
-    int unk0;
-    u_short unk4;
-} func_800E5A74_t;
-
-typedef struct {
     u_int unk0_0 : 2;
     u_int unk0_2 : 2;
     u_int unk0_4 : 3;
@@ -185,7 +180,7 @@ void func_800E5998(void)
             Actor* other = vs_battle_actors[0]->next;
 
             while (other != NULL) {
-                if (other->unk30_0 == actor->unk30_9) {
+                if (other->aiSettings.unk30_0 == actor->aiSettings.unk30_9) {
                     break;
                 }
                 other = other->next;
@@ -198,9 +193,9 @@ void func_800E5998(void)
     }
 }
 
-void func_800E5A74(int* arg0, func_800E5A74_t* arg1)
+void func_800E5A74(int* arg0, ActorAiSettings* arg1)
 {
-    *arg0 = ((arg1->unk4 & 0xFFE) << 20) | (*arg0 & 0x1FFFFF);
+    *arg0 = ((u_short)(arg1->unk34_0 & 0xFFE) << 20) | (*arg0 & 0x1FFFFF);
 }
 
 void func_800E5A9C(func_800E78F4_t* arg0, func_800E5A9C_t* arg1)
@@ -262,21 +257,21 @@ void func_800E5A9C(func_800E78F4_t* arg0, func_800E5A9C_t* arg1)
     }
 
     arg0->unk33 = arg1->unk0_7;
-    mode = actor->unk34_12;
+    mode = actor->aiSettings.unk34_12;
     arg0->unk26 = mode >> 1;
     arg0->unk2B = mode & 1;
-    arg0->unk102 = D_80069C08[actor->unk34_14];
-    arg0->unk101 = actor->unk30_14;
-    arg0->unkC8 = actor->unk30_16;
-    arg0->unkCC.x = actor->unk30_22;
-    arg0->unkCC.z = actor->unk30_27;
+    arg0->unk102 = D_80069C08[actor->aiSettings.unk34_14];
+    arg0->unk101 = actor->aiSettings.unk30_14;
+    arg0->unkC8 = actor->aiSettings.unk30_16;
+    arg0->unkCC.x = actor->aiSettings.unk30_22;
+    arg0->unkCC.z = actor->aiSettings.unk30_27;
 
     if (actor->subType == 172 || actor->subType == 173) {
         arg0->unk68 = func_800E7F8C;
         arg0->unk19 = 1;
         func_800E7660(arg0);
     } else {
-        arg0->unk68 = D_800F1790[actor->unk30_4];
+        arg0->unk68 = D_800F1790[actor->aiSettings.unk30_4];
     }
 
     arg0->unk16 = 16;
@@ -423,8 +418,8 @@ int func_800E6178(Actor* actor, short arg1)
     state->unkB3 = MAX(state->unk226, state->unk227);
     packed = actor->unk38;
 
-    if (actor->unk34_0 & 1) {
-        func_800E5A74(&packed, (void*)actor + 0x30);
+    if (actor->aiSettings.unk34_0 & 1) {
+        func_800E5A74(&packed, &actor->aiSettings);
     }
 
     func_800E5A9C(state, (func_800E5A9C_t*)&packed);

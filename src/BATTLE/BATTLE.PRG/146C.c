@@ -6660,7 +6660,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         actor->stats->randomMiscItem.dropRate = spawn->randomItemDropRate;
 
         do {
-            *(ActorSpawnSettings*)(&actor->currentTile + 1) = spawn->settings;
+            memcpy(&actor->aiSettings, spawn->aiSettings, sizeof actor->aiSettings);
         } while (0);
 
         actor->unk38 = init->unk2C;

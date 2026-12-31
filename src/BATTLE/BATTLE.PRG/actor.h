@@ -15,7 +15,7 @@ typedef struct {
     char index : 4;
     char unk2_4 : 4;
     char unk3;
-} Actor_unk8C0;
+} ActorLimbAction;
 
 // Bits 0-4 are set while the matching limb is down (HP below 2), see D_800E8200 and
 // D_800E8204. The effects are: head, cannot cast like Silent; right arm, damage dealt
@@ -89,7 +89,7 @@ typedef struct {
     vs_UiShield shield;
     vs_UiAccessory accessory;
     vs_UiEquipment_limb limbs[6];
-    Actor_unk8C0 armor[6][4];
+    ActorLimbAction limbActions[6][4];
     char dpSplash[6][6];
     int immunities;
     int statuses;

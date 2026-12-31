@@ -7,7 +7,7 @@ typedef struct {
     u_short id;
     char unk2;
     char index;
-} Actions;
+} LimbActionInit;
 
 typedef struct {
     u_short hp;
@@ -15,7 +15,7 @@ typedef struct {
     char chainEvasion;
     signed char types[4];
     signed char affinities[8];
-    Actions actions[4];
+    LimbActionInit actions[4];
     ArmorIntermediate unk20;
     char dpSplash[6];
     char unk5A[2];

@@ -3833,12 +3833,14 @@ void func_8007138C(void)
         if (action->actionIndex < 184) {
             object.actorId = 5;
             object.modelId =
-                actor->stats->armor[actor->commandArgs.u16[0]][actor->commandArgs.u16[1]]
+                actor->stats
+                    ->limbActions[actor->commandArgs.u16[0]][actor->commandArgs.u16[1]]
                     .unk2_4;
         } else if (object.index) {
             object.actorId = 5;
             object.modelId =
-                actor->stats->armor[actor->commandArgs.u16[0]][actor->commandArgs.u16[1]]
+                actor->stats
+                    ->limbActions[actor->commandArgs.u16[0]][actor->commandArgs.u16[1]]
                     .unk2_4;
         } else {
             object.actorId = 4;
@@ -5797,7 +5799,8 @@ int func_80075554(void)
         case 24:
             setActorLook(i, -2, NULL, -1);
             state =
-                actor->stats->armor[actor->commandArgs.u16[0]][actor->commandArgs.u16[1]]
+                actor->stats
+                    ->limbActions[actor->commandArgs.u16[0]][actor->commandArgs.u16[1]]
                     .id;
 
             if (state == 0) {
@@ -6139,10 +6142,10 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
 
     for (i = 0; i < 6; ++i) {
         for (j = 0; j < 4; ++j) {
-            stats->armor[i][j].id = init->limbs[i].actions[j].id;
-            stats->armor[i][j].index = init->limbs[i].actions[j].index;
-            stats->armor[i][j].unk2_4 = init->limbs[i].actions[j].unk2;
-            stats->armor[i][j].unk3 = 1;
+            stats->limbActions[i][j].id = init->limbs[i].actions[j].id;
+            stats->limbActions[i][j].index = init->limbs[i].actions[j].index;
+            stats->limbActions[i][j].unk2_4 = init->limbs[i].actions[j].unk2;
+            stats->limbActions[i][j].unk3 = 1;
         }
     }
 

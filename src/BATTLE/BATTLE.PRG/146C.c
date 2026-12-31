@@ -3916,7 +3916,7 @@ void func_800719FC(UNUSED int arg0)
                 || D_800E81B4[vs_main_actions[action].unk2_4])
             && (status & 0x3000001) == 1
             && (vs_battle_actors[i]->role & D_800E81D4[vs_main_actions[action].unk2_4])
-            && !(vs_battle_actors[i]->role & 0x8000)) {
+            && !(vs_battle_actors[i]->role & actorRoleDormant)) {
             if (D_800E81C4[vs_main_actions[action].unk2_4]) {
                 int limb;
 
@@ -4013,7 +4013,7 @@ void func_80071F68(int arg0)
                 || D_800E81B4[vs_main_actions[action].unk2_4])
             && (status & 0x3000001) == 1
             && (vs_battle_actors[i]->role & D_800E81D4[vs_main_actions[action].unk2_4])
-            && !(vs_battle_actors[i]->role & 0x8000)) {
+            && !(vs_battle_actors[i]->role & actorRoleDormant)) {
             if (D_800E81C4[vs_main_actions[action].unk2_4]) {
                 for (j = 0; j < 6; ++j) {
                     int part = findBoneIndex(i, j, 2);
@@ -4175,7 +4175,7 @@ void func_80072734(int arg0)
                     || D_800E81B4[vs_main_actions[action].unk2_4])
                 && (vs_battle_actors[i]->role
                     & D_800E81D4[vs_main_actions[action].unk2_4])
-                && !(vs_battle_actors[i]->role & 0x8000)) {
+                && !(vs_battle_actors[i]->role & actorRoleDormant)) {
                 if (D_800E81C4[vs_main_actions[action].unk2_4]) {
                     int limb;
 
@@ -6218,7 +6218,7 @@ void func_80076D50(u_int actorSlot, int arg1, int arg2, int arg3, int arg4)
             break;
         case 2:
         case 3:
-            temp_s1->role = actorRoleDisengagedEnemy;
+            temp_s1->role = actorRoleDisengaged;
             break;
         }
     }
@@ -6295,7 +6295,7 @@ void func_80076F24(
             break;
         case 2:
         case 3:
-            temp_s0->role = actorRoleDisengagedEnemy;
+            temp_s0->role = actorRoleDisengaged;
             break;
         case 0:
             temp_s0->role = actorRoleFriendly;
@@ -6331,7 +6331,7 @@ int func_80077078(Actor* arg0, int index, int wepId, vs_TilePosition* arg3, int 
         sp10.param.actorSlot = (arg4 & 0xF00) >> 8;
         sp10.unk11 = (arg4 & 0xF000) >> 0xC;
     } else {
-        sp10.param.actorSlot = 0xFF;
+        sp10.param.actorSlot = actorSlotNone;
     }
     sp10.variant = 0;
     sp10.material = 2;
@@ -6583,7 +6583,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
 
         object.unkC.extra = height;
         object.unk4 = actor->unk44;
-        object.param.actorSlot = 0xFF;
+        object.param.actorSlot = actorSlotNone;
         object.variant = spawn->variant & 1;
         object.material = init->walkType;
         vs_battle_populateDataSlot(&object);
@@ -8524,7 +8524,7 @@ void showMiscLoot(int firstId, int firstCount, int secondId, int secondCount)
         }
         if (temp_v0->actorSlot != 0) {
             temp_a0 = lootListHead;
-            temp_v0->actorSlot = 0xFF;
+            temp_v0->actorSlot = actorSlotNone;
             lootListHead = temp_v0;
             temp_v0->next = temp_a0;
         } else {
@@ -8720,11 +8720,11 @@ void setWeaponDrawn(int arg0, int arg1)
         }
     } else if (arg0 != 0) {
         if ((vs_battle_actors[arg0]->role == actorRoleEngagedEnemy)
-            || (vs_battle_actors[arg0]->role == actorRoleDisengagedEnemy)) {
+            || (vs_battle_actors[arg0]->role == actorRoleDisengaged)) {
             if (arg1 != 0) {
                 vs_battle_actors[arg0]->role = actorRoleEngagedEnemy;
             } else {
-                vs_battle_actors[arg0]->role = actorRoleDisengagedEnemy;
+                vs_battle_actors[arg0]->role = actorRoleDisengaged;
             }
         }
     } else {
@@ -8744,7 +8744,7 @@ void func_8007C1D8(int arg0, int arg1)
             vs_battle_actors[arg0]->role = actorRoleEngagedEnemy;
             return;
         }
-        vs_battle_actors[arg0]->role = actorRoleDisengagedEnemy;
+        vs_battle_actors[arg0]->role = actorRoleDisengaged;
     }
 }
 
@@ -9288,7 +9288,7 @@ int isActorWalkDone(int arg0)
 /**
  * Wakes an actor, or puts it into a dormant state. A dormant actor is in state 0x20
  * (also used for dead actors), so the enemy AI skips it (and drops it from its alert
- * list), is skipped by target selection (role bit 0x8000) and loses its target marker.
+ * list), is skipped by target selection (actorRoleDormant) and loses its target marker.
  * The model is not affected (see vs_battle_setActorFlags).
  * @param awake 0 = make dormant, nonzero = wake (only if currently commandStateDormant).
  * @return awake
@@ -9299,13 +9299,13 @@ int setActorAwake(int actorSlot, int awake)
         if (vs_battle_actors[actorSlot] != NULL) {
             if (vs_battle_actors[actorSlot]->commandState == commandStateDormant) {
                 vs_battle_actors[actorSlot]->commandState = commandStateNone;
-                vs_battle_actors[actorSlot]->role &= 0x7FFF;
+                vs_battle_actors[actorSlot]->role &= ~actorRoleDormant;
             }
         }
     } else {
         if (vs_battle_actors[actorSlot] != NULL) {
             vs_battle_actors[actorSlot]->commandState = commandStateDormant;
-            vs_battle_actors[actorSlot]->role |= 0x8000;
+            vs_battle_actors[actorSlot]->role |= actorRoleDormant;
             func_80095B7C(actorSlot, 0);
             func_80095B7C(actorSlot, 0x40);
         }
@@ -15214,7 +15214,7 @@ void func_80089114(void)
                 data.extra = ((MpdObjectSpawn*)enemy)->direction * 64;
                 actorSlot = ((MpdObjectSpawn*)enemy)->slot;
 
-                if (actorSlot == 0xFF) {
+                if (actorSlot == actorSlotNone) {
                     for (j = 2; j < 16; ++j) {
                         if ((vs_battle_actors[j] == NULL) && (slots[j] == 0)) {
                             actorSlot = j;

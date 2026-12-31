@@ -1592,7 +1592,7 @@ void func_800A41D0(D_800F4538_t* actor, int mode)
         object->unk0.position.vy = (points[0].vy + points[1].vy) / 2 + 60;
         object->unk0.unk1A = 0xFC;
         object->unk0.unk34.vy = 24;
-        object->unk0.unk12 = 0xFF;
+        object->unk0.unk12 = actorSlotNone;
         actor->unk5AC_3 = 0;
         return;
     }

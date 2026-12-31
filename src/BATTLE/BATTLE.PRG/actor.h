@@ -99,15 +99,16 @@ typedef struct {
     UiMiscRand randomMiscItem;
 } vs_ActorStats;
 
-enum { actorSlotNonCombatant = 0x80 };
+enum { actorSlotNonCombatant = 0x80, actorSlotNone = 0xFF };
 
 enum ActorRole {
-    actorRoleAshley = 1,
-    actorRoleFriendly = 2,
-    actorRoleEngagedEnemy = 4,
-    actorRoleDisengagedEnemy = 8,
-    actorRoleModelOnly = 0x10, // no battle role
+    actorRoleAshley = 1 << 0,
+    actorRoleFriendly = 1 << 1,
+    actorRoleEngagedEnemy = 1 << 2,
+    actorRoleDisengaged = 1 << 3,
+    actorRoleModelOnly = 1 << 4, // no battle role
     actorRoleCombatant = actorRoleAshley | actorRoleFriendly | actorRoleEngagedEnemy,
+    actorRoleDormant = 1 << 15,
 };
 
 typedef struct {

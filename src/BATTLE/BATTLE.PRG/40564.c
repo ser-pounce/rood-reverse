@@ -273,7 +273,7 @@ int func_800A91DC(u_int arg0, u_int arg1, int arg2)
         D_800F45E0_t* temp_v1 = D_800F45E0[i];
         if ((temp_v1 != NULL) && !(temp_v1->unk0.skip)
             && ((arg2 == 0) || (temp_v1->unk0.unk1A == 0))
-            && (temp_v1->unk0.unk12 == 0xFF)
+            && (temp_v1->unk0.unk12 == actorSlotNone)
             && (temp_v1->cubeState.carrierActorSlot == temp_v1->unk0.unk12)
             && (temp_v1->unk0.currentTile.x == arg0)
             && (temp_v1->unk0.currentTile.z == arg1)
@@ -1890,7 +1890,7 @@ void func_800AB9A4(void* entity)
             object->unk0.facing = (object->unk0.facing + actor->unk0.facing) & 0xFFF;
             object->unk0.unk1A = 0xFC;
             *(int*)&object->unk0.unk34 = 0;
-            object->unk0.unk12 = 0xFF;
+            object->unk0.unk12 = actorSlotNone;
             actor->unk5AC_3 = 0;
             D_800F4B19 = actor->unk0.unk13;
         }

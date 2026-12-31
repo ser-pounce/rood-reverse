@@ -602,8 +602,8 @@ exit:
     vs_main_memcpy(var_s0, (s1->cubeState.cubeType * 32) + D_800F4448, sizeof s1->unk12C);
     vs_main_loadClut(var_s0, 0xD, s1->unk0.unkF * 0x10, 0x10);
 
-    s1->cubeState.carrierActorSlot = 0xFF;
-    s1->unk0.unk12 = 0xFF;
+    s1->cubeState.carrierActorSlot = actorSlotNone;
+    s1->unk0.unk12 = actorSlotNone;
 
     if (s1->cubeState.cubeType == cubeCounter) {
         s1->cubeState.pushesRemaining = arg0->unk11;
@@ -1332,7 +1332,7 @@ int parseShp(vs_ObjectData* object)
 
             memset(actor, 0, sizeof *actor);
             actor->unk5BB = 0xFF;
-            actor->unk0.unk12 = 0xFF;
+            actor->unk0.unk12 = actorSlotNone;
         }
 
         if (object->modelId == 0x7F) {
@@ -1675,10 +1675,10 @@ setupPalettes:
     actor->unk0.unk13 = 0;
     actor->unk0.unk9_5 = 0;
 
-    if (object->param.actorSlot == 0xFF) {
+    if (object->param.actorSlot == actorSlotNone) {
         func_800A30A0(
             object->index, (func_80089888_t*)&object->unkC, 0, object->material);
-        actor->unk0.unk12 = 0xFF;
+        actor->unk0.unk12 = actorSlotNone;
     } else if (object->unk11 == 0xFC) {
         actor->unk0.unk12 = object->param.actorSlot;
         actor->unk0.unk13 = 0xFC;
@@ -1688,7 +1688,7 @@ setupPalettes:
         D_800F4538[actor->unk0.unk12]->unk6F4.z = 0;
         D_800F4538[actor->unk0.unk12]->unk6F4.otDepth = 8;
     } else {
-        actor->unk0.unk12 = 0xFF;
+        actor->unk0.unk12 = actorSlotNone;
         attachActor(object->index, object->param.actorSlot, object->unk11, 0);
     }
 
@@ -3649,9 +3649,9 @@ void func_8009F530(int actorSlot)
         for (i = 0; i < 16; ++i) {
             temp_s0 = D_800F45E0[i];
             if ((temp_s0 != NULL) && (temp_s0 != temp_s1) && !(temp_s0->unk0.skip)) {
-                temp_s0->cubeState.carrierActorSlot = 0xFF;
+                temp_s0->cubeState.carrierActorSlot = actorSlotNone;
                 if ((temp_s0->unk0.unk1A == 0) && !(temp_s0->cubeState.isDestroyed)
-                    && (temp_s0->unk0.unk12 == 0xFF)
+                    && (temp_s0->unk0.unk12 == actorSlotNone)
                     && (temp_s0->unk0.currentTile.x == temp_s1->unk0.currentTile.x)) {
 
                     if (temp_s0->unk0.currentTile.surface
@@ -3709,7 +3709,7 @@ int func_8009F794(D_800F45E0_t* arg0)
     for (i = 0; i < 16; ++i) {
         other = D_800F45E0[i];
         if ((other != NULL) && !(other->unk0.skip) && (other->unk0.unk1A == 0)
-            && !(other->cubeState.isDestroyed) && (other->unk0.unk12 == 0xFF)
+            && !(other->cubeState.isDestroyed) && (other->unk0.unk12 == actorSlotNone)
             && VS_TILE_EQ(tile, other->unk0.currentTile)) {
             otherHeight = other->unk0.position.vy;
             if ((arg0->unk0.position.vy >= otherHeight) && (bestHeight < otherHeight)) {
@@ -3993,7 +3993,7 @@ void attachActor(int arg0, int arg1, int arg2, int arg3)
     D_800F4538_t* temp_a0 = D_800F4538[arg0];
 
     if (arg1 != -1) {
-        if (temp_a0->unk0.unk12 != 0xFF) {
+        if (temp_a0->unk0.unk12 != actorSlotNone) {
             if (D_800F4538[temp_a0->unk0.unk12] != NULL) {
                 --D_800F4538[temp_a0->unk0.unk12]->unk5AC_4;
             }
@@ -4017,7 +4017,7 @@ int detachActor(int arg0, int arg1)
     D_800F4538_t* temp_a0 = D_800F4538[arg0];
     int temp_v1 = temp_a0->unk0.unk12;
 
-    if (temp_v1 == 0xFF) {
+    if (temp_v1 == actorSlotNone) {
         return -2;
     }
 
@@ -4041,7 +4041,7 @@ int func_800A0024(int arg0, vs_ActorPosition* arg1)
 
     temp_s0 = D_800F45E0[arg0];
 
-    if (temp_s0->unk0.unk12 != 0xFF) {
+    if (temp_s0->unk0.unk12 != actorSlotNone) {
         return -1;
     }
 
@@ -4515,7 +4515,7 @@ u_int vs_battle_getActorFlags(int actorSlot)
         if (temp_a1->unk5AC_4) {
             D_800F49E0 |= 0x200;
         }
-        if (temp_a1->unk0.unk12 != 0xFF) {
+        if (temp_a1->unk0.unk12 != actorSlotNone) {
             D_800F49E0 |= 0x400;
         }
         if ((vs_battle_wepModels[temp_a1->unk0.unkF * 2] != NULL)

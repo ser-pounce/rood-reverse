@@ -2,6 +2,7 @@
 #include "592C.h"
 #include "src/SLUS_010.40/cd.h"
 #include "src/SLUS_010.40/memory.h"
+#include "src/BATTLE/BATTLE.PRG/actor.h"
 #include "src/BATTLE/BATTLE.PRG/entity.h"
 #include "src/BATTLE/BATTLE.PRG/objectData.h"
 #include "build/src/include/lbas.h"
@@ -219,7 +220,7 @@ int vs_menu9_parseZudFile(void)
         slot.dataAddr = zudData->shpOffset + (u_long)zudData;
         slot.modelId = zudData->characterId;
         slot.unk4 = zudBuffer;
-        slot.param.actorSlot = 0xFF;
+        slot.param.actorSlot = actorSlotNone;
         slot.variant = paletteFlag & 1;
         slot.material = zudData->defaultMaterial;
         vs_battle_populateDataSlot(&slot);

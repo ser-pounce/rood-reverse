@@ -2053,7 +2053,7 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
                 && child->cubeState.carrierActorSlot == object->unk0.unkF) {
                 child->unk0.position.vy += object->unk0.unk34.vy;
                 if (object->unk0.unk1A == 0) {
-                    child->cubeState.carrierActorSlot = 0xFF;
+                    child->cubeState.carrierActorSlot = actorSlotNone;
                 }
             }
         }
@@ -2088,7 +2088,7 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
     step = object->unk0.unk34.vz / object->unk0.unk1A;
     object->unk0.unk34.vz -= step;
     object->unk0.position.vz += step;
-    if (--object->unk0.unk1A == 0 && object->unk0.unk12 == 255) {
+    if (--object->unk0.unk1A == 0 && object->unk0.unk12 == actorSlotNone) {
         goto fall;
     }
 }

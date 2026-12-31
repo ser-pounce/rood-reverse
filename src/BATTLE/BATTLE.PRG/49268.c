@@ -6,6 +6,7 @@
 #include "48C7C.h"
 #include "4B16C.h"
 #include "4DEA8Private.h"
+#include "actor.h"
 #include "src/SLUS_010.40/graphics.h"
 #include "scratch.h"
 #include "vs_inline_c.h"
@@ -31,7 +32,7 @@ void func_800B1A68(D_800F45E0_t* object, MATRIX* camera)
         SVECTOR anchors[2];
         D_800F4538_t* holder;
 
-        if (object->unk0.unk12 == 0xFF) {
+        if (object->unk0.unk12 == actorSlotNone) {
             goto rotate;
         }
 

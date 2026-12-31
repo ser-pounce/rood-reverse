@@ -44,7 +44,7 @@ void func_800F9A78(int arg0)
     sp10.modelId = temp_s2->unk6E6;
     sp10.dataAddr = arg0;
     sp10.unk4 = temp_s3;
-    sp10.param.actorSlot = 0xFF;
+    sp10.param.actorSlot = actorSlotNone;
     sp10.variant = temp_s2->unk0.unk10;
     sp10.material = 0;
 

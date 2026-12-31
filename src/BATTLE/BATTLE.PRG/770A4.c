@@ -371,7 +371,7 @@ int func_800E02B4(func_800E78F4_t* arg0, int arg1, int arg2)
     int dz;
     u_int radius;
     u_int height;
-    Actor* actor;
+    vs_Actor* actor;
 
     if ((VS_SCRATCH_AT(D_1F8003D0_t*, 0x3D0)->unk2 >> arg1) & 1) {
         return VS_SCRATCH_AT(D_1F8003D0_t*, 0x3D0)->unk4[arg1];
@@ -973,7 +973,7 @@ void func_800E1908(func_800E78F4_t* arg0)
     u_char* tile = &(*VS_SCRATCH_AT(
         u_char**, 0x3C4))[arg0->unk34.z * *VS_SCRATCH_AT(u_char*, 0x3DC) + arg0->unk34.x];
     int old = *tile;
-    Actor* actor = arg0->unk54;
+    vs_Actor* actor = arg0->unk54;
     int result;
 
     *tile = func_800E1850(old, arg0->unk34, arg0->unk4C.vy);

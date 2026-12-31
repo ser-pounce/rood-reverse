@@ -188,7 +188,7 @@ void func_800DCC94(
 {
     int special = 0;
     vs_ActionFlags flags = { 0 };
-    Actor* actor;
+    vs_Actor* actor;
     func_800DC888_t* stats;
 
     if (arg3 != NULL) {
@@ -327,9 +327,9 @@ void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
 
 void func_800DD344(func_800E78F4_t* arg0)
 {
-    Actor* actor;
-    Actor* target;
-    Actor* ally;
+    vs_Actor* actor;
+    vs_Actor* target;
+    vs_Actor* ally;
 
     if (arg0->unk13) {
         for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
@@ -473,7 +473,7 @@ void func_800DD918(func_800E78F4_t* arg0, int arg1)
     int limb;
     int part;
     int last;
-    Actor* actor;
+    vs_Actor* actor;
     func_800E78F4_t* target;
 
     func_800E4288(list, sizeof *list);
@@ -615,7 +615,7 @@ void func_800DD918(func_800E78F4_t* arg0, int arg1)
 
 void func_800DE030(int arg0)
 {
-    Actor* actor;
+    vs_Actor* actor;
     int ticks = (arg0 >> 5) + (arg0 >> 9);
 
     D_800F58BC->unk18 += arg0;
@@ -715,7 +715,7 @@ void func_800DE030(int arg0)
 
 static inline int snapshotActorStats(void)
 {
-    Actor* actor;
+    vs_Actor* actor;
 
     D_800F58E8 = vs_main_allocHeapR(sizeof *D_800F58E8 * 16);
 
@@ -732,7 +732,7 @@ static inline int snapshotActorStats(void)
 
 static inline void restoreActorStats(void)
 {
-    Actor* actor;
+    vs_Actor* actor;
 
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
         func_800DC3E8(&D_800F58E8[actor->slot], actor->stats);
@@ -753,9 +753,9 @@ void func_800DE3E4(func_800E78F4_t* arg0)
     int j;
     int delay;
     int minDelay;
-    Actor* actor;
+    vs_Actor* actor;
     vs_ActorStats* stats = arg0->unk5C;
-    Actor* self;
+    vs_Actor* self;
 
     D_800F58F0 = 0;
     D_800F58F4 = 0;
@@ -867,7 +867,7 @@ void func_800DE3E4(func_800E78F4_t* arg0)
         return;
     }
 
-    self = (Actor*)arg0->unk54;
+    self = (vs_Actor*)arg0->unk54;
 
     if (getStateFlag(0xA6) == 4 && self->command == actorCommandLimbAction
         && self->commandArgs.limbAction.limb == 4
@@ -886,7 +886,7 @@ void func_800DEB10(ActionOutcome* arg0)
     int i;
     int j;
     func_800E78F4_t* entry;
-    Actor* temp_t1;
+    vs_Actor* temp_t1;
 
     if (arg0 == NULL) {
         return;
@@ -940,7 +940,7 @@ int func_800DEC88(void* arg0)
 {
     ActionOutcome* action = arg0;
     func_800DEC88_t* heap;
-    Actor* actor;
+    vs_Actor* actor;
 
     D_800F58BC->unk18 = 0;
     heap = vs_main_allocHeapR(sizeof *heap);

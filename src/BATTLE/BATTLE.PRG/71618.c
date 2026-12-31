@@ -148,7 +148,7 @@ int func_800DA1D4(func_800E78F4_t* arg0)
     int flag;
     int distance;
     func_800DCAA0_t* entry;
-    Actor* actor;
+    vs_Actor* actor;
 
     switch (arg0->unk131) {
     case 0:
@@ -423,7 +423,7 @@ int func_800DAAD8(func_800E78F4_t* arg0)
 {
     func_800DCAA0_t* entry = arg0->unk430[0];
     int actorSlot;
-    Actor* actor;
+    vs_Actor* actor;
 
     if (!arg0->unk131 && func_800DA4BC(arg0, entry)) {
         return 1;
@@ -513,7 +513,7 @@ int func_800DAD9C(func_800E78F4_t* arg0)
 
     if (entry->unk4_5) {
         for (j = 0; j < 4; ++j) {
-            Actor* actor = D_800F58BC->unk28[j];
+            vs_Actor* actor = D_800F58BC->unk28[j];
 
             if (actor != NULL) {
                 Cube* model;
@@ -534,7 +534,7 @@ int func_800DAD9C(func_800E78F4_t* arg0)
 
 void func_800DAED0(void)
 {
-    Actor* actor;
+    vs_Actor* actor;
 
     for (actor = vs_battle_actors[0]->next; actor != NULL; actor = actor->next) {
         func_800E78F4_t* state = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actor->slot];

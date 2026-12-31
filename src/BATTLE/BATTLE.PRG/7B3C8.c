@@ -587,7 +587,7 @@ int func_800E47E4(func_800E78F4_t* state, u_int target)
 
 void func_800E48A8(func_800E78F4_t* state, int flag, int range)
 {
-    Actor* actor;
+    vs_Actor* actor;
     int roll = func_800E45D4(range);
 
     if (state->unk154[1] != 0 || state->unk18C != NULL || roll >= range) {
@@ -1093,7 +1093,7 @@ void func_800E527C(int actorSlot, int x, int z)
 
 void func_800E5308(void)
 {
-    Actor* actor;
+    vs_Actor* actor;
     func_800E78F4_t* copy;
     vs_ShpModel* entity;
     vs_TileWord tile;

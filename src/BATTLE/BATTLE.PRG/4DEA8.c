@@ -4272,7 +4272,7 @@ void expandActorSelector(u_short selector, ActorList* list)
 
         for (i = 0; i < 17; ++i) {
 
-            Actor* actor = getActor(i);
+            vs_Actor* actor = getActor(i);
 
             if ((actor != NULL) && ((role < 0) || (actor->role == role))) {
                 list->actors[count++] = i;

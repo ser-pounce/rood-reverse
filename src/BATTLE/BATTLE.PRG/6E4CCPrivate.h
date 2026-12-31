@@ -195,7 +195,7 @@ typedef struct func_800E78F4_t {
     u_short unk46;
     vs_TilePosition unk48;
     SVECTOR unk4C;
-    Actor* unk54;
+    vs_Actor* unk54;
     vs_ShpModel* unk58;
     vs_ActorStats* unk5C;
     SVECTOR* unk60;
@@ -368,7 +368,7 @@ typedef struct {
     func_800E78F4_t* unk1C;
     func_800E78F4_t* unk20;
     int unk24;
-    Actor* unk28[4];
+    vs_Actor* unk28[4];
 } D_800F58BC_t;
 
 typedef struct {
@@ -420,7 +420,7 @@ void func_800E4C28(int, int);
 int func_800E5154(int);
 void func_800E5998(void);
 void func_800E6158(void);
-int func_800E6178(Actor*, short);
+int func_800E6178(vs_Actor*, short);
 int func_800E45B4(void);
 void func_800E511C(void);
 void func_800E5308(void);

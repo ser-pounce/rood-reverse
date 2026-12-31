@@ -51,7 +51,7 @@ short packAiState(int actorSlot)
 
 void func_800E6700(int actorSlot)
 {
-    Actor* actor = vs_battle_actors[actorSlot];
+    vs_Actor* actor = vs_battle_actors[actorSlot];
     vs_ShpModel* entity;
 
     if (actor == NULL
@@ -302,7 +302,7 @@ int func_800E6C34(SVECTOR* from, SVECTOR* to, SVECTOR* out, int self)
         z += dz;
 
         for (i = 0; i < 16; ++i) {
-            Actor* actor = vs_battle_actors[i];
+            vs_Actor* actor = vs_battle_actors[i];
             Cube* object;
             vs_ShpModel* entity;
             SVECTOR* position;
@@ -373,7 +373,7 @@ void func_800E6EAC(void) { }
 
 void func_800E6EB0(int actorSlot)
 {
-    Actor* actor = vs_battle_actors[actorSlot];
+    vs_Actor* actor = vs_battle_actors[actorSlot];
     func_800E78F4_t* state = D_800F5878[actorSlot];
 
     // Potential bug in original, needs investigating.
@@ -392,7 +392,7 @@ void func_800E6EB0(int actorSlot)
 
 void func_800E6F1C(void)
 {
-    Actor* actor = vs_battle_actors[0];
+    vs_Actor* actor = vs_battle_actors[0];
 
     do {
         func_800E7454(actor);
@@ -530,7 +530,7 @@ static int func_800E71DC(int x, int z)
 
 void restoreAiState(void)
 {
-    Actor* actor = vs_battle_actors[0];
+    vs_Actor* actor = vs_battle_actors[0];
     func_800E78F4_t* state;
     int value;
 
@@ -558,7 +558,7 @@ void restoreAiState(void)
 
 void func_800E7370(func_800E78F4_t* state)
 {
-    Actor* actor;
+    vs_Actor* actor;
 
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
         int actorSlot = actor->slot;
@@ -579,10 +579,10 @@ void func_800E7370(func_800E78F4_t* state)
     }
 }
 
-void func_800E7454(Actor* actor)
+void func_800E7454(vs_Actor* actor)
 {
     func_800E78F4_t* state;
-    Actor* other;
+    vs_Actor* other;
     int actorSlot;
     int i;
 
@@ -661,7 +661,7 @@ int func_800E75EC(void)
 
 void func_800E7608(int actorSlot)
 {
-    Actor* actor = vs_battle_actors[0];
+    vs_Actor* actor = vs_battle_actors[0];
     func_800E78F4_t* state;
 
     do {

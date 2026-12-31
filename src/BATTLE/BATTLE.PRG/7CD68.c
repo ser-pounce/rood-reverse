@@ -150,11 +150,11 @@ void func_800E5710(func_800E78F4_t* arg0)
 
 void func_800E5998(void)
 {
-    Actor* actor = vs_battle_actors[0]->next;
+    vs_Actor* actor = vs_battle_actors[0]->next;
 
     while (actor != NULL) {
         if (D_800F5878[actor->slot]->unk16 == 0x10) {
-            Actor* other = vs_battle_actors[0]->next;
+            vs_Actor* other = vs_battle_actors[0]->next;
 
             while (other != NULL) {
                 if (other->aiSpawnSettings.unk30_0 == actor->aiSpawnSettings.unk30_9) {
@@ -178,7 +178,7 @@ void func_800E5A74(int* arg0, ActorAiSpawnSettings* arg1)
 void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
 {
     static const u_char D_80069C08[] = { 9, 7, 0, 0 };
-    Actor* actor = arg0->unk54;
+    vs_Actor* actor = arg0->unk54;
     u_int range = D_80069C1C[arg1->unk0_18];
     u_int step;
     int mode;
@@ -310,7 +310,7 @@ void func_800E6098(void)
 
 void func_800E6158(void) { func_800E6F9C(); }
 
-int func_800E6178(Actor* actor, short arg1)
+int func_800E6178(vs_Actor* actor, short arg1)
 {
     func_800E78F4_t* state;
     vs_ShpModel* model;

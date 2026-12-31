@@ -113,7 +113,7 @@ void func_800DC3E8(vs_ActorStats* src, vs_ActorStats* dst)
 
 void func_800DC424(func_800DC888_t* arg0)
 {
-    Actor* actor = vs_battle_actors[0];
+    vs_Actor* actor = vs_battle_actors[0];
 
     do {
         func_800DC888_t* row = &arg0[actor->slot];
@@ -298,7 +298,7 @@ void func_800DC784(func_800E78F4_t* arg0, int arg1)
 
 void func_800DC810(ActionOutcome* arg0)
 {
-    Actor* actor = vs_battle_actors[0];
+    vs_Actor* actor = vs_battle_actors[0];
 
     do {
         func_800DD000(D_800F5878[actor->slot], arg0);

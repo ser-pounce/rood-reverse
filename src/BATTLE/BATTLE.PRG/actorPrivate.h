@@ -2,4 +2,4 @@
 #include "common.h"
 #include "actor.h"
 
-Actor* getActor(int actorSlot);
+vs_Actor* getActor(int actorSlot);

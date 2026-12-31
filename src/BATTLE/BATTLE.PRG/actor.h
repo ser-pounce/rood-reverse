@@ -260,8 +260,8 @@ typedef union {
 
 enum ActorModelType { actorModelCube, actorModelShp, actorModelDoubleShp };
 
-typedef struct Actor {
-    struct Actor* next;
+typedef struct vs_Actor {
+    struct vs_Actor* next;
     int slot;
     u_char commandState;
     u_char command;
@@ -290,23 +290,23 @@ typedef struct Actor {
     enum ActorModelType modelType;
     EntityBase* entity;
     void* attachmentBuffers[2];
-} Actor;
+} vs_Actor;
 
 typedef struct {
-    Actor actor;
+    vs_Actor actor;
     vs_ActorStats stats;
     Cube cube;
 } CubeActor;
 
 typedef struct {
-    Actor actor;
+    vs_Actor actor;
     vs_ActorStats stats;
     vs_ShpModel model;
     vs_WepModel wepModels[2];
 } ShpActor;
 
 typedef struct {
-    Actor actor;
+    vs_Actor actor;
     vs_ActorStats stats;
     vs_ShpModel model;
     vs_ShpModel extraModel;

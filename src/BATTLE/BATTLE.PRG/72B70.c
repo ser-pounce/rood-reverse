@@ -165,7 +165,7 @@ void func_800DB5FC(func_800E78F4_t* arg0)
 
 int func_800DB61C(func_800E78F4_t* arg0, int arg1)
 {
-    Actor* actor = vs_battle_actors[0];
+    vs_Actor* actor = vs_battle_actors[0];
     vs_ShpModel* entry;
     u_int sumX = 0;
     u_int sumZ = 0;
@@ -373,7 +373,7 @@ int func_800DBA88(func_800E78F4_t* arg0)
 
 int func_800DBB2C(func_800E78F4_t* arg0, vs_TilePosition* arg1, int arg2)
 {
-    Actor* actor = vs_battle_actors[0];
+    vs_Actor* actor = vs_battle_actors[0];
 
     do {
         if ((actor->slot != arg0->unk88) && (arg0->unk1A4[actor->slot].unk0_6 == arg2)) {
@@ -463,12 +463,12 @@ int func_800DBCB4(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 
 int func_800DBCEC(func_800E78F4_t* arg0, int arg1)
 {
-    Actor* actor;
+    vs_Actor* actor;
 
     // Potential bug in original, needs investigating.
     // The walk starts at vs_battle_actors itself, so the first pass reads the array as an
     // actor and uses vs_battle_actors[1] as its slot.
-    for (actor = (Actor*)vs_battle_actors; actor != NULL; actor = actor->next) {
+    for (actor = (vs_Actor*)vs_battle_actors; actor != NULL; actor = actor->next) {
         if (arg0->unk1A4[actor->slot].unk0_6 == 3
             && func_800E45F4(vs_battle_shpModels[actor->slot]->unk0.currentTile,
                    vs_battle_cubes[arg1]->unk0.currentTile)

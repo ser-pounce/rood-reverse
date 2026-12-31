@@ -44,7 +44,7 @@ typedef struct {
 void func_800760CC(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
 void func_80076F24(
     int actorSlot, vs_CharInitData* arg1, int arg2, int arg3, int arg4, int arg5);
-Actor* func_800774FC(int arg0, int arg1, int bladeWepId, int bladeMaterial,
+vs_Actor* func_800774FC(int arg0, int arg1, int bladeWepId, int bladeMaterial,
     int shieldWepId, int shieldMaterial, vs_TilePosition* arg6, int arg7);
 void func_80077EC4(void);
 void func_8007D3F8(void);
@@ -56,8 +56,8 @@ void func_8008E88C(void);
 // Avoids breaking .bss order
 #ifndef VS_146C_INCLUDE
 extern ZoneContext zoneContext;
-extern Actor* vs_battle_actors[];
-extern Actor* vs_battle_characterState;
+extern vs_Actor* vs_battle_actors[];
+extern vs_Actor* vs_battle_characterState;
 extern MpdRoomSection vs_battle_roomData;
 extern vs_Warp vs_battle_spawnPoint;
 extern short vs_battle_doorEntered;

@@ -96,7 +96,7 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
     *(int*)0x1F8003C8 = arg1;
 
     actor = arg0->unk54;
-    actor->unk8 = 0x80;
+    actor->commandState = commandStatePending;
     actor->unkA = arg0->unk15C;
 
     switch (arg1) {

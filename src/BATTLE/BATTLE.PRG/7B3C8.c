@@ -1106,7 +1106,7 @@ void func_800E5308(void)
     actor = vs_battle_actors[0];
 
     do {
-        if (actor->unk8 & 0xC0) {
+        if (actor->commandState & (commandStateExecuting | commandStatePending)) {
             continue;
         }
 

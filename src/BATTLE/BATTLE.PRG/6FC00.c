@@ -372,7 +372,7 @@ void func_800D8EF4(void)
     }
 
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
-        int flags = actor->unk8;
+        int flags = actor->commandState;
         func_800E78F4_t* state;
         D_800F4538_t* object;
         Actor* other;
@@ -392,7 +392,7 @@ void func_800D8EF4(void)
         object = state->unk58;
         state->unk90 = actor->stats->cooldown;
 
-        if (flags & 0x20) {
+        if (flags & commandStateDormant) {
             func_800D82CC(state);
             func_800D821C(state);
             func_800DBF00(state);
@@ -403,14 +403,14 @@ void func_800D8EF4(void)
         func_800D8280(state);
         func_800E4358(state);
 
-        if (flags & 0x80) {
+        if (flags & commandStatePending) {
             state->unk14[0] = 1;
             continue;
         }
 
         func_800DBFE4(state);
 
-        if ((flags & 0x40) || (state->unk18C != 0)
+        if ((flags & commandStateExecuting) || (state->unk18C != 0)
             || (object->unk0.unkA_0 | object->unk0.unkA_3 | object->unk5AC_15)
             || (id == 0)) {
             state->unk14[0] = 1;

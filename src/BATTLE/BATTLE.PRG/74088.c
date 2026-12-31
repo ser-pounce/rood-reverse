@@ -974,7 +974,7 @@ int func_800DEC88(void* arg0)
             func_800DE3E4(state);
 
             if (state->unk13) {
-                if (actor->unk8 & 0x20) {
+                if (actor->commandState & commandStateDormant) {
                     func_800D821C(state);
                 } else {
                     func_800D820C(state->unk88, 128);

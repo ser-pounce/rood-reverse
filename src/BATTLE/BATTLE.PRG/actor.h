@@ -147,10 +147,19 @@ typedef struct {
     u_int unk0_30 : 2;
 } ActorAiTraits;
 
+enum ActorCommandState {
+    commandStateNone = 0,
+    commandStateDropped = 1 << 3,
+    commandStateHeld = 1 << 4,
+    commandStateDormant = 1 << 5,
+    commandStateExecuting = 1 << 6,
+    commandStatePending = 1 << 7,
+};
+
 typedef struct Actor {
     struct Actor* next;
     int slot;
-    u_char unk8;
+    u_char commandState;
     u_char unk9;
     u_char unkA;
     u_char unkB_0 : 2;

@@ -434,9 +434,9 @@ void func_80069D14(void)
 
         Actor* actor = vs_battle_actors[i];
 
-        if ((actor != NULL) && (actor->unk8 == 0x80)
+        if ((actor != NULL) && (actor->commandState == commandStatePending)
             && (vs_battle_actors[i]->unk9 == 0x18)) {
-            actor->unk8 = 8;
+            actor->commandState = commandStateDropped;
         }
     }
 }
@@ -4532,19 +4532,19 @@ void func_80073718(void)
     for (i = 0; i < 16; ++i) {
         if (vs_battle_actors[i] != NULL) {
             setActorLook(i, -2, NULL, -1);
-            switch (vs_battle_actors[i]->unk8) {
-            case 0x10:
+            switch (vs_battle_actors[i]->commandState) {
+            case commandStateHeld:
                 break;
-            case 0x20:
+            case commandStateDormant:
                 break;
-            case 0x40:
-                vs_battle_actors[i]->unk8 = 0x10;
+            case commandStateExecuting:
+                vs_battle_actors[i]->commandState = commandStateHeld;
                 break;
             default:
-                if (vs_battle_actors[i]->unk8 == 0x80) {
+                if (vs_battle_actors[i]->commandState == commandStatePending) {
                     func_800E6700(i);
                 }
-                vs_battle_actors[i]->unk8 = 0;
+                vs_battle_actors[i]->commandState = commandStateNone;
                 break;
             }
         }
@@ -4581,8 +4581,9 @@ void func_800738E4(void)
     renderAllGeometry = 0;
 
     for (i = 0; i < 16; ++i) {
-        if ((vs_battle_actors[i] != NULL) && (vs_battle_actors[i]->unk8 == 0x10)) {
-            vs_battle_actors[i]->unk8 = 0x40;
+        if ((vs_battle_actors[i] != NULL)
+            && (vs_battle_actors[i]->commandState == commandStateHeld)) {
+            vs_battle_actors[i]->commandState = commandStateExecuting;
         }
     }
 
@@ -5119,10 +5120,10 @@ int func_80074A20(int arg0)
     ret = 0;
 
     if (vs_battle_actors[arg0] != NULL) {
-        vs_battle_actors[arg0]->unk8 = 0;
+        vs_battle_actors[arg0]->commandState = commandStateNone;
         if (vs_battle_actors[arg0]->stats->currentHP == 0) {
             func_80095B7C(arg0, 0);
-            vs_battle_actors[arg0]->unk8 = 0x20;
+            vs_battle_actors[arg0]->commandState = commandStateDormant;
             if (vs_battle_actors[arg0]->unk26 == 0) {
                 startActorDeath(arg0, &D_800F19CC->unk29A0.unk8.vec, 1);
                 setActorInactiveFlag(arg0, 1);
@@ -5468,8 +5469,8 @@ int func_80075554(void)
             continue;
         }
 
-        if (actor->unk8 == 0x40) {
-            state = actor->unk8;
+        if (actor->commandState == commandStateExecuting) {
+            state = actor->commandState;
 
             switch (actor->unk9) {
             case 9:
@@ -5511,7 +5512,7 @@ int func_80075554(void)
                 break;
             }
 
-            actor->unk8 = state;
+            actor->commandState = state;
 
             if (D_800F196C == 3) {
                 func_800A4E68(i);
@@ -5520,7 +5521,7 @@ int func_80075554(void)
             continue;
         }
 
-        if (actor->unk8 != 0x80) {
+        if (actor->commandState != commandStatePending) {
             continue;
         }
 
@@ -5648,7 +5649,7 @@ int func_80075554(void)
                 break;
             }
 
-            state = 0x40;
+            state = commandStateExecuting;
             break;
         case 13:
             func_800753F8(actor, &offset);
@@ -5671,7 +5672,7 @@ int func_80075554(void)
             }
 
             func_800B6580(i, actor->commandArgs.s32, angle);
-            state = 0x40;
+            state = commandStateExecuting;
             break;
         case 16:
             setActorLook(i, -2, NULL, -1);
@@ -5764,7 +5765,7 @@ int func_80075554(void)
             }
 
             func_800B65F4(i, actor->commandArgs.s32, angle);
-            state = 0x40;
+            state = commandStateExecuting;
             break;
         case 21:
             if (actor->unkA >= 16) {
@@ -5780,11 +5781,11 @@ int func_80075554(void)
             }
 
             func_800B65E8(i, actor->commandArgs.s32, angle);
-            state = 0x40;
+            state = commandStateExecuting;
             break;
         case 20:
             func_800A2574(i, position.position.pad);
-            state = 0x40;
+            state = commandStateExecuting;
             break;
         case 8:
             if (!(vs_battle_getActorFlags(i) & 0x200000)) {
@@ -5815,7 +5816,7 @@ int func_80075554(void)
             break;
         }
 
-        actor->unk8 = state;
+        actor->commandState = state;
 
         if (D_800F196C != 3) {
             int result = func_800751B8(i, &position);
@@ -6216,7 +6217,7 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
     temp_s1->currentTile.surface = 0;
     temp_s1->currentTile.x = 0;
     temp_s1->unk1E = 0;
-    temp_s1->unk8 = 0;
+    temp_s1->commandState = commandStateNone;
     stats->maxHP = 100;
     stats->currentHP = 100;
     stats->maxMP = 100;
@@ -6296,7 +6297,7 @@ void func_80076F24(int id, vs_CharInitData* arg1, int arg2, int arg3, int arg4, 
     }
 
     temp_s0->unk24 = arg4 & 0x1C;
-    temp_s0->unk8 = 0;
+    temp_s0->commandState = commandStateNone;
     temp_s0->currentTile.extra = 0;
     temp_s0->currentTile.z = 0;
     temp_s0->currentTile.surface = 0;
@@ -9270,21 +9271,21 @@ int isActorWalkDone(int arg0)
  * (also used for dead actors), so the enemy AI skips it (and drops it from its alert
  * list), is skipped by target selection (role bit 0x8000) and loses its target marker.
  * The model is not affected (see vs_battle_setActorFlags).
- * @param awake 0 = make dormant, nonzero = wake (only if currently in state 0x20).
+ * @param awake 0 = make dormant, nonzero = wake (only if currently commandStateDormant).
  * @return awake
  */
 int setActorAwake(int actorId, int awake)
 {
     if (awake != 0) {
         if (vs_battle_actors[actorId] != NULL) {
-            if (vs_battle_actors[actorId]->unk8 == 0x20) {
-                vs_battle_actors[actorId]->unk8 = 0;
+            if (vs_battle_actors[actorId]->commandState == commandStateDormant) {
+                vs_battle_actors[actorId]->commandState = commandStateNone;
                 vs_battle_actors[actorId]->role &= 0x7FFF;
             }
         }
     } else {
         if (vs_battle_actors[actorId] != NULL) {
-            vs_battle_actors[actorId]->unk8 = 0x20;
+            vs_battle_actors[actorId]->commandState = commandStateDormant;
             vs_battle_actors[actorId]->role |= 0x8000;
             func_80095B7C(actorId, 0);
             func_80095B7C(actorId, 0x40);
@@ -9351,8 +9352,8 @@ void releaseActorControl(int actorId)
 {
     Actor* actor = vs_battle_actors[actorId];
 
-    if ((actor != NULL) && (actor->unk8 != 0x20)) {
-        actor->unk8 = 0;
+    if ((actor != NULL) && (actor->commandState != commandStateDormant)) {
+        actor->commandState = commandStateNone;
     }
 
     cancelActorMotion(actorId);

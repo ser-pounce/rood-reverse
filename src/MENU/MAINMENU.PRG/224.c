@@ -41,7 +41,7 @@ void func_800F9A78(int arg0)
     temp_s3 = vs_main_allocHeap(sizeof(vs_ShpModel));
     sp10.dataType = objectDataParseShp;
     sp10.index = 1;
-    sp10.modelId = temp_s2->unk6E6;
+    sp10.fileId = temp_s2->unk6E6;
     sp10.dataAddr = arg0;
     sp10.unk4 = temp_s3;
     sp10.param.actorSlot = actorSlotNone;
@@ -55,7 +55,7 @@ void func_800F9A78(int arg0)
         temp_v0 = vs_main_allocHeap(sizeof(vs_ShpModel));
         sp10.dataType = objectDataParseShp;
         sp10.index = 16;
-        sp10.modelId = temp_s0->unk6E6;
+        sp10.fileId = temp_s0->unk6E6;
         sp10.dataAddr = temp_s2->unk17FD;
         sp10.unk4 = temp_v0;
         sp10.param.actorSlot = 1;
@@ -72,7 +72,7 @@ void func_800F9A78(int arg0)
             temp_v0 = vs_main_allocHeap(sizeof *temp_s0);
             sp10.dataType = objectDataParseWep;
             sp10.index = i + 2;
-            sp10.modelId = temp_s0->modelId;
+            sp10.fileId = temp_s0->modelId;
             sp10.dataAddr = arg0 * 2 + i;
             sp10.unk4 = temp_v0;
             sp10.param.actorSlot = 1;
@@ -359,7 +359,7 @@ void func_800FA3FC(int arg0)
 
     sp10.dataType = objectDataLoadSeq;
     sp10.index = 0;
-    sp10.modelId = arg0;
+    sp10.fileId = arg0;
     sp10.param.seqType = seqTypeActor;
 
     vs_battle_populateDataSlot(&sp10);

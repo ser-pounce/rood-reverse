@@ -28,7 +28,7 @@ enum SeqType {
 typedef struct {
     u_char dataType;
     signed char index;
-    short modelId;
+    short fileId;
     void* unk4;
     u_long dataAddr;
     vs_TilePosition unkC;

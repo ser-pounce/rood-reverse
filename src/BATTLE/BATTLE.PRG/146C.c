@@ -3834,23 +3834,23 @@ void func_8007138C(void)
 
         object.dataType = objectDataLoadSeq;
         object.index = action->sourceEffects.affected.actor.slot;
-        object.modelId = 0;
+        object.fileId = 0;
 
         if (action->actionIndex < 184) {
             object.param.seqType = seqTypeSpecialAttack;
-            object.modelId = actor->stats
-                                 ->limbActions[actor->commandArgs.limbAction.limb]
-                                              [actor->commandArgs.limbAction.actionSlot]
-                                 .spSeqId;
+            object.fileId = actor->stats
+                                ->limbActions[actor->commandArgs.limbAction.limb]
+                                             [actor->commandArgs.limbAction.actionSlot]
+                                .spSeqId;
         } else if (object.index) {
             object.param.seqType = seqTypeSpecialAttack;
-            object.modelId = actor->stats
-                                 ->limbActions[actor->commandArgs.limbAction.limb]
-                                              [actor->commandArgs.limbAction.actionSlot]
-                                 .spSeqId;
+            object.fileId = actor->stats
+                                ->limbActions[actor->commandArgs.limbAction.limb]
+                                             [actor->commandArgs.limbAction.actionSlot]
+                                .spSeqId;
         } else {
             object.param.seqType = seqTypeBreakArt;
-            object.modelId = (action->actionIndex - 184) % 4;
+            object.fileId = (action->actionIndex - 184) % 4;
         }
 
         object.material = actor->equippedWeaponCategory;
@@ -6327,7 +6327,7 @@ int func_80077078(Actor* arg0, int index, int wepId, vs_TilePosition* arg3, int 
 
     sp10.dataType = objectDataLoadShp;
     sp10.index = index;
-    sp10.modelId = wepId;
+    sp10.fileId = wepId;
     sp10.unkC = *arg3;
     sp10.unk4 = arg0->entity;
     if (arg4 & 0x80) {
@@ -6347,7 +6347,7 @@ void func_800770FC(UNUSED Actor* arg0, int arg1)
 
     sp10.dataType = objectDataLoadSeq;
     sp10.index = arg1;
-    sp10.modelId = 0;
+    sp10.fileId = 0;
     sp10.param.seqType = seqTypeActor;
     vs_battle_populateDataSlot(&sp10);
 }
@@ -6368,7 +6368,7 @@ void setActorWeaponModel(
         if (wepId != 0) {
             sp10.dataType = objectDataLoadWep;
             sp10.index = temp_s0;
-            sp10.modelId = wepId;
+            sp10.fileId = wepId;
             sp10.unk4 = actor->attachmentBuffers[isShield];
             sp10.param.actorSlot = actorSlot;
             if (isShield == 0) {
@@ -6389,7 +6389,7 @@ void func_800771E0(Actor* arg0, int arg1, int arg2, int arg3)
     if (((arg2 != 0) || (arg1 >= 2)) && ((arg1 < 2) || ((arg3 & 3) == 1))) {
         sp10.dataType = objectDataLoadSeq;
         sp10.index = arg1;
-        sp10.modelId = arg0->equippedWeaponCategory;
+        sp10.fileId = arg0->equippedWeaponCategory;
         sp10.param.seqType = seqTypeActor;
         vs_battle_populateDataSlot(&sp10);
     }
@@ -6563,7 +6563,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
         object.dataType = objectDataParseShp;
         object.index = actorSlot;
         object.dataAddr = zud->model + (u_long)zud;
-        object.modelId = zoneContext.zndEnemies[zudIndex].shpId;
+        object.fileId = zoneContext.zndEnemies[zudIndex].shpId;
 
         if ((vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].zndId
                 == zoneContext.zndId)
@@ -6594,7 +6594,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
             if (vs_main_actorExtraShp[init->shpId]) {
                 object.dataType = objectDataLoadShp;
                 object.index = actorSlot + 4;
-                object.modelId = zoneContext.zndEnemies[zudIndex].shpId + 1;
+                object.fileId = zoneContext.zndEnemies[zudIndex].shpId + 1;
                 object.unk4 = actor->attachmentBuffers[0];
                 object.param.actorSlot = actorSlot;
                 object.unk11 = 0xFC;
@@ -6605,7 +6605,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
                     object.dataType = objectDataParseWep;
                     object.index = actorSlot * 2;
                     object.dataAddr = zud->blade + (u_long)zud;
-                    object.modelId = bladeId;
+                    object.fileId = bladeId;
                     object.unk4 = actor->attachmentBuffers[0];
                     object.param.actorSlot = actorSlot;
                     object.unk11 = 0xF0;
@@ -6617,7 +6617,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
                     object.dataType = objectDataParseWep;
                     object.index = actorSlot * 2 + 1;
                     object.dataAddr = zud->shield + (u_long)zud;
-                    object.modelId = shieldId;
+                    object.fileId = shieldId;
                     object.unk4 = actor->attachmentBuffers[1];
                     object.param.actorSlot = actorSlot;
                     object.unk11 = 0xF1;
@@ -6631,7 +6631,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
                 object.index = actorSlot;
                 object.dataAddr = zud->weaponEffect + (u_long)zud;
                 object.param.seqType = seqTypeActor;
-                object.modelId = actor->equippedWeaponCategory;
+                object.fileId = actor->equippedWeaponCategory;
                 vs_battle_populateDataSlot(&object);
             }
 
@@ -6640,7 +6640,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
                 object.index = actorSlot;
                 object.dataAddr = zud->effect + (u_long)zud;
                 object.param.seqType = seqTypeActor;
-                object.modelId = 0;
+                object.fileId = 0;
                 vs_battle_populateDataSlot(&object);
             }
         }
@@ -9018,7 +9018,7 @@ int queueShpLoad(int modelId)
 {
     vs_ObjectData objectData;
 
-    objectData.modelId = modelId;
+    objectData.fileId = modelId;
     objectData.dataType = objectDataLoadShp;
     objectData.index = 0;
 
@@ -9103,7 +9103,7 @@ void enqueueEsq(int index, int effectId)
 
     objData.dataType = objectDataLoadSeq;
     objData.index = index;
-    objData.modelId = effectId;
+    objData.fileId = effectId;
     objData.param.seqType = seqTypeEffect;
     vs_battle_populateDataSlot(&objData);
 }
@@ -9116,7 +9116,7 @@ void enqueueEsqAndEtm(int index, int effectId, int textureSlot)
 
     objData.dataType = objectDataLoadSeq;
     objData.index = index;
-    objData.modelId = effectId;
+    objData.fileId = effectId;
     objData.param.seqType = seqTypeEffectTextured;
     objData.unk11 = textureSlot;
     vs_battle_populateDataSlot(&objData);
@@ -9128,7 +9128,7 @@ void enqueueEtm(int index, int effectId, int textureSlot)
 
     objData.dataType = objectDataLoadEtm;
     objData.index = index;
-    objData.modelId = effectId;
+    objData.fileId = effectId;
     objData.unk11 = textureSlot;
     vs_battle_populateDataSlot(&objData);
 }

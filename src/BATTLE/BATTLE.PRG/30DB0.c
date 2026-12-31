@@ -748,7 +748,7 @@ int func_80099FA8(vs_ObjectData* objData)
         if (i != index) {
             vs_WepModel* model = vs_battle_wepModels[i];
             if ((model != NULL) && (model->actorSlot || (index < 4))
-                && (model->modelId == objData->modelId)) {
+                && (model->modelId == objData->fileId)) {
                 objData->dataAddr = i;
                 return 1;
             }
@@ -780,7 +780,7 @@ int loadWep(vs_ObjectData* arg0)
     int wepFileSize;
     int i;
 
-    if ((arg0->modelId == 0) || (arg0->modelId >= 0x80)) {
+    if ((arg0->fileId == 0) || (arg0->fileId >= 0x80)) {
         return 0;
     }
 
@@ -789,7 +789,7 @@ int loadWep(vs_ObjectData* arg0)
         for (i = 0; i < 20; ++i) {
             if ((i != arg0->index) && (vs_battle_wepModels[i] != NULL)
                 && ((vs_battle_wepModels[i]->actorSlot) || (arg0->index < 4))
-                && (vs_battle_wepModels[i]->modelId == arg0->modelId)) {
+                && (vs_battle_wepModels[i]->modelId == arg0->fileId)) {
                 arg0->dataAddr = i;
                 found = 1;
                 goto exit;
@@ -806,7 +806,7 @@ int loadWep(vs_ObjectData* arg0)
         // Fallthrough
 
     default:
-        wepFileSize = wepSectorSizes[arg0->modelId];
+        wepFileSize = wepSectorSizes[arg0->fileId];
         wepFileSize <<= 0xB;
         wepFileData = vs_main_allocHeapR(wepFileSize);
         arg0->dataAddr = (u_long)wepFileData;
@@ -816,7 +816,7 @@ int loadWep(vs_ObjectData* arg0)
         }
 
         loadShpState = 1;
-        wepFile.lba = wepLbaOffsets[arg0->modelId] + VS_01_WEP_LBA;
+        wepFile.lba = wepLbaOffsets[arg0->fileId] + VS_01_WEP_LBA;
         wepFile.size = wepFileSize;
         wepCdSlot = vs_main_allocateCdQueueSlot(&wepFile);
         vs_main_cdEnqueue(wepCdSlot, (void*)arg0->dataAddr);
@@ -941,7 +941,7 @@ int parseWep(vs_ObjectData* objectData)
                 if (j != objectData->index) {
                     vs_WepModel* other = vs_battle_wepModels[j];
                     if ((other != NULL) && ((other->actorSlot) || (objectData->index < 4))
-                        && (other->modelId == objectData->modelId)) {
+                        && (other->modelId == objectData->fileId)) {
                         objectData->dataAddr = j;
                         found = 1;
                         goto haveFound;
@@ -954,7 +954,7 @@ int parseWep(vs_ObjectData* objectData)
                 data = (u_char*)objectData->dataAddr;
                 goto copySlot;
             }
-            model->modelId = objectData->modelId;
+            model->modelId = objectData->fileId;
         }
     } else if (D_800E8F29 == 1) {
         data = wepFileEpilog;
@@ -1146,7 +1146,7 @@ int vs_battle_unloadWep(int index)
 
     if (model->actorSlot) {
         objData.index = index;
-        objData.modelId = model->modelId;
+        objData.fileId = model->modelId;
 
         if (index >= 4) {
             int var_v0;
@@ -1155,7 +1155,7 @@ int vs_battle_unloadWep(int index)
             for (i = 0; i < 20; ++i) {
                 if ((i != obj->index) && ((vs_battle_wepModels[i] != NULL))
                     && ((vs_battle_wepModels[i]->actorSlot) || (obj->index < 4))
-                    && (vs_battle_wepModels[i]->modelId == obj->modelId)) {
+                    && (vs_battle_wepModels[i]->modelId == obj->fileId)) {
                     obj->dataAddr = i;
                     var_v0 = 1;
                     goto exit;
@@ -1189,7 +1189,7 @@ inline int func_8009AC24(vs_ObjectData* arg0)
     for (i = 0; i < 17; ++i) {
         if ((i != arg0->index)
             && ((vs_battle_shpModels[i] != NULL)
-                && (vs_battle_shpModels[i]->unk6E6 == arg0->modelId))) {
+                && (vs_battle_shpModels[i]->unk6E6 == arg0->fileId))) {
             arg0->dataAddr = i;
             return 1;
         }
@@ -1206,14 +1206,14 @@ int loadShp(vs_ObjectData* arg0)
 
     switch (loadShpState) {
     case 0:
-        if (arg0->modelId == 0x7F) {
+        if (arg0->fileId == 0x7F) {
             shpAllocated = 0;
             break;
         }
 
         for (i = 0; i < 17; ++i) {
             if ((i != arg0->index) && ((vs_battle_shpModels[i] != NULL))
-                && (vs_battle_shpModels[i]->unk6E6 == arg0->modelId)) {
+                && (vs_battle_shpModels[i]->unk6E6 == arg0->fileId)) {
                 arg0->dataAddr = i;
                 found = 1;
                 goto exit;
@@ -1229,10 +1229,10 @@ int loadShp(vs_ObjectData* arg0)
         // Fallthrough
 
     default:
-        shpFileSize = shpSectorSizes[arg0->modelId];
+        shpFileSize = shpSectorSizes[arg0->fileId];
 
         if (shpFileSize == 0) {
-            arg0->modelId = 0;
+            arg0->fileId = 0;
             shpFileSize = shpSectorSizes[0];
         }
 
@@ -1245,7 +1245,7 @@ int loadShp(vs_ObjectData* arg0)
         }
 
         loadShpState = 1;
-        shpFile.lba = shpLbaOffsets[arg0->modelId] + VS_00_SHP_LBA;
+        shpFile.lba = shpLbaOffsets[arg0->fileId] + VS_00_SHP_LBA;
         shpFile.size = shpFileSize;
         shpCdSlot = vs_main_allocateCdQueueSlot(&shpFile);
 
@@ -1299,7 +1299,7 @@ int parseShp(vs_ObjectData* object)
     int texV;
 
     if (D_800E8F29 == 0) {
-        if (object->index == 0 && object->modelId == 6) {
+        if (object->index == 0 && object->fileId == 6) {
             data = (u_char*)object->dataAddr;
             actor = vs_battle_shpModels[0];
             data += 0xF4;
@@ -1336,7 +1336,7 @@ int parseShp(vs_ObjectData* object)
             actor->unk0.unk12 = actorSlotNone;
         }
 
-        if (object->modelId == 0x7F) {
+        if (object->fileId == 0x7F) {
             actor->unk6E6 = 0x7F;
             actor->unk0.unkF = object->index;
             actor->unk640 = 0x40;
@@ -1373,7 +1373,7 @@ int parseShp(vs_ObjectData* object)
             goto copyShared;
         }
 
-        actor->unk6E6 = object->modelId;
+        actor->unk6E6 = object->fileId;
         data = (u_char*)object->dataAddr;
     } else if (D_800E8F29 == 1) {
         actor = vs_battle_shpModels[object->index];
@@ -1407,7 +1407,7 @@ int parseShp(vs_ObjectData* object)
     queued.dataType = objectDataParseSeq;
     queued.index = object->index;
     queued.dataAddr = (u_long)data;
-    queued.modelId = 0xFF;
+    queued.fileId = 0xFF;
     queued.param.seqType = seqTypeActor;
     loadSeq(&queued);
     data += 4;
@@ -1601,7 +1601,7 @@ setupPalettes:
         actor->unk6EA = D_800F46A8[object->index].clut1;
     }
 
-    if (object->index == 0 && object->modelId == 6) {
+    if (object->index == 0 && object->fileId == 6) {
         return 0;
     }
 
@@ -1706,8 +1706,8 @@ inline int func_8009BD90(vs_ObjectData* arg0)
         if (var_a2 != arg0->index) {
             temp_v1 = vs_battle_shpModels[var_a2];
             if ((temp_v1 != NULL) && (temp_v1->unk6E6 == t1)) {
-                if ((arg0->modelId == 0 && temp_v1->unk5D4 != 0)
-                    || (arg0->modelId != 0 && temp_v1->unk5B1 == arg0->modelId)) {
+                if ((arg0->fileId == 0 && temp_v1->unk5D4 != 0)
+                    || (arg0->fileId != 0 && temp_v1->unk5B1 == arg0->fileId)) {
                     arg0->dataAddr = var_a2;
                     return 1;
                 }
@@ -1753,7 +1753,7 @@ int func_8009BE5C(vs_ObjectData* object)
         switch (object->param.seqType) {
         case seqTypeActor:
             header = (ShpHeader*)actor->texMapOverlays;
-            sectors = header->btSeqSizes[object->modelId] >> 11;
+            sectors = header->btSeqSizes[object->fileId] >> 11;
 
             if (!sectors) {
                 return 0;
@@ -1766,9 +1766,9 @@ int func_8009BE5C(vs_ObjectData* object)
                 return -2;
             }
 
-            D_800F22D8.lba = header->btSeqLbas[object->modelId];
+            D_800F22D8.lba = header->btSeqLbas[object->fileId];
 
-            if (object->index == 0 && (model = object->modelId) != 0) {
+            if (object->index == 0 && (model = object->fileId) != 0) {
                 queued.dataType = objectDataLoadSeq;
                 queued.index = 0;
                 queued.param.seqType = seqTypeChainAbility;
@@ -1779,7 +1779,7 @@ int func_8009BE5C(vs_ObjectData* object)
 
         case seqTypeEffect:
         case seqTypeEffectTextured:
-            sectors = esqSectorSizes[object->modelId];
+            sectors = esqSectorSizes[object->fileId];
 
             if (!sectors) {
                 return -2;
@@ -1792,7 +1792,7 @@ int func_8009BE5C(vs_ObjectData* object)
                 return -2;
             }
 
-            D_800F22D8.lba = esqLbaOffsets[object->modelId] + VS_E001_ESQ_LBA;
+            D_800F22D8.lba = esqLbaOffsets[object->fileId] + VS_E001_ESQ_LBA;
             break;
 
         case seqTypeChainAbility:
@@ -1809,12 +1809,12 @@ int func_8009BE5C(vs_ObjectData* object)
 
         case seqTypeBreakArt:
         special:
-            sectors = btbSectorSizes[object->material - 1][object->modelId];
+            sectors = btbSectorSizes[object->material - 1][object->fileId];
 
             if (!sectors) {
                 sectors = btbSectorSizes[1][0];
                 object->material = 2;
-                object->modelId = 0;
+                object->fileId = 0;
             }
 
             D_800F22C8 = vs_main_allocHeapR(sectors << 11);
@@ -1824,28 +1824,28 @@ int func_8009BE5C(vs_ObjectData* object)
                 return -2;
             }
 
-            D_800F22D8.lba = btbLbaOffsets[object->material - 1][object->modelId]
-                           + VS_00BT1B00_SEQ_LBA;
+            D_800F22D8.lba =
+                btbLbaOffsets[object->material - 1][object->fileId] + VS_00BT1B00_SEQ_LBA;
             break;
 
         case seqTypeSpecialAttack:
-            if (object->modelId == 0) {
+            if (object->fileId == 0) {
                 return 0;
             }
 
-            --object->modelId;
+            --object->fileId;
 
             if (actor->unk6E6 == 2) {
                 goto special;
             }
 
-            sectors = actor->spSeqSizes[object->modelId] >> 11;
+            sectors = actor->spSeqSizes[object->fileId] >> 11;
 
             if (!sectors) {
                 return -2;
             }
 
-            D_800F22D8.lba = actor->spSeqLbas[object->modelId];
+            D_800F22D8.lba = actor->spSeqLbas[object->fileId];
             D_800F22C8 = vs_main_allocHeapR(sectors << 11);
             object->dataAddr = (u_long)D_800F22C8;
 
@@ -1916,10 +1916,10 @@ int loadSeq(vs_ObjectData* object)
         if (object->param.seqType == seqTypeActor) {
             actor = vs_battle_shpModels[object->index];
 
-            if (object->modelId != 0 && func_8009BD90(object)) {
+            if (object->fileId != 0 && func_8009BD90(object)) {
                 D_800F22E4 = (u_char*)object->dataAddr;
             }
-            if (object->modelId == 0) {
+            if (object->fileId == 0) {
                 if ((u_long)D_800F22E4 < 17) {
                     source = vs_battle_shpModels[(u_long)D_800F22E4];
                     actor->unk5B4 = source->unk5B4;
@@ -1943,7 +1943,7 @@ int loadSeq(vs_ObjectData* object)
                 }
 
                 actor->unk5D4 = seq;
-            } else if (object->modelId == 0xFF) {
+            } else if (object->fileId == 0xFF) {
                 D_800F22E4 += 4;
                 size = *(int*)D_800F22E4;
                 D_800F22E4 += 4;
@@ -1966,7 +1966,7 @@ int loadSeq(vs_ObjectData* object)
 
                 if (object->index >= 2) {
                     actor->unk5D8 = seq;
-                    actor->unk5B1 = object->modelId;
+                    actor->unk5B1 = object->fileId;
                     return 0;
                 }
                 if (actor->unk0.unkF == 0) {
@@ -1975,13 +1975,13 @@ int loadSeq(vs_ObjectData* object)
                     seq = vs_main_allocHeap(0x7800);
                 } else {
                     actor->unk5D8 = seq;
-                    actor->unk5B1 = object->modelId;
+                    actor->unk5B1 = object->fileId;
                     return 0;
                 }
 
                 func_8009C378(seq, source->unk5D8);
                 actor->unk5D8 = seq;
-                actor->unk5B1 = object->modelId;
+                actor->unk5B1 = object->fileId;
                 return 0;
             } else {
                 actor->unk5B5 = *D_800F22E4;
@@ -2010,7 +2010,7 @@ int loadSeq(vs_ObjectData* object)
                 }
 
                 actor->unk5D8 = seq;
-                actor->unk5B1 = object->modelId;
+                actor->unk5B1 = object->fileId;
             }
 
         copy:
@@ -2163,7 +2163,7 @@ int func_8009CC20(int index, int arg1)
         }
         if (index != 0) {
             objectData.index = index;
-            objectData.modelId = actor->unk5B1;
+            objectData.fileId = actor->unk5B1;
 
             if (index == 1 && actor->unk6E6 == 0) {
                 vs_main_freeHeap(actor->unk5D8);
@@ -2267,12 +2267,12 @@ int func_8009CFB0(int actorSlot)
         vs_ObjectData* a2;
         int var_v0;
         sp10.index = actorSlot;
-        sp10.modelId = temp_s1->unk6E6;
+        sp10.fileId = temp_s1->unk6E6;
         a2 = &sp10;
 
         for (i = 0; i < 17; ++i) {
             if ((i != a2->index) && ((vs_battle_shpModels[i] != NULL))
-                && (vs_battle_shpModels[i]->unk6E6 == a2->modelId)) {
+                && (vs_battle_shpModels[i]->unk6E6 == a2->fileId)) {
                 a2->dataAddr = i;
                 var_v0 = 1;
                 goto exit;
@@ -2345,7 +2345,7 @@ int loadEtm(vs_ObjectData* objdata)
     switch (loadEtmState) {
     default:
         loadEtmState = 1;
-        sectorSize = etmSectorSizes[objdata->modelId];
+        sectorSize = etmSectorSizes[objdata->fileId];
         if (sectorSize == 0) {
             loadEtmState = 0;
             return -2;
@@ -2356,7 +2356,7 @@ int loadEtm(vs_ObjectData* objdata)
                 return -2;
             }
 
-            etmFile.lba = etmLbaOffsets[objdata->modelId] + VS_E001_ETM_LBA;
+            etmFile.lba = etmLbaOffsets[objdata->fileId] + VS_E001_ETM_LBA;
             etmFile.size = fileSize;
             etmFileCdSlot = vs_main_allocateCdQueueSlot(&etmFile);
             vs_main_cdEnqueue(etmFileCdSlot, etmData);

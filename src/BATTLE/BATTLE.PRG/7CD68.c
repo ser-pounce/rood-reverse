@@ -235,9 +235,9 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     }
 
     arg0->unk33 = arg1->unk0_7;
-    mode = actor->aiSpawnSettings.unk34_12;
-    arg0->unk26 = mode >> 1;
-    arg0->unk2B = mode & 1;
+    mode = actor->aiSpawnSettings.forcedActions;
+    arg0->forceMagic = mode >> 1;
+    arg0->forceAttack = mode & 1;
     arg0->unk102 = D_80069C08[actor->aiSpawnSettings.unk34_14];
     arg0->patrolRoute = actor->aiSpawnSettings.patrolRoute;
     arg0->wanderRadius = actor->aiSpawnSettings.wanderRadius;

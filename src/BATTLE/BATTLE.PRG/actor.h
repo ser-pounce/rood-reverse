@@ -124,7 +124,7 @@ typedef struct {
     u_int homeTileX : 5;
     u_int homeTileZ : 5;
     u_int traitOverride : 12;
-    u_int unk34_12 : 2;
+    u_int forcedActions : 2;
     u_int unk34_14 : 1;
     u_int unk34_15 : 17;
 } ActorAiSpawnSettings;

@@ -205,7 +205,7 @@ void func_800DCC94(
     stats = VS_SCRATCH_AT(func_800DC888_t*, 0x18C);
     func_800DC424(stats);
 
-    if (arg0->unk2B && flags.unk4) {
+    if (arg0->forceAttack && flags.unk4) {
         special = 1;
         arg1->unkC_19 = 40;
     } else if (arg2 != 0) {
@@ -817,7 +817,7 @@ void func_800DE3E4(func_800E78F4_t* arg0)
             }
         }
 
-        if (arg0->unk470 == 0 && arg0->unk26) {
+        if (arg0->unk470 == 0 && arg0->forceMagic) {
             for (i = 0; i < D_800F58F0; ++i) {
                 func_800DCAA0_t* fallback = &arg0->unk2F0[i];
 

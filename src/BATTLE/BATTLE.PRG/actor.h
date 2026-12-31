@@ -296,21 +296,21 @@ typedef struct {
     Actor actor;
     vs_ActorStats stats;
     Cube cube;
-} CubeActor_dat;
+} CubeActor;
 
 typedef struct {
     Actor actor;
     vs_ActorStats stats;
     vs_ShpModel model;
     vs_WepModel wepModels[2];
-} Actor_dat;
+} ShpActor;
 
 typedef struct {
     Actor actor;
     vs_ActorStats stats;
     vs_ShpModel model;
     vs_ShpModel extraModel;
-} ActorExtraShp_dat;
+} DoubleShpActor;
 
 void vs_battle_nop0(vs_ActorStats*);
 void func_80086FA8(int, vs_ActorStats*);

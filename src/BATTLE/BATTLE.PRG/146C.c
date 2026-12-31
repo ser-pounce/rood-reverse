@@ -5969,7 +5969,7 @@ Actor* func_800765B0(
     vs_ObjectData objData;
     int i;
     int var_v1_2;
-    CubeActor_dat* temp_v0;
+    CubeActor* temp_v0;
 
     if (index == actorSlotNone) {
         for (i = 2; i < 16; ++i) {
@@ -6395,11 +6395,11 @@ void func_800771E0(Actor* arg0, int arg1, int arg2, int arg3)
     }
 }
 
-Actor_dat* func_80077240(int arg0, int arg1, int bladeWepId, int bladeMaterial,
+ShpActor* func_80077240(int arg0, int arg1, int bladeWepId, int bladeMaterial,
     int shieldWepId, int shieldMaterial, vs_TilePosition* arg6, int arg7)
 {
     int i;
-    Actor_dat* temp_v0;
+    ShpActor* temp_v0;
     UNUSED int _[6];
 
     if (vs_battle_actors[arg0] != NULL) {
@@ -6500,7 +6500,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
         shieldId = (u_char)init->shield.base.wepId;
 
         if (vs_main_actorExtraShp[init->shpId]) {
-            ActorExtraShp_dat* data = vs_main_allocHeap(sizeof *data);
+            DoubleShpActor* data = vs_main_allocHeap(sizeof *data);
 
             data->actor.stats = &data->stats;
             data->actor.modelType = actorModelDoubleShp;
@@ -6508,7 +6508,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
             data->actor.attachmentBuffers[0] = &data->extraModel;
             actor = &data->actor;
         } else {
-            Actor_dat* data = vs_main_allocHeap(sizeof *data);
+            ShpActor* data = vs_main_allocHeap(sizeof *data);
 
             data->actor.stats = &data->stats;
             data->actor.modelType = actorModelShp;
@@ -9028,7 +9028,7 @@ int queueShpLoad(int modelId)
 int spawnModelActor(u_int actorSlot, int modelId, vs_TilePosition* tile)
 {
     UNUSED int _[6];
-    Actor_dat* temp_v0;
+    ShpActor* temp_v0;
     Actor** temp_s1;
     int s0;
 

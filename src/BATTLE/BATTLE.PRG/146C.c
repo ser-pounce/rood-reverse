@@ -5666,12 +5666,12 @@ int func_80075554(void)
                 angle = position.position.pad;
             } else {
                 vs_battle_getActorPosition(actor->targetActorId, &target);
-                angle = ratan2((target.tile.x - actor->commandArgs.tileMove.tile.x) << 12,
-                            (target.tile.z - actor->commandArgs.tileMove.tile.z) << 12)
+                angle = ratan2((target.tile.x - actor->commandArgs.teleport.tile.x) << 12,
+                            (target.tile.z - actor->commandArgs.teleport.tile.z) << 12)
                       + 0x800;
             }
 
-            func_800B6580(i, &actor->commandArgs.tileMove.tile, angle);
+            func_800B6580(i, &actor->commandArgs.teleport.tile, angle);
             state = commandStateExecuting;
             break;
         case actorCommandFlySlow:
@@ -5781,7 +5781,7 @@ int func_80075554(void)
                       + 0x800;
             }
 
-            func_800B65E8(i, (int*)&actor->commandArgs.tileMove.tile, angle);
+            func_800B65E8(i, &actor->commandArgs.tileMove.tile, angle);
             state = commandStateExecuting;
             break;
         case actorCommandRouse:

@@ -43,7 +43,7 @@ static void func_800DF4EC(func_800E78F4_t* arg0, Actor* actor)
     int worldZ;
 
     actor->command = actorCommandTeleportToTile;
-    setCommandTile(actor, &arg0->unk170);
+    actor->commandArgs.teleport.tile = arg0->unk170;
 
     worldX = arg0->unk170.x * 128 + 64;
     worldZ = arg0->unk170.z * 128 + 64;
@@ -51,7 +51,8 @@ static void func_800DF4EC(func_800E78F4_t* arg0, Actor* actor)
     setVector(&arg0->unk174, worldX, func_800E42D4(worldX, worldZ), worldZ);
 
     // The original zero-extends vx and vz here, probably a bug so they are signed here.
-    actor->commandArgs.s32[1] = ratan2(arg0->unk4C.vx - worldX, arg0->unk4C.vz - worldZ);
+    actor->commandArgs.teleport.facing =
+        ratan2(arg0->unk4C.vx - worldX, arg0->unk4C.vz - worldZ);
 
     func_800E4C1C(arg0->unk170.x, arg0->unk170.z);
 }

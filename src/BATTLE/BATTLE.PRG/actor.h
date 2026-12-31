@@ -209,6 +209,10 @@ typedef struct Actor {
             vs_TilePosition tile;
             int speed;
         } tileMove;
+        struct {
+            vs_TilePosition tile;
+            int facing;
+        } teleport;
     } commandArgs;
     u_short id;
     u_short actorTypeId;

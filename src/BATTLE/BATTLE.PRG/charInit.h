@@ -12,7 +12,7 @@ typedef struct {
 
 typedef struct {
     u_short hp;
-    char agilityDefenseBonus;
+    char evasionBonus;
     char chainEvasion;
     signed char types[4];
     signed char affinities[8];

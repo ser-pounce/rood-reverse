@@ -6113,7 +6113,7 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
 
     for (i = 0; i < 6; ++i) {
         stats->limbs[i].hp = stats->limbs[i].maxHp = init->limbs[i].hp;
-        stats->limbs[i].agilityDefenseBonus = init->limbs[i].agilityDefenseBonus;
+        stats->limbs[i].evasionBonus = init->limbs[i].evasionBonus;
 
         j = findBoneIndex(arg0, i, 2);
 
@@ -10076,7 +10076,7 @@ int getAgilityDifference(vs_Action* action, ActionEffects* source, ActionEffects
     }
 
     sourceActorValue = sourceActorValue * (100 - sourceStats->risk) / 100;
-    targetActorValue += targetStats->limbs[targetLimb].agilityDefenseBonus;
+    targetActorValue += targetStats->limbs[targetLimb].evasionBonus;
     targetActorValue = targetActorValue * (100 - targetStats->risk) / 100;
     agiDiff = sourceActorValue - targetActorValue;
     agiDiff += 100;
@@ -10127,7 +10127,7 @@ int getIntelligenceDifference(vs_Action* action, ActionEffects* source,
     }
 
     sourceActorValue = (sourceActorValue * (100 - sourceStats->risk)) / 100;
-    targetActorValue += targetStats->limbs[targetLimb].agilityDefenseBonus;
+    targetActorValue += targetStats->limbs[targetLimb].evasionBonus;
     targetActorValue = (targetActorValue * (100 - targetStats->risk) / 100);
     targetActorValue = targetActorValue * targetStats->currentHP / targetStats->maxHP;
     intDiff = sourceActorValue - targetActorValue;
@@ -10179,7 +10179,7 @@ int getAgilityDifference2(vs_Action* action, ActionEffects* source, ActionEffect
     }
 
     sourceValue = (sourceValue * (100 - sourceStats->risk)) / 100;
-    targetValue += targetStats->limbs[targetLimb].agilityDefenseBonus;
+    targetValue += targetStats->limbs[targetLimb].evasionBonus;
     targetValue = targetValue * (100 - targetStats->risk) / 100;
     agiDiff = sourceValue - targetValue;
     v = agiDiff + 130;

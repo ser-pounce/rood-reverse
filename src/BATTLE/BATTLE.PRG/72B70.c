@@ -445,7 +445,7 @@ int func_800DBC60(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         return 0;
     }
 
-    return D_800F45E0[arg1->unkC_0] == NULL;
+    return vs_battle_cubes[arg1->unkC_0] == NULL;
 }
 
 int func_800DBCB4(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
@@ -471,7 +471,7 @@ int func_800DBCEC(func_800E78F4_t* arg0, int arg1)
     for (actor = (Actor*)vs_battle_actors; actor != NULL; actor = actor->next) {
         if (arg0->unk1A4[actor->slot].unk0_6 == 3
             && func_800E45F4(D_800F4538[actor->slot]->unk0.currentTile,
-                   D_800F45E0[arg1]->unk0.currentTile)
+                   vs_battle_cubes[arg1]->unk0.currentTile)
                    < 3) {
             return 0;
         }
@@ -495,7 +495,7 @@ int func_800DBD80(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
     actorSlot = arg1->unkC_0;
     distance = arg0->unk1E4[actorSlot];
 
-    if (D_800F45E0[actorSlot] != NULL
+    if (vs_battle_cubes[actorSlot] != NULL
         && (distance > 320 * 320 || arg0->unk13 || func_800DBCEC(arg0, actorSlot))) {
         return 0;
     }

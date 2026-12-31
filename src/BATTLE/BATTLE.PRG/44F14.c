@@ -37,7 +37,7 @@ void func_800AE46C(u_char*);
 void func_800AE474(u_char*);
 static void alignBoneRotations(SVECTOR*, SVECTOR*, int);
 static void advanceAnimationTrack(int, SVECTOR*, int);
-int func_800B101C(D_800F45E0_t*);
+int func_800B101C(Cube*);
 
 extern MATRIX D_800F4910;
 
@@ -960,8 +960,8 @@ void func_800AE828(int arg0, D_800F4538_t* arg1, int arg2)
         return;
     }
     if (arg1->unk5AC_28) {
-        id = D_800E91A4[D_800F45E0[func_800A91DC(arg1->unk0.currentTile.x,
-                                       arg1->unk0.currentTile.z, 1)]
+        id = D_800E91A4[vs_battle_cubes[func_800A91DC(arg1->unk0.currentTile.x,
+                                            arg1->unk0.currentTile.z, 1)]
                 ->cubeState.cubeType];
     } else {
         floor = arg1->unk0.currentTile.surface;
@@ -1264,7 +1264,7 @@ void func_800AEF94(MATRIX* camera)
     view->depthOt += 4;
 
     for (i = 0; i < 16; ++i) {
-        D_800F45E0_t* object = D_800F45E0[i];
+        Cube* object = vs_battle_cubes[i];
         int position;
         int height;
 
@@ -1875,7 +1875,7 @@ void func_800B07DC(D_800F4538_t* actor)
     scratch->offset.vy += actor->unk0.position.vy;
 }
 
-void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
+void func_800B0908(Cube* object, UNUSED int arg1)
 {
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
     int step;
@@ -2002,7 +2002,7 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
             other =
                 func_800A91DC(object->unk0.currentTile.x, object->unk0.currentTile.z, 1);
             if (other) {
-                other = D_800F45E0[other]->cubeState.cubeType;
+                other = vs_battle_cubes[other]->cubeState.cubeType;
                 if (other >= cubeMagnetBlue) {
                     if (other == object->cubeState.cubeType) {
                         object->unk0.unk1A = 0xFD;
@@ -2049,7 +2049,7 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
         }
     children:
         for (step = 0; step < 16; ++step) {
-            D_800F45E0_t* child = D_800F45E0[step];
+            Cube* child = vs_battle_cubes[step];
 
             if (child != NULL && !child->unk0.skip
                 && child->cubeState.carrierActorSlot == object->unk0.unkF) {
@@ -2095,7 +2095,7 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
     }
 }
 
-int func_800B101C(D_800F45E0_t* object)
+int func_800B101C(Cube* object)
 {
     int frame = object->cubeState.animFrame;
     int value;
@@ -2209,7 +2209,7 @@ int func_800B13CC(u_int arg0, u_int arg1, int arg2)
 
     for (i = 0; i < 16; ++i) {
 
-        D_800F45E0_t* temp_v1 = D_800F45E0[i];
+        Cube* temp_v1 = vs_battle_cubes[i];
 
         if ((temp_v1 != NULL) && !(temp_v1->unk0.skip)
             && !(temp_v1->cubeState.isDestroyed) && (temp_v1->unk0.currentTile.x == arg0)

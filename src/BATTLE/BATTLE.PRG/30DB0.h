@@ -51,7 +51,7 @@ extern vs_ObjectData vs_battle_objectDataSlots[16];
 extern MATRIX D_800F49B8;
 extern D_800F4538_t* D_800F4538[17];
 extern vs_WepModels* vs_battle_wepModels[20];
-extern D_800F45E0_t* D_800F45E0[16];
+extern Cube* vs_battle_cubes[16];
 extern char D_800F49DC;
 extern WepModelOffsets* vs_battle_commonWepBuffs[];
 extern TexInfo D_800F46A8[];

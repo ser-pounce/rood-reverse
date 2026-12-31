@@ -235,7 +235,7 @@ int func_800A1720(int arg0, int arg1, MATRIX* arg2, int* arg3)
 static int func_800A17BC(int arg0, int arg1, void* arg2, int* arg3)
 {
     D_800F4538_t* actor;
-    D_800F45E0_t* obj;
+    Cube* obj;
     vs_WepModels* model;
     UNUSED int _[22];
 
@@ -243,7 +243,7 @@ static int func_800A17BC(int arg0, int arg1, void* arg2, int* arg3)
 
     actor = D_800F4538[arg0];
     if (actor == NULL) {
-        obj = D_800F45E0[arg0];
+        obj = vs_battle_cubes[arg0];
         if (obj == NULL) {
             return 0;
         }
@@ -272,14 +272,14 @@ static int func_800A17BC(int arg0, int arg1, void* arg2, int* arg3)
 int getActorPoint(int actorSlot, int point, SVECTOR* position, int mode)
 {
     D_800F4538_t* var_a2;
-    D_800F45E0_t* object;
+    Cube* object;
     int var_v0;
 
     if (point == actorPointAboveHead) {
         var_a2 = D_800F4538[actorSlot];
 
         if (var_a2 == NULL) {
-            object = D_800F45E0[actorSlot];
+            object = vs_battle_cubes[actorSlot];
             if (object == NULL) {
                 return -1;
             }
@@ -379,7 +379,7 @@ static int getBonePosition(
     MATRIX* matrix;
 
     if (actor == NULL) {
-        D_800F45E0_t* object = D_800F45E0[actorSlot];
+        Cube* object = vs_battle_cubes[actorSlot];
 
         if (object == NULL) {
             return -1;
@@ -433,7 +433,7 @@ static MATRIX* getBoneWorldMatrix(int actorSlot, int bone, MATRIX* unused)
     D_800F4538_t* actor = D_800F4538[actorSlot];
 
     if (actor == NULL) {
-        D_800F45E0_t* object = D_800F45E0[actorSlot];
+        Cube* object = vs_battle_cubes[actorSlot];
 
         if (object == NULL) {
             return NULL;
@@ -1098,14 +1098,14 @@ static int func_800A3500(int arg0, int arg1)
 {
     int h;
     int i;
-    D_800F45E0_t* actor;
+    Cube* actor;
 
     h = func_8008DA24(arg0, arg1);
     h <<= 17;
     h >>= 17;
 
     for (i = 0; i < 16; ++i) {
-        actor = D_800F45E0[i];
+        actor = vs_battle_cubes[i];
         if (actor != NULL && actor->unk0.position.vx == arg0
             && actor->unk0.position.vz == arg1 && actor->unk0.position.vy - 0x80 < h) {
             h = actor->unk0.position.vy - 0x80;
@@ -1122,7 +1122,7 @@ void func_800A35A8(void)
     int x;
     int z;
     D_800F4538_t* actor;
-    D_800F45E0_t* obj;
+    Cube* obj;
 
     for (i = 2; i < 17; ++i) {
         actor = D_800F4538[i];
@@ -1136,7 +1136,7 @@ void func_800A35A8(void)
             h >>= 17;
 
             for (j = 0; j < 16; ++j) {
-                obj = D_800F45E0[j];
+                obj = vs_battle_cubes[j];
                 if (obj != NULL && obj->unk0.position.vx == x
                     && obj->unk0.position.vz == z && obj->unk0.position.vy - 0x80 < h) {
                     h = obj->unk0.position.vy - 0x80;
@@ -1225,7 +1225,7 @@ int func_800A3760(int arg0, int arg1, int arg2)
 int func_800A38E0(int actorSlot)
 {
     D_800F4538_t* actor = D_800F4538[actorSlot];
-    D_800F45E0_t* object;
+    Cube* object;
     int direction;
     int x;
     int z;
@@ -1275,7 +1275,7 @@ int func_800A38E0(int actorSlot)
     if (actor->unk5AC_3) {
         x = x * 128 + 64;
         objectSlot = actor->unk0.unk13;
-        object = D_800F45E0[objectSlot];
+        object = vs_battle_cubes[objectSlot];
         z = z * 128 + 64;
 
         if (object->unk0.unk1A != 0) {
@@ -1305,7 +1305,7 @@ int func_800A38E0(int actorSlot)
         return -1;
     }
 
-    object = D_800F45E0[found];
+    object = vs_battle_cubes[found];
     objectSlot = found;
 
     if (object->cubeState.magnetState == 1) {
@@ -1361,7 +1361,7 @@ static int func_800A3BC4(int arg0, int arg1)
     return (temp_v0 << 0x11) >> 0x11;
 }
 
-D_800F4538_t* func_800A3C00(D_800F45E0_t* arg0, u_int arg1)
+D_800F4538_t* func_800A3C00(Cube* arg0, u_int arg1)
 {
     return func_800A3C34(
         arg0->unk0.currentTile.x, arg0->unk0.currentTile.z, arg0->unk0.position.vy, arg1);
@@ -1394,7 +1394,7 @@ static D_800F4538_t* func_800A3C34(int arg0, int arg1, int arg2, int arg3)
             continue;
         }
         if ((i == 0) && actor->unk5AC_28) {
-            D_800F45E0_t* temp_v1 = D_800F45E0[actor->unk5AC_28];
+            Cube* temp_v1 = vs_battle_cubes[actor->unk5AC_28];
             if (((u_int)arg0 == temp_v1->unk0.currentTile.x)
                 && ((u_int)arg1 == temp_v1->unk0.currentTile.z)) {
                 return actor;
@@ -1435,7 +1435,7 @@ int func_800A3E6C(int actorSlot)
     SVECTOR position;
     vs_TilePosition tile;
     D_800F4538_t* actor = D_800F4538[actorSlot];
-    D_800F45E0_t* object;
+    Cube* object;
     int objectSlot;
     int height;
     int step;
@@ -1452,7 +1452,7 @@ int func_800A3E6C(int actorSlot)
         return -1;
     }
 
-    object = D_800F45E0[objectSlot];
+    object = vs_battle_cubes[objectSlot];
     object->unk0.unk34.pad = D_800F49E8;
     D_800E90A8 = objectSlot;
     height = actor->unk0.position.vy - object->unk0.position.vy;
@@ -1543,7 +1543,7 @@ int func_800A3E6C(int actorSlot)
 
 void func_800A41D0(D_800F4538_t* actor, int mode)
 {
-    D_800F45E0_t* object = D_800F45E0[D_800E90A8];
+    Cube* object = vs_battle_cubes[D_800E90A8];
     int direction;
     int step;
     int facing;
@@ -1735,9 +1735,9 @@ int func_800A47C4(void)
     int i;
 
     for (i = 0; i < 16; ++i) {
-        D_800F45E0_t* temp_v1 = D_800F45E0[i];
-        if ((D_800F45E0[i] != NULL) && !D_800F45E0[i]->unk0.skip && !temp_v1->unk0.unk9_0
-            && temp_v1->unk0.unk1A) {
+        Cube* temp_v1 = vs_battle_cubes[i];
+        if ((vs_battle_cubes[i] != NULL) && !vs_battle_cubes[i]->unk0.skip
+            && !temp_v1->unk0.unk9_0 && temp_v1->unk0.unk1A) {
             return 1;
         }
     }
@@ -1897,8 +1897,8 @@ void func_800A4D8C(void)
     int i;
 
     for (i = 0; i < 16; ++i) {
-        if ((D_800F45E0[i] != NULL) && (D_800F45E0[i]->unk0.nBones != 0)) {
-            func_800B0908(D_800F45E0[i], vs_gametime_vblanksPerFrame / 2);
+        if ((vs_battle_cubes[i] != NULL) && (vs_battle_cubes[i]->unk0.nBones != 0)) {
+            func_800B0908(vs_battle_cubes[i], vs_gametime_vblanksPerFrame / 2);
         }
     }
     for (i = 0; i < 17; ++i) {
@@ -2552,9 +2552,9 @@ check_move:
             actor->unk6EC = D_800F4B08.vy;
 
             if ((actor->unk5AC_28 != 0)
-                && (D_800F45E0[actor->unk5AC_28]->unk0.unk1A == 253)) {
-                for (tmp = D_800F45E0[actor->unk5AC_28]->cubeState.animFrame; tmp < 15;
-                    ++tmp) {
+                && (vs_battle_cubes[actor->unk5AC_28]->unk0.unk1A == 253)) {
+                for (tmp = vs_battle_cubes[actor->unk5AC_28]->cubeState.animFrame;
+                    tmp < 15; ++tmp) {
                     delta.vy += D_800E91AC[tmp];
                     actor->unk6EC += D_800E91AC[tmp];
                 }

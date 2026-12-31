@@ -263,10 +263,10 @@ int vs_mainMenu_getTileActorOffset(u_int arg0, u_int arg1, int* arg2)
     int i;
     int var_t2 = 0;
     int ret = 0;
-    D_800F45E0_t** var_t0 = D_800F45E0;
+    Cube** var_t0 = vs_battle_cubes;
 
     for (i = 0; i < 16; ++i) {
-        D_800F45E0_t* temp_v1 = var_t0[i];
+        Cube* temp_v1 = var_t0[i];
         if ((var_t0[i] != 0)
             && ((((!var_t0[i]->unk0.skip) && (!temp_v1->unk0.unk9_0))
                     && (temp_v1->unk0.unk1A == 0))
@@ -287,11 +287,11 @@ int vs_mainMenu_getTileActorOffset(u_int arg0, u_int arg1, int* arg2)
 static UNUSED int func_800FA238(u_int arg0, u_int arg1, int arg2)
 {
     int i;
-    D_800F45E0_t** var_t0 = D_800F45E0;
+    Cube** var_t0 = vs_battle_cubes;
     int new_var = arg2 + 0x80;
 
     for (i = 0; i < 16; ++i) {
-        D_800F45E0_t* temp_v1 = var_t0[i];
+        Cube* temp_v1 = var_t0[i];
 
         if (var_t0[i] && !var_t0[i]->unk0.skip && !temp_v1->unk0.unk9_0
             && (temp_v1->unk0.currentTile.x == arg0)

@@ -299,8 +299,8 @@ typedef struct {
 
 typedef struct {
     ActorAndStats unk0;
-    D_800F45E0_t unk9B4;
-} ObjectActor_dat;
+    Cube unk9B4;
+} CubeActor_dat;
 
 typedef struct {
     ActorAndStats unk0;

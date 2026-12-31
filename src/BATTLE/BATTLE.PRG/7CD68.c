@@ -326,7 +326,7 @@ int func_800E6178(Actor* actor, short arg1)
     }
 
     if (actor->modelType == actorModelCube) {
-        D_800F45E0_t* object = (D_800F45E0_t*)actor->entity;
+        Cube* object = (Cube*)actor->entity;
 
         if (object->cubeState.cubeType == cubePush
             || object->cubeState.cubeType == cubeCarry) {

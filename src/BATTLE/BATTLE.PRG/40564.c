@@ -270,7 +270,7 @@ int func_800A91DC(u_int arg0, u_int arg1, int arg2)
     int var_t3 = 0;
 
     for (i = 0; i < 16; ++i) {
-        D_800F45E0_t* temp_v1 = D_800F45E0[i];
+        Cube* temp_v1 = vs_battle_cubes[i];
         if ((temp_v1 != NULL) && !(temp_v1->unk0.skip)
             && ((arg2 == 0) || (temp_v1->unk0.unk1A == 0))
             && (temp_v1->unk0.unk12 == actorSlotNone)
@@ -300,7 +300,7 @@ inline int func_800A92B8(u_int arg0, u_int arg1)
 
     for (i = 0; i < 16; ++i) {
 
-        D_800F45E0_t* temp_v1 = D_800F45E0[i];
+        Cube* temp_v1 = vs_battle_cubes[i];
 
         if (temp_v1 == NULL) {
             continue;
@@ -1599,7 +1599,7 @@ void func_800AB4F0(D_800F4538_t* actor)
     }
 }
 
-void func_800AB788(D_800F4538_t* actor, D_800F45E0_t* object, int arg2)
+void func_800AB788(D_800F4538_t* actor, Cube* object, int arg2)
 {
     D_800F4538_unk64* state;
     int count;
@@ -1723,7 +1723,7 @@ void func_800AB9A4(void* entity)
     SVECTOR p0;
     SVECTOR p1;
     u_short* frames;
-    D_800F45E0_t* object;
+    Cube* object;
     u_short* colors;
     int count;
     vs_WepModels* wep;
@@ -1782,7 +1782,7 @@ void func_800AB9A4(void* entity)
         reference = &actor->unk1424[doubleClut];
 
     } else {
-        object = (D_800F45E0_t*)actor;
+        object = (Cube*)actor;
         doubleClut = 0;
         count = 0x10;
         colors = object->unk14C;
@@ -1879,7 +1879,7 @@ void func_800AB9A4(void* entity)
     case 4:
         if (actor->unk5AC_3) {
 
-            object = D_800F45E0[actor->unk0.unk13];
+            object = vs_battle_cubes[actor->unk0.unk13];
 
             getActorPoint(object->unk0.unk12, 0xF0, &p0, 1);
             getActorPoint(object->unk0.unk12, 0xF1, &p1, 1);
@@ -2519,9 +2519,9 @@ void func_800AC690(int actorSlot, D_800F4538_t* actor)
                 int drop;
 
             land:
-                if (D_800F49F8 != 0 && D_800F45E0[D_800F49F8]->unk0.unk1A != 0) {
+                if (D_800F49F8 != 0 && vs_battle_cubes[D_800F49F8]->unk0.unk1A != 0) {
                     actor->unk0.position.vy =
-                        D_800F45E0[D_800F49F8]->unk0.position.vy - 0x80;
+                        vs_battle_cubes[D_800F49F8]->unk0.position.vy - 0x80;
                     break;
                 }
 

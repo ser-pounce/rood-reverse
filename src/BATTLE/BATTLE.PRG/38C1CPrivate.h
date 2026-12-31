@@ -71,7 +71,7 @@ void func_800A48CC(int, int, int);
 void func_800A4D8C(void);
 void func_800A30A0(int, func_80089888_t*, int, int);
 void func_800A35A8(void);
-D_800F4538_t* func_800A3C00(D_800F45E0_t* arg0, u_int arg1);
+D_800F4538_t* func_800A3C00(Cube* arg0, u_int arg1);
 void func_800A4828(int, MATRIX*);
 void func_800A525C(D_800F4538_t* arg0);
 int func_800A6EE8(SVECTOR* position, int dx, int dz, int mode);

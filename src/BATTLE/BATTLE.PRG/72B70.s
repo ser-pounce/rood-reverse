@@ -663,7 +663,7 @@ glabel func_800DBC60
     lw         $v1, 0xC($a1)
     bnez       $v0, .L800DBCA4
      lw        $v0, 0x4($a1)
-    la         $t1, D_800F45E0
+    la         $t1, vs_battle_cubes
     lw         $t0, 0x10($a1)
     and        $v1, 0xF
     srl        $t0, 4
@@ -723,7 +723,7 @@ glabel func_800DBCEC
     addiu      $v0, $v0, %lo(D_800F4538)
     addu       $v0, $t1
     lw         $v0, 0x0($v0)
-    la         $v1, D_800F45E0
+    la         $v1, vs_battle_cubes
     sll        $a1, 2
     addu       $v1, $a1
     lw         $v1, 0x0($v1)
@@ -762,7 +762,7 @@ glabel func_800DBD80
     sll        $v0, 2
     addu       $t0, $v0, $a0
     lw         $t5, 0x1E4($t0)
-    la         $v1, D_800F45E0
+    la         $v1, vs_battle_cubes
     addu       $v1, $v0
     lw         $v1, 0x0($v1)
     nop

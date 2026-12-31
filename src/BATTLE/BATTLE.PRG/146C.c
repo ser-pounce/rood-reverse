@@ -188,7 +188,7 @@ typedef struct {
     u_char direction;
     u_short model;
     u_char unk10[0x18];
-} MpdObjectSpawn;
+} MpdCubeSpawn;
 
 int loadMpdRoomSection(int, void* data);
 static void updateCulledGeometry(int, vs_TilePosition*);
@@ -5969,7 +5969,7 @@ Actor* func_800765B0(
     vs_ObjectData objData;
     int i;
     int var_v1_2;
-    ObjectActor_dat* temp_v0;
+    CubeActor_dat* temp_v0;
 
     if (index == 0xFF) {
         for (i = 2; i < 16; ++i) {
@@ -15042,7 +15042,7 @@ void func_80089114(void)
 
     for (i = 0; i < zoneContext.mpdEnemyCount; ++i) {
         enemy = &zoneContext.mpdEnemies[i];
-        actorSlot = (enemy->type == 0) ? enemy->slot : ((MpdObjectSpawn*)enemy)->slot;
+        actorSlot = (enemy->type == 0) ? enemy->slot : ((MpdCubeSpawn*)enemy)->slot;
 
         if (actorSlot < 16) {
             slots[actorSlot] = 1;
@@ -15208,16 +15208,16 @@ void func_80089114(void)
                 }
             }
         } else {
-            u_int flag = getStateFlag(((MpdObjectSpawn*)enemy)->flag & 0x3FF);
+            u_int flag = getStateFlag(((MpdCubeSpawn*)enemy)->flag & 0x3FF);
             u_int model;
-            u_int max = ((MpdObjectSpawn*)enemy)->flagMax;
+            u_int max = ((MpdCubeSpawn*)enemy)->flagMax;
 
-            if ((flag >= ((MpdObjectSpawn*)enemy)->flagMin) && (flag <= max)) {
-                data.x = ((MpdObjectSpawn*)enemy)->x;
-                data.z = ((MpdObjectSpawn*)enemy)->z;
-                data.surface = ((MpdObjectSpawn*)enemy)->y;
-                data.extra = ((MpdObjectSpawn*)enemy)->direction * 64;
-                actorSlot = ((MpdObjectSpawn*)enemy)->slot;
+            if ((flag >= ((MpdCubeSpawn*)enemy)->flagMin) && (flag <= max)) {
+                data.x = ((MpdCubeSpawn*)enemy)->x;
+                data.z = ((MpdCubeSpawn*)enemy)->z;
+                data.surface = ((MpdCubeSpawn*)enemy)->y;
+                data.extra = ((MpdCubeSpawn*)enemy)->direction * 64;
+                actorSlot = ((MpdCubeSpawn*)enemy)->slot;
 
                 if (actorSlot == actorSlotNone) {
                     for (j = 2; j < 16; ++j) {
@@ -15232,7 +15232,7 @@ void func_80089114(void)
                     }
                 }
 
-                param = ((MpdObjectSpawn*)enemy)->model;
+                param = ((MpdCubeSpawn*)enemy)->model;
                 model = param;
                 func_800765B0(actorSlot, (model >> 12) | (model & 0xF00), &data,
                     ((model >> 3) & 0x1C) | (data.extra / 64), 0);

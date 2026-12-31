@@ -919,7 +919,7 @@ void func_800DEB10(ActionOutcome* arg0)
                 ActionEffects* elem = &arg0->targetEffects[j];
 
                 if (elem->kind == 0) {
-                    D_800F45E0_t* actor = D_800F45E0[elem->affected.actor.slot];
+                    Cube* actor = vs_battle_cubes[elem->affected.actor.slot];
 
                     if ((actor == NULL)
                         || (((1 << cubePush | 1 << cubeCarry)

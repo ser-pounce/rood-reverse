@@ -10,7 +10,7 @@ void func_800AE68C(int arg0, int arg1);
 void func_800AE6C0(D_800F4538_t*, int, int);
 void func_800AE7D8(void* arg0, int arg1, int arg2);
 void func_800B07DC(D_800F4538_t*);
-void func_800B0908(D_800F45E0_t* object, UNUSED int arg1);
+void func_800B0908(Cube* object, UNUSED int arg1);
 int func_800B13CC(u_int arg0, u_int arg1, int arg2);
 void func_800AEF94(MATRIX*);
 

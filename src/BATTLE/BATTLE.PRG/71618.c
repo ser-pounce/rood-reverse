@@ -514,10 +514,10 @@ int func_800DAD9C(func_800E78F4_t* arg0)
             Actor* actor = D_800F58BC->unk28[j];
 
             if (actor != NULL) {
-                D_800F45E0_t* model;
+                Cube* model;
 
                 entry->unkC_0 = actor->slot;
-                model = D_800F45E0[actor->slot];
+                model = vs_battle_cubes[actor->slot];
 
                 if (model->unk0.unk12 && model->unk0.unk1A == 0
                     && func_800DAC80(arg0, entry)) {

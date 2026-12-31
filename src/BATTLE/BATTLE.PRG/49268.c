@@ -12,7 +12,7 @@
 #include "vs_inline_c.h"
 #include <inline_c.h>
 
-void func_800B1A68(D_800F45E0_t* object, MATRIX* camera)
+void func_800B1A68(Cube* object, MATRIX* camera)
 {
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
     u_int attachment;

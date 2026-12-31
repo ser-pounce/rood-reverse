@@ -524,7 +524,7 @@ alabel func_800E6C34
     la         $v0, vs_battle_actors
     addu       $v0, $t1
     lw         $v0, 0x0($v0)
-    la         $t2, D_800F45E0
+    la         $t2, vs_battle_cubes
     beqz       $v0, 12f
      nop
     lbu        $v0, 0x1C($v0)

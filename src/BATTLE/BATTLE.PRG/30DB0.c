@@ -47,7 +47,7 @@ void loadMaterialPalette(int index, int material);
 void func_8009CAEC(D_800F4538_t* arg0, int arg1);
 static int getPitchToTarget(D_800F4538_t*, SVECTOR*);
 void func_8009E700(int, int);
-int func_8009F794(D_800F45E0_t* arg0);
+int func_8009F794(Cube* arg0);
 void setActorSfxOverride(int, SfxOverride*);
 void func_8009FD38(D_800F4538_t* arg0);
 void func_800A06B8(D_800F4538_t*, int);
@@ -370,7 +370,7 @@ int D_800F457C;
 int D_800F4580;
 vs_WepModels* vs_battle_wepModels[20];
 int D_800F45D8;
-D_800F45E0_t* D_800F45E0[16];
+Cube* vs_battle_cubes[16];
 WepModelOffsets* vs_battle_commonWepBuffs[2];
 short D_800F4628[4][16];
 TexInfo D_800F46A8[24];
@@ -527,8 +527,8 @@ int func_80099900(vs_ObjectData* arg0)
 
     for (i = 0; i < 16; ++i) {
         if ((i != arg0->index)
-            && ((D_800F45E0[i] != NULL)
-                && (D_800F45E0[i]->cubeState.cubeType == arg0->param.cubeType))) {
+            && ((vs_battle_cubes[i] != NULL)
+                && (vs_battle_cubes[i]->cubeState.cubeType == arg0->param.cubeType))) {
             arg0->dataAddr = i;
             return 1;
         }
@@ -540,20 +540,20 @@ void func_80099960(void* arg0) { vs_main_memcpy(&D_800F4448, arg0, 0xE0); }
 
 int func_8009998C(vs_ObjectData* arg0)
 {
-    D_800F45E0_t* temp_a0;
+    Cube* temp_a0;
     int temp_s0;
     int j;
     int var_v0_2;
     u_short* var_s0;
     int i;
-    D_800F45E0_t* s1;
+    Cube* s1;
     ModelBlobHeader* blob;
 
-    if (D_800F45E0[arg0->index] != NULL) {
+    if (vs_battle_cubes[arg0->index] != NULL) {
         return -3;
     }
 
-    s1 = D_800F45E0[arg0->index] = arg0->unk4;
+    s1 = vs_battle_cubes[arg0->index] = arg0->unk4;
 
     if (s1 == NULL) {
         return -2;
@@ -562,8 +562,8 @@ int func_8009998C(vs_ObjectData* arg0)
     memset(s1, 0, 0x178);
 
     for (i = 0; i < 16; ++i) {
-        if ((i != arg0->index) && (D_800F45E0[i] != NULL)
-            && (D_800F45E0[i]->cubeState.cubeType == arg0->param.cubeType)) {
+        if ((i != arg0->index) && (vs_battle_cubes[i] != NULL)
+            && (vs_battle_cubes[i]->cubeState.cubeType == arg0->param.cubeType)) {
             arg0->dataAddr = i;
             var_v0_2 = 1;
             goto exit;
@@ -572,7 +572,7 @@ int func_8009998C(vs_ObjectData* arg0)
     var_v0_2 = 0;
 exit:
     if (var_v0_2 != 0) {
-        vs_main_memcpy(s1, D_800F45E0[arg0->dataAddr], 0x178);
+        vs_main_memcpy(s1, vs_battle_cubes[arg0->dataAddr], 0x178);
     } else {
         blob = D_800E8FB4[D_800E919C[arg0->param.cubeType]];
         *(int*)&s1->unk0 = *(int*)&blob->counts;
@@ -630,7 +630,7 @@ exit:
     if (s1->cubeState.cubeType > cubeCarry) {
 
         for (j = 0; j < arg0->index; ++j) {
-            temp_a0 = D_800F45E0[j];
+            temp_a0 = vs_battle_cubes[j];
             if ((temp_a0 != NULL)
                 && VS_TILE_EQ(temp_a0->unk0.currentTile, s1->unk0.currentTile)
                 && (temp_a0->unk0.position.vy == (s1->unk0.position.vy + 0x80))
@@ -652,7 +652,7 @@ exit:
 int func_80099D6C(int actorSlot)
 {
     vs_ObjectData sp10;
-    D_800F45E0_t* temp_s0;
+    Cube* temp_s0;
     int i;
     int found;
 
@@ -660,7 +660,7 @@ int func_80099D6C(int actorSlot)
         return -1;
     }
 
-    temp_s0 = D_800F45E0[actorSlot];
+    temp_s0 = vs_battle_cubes[actorSlot];
 
     if (temp_s0 == NULL) {
         return -1;
@@ -675,8 +675,8 @@ int func_80099D6C(int actorSlot)
 
     for (i = 0; i < 16; ++i) {
         vs_ObjectData* a2 = &sp10;
-        if ((i != a2->index) && (D_800F45E0[i] != NULL)
-            && (D_800F45E0[i]->cubeState.cubeType == a2->param.cubeType)) {
+        if ((i != a2->index) && (vs_battle_cubes[i] != NULL)
+            && (vs_battle_cubes[i]->cubeState.cubeType == a2->param.cubeType)) {
             a2->dataAddr = i;
             found = 1;
             goto exit;
@@ -691,7 +691,7 @@ exit:
     }
 
     func_800E68A0(temp_s0);
-    D_800F45E0[actorSlot] = NULL;
+    vs_battle_cubes[actorSlot] = NULL;
     return 0;
 }
 
@@ -2972,7 +2972,7 @@ int func_8009E4B0(int arg0)
     D_800F4538_t* temp_a1 = D_800F4538[arg0];
 
     if (temp_a1 == NULL) {
-        if (D_800F45E0[arg0] == NULL) {
+        if (vs_battle_cubes[arg0] == NULL) {
             return -1;
         }
         return 0;
@@ -3082,7 +3082,7 @@ void func_8009E700(int actorSlot, int animation)
     int distance;
 
     if (actor == NULL) {
-        D_800F45E0_t* object = D_800F45E0[actorSlot];
+        Cube* object = vs_battle_cubes[actorSlot];
 
         if (object != NULL && (object->unk0.unk1A == 0xF9 || object->unk0.unk1A == 0xFF)
             && object->cubeState.animFrame == 0) {
@@ -3614,7 +3614,7 @@ void startActorDeath(int actorSlot, void* context, int animate)
             startActorDeath(actor->unk17FD, context, animate);
         }
     } else {
-        D_800F45E0_t* object = D_800F45E0[actorSlot];
+        Cube* object = vs_battle_cubes[actorSlot];
 
         if (object != NULL) {
             object->unk0.unk1A = 0xF7;
@@ -3630,14 +3630,14 @@ void func_8009F530(int actorSlot)
     int temp_s4;
     int temp_v0;
     int i;
-    D_800F45E0_t* temp_s0 = D_800F45E0[actorSlot];
+    Cube* temp_s0 = vs_battle_cubes[actorSlot];
 
     temp_s0->cubeState.isDestroyed = 1;
     temp_s4 = func_800A91DC(temp_s0->unk0.currentTile.x, temp_s0->unk0.currentTile.z, 0);
     temp_v0 = func_8009F794(temp_s0);
 
     if (temp_v0 != -1) {
-        D_800F45E0_t* temp_s1 = D_800F45E0[temp_v0];
+        Cube* temp_s1 = vs_battle_cubes[temp_v0];
         temp_s1->unk0.unk34.vy = 0;
         temp_s1->unk0.unk1A = 0xFC;
         func_800E68A0(temp_s1);
@@ -3647,7 +3647,7 @@ void func_8009F530(int actorSlot)
         }
 
         for (i = 0; i < 16; ++i) {
-            temp_s0 = D_800F45E0[i];
+            temp_s0 = vs_battle_cubes[i];
             if ((temp_s0 != NULL) && (temp_s0 != temp_s1) && !(temp_s0->unk0.skip)) {
                 temp_s0->cubeState.carrierActorSlot = actorSlotNone;
                 if ((temp_s0->unk0.unk1A == 0) && !(temp_s0->cubeState.isDestroyed)
@@ -3668,7 +3668,7 @@ void func_8009F530(int actorSlot)
 
     i = 0;
 
-    while ((temp_v0_2 = func_800A3C00(D_800F45E0[temp_s4], i))) {
+    while ((temp_v0_2 = func_800A3C00(vs_battle_cubes[temp_s4], i))) {
 
         if ((temp_v0_2->unk0.unkA_0) != 3) {
             *(int*)&temp_v0_2->unk0.unk34 = 0;
@@ -3693,9 +3693,9 @@ void func_8009F530(int actorSlot)
     }
 }
 
-int func_8009F794(D_800F45E0_t* arg0)
+int func_8009F794(Cube* arg0)
 {
-    D_800F45E0_t* other;
+    Cube* other;
     int otherHeight;
     int bestHeight;
     int i;
@@ -3707,7 +3707,7 @@ int func_8009F794(D_800F45E0_t* arg0)
     tile = arg0->unk0.currentTile;
 
     for (i = 0; i < 16; ++i) {
-        other = D_800F45E0[i];
+        other = vs_battle_cubes[i];
         if ((other != NULL) && !(other->unk0.skip) && (other->unk0.unk1A == 0)
             && !(other->cubeState.isDestroyed) && (other->unk0.unk12 == actorSlotNone)
             && VS_TILE_EQ(tile, other->unk0.currentTile)) {
@@ -3723,7 +3723,7 @@ int func_8009F794(D_800F45E0_t* arg0)
 
 int func_8009F858(int arg0)
 {
-    D_800F45E0_t* temp_a0 = D_800F45E0[arg0];
+    Cube* temp_a0 = vs_battle_cubes[arg0];
 
     if (temp_a0 == NULL) {
         return -1;
@@ -3926,14 +3926,14 @@ void func_8009FD38(D_800F4538_t* arg0)
 int func_8009FD5C(int arg0, int arg1, int arg2)
 {
     UNUSED int _[2];
-    D_800F45E0_t* temp_t0;
+    Cube* temp_t0;
     D_800F4538_unk64* var_s0;
     D_800F4538_t* temp_a3 = D_800F4538[arg0];
 
     if (temp_a3 != NULL) {
         var_s0 = &temp_a3->unk0.unk64;
     } else {
-        temp_t0 = D_800F45E0[arg0];
+        temp_t0 = vs_battle_cubes[arg0];
         if (temp_t0 == NULL) {
             return -1;
         }
@@ -3967,10 +3967,10 @@ int func_8009FE74(int arg0, int arg1)
     u_char* a0;
 
     if (temp_v0 == NULL) {
-        if (D_800F45E0[arg0] == NULL) {
+        if (vs_battle_cubes[arg0] == NULL) {
             return -1;
         }
-        a0 = (u_char*)D_800F45E0[arg0] + 0x64;
+        a0 = (u_char*)vs_battle_cubes[arg0] + 0x64;
     } else {
         a0 = (u_char*)temp_v0 + 0x64;
     }
@@ -4031,7 +4031,7 @@ int detachActor(int arg0, int arg1)
 
 int func_800A0024(int arg0, vs_ActorPosition* arg1)
 {
-    D_800F45E0_t* temp_s0;
+    Cube* temp_s0;
     int var_v0_2;
 
     // BUG: Check performed on garbage
@@ -4039,7 +4039,7 @@ int func_800A0024(int arg0, vs_ActorPosition* arg1)
         return -1;
     }
 
-    temp_s0 = D_800F45E0[arg0];
+    temp_s0 = vs_battle_cubes[arg0];
 
     if (temp_s0->unk0.unk12 != actorSlotNone) {
         return -1;
@@ -4068,7 +4068,7 @@ int func_800A0024(int arg0, vs_ActorPosition* arg1)
 
 int func_800A0104(int index, int orientation)
 {
-    D_800F45E0_t* obj = D_800F45E0[index];
+    Cube* obj = vs_battle_cubes[index];
 
     if ((obj == NULL) || (obj->cubeState.cubeType >= cubePush)) {
         return -1;
@@ -4353,7 +4353,7 @@ void vs_battle_setActorFlags(int actorSlot, int flags)
     D_800F4538_t* temp_t0 = D_800F4538[actorSlot];
 
     if (temp_t0 == NULL) {
-        D_800F45E0_t* temp_a0 = D_800F45E0[actorSlot];
+        Cube* temp_a0 = vs_battle_cubes[actorSlot];
         if (temp_a0 != NULL) {
             temp_a0->unk0.skip = (flags & 1) ^ 1;
             temp_a0->unk0.visible = flags >> 1;
@@ -4470,7 +4470,7 @@ u_int vs_battle_getActorFlags(int actorSlot)
     D_800F49E0 = 0;
 
     if (temp_a1 == NULL) {
-        D_800F45E0_t* temp_v1 = D_800F45E0[actorSlot];
+        Cube* temp_v1 = vs_battle_cubes[actorSlot];
         if (temp_v1 != NULL) {
             if (!(temp_v1->unk0.skip)) {
                 D_800F49E0 = 1;
@@ -4657,7 +4657,7 @@ int getActorScreenPoint(int actorSlot, int id, SVECTOR* screenXyz, int point)
         D_800F4538_t* actor = D_800F4538[actorSlot];
 
         if (actor == NULL) {
-            D_800F45E0_t* object = D_800F45E0[actorSlot];
+            Cube* object = vs_battle_cubes[actorSlot];
             if (object == NULL) {
                 return -1;
             }

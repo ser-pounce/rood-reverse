@@ -175,7 +175,7 @@ typedef struct {
 } WepModelOffsets;
 
 /**
- * The start of an actor, D_800F4538_t. An object, D_800F45E0_t, starts with a copy of
+ * The start of an actor, D_800F4538_t. An object, Cube, starts with a copy of
  * this, and code that handles both kinds reads the object's through this type.
  */
 typedef struct {
@@ -510,12 +510,12 @@ typedef struct {
     u_short unk12C[16];
     u_short unk14C[16];
     CubeState cubeState;
-} D_800F45E0_t;
+} Cube;
 
-/** Gets the start of the actor or object with the given id, or NULL if there is none. */
+/** Gets the start of the actor or cube in the given slot, or NULL if there is none. */
 #define getEntityBase(actorSlot)                                                       \
     (D_800F4538[actorSlot] ? &D_800F4538[actorSlot]->unk0                              \
-                         : &D_800F45E0[actorSlot]->unk0)
+                         : &vs_battle_cubes[actorSlot]->unk0)
 
-/** Gets the bones, which follow the start in both an actor and an object. */
+/** Gets the bones, which follow the start in both an actor and a cube. */
 #define getEntityBones(base) ((MATRIX*)((base) + 1))

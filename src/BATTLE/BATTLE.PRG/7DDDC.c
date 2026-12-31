@@ -126,7 +126,7 @@ void func_800E685C(int actorSlot, int arg1, int arg2)
     }
 }
 
-void func_800E6898(D_800F45E0_t* object)
+void func_800E6898(Cube* object)
 {
     vs_TilePosition* tile = &object->unk0.currentTile;
     u_short* cell;
@@ -142,7 +142,7 @@ void func_800E6898(D_800F45E0_t* object)
     *cell += 0x400;
 }
 
-void func_800E68A0(D_800F45E0_t* object)
+void func_800E68A0(Cube* object)
 {
     vs_TilePosition* tile = &object->unk0.currentTile;
     u_short* cell;
@@ -303,7 +303,7 @@ int func_800E6C34(SVECTOR* from, SVECTOR* to, SVECTOR* out, int self)
 
         for (i = 0; i < 16; ++i) {
             Actor* actor = vs_battle_actors[i];
-            D_800F45E0_t* object;
+            Cube* object;
             D_800F4538_t* entity;
             SVECTOR* position;
             int radius;
@@ -316,7 +316,7 @@ int func_800E6C34(SVECTOR* from, SVECTOR* to, SVECTOR* out, int self)
                 continue;
             }
 
-            object = D_800F45E0[i];
+            object = vs_battle_cubes[i];
 
             if (object != NULL) {
                 if (object->unk0.unk12 == 0 || (object->unk0.unk1A & 0xFF) != 0) {

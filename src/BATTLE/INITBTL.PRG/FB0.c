@@ -63,7 +63,7 @@ void func_800FA7B0(void)
     }
 
     for (i = 0; i < 16; ++i) {
-        D_800F45E0[i] = NULL;
+        vs_battle_cubes[i] = NULL;
     }
 
     D_800E8F2C = 0;

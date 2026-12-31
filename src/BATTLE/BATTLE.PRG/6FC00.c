@@ -232,7 +232,7 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
     arg0->unk1E4[actorSlot] = func_800E4624(&arg0->unk4C,
         &vs_battle_actors[actorSlot]->entity->position, arg0->unk82, height);
 
-    if (D_800F45E0[actorSlot]
+    if (vs_battle_cubes[actorSlot]
         || ((object = vs_battle_actors[actorSlot]->entity),
             ((object->currentTile.x == arg0->unk34.x)
                 && (object->currentTile.z == arg0->unk34.z)))

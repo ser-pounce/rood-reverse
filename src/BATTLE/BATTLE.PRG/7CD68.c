@@ -424,7 +424,7 @@ int func_800E6178(Actor* actor, short arg1)
             state->unk170 = model->unk0.currentTile;
             func_800DEEFC(state, 12);
         } else if ((arg1 < 0) || ((arg1 << 26) >= 0)) {
-            if (actor->unk1F) {
+            if (actor->initialPose) {
                 func_800DEEFC(state, 1);
                 state->unk12D = 1;
             }

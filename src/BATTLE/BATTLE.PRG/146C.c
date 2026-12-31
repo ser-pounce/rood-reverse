@@ -6656,7 +6656,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         }
 
         actor->disposition = spawn->disposition;
-        actor->unk1F = spawn->unk26;
+        actor->initialPose = spawn->initialPose;
         actor->unk27 = spawn->index;
         actor->unk29 = 0;
         actor->defeated = 0;
@@ -6699,7 +6699,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         }
 
         if (i == 0) {
-            func_8009DF3C(id, spawn->unk26);
+            func_8009DF3C(id, spawn->initialPose);
         } else {
             func_8009DF3C(id, 0);
         }

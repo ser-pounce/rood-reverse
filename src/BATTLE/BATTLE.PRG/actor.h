@@ -259,7 +259,7 @@ typedef struct Actor {
     u_short actorTypeId;
     u_short role;
     u_char disposition;
-    u_char unk1F;
+    u_char initialPose;
     int weaponDrawn;
     u_char unk24;
     u_char equippedWeaponCategory;

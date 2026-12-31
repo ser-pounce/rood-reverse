@@ -184,12 +184,14 @@ enum ActorCommand {
     actorCommandLimbAction = 24,
 };
 
+enum { actorTargetNone = 16 };
+
 typedef struct Actor {
     struct Actor* next;
     int slot;
     u_char commandState;
     u_char command;
-    u_char unkA;
+    u_char targetActorId;
     u_char unkB_0 : 2;
     u_char unkB_2 : 2;
     u_char unkB_4 : 4;

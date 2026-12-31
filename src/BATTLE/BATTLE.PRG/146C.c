@@ -5547,7 +5547,7 @@ int func_80075554(void)
             state = 0;
             break;
         case actorCommandIdle:
-            if (actor->unkA >= 16) {
+            if (actor->targetActorId >= actorTargetNone) {
                 func_8009E614(i);
             } else {
                 func_8009E5C4(i);
@@ -5570,11 +5570,11 @@ int func_80075554(void)
         case actorCommandMoveAtSpeed:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->unkA >= 16) {
+            if (actor->targetActorId >= actorTargetNone) {
                 func_800B64CC(i, actor->commandArgs.s16[0],
                     actor->commandArgs.s16[1] << 12, actor->commandArgs.s16[0]);
             } else {
-                vs_battle_getActorPosition(actor->unkA, &target);
+                vs_battle_getActorPosition(actor->targetActorId, &target);
                 angle = ratan2(target.position.vx - position.position.vx,
                             target.position.vz - position.position.vz)
                       + 0x800;
@@ -5595,8 +5595,8 @@ int func_80075554(void)
                 state = actor->stats->walkSpeed << 12;
             }
 
-            if (actor->unkA < 16) {
-                vs_battle_getActorPosition(actor->unkA, &target);
+            if (actor->targetActorId < actorTargetNone) {
+                vs_battle_getActorPosition(actor->targetActorId, &target);
                 angle = ratan2(target.position.vx - position.position.vx,
                             target.position.vz - position.position.vz)
                       + 0x800;
@@ -5662,10 +5662,10 @@ int func_80075554(void)
         case actorCommandTeleportToTile:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->unkA >= 16) {
+            if (actor->targetActorId >= actorTargetNone) {
                 angle = position.position.pad;
             } else {
-                vs_battle_getActorPosition(actor->unkA, &target);
+                vs_battle_getActorPosition(actor->targetActorId, &target);
                 angle = ratan2((target.tile.x - actor->commandArgs.u8[0]) << 12,
                             (target.tile.z - actor->commandArgs.u8[2]) << 12)
                       + 0x800;
@@ -5685,10 +5685,10 @@ int func_80075554(void)
 
             VectorNormalSS((SVECTOR*)actor->commandArgs.s16, &offset);
 
-            if (actor->unkA >= 16) {
+            if (actor->targetActorId >= actorTargetNone) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
-                vs_battle_getActorPosition(actor->unkA, &target);
+                vs_battle_getActorPosition(actor->targetActorId, &target);
                 angle = ratan2(target.position.vx - position.position.vx,
                             target.position.vz - position.position.vz)
                       + 0x800;
@@ -5708,10 +5708,10 @@ int func_80075554(void)
 
             VectorNormalSS((SVECTOR*)actor->commandArgs.s16, &offset);
 
-            if (actor->unkA >= 16) {
+            if (actor->targetActorId >= actorTargetNone) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
-                vs_battle_getActorPosition(actor->unkA, &target);
+                vs_battle_getActorPosition(actor->targetActorId, &target);
                 angle = ratan2(target.position.vx - position.position.vx,
                             target.position.vz - position.position.vz)
                       + 0x800;
@@ -5725,10 +5725,10 @@ int func_80075554(void)
             offset.vy = actor->commandArgs.s32[2] / ONE - position.position.vy;
             offset.vz = actor->commandArgs.s32[1] / ONE - position.position.vz;
 
-            if (actor->unkA >= 16) {
+            if (actor->targetActorId >= actorTargetNone) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
-                vs_battle_getActorPosition(actor->unkA, &target);
+                vs_battle_getActorPosition(actor->targetActorId, &target);
                 angle = ratan2(target.position.vx - position.position.vx,
                             target.position.vz - position.position.vz)
                       + 0x800;
@@ -5752,13 +5752,13 @@ int func_80075554(void)
             state = 0;
             break;
         case actorCommandTakeOff:
-            if (actor->unkA >= 16) {
+            if (actor->targetActorId >= actorTargetNone) {
                 offset.vx = actor->commandArgs.s16[0] / ONE - position.position.vx;
                 offset.vy = actor->commandArgs.s16[1] / ONE - position.position.vy;
                 offset.vz = actor->commandArgs.s16[2] / ONE - position.position.vz;
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
-                vs_battle_getActorPosition(actor->unkA, &target);
+                vs_battle_getActorPosition(actor->targetActorId, &target);
                 angle = ratan2(target.position.vx - position.position.vx,
                             target.position.vz - position.position.vz)
                       + 0x800;
@@ -5768,13 +5768,13 @@ int func_80075554(void)
             state = commandStateExecuting;
             break;
         case actorCommandLand:
-            if (actor->unkA >= 16) {
+            if (actor->targetActorId >= actorTargetNone) {
                 offset.vx = actor->commandArgs.u8[0] / ONE - position.tile.x;
                 offset.vy = actor->commandArgs.u8[1] / ONE - position.tile.surface;
                 offset.vz = actor->commandArgs.u8[2] / ONE - position.tile.z;
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
-                vs_battle_getActorPosition(actor->unkA, &target);
+                vs_battle_getActorPosition(actor->targetActorId, &target);
                 angle = ratan2(target.position.vx - position.position.vx,
                             target.position.vz - position.position.vz)
                       + 0x800;

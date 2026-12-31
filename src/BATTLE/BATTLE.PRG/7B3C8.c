@@ -1131,7 +1131,7 @@ void func_800E5308(void)
 
         copy->unk6 = 1;
         copy->unk1 = 0;
-        copy->unk15C = 16;
+        copy->unk15C = actorTargetNone;
         copy->unk2 = 0;
         copy->unk3 = 0;
         entity = D_800F4538[actor->slot];

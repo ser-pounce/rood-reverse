@@ -265,8 +265,8 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
 
     case 16:
         actor->command = actorCommandTurnHead;
-        actor->commandArgs.u16[0] = arg0->unk188;
-        actor->commandArgs.u16[1] = arg0->unk13A;
+        actor->commandArgs.head.yaw = arg0->unk188;
+        actor->commandArgs.head.speed = arg0->unk13A;
         return;
 
     case 17:

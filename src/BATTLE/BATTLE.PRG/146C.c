@@ -5740,14 +5740,14 @@ int func_80075554(void)
             break;
         case actorCommandTurnHead:
             func_800B64CC(i, position.position.pad, 0, position.position.pad);
-            offset.vy = actor->commandArgs.u16[0];
+            offset.vy = actor->commandArgs.head.yaw;
             offset.vx = 0;
-            setActorLook(i, -4, &offset, actor->commandArgs.s16[1]);
+            setActorLook(i, -4, &offset, actor->commandArgs.head.speed);
             state = 0;
             break;
         case actorCommandSnapHead:
             func_800B64CC(i, position.position.pad, 0, position.position.pad);
-            offset.vy = actor->commandArgs.u16[0];
+            offset.vy = actor->commandArgs.head.yaw;
             offset.vx = 0;
             setActorLook(i, -4, &offset, ONE);
             state = 0;

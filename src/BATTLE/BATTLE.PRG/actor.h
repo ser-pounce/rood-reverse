@@ -273,7 +273,7 @@ typedef struct Actor {
     int weaponDrawn;
     u_char interactable;
     u_char equippedWeaponCategory;
-    u_char unk26;
+    u_char scriptedDefeat;
     u_char unk27;
     u_char defeated;
     u_char unk29;

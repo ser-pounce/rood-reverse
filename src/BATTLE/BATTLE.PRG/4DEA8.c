@@ -6230,7 +6230,7 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
         conditionActorOnTile,
         conditionActorInRectangle,
         conditionFlagVsFlag,
-        conditionUnk16,
+        conditionScriptedDefeat,
         conditionNot = 0xFE,
         conditionsEnd = 0xFF,
     };
@@ -6547,7 +6547,7 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
                 data += 7;
                 break;
 
-            case conditionUnk16:
+            case conditionScriptedDefeat:
                 actorSlot = resolveActorSlot(getShort(data + 1));
 
                 if (actorSlot == 1) {
@@ -6555,7 +6555,7 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
                     break;
                 }
 
-                if (func_8007CFCC(actorSlot) != 0) {
+                if (hasScriptedDefeat(actorSlot) != 0) {
                     conditionMet = 1;
                 }
 

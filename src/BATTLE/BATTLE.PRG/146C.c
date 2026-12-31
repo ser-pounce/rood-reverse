@@ -5132,7 +5132,7 @@ int func_80074A20(int arg0)
         if (vs_battle_actors[arg0]->stats->currentHP == 0) {
             func_80095B7C(arg0, 0);
             vs_battle_actors[arg0]->commandState = commandStateDormant;
-            if (vs_battle_actors[arg0]->unk26 == 0) {
+            if (vs_battle_actors[arg0]->scriptedDefeat == 0) {
                 startActorDeath(arg0, &D_800F19CC->unk29A0.unk8.vec, 1);
                 setActorInactiveFlag(arg0, 1);
                 if ((vs_battle_actors[arg0]->unk27 != 0x80) || (arg0 == 0)) {
@@ -5991,7 +5991,7 @@ Actor* func_800765B0(
         temp_v0->unk0.unk0.unk40 = 0;
         temp_v0->unk0.unk0.slot = index;
         temp_v0->unk0.unk0.next = NULL;
-        temp_v0->unk0.unk0.unk26 = 0;
+        temp_v0->unk0.unk0.scriptedDefeat = 0;
         objData.dataType = objectDataCube;
         objData.index = index;
         objData.unkC = *arg2;
@@ -6304,9 +6304,9 @@ void func_80076F24(
     }
 
     if (arg4 & 0x80) {
-        temp_s0->unk26 = 1;
+        temp_s0->scriptedDefeat = 1;
     } else {
-        temp_s0->unk26 = 0;
+        temp_s0->scriptedDefeat = 0;
     }
 
     temp_s0->interactable = arg4 & 0x1C;
@@ -7370,7 +7370,7 @@ int func_800792E4(int arg0, int arg1, int arg2)
                 requestEvent(eventTriggerForced, 0, 0, 0);
                 func_80073898();
                 ret = 1;
-            } else if (vs_battle_actors[arg1]->unk26 == 0) {
+            } else if (vs_battle_actors[arg1]->scriptedDefeat == 0) {
                 removeActorBySlot(arg1, 1);
             }
         } else {
@@ -9261,10 +9261,10 @@ int countActorsByRole(enum ActorRole role)
     return count;
 }
 
-int func_8007CFCC(int arg0)
+int hasScriptedDefeat(int arg0)
 {
     if (vs_battle_actors[arg0] != 0) {
-        return vs_battle_actors[arg0]->unk26;
+        return vs_battle_actors[arg0]->scriptedDefeat;
     }
     return 0;
 }
@@ -14807,7 +14807,7 @@ int func_80088554(void)
 
                         if (stats->currentHP == 0) {
 
-                            if (temp_s3->unk26 == 0) {
+                            if (temp_s3->scriptedDefeat == 0) {
                                 func_80074A20(i);
                             } else {
 
@@ -15140,7 +15140,7 @@ void func_80089114(void)
                 param = 1;
                 break;
             }
-            if (enemy->unk24) {
+            if (enemy->scriptedDefeat) {
                 param |= 0x80;
             }
 
@@ -18833,7 +18833,7 @@ VS_HIDDEN(unloadEtm);
 VS_HIDDEN(selectEventData);
 VS_HIDDEN(getEmptyObjectDataSlot);
 VS_HIDDEN(getActorSlotByShpId);
-VS_HIDDEN(func_8007CFCC);
+VS_HIDDEN(hasScriptedDefeat);
 VS_HIDDEN(walkActorToCoordinate);
 VS_HIDDEN(isActorWalkDone);
 VS_HIDDEN(setActorAwake);

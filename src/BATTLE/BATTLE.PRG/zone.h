@@ -27,7 +27,7 @@ typedef struct {
     u_char itemCounts[2];
     u_char randomItemDropRate;
     u_char disposition;
-    u_char unk24;
+    u_char scriptedDefeat;
     u_char variant;
     u_char initialPose;
     u_char sceneTest;

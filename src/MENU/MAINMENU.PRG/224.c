@@ -67,7 +67,7 @@ void func_800F9A78(int arg0)
     }
 
     for (i = 0; i < 2; ++i) {
-        vs_WepModels* temp_s0 = vs_battle_wepModels[(temp_s2->unk0.unkF * 2) + i];
+        vs_WepModel* temp_s0 = vs_battle_wepModels[(temp_s2->unk0.unkF * 2) + i];
         if (temp_s0 != 0) {
             temp_v0 = vs_main_allocHeap(sizeof *temp_s0);
             sp10.dataType = objectDataParseWep;
@@ -238,7 +238,7 @@ int func_800F9EB8(MATRIX* arg0)
 
     for (i = 0; i < 2; ++i) {
         int v = i + 2;
-        vs_WepModels* temp_a0 = vs_battle_wepModels[v];
+        vs_WepModel* temp_a0 = vs_battle_wepModels[v];
 
         if ((temp_a0 != 0) && temp_a0->unk8_4) {
             MATRIX* bone = &temp_s1->bones[temp_a0->unkD];
@@ -315,7 +315,7 @@ void func_800FA2CC(void)
     temp_s1 = vs_battle_shpModels[0];
 
     for (i = 0; i < 2; ++i) {
-        vs_WepModels* var_a0 = vs_battle_wepModels[i];
+        vs_WepModel* var_a0 = vs_battle_wepModels[i];
 
         if (var_a0 != 0) {
             if (temp_s1->unk0.weaponDrawn) {

@@ -125,7 +125,7 @@ composed:
     }
 }
 
-void func_800B217C(vs_WepModels* weapon, MATRIX* source)
+void func_800B217C(vs_WepModel* weapon, MATRIX* source)
 {
     CVECTOR color;
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);

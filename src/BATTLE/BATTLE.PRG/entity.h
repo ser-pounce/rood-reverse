@@ -500,7 +500,7 @@ typedef struct {
     int unk5DC;
     int unk5E0;
     int unk5E4;
-} vs_WepModels;
+} vs_WepModel;
 
 typedef struct {
     EntityBase unk0;

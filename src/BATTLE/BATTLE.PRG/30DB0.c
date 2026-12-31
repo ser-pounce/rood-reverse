@@ -368,7 +368,7 @@ void* D_800F4528[4];
 vs_ShpModel* vs_battle_shpModels[17];
 int D_800F457C;
 int D_800F4580;
-vs_WepModels* vs_battle_wepModels[20];
+vs_WepModel* vs_battle_wepModels[20];
 int D_800F45D8;
 Cube* vs_battle_cubes[16];
 WepModelOffsets* vs_battle_commonWepBuffs[2];
@@ -746,7 +746,7 @@ int func_80099FA8(vs_ObjectData* objData)
 
     for (i = 0; i < 20; ++i) {
         if (i != index) {
-            vs_WepModels* model = vs_battle_wepModels[i];
+            vs_WepModel* model = vs_battle_wepModels[i];
             if ((model != NULL) && (model->actorSlot || (index < 4))
                 && (model->modelId == objData->modelId)) {
                 objData->dataAddr = i;
@@ -864,7 +864,7 @@ int parseWep(vs_ObjectData* objectData)
     int size; /* model-data byte size, then reused for the texture-format marker byte */
     int texV; /* 0xE0 texture VRAM-Y: the clut V-offset, also stored to rect.y */
 
-    vs_WepModels* model = vs_battle_wepModels[objectData->index];
+    vs_WepModel* model = vs_battle_wepModels[objectData->index];
 
     u_char* data =
         (u_char*)objectData->dataAddr; /* parse cursor walking the weapon-model file */
@@ -939,7 +939,7 @@ int parseWep(vs_ObjectData* objectData)
             int found;
             for (j = 0; j < 20; j++) {
                 if (j != objectData->index) {
-                    vs_WepModels* other = vs_battle_wepModels[j];
+                    vs_WepModel* other = vs_battle_wepModels[j];
                     if ((other != NULL) && ((other->actorSlot) || (objectData->index < 4))
                         && (other->modelId == objectData->modelId)) {
                         objectData->dataAddr = j;
@@ -1112,7 +1112,7 @@ void loadMaterialPalette(int index, int material)
     int count;
     int offset;
     int palette;
-    vs_WepModels* model = vs_battle_wepModels[index];
+    vs_WepModel* model = vs_battle_wepModels[index];
 
     do {
     } while (0);
@@ -1138,7 +1138,7 @@ int vs_battle_unloadWep(int index)
 {
     vs_ObjectData objData;
     int i;
-    vs_WepModels* model = vs_battle_wepModels[index];
+    vs_WepModel* model = vs_battle_wepModels[index];
 
     if ((model == NULL) || (model->nBones == 0)) {
         return -1;
@@ -2536,7 +2536,7 @@ void func_8009D88C(int arg0)
     }
 
     for (i = 0; i < 2; ++i) {
-        vs_WepModels* model = vs_battle_wepModels[temp_a0->unk0.unkF * 2 + i];
+        vs_WepModel* model = vs_battle_wepModels[temp_a0->unk0.unkF * 2 + i];
         if ((model != NULL) && (model->unkD != 0)) {
             if (model->unk8_4) {
                 model->unk11 = 0x40;
@@ -2566,7 +2566,7 @@ void func_8009D934(int arg0, int arg1, int arg2)
         temp_s0->unk0.weaponDrawn = arg1;
 
         for (i = 0; i < 2; ++i) {
-            vs_WepModels* temp_v1 = vs_battle_wepModels[arg0 * 2 + i];
+            vs_WepModel* temp_v1 = vs_battle_wepModels[arg0 * 2 + i];
             if (temp_v1 != NULL) {
                 if (arg1 != 0) {
                     temp_v1->unk11 = 0x40;
@@ -3739,7 +3739,7 @@ int func_8009F858(int arg0)
 
 void func_8009F898(int arg0, int arg1, int arg2)
 {
-    vs_WepModels* model = vs_battle_wepModels[arg0 * 2];
+    vs_WepModel* model = vs_battle_wepModels[arg0 * 2];
 
     if (model != NULL) {
         model->unk5C0 = arg2;
@@ -4360,7 +4360,7 @@ void vs_battle_setActorFlags(int actorSlot, int flags)
             temp_a0->unk0.visible = flags >> 1;
         }
     } else {
-        vs_WepModels* model;
+        vs_WepModel* model;
         int new_var;
 
         temp_t0->unk0.skip = (flags & 1) ^ 1;

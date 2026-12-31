@@ -1726,7 +1726,7 @@ void func_800AB9A4(void* entity)
     Cube* object;
     u_short* colors;
     int count;
-    vs_WepModels* wep;
+    vs_WepModel* wep;
     u_short* reference;
     int doubleClut;
     int step;

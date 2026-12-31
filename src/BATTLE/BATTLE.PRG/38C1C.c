@@ -236,7 +236,7 @@ static int func_800A17BC(int arg0, int arg1, void* arg2, int* arg3)
 {
     vs_ShpModel* actor;
     Cube* obj;
-    vs_WepModels* model;
+    vs_WepModel* model;
     UNUSED int _[22];
 
     *(MATRIX*)arg2 = *getBoneWorldMatrix(arg0, arg1, &D_800F49B8);
@@ -399,7 +399,7 @@ static int getBonePosition(
     local.vz = 0;
 
     if ((bone & 0xF0) == 0x40) {
-        vs_WepModels* weapon = vs_battle_wepModels[actorSlot * 2];
+        vs_WepModel* weapon = vs_battle_wepModels[actorSlot * 2];
 
         bone -= 0x3F;
 
@@ -441,7 +441,7 @@ static MATRIX* getBoneWorldMatrix(int actorSlot, int bone, MATRIX* unused)
 
         scratch->matrix = object->bones[bone];
     } else if ((bone & 0xF0) == 0x40) {
-        vs_WepModels* weapon = vs_battle_wepModels[actorSlot * 2];
+        vs_WepModel* weapon = vs_battle_wepModels[actorSlot * 2];
 
         if (weapon == NULL) {
             return NULL;

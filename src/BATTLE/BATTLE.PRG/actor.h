@@ -305,7 +305,7 @@ typedef struct {
 typedef struct {
     ActorAndStats unk0;
     vs_ShpModel unk9B4;
-    vs_WepModels unk22B4[2];
+    vs_WepModel unk22B4[2];
 } Actor_dat;
 
 typedef struct {

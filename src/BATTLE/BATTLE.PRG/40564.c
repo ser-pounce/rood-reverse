@@ -1209,8 +1209,8 @@ void setActorScale(int arg0, SVECTOR* arg1, int arg2)
         temp_a3->unk0.unk44.vy = arg1->vy - temp_a3->unk0.unk2E;
         temp_a3->unk0.unk44.vz = arg1->vz - temp_a3->unk0.unk30;
 
-        if ((*(int*)&temp_a3->unk0.unk44 == 0)
-            && ((temp_a3->unk0.unk44.vz << 0x10) == 0)) {
+        if (temp_a3->unk0.unk44.vx == 0 && temp_a3->unk0.unk44.vy == 0
+            && temp_a3->unk0.unk44.vz == 0) {
             temp_a3->unk5C8 = 0;
             return;
         }

@@ -3816,7 +3816,7 @@ static void applyScreenEffects(void)
             loadScreff2(0);
             return;
         }
-        if (*(int*)&temp_s0->lensZoom != 0x1000) {
+        if (temp_s0->lensZoom != ONE || temp_s0->lensDistortion != 0) {
             applyScreenLensDistortion();
         }
         if (temp_s0->blurDepth != 0) {
@@ -5704,7 +5704,7 @@ void func_800CFAAC(func_800CFAAC_t* arg0)
     int sx;
     int sy;
 
-    if (*(int*)&arg0->line.x0 == *(int*)&arg0->line.x1) {
+    if (arg0->line.x0 == arg0->line.x1 && arg0->line.y0 == arg0->line.y1) {
         return;
     }
     sx = -1;

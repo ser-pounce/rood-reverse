@@ -58,8 +58,10 @@ static UNUSED int D_800F58DC;
 
 static inline int historyRepeats(func_800E78F4_t* state)
 {
-    return *(int*)&state->unk70[0] == *(int*)&state->unk70[4]
-        && *(int*)&state->unk78[0] == *(int*)&state->unk78[4];
+    return state->unk70[0] == state->unk70[4] && state->unk70[1] == state->unk70[5]
+        && state->unk70[2] == state->unk70[6] && state->unk70[3] == state->unk70[7]
+        && state->unk78[0] == state->unk78[4] && state->unk78[1] == state->unk78[5]
+        && state->unk78[2] == state->unk78[6] && state->unk78[3] == state->unk78[7];
 }
 
 static inline int historyStalled(func_800E78F4_t* state)

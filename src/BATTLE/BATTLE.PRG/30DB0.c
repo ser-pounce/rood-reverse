@@ -3697,17 +3697,17 @@ int func_8009F794(D_800F45E0_t* arg0)
     int bestHeight;
     int i;
     int bestIndex;
-    vs_TileKey tile;
+    vs_TilePosition tile;
 
     bestHeight = -0x7530;
     bestIndex = -1;
-    tile = VS_TILE_KEY(arg0->unk0.currentTile);
+    tile = arg0->unk0.currentTile;
 
     for (i = 0; i < 16; ++i) {
         other = D_800F45E0[i];
         if ((other != NULL) && !(other->unk0.skip) && (other->unk0.unk1A == 0)
             && !(other->cubeState.isDestroyed) && (other->unk0.unk12 == 0xFF)
-            && VS_TILE_KEY_EQ(tile, other->unk0.currentTile)) {
+            && VS_TILE_EQ(tile, other->unk0.currentTile)) {
             otherHeight = other->unk0.position.vy;
             if ((arg0->unk0.position.vy >= otherHeight) && (bestHeight < otherHeight)) {
                 bestHeight = otherHeight;

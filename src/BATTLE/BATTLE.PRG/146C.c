@@ -15910,7 +15910,7 @@ void func_8008AC78(void)
     func_8008CEB0();
     func_80090EEC();
 
-    if (*(u_short*)&vs_battle_roomData != 0x101) {
+    if (vs_battle_roomData.unk0 != 1 || vs_battle_roomData.unk1 != 1) {
         return;
     }
 
@@ -15924,8 +15924,8 @@ void func_8008AC78(void)
         func_8008B1FC(vs_battle_roomData.geometrySection);
     }
 
-    if (*(u_short*)&vs_battle_roomData != 0x101 || !(vs_main_settings.simpleMap & 1)
-        || vs_battle_roomData.sectionF == NULL) {
+    if (vs_battle_roomData.unk0 != 1 || vs_battle_roomData.unk1 != 1
+        || !(vs_main_settings.simpleMap & 1) || vs_battle_roomData.sectionF == NULL) {
         return;
     }
 

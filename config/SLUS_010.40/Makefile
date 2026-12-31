@@ -21,6 +21,8 @@ $(BUILD)/src/SLUS_010.40/libc/MEMCMP.c.o: CC1FLAGS += -fno-builtin
 $(BUILD)/src/SLUS_010.40/libgpu/SYS.c.o: CC1FLAGS += -Wno-return-type -fno-builtin
 $(BUILD)/src/SLUS_010.40/libgpu/FONT.c.o: CC1FLAGS += -Wno-uninitialized
 
+BACKPORT_OBJS += $(patsubst %,$(BUILD)/src/SLUS_010.40/%.c.o,31724 32154 3988C)
+
 SLUS_010_GAME_OBJS := $(patsubst %,$(BUILD)/%.o,$(wildcard src/SLUS_010.40/*.c src/SLUS_010.40/*.s))
 $(SLUS_010_GAME_OBJS): ASFLAGS += -no-pad-sections
 $(filter %.c.o,$(SLUS_010_GAME_OBJS)): CC1VER := 2.8.1-psx

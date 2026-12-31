@@ -8,11 +8,13 @@ $(buildDir)/%.c.o: CC1VER := 2.8.1-psx
 $(buildDir)/%.c.o: ASFLAGS += -no-pad-sections
 $(patsubst %,$(buildDir)/%.s.o,2EA3C 48C7C 4B16C 579C0 6FA0C 70D4C 72B70 7399C 766FC 7B3C8 7DDDC): ASFLAGS += -no-pad-sections
 
+BACKPORT_OBJS += $(patsubst %,$(buildDir)/%.c.o,2EA3C 48C7C 4B16C 579C0 6FA0C 70D4C 72B70 7399C 766FC 7B3C8 7DDDC)
+
 $(patsubst %,$(buildDir)/%.c.o,30DB0 38C1C 40564 44F14 49268 49EB8): CC1VER := 2.7.2-cdk
 $(patsubst %,$(buildDir)/%.c.o,146C 4DEA8 5BF94):  CC1FLAGS += -Wno-return-type -Wno-uninitialized
 $(patsubst %,$(buildDir)/%.c.o,38C1C 40564 573B8 57B1C): CC1FLAGS += -Wno-return-type
 $(buildDir)/30DB0.c.o: CC1FLAGS += -Wno-return-type -Wno-sign-compare -Wno-uninitialized
-$(patsubst %,$(buildDir)/%.c.o,38C1C 40564 44F14 49268 6E4CC 6FC00 71618 73700 74088 770A4 7CD68 7EE98): CC1FLAGS += -Wno-uninitialized
+$(patsubst %,$(buildDir)/%.c.o,38C1C 40564 44F14 49268 6E4CC 6FC00 71618 73700 74088 770A4 7CD68 766FC 7EE98): CC1FLAGS += -Wno-uninitialized
 
 $(BUILD)/data/EFFECT/E000.P: data/EFFECT/E000.P | $$(@D)/
 	$(ECHO) Copying $<

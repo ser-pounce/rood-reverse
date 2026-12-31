@@ -238,7 +238,7 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
 
         actor->commandArgs.tileMove.speed = speed;
 
-        if ((actor->id != 0) && (arg0->unk170.surface == 0)) {
+        if ((actor->slot != 0) && (arg0->unk170.surface == 0)) {
             func_800E4C1C(arg0->unk170.x, arg0->unk170.z);
         }
         return;

@@ -1147,7 +1147,8 @@ int func_800C58F8(u_char* selection)
 
             kind = entry->effect;
 
-            if ((limb == 16) && !(i >> 4) && (vs_battle_actors[i]->role & 0x10)) {
+            if ((limb == 16) && !(i >> 4)
+                && (vs_battle_actors[i]->role & actorRoleModelOnly)) {
                 kind = 5;
                 vs_battle_printfArgs.strings[1] =
                     (char*)&vs_battle_statusStrings[vs_battle_statusStrings

@@ -321,7 +321,7 @@ int func_800E6178(Actor* actor, short arg1)
     u_int radius;
     SVECTOR result;
 
-    if (actor->role & 0x15) {
+    if (actor->role & (actorRoleAshley | actorRoleEngagedEnemy | actorRoleModelOnly)) {
         D_800F590C |= 1 << actorSlot;
     }
 
@@ -341,7 +341,7 @@ int func_800E6178(Actor* actor, short arg1)
         }
     }
 
-    if (!(actor->role & 5)) {
+    if (!(actor->role & (actorRoleAshley | actorRoleEngagedEnemy))) {
         return 0;
     }
 

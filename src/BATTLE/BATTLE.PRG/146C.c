@@ -3804,7 +3804,7 @@ void func_8007138C(void)
             duplicate = 0;
 
             for (j = 0; j < action->targetCount; ++j) {
-                // BUG: indexes the hit list with the actor index
+                // BUG: indexes the hit list with the actor slot
                 if (!action->targetEffects[j].kind
                     && i == action->targetEffects[i].affected.actor.slot) {
                     duplicate = 1;
@@ -5172,10 +5172,10 @@ static void updateCulledGeometry(int arg0, vs_TilePosition* arg1)
     clearCulledGeometry();
 }
 
-int func_80074BAC(int actorIndex, vs_ActorPosition* position)
+int func_80074BAC(int actorSlot, vs_ActorPosition* position)
 {
     vs_ActorPosition* coordinates = position;
-    int flags = vs_battle_getActorFlags(actorIndex);
+    int flags = vs_battle_getActorFlags(actorSlot);
     u_int cellIndex;
     int actorOffset;
     int result = 0;
@@ -5201,7 +5201,7 @@ int func_80074BAC(int actorIndex, vs_ActorPosition* position)
         return 0;
     }
 
-    actorOffset = actorIndex * sizeof(*vs_battle_actors);
+    actorOffset = actorSlot * sizeof(*vs_battle_actors);
     actor = *(Actor**)((char*)vs_battle_actors + actorOffset);
 
     if (coordinates->tile.x != actor->currentTile.x
@@ -5226,7 +5226,7 @@ int func_80074BAC(int actorIndex, vs_ActorPosition* position)
                     }
                 }
 
-                func_800A0ABC(actorIndex);
+                func_800A0ABC(actorSlot);
                 return 1;
             }
 
@@ -5236,7 +5236,7 @@ int func_80074BAC(int actorIndex, vs_ActorPosition* position)
 
                 if (trigger != NULL) {
                     if (trigger->unk6 != 16) {
-                        func_80073F7C((MpdRoomSectionA*)trigger, position, actorIndex);
+                        func_80073F7C((MpdRoomSectionA*)trigger, position, actorSlot);
                         actor->currentTile = coordinates->tile;
                         actor->currentTile.extra = layer;
                         return 1;
@@ -5277,7 +5277,7 @@ int func_80074BAC(int actorIndex, vs_ActorPosition* position)
                             warpToZone(door, 0, 8);
                         }
 
-                        func_800A0ABC(actorIndex);
+                        func_800A0ABC(actorSlot);
                         func_8008B8F8((void*)doors->values[i]);
                         return 1;
                     }
@@ -5314,7 +5314,7 @@ int func_80074BAC(int actorIndex, vs_ActorPosition* position)
                 warpToZone(&destination, 0, 8);
             }
 
-            func_800A0ABC(actorIndex);
+            func_800A0ABC(actorSlot);
             func_8008B8F8(NULL);
             return 0;
         }
@@ -5333,7 +5333,7 @@ int func_80074BAC(int actorIndex, vs_ActorPosition* position)
         vs_battle_setDoorEntered();
         warpToMap(&vs_battle_spawnPoint, 0, 8);
         func_80093B68(actor->stats->actorSlot, 0, 0x80000014, 0);
-        func_800A0ABC(actorIndex);
+        func_800A0ABC(actorSlot);
         func_8008B8F8((void*)&vs_battle_spawnPoint);
         return 1;
     }
@@ -6286,7 +6286,7 @@ void func_80076F24(
         temp_s0->role = actorRoleAshley;
         break;
     case 1:
-        temp_v1 = 2;
+        temp_v1 = actorRoleFriendly;
         temp_s0->role = temp_v1;
         break;
     default:

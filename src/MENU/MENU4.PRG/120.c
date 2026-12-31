@@ -63,7 +63,7 @@ static void drawWeaponInfo(vs_UiWeapon* weapon)
         vs_mainMenu_strIntAgi[5] = weapon->baseInt;
         vs_mainMenu_strIntAgi[6] = weapon->baseAgility;
 
-        vs_mainMenu_setRangeRisk(weapon->range.range, weapon->risk, 0, 1);
+        vs_mainMenu_setRangeRisk(weapon->range.x, weapon->risk, 0, 1);
     }
 
     vs_mainMenu_updateStatPage(7);
@@ -187,7 +187,7 @@ static void drawBladeInfo(vs_UiWeapon* weapon)
 
     vs_mainMenu_setDpPp(blade->currentDp, blade->maxDp, weapon->currentPp, weapon->maxPp);
     vs_mainMenu_setStrIntAgi(blade->strength, blade->intelligence, blade->agility, 1);
-    vs_mainMenu_setRangeRisk(blade->range.range, blade->cost, 0, 1);
+    vs_mainMenu_setRangeRisk(blade->range.x, blade->cost, 0, 1);
     vs_mainMenu_updateStatPage(3);
     vs_mainMenu_renderDpPpBars(11);
 }

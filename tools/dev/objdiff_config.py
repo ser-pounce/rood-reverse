@@ -61,7 +61,10 @@ def main(basepath: Path, targetpath: Path, categories_path: Path, output_path: P
     (category_mappings, complete_units, excluded_names,
      excluded_suffixes, filtered_categories) = load_categories(categories_path)
 
-    o_files = sorted((basepath / "src").rglob("*.o"))
+    o_files = sorted(
+        o for o in (basepath / "src").rglob("*.o")
+        if not (o.name.endswith(".c.o") and o.with_name(o.name[:-4] + ".s.o").exists())
+    )
     units = [
         build_unit(base_path, basepath, targetpath, category_mappings,
                    complete_units, excluded_names, excluded_suffixes)

@@ -3,6 +3,7 @@
 
 import kaitaistruct
 from kaitaistruct import KaitaiStruct, KaitaiStream, BytesIO
+from tools.kaitai.parsers.lib import vs_range
 
 
 if getattr(kaitaistruct, 'API_VERSION', (0, 9)) < (0, 11):
@@ -43,19 +44,12 @@ class VsMainActions(KaitaiStruct):
             self.type = self._io.read_bits_int_le(3)
             self.unk2_4 = self._io.read_bits_int_le(4)
             self.cost = self._io.read_u1()
-            self.range_x = self._io.read_u1()
-            self.range_y = self._io.read_u1()
-            self.range_z = self._io.read_u1()
-            self.shape = self._io.read_bits_int_le(3)
-            self.angle = self._io.read_bits_int_le(5)
-            self.aoe_0 = self._io.read_u1()
-            self.aoe_8 = self._io.read_u1()
-            self.aoe_16 = self._io.read_u1()
-            self.aoe_24 = self._io.read_u1()
-            self.flags_0 = self._io.read_u1()
+            self.range = vs_range.VsRange(self._io)
+            self.aoe = vs_range.VsRange(self._io)
+            self.cooldown = self._io.read_u1()
             self.flags_d_0 = self._io.read_bits_int_le(4)
             self.flags_d_4 = self._io.read_bits_int_le(2)
-            self.flags_d_6 = self._io.read_bits_int_le(1) != 0
+            self.checks_line_of_sight = self._io.read_bits_int_le(1) != 0
             self.unlocked = self._io.read_bits_int_le(1) != 0
             self.flags_e = VsMainActions.ActionFlags(self._io, self, self._root)
             self.unk10 = self._io.read_s4le()
@@ -68,6 +62,8 @@ class VsMainActions(KaitaiStruct):
 
         def _fetch_instances(self):
             pass
+            self.range._fetch_instances()
+            self.aoe._fetch_instances()
             self.flags_e._fetch_instances()
             for i in range(len(self.hit_params)):
                 pass

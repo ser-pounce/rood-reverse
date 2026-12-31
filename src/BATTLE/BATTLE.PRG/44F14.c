@@ -962,7 +962,7 @@ void func_800AE828(int arg0, D_800F4538_t* arg1, int arg2)
     if (arg1->unk5AC_28) {
         id = D_800E91A4[D_800F45E0[func_800A91DC(arg1->unk0.currentTile.x,
                                        arg1->unk0.currentTile.z, 1)]
-                ->unk16C.actorId];
+                ->cubeState.cubeType];
     } else {
         floor = arg1->unk0.currentTile.surface;
         id = 0xD;
@@ -1904,11 +1904,11 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
 
     if (mode == 255) {
         if (object->unk0.unk34.vx == 0 && object->unk0.unk34.vz == 0) {
-            object->unk16C.unk4 = 0;
+            object->cubeState.animFrame = 0;
             goto fall;
         }
 
-        object->unk16C.unk4 = 1;
+        object->cubeState.animFrame = 1;
         step = object->unk0.unk34.vx / 2;
         object->unk0.unk34.vx -= step;
         object->unk0.position.vx += step;
@@ -1994,21 +1994,21 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
         y = object->unk0.position.vy;
         object->unk0.position.vy = step;
         object->unk0.unk34.vy += step - y;
-        other = object->unk16C.actorId;
-        if (other >= 5) {
-            object->unk16C.unk0_4 = 0;
+        other = object->cubeState.cubeType;
+        if (other >= cubeMagnetBlue) {
+            object->cubeState.magnetState = 0;
             other =
                 func_800A91DC(object->unk0.currentTile.x, object->unk0.currentTile.z, 1);
             if (other) {
-                other = D_800F45E0[other]->unk16C.actorId;
-                if (other >= 5) {
-                    if (other == object->unk16C.actorId) {
+                other = D_800F45E0[other]->cubeState.cubeType;
+                if (other >= cubeMagnetBlue) {
+                    if (other == object->cubeState.cubeType) {
                         object->unk0.unk1A = 0xFD;
-                        object->unk16C.unk4 = 0;
-                        object->unk16C.unk0_4 = 2;
+                        object->cubeState.animFrame = 0;
+                        object->cubeState.magnetState = 2;
                         vs_main_panSfx(0x7E, 0x30, &object->unk0.position);
                     } else {
-                        object->unk16C.unk0_4 = 1;
+                        object->cubeState.magnetState = 1;
                         vs_main_panSfx(0x7E, 0x31, &object->unk0.position);
                         object->unk0.unk1A = 0;
                         func_800E6898(object);
@@ -2025,10 +2025,10 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
         object->unk0.currentTile.z = object->unk0.position.vz / 128;
         func_800E6898(object);
         func_800E4C28(object->unk0.currentTile.x, object->unk0.currentTile.z);
-        if (object->unk16C.actorId == 1) {
-            if (--object->unk16C.unk1 == 0) {
+        if (object->cubeState.cubeType == cubeCounter) {
+            if (--object->cubeState.pushesRemaining == 0) {
                 object->unk0.unk1A = 0xF8;
-                object->unk16C.unk4 = 0;
+                object->cubeState.animFrame = 0;
                 return;
             }
         }
@@ -2037,23 +2037,23 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
         if (step == 254) {
             vs_main_panSfx(0x7E, 0x30, &object->unk0.position);
             object->unk0.unk1A = 0xFB;
-            object->unk16C.unk4 = 0;
+            object->cubeState.animFrame = 0;
         } else if (step == 255 || step == 249) {
             object->unk0.unk1A = 0;
         } else {
             vs_main_panSfx(0x7E, 0x30, &object->unk0.position);
             object->unk0.unk1A = 0xFA;
-            object->unk16C.unk4 = 0;
+            object->cubeState.animFrame = 0;
         }
     children:
         for (step = 0; step < 16; ++step) {
             D_800F45E0_t* child = D_800F45E0[step];
 
             if (child != NULL && !child->unk0.skip
-                && child->unk16C.unk3 == object->unk0.unkF) {
+                && child->cubeState.carrierActorId == object->unk0.unkF) {
                 child->unk0.position.vy += object->unk0.unk34.vy;
                 if (object->unk0.unk1A == 0) {
-                    child->unk16C.unk3 = 0xFF;
+                    child->cubeState.carrierActorId = 0xFF;
                 }
             }
         }
@@ -2095,7 +2095,7 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
 
 int func_800B101C(D_800F45E0_t* object)
 {
-    int frame = object->unk16C.unk4;
+    int frame = object->cubeState.animFrame;
     int value;
     int delta;
 
@@ -2164,7 +2164,7 @@ int func_800B101C(D_800F45E0_t* object)
         }
 
         if (frame == 14) {
-            func_800A0104(object->unk0.unkF, object->unk16C.unk2);
+            func_800A0104(object->unk0.unkF, object->cubeState.orientation);
             goto complete;
         }
     } else if (value == 248) {
@@ -2192,7 +2192,7 @@ int func_800B101C(D_800F45E0_t* object)
         }
     }
 
-    object->unk16C.unk4 = frame + 1;
+    object->cubeState.animFrame = frame + 1;
     return 1;
 
 complete:
@@ -2209,8 +2209,8 @@ int func_800B13CC(u_int arg0, u_int arg1, int arg2)
 
         D_800F45E0_t* temp_v1 = D_800F45E0[i];
 
-        if ((temp_v1 != NULL) && !(temp_v1->unk0.skip) && !(temp_v1->unk16C.unk0_3)
-            && (temp_v1->unk0.currentTile.x == arg0)
+        if ((temp_v1 != NULL) && !(temp_v1->unk0.skip)
+            && !(temp_v1->cubeState.isDestroyed) && (temp_v1->unk0.currentTile.x == arg0)
             && (temp_v1->unk0.currentTile.z == arg1)) {
 
             int temp_v1_2 = temp_v1->unk0.position.vy;

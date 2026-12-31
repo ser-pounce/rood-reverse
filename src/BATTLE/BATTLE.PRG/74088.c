@@ -772,7 +772,7 @@ void func_800DE3E4(func_800E78F4_t* arg0)
     }
 
     if (snapshotActorStats()) {
-        minDelay = MAX(arg0->unk13F, arg0->unk5C->actionDelay / 35);
+        minDelay = MAX(arg0->unk13F, arg0->unk5C->cooldown / 35);
         D_800F58BC->unk18 = 0;
 
         for (pass = 0; pass < 3; ++pass) {
@@ -916,7 +916,10 @@ void func_800DEB10(ActionOutcome* arg0)
                 if (elem->kind == 0) {
                     D_800F45E0_t* actor = D_800F45E0[elem->affected.actor.id];
 
-                    if ((actor == NULL) || ((0x14 >> actor->unk16C.actorId) & 1)) {
+                    if ((actor == NULL)
+                        || (((1 << cubePush | 1 << cubeCarry)
+                                >> actor->cubeState.cubeType)
+                            & 1)) {
                         func_800E4CE8(entry);
                         return;
                     }

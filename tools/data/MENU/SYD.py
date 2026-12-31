@@ -21,21 +21,17 @@ BLADE_BYTE_FIELDS = (
     "damagetype",
     "costtype",
     "cost",
-    "unk6",
+    "cooldown",
     "unk7",
     "strength",
     "intelligence",
     "agility",
     "unkb",
-    "range",
-    "unkd",
-    "unke",
 )
 
-BLADE_FIELDS = BLADE_BYTE_FIELDS + (
-    "attackshapeangle",
-    "attackshape",
-)
+BLADE_FIELDS = BLADE_BYTE_FIELDS + ("range",)
+
+RANGE_FIELDS = ("x", "y", "z", "shape", "angle")
 
 ARMOR_FIELDS = (
     "subid",
@@ -48,9 +44,9 @@ ARMOR_FIELDS = (
 )
 
 ARMOR_STRUCT = struct.Struct("<4B3bx")
-BLADE_STRUCT = struct.Struct("<8B3b4BB")
+BLADE_STRUCT = struct.Struct("<8B3b5B")
 
-Record = Mapping[str, int]
+Record = Mapping[str, int | Mapping[str, int]]
 
 
 @dataclass(frozen=True)
@@ -65,16 +61,22 @@ def encode_armor_info(record: Record) -> bytes:
 
 
 def encode_blade_info(record: Record) -> bytes:
-    angle = record["attackshapeangle"]
-    shape = record["attackshape"]
-    if not 0 <= angle < 1 << 5:
-        raise ValueError(f"attackshapeangle must fit in 5 bits: {angle}")
+    value = record["range"]
+    if not isinstance(value, Mapping):
+        raise TypeError(f"range must be a mapping: {value}")
+    shape = value["shape"]
+    angle = value["angle"]
     if not 0 <= shape < 1 << 3:
-        raise ValueError(f"attackshape must fit in 3 bits: {shape}")
+        raise ValueError(f"range shape must fit in 3 bits: {shape}")
+    if not 0 <= angle < 1 << 5:
+        raise ValueError(f"range angle must fit in 5 bits: {angle}")
 
-    packed_shape = (angle << 3) | shape
     return BLADE_STRUCT.pack(
-        *(record[field] for field in BLADE_BYTE_FIELDS), packed_shape
+        *(record[field] for field in BLADE_BYTE_FIELDS),
+        value["x"],
+        value["y"],
+        value["z"],
+        (angle << 3) | shape,
     )
 
 
@@ -121,6 +123,13 @@ def build_syd(blocks: Sequence[bytes]) -> bytes:
     return struct.pack(header_fmt, *offsets) + b"".join(blocks)
 
 
+def decode_field(item, field: str):
+    value = getattr(item, field)
+    if field == "range":
+        return {name: getattr(value, name) for name in RANGE_FIELDS}
+    return value
+
+
 def decode(config: FormatConfig, in_path: Path, out_path: Path) -> None:
     configure_yaml()
     data = config.parser.from_file(str(in_path))
@@ -129,7 +138,7 @@ def decode(config: FormatConfig, in_path: Path, out_path: Path) -> None:
         "combinations": [list(row.data) for row in data.root.itemcombinations],
         "materials": build_material_table(data.root.materialcombinations),
         "info": [
-            {field: getattr(item, field) for field in config.fields}
+            {field: decode_field(item, field) for field in config.fields}
             for item in data.root.items
         ],
     }

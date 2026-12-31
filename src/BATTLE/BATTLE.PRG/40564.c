@@ -274,7 +274,7 @@ int func_800A91DC(u_int arg0, u_int arg1, int arg2)
         if ((temp_v1 != NULL) && !(temp_v1->unk0.skip)
             && ((arg2 == 0) || (temp_v1->unk0.unk1A == 0))
             && (temp_v1->unk0.unk12 == 0xFF)
-            && (temp_v1->unk16C.unk3 == temp_v1->unk0.unk12)
+            && (temp_v1->cubeState.carrierActorId == temp_v1->unk0.unk12)
             && (temp_v1->unk0.currentTile.x == arg0)
             && (temp_v1->unk0.currentTile.z == arg1)
             && (var_t2 >= temp_v1->unk0.position.vy)) {

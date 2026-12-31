@@ -25,7 +25,7 @@ static int func_800E4084(
 static u_int func_800E4604(int x, int z, vs_TilePosition tile);
 static int func_800E5158(int id);
 
-extern volatile int D_80030FE4;
+extern volatile long Hcount;
 
 extern void (*jtbl_800F1740[])(func_800E78F4_t*, int);
 extern u_char D_800F1758[];
@@ -463,7 +463,7 @@ int func_800E44E8(SVECTOR* from, SVECTOR* to, int fromOffset, int toOffset)
     return 0;
 }
 
-int func_800E45B4(void) { return (*(volatile int*)0x1F801110 - D_80030FE4) & 0xFFFF; }
+int func_800E45B4(void) { return (*(volatile int*)0x1F801110 - Hcount) & 0xFFFF; }
 
 int func_800E45D4(int range)
 {

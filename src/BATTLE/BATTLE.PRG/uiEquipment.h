@@ -31,7 +31,7 @@ typedef struct {
     /* 0x11 */ char costType;
     /* 0x12 */ char cost;
     /* 0x13 */ char material;
-    /* 0x14 */ char unk14;
+    /* 0x14 */ char cooldown;
     /* 0x15 */ char gemSlots;
     /* 0x16 */ char gemEffects;
     /* 0x17 */ char index;
@@ -50,7 +50,7 @@ typedef struct {
     /* 0x108 */ char wepId;
     /* 0x109 */ char damageTypeValue;
     /* 0x10A */ char risk;
-    /* 0x10B */ char unk10B;
+    /* 0x10B */ char cooldown;
     /* 0x10C */ char dropRate;
     /* 0x10D */ u_char index;
     /* 0x10E */ u_char damageType;

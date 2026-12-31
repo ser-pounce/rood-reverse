@@ -272,7 +272,7 @@ int vs_mainMenu_getTileActorOffset(u_int arg0, u_int arg1, int* arg2)
                     && (temp_v1->unk0.unk1A == 0))
                 && (temp_v1->unk0.currentTile.x == arg0))
             && (temp_v1->unk0.currentTile.z == arg1)) {
-            if (temp_v1->unk16C.unk0_4 == 2) {
+            if (temp_v1->cubeState.magnetState == 2) {
                 ret = 1;
             } else {
                 var_t2 -= 0x80;

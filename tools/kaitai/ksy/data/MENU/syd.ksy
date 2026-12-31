@@ -1,6 +1,7 @@
 meta:
   id: syd
   endian: le
+  imports: [/vs_range]
 
 params:
   - id: item_type
@@ -114,7 +115,7 @@ types:
         type: u1
       - id: cost
         type: u1
-      - id: unk6
+      - id: cooldown
         type: u1
       - id: unk7
         type: u1
@@ -127,15 +128,7 @@ types:
       - id: unkb
         type: u1
       - id: range
-        type: u1
-      - id: unkd
-        type: u1
-      - id: unke
-        type: u1
-      - id: attackshapeangle
-        type: b5
-      - id: attackshape
-        type: b3
+        type: vs_range
 
   armor_info:
     seq:

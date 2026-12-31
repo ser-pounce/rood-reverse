@@ -2,6 +2,7 @@
 #include "entity.h"
 #include "uiEquipment.h"
 #include "tilePosition.h"
+#include "src/SLUS_010.40/range.h"
 #include <sys/types.h>
 #include <libgte.h>
 
@@ -80,32 +81,29 @@ typedef struct {
     char runType;
     char runSpeed;
     u_char movementLimbs[2];
-    u_int unk36 : 8;
+    u_char defaultTargetLimb;
     u_int enemyClass : 3;
     u_int reach : 5;
-    u_int currentRange : 8;
-    u_int unk39 : 8;
-    u_int unk3A : 8;
-    u_int unk3B_0 : 3;
-    u_int currentAttackShapeAngle : 5;
+    vs_Range currentRange;
     vs_UiWeapon weapon;
     vs_UiShield shield;
     vs_UiAccessory accessory;
     vs_UiEquipment_limb limbs[6];
     Actor_unk8C0 armor[6][4];
     char dpSplash[6][6];
-    int unk944;
+    int immunities;
     int statuses;
     u_char statusTimers[8];
-    u_short actionDelay;
-    u_char unk956_0 : 1;
+    u_short cooldown;
+    u_char isIndestructible : 1;
     u_char isAnalyzed : 1;
-    u_char unk956_2 : 6;
-    u_char unk957;
-    UiMisc miscItem;
-    UiMisc unk95C;
-    UiMiscRand unk960;
+    u_char baseCooldown : 6;
+    u_char actorId;
+    UiMisc miscItems[2];
+    UiMiscRand randomMiscItem;
 } vs_ActorStats;
+
+enum { actorIdNonCombatant = 0x80 };
 
 enum ActorRole {
     actorRoleAshley = 1,
@@ -115,6 +113,20 @@ enum ActorRole {
     actorRoleModelOnly = 0x10, // no battle role
     actorRoleCombatant = actorRoleAshley | actorRoleFriendly | actorRoleEngagedEnemy,
 };
+
+typedef struct {
+    u_short unk30_0 : 4;
+    u_short unk30_4 : 5;
+    u_int unk30_9 : 5;
+    u_int unk30_14 : 2;
+    u_int unk30_16 : 6;
+    u_int unk30_22 : 5;
+    u_int unk30_27 : 5;
+    u_int unk34_0 : 12;
+    u_int unk34_12 : 2;
+    u_int unk34_14 : 1;
+    u_int unk34_15 : 17;
+} ActorAiSettings;
 
 typedef struct Actor {
     struct Actor* next;
@@ -146,17 +158,7 @@ typedef struct Actor {
     u_char unk2A;
     u_char unk2B;
     vs_TilePosition currentTile;
-    u_short unk30_0 : 4;
-    u_short unk30_4 : 5;
-    u_int unk30_9 : 5;
-    u_int unk30_14 : 2;
-    u_int unk30_16 : 6;
-    u_int unk30_22 : 5;
-    u_int unk30_27 : 5;
-    u_int unk34_0 : 12;
-    u_int unk34_12 : 2;
-    u_int unk34_14 : 1;
-    u_int unk34_15 : 17;
+    ActorAiSettings aiSettings;
     int unk38;
     vs_ActorStats* stats;
     int unk40;

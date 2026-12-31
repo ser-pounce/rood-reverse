@@ -3,6 +3,7 @@
 
 import kaitaistruct
 from kaitaistruct import KaitaiStruct, KaitaiStream, BytesIO
+from tools.kaitai.parsers.lib import vs_range
 from enum import IntEnum
 
 
@@ -105,21 +106,18 @@ class Syd(KaitaiStruct):
             self.damagetype = self._io.read_u1()
             self.costtype = self._io.read_u1()
             self.cost = self._io.read_u1()
-            self.unk6 = self._io.read_u1()
+            self.cooldown = self._io.read_u1()
             self.unk7 = self._io.read_u1()
             self.strength = self._io.read_s1()
             self.intelligence = self._io.read_s1()
             self.agility = self._io.read_s1()
             self.unkb = self._io.read_u1()
-            self.range = self._io.read_u1()
-            self.unkd = self._io.read_u1()
-            self.unke = self._io.read_u1()
-            self.attackshapeangle = self._io.read_bits_int_be(5)
-            self.attackshape = self._io.read_bits_int_be(3)
+            self.range = vs_range.VsRange(self._io)
 
 
         def _fetch_instances(self):
             pass
+            self.range._fetch_instances()
 
 
     class CategoryRow(KaitaiStruct):

@@ -681,7 +681,7 @@ void vs_battle_applyWeaponStats(vs_UiWeapon* target, vs_WeaponIntermediate* sour
     target->actionType = source->blade.costType;
     target->damageTypeValue = source->grip.types[target->damageType];
     target->risk = source->blade.cost;
-    target->unk10B = source->blade.unk14;
+    target->cooldown = source->blade.cooldown;
     target->range = source->blade.range;
     target->currentDp = source->blade.currentDp;
     target->maxDp = source->blade.maxDp;
@@ -853,7 +853,7 @@ void vs_battle_copyInventoryBladeStats(vs_UiEquipment* target, vs_InventoryBlade
     target->cost = source->cost;
     target->damageType = source->damageType;
     target->costType = source->costType;
-    target->unk14 = source->unk12;
+    target->cooldown = source->cooldown;
     target->range = source->range;
     target->index = source->index;
 
@@ -1048,7 +1048,7 @@ void func_8006B214(void)
     vs_ActorStats* stats = vs_battle_characterState->stats;
 
     if (stats->statuses & 0x100000) {
-        func_80093FEC(stats->unk957, 0, 0x100000, 1);
+        func_80093FEC(stats->actorId, 0, 0x100000, 1);
         func_80086754(0x100000, stats);
     }
 }
@@ -1058,7 +1058,7 @@ void func_8006B270(void)
     vs_ActorStats* stats = vs_battle_characterState->stats;
 
     if (stats->statuses & 0x01E00000) {
-        func_80093FEC(stats->unk957, 0, stats->statuses & 0x01E00000, 1);
+        func_80093FEC(stats->actorId, 0, stats->statuses & 0x01E00000, 1);
         func_80086754(stats->statuses & 0x01E00000, stats);
     }
 }
@@ -1068,7 +1068,7 @@ void func_8006B2D4(void)
     vs_ActorStats* stats = vs_battle_characterState->stats;
 
     if (stats->statuses & 0x1E000000) {
-        func_80093FEC(stats->unk957, 0, stats->statuses & 0x1E000000, 1);
+        func_80093FEC(stats->actorId, 0, stats->statuses & 0x1E000000, 1);
         func_80086754(stats->statuses & 0x1E000000, stats);
     }
 }
@@ -1088,11 +1088,11 @@ void vs_battle_equipWeapon(vs_InventoryWeapon* weapon)
     }
 
     stats = vs_battle_characterState->stats;
-    stats->currentRange = stats->weapon.range.range + stats->reach;
-    stats->unk39 = stats->weapon.range.unk1 + stats->reach;
-    stats->unk3A = stats->weapon.range.unk2 + stats->reach;
-    stats->currentAttackShapeAngle = stats->weapon.range.attackShapeAngle;
-    stats->unk3B_0 = 1;
+    stats->currentRange.x = stats->weapon.range.x + stats->reach;
+    stats->currentRange.y = stats->weapon.range.y + stats->reach;
+    stats->currentRange.z = stats->weapon.range.z + stats->reach;
+    stats->currentRange.angle = stats->weapon.range.angle;
+    stats->currentRange.shape = 1;
 
     func_8006B214();
     func_8006B270();
@@ -1141,7 +1141,7 @@ void vs_battle_copyUiBladeStats(vs_InventoryBlade* target, vs_UiEquipment* sourc
     target->cost = source->cost;
     target->damageType = source->damageType & 3;
     target->costType = source->costType & 7;
-    target->unk12 = source->unk14;
+    target->cooldown = source->cooldown;
     target->range = source->range;
 
     tempBlade = target;
@@ -1424,8 +1424,8 @@ void dropLoot(Actor* enemy)
         }
     }
 
-    lootList->actorId |= dropMisc(&lootList->loot, &stats->miscItem);
-    lootList->actorId |= dropMiscRand(&lootList->loot, &stats->unk960);
+    lootList->actorId |= dropMisc(&lootList->loot, stats->miscItems);
+    lootList->actorId |= dropMiscRand(&lootList->loot, &stats->randomMiscItem);
 
     if (lootList->actorId != 0) {
 
@@ -3242,7 +3242,7 @@ void func_8006FD1C(void)
         D_800F19CC->unk8.targetEffects[0] = saved;
         D_800F19CC->unk8.targetEffects[0].affected.actor.limb =
             vs_battle_actors[D_800F19CC->unk8.targetEffects[0].affected.actor.id]
-                ->stats->unk36;
+                ->stats->defaultTargetLimb;
         D_800F19CC->unk8.targetCount = 1;
         vs_battle_getActorPosition(saved.affected.actor.id, &position);
         D_800F19CC->unk8.unk844.vx = position.position.vx;
@@ -3394,7 +3394,9 @@ void func_8007053C(void)
             D_800F19CC->unk29C0[kept].unk0 = D_800F19CC->unk29C0[i].unk0;
             func_8008631C(action, D_800F19CC->unk8.sourceEffects.affected.actor.id,
                 D_800F19CC->unk29C0[kept].unk9,
-                vs_battle_actors[D_800F19CC->unk29C0[kept].unk9]->stats->unk36, &result);
+                vs_battle_actors[D_800F19CC->unk29C0[kept].unk9]
+                    ->stats->defaultTargetLimb,
+                &result);
             func_8006F630(&D_800F19CC->unk29C0[kept], &result, &result.targetEffects[0]);
             ++kept;
         }
@@ -3430,7 +3432,7 @@ void func_800708EC(void)
         if (D_800F19CC->unk8.targetEffects[0].affected.actor.limb == -1) {
             D_800F19CC->unk8.targetEffects[0].affected.actor.limb =
                 vs_battle_actors[D_800F19CC->unk8.targetEffects[0].affected.actor.id]
-                    ->stats->unk36;
+                    ->stats->defaultTargetLimb;
         }
     } else {
         D_800F19CC->unk8.targetEffects[0].kind = temp_v1 & 0x10 ? 4 : 1;
@@ -3468,7 +3470,7 @@ void func_80070B04(void)
             if (D_800F19CC->unk8.targetEffects[i].affected.actor.limb == -1) {
                 D_800F19CC->unk8.targetEffects[i].affected.actor.limb =
                     vs_battle_actors[D_800F19CC->unk8.targetEffects[i].affected.actor.id]
-                        ->stats->unk36;
+                        ->stats->defaultTargetLimb;
             }
         } else {
             D_800F19CC->unk8.targetEffects[i].kind = 1;
@@ -3771,7 +3773,7 @@ void func_8007138C(void)
                 request.targets[count].value.actor.part =
                     findBoneIndex(action->targetEffects[i].affected.actor.id,
                         vs_battle_actors[action->targetEffects[i].affected.actor.id]
-                            ->stats->unk36,
+                            ->stats->defaultTargetLimb,
                         2);
             } else {
                 request.targets[count].value.actor.part =
@@ -3869,11 +3871,11 @@ void func_800719FC(UNUSED int arg0)
 
     func_800A1AF8(D_800F19CC->unk8.sourceEffects.affected.actor.id, 0, &origin, 0);
     spec = &vs_main_actions[action];
-    D_800F19CC->unk29B0.unk0 = spec->shape;
+    D_800F19CC->unk29B0.unk0 = spec->range.shape;
     D_800F19CC->unk29B0.unk1 = 1;
-    D_800F19CC->unk29B0.unk4.values[0] = spec->rangeX;
-    D_800F19CC->unk29B0.unk4.values[1] = spec->rangeY;
-    D_800F19CC->unk29B0.unk4.values[2] = spec->rangeZ;
+    D_800F19CC->unk29B0.unk4.values[0] = spec->range.x;
+    D_800F19CC->unk29B0.unk4.values[1] = spec->range.y;
+    D_800F19CC->unk29B0.unk4.values[2] = spec->range.z;
     if (D_800F19CC->unk8.sourceEffects.affected.actor.id) {
         short dx;
         short dz;
@@ -3942,7 +3944,7 @@ void func_800719FC(UNUSED int arg0)
                     D_800F19CC->unk29C0[count].unk9 = i;
                     func_8008631C(action,
                         D_800F19CC->unk8.sourceEffects.affected.actor.id, i,
-                        vs_battle_actors[i]->stats->unk36, &result);
+                        vs_battle_actors[i]->stats->defaultTargetLimb, &result);
                     func_8006F630(
                         &D_800F19CC->unk29C0[count], &result, &result.targetEffects[0]);
                     ++count;
@@ -3968,23 +3970,23 @@ void func_80071F68(int arg0)
     int j;
 
     D_800F19CC->unk2988 = arg0;
-    D_800F19CC->unk29A0.unk0 = vs_main_actions[action].shape;
+    D_800F19CC->unk29A0.unk0 = vs_main_actions[action].range.shape;
     spec = &vs_main_actions[action];
     D_800F19CC->unk29A0.unk1 = 1;
     vs_battle_getActorPosition(D_800F19CC->unk8.sourceEffects.affected.actor.id, &state);
     D_800F19CC->unk29A0.unk2 = state.position.pad;
     stats = vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]->stats;
 
-    if (spec->rangeX == 0xFF) {
-        D_800F19CC->unk29A0.unk4.values[0] = stats->currentRange;
-        D_800F19CC->unk29A0.unk4.values[1] = stats->unk39;
-        D_800F19CC->unk29A0.unk4.values[2] = stats->unk3A;
-        D_800F19CC->unk29A0.unk4.values[3] = stats->currentAttackShapeAngle * 8;
+    if (spec->range.x == 0xFF) {
+        D_800F19CC->unk29A0.unk4.values[0] = stats->currentRange.x;
+        D_800F19CC->unk29A0.unk4.values[1] = stats->currentRange.y;
+        D_800F19CC->unk29A0.unk4.values[2] = stats->currentRange.z;
+        D_800F19CC->unk29A0.unk4.values[3] = stats->currentRange.angle * 8;
     } else {
-        D_800F19CC->unk29A0.unk4.values[0] = spec->rangeX;
-        D_800F19CC->unk29A0.unk4.values[1] = spec->rangeY;
-        D_800F19CC->unk29A0.unk4.values[2] = spec->rangeZ;
-        D_800F19CC->unk29A0.unk4.values[3] = spec->angle * 8;
+        D_800F19CC->unk29A0.unk4.values[0] = spec->range.x;
+        D_800F19CC->unk29A0.unk4.values[1] = spec->range.y;
+        D_800F19CC->unk29A0.unk4.values[2] = spec->range.z;
+        D_800F19CC->unk29A0.unk4.values[3] = spec->range.angle * 8;
     }
 
     getActorPoint(D_800F19CC->unk8.sourceEffects.affected.actor.id, 250,
@@ -4037,7 +4039,7 @@ void func_80071F68(int arg0)
                     D_800F19CC->unk29C0[count].unk9 = i;
                     func_8008631C(action,
                         D_800F19CC->unk8.sourceEffects.affected.actor.id, i,
-                        vs_battle_actors[i]->stats->unk36, &result);
+                        vs_battle_actors[i]->stats->defaultTargetLimb, &result);
                     func_8006F630(
                         &D_800F19CC->unk29C0[count], &result, &result.targetEffects[0]);
                     ++count;
@@ -4118,6 +4120,7 @@ void func_80071F68(int arg0)
 
 void func_80072734(int arg0)
 {
+    int angle;
     vs_ActorPosition state;
     vs_ActorStats* stats =
         vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]->stats;
@@ -4127,7 +4130,7 @@ void func_80072734(int arg0)
     int i;
 
     D_800F19CC->unk2988 = arg0;
-    D_800F19CC->unk29A0.unk0 = vs_main_actions[action].shape;
+    D_800F19CC->unk29A0.unk0 = vs_main_actions[action].range.shape;
     spec = &vs_main_actions[action];
     D_800F19CC->unk29A0.unk1 = 2;
     vs_battle_getActorPosition(D_800F19CC->unk8.sourceEffects.affected.actor.id, &state);
@@ -4135,22 +4138,24 @@ void func_80072734(int arg0)
     count = 0;
 
     // BUG: the angle bits of the range word can never equal 0xFF
-    if ((*(u_int*)&spec->rangeX >> 27) == 0xFF) {
-        D_800F19CC->unk29A0.unk4.values[0] = stats->currentRange;
-        D_800F19CC->unk29A0.unk4.values[1] = stats->unk39;
-        D_800F19CC->unk29A0.unk4.values[2] = stats->unk3A;
-        D_800F19CC->unk29A0.unk4.values[3] = stats->currentAttackShapeAngle * 8;
+    angle = spec->range.angle;
+
+    if (angle == 0xFF) {
+        D_800F19CC->unk29A0.unk4.values[0] = stats->currentRange.x;
+        D_800F19CC->unk29A0.unk4.values[1] = stats->currentRange.y;
+        D_800F19CC->unk29A0.unk4.values[2] = stats->currentRange.z;
+        D_800F19CC->unk29A0.unk4.values[3] = stats->currentRange.angle * 8;
     } else {
-        D_800F19CC->unk29A0.unk4.values[0] = spec->rangeX;
-        D_800F19CC->unk29A0.unk4.values[1] = spec->rangeY;
-        D_800F19CC->unk29A0.unk4.values[2] = spec->rangeZ;
-        D_800F19CC->unk29A0.unk4.values[3] = spec->angle * 8;
+        D_800F19CC->unk29A0.unk4.values[0] = spec->range.x;
+        D_800F19CC->unk29A0.unk4.values[1] = spec->range.y;
+        D_800F19CC->unk29A0.unk4.values[2] = spec->range.z;
+        D_800F19CC->unk29A0.unk4.values[3] = spec->range.angle * 8;
         D_800F19CC->unk29B0.unk2 = 0;
-        D_800F19CC->unk29B0.unk0 = spec->aoe_24 & 7;
-        D_800F19CC->unk29B0.unk4.values[0] = spec->aoe_0;
-        D_800F19CC->unk29B0.unk4.values[1] = spec->aoe_8;
-        D_800F19CC->unk29B0.unk4.values[2] = spec->aoe_16;
-        D_800F19CC->unk29B0.unk4.values[3] = spec->aoe_24 & 0xF8;
+        D_800F19CC->unk29B0.unk0 = spec->aoe.shape;
+        D_800F19CC->unk29B0.unk4.values[0] = spec->aoe.x;
+        D_800F19CC->unk29B0.unk4.values[1] = spec->aoe.y;
+        D_800F19CC->unk29B0.unk4.values[2] = spec->aoe.z;
+        D_800F19CC->unk29B0.unk4.values[3] = spec->aoe.angle * 8;
 
         for (i = 0; i < 10; ++i) {
             u_int status = vs_battle_getActorFlags(i);
@@ -4708,7 +4713,7 @@ void func_80073D30(MpdRoomSectionA* arg0, vs_ActorPosition* arg1, int targetStat
     D_800F19CC->unk8.targetEffects[0].kind = 0;
     D_800F19CC->unk8.targetEffects[0].affected.actor.id = targetStats;
     D_800F19CC->unk8.targetEffects[0].affected.actor.limb =
-        vs_battle_actors[targetStats]->stats->unk36;
+        vs_battle_actors[targetStats]->stats->defaultTargetLimb;
     D_800F19CC->unk4 = 1;
     D_800F19CC->unk0 = 0;
     D_800F19CC->unk29A0.unk8.vec.vx = arg1->position.vx;
@@ -5302,18 +5307,18 @@ int func_80074BAC(int actorIndex, vs_ActorPosition* position)
 
         if (actor->stats->currentHP <= 20) {
             if (actor->stats->currentHP != 0) {
-                func_80093B68(actor->stats->unk957, 0, 0x80000014, 0);
+                func_80093B68(actor->stats->actorId, 0, 0x80000014, 0);
             }
 
             actor->stats->currentHP = 0;
-            func_80074A20(actor->stats->unk957);
+            func_80074A20(actor->stats->actorId);
             return 1;
         }
 
         actor->stats->currentHP -= 20;
         vs_battle_setDoorEntered();
         warpToMap(&vs_battle_spawnPoint, 0, 8);
-        func_80093B68(actor->stats->unk957, 0, 0x80000014, 0);
+        func_80093B68(actor->stats->actorId, 0, 0x80000014, 0);
         func_800A0ABC(actorIndex);
         func_8008B8F8((void*)&vs_battle_spawnPoint);
         return 1;
@@ -5921,22 +5926,22 @@ void func_8007647C(int arg0, int arg1)
     }
 
     switch (arg1 & 0xFF) {
-    case 1:
-        stats->unk956_0 = 1;
+    case cubeCounter:
+        stats->isIndestructible = 1;
         func_80095B7C(arg0, 8);
         break;
-    case 2:
+    case cubePush:
         /* fallthrough */
-    case 4:
-        stats->unk956_0 = 0;
+    case cubeCarry:
+        stats->isIndestructible = 0;
         break;
     default:
-        stats->unk956_0 = 1;
+        stats->isIndestructible = 1;
     }
     temp_s1->unk27 = 0x80;
     temp_s1->unk29 = 0;
     temp_s1->defeated = 0;
-    stats->unk957 = 0x80;
+    stats->actorId = actorIdNonCombatant;
 }
 
 Actor* func_800765B0(
@@ -6009,7 +6014,7 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
     int i;
     short var_s0;
 
-    stats->unk957 = arg0;
+    stats->actorId = arg0;
 
     for (i = 0; i < 24; ++i) {
         stats->name[i] = init->name[i];
@@ -6088,18 +6093,18 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
     stats->runSpeed = stats->baseRunSpeed = (init->runSpeed * 9) / 10;
     stats->enemyClass = init->unk3_5;
     stats->reach = init->reach;
-    stats->unk956_2 = init->unk23;
+    stats->baseCooldown = init->baseCooldown;
     stats->movementLimbs[0] = init->movementLimbs[0];
     stats->movementLimbs[1] = init->movementLimbs[1];
-    stats->unk36 = init->unk32;
-    stats->unk956_0 = 0;
+    stats->defaultTargetLimb = init->defaultTargetLimb;
+    stats->isIndestructible = 0;
     stats->isAnalyzed = 0;
     vs_battle_applyWeaponStats(&stats->weapon, &init->weapon);
-    stats->currentRange = stats->weapon.range.range + stats->reach;
-    stats->unk39 = stats->weapon.range.unk1 + stats->reach;
-    stats->unk3A = stats->weapon.range.unk2 + stats->reach;
-    stats->currentAttackShapeAngle = stats->weapon.range.attackShapeAngle;
-    stats->unk3B_0 = 1;
+    stats->currentRange.x = stats->weapon.range.x + stats->reach;
+    stats->currentRange.y = stats->weapon.range.y + stats->reach;
+    stats->currentRange.z = stats->weapon.range.z + stats->reach;
+    stats->currentRange.angle = stats->weapon.range.angle;
+    stats->currentRange.shape = 1;
     vs_battle_applyShieldStats(&stats->shield, &init->shield);
     applyAccessoryStats(&stats->accessory, &init->accessory);
 
@@ -6147,13 +6152,13 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
         }
     }
 
-    stats->unk944 = init->unk28;
+    stats->immunities = init->immunities;
     {
         int v = 0x80000000;
         do {
             stats->statuses = 0;
 
-            if (stats->unk944 < 0) {
+            if (stats->immunities < 0) {
                 stats->statuses = v;
             }
         } while (0);
@@ -6163,7 +6168,7 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
         stats->statusTimers[i] = 0;
     }
 
-    stats->actionDelay = 0;
+    stats->cooldown = 0;
 }
 
 void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
@@ -6214,7 +6219,7 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
     stats->maxMP = 100;
     stats->currentMP = 100;
     stats->risk = 0;
-    stats->actionDelay = 0;
+    stats->cooldown = 0;
 
     if (arg1 == 41) {
         stats->walkType = 16;
@@ -6229,16 +6234,16 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
 
     stats->walkSpeed = 9;
     stats->runSpeed = 18;
-    stats->weapon.unk10B = 20;
-    stats->weapon.range.range = 5;
-    stats->weapon.range.unk1 = 4;
-    stats->weapon.range.unk2 = 5;
-    stats->unk956_0 = 0;
-    stats->weapon.range.attackShapeAngle = 0;
+    stats->weapon.cooldown = 20;
+    stats->weapon.range.x = 5;
+    stats->weapon.range.y = 4;
+    stats->weapon.range.z = 5;
+    stats->isIndestructible = 0;
+    stats->weapon.range.angle = 0;
     temp_s1->unk27 = 128;
     temp_s1->unk29 = 0;
     temp_s1->defeated = 0;
-    stats->unk957 = 128;
+    stats->actorId = actorIdNonCombatant;
 }
 
 void func_80076F24(int id, vs_CharInitData* arg1, int arg2, int arg3, int arg4, int arg5)
@@ -6647,15 +6652,15 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         actor->unk27 = spawn->index;
         actor->unk29 = 0;
         actor->defeated = 0;
-        actor->stats->miscItem.id = spawn->itemId;
-        actor->stats->miscItem.count = spawn->itemCount;
-        actor->stats->unk95C.id = spawn->item2Id;
-        actor->stats->unk95C.count = spawn->item2Count;
-        actor->stats->unk960.id = spawn->item3Id;
-        actor->stats->unk960.dropRate = spawn->item3Count;
+        actor->stats->miscItems[0].id = spawn->itemIds[0];
+        actor->stats->miscItems[0].count = spawn->itemCounts[0];
+        actor->stats->miscItems[1].id = spawn->itemIds[1];
+        actor->stats->miscItems[1].count = spawn->itemCounts[1];
+        actor->stats->randomMiscItem.id = spawn->randomItemId;
+        actor->stats->randomMiscItem.dropRate = spawn->randomItemDropRate;
 
         do {
-            *(ActorSpawnSettings*)(&actor->currentTile + 1) = spawn->settings;
+            memcpy(&actor->aiSettings, spawn->aiSettings, sizeof actor->aiSettings);
         } while (0);
 
         actor->unk38 = init->unk2C;
@@ -7550,7 +7555,7 @@ void vs_battle_exec(void)
                                 break;
                             }
 
-                            if ((vs_battle_characterState->stats->actionDelay == 0)
+                            if ((vs_battle_characterState->stats->cooldown == 0)
                                 && !(status & 0x4000) && (D_800F1858 == 0)
                                 && (vs_main_buttonsPreviousState & PADL2)) {
                                 func_8007352C();
@@ -7558,7 +7563,7 @@ void vs_battle_exec(void)
                             }
 
                             if (D_800F1858 != 0) {
-                                if ((vs_battle_characterState->stats->actionDelay == 0)
+                                if ((vs_battle_characterState->stats->cooldown == 0)
                                     && !(status & 0x4000) && openMenu(0, 0)) {
                                     func_8007357C(0, 0);
                                     D_800F1858 = 0;
@@ -7566,7 +7571,7 @@ void vs_battle_exec(void)
                                 }
                             } else if ((vs_main_buttonsPressed.all & PADRup)
                                        && !(vs_main_buttonsPreviousState & PADL2)) {
-                                if ((vs_battle_characterState->stats->actionDelay == 0)
+                                if ((vs_battle_characterState->stats->cooldown == 0)
                                     && !(status & 0x4000)) {
                                     if (openMenu(0, 0)) {
                                         func_8007357C(0, 0);
@@ -7625,7 +7630,7 @@ void vs_battle_exec(void)
 
                                 if (vs_main_buttonsPressed.all & PADRright) {
                                     if (vs_battle_characterState->weaponDrawn & 1) {
-                                        if ((vs_battle_characterState->stats->actionDelay
+                                        if ((vs_battle_characterState->stats->cooldown
                                                 == 0)
                                             && !(vs_battle_characterState->stats->statuses
                                                  & 0x2000)) {
@@ -8758,7 +8763,7 @@ void fullyRestoreActor(int actorId)
             int i;
 
             stats->risk = 0;
-            stats->actionDelay = 0;
+            stats->cooldown = 0;
             stats->currentHP = stats->maxHP;
             stats->currentMP = stats->maxMP;
 
@@ -9870,7 +9875,7 @@ short getAttackGemBuff(vs_Action* action, vs_ActorStats* stats)
     int hasGemBuff = 0;
     int gemBuff = 0;
 
-    if (vs_battle_actors[stats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[stats->actorId]->weaponDrawn & 1) {
         int i;
         if (action->type == actionTypeSpell) {
             hasGemBuff = 0;
@@ -9900,7 +9905,7 @@ short getDefenseGemBuff(vs_Action* action, vs_ActorStats* stats, int hitNumber)
     int i;
 
     int gemBuff = 0;
-    if (vs_battle_actors[stats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[stats->actorId]->weaponDrawn & 1) {
         hasGemBuff = 0;
         if (action->type == 1) {
             for (i = 0; i < 3; ++i) {
@@ -10056,12 +10061,12 @@ int getAgilityDifference(vs_Action* action, ActionEffects* source, ActionEffects
         targetActorValue += targetStats->limbs[i].armor.currentAgility;
     }
 
-    if (vs_battle_actors[sourceStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[sourceStats->actorId]->weaponDrawn & 1) {
         sourceActorValue +=
             sourceStats->weapon.currentAgility + sourceStats->shield.currentAgility;
     }
 
-    if (vs_battle_actors[targetStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[targetStats->actorId]->weaponDrawn & 1) {
         targetActorValue +=
             targetStats->weapon.currentAgility + targetStats->shield.currentAgility;
     }
@@ -10107,12 +10112,12 @@ int getIntelligenceDifference(vs_Action* action, ActionEffects* source,
         targetActorValue += targetStats->limbs[i].armor.currentInt;
     }
 
-    if (vs_battle_actors[sourceStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[sourceStats->actorId]->weaponDrawn & 1) {
         sourceActorValue +=
             sourceStats->weapon.currentInt + sourceStats->shield.currentInt;
     }
 
-    if (vs_battle_actors[targetStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[targetStats->actorId]->weaponDrawn & 1) {
         targetActorValue +=
             targetStats->weapon.currentInt + targetStats->shield.currentInt;
     }
@@ -10159,12 +10164,12 @@ int getAgilityDifference2(vs_Action* action, ActionEffects* source, ActionEffect
         targetValue += targetStats->limbs[i].armor.currentAgility;
     }
 
-    if (vs_battle_actors[sourceStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[sourceStats->actorId]->weaponDrawn & 1) {
         sourceValue +=
             sourceStats->weapon.currentAgility + sourceStats->shield.currentAgility;
     }
 
-    if (vs_battle_actors[targetStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[targetStats->actorId]->weaponDrawn & 1) {
         targetValue +=
             targetStats->weapon.currentAgility + targetStats->shield.currentAgility;
     }
@@ -10229,7 +10234,8 @@ int doesAttackHit(vs_Action* action, ActionEffects* source, ActionEffects* targe
     int hitChance;
 
     if ((target->kind == 0)
-        && (vs_battle_actors[target->affected.actor.id]->stats->unk957 == 0x80)) {
+        && (vs_battle_actors[target->affected.actor.id]->stats->actorId
+            == actorIdNonCombatant)) {
         hitChance = 100;
     } else {
         hitChance = hitFunctions[action->hitParams[hitNumber].hitFunction](
@@ -10286,7 +10292,7 @@ int hitPrerequisiteCanApplyEffect(int debuff, u_char* arg1)
     vs_StatusEffectParams* params = &vs_main_statusEffectParams[debuff];
     vs_ActorStats* stats = vs_battle_actors[*arg1]->stats;
 
-    if ((!(params->status & stats->unk944))
+    if ((!(params->status & stats->immunities))
         && (!(params->blockedByMask & stats->statuses))) {
         return 0;
     }
@@ -10799,7 +10805,7 @@ void adjustDpPp(
         }
     }
 
-    if (vs_battle_actors[targetStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[targetStats->actorId]->weaponDrawn & 1) {
         if (targetStats->shield.currentDp >= amount) {
             targetStats->shield.currentDp -= amount;
         } else {
@@ -10850,7 +10856,7 @@ void func_800803A4(
 
     var_t1 = 100;
 
-    if (vs_battle_actors[targetStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[targetStats->actorId]->weaponDrawn & 1) {
         var_t0 = 0;
         for (i = 0; i < 3; ++i) {
             if (targetStats->shield.gems[i].gemEffects == 9) {
@@ -11200,7 +11206,7 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
     case 2:
     case 3:
     case 4:
-        if ((vs_battle_actors[stats->unk957]->weaponDrawn & 1)
+        if ((vs_battle_actors[stats->actorId]->weaponDrawn & 1)
             && (stats->shield.base.id != 0)) {
             sp10[var_a0++] = 0xFF;
         }
@@ -11216,7 +11222,7 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
     case 5:
     case 7:
     case 14:
-        if (vs_battle_actors[stats->unk957]->weaponDrawn & 1) {
+        if (vs_battle_actors[stats->actorId]->weaponDrawn & 1) {
             if (stats->shield.base.id != 0) {
                 sp10[var_a0++] = 0xFF;
             }
@@ -11245,11 +11251,11 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
         if (stats->shield.base.id != 0) {
 
             if (arg2 != 0) {
-                triggerClassChange(arg0, equipment, arg2 - 1, 0xF1, stats->unk957);
+                triggerClassChange(arg0, equipment, arg2 - 1, 0xF1, stats->actorId);
             }
             if (arg3 != 0) {
                 triggerWeaponAffinityChange(
-                    arg0, equipment, arg3 - 1, 0xF1, stats->unk957);
+                    arg0, equipment, arg3 - 1, 0xF1, stats->actorId);
             }
         }
         calculateShieldClassAffinity(stats);
@@ -11261,12 +11267,12 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
             if (arg2 != 0) {
                 do {
                     triggerClassChange(arg0, equipment, arg2 - 1,
-                        stats->limbs[temp_s2].nameIndex, stats->unk957);
+                        stats->limbs[temp_s2].nameIndex, stats->actorId);
                 } while (0);
             }
             if (arg3 != 0) {
                 triggerWeaponAffinityChange(arg0, equipment, arg3 - 1,
-                    stats->limbs[temp_s2].nameIndex, stats->unk957);
+                    stats->limbs[temp_s2].nameIndex, stats->actorId);
             }
         }
 
@@ -11280,11 +11286,11 @@ void func_80080F78(vs_Action* action, vs_ActorStats* stats, int arg2, int arg3)
         vs_UiEquipment* temp_s1 = &stats->weapon.blade;
         if (stats->weapon.blade.id != 0) {
             if (arg2 != 0) {
-                triggerClassChange(action, temp_s1, arg2 - 1, 0xF0, stats->unk957);
+                triggerClassChange(action, temp_s1, arg2 - 1, 0xF0, stats->actorId);
             }
             if (arg3 != 0) {
                 triggerArmorAffinityChange(
-                    action, temp_s1, arg3 - 1, 0xF0, stats->unk957);
+                    action, temp_s1, arg3 - 1, 0xF0, stats->actorId);
             }
         }
         calculateWeaponClassAffinity(stats);
@@ -11298,12 +11304,13 @@ int applyStatus(int arg0, ActionEffects* entity)
     vs_StatusEffectParams* params = &vs_main_statusEffectParams[arg0];
     vs_ActorStats* stats = vs_battle_actors[entity->affected.actor.id]->stats;
 
-    if (stats->unk957 != 128) {
+    if (stats->actorId != actorIdNonCombatant) {
 
         int temp_t0 = stats->statuses;
 
         if (!(temp_t0 & params->blockedByMask)) {
-            added = params->status & ~stats->unk944 & (~temp_t0 | params->replacesMask);
+            added =
+                params->status & ~stats->immunities & (~temp_t0 | params->replacesMask);
             entity->inflictStatuses |= added;
             cleared = params->replacesMask & stats->statuses;
             entity->removeStatuses |= cleared;
@@ -11318,7 +11325,8 @@ int clearStatus(int arg0, ActionEffects* entity)
     int ret = 0;
     vs_StatusEffectParams* params = &vs_main_statusEffectParams[arg0];
 
-    if (vs_battle_actors[entity->affected.actor.id]->stats->unk957 != 128) {
+    if (vs_battle_actors[entity->affected.actor.id]->stats->actorId
+        != actorIdNonCombatant) {
         ret =
             params->status & vs_battle_actors[entity->affected.actor.id]->stats->statuses;
         entity->removeStatuses |= ret;
@@ -11392,7 +11400,7 @@ static short getPhysicalAttackDamage(vs_Action* action, ActionEffects* source,
     }
 
     if (action->hitParams[nHit].affinity == 0) {
-        if (!(vs_battle_actors[sourceStats->unk957]->weaponDrawn & 1)
+        if (!(vs_battle_actors[sourceStats->actorId]->weaponDrawn & 1)
             || sourceStats->weapon.blade.id == 0) {
             affinity = 0;
         } else {
@@ -11420,7 +11428,7 @@ static short getPhysicalAttackDamage(vs_Action* action, ActionEffects* source,
             targetStats->limbs[limb].affinities[i]
             + targetStats->limbs[limb].armor.classAffinityCurrent.affinity[0][i];
 
-        if (vs_battle_actors[targetStats->unk957]->weaponDrawn & 1) {
+        if (vs_battle_actors[targetStats->actorId]->weaponDrawn & 1) {
             sp18.tempTargetAffinity +=
                 targetStats->shield.classAffinityCurrent.affinity[0][i];
         }
@@ -11434,7 +11442,7 @@ static short getPhysicalAttackDamage(vs_Action* action, ActionEffects* source,
     sp18.targetAffinity = affinity;
     sp18.value = sourceStats->strength;
 
-    if (vs_battle_actors[sourceStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[sourceStats->actorId]->weaponDrawn & 1) {
 
         sp18.value = sp18.value + sourceStats->weapon.currentStr;
         sp18.typeValue = sourceStats->weapon.damageTypeValue;
@@ -11493,7 +11501,7 @@ static short getPhysicalAttackDamage(vs_Action* action, ActionEffects* source,
                               / 4;
     }
 
-    if (vs_battle_actors[targetStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[targetStats->actorId]->weaponDrawn & 1) {
 
         sp18.shieldStat += targetStats->shield.currentStr;
         sp18.shieldStatFactor =
@@ -11586,7 +11594,7 @@ short getMagicAttackDamage(vs_Action* action, ActionEffects* source,
 
     if (action->hitParams[nHit].affinity == 0) {
 
-        if (!(vs_battle_actors[sourceStats->unk957]->weaponDrawn & 1)
+        if (!(vs_battle_actors[sourceStats->actorId]->weaponDrawn & 1)
             || sourceStats->weapon.blade.id == 0) {
             affinity = 0;
         } else {
@@ -11610,7 +11618,7 @@ short getMagicAttackDamage(vs_Action* action, ActionEffects* source,
             sp18.tempTargetAffinity =
                 targetStats->limbs[limb].affinities[i]
                 + targetStats->limbs[limb].armor.classAffinityCurrent.affinity[0][i];
-            if (vs_battle_actors[targetStats->unk957]->weaponDrawn & 1) {
+            if (vs_battle_actors[targetStats->actorId]->weaponDrawn & 1) {
                 sp18.tempTargetAffinity +=
                     targetStats->shield.classAffinityCurrent.affinity[0][i];
             }
@@ -11628,7 +11636,7 @@ short getMagicAttackDamage(vs_Action* action, ActionEffects* source,
 
     sp18.value = sourceStats->intelligence;
 
-    if (vs_battle_actors[sourceStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[sourceStats->actorId]->weaponDrawn & 1) {
 
         sp18.value = sp18.value + sourceStats->weapon.currentInt;
         sp18.weaponDamage = sp18.weaponAffinity =
@@ -11679,7 +11687,7 @@ short getMagicAttackDamage(vs_Action* action, ActionEffects* source,
                               / 4;
     }
 
-    if (vs_battle_actors[targetStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[targetStats->actorId]->weaponDrawn & 1) {
 
         sp18.shieldStat = targetStats->shield.currentInt;
 
@@ -11867,7 +11875,7 @@ short damageFromTrapPanel(vs_Action* action, UNUSED ActionEffects* arg1,
         sp10.armorStatFactor -= dpMod >> 2;
     }
 
-    if (vs_battle_actors[stats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[stats->actorId]->weaponDrawn & 1) {
 
         sp10.shieldStat = stats->shield.currentStr;
 
@@ -11955,7 +11963,7 @@ short calculateHpHealed(vs_Action* action, ActionEffects* source, ActionEffects*
     sp18.sourceAffinity = action->hitParams[nHit].affinity - 1;
     sp18.value = sourceStats->intelligence;
 
-    if (vs_battle_actors[sourceStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[sourceStats->actorId]->weaponDrawn & 1) {
 
         sp18.value += sourceStats->weapon.currentInt;
 
@@ -12015,7 +12023,7 @@ short calculateHpHealed(vs_Action* action, ActionEffects* source, ActionEffects*
                               / 4;
     }
 
-    if (vs_battle_actors[targetStats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[targetStats->actorId]->weaponDrawn & 1) {
 
         sp18.shieldStat = targetStats->shield.currentInt;
 
@@ -12129,7 +12137,7 @@ short hpHealedFromHealPanel(vs_Action* action, UNUSED ActionEffects* arg1,
         sp10.armorStatFactor -= dpMod >> 2;
     }
 
-    if (vs_battle_actors[stats->unk957]->weaponDrawn & 1) {
+    if (vs_battle_actors[stats->actorId]->weaponDrawn & 1) {
 
         sp10.shieldStat = stats->shield.currentStr;
 
@@ -12333,7 +12341,8 @@ short calculateStatChange(
     short amount;
 
     if ((arg2->kind == 0)
-        && (vs_battle_actors[arg2->affected.actor.id]->stats->unk957 == 128)) {
+        && (vs_battle_actors[arg2->affected.actor.id]->stats->actorId
+            == actorIdNonCombatant)) {
         amount = 999;
     } else {
         amount = statCalculators[action->hitParams[hit].statCalculator](
@@ -12836,7 +12845,7 @@ int func_80084B70(
 
         func_80080000(arg0, arg2, temp_v0);
 
-        if (targetStats->unk957 != 0x80) {
+        if (targetStats->actorId != actorIdNonCombatant) {
             arg2->removeStatuses |= targetStats->statuses & 0x8000;
         }
 
@@ -13040,7 +13049,8 @@ void func_80085390(
     vs_Action* action, ActionEffects* arg1, ActionEffects* arg2, int arg3, int hit)
 {
     if ((arg2->kind == 0)
-        && (vs_battle_actors[arg2->affected.actor.id]->stats->unk957 == 0x80)) {
+        && (vs_battle_actors[arg2->affected.actor.id]->stats->actorId
+            == actorIdNonCombatant)) {
         arg2->affected.actor.hp += 999;
         arg2->hpEffect = 1;
     } else if (action->type == actionTypeSpell) {
@@ -13053,7 +13063,8 @@ void func_80085390(
                 action, arg1, arg2, hit, arg3);
         }
         if (arg2->kind == 0) {
-            if (vs_battle_actors[arg2->affected.actor.id]->stats->unk957 != 0x80) {
+            if (vs_battle_actors[arg2->affected.actor.id]->stats->actorId
+                != actorIdNonCombatant) {
                 arg2->removeStatuses |=
                     vs_battle_actors[arg2->affected.actor.id]->stats->statuses & 0x61000;
             }
@@ -13064,7 +13075,8 @@ void func_80085390(
     }
     if ((arg3 != 0) && (arg1->kind == 0) && (arg1->affected.actor.id == 0)
         && (arg2->kind == 0)
-        && (vs_battle_actors[arg2->affected.actor.id]->stats->unk957 != 0x80)
+        && (vs_battle_actors[arg2->affected.actor.id]->stats->actorId
+            != actorIdNonCombatant)
         && (action->type == actionTypeAbility || action->type == actionTypeBreakArt
             || action->type == actionTypeBaseAttack)
         && (vs_battle_actors[arg2->affected.actor.id]->stats->currentHP
@@ -13202,11 +13214,11 @@ void func_800859B4(u_int arg0, vs_ActorStats* stats, int arg2)
     vs_Action* new_var = &vs_main_actions[arg0];
 
     if ((arg2 != 0) && ((arg0 - 0x16) >= 0x20)) {
-        if (new_var->flags_0 == 0xFF) {
-            stats->actionDelay += (stats->weapon.unk10B + stats->unk956_2) << 8;
+        if (new_var->cooldown == 0xFF) {
+            stats->cooldown += (stats->weapon.cooldown + stats->baseCooldown) << 8;
         } else {
-            int new_var2 = new_var->flags_0 + stats->unk956_2;
-            stats->actionDelay += new_var2 << 8;
+            int new_var2 = new_var->cooldown + stats->baseCooldown;
+            stats->cooldown += new_var2 << 8;
         }
     }
 }
@@ -13302,7 +13314,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
     if (spec->hitParams[0].affinity != 0) {
         best = spec->hitParams[0].affinity - 1;
     } else if (attackerStats != NULL) {
-        if ((vs_battle_actors[attackerStats->unk957]->weaponDrawn & 1)
+        if ((vs_battle_actors[attackerStats->actorId]->weaponDrawn & 1)
             && attackerStats->weapon.blade.id) {
             for (i = 0; i < 7; ++i) {
                 if (max < attackerStats->weapon.classAffinityCurrent.affinity[0][i]) {
@@ -13359,7 +13371,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
             if ((D_800F1A04 != 0) || (arg3 == 0)) {
                 func_80085390(spec, entry, entry, arg3, hit);
 
-                if (arg3 && stats->unk956_0) {
+                if (arg3 && stats->isIndestructible) {
                     func_80085718(entry);
                     entry->affected.actor.reaction = reactionMiss;
                 }
@@ -13376,7 +13388,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
                 entry = &result->targetEffects[i];
                 redirected = 0;
 
-                if (arg3 && (*(int*)&spec->flags_0 & 0x4000)) {
+                if (arg3 && spec->checksLineOfSight) {
                     if (entry->kind == 0) {
                         func_80077F14(entry->affected.actor.id,
                             entry->affected.actor.limb, &position);
@@ -13401,7 +13413,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
                                     entry->affected.actor.id = impact.pad - 1;
                                     entry->affected.actor.limb =
                                         vs_battle_actors[entry->affected.actor.id]
-                                            ->stats->unk36;
+                                            ->stats->defaultTargetLimb;
                                     result->unk48 = 1;
                                 }
                             }
@@ -13430,7 +13442,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
                         target = entry->affected.actor.id;
 
                         if ((vs_battle_actors[target]->unk27 == 128) && (target != 0)
-                            && stats->unk956_0) {
+                            && stats->isIndestructible) {
                             limb = entry->affected.actor.limb;
                             func_80085718(entry);
                             entry->affected.actor.id = target;
@@ -13438,7 +13450,7 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
                             entry->affected.actor.limb = limb;
                         }
 
-                        if (arg3 && stats->unk956_0) {
+                        if (arg3 && stats->isIndestructible) {
                             limb = entry->affected.actor.limb;
                             target = entry->affected.actor.id;
                             func_80085718(entry);
@@ -13510,11 +13522,11 @@ int func_800863A4(int arg0, int arg1, int targetStats, int arg3, SVECTOR* arg4,
     switch (temp_v0) {
     case 11:
     case 12:
-        sp860.unk0 = vs_main_actions[arg0].shape;
+        sp860.unk0 = vs_main_actions[arg0].range.shape;
         sp860.unk1 = 1;
-        sp860.unk4.values[0] = vs_main_actions[arg0].rangeX;
-        sp860.unk4.values[1] = vs_main_actions[arg0].rangeY;
-        sp860.unk4.values[2] = vs_main_actions[arg0].rangeZ;
+        sp860.unk4.values[0] = vs_main_actions[arg0].range.x;
+        sp860.unk4.values[1] = vs_main_actions[arg0].range.y;
+        sp860.unk4.values[2] = vs_main_actions[arg0].range.z;
         temp_s1 = arg5->vx - arg4->vx;
         temp_s0 = arg5->vz - arg4->vz;
         sp860.unk2 = ratan2(temp_s1, temp_s0);
@@ -13530,13 +13542,13 @@ int func_800863A4(int arg0, int arg1, int targetStats, int arg3, SVECTOR* arg4,
     case 4:
     case 6:
     case 8:
-        sp860.unk0 = vs_main_actions[arg0].aoe_24 & 7;
+        sp860.unk0 = vs_main_actions[arg0].aoe.shape;
         sp860.unk1 = 1;
-        sp860.unk4.values[0] = vs_main_actions[arg0].aoe_0;
-        sp860.unk4.values[1] = vs_main_actions[arg0].aoe_8;
-        sp860.unk4.values[2] = vs_main_actions[arg0].aoe_16;
+        sp860.unk4.values[0] = vs_main_actions[arg0].aoe.x;
+        sp860.unk4.values[1] = vs_main_actions[arg0].aoe.y;
+        sp860.unk4.values[2] = vs_main_actions[arg0].aoe.z;
         sp860.unk2 = 0;
-        sp860.unk4.values[3] = vs_main_actions[arg0].aoe_24 & 0xF8;
+        sp860.unk4.values[3] = vs_main_actions[arg0].aoe.angle * 8;
         memcpy(&sp860.unk8, arg5, sizeof *arg5);
         break;
     }
@@ -13576,7 +13588,7 @@ int func_800863A4(int arg0, int arg1, int targetStats, int arg3, SVECTOR* arg4,
         sp10.targetEffects[0].kind = 0;
         sp10.targetEffects[0].affected.actor.id = targetStats;
         sp10.targetEffects[0].affected.actor.limb =
-            vs_battle_actors[targetStats]->stats->unk36;
+            vs_battle_actors[targetStats]->stats->defaultTargetLimb;
         sp10.targetCount = 1;
         break;
     }
@@ -13669,7 +13681,7 @@ void func_80086754(int arg0, vs_ActorStats* stats)
             stats->runSpeed = stats->baseRunSpeed;
         }
 
-        func_800E685C(stats->unk957, stats->walkSpeed, stats->runSpeed);
+        func_800E685C(stats->actorId, stats->walkSpeed, stats->runSpeed);
     }
 
     if ((arg0 & 0x800)
@@ -13678,7 +13690,7 @@ void func_80086754(int arg0, vs_ActorStats* stats)
         stats->walkSpeed = stats->baseWalkSpeed;
         stats->runSpeed = stats->baseRunSpeed;
 
-        func_800E685C(stats->unk957, stats->walkSpeed, stats->runSpeed);
+        func_800E685C(stats->actorId, stats->walkSpeed, stats->runSpeed);
     }
 
     if (arg0 & 0x180000) {
@@ -13738,7 +13750,7 @@ void func_80086754(int arg0, vs_ActorStats* stats)
 
                     ++stats->weapon.blade.affinities[statIncrease];
 
-                    if (stats->unk957 == 0) {
+                    if (stats->actorId == 0) {
                         func_80096768(240, statIncrease + 6, 1);
                     }
                 }
@@ -13748,7 +13760,7 @@ void func_80086754(int arg0, vs_ActorStats* stats)
 
                     --stats->weapon.blade.affinities[statDecrease];
 
-                    if (stats->unk957 == 0) {
+                    if (stats->actorId == 0) {
                         func_80096768(240, statDecrease + 6, 0x80000001);
                     }
                 }
@@ -13800,7 +13812,7 @@ void func_80086754(int arg0, vs_ActorStats* stats)
 
                     ++stats->shield.base.affinities[statIncrease];
 
-                    if (stats->unk957 == 0) {
+                    if (stats->actorId == 0) {
                         func_80096768(241, statIncrease + 6, 1);
                     }
                 }
@@ -13810,7 +13822,7 @@ void func_80086754(int arg0, vs_ActorStats* stats)
 
                     --stats->shield.base.affinities[statDecrease];
 
-                    if (stats->unk957 == 0) {
+                    if (stats->actorId == 0) {
                         func_80096768(241, statDecrease + 6, 0x80000001);
                     }
                 }
@@ -13829,7 +13841,7 @@ void func_80086754(int arg0, vs_ActorStats* stats)
 
                         ++stats->limbs[i].armor.armor.affinities[statIncrease];
 
-                        if (stats->unk957 == 0) {
+                        if (stats->actorId == 0) {
                             func_80096768(stats->limbs[i].nameIndex, statIncrease + 6, 1);
                         }
                     }
@@ -13839,7 +13851,7 @@ void func_80086754(int arg0, vs_ActorStats* stats)
 
                         --stats->limbs[i].armor.armor.affinities[statDecrease];
 
-                        if (stats->unk957 == 0) {
+                        if (stats->actorId == 0) {
                             func_80096768(
                                 stats->limbs[i].nameIndex, statDecrease + 6, 0x80000001);
                         }
@@ -13962,7 +13974,7 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
             stats->runSpeed = stats->baseRunSpeed + (stats->baseRunSpeed >> 2);
         }
 
-        func_800E685C(stats->unk957, stats->walkSpeed, stats->runSpeed);
+        func_800E685C(stats->actorId, stats->walkSpeed, stats->runSpeed);
     }
 
     if (arg0 & 0x80000) {
@@ -14012,7 +14024,7 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
     }
 
     if (arg0 & 0x20000000) {
-        *(int*)&stats->actionDelay |= 0x20000;
+        stats->isAnalyzed = 1;
     }
 
     temp_a0 = arg0 & 0x01E00000;
@@ -14484,7 +14496,7 @@ void func_80087EF4(vs_ActorStats* stats)
                 stats->currentHP -= hp;
             }
 
-            func_80093B68(stats->unk957, 0, hp | 0x80000000, 0);
+            func_80093B68(stats->actorId, 0, hp | 0x80000000, 0);
 
         } else if (stats->statuses & 0x20000) {
 
@@ -14513,7 +14525,7 @@ void func_80087EF4(vs_ActorStats* stats)
                 }
             }
 
-            func_80093B68(stats->unk957, 0, hp, 0);
+            func_80093B68(stats->actorId, 0, hp, 0);
         }
     }
 
@@ -14535,7 +14547,7 @@ void func_80087EF4(vs_ActorStats* stats)
         }
     }
 
-    if (stats->unk957 == 0) {
+    if (stats->actorId == 0) {
         if (stats->statuses
             & (vsBattleStatusHeadDown | vsBattleStatusRightArmDown
                 | vsBattleStatusLeftArmDown | vsBattleStatusBodyDown)) {
@@ -14558,7 +14570,7 @@ void func_80087EF4(vs_ActorStats* stats)
     }
 
     if (statuses != 0) {
-        func_80093FEC(stats->unk957, 0, statuses, 1);
+        func_80093FEC(stats->actorId, 0, statuses, 1);
         func_80086754(statuses, stats);
     }
 }
@@ -14663,10 +14675,10 @@ int func_80088554(void)
 
                 if (stats != NULL) {
 
-                    if (stats->actionDelay > 35) {
-                        stats->actionDelay -= 35;
-                    } else if (stats->actionDelay != 0) {
-                        stats->actionDelay = 0;
+                    if (stats->cooldown > 35) {
+                        stats->cooldown -= 35;
+                    } else if (stats->cooldown != 0) {
+                        stats->cooldown = 0;
                     }
 
                     if ((D_800E8490 % 30 == 0) && (stats->currentHP != 0)) {
@@ -15640,7 +15652,7 @@ int vs_battle_getActionFlags(int actorId, int actionId)
 {
     vs_Action* action = &vs_main_actions[actionId];
     vs_ActorStats* stats = vs_battle_actors[actorId]->stats;
-    int ret = stats->actionDelay != 0;
+    int ret = stats->cooldown != 0;
 
     if (!(getActionCost(actionId, stats, 0) & 0xFF000000)) {
         ret |= 2;

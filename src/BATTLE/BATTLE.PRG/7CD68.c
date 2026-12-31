@@ -14,11 +14,6 @@
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
 typedef struct {
-    int unk0;
-    u_short unk4;
-} func_800E5A74_t;
-
-typedef struct {
     u_int unk0_0 : 2;
     u_int unk0_2 : 2;
     u_int unk0_4 : 3;
@@ -40,24 +35,6 @@ typedef struct {
     u_int unk0_28 : 2;
     u_int unk0_30 : 2;
 } func_800E5A9C_t;
-
-typedef struct {
-    char rangeX;
-    char rangeY;
-    char rangeZ;
-    u_char shape : 3;
-    u_char angle : 5;
-} func_800E5568_t;
-
-typedef struct {
-    char unk0[0x38];
-    func_800E5568_t unk38;
-} func_800E5698_t2;
-
-typedef struct {
-    char unk0[0x5C];
-    func_800E5698_t2* unk5C;
-} func_800E5698_t;
 
 void func_800E5EC0(int, int, int);
 
@@ -90,7 +67,7 @@ static u_short D_800F17C8[][2] = {
 
 static u_char D_800F17D8[] = { 0, 4, 8, 16 };
 
-int func_800E5568(func_800E5568_t* arg0)
+int func_800E5568(vs_Range* arg0)
 {
     int (*fn)(int);
     int mask;
@@ -99,13 +76,13 @@ int func_800E5568(func_800E5568_t* arg0)
 
     mask = 1 << arg0->shape;
     if (mask & 0x16) {
-        r = arg0->rangeZ;
+        r = arg0->z;
         fn = rcos;
     } else if (mask & 0x8) {
-        r = arg0->rangeY;
+        r = arg0->y;
         fn = rcos;
     } else {
-        r = arg0->rangeY;
+        r = arg0->y;
         fn = rsin;
     }
     v = fn(arg0->angle << 7);
@@ -119,9 +96,9 @@ int func_800E5600(func_800E78F4_t* arg0, int actionId, u_int arg2)
     int v;
 
     if (action->flagsE.unk13 << 0x1D) {
-        r = action->aoe_8 << 5;
+        r = action->aoe.y << 5;
     } else if (action->flagsE.unk7 << 0x17) {
-        v = func_800E5568((func_800E5568_t*)&action->aoe_0);
+        v = func_800E5568(&action->aoe);
         if (v < arg2) {
             r = v;
         }
@@ -129,16 +106,16 @@ int func_800E5600(func_800E78F4_t* arg0, int actionId, u_int arg2)
     return r;
 }
 
-int func_800E5698(func_800E5698_t* arg0, int actionId)
+int func_800E5698(func_800E78F4_t* arg0, int actionId)
 {
     vs_Action* action = &vs_main_actions[actionId];
-    func_800E5568_t* range;
+    vs_Range* range;
     u_int v;
 
-    if (action->rangeX == 0xFF) {
-        range = &arg0->unk5C->unk38;
+    if (action->range.x == 0xFF) {
+        range = &arg0->unk5C->currentRange;
     } else {
-        range = (func_800E5568_t*)&action->rangeX;
+        range = &action->range;
     }
     v = func_800E5568(range);
     if (v > 0x20) {
@@ -164,7 +141,7 @@ void func_800E5710(func_800E78F4_t* arg0)
             func_800DD604_t* entry = &arg0->unk230[row][column];
             int mask = 1 << action->unk2_4;
 
-            entry->unk4 = func_800E5698((func_800E5698_t*)arg0, id);
+            entry->unk4 = func_800E5698(arg0, id);
             entry->unk0_8 = func_800E5600(arg0, id, SquareRoot0(entry->unk4));
             entry->unk0_5 = entry->unk4 > 0x51000 && !action->flagsE.unk13;
 
@@ -203,7 +180,7 @@ void func_800E5998(void)
             Actor* other = vs_battle_actors[0]->next;
 
             while (other != NULL) {
-                if (other->unk30_0 == actor->unk30_9) {
+                if (other->aiSettings.unk30_0 == actor->aiSettings.unk30_9) {
                     break;
                 }
                 other = other->next;
@@ -216,9 +193,9 @@ void func_800E5998(void)
     }
 }
 
-void func_800E5A74(int* arg0, func_800E5A74_t* arg1)
+void func_800E5A74(int* arg0, ActorAiSettings* arg1)
 {
-    *arg0 = ((arg1->unk4 & 0xFFE) << 20) | (*arg0 & 0x1FFFFF);
+    *arg0 = ((u_short)(arg1->unk34_0 & 0xFFE) << 20) | (*arg0 & 0x1FFFFF);
 }
 
 void func_800E5A9C(func_800E78F4_t* arg0, func_800E5A9C_t* arg1)
@@ -280,21 +257,21 @@ void func_800E5A9C(func_800E78F4_t* arg0, func_800E5A9C_t* arg1)
     }
 
     arg0->unk33 = arg1->unk0_7;
-    mode = actor->unk34_12;
+    mode = actor->aiSettings.unk34_12;
     arg0->unk26 = mode >> 1;
     arg0->unk2B = mode & 1;
-    arg0->unk102 = D_80069C08[actor->unk34_14];
-    arg0->unk101 = actor->unk30_14;
-    arg0->unkC8 = actor->unk30_16;
-    arg0->unkCC.x = actor->unk30_22;
-    arg0->unkCC.z = actor->unk30_27;
+    arg0->unk102 = D_80069C08[actor->aiSettings.unk34_14];
+    arg0->unk101 = actor->aiSettings.unk30_14;
+    arg0->unkC8 = actor->aiSettings.unk30_16;
+    arg0->unkCC.x = actor->aiSettings.unk30_22;
+    arg0->unkCC.z = actor->aiSettings.unk30_27;
 
     if (actor->subType == 172 || actor->subType == 173) {
         arg0->unk68 = func_800E7F8C;
         arg0->unk19 = 1;
         func_800E7660(arg0);
     } else {
-        arg0->unk68 = D_800F1790[actor->unk30_4];
+        arg0->unk68 = D_800F1790[actor->aiSettings.unk30_4];
     }
 
     arg0->unk16 = 16;
@@ -373,7 +350,8 @@ int func_800E6178(Actor* actor, short arg1)
     if (!actor->unk40) {
         D_800F45E0_t* object = (D_800F45E0_t*)actor->unk44;
 
-        if (object->unk16C.actorId == 2 || object->unk16C.actorId == 4) {
+        if (object->cubeState.cubeType == cubePush
+            || object->cubeState.cubeType == cubeCarry) {
             int i;
 
             for (i = 0; i < 4; ++i) {
@@ -440,8 +418,8 @@ int func_800E6178(Actor* actor, short arg1)
     state->unkB3 = MAX(state->unk226, state->unk227);
     packed = actor->unk38;
 
-    if (actor->unk34_0 & 1) {
-        func_800E5A74(&packed, (void*)actor + 0x30);
+    if (actor->aiSettings.unk34_0 & 1) {
+        func_800E5A74(&packed, &actor->aiSettings);
     }
 
     func_800E5A9C(state, (func_800E5A9C_t*)&packed);

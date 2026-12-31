@@ -9,10 +9,6 @@ typedef struct {
 } ZndEnemy;
 
 typedef struct {
-    u_char bytes[8];
-} ActorSpawnSettings;
-
-typedef struct {
     u_char type;
     u_char index;
     u_char hidden;
@@ -27,14 +23,12 @@ typedef struct {
     u_char direction;
     u_char z;
     u_char height;
-    ActorSpawnSettings settings;
+    u_char aiSettings[8];
     u_char unk18[2];
-    u_short itemId;
-    u_short item2Id;
-    u_short item3Id;
-    u_char itemCount;
-    u_char item2Count;
-    u_char item3Count;
+    u_short itemIds[2];
+    u_short randomItemId;
+    u_char itemCounts[2];
+    u_char randomItemDropRate;
     u_char disposition;
     u_char unk24;
     u_char variant;

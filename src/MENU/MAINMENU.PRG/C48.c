@@ -1070,7 +1070,7 @@ void vs_mainMenu_renderEquipStats(int animate)
                 stat = rangeRiskData[i];
                 vs_mainMenu_renderIntColorDefault(stat, position + 28, temp_s4);
                 if (i == 0) {
-                    stat += stats->currentRange - stats->weapon.range.range;
+                    stat += stats->currentRange.x - stats->weapon.range.x;
                 }
                 vs_mainMenu_renderIntColorDefault(stat, position + 60, temp_s4);
             } else {

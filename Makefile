@@ -24,7 +24,7 @@ SKIPSPLAT += commit-check clean remake clean-all
 
 all: check
 
-check: $$(TARGETS)
+check: $$(TARGETS) | $$(BACKPORT_OBJS)
 
 commit-check: format
 	$(MAKE) remake
@@ -54,6 +54,9 @@ include $(patsubst %,tools/make/%.mk,compilers img lint objdiff psxiso splat xde
 endif
 endif
 
+$(BACKPORT_OBJS): CPPFLAGS += -DNON_MATCHING
+$(BACKPORT_OBJS): CC1FLAGS += -Werror
+
 BINARY_DEPS := $(BINARIES:%=$(BUILD)/config/%/link.d)
 
 $(BUILDDEPS):   | tools/.sysdeps
@@ -62,4 +65,5 @@ $(BINARY_DEPS): | $(DISKCONFIG)
 
 ifeq ($(filter $(SKIPSPLAT),$(MAKECMDGOALS)),)
 include $(BINARY_DEPS)
+-include $(BACKPORT_OBJS:.o=.d)
 endif

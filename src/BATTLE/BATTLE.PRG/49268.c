@@ -24,9 +24,9 @@ void func_800B1A68(D_800F45E0_t* object, MATRIX* camera)
         scratch->offset.vz);
     gte_ldv0(&scratch->position);
     gte_rtv0tr2();
-    attachment = object->unk16C.actorId;
+    attachment = object->cubeState.cubeType;
 
-    if (attachment >= 4) {
+    if (attachment >= cubeCarry) {
         MATRIX holderRotation;
         SVECTOR anchors[2];
         D_800F4538_t* holder;
@@ -53,7 +53,7 @@ void func_800B1A68(D_800F45E0_t* object, MATRIX* camera)
             holder->unk0.unk28);
         func_800B17F0(&scratch->rotation, &holderRotation);
         func_800B196C(&holderRotation, &scratch->matrix);
-    } else if (attachment < 2) {
+    } else if (attachment < cubePush) {
         if (object->unk0.unk1A != 0) {
             setVector(&scratch->rotation, object->unk0.unk24, object->unk0.facing,
                 object->unk0.unk28);

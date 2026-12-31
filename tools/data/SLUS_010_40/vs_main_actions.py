@@ -4,6 +4,7 @@ from kaitaistruct import KaitaiStream
 
 from tools.etc.vsString import decode
 from tools.kaitai.parsers.data.vs_main_actions import VsMainActions
+from tools.kaitai.parsers.lib.vs_range import VsRange
 
 ACTION_COUNT = 256
 ACTION_SIZE = 52
@@ -20,6 +21,16 @@ def _format_hit_params(params: VsMainActions.HitParams, indent: str) -> list[str
         f"{indent}    .type = {params.type},",
         f"{indent}    .affinity = {params.affinity},",
         f"{indent}}},",
+    ]
+
+
+def _format_range(value: VsRange, indent: str) -> list[str]:
+    return [
+        f"{indent}.x = {value.x},",
+        f"{indent}.y = {value.y},",
+        f"{indent}.z = {value.z},",
+        f"{indent}.shape = {value.shape},",
+        f"{indent}.angle = {value.angle},",
     ]
 
 
@@ -53,19 +64,16 @@ def _format_action(action: VsMainActions.Action) -> list[str]:
         f"        .type = {action.type},",
         f"        .unk2_4 = {action.unk2_4},",
         f"        .cost = {action.cost},",
-        f"        .rangeX = {action.range_x},",
-        f"        .rangeY = {action.range_y},",
-        f"        .rangeZ = {action.range_z},",
-        f"        .shape = {action.shape},",
-        f"        .angle = {action.angle},",
-        f"        .aoe_0 = {action.aoe_0},",
-        f"        .aoe_8 = {action.aoe_8},",
-        f"        .aoe_16 = {action.aoe_16},",
-        f"        .aoe_24 = {action.aoe_24},",
-        f"        .flags_0 = {action.flags_0},",
+        "        .range = {",
+        *_format_range(action.range, "            "),
+        "        },",
+        "        .aoe = {",
+        *_format_range(action.aoe, "            "),
+        "        },",
+        f"        .cooldown = {action.cooldown},",
         f"        .flagsD_0 = {action.flags_d_0},",
         f"        .flagsD_4 = {action.flags_d_4},",
-        f"        .flagsD_6 = {int(action.flags_d_6)},",
+        f"        .checksLineOfSight = {int(action.checks_line_of_sight)},",
         f"        .unlocked = {int(action.unlocked)},",
         "        .flagsE = {",
         f"            .unk0 = {flags.unk0},",

@@ -2799,7 +2799,7 @@ static void setCombineBladeUi(int arg0)
                 blade->currentDp, blade->maxDp, blade->currentPp, blade->maxPp);
             vs_mainMenu_setStrIntAgi(
                 blade->strength, blade->intelligence, blade->agility, 1);
-            vs_mainMenu_setRangeRisk(blade->range.range, blade->cost, 0, 1);
+            vs_mainMenu_setRangeRisk(blade->range.x, blade->cost, 0, 1);
             vs_mainMenu_equipmentSubtype = 2;
         }
     } else if (var_s3 & arg0) {
@@ -4961,7 +4961,7 @@ static vs_InventoryBlade* combineBlades(vs_InventoryBlade* first,
         char damageType;
         char costType;
         char cost;
-        char unk6;
+        char cooldown;
         char unk7;
         char strength;
         char intelligence;
@@ -4986,7 +4986,7 @@ static vs_InventoryBlade* combineBlades(vs_InventoryBlade* first,
     result->cost = info->cost;
     result->damageType = info->damageType & 3;
     result->costType = info->costType & 7;
-    result->unk12 = info->unk6;
+    result->cooldown = info->cooldown;
     result->range = info->range;
     result->strength =
         info->strength + vs_main_materialModifiers[result->material].strength;

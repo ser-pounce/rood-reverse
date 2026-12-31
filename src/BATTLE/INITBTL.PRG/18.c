@@ -45,21 +45,21 @@ static void func_800F9CCC(void);
 // Defaulted elements deliberately omitted for brevity, refer to the definition of
 // vs_CharInitData if you need to modify these.
 static vs_CharInitData D_800FAB18 = {
-    .subType       = 174,
-    .reach         = 7,
-    .name          = "Ashley|>6|Riot\0",
-    .hp            = 250,
-    .mp            = 50,
-    .strength      = 100,
-    .intelligence  = 100,
-    .agility       = 100,
-    .unk23         = 1,
-    .walkType      = 2,
-    .walkSpeed     = 10,
-    .runType       = 4,
-    .runSpeed      = 20,
-    .movementLimbs = {4},
-    .unk32         = 3,
+    .subType           = 174,
+    .reach             = 7,
+    .name              = "Ashley|>6|Riot\0",
+    .hp                = 250,
+    .mp                = 50,
+    .strength          = 100,
+    .intelligence      = 100,
+    .agility           = 100,
+    .baseCooldown      = 1,
+    .walkType          = 2,
+    .walkSpeed         = 10,
+    .runType           = 4,
+    .runSpeed          = 20,
+    .movementLimbs     = {4},
+    .defaultTargetLimb = 3,
     .weapon = {
         .blade = {
             .id           = 14,
@@ -76,10 +76,10 @@ static vs_CharInitData D_800FAB18 = {
             .costType     = 2,
             .cost         = 1,
             .range        = {
-                .range            = 3,
-                .unk1             = 2,
-                .unk2             = 3,
-                .attackShape      = 1,
+                .x     = 3,
+                .y     = 2,
+                .z     = 3,
+                .shape = 1,
             },
             .classes      = {-1, -1, -2, -1, -1, -5},
             .affinities   = {8, 5, 5, -3, -3, 2, 2, 0},
@@ -337,7 +337,7 @@ static void restoreCharacterSnapshot(void)
     stats->agility = snapshot->agility;
     stats->totalAgility = snapshot->totalAgility;
     stats->risk = snapshot->risk;
-    stats->actionDelay = snapshot->actionDelay;
+    stats->cooldown = snapshot->cooldown;
 
     func_80086FA8(snapshot->statuses, stats);
 
@@ -423,18 +423,18 @@ static void func_800F9CCC(void)
         vs_battle_applyWeapon(&vs_battle_characterState->stats->weapon, NULL);
     }
 
-    vs_battle_characterState->stats->currentRange =
-        vs_battle_characterState->stats->weapon.range.range
+    vs_battle_characterState->stats->currentRange.x =
+        vs_battle_characterState->stats->weapon.range.x
         + vs_battle_characterState->stats->reach;
-    vs_battle_characterState->stats->unk39 =
-        vs_battle_characterState->stats->weapon.range.unk1
+    vs_battle_characterState->stats->currentRange.y =
+        vs_battle_characterState->stats->weapon.range.y
         + vs_battle_characterState->stats->reach;
-    vs_battle_characterState->stats->unk3A =
-        vs_battle_characterState->stats->weapon.range.unk2
+    vs_battle_characterState->stats->currentRange.z =
+        vs_battle_characterState->stats->weapon.range.z
         + vs_battle_characterState->stats->reach;
-    vs_battle_characterState->stats->currentAttackShapeAngle =
-        vs_battle_characterState->stats->weapon.range.attackShapeAngle;
-    vs_battle_characterState->stats->unk3B_0 = 1;
+    vs_battle_characterState->stats->currentRange.angle =
+        vs_battle_characterState->stats->weapon.range.angle;
+    vs_battle_characterState->stats->currentRange.shape = 1;
 
     if (shieldIndex != 0) {
         vs_battle_applyShield(&vs_battle_characterState->stats->shield,

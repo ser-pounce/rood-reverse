@@ -4,20 +4,30 @@
 #include <sys/types.h>
 #include <libgte.h>
 
+enum CubeType {
+    cubeRolling,
+    cubeCounter,
+    cubePush,
+    cubeFrictionless,
+    cubeCarry,
+    cubeMagnetBlue,
+    cubeMagnetRed,
+};
+
 typedef struct {
-    u_char actorId : 3;
-    u_char unk0_3 : 1;
-    u_char unk0_4 : 2;
+    u_char cubeType : 3;
+    u_char isDestroyed : 1;
+    u_char magnetState : 2;
     u_char unk0_7 : 2;
-    u_char unk1;
-    u_char unk2;
-    u_char unk3;
-    u_char unk4;
+    u_char pushesRemaining;
+    u_char orientation;
+    u_char carrierActorId;
+    u_char animFrame;
     u_char unk5;
     u_char unk6;
     u_char unk7;
     int unk8;
-} D_800F4538_t2;
+} CubeState;
 
 typedef struct {
     int x : 8;
@@ -560,7 +570,7 @@ typedef struct {
     u_char unk114[0x18];
     u_short unk12C[16];
     u_short unk14C[16];
-    D_800F4538_t2 unk16C;
+    CubeState cubeState;
 } D_800F45E0_t;
 
 /** Gets the start of the actor or object with the given id, or NULL if there is none. */

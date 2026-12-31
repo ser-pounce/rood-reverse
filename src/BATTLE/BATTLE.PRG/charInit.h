@@ -32,15 +32,15 @@ typedef struct {
     char strength;
     char intelligence;
     char agility;
-    char unk23;
+    char baseCooldown;
     char walkType;
     char walkSpeed;
     char runType;
     char runSpeed;
-    int unk28;
+    int immunities;
     int unk2C;
     char movementLimbs[2];
-    char unk32;
+    char defaultTargetLimb;
     char unk33;
     vs_WeaponIntermediate weapon;
     vs_ShieldIntermediate shield;

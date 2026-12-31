@@ -1,13 +1,6 @@
 #pragma once
+#include "range.h"
 #include <sys/types.h>
-
-typedef struct {
-    char range;
-    char unk1;
-    char unk2;
-    char attackShape : 3;
-    char attackShapeAngle : 5;
-} vs_Range;
 
 typedef struct {
     u_char id;
@@ -26,7 +19,7 @@ typedef struct {
     char costType : 3;
     char unk10_5 : 3;
     char unk11;
-    u_short unk12;
+    u_short cooldown;
     vs_Range range;
     signed char classes[8];
     signed char affinities[8];

@@ -46,7 +46,7 @@ void func_800DC210(func_800E78F4_t* arg0, int arg1)
 
     arg0->unk13 = 1;
     arg0->unk6C = arg0->behavior;
-    arg0->behavior = D_800DBC0C;
+    arg0->behavior = chasePlayerBehavior;
     func_800D820C(arg0->unk88, 0x80);
 }
 

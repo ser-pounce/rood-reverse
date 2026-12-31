@@ -16,15 +16,15 @@
 void func_800E5EC0(int, int, int);
 
 static int (*behaviors[])(func_800E78F4_t*) = {
-    func_800DBA4C,
-    func_800DBA88,
-    func_800DBB98,
-    func_800DA5CC,
-    func_800DA6A4,
-    func_800DA738,
-    func_800DAA6C,
-    func_800DAAD8,
-    D_800DBC0C,
+    standardBehavior,
+    closeRangeBehavior,
+    seekAllyBehavior,
+    followBehavior,
+    leadBehavior,
+    takeCoverBehavior,
+    patrolBehavior,
+    looseFollowBehavior,
+    chasePlayerBehavior,
     NULL,
 };
 

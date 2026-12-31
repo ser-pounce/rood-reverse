@@ -607,7 +607,7 @@ endlabel func_800D9B6C
 
 glabel func_800D9DD8
     lw         $a1, 0x68($a0)
-    la         $v0, func_800DAA6C
+    la         $v0, patrolBehavior
     beq        $a1, $v0, 48f
      lw        $v0, 0x430($a0)
     lbu        $v1, 0x2D($a0)

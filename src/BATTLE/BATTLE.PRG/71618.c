@@ -267,7 +267,7 @@ int func_800DA4BC(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
     return 0;
 }
 
-int func_800DA5CC(func_800E78F4_t* arg0)
+int followBehavior(func_800E78F4_t* arg0)
 {
     func_800DCAA0_t* entry = arg0->unk430[0];
     int actorSlot;
@@ -297,7 +297,7 @@ int func_800DA5CC(func_800E78F4_t* arg0)
     return 0;
 }
 
-int func_800DA6A4(func_800E78F4_t* arg0)
+int leadBehavior(func_800E78F4_t* arg0)
 {
     int actorSlot;
 
@@ -315,7 +315,7 @@ int func_800DA6A4(func_800E78F4_t* arg0)
     return func_800DA1D4(arg0);
 }
 
-int func_800DA738(func_800E78F4_t* arg0)
+int takeCoverBehavior(func_800E78F4_t* arg0)
 {
     vs_TilePosition point;
     int active = 0;
@@ -402,7 +402,7 @@ int func_800DA738(func_800E78F4_t* arg0)
     return func_800DB61C(arg0, 1);
 }
 
-int func_800DAA6C(func_800E78F4_t* arg0)
+int patrolBehavior(func_800E78F4_t* arg0)
 {
     if (arg0->unkE) {
         if (!func_800DB61C(arg0, 1)) {
@@ -419,7 +419,7 @@ int func_800DAA6C(func_800E78F4_t* arg0)
     return 1;
 }
 
-int func_800DAAD8(func_800E78F4_t* arg0)
+int looseFollowBehavior(func_800E78F4_t* arg0)
 {
     func_800DCAA0_t* entry = arg0->unk430[0];
     int actorSlot;
@@ -680,11 +680,11 @@ int func_800DB0BC(func_800E78F4_t* arg0)
 
 VS_HIDDEN(func_800D9E18);
 VS_HIDDEN(func_800DA1D4);
-VS_HIDDEN(func_800DA5CC);
-VS_HIDDEN(func_800DA6A4);
-VS_HIDDEN(func_800DA738);
-VS_HIDDEN(func_800DAA6C);
-VS_HIDDEN(func_800DAAD8);
+VS_HIDDEN(followBehavior);
+VS_HIDDEN(leadBehavior);
+VS_HIDDEN(takeCoverBehavior);
+VS_HIDDEN(patrolBehavior);
+VS_HIDDEN(looseFollowBehavior);
 VS_HIDDEN(func_800DAD9C);
 VS_HIDDEN(func_800DAED0);
 VS_HIDDEN(func_800DB0BC);

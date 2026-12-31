@@ -324,7 +324,7 @@ u_int func_800DB93C(
     return (result << 24) | (tileZ << 16) | tileX;
 }
 
-int func_800DBA4C(func_800E78F4_t* arg0)
+int standardBehavior(func_800E78F4_t* arg0)
 {
     if (arg0->unkE == 0) {
         return func_800DA1D4(arg0);
@@ -337,7 +337,7 @@ int func_800DBA4C(func_800E78F4_t* arg0)
     return 1;
 }
 
-int func_800DBA88(func_800E78F4_t* arg0)
+int closeRangeBehavior(func_800E78F4_t* arg0)
 {
     func_800DCAA0_t* target;
     int distance;
@@ -389,7 +389,7 @@ int func_800DBB2C(func_800E78F4_t* arg0, vs_TilePosition* arg1, int arg2)
     return -1;
 }
 
-int func_800DBB98(func_800E78F4_t* arg0)
+int seekAllyBehavior(func_800E78F4_t* arg0)
 {
     vs_TilePosition tile;
     int actorSlot;
@@ -414,7 +414,7 @@ int func_800DBB98(func_800E78F4_t* arg0)
     return 1;
 }
 
-int D_800DBC0C(func_800E78F4_t* arg0)
+int chasePlayerBehavior(func_800E78F4_t* arg0)
 {
     int result;
 
@@ -544,11 +544,11 @@ VS_HIDDEN(func_800DB7B4);
 VS_HIDDEN(func_800DB820);
 VS_HIDDEN(func_800DB8AC);
 VS_HIDDEN(func_800DB93C);
-VS_HIDDEN(func_800DBA4C);
-VS_HIDDEN(func_800DBA88);
+VS_HIDDEN(standardBehavior);
+VS_HIDDEN(closeRangeBehavior);
 VS_HIDDEN(func_800DBB2C);
-VS_HIDDEN(func_800DBB98);
-VS_HIDDEN(D_800DBC0C);
+VS_HIDDEN(seekAllyBehavior);
+VS_HIDDEN(chasePlayerBehavior);
 VS_HIDDEN(func_800DBC60);
 VS_HIDDEN(func_800DBCB4);
 VS_HIDDEN(func_800DBD80);

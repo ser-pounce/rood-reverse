@@ -637,7 +637,7 @@ int removeActorBySlot(u_int actorSlot, int arg1)
                 func_80099D6C(actorSlot);
             } else {
                 func_8009CFB0(actorSlot);
-                if (actor->unk40 == 2) {
+                if (actor->modelType == actorModelDoubleShp) {
                     func_8009CFB0(actorSlot + 4);
                 }
             }
@@ -3799,7 +3799,8 @@ void func_8007138C(void)
 
     for (i = 0; i < 16; ++i) {
         if (vs_battle_actors[i]
-            && (vs_battle_actors[i]->unk40 == 1 || vs_battle_actors[i]->unk40 == 2)) {
+            && (vs_battle_actors[i]->modelType == actorModelShp
+                || vs_battle_actors[i]->modelType == actorModelDoubleShp)) {
             duplicate = 0;
 
             for (j = 0; j < action->targetCount; ++j) {
@@ -5990,7 +5991,7 @@ Actor* func_800765B0(
         temp_v0->unk0.unk0.unk44 = (EntityBase*)&temp_v0->unk9B4.unk0;
         temp_v0->unk0.unk0.shpId = 0xFE;
         temp_v0->unk0.unk0.role = actorRoleModelOnly;
-        temp_v0->unk0.unk0.unk40 = 0;
+        temp_v0->unk0.unk0.modelType = actorModelCube;
         temp_v0->unk0.unk0.slot = index;
         temp_v0->unk0.unk0.next = NULL;
         temp_v0->unk0.unk0.scriptedDefeat = 0;
@@ -6409,7 +6410,7 @@ Actor_dat* func_80077240(int arg0, int arg1, int bladeWepId, int bladeMaterial,
         vs_main_bzero(temp_v0, sizeof temp_v0->unk0);
         i = 0xA;
         temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
-        temp_v0->unk0.unk0.unk40 = 1;
+        temp_v0->unk0.unk0.modelType = actorModelShp;
         temp_v0->unk0.unk0.unk44 = &temp_v0->unk9B4.unk0;
         temp_v0->unk0.unk0.unk48[0] = &temp_v0->unk22B4[0];
         temp_v0->unk0.unk0.unk48[1] = &temp_v0->unk22B4[1];
@@ -6503,7 +6504,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
             ActorExtraShp_dat* data = vs_main_allocHeap(sizeof *data);
 
             data->unk0.unk0.stats = &data->unk0.unk50;
-            data->unk0.unk0.unk40 = 2;
+            data->unk0.unk0.modelType = actorModelDoubleShp;
             data->unk0.unk0.unk44 = &data->unk9B4.unk0;
             data->unk0.unk0.unk48[0] = &data->unk22B4;
             actor = &data->unk0.unk0;
@@ -6511,7 +6512,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
             Actor_dat* data = vs_main_allocHeap(sizeof *data);
 
             data->unk0.unk0.stats = &data->unk0.unk50;
-            data->unk0.unk0.unk40 = 1;
+            data->unk0.unk0.modelType = actorModelShp;
             data->unk0.unk0.unk44 = &data->unk9B4.unk0;
             data->unk0.unk0.unk48[0] = &data->unk22B4[0];
             data->unk0.unk0.unk48[1] = &data->unk22B4[1];
@@ -9038,7 +9039,7 @@ int spawnModelActor(u_int actorSlot, int modelId, vs_TilePosition* tile)
             temp_v0 = vs_main_allocHeap(sizeof *temp_v0);
             *temp_s1 = &temp_v0->unk0.unk0;
             temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
-            temp_v0->unk0.unk0.unk40 = 1;
+            temp_v0->unk0.unk0.modelType = actorModelShp;
             temp_v0->unk0.unk0.unk44 = &temp_v0->unk9B4.unk0;
             temp_v0->unk0.unk0.unk48[0] = &temp_v0->unk22B4[0];
             temp_v0->unk0.unk0.unk48[1] = &temp_v0->unk22B4[1];

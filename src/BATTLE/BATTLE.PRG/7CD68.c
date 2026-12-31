@@ -325,7 +325,7 @@ int func_800E6178(Actor* actor, short arg1)
         D_800F590C |= 1 << actorSlot;
     }
 
-    if (!actor->unk40) {
+    if (actor->modelType == actorModelCube) {
         D_800F45E0_t* object = (D_800F45E0_t*)actor->unk44;
 
         if (object->cubeState.cubeType == cubePush

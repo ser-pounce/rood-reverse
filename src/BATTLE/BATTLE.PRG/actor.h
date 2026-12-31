@@ -258,6 +258,8 @@ typedef union {
     } limbAction;
 } ActorCommandArgs;
 
+enum ActorModelType { actorModelCube, actorModelShp, actorModelDoubleShp };
+
 typedef struct Actor {
     struct Actor* next;
     int slot;
@@ -285,7 +287,7 @@ typedef struct Actor {
     ActorAiSpawnSettings aiSpawnSettings;
     ActorAiTraits aiTraits;
     vs_ActorStats* stats;
-    int unk40;
+    enum ActorModelType modelType;
     EntityBase* unk44;
     void* unk48[2];
 } Actor;

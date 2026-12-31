@@ -248,7 +248,7 @@ void func_800DB820(func_800E78F4_t* arg0)
         return;
     }
 
-    if (arg0->unk68 != NULL && arg0->unk68(arg0)) {
+    if (arg0->behavior != NULL && arg0->behavior(arg0)) {
         return;
     }
 

@@ -200,7 +200,7 @@ typedef struct func_800E78F4_t {
     vs_ActorStats* unk5C;
     SVECTOR* unk60;
     vs_TilePosition* unk64;
-    int (*unk68)(struct func_800E78F4_t*);
+    int (*behavior)(struct func_800E78F4_t*);
     int (*unk6C)(struct func_800E78F4_t*);
     u_char unk70[8];
     u_char unk78[8];

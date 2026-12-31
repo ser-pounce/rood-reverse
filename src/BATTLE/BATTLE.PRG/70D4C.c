@@ -331,7 +331,7 @@ int func_800D9B6C(func_800E78F4_t* arg0, int arg1)
 
 void func_800D9DD8(func_800E78F4_t* arg0)
 {
-    if (arg0->unk68 != func_800DAA6C
+    if (arg0->behavior != func_800DAA6C
         && (*(u_int*)&arg0->unk430[0]->unk10 & arg0->unk2D)) {
         arg0->unk12E = 2;
         func_800DD7CC(arg0, &arg0->unk134);

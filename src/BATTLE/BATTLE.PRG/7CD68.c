@@ -15,7 +15,7 @@
 
 void func_800E5EC0(int, int, int);
 
-static int (*D_800F1790[])(func_800E78F4_t*) = {
+static int (*behaviors[])(func_800E78F4_t*) = {
     func_800DBA4C,
     func_800DBA88,
     func_800DBB98,
@@ -245,11 +245,11 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     arg0->unkCC.z = actor->aiSpawnSettings.unk30_27;
 
     if (actor->actorTypeId == 172 || actor->actorTypeId == 173) {
-        arg0->unk68 = func_800E7F8C;
+        arg0->behavior = func_800E7F8C;
         arg0->unk19 = 1;
         func_800E7660(arg0);
     } else {
-        arg0->unk68 = D_800F1790[actor->aiSpawnSettings.unk30_4];
+        arg0->behavior = behaviors[actor->aiSpawnSettings.behavior];
     }
 
     arg0->leaderActorSlot = actorNone;

@@ -101,6 +101,8 @@ typedef struct {
 
 enum { actorSlotNonCombatant = 0x80, actorSlotNone = 0xFF };
 
+enum { actorSpawnIndexNone = 0x80 };
+
 enum ActorRole {
     actorRoleAshley = 1 << 0,
     actorRoleFriendly = 1 << 1,
@@ -274,7 +276,7 @@ typedef struct Actor {
     u_char interactable;
     u_char equippedWeaponCategory;
     u_char scriptedDefeat;
-    u_char unk27;
+    u_char spawnIndex;
     u_char defeated;
     u_char unk29;
     u_char unk2A;

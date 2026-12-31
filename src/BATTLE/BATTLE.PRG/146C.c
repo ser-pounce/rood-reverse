@@ -485,7 +485,7 @@ static vs_SavedEnemyState* findSavedEnemy(int spawnIndex)
     vs_SavedEnemyState* enemy = NULL;
 
     for (i = 0; i < 8; ++i) {
-        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i].index
+        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i].spawnIndex
             == (spawnIndex + 1)) {
             enemy = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i];
         }
@@ -507,7 +507,7 @@ static vs_SavedEnemyState* getSavedEnemySlot(int spawnIndex)
     vs_SavedEnemyState* enemy = NULL;
 
     for (i = 0; i < 8; ++i) {
-        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i].index
+        if (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i].spawnIndex
             == (spawnIndex + 1)) {
             enemy = &vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].enemies[i];
             break;
@@ -542,13 +542,13 @@ void vs_battle_saveEnemyState(int actorSlot, int hidden)
     vs_ActorStats const* stats;
     Actor const* actor = vs_battle_actors[actorSlot];
 
-    if ((actor == NULL) || (actor->unk27 == 0x80)) {
+    if ((actor == NULL) || (actor->spawnIndex == actorSpawnIndexNone)) {
         return;
     }
 
     stats = actor->stats;
-    state = getSavedEnemySlot(actor->unk27);
-    state->index = actor->unk27 + 1;
+    state = getSavedEnemySlot(actor->spawnIndex);
+    state->spawnIndex = actor->spawnIndex + 1;
     state->currentHP = stats->currentHP;
     state->maxHP = stats->maxHP;
     state->currentMP = stats->currentMP;
@@ -1509,7 +1509,7 @@ void enemyDefeated(int arg0, int actorSlot, int arg2)
 {
     Actor* enemy = vs_battle_actors[actorSlot];
 
-    if ((enemy->unk27 == 0x80) || (enemy->defeated != 0)) {
+    if ((enemy->spawnIndex == actorSpawnIndexNone) || (enemy->defeated != 0)) {
         return;
     }
 
@@ -3606,8 +3606,9 @@ void func_80070F28(int arg0)
         && ((temp_v1_2 = D_800F19CC->unk8.actionIndex, (temp_v1_2 == 1))
             || ((temp_v1_2 - 0xB8) < 0x28U))
         && (D_800F19CC->unk8.targetEffects[0].kind == 0)
-        && (vs_battle_actors[D_800F19CC->unk8.targetEffects[0].affected.actor.slot]->unk27
-            != 0x80)) {
+        && (vs_battle_actors[D_800F19CC->unk8.targetEffects[0].affected.actor.slot]
+                ->spawnIndex
+            != actorSpawnIndexNone)) {
         if (vs_battle_characterState->equippedWeaponCategory == 0xA) {
 
             if (vs_main_scoredata.weaponAttacks[0] <= 0xFFFEU) {
@@ -5135,7 +5136,8 @@ int func_80074A20(int arg0)
             if (vs_battle_actors[arg0]->scriptedDefeat == 0) {
                 startActorDeath(arg0, &D_800F19CC->unk29A0.unk8.vec, 1);
                 setActorInactiveFlag(arg0, 1);
-                if ((vs_battle_actors[arg0]->unk27 != 0x80) || (arg0 == 0)) {
+                if ((vs_battle_actors[arg0]->spawnIndex != actorSpawnIndexNone)
+                    || (arg0 == 0)) {
                     ret = 1;
                 }
             }
@@ -5954,7 +5956,7 @@ void func_8007647C(int arg0, int arg1)
     default:
         stats->isIndestructible = 1;
     }
-    temp_s1->unk27 = 0x80;
+    temp_s1->spawnIndex = actorSpawnIndexNone;
     temp_s1->unk29 = 0;
     temp_s1->defeated = 0;
     stats->actorSlot = actorSlotNonCombatant;
@@ -6256,7 +6258,7 @@ void func_80076D50(u_int actorSlot, int arg1, int arg2, int arg3, int arg4)
     stats->weapon.range.z = 5;
     stats->isIndestructible = 0;
     stats->weapon.range.angle = 0;
-    temp_s1->unk27 = 128;
+    temp_s1->spawnIndex = actorSpawnIndexNone;
     temp_s1->unk29 = 0;
     temp_s1->defeated = 0;
     stats->actorSlot = actorSlotNonCombatant;
@@ -6668,7 +6670,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
 
         actor->disposition = spawn->disposition;
         actor->initialPose = spawn->initialPose;
-        actor->unk27 = spawn->index;
+        actor->spawnIndex = spawn->index;
         actor->unk29 = 0;
         actor->defeated = 0;
         actor->stats->miscItems[0].id = spawn->itemIds[0];
@@ -7031,8 +7033,9 @@ int func_80078828(int arg0)
 
         if (temp_s1->targetEffects[0].affected.actor.slot == 0) {
             vs_battle_getActorFlags(0);
-        } else if (vs_battle_actors[temp_s1->targetEffects[0].affected.actor.slot]->unk27
-                   == 0x80) {
+        } else if (vs_battle_actors[temp_s1->targetEffects[0].affected.actor.slot]
+                       ->spawnIndex
+                   == actorSpawnIndexNone) {
             ret = 0;
         }
 
@@ -13469,8 +13472,8 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
                         func_80085390(spec, user, entry, arg3, hit);
                         target = entry->affected.actor.slot;
 
-                        if ((vs_battle_actors[target]->unk27 == 128) && (target != 0)
-                            && stats->isIndestructible) {
+                        if ((vs_battle_actors[target]->spawnIndex == actorSpawnIndexNone)
+                            && (target != 0) && stats->isIndestructible) {
                             limb = entry->affected.actor.limb;
                             func_80085718(entry);
                             entry->affected.actor.slot = target;
@@ -14110,7 +14113,7 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
 
 void func_80087578(int arg0, int arg1, int arg2, int arg3)
 {
-    if ((vs_battle_actors[arg0]->unk27 != 0x80) || (arg0 == 0)) {
+    if ((vs_battle_actors[arg0]->spawnIndex != actorSpawnIndexNone) || (arg0 == 0)) {
         func_80093B68(arg0, arg1, arg2, arg3);
     }
 }
@@ -14676,7 +14679,8 @@ int func_80088554(void)
         Actor* temp_s3 = vs_battle_actors[i];
         var_s1 = 0;
 
-        if ((temp_s3 != NULL) && ((temp_s3->unk27 != 0x80) || (i == 0))) {
+        if ((temp_s3 != NULL)
+            && ((temp_s3->spawnIndex != actorSpawnIndexNone) || (i == 0))) {
 
             int temp_v0 = vs_battle_getActorFlags(i);
 

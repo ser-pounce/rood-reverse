@@ -2147,7 +2147,7 @@ int func_8009CC20(int index, int arg1)
     int i;
 
     switch (arg1) {
-    case 0:
+    case seqTypeActor:
         if (index >= 17) {
             return -1;
         }
@@ -2176,8 +2176,8 @@ int func_8009CC20(int index, int arg1)
         actor->unk5B5 = 0;
         break;
 
-    case 1:
-    case 2:
+    case seqTypeEffect:
+    case seqTypeEffectTextured:
         --index;
 
         for (i = 0; i < 17; ++i) {
@@ -2200,8 +2200,8 @@ int func_8009CC20(int index, int arg1)
         D_800F4528[index] = NULL;
         break;
 
-    case 4:
-    case 5:
+    case seqTypeBreakArt:
+    case seqTypeSpecialAttack:
         actor = D_800F4538[index];
 
         if (actor == NULL) {

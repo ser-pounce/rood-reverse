@@ -293,25 +293,23 @@ typedef struct Actor {
 } Actor;
 
 typedef struct {
-    Actor unk0;
-    vs_ActorStats unk50;
-} ActorAndStats;
-
-typedef struct {
-    ActorAndStats unk0;
-    Cube unk9B4;
+    Actor actor;
+    vs_ActorStats stats;
+    Cube cube;
 } CubeActor_dat;
 
 typedef struct {
-    ActorAndStats unk0;
-    vs_ShpModel unk9B4;
-    vs_WepModel unk22B4[2];
+    Actor actor;
+    vs_ActorStats stats;
+    vs_ShpModel model;
+    vs_WepModel wepModels[2];
 } Actor_dat;
 
 typedef struct {
-    ActorAndStats unk0;
-    vs_ShpModel unk9B4;
-    vs_ShpModel unk22B4;
+    Actor actor;
+    vs_ActorStats stats;
+    vs_ShpModel model;
+    vs_ShpModel extraModel;
 } ActorExtraShp_dat;
 
 void vs_battle_nop0(vs_ActorStats*);

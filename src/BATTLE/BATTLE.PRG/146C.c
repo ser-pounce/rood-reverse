@@ -5986,21 +5986,21 @@ Actor* func_800765B0(
 
     if (vs_battle_actors[index] == NULL) {
         temp_v0 = vs_main_allocHeap(sizeof *temp_v0);
-        vs_main_bzero(temp_v0, sizeof temp_v0->unk0);
-        temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
-        temp_v0->unk0.unk0.entity = &temp_v0->unk9B4.unk0;
-        temp_v0->unk0.unk0.shpId = 0xFE;
-        temp_v0->unk0.unk0.role = actorRoleModelOnly;
-        temp_v0->unk0.unk0.modelType = actorModelCube;
-        temp_v0->unk0.unk0.slot = index;
-        temp_v0->unk0.unk0.next = NULL;
-        temp_v0->unk0.unk0.scriptedDefeat = 0;
+        vs_main_bzero(temp_v0, sizeof temp_v0->actor + sizeof temp_v0->stats);
+        temp_v0->actor.stats = &temp_v0->stats;
+        temp_v0->actor.entity = &temp_v0->cube.unk0;
+        temp_v0->actor.shpId = 0xFE;
+        temp_v0->actor.role = actorRoleModelOnly;
+        temp_v0->actor.modelType = actorModelCube;
+        temp_v0->actor.slot = index;
+        temp_v0->actor.next = NULL;
+        temp_v0->actor.scriptedDefeat = 0;
         objData.dataType = objectDataCube;
         objData.index = index;
         objData.unkC = *arg2;
         objData.unkC.surface &= 1;
         var_v1_2 = cubeType;
-        objData.unk4 = temp_v0->unk0.unk0.entity;
+        objData.unk4 = temp_v0->actor.entity;
         objData.param.cubeType = cubeType;
         if (cubeType < 0) {
             var_v1_2 = cubeType + 0xFF;
@@ -6016,13 +6016,13 @@ Actor* func_800765B0(
             vs_main_gametimeUpdate(0);
         }
 
-        vs_battle_actors[index] = &temp_v0->unk0.unk0;
+        vs_battle_actors[index] = &temp_v0->actor;
 
         func_8007647C(index, cubeType);
-        func_800E6178(&temp_v0->unk0.unk0, -1);
+        func_800E6178(&temp_v0->actor, -1);
         vs_battle_setActorFlags(index, 0x1846);
 
-        return &temp_v0->unk0.unk0;
+        return &temp_v0->actor;
     }
     return NULL;
 }
@@ -6407,13 +6407,13 @@ Actor_dat* func_80077240(int arg0, int arg1, int bladeWepId, int bladeMaterial,
     }
     if (arg0 < 0xA) {
         temp_v0 = vs_main_allocHeap(sizeof *temp_v0);
-        vs_main_bzero(temp_v0, sizeof temp_v0->unk0);
+        vs_main_bzero(temp_v0, sizeof temp_v0->actor + sizeof temp_v0->stats);
         i = 0xA;
-        temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
-        temp_v0->unk0.unk0.modelType = actorModelShp;
-        temp_v0->unk0.unk0.entity = &temp_v0->unk9B4.unk0;
-        temp_v0->unk0.unk0.attachmentBuffers[0] = &temp_v0->unk22B4[0];
-        temp_v0->unk0.unk0.attachmentBuffers[1] = &temp_v0->unk22B4[1];
+        temp_v0->actor.stats = &temp_v0->stats;
+        temp_v0->actor.modelType = actorModelShp;
+        temp_v0->actor.entity = &temp_v0->model.unk0;
+        temp_v0->actor.attachmentBuffers[0] = &temp_v0->wepModels[0];
+        temp_v0->actor.attachmentBuffers[1] = &temp_v0->wepModels[1];
 
         if (bladeWepId != 0) {
             for (i = 1; i < 11; ++i) {
@@ -6423,16 +6423,15 @@ Actor_dat* func_80077240(int arg0, int arg1, int bladeWepId, int bladeMaterial,
             }
         }
 
-        temp_v0->unk0.unk0.equippedWeaponCategory = i;
+        temp_v0->actor.equippedWeaponCategory = i;
 
-        func_80077078(&temp_v0->unk0.unk0, arg0, arg1, arg6, arg7);
+        func_80077078(&temp_v0->actor, arg0, arg1, arg6, arg7);
         if (arg1 != 0x7F) {
-            func_800770FC(&temp_v0->unk0.unk0, arg0);
-            setActorWeaponModel(&temp_v0->unk0.unk0, arg0, bladeWepId, 0, bladeMaterial);
-            setActorWeaponModel(
-                &temp_v0->unk0.unk0, arg0, shieldWepId, 1, shieldMaterial);
-            func_800771E0((char*)&temp_v0->unk0, arg0,
-                temp_v0->unk0.unk0.equippedWeaponCategory, arg7);
+            func_800770FC(&temp_v0->actor, arg0);
+            setActorWeaponModel(&temp_v0->actor, arg0, bladeWepId, 0, bladeMaterial);
+            setActorWeaponModel(&temp_v0->actor, arg0, shieldWepId, 1, shieldMaterial);
+            func_800771E0((char*)&temp_v0->actor, arg0,
+                temp_v0->actor.equippedWeaponCategory, arg7);
         }
         return temp_v0;
     }
@@ -6503,20 +6502,20 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
         if (vs_main_actorExtraShp[init->shpId]) {
             ActorExtraShp_dat* data = vs_main_allocHeap(sizeof *data);
 
-            data->unk0.unk0.stats = &data->unk0.unk50;
-            data->unk0.unk0.modelType = actorModelDoubleShp;
-            data->unk0.unk0.entity = &data->unk9B4.unk0;
-            data->unk0.unk0.attachmentBuffers[0] = &data->unk22B4;
-            actor = &data->unk0.unk0;
+            data->actor.stats = &data->stats;
+            data->actor.modelType = actorModelDoubleShp;
+            data->actor.entity = &data->model.unk0;
+            data->actor.attachmentBuffers[0] = &data->extraModel;
+            actor = &data->actor;
         } else {
             Actor_dat* data = vs_main_allocHeap(sizeof *data);
 
-            data->unk0.unk0.stats = &data->unk0.unk50;
-            data->unk0.unk0.modelType = actorModelShp;
-            data->unk0.unk0.entity = &data->unk9B4.unk0;
-            data->unk0.unk0.attachmentBuffers[0] = &data->unk22B4[0];
-            data->unk0.unk0.attachmentBuffers[1] = &data->unk22B4[1];
-            actor = &data->unk0.unk0;
+            data->actor.stats = &data->stats;
+            data->actor.modelType = actorModelShp;
+            data->actor.entity = &data->model.unk0;
+            data->actor.attachmentBuffers[0] = &data->wepModels[0];
+            data->actor.attachmentBuffers[1] = &data->wepModels[1];
+            actor = &data->actor;
         }
 
         category = 10;
@@ -9037,14 +9036,14 @@ int spawnModelActor(u_int actorSlot, int modelId, vs_TilePosition* tile)
         if (vs_battle_actors[actorSlot] == NULL) {
             temp_s1 = &vs_battle_actors[actorSlot];
             temp_v0 = vs_main_allocHeap(sizeof *temp_v0);
-            *temp_s1 = &temp_v0->unk0.unk0;
-            temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
-            temp_v0->unk0.unk0.modelType = actorModelShp;
-            temp_v0->unk0.unk0.entity = &temp_v0->unk9B4.unk0;
-            temp_v0->unk0.unk0.attachmentBuffers[0] = &temp_v0->unk22B4[0];
-            temp_v0->unk0.unk0.attachmentBuffers[1] = &temp_v0->unk22B4[1];
+            *temp_s1 = &temp_v0->actor;
+            temp_v0->actor.stats = &temp_v0->stats;
+            temp_v0->actor.modelType = actorModelShp;
+            temp_v0->actor.entity = &temp_v0->model.unk0;
+            temp_v0->actor.attachmentBuffers[0] = &temp_v0->wepModels[0];
+            temp_v0->actor.attachmentBuffers[1] = &temp_v0->wepModels[1];
             func_80076D50(actorSlot, modelId, 0, 0, 6);
-            s0 = func_80077078(&temp_v0->unk0.unk0, actorSlot, modelId, tile, 0);
+            s0 = func_80077078(&temp_v0->actor, actorSlot, modelId, tile, 0);
             func_800E6178(*temp_s1, -1);
             return s0 + 1;
         }

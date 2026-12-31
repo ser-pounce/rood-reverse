@@ -121,7 +121,7 @@ typedef struct {
 typedef struct {
     /* 0x00 */ short hp;
     /* 0x02 */ short maxHp;
-    /* 0x04 */ signed char agilityDefenseBonus;
+    /* 0x04 */ signed char evasionBonus;
     /* 0x05 */ char unk5;
     /* 0x06 */ u_char nameIndex;
     /* 0x07 */ char chainEvasion;

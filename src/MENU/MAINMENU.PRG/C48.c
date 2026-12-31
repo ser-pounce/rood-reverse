@@ -993,10 +993,10 @@ void vs_mainMenu_populateBaseStats(int actorId)
     D_80102488[0] = stats->strength;
     D_80102488[1] = stats->intelligence;
     D_80102488[2] = stats->agility;
-    D_80102488[4] = stats->totalStrength;
-    D_80102488[5] = stats->totalIntelligence;
+    D_80102488[4] = stats->baseStrength;
+    D_80102488[5] = stats->baseIntelligence;
     vs_mainMenu_equipmentSubtype = 0;
-    D_80102488[6] = stats->totalAgility;
+    D_80102488[6] = stats->baseAgility;
 
     if (actorId < 16) {
         int i;
@@ -1005,8 +1005,8 @@ void vs_mainMenu_populateBaseStats(int actorId)
             D_80102488[i] -= D_80102488[4 + i];
         }
 
-        vs_mainMenu_setStrIntAgi(stats->totalStrength, stats->totalIntelligence,
-            stats->totalAgility, stats->isAnalyzed | (actorId == 0));
+        vs_mainMenu_setStrIntAgi(stats->baseStrength, stats->baseIntelligence,
+            stats->baseAgility, stats->isAnalyzed | (actorId == 0));
         vs_battle_rMemzero(&D_80102490, 8);
     }
 }

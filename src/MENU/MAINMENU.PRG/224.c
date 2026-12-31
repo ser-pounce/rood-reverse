@@ -38,7 +38,7 @@ void func_800F9A78(int arg0)
     void* temp_v0;
 
     temp_s2 = D_800F4538[arg0];
-    temp_s3 = vs_main_allocHeap(0x1900);
+    temp_s3 = vs_main_allocHeap(sizeof(D_800F4538_t));
     sp10.dataType = 2;
     sp10.index = 1;
     sp10.modelId = temp_s2->unk6E6;
@@ -52,7 +52,7 @@ void func_800F9A78(int arg0)
 
     if (temp_s2->unk17FD >= 2) {
         temp_s0 = D_800F4538[temp_s2->unk17FD];
-        temp_v0 = vs_main_allocHeap(0x1900);
+        temp_v0 = vs_main_allocHeap(sizeof(D_800F4538_t));
         sp10.dataType = 2;
         sp10.index = 16;
         sp10.modelId = temp_s0->unk6E6;

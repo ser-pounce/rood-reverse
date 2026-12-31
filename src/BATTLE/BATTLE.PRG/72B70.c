@@ -232,7 +232,7 @@ void func_800DB7B4(func_800E78F4_t* arg0)
         return;
     }
 
-    if (arg0->unk12D == 1 && arg0->unk54->unk9 < 9) {
+    if (arg0->unk12D == 1 && arg0->unk54->command < actorCommandWalk) {
         func_800DEEFC(arg0, 1);
         return;
     }

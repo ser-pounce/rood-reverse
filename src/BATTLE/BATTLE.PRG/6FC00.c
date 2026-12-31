@@ -372,7 +372,7 @@ void func_800D8EF4(void)
     }
 
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
-        int flags = actor->unk8;
+        int flags = actor->commandState;
         func_800E78F4_t* state;
         D_800F4538_t* object;
         Actor* other;
@@ -385,14 +385,14 @@ void func_800D8EF4(void)
         u_int x;
         u_int z;
 
-        actor->unkB_0 = 0;
+        actor->sfxRequest = 0;
         id = actor->slot;
         state = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[id];
         state->unk1D[0] = 0;
         object = state->unk58;
         state->unk90 = actor->stats->cooldown;
 
-        if (flags & 0x20) {
+        if (flags & commandStateDormant) {
             func_800D82CC(state);
             func_800D821C(state);
             func_800DBF00(state);
@@ -403,14 +403,14 @@ void func_800D8EF4(void)
         func_800D8280(state);
         func_800E4358(state);
 
-        if (flags & 0x80) {
+        if (flags & commandStatePending) {
             state->unk14[0] = 1;
             continue;
         }
 
         func_800DBFE4(state);
 
-        if ((flags & 0x40) || (state->unk18C != 0)
+        if ((flags & commandStateExecuting) || (state->unk18C != 0)
             || (object->unk0.unkA_0 | object->unk0.unkA_3 | object->unk5AC_15)
             || (id == 0)) {
             state->unk14[0] = 1;
@@ -489,12 +489,12 @@ void func_800D8EF4(void)
             }
         }
 
-        if ((state->unk124 != 8) && (actor->unk9 != 8)
-            && (state->unk124 != actor->unk9)) {
+        if ((state->unk124 != actorCommandStop) && (actor->command != actorCommandStop)
+            && (state->unk124 != actor->command)) {
             func_800E48A8(state, 1, 64);
         }
 
-        state->unk124 = actor->unk9;
+        state->unk124 = actor->command;
         state->unk34 = state->unk58->unk0.currentTile;
         x = ((u_int*)state->unk60)[0];
         z = ((u_int*)state->unk60)[1];

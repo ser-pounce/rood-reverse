@@ -571,7 +571,7 @@ int func_800E47E4(func_800E78F4_t* state, u_int target)
     dx = tile.fields.x - state->unk34.x;
     dz = tile.fields.z - state->unk34.z;
 
-    if (state->unk15C < 16) {
+    if (state->unk15C < actorTargetNone) {
         entity = D_800F4538[state->unk15C];
         // The original reads these positions unsigned.
         angle = ratan2((u_short)state->unk4C.vx - (u_short)entity->unk0.position.vx,
@@ -596,12 +596,10 @@ void func_800E48A8(func_800E78F4_t* state, int flag, int range)
 
     actor = state->unk54;
     state->unk154[1] = 30;
-    // Potential bug in original, needs investigating.
-    // The original works out (unkB & 0xFC) | flag but stores flag itself, so
-    // unkB_2 and unkB_4 take its upper bits.
-    actor->unkB_0 = flag;
-    actor->unkB_2 = flag >> 2;
-    actor->unkB_4 = flag >> 4;
+    // Bug in original, fixed here: it stores flag over the whole byte that holds
+    // sfxRequest, instead of the merged value it has just built. That also clears
+    // readyIndicatorRequest, losing any pending show or hide of the red ready tint.
+    actor->sfxRequest = flag;
 }
 
 void func_800E48F8(func_800E78F4_t* state)
@@ -876,7 +874,7 @@ int func_800E4CF4(func_800E78F4_t* state, func_800DCAA0_t* entry, int id)
 int func_800E4DF8(func_800E78F4_t* state, int limb, int index)
 {
     vs_ActorStats* stats = state->unk54->stats;
-    vs_Action* action = &vs_main_actions[stats->armor[limb][index].id];
+    vs_Action* action = &vs_main_actions[stats->limbActions[limb][index].actionId];
     int usable = 0;
 
     if (stats->limbs[limb].hp >= 2
@@ -1106,7 +1104,7 @@ void func_800E5308(void)
     actor = vs_battle_actors[0];
 
     do {
-        if (actor->unk8 & 0xC0) {
+        if (actor->commandState & (commandStateExecuting | commandStatePending)) {
             continue;
         }
 
@@ -1131,7 +1129,7 @@ void func_800E5308(void)
 
         copy->unk6 = 1;
         copy->unk1 = 0;
-        copy->unk15C = 16;
+        copy->unk15C = actorTargetNone;
         copy->unk2 = 0;
         copy->unk3 = 0;
         entity = D_800F4538[actor->slot];

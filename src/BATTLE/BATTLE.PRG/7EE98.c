@@ -341,15 +341,17 @@ int func_800E7F8C(func_800E78F4_t* arg0)
                 Actor* temp_a1 = arg0->unk54;
 
                 if (temp_a1->stats->limbs[4].hp >= 2) {
-                    temp_a1->commandArgs.u16[0] = 4;
-                    temp_a1->commandArgs.u16[1] = 0;
-                    temp_a1->commandArgs.s16[2] = D_800F4538[0]->unk0.position.vx;
-                    temp_a1->commandArgs.s16[3] =
+                    temp_a1->commandArgs.limbAction.limb = 4;
+                    temp_a1->commandArgs.limbAction.actionSlot = 0;
+                    temp_a1->commandArgs.limbAction.at.position.vx =
+                        D_800F4538[0]->unk0.position.vx;
+                    temp_a1->commandArgs.limbAction.at.position.vy =
                         D_800F4538[0]->unk0.position.vy
                         - (D_800F4538[0]->menuCameraHeightOffset >> 1);
-                    temp_a1->commandArgs.s16[4] = D_800F4538[0]->unk0.position.vz;
-                    temp_a1->unk9 = 24;
-                    temp_a1->unk8 = 0x80;
+                    temp_a1->commandArgs.limbAction.at.position.vz =
+                        D_800F4538[0]->unk0.position.vz;
+                    temp_a1->command = actorCommandLimbAction;
+                    temp_a1->commandState = commandStatePending;
                 }
 
                 temp_s0->unk12 = arg0->unk4C.vy;

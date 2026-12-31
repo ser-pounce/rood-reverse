@@ -8,10 +8,7 @@
 
 static void setCommandTile(Actor* actor, vs_TilePosition* tile)
 {
-    actor->commandArgs.u8[0] = tile->x;
-    actor->commandArgs.u8[1] = tile->surface;
-    actor->commandArgs.u8[2] = tile->z;
-    actor->commandArgs.u8[3] = tile->extra;
+    actor->commandArgs.tileMove.tile = *tile;
 }
 
 static int isCornerBlocked(func_800E78F4_t* arg0, int dx, int dz, int checkHeight)
@@ -45,8 +42,8 @@ static void func_800DF4EC(func_800E78F4_t* arg0, Actor* actor)
     int worldX;
     int worldZ;
 
-    actor->unk9 = 23;
-    setCommandTile(actor, &arg0->unk170);
+    actor->command = actorCommandTeleportToTile;
+    actor->commandArgs.teleport.tile = arg0->unk170;
 
     worldX = arg0->unk170.x * 128 + 64;
     worldZ = arg0->unk170.z * 128 + 64;
@@ -54,7 +51,8 @@ static void func_800DF4EC(func_800E78F4_t* arg0, Actor* actor)
     setVector(&arg0->unk174, worldX, func_800E42D4(worldX, worldZ), worldZ);
 
     // The original zero-extends vx and vz here, probably a bug so they are signed here.
-    actor->commandArgs.s32[1] = ratan2(arg0->unk4C.vx - worldX, arg0->unk4C.vz - worldZ);
+    actor->commandArgs.teleport.facing =
+        ratan2(arg0->unk4C.vx - worldX, arg0->unk4C.vz - worldZ);
 
     func_800E4C1C(arg0->unk170.x, arg0->unk170.z);
 }
@@ -96,26 +94,26 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
     *(int*)0x1F8003C8 = arg1;
 
     actor = arg0->unk54;
-    actor->unk8 = 0x80;
-    actor->unkA = arg0->unk15C;
+    actor->commandState = commandStatePending;
+    actor->targetActorId = arg0->unk15C;
 
     switch (arg1) {
     case 0:
-        actor->unk9 = 2;
+        actor->command = actorCommandIdle;
         return;
 
     case 1:
-        actor->unk9 = 1;
+        actor->command = actorCommandWait;
         return;
 
     case 2:
-        actor->unk9 = 20;
+        actor->command = actorCommandRouse;
         return;
 
     case 3:
-        actor->unk9 = 3;
-        actor->commandArgs.u16[0] = arg0->unk188 & 0xFFF;
-        actor->commandArgs.u16[1] = arg0->unkBA;
+        actor->command = actorCommandTurn;
+        actor->commandArgs.turn.facing = arg0->unk188 & 0xFFF;
+        actor->commandArgs.turn.step = arg0->unkBA;
         return;
 
     case 4:
@@ -133,22 +131,22 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
         }
 
         if (arg0->unk2A & inRange) {
-            actor->unk9 = 7;
+            actor->command = actorCommandSnapHead;
         } else {
-            actor->unk9 = 3;
+            actor->command = actorCommandTurn;
         }
 
         if ((diff == 0) || (diff < step) || (ONE - diff < step)) {
-            actor->unk9 = 4;
+            actor->command = actorCommandTurnAndLook;
             value = target;
-        } else if (actor->unk9 == 3) {
+        } else if (actor->command == actorCommandTurn) {
             value = sign * step + model->unk0.facing;
         } else {
             value = sign * step + model->unk0.unk14;
         }
 
-        actor->commandArgs.u16[0] = value;
-        actor->commandArgs.u16[1] = step;
+        actor->commandArgs.turn.facing = value;
+        actor->commandArgs.turn.step = step;
         return;
 
     case 5:
@@ -168,33 +166,33 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
         break;
 
     case 8:
-        actor->unk9 = 19;
-        actor->commandArgs.s32[0] = arg0->unk17C;
-        actor->commandArgs.s32[1] = arg0->unk180;
-        actor->commandArgs.s32[2] = arg0->unk184;
+        actor->command = actorCommandMoveToPoint;
+        actor->commandArgs.point.x = arg0->unk17C;
+        actor->commandArgs.point.z = arg0->unk180;
+        actor->commandArgs.point.y = arg0->unk184;
         return;
 
     case 9:
     case 10:
-        actor->unk9 = arg1 == 9 ? 16 : 17;
-        actor->commandArgs.u16[0] = arg0->unk17C;
-        actor->commandArgs.u16[1] = arg0->unk184;
-        actor->commandArgs.u16[2] = arg0->unk180;
+        actor->command = arg1 == 9 ? actorCommandFlySlow : actorCommandFlyFast;
+        actor->commandArgs.direction.vx = arg0->unk17C;
+        actor->commandArgs.direction.vy = arg0->unk184;
+        actor->commandArgs.direction.vz = arg0->unk180;
         return;
 
     case 11:
-        actor->unk9 = 21;
+        actor->command = actorCommandLand;
         setCommandTile(actor, &arg0->unk170);
         func_800E4C1C(arg0->unk170.x, arg0->unk170.z);
         return;
 
     case 12:
-        actor->unk9 = 22;
+        actor->command = actorCommandTakeOff;
         worldX = arg0->unk170.x * 128 + 64;
         worldZ = arg0->unk170.z * 128 + 64;
-        actor->commandArgs.u16[0] = worldX;
-        actor->commandArgs.u16[1] = func_800E42D4(worldX, worldZ) + arg0->unkBE;
-        actor->commandArgs.u16[2] = worldZ;
+        actor->commandArgs.position.vx = worldX;
+        actor->commandArgs.position.vy = func_800E42D4(worldX, worldZ) + arg0->unkBE;
+        actor->commandArgs.position.vz = worldZ;
         return;
 
     case 13:
@@ -206,16 +204,16 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
         to = func_800E42E0(arg0->unk170);
 
         if (ABS(to - from) < arg0->unkB0) {
-            actor->unk9 = 11;
+            actor->command = actorCommandMoveToTile;
         } else if (arg0->unk15E & 8) {
             func_800DF4EC(arg0, actor);
             return;
         } else if (arg0->unk15E & 0x30) {
-            actor->unk9 = 18;
+            actor->command = actorCommandFlyToTile;
         } else if (arg0->unk15E & 0xC0) {
-            actor->unk9 = 14;
+            actor->command = actorCommandHoverToTile;
         } else {
-            actor->unk9 = 11;
+            actor->command = actorCommandMoveToTile;
         }
 
         setCommandTile(actor, &arg0->unk170);
@@ -234,11 +232,11 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
         } else if (arg0->unk225 & 0x42) {
             speed = arg0->unk227;
         } else {
-            actor->unk9 = 2;
+            actor->command = actorCommandIdle;
             return;
         }
 
-        actor->commandArgs.s32[1] = speed;
+        actor->commandArgs.tileMove.speed = speed;
 
         if ((actor->id != 0) && (arg0->unk170.surface == 0)) {
             func_800E4C1C(arg0->unk170.x, arg0->unk170.z);
@@ -247,55 +245,55 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
 
     case 15:
         node = arg0->unk22C;
-        actor->commandArgs.u16[0] = node->unk4_0;
-        actor->commandArgs.u16[1] = node->unk4_3;
+        actor->commandArgs.limbAction.limb = node->unk4_0;
+        actor->commandArgs.limbAction.actionSlot = node->unk4_3;
 
         kind = arg0->unk230[node->unk4_0][node->unk4_3].unk0_3;
 
         if ((kind == 1) || (kind == 2)) {
-            actor->commandArgs.u16[2] = node->unkC_0;
-            actor->commandArgs.u16[3] = node->unkC_4;
+            actor->commandArgs.limbAction.at.target.actorId = node->unkC_0;
+            actor->commandArgs.limbAction.at.target.limb = node->unkC_4;
         } else {
             position = &D_800F4538[node->unkC_0]->unk0.position;
-            actor->commandArgs.u16[2] = position->vx;
-            actor->commandArgs.u16[3] = position->vy - node->unkC_7;
-            actor->commandArgs.u16[4] = position->vz;
+            actor->commandArgs.limbAction.at.position.vx = position->vx;
+            actor->commandArgs.limbAction.at.position.vy = position->vy - node->unkC_7;
+            actor->commandArgs.limbAction.at.position.vz = position->vz;
         }
 
-        actor->unk9 = 24;
+        actor->command = actorCommandLimbAction;
         return;
 
     case 16:
-        actor->unk9 = 6;
-        actor->commandArgs.u16[0] = arg0->unk188;
-        actor->commandArgs.u16[1] = arg0->unk13A;
+        actor->command = actorCommandTurnHead;
+        actor->commandArgs.head.yaw = arg0->unk188;
+        actor->commandArgs.head.speed = arg0->unk13A;
         return;
 
     case 17:
-        actor->unk9 = 8;
+        actor->command = actorCommandStop;
         return;
     }
 
     angle &= 0xFFF;
-    actor->commandArgs.u16[0] = angle;
+    actor->commandArgs.walk.direction = angle;
     angle = (ONE * 3 / 4 - angle) & 0xFFF;
 
     if (arg0->unk1 && (arg0->unk224 & 0x84)) {
-        actor->unk9 = 10;
+        actor->command = actorCommandRun;
         speed = arg0->unk226;
     } else if (arg0->unk1 && (arg0->unk225 & 0x84)) {
-        actor->unk9 = 10;
+        actor->command = actorCommandRun;
         speed = arg0->unk227;
     } else if (arg0->unk224 & 0x42) {
-        actor->unk9 = 9;
+        actor->command = actorCommandWalk;
         speed = arg0->unk226;
     } else if (arg0->unk226 & 0x42) {
         // Potential bug in original, needs investigating.
         // This test reads unk226, where the same test in case 14 reads unk225.
-        actor->unk9 = 9;
+        actor->command = actorCommandWalk;
         speed = arg0->unk227;
     } else {
-        actor->unk9 = 2;
+        actor->command = actorCommandIdle;
         return;
     }
 
@@ -356,9 +354,9 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
     }
 
     arg0->unk9C = tile;
-    actor->unk9 = 13;
-    actor->commandArgs.s32[0] = pushX * ONE;
-    actor->commandArgs.s32[1] = pushZ * ONE;
+    actor->command = actorCommandNudge;
+    actor->commandArgs.nudge.x = pushX * ONE;
+    actor->commandArgs.nudge.z = pushZ * ONE;
 }
 
 #endif

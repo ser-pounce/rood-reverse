@@ -747,7 +747,7 @@ static void setActorOffsetMove(
     setMotionMode(actor, mode);
 }
 
-static void setActorTargetVec(int actorId, int* target, int facing, u_char modeBits)
+static void setActorTargetVec(int actorId, void* target, int facing, u_char modeBits)
 {
     D_800F4538_t* actor = D_800F4538[actorId];
 
@@ -1236,14 +1236,14 @@ void func_800B5C30(
     VS_SCRATCH->nextPrim = nextPrim;
 }
 
-void func_800B63AC(int actorId, int* target, int speed, int facing)
+void func_800B63AC(int actorId, vs_TilePosition* target, int speed, int facing)
 {
     D_800F4538_t* actor = D_800F4538[actorId];
 
     if (actor->unk0.unkA_6 != 0) {
         actor->unk0.unkA_5 = 0;
         actor->unk0.unkA_6 = 1;
-        func_800A208C(actor, (vs_TilePosition*)target, speed, facing);
+        func_800A208C(actor, target, speed, facing);
         return;
     }
 
@@ -1251,31 +1251,31 @@ void func_800B63AC(int actorId, int* target, int speed, int facing)
         actor->unk0.unkA_5 = 1;
         actor->unk0.unkA_6 = 1;
         vs_battle_setActorAnimation(actorId, 31, 0, 8);
-        func_800A208C(actor, (vs_TilePosition*)target, speed, facing);
+        func_800A208C(actor, target, speed, facing);
         return;
     }
 
     actor->unk5B0_0 = 1;
-    func_800A208C(actor, (vs_TilePosition*)target, speed, facing);
+    func_800A208C(actor, target, speed, facing);
 }
 
-void func_800B6404(int actorId, int* target, int speed, int facing)
+void func_800B6404(int actorId, vs_TilePosition* target, int speed, int facing)
 {
     D_800F4538_t* actor = D_800F4538[actorId];
 
     actor->unk0.unkA_5 = 0;
     actor->unk0.unkA_6 = 1;
-    func_800A208C(actor, (vs_TilePosition*)target, speed, facing);
+    func_800A208C(actor, target, speed, facing);
 }
 
-void func_800B6438(int actorId, int* target, int speed, int facing)
+void func_800B6438(int actorId, vs_TilePosition* target, int speed, int facing)
 {
     D_800F4538_t* actor = D_800F4538[actorId];
 
     actor->unk0.unkA_5 = 1;
     actor->unk0.unkA_6 = 1;
     vs_battle_setActorAnimation(actorId, 31, 0, 8);
-    func_800A208C(actor, (vs_TilePosition*)target, speed, facing);
+    func_800A208C(actor, target, speed, facing);
 }
 
 void func_800B64A8(int actorId, int direction, int speed)
@@ -1316,7 +1316,7 @@ void func_800B653C(int actorId, SVECTOR* offset, int speed, int facing)
     setActorOffsetMove(actorId, offset, speed, facing, 3);
 }
 
-void func_800B6580(int actorId, int* target, int facing)
+void func_800B6580(int actorId, vs_TilePosition* target, int facing)
 {
     D_800F4538_t* actor = D_800F4538[actorId];
     u_char childId;
@@ -1342,12 +1342,12 @@ void func_800B6580(int actorId, int* target, int facing)
     }
 }
 
-void func_800B65E8(int actorId, int* target, int facing)
+void func_800B65E8(int actorId, void* target, int facing)
 {
     setActorTargetVec(actorId, target, facing, 1);
 }
 
-void func_800B65F4(int actorId, int* target, int facing)
+void func_800B65F4(int actorId, void* target, int facing)
 {
     setActorTargetVec(actorId, target, facing, 4);
 }

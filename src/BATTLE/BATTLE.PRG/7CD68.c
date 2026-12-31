@@ -13,29 +13,6 @@
 
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
-typedef struct {
-    u_int unk0_0 : 2;
-    u_int unk0_2 : 2;
-    u_int unk0_4 : 3;
-    u_int unk0_7 : 1;
-    u_int unk0_8 : 2;
-    u_int unk0_10 : 2;
-    u_int unk0_12 : 1;
-    u_int unk0_13 : 1;
-    u_int unk0_14 : 1;
-    u_int unk0_15 : 1;
-    u_int unk0_16 : 2;
-    u_int unk0_18 : 3;
-    u_int unk0_21 : 2;
-    u_int unk0_23 : 1;
-    u_int unk0_24 : 1;
-    u_int unk0_25 : 1;
-    u_int unk0_26 : 1;
-    u_int unk0_27 : 1;
-    u_int unk0_28 : 2;
-    u_int unk0_30 : 2;
-} func_800E5A9C_t;
-
 void func_800E5EC0(int, int, int);
 
 static int (*D_800F1790[])(func_800E78F4_t*) = {
@@ -136,7 +113,7 @@ void func_800E5710(func_800E78F4_t* arg0)
 
     for (row = 0; row < 6; ++row) {
         for (column = 0; column < 4; ++column) {
-            int id = arg0->unk5C->armor[row][column].id;
+            int id = arg0->unk5C->limbActions[row][column].actionId;
             vs_Action* action = &vs_main_actions[id];
             func_800DD604_t* entry = &arg0->unk230[row][column];
             int mask = 1 << action->unk2_4;
@@ -180,7 +157,7 @@ void func_800E5998(void)
             Actor* other = vs_battle_actors[0]->next;
 
             while (other != NULL) {
-                if (other->aiSettings.unk30_0 == actor->aiSettings.unk30_9) {
+                if (other->aiSpawnSettings.unk30_0 == actor->aiSpawnSettings.unk30_9) {
                     break;
                 }
                 other = other->next;
@@ -193,12 +170,12 @@ void func_800E5998(void)
     }
 }
 
-void func_800E5A74(int* arg0, ActorAiSettings* arg1)
+void func_800E5A74(int* arg0, ActorAiSpawnSettings* arg1)
 {
     *arg0 = ((u_short)(arg1->unk34_0 & 0xFFE) << 20) | (*arg0 & 0x1FFFFF);
 }
 
-void func_800E5A9C(func_800E78F4_t* arg0, func_800E5A9C_t* arg1)
+void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
 {
     static const u_char D_80069C08[] = { 9, 7, 0, 0 };
     Actor* actor = arg0->unk54;
@@ -257,21 +234,21 @@ void func_800E5A9C(func_800E78F4_t* arg0, func_800E5A9C_t* arg1)
     }
 
     arg0->unk33 = arg1->unk0_7;
-    mode = actor->aiSettings.unk34_12;
+    mode = actor->aiSpawnSettings.unk34_12;
     arg0->unk26 = mode >> 1;
     arg0->unk2B = mode & 1;
-    arg0->unk102 = D_80069C08[actor->aiSettings.unk34_14];
-    arg0->unk101 = actor->aiSettings.unk30_14;
-    arg0->unkC8 = actor->aiSettings.unk30_16;
-    arg0->unkCC.x = actor->aiSettings.unk30_22;
-    arg0->unkCC.z = actor->aiSettings.unk30_27;
+    arg0->unk102 = D_80069C08[actor->aiSpawnSettings.unk34_14];
+    arg0->unk101 = actor->aiSpawnSettings.unk30_14;
+    arg0->unkC8 = actor->aiSpawnSettings.unk30_16;
+    arg0->unkCC.x = actor->aiSpawnSettings.unk30_22;
+    arg0->unkCC.z = actor->aiSpawnSettings.unk30_27;
 
-    if (actor->subType == 172 || actor->subType == 173) {
+    if (actor->actorTypeId == 172 || actor->actorTypeId == 173) {
         arg0->unk68 = func_800E7F8C;
         arg0->unk19 = 1;
         func_800E7660(arg0);
     } else {
-        arg0->unk68 = D_800F1790[actor->aiSettings.unk30_4];
+        arg0->unk68 = D_800F1790[actor->aiSpawnSettings.unk30_4];
     }
 
     arg0->unk16 = 16;
@@ -339,7 +316,8 @@ int func_800E6178(Actor* actor, short arg1)
     D_800F4538_t* model;
     vs_ActorStats* stats;
     int id = actor->slot;
-    int packed;
+    ActorAiTraits traits;
+    int isOverridden;
     u_int radius;
     SVECTOR result;
 
@@ -416,13 +394,14 @@ int func_800E6178(Actor* actor, short arg1)
 
     func_800E6828(state);
     state->unkB3 = MAX(state->unk226, state->unk227);
-    packed = actor->unk38;
+    isOverridden = actor->aiSpawnSettings.unk34_0 & 1;
+    traits = actor->aiTraits;
 
-    if (actor->aiSettings.unk34_0 & 1) {
-        func_800E5A74(&packed, &actor->aiSettings);
+    if (isOverridden) {
+        func_800E5A74((int*)&traits, &actor->aiSpawnSettings);
     }
 
-    func_800E5A9C(state, (func_800E5A9C_t*)&packed);
+    func_800E5A9C(state, &traits);
     func_800E7370(state);
 
     if (state->unkAC < (state->unkB4 - 64) * (state->unkB4 - 64)) {
@@ -452,10 +431,10 @@ int func_800E6178(Actor* actor, short arg1)
         }
     }
 
-    actor->unk9 = 0;
-    actor->unkB_2 = 0;
-    actor->unkB_0 = 0;
-    state->unk124 = actor->unk9;
+    actor->command = actorCommandNone;
+    actor->readyIndicatorRequest = actorReadyIndicatorNone;
+    actor->sfxRequest = 0;
+    state->unk124 = actor->command;
     state->unk38 = (vs_TilePosition) { -1, -1, -1, -1 };
     state->unk42 = arg1;
     restoreAiState();

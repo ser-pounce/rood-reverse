@@ -7,15 +7,11 @@
 #include <libgte.h>
 
 typedef struct {
-    char unk0[0x5E8];
-} ActorSubModel;
-
-typedef struct {
-    u_short id;
+    u_short actionId;
     char index : 4;
-    char unk2_4 : 4;
+    char spSeqId : 4;
     char unk3;
-} Actor_unk8C0;
+} ActorLimbAction;
 
 // Bits 0-4 are set while the matching limb is down (HP below 2), see D_800E8200 and
 // D_800E8204. The effects are: head, cannot cast like Silent; right arm, damage dealt
@@ -69,11 +65,11 @@ typedef struct {
     short maxMP;
     u_short risk;
     u_short strength;
-    u_short totalStrength;
+    u_short baseStrength;
     u_short intelligence;
-    u_short totalIntelligence;
+    u_short baseIntelligence;
     u_short agility;
-    u_short totalAgility;
+    u_short baseAgility;
     char baseWalkSpeed;
     char baseRunSpeed;
     char walkType;
@@ -89,7 +85,7 @@ typedef struct {
     vs_UiShield shield;
     vs_UiAccessory accessory;
     vs_UiEquipment_limb limbs[6];
-    Actor_unk8C0 armor[6][4];
+    ActorLimbAction limbActions[6][4];
     char dpSplash[6][6];
     int immunities;
     int statuses;
@@ -126,25 +122,131 @@ typedef struct {
     u_int unk34_12 : 2;
     u_int unk34_14 : 1;
     u_int unk34_15 : 17;
-} ActorAiSettings;
+} ActorAiSpawnSettings;
+
+typedef struct {
+    u_int unk0_0 : 2;
+    u_int unk0_2 : 2;
+    u_int unk0_4 : 3;
+    u_int unk0_7 : 1;
+    u_int unk0_8 : 2;
+    u_int unk0_10 : 2;
+    u_int unk0_12 : 1;
+    u_int unk0_13 : 1;
+    u_int unk0_14 : 1;
+    u_int unk0_15 : 1;
+    u_int unk0_16 : 2;
+    u_int unk0_18 : 3;
+    u_int unk0_21 : 2;
+    u_int unk0_23 : 1;
+    u_int unk0_24 : 1;
+    u_int unk0_25 : 1;
+    u_int unk0_26 : 1;
+    u_int unk0_27 : 1;
+    u_int unk0_28 : 2;
+    u_int unk0_30 : 2;
+} ActorAiTraits;
+
+enum ActorCommandState {
+    commandStateNone = 0,
+    commandStateDropped = 1 << 3,
+    commandStateHeld = 1 << 4,
+    commandStateDormant = 1 << 5,
+    commandStateExecuting = 1 << 6,
+    commandStatePending = 1 << 7,
+};
+
+enum ActorCommand {
+    actorCommandNone = 0,
+    actorCommandWait = 1,
+    actorCommandIdle = 2,
+    actorCommandTurn = 3,
+    actorCommandTurnAndLook = 4,
+    // 5: Undefined
+    actorCommandTurnHead = 6,
+    actorCommandSnapHead = 7,
+    actorCommandStop = 8,
+    actorCommandWalk = 9,
+    actorCommandRun = 10,
+    actorCommandMoveToTile = 11,
+    // 12: Unused
+    actorCommandNudge = 13,
+    actorCommandHoverToTile = 14,
+    actorCommandMoveAtSpeed = 15,
+    actorCommandFlySlow = 16,
+    actorCommandFlyFast = 17,
+    actorCommandFlyToTile = 18,
+    actorCommandMoveToPoint = 19,
+    actorCommandRouse = 20,
+    actorCommandLand = 21,
+    actorCommandTakeOff = 22,
+    actorCommandTeleportToTile = 23,
+    actorCommandLimbAction = 24,
+};
+
+enum { actorTargetNone = 16 };
+
+enum ActorReadyIndicatorRequest {
+    actorReadyIndicatorNone = 0,
+    actorReadyIndicatorShow = 1,
+    actorReadyIndicatorHide = 2,
+};
 
 typedef struct Actor {
     struct Actor* next;
     int slot;
-    u_char unk8;
-    u_char unk9;
-    u_char unkA;
-    u_char unkB_0 : 2;
-    u_char unkB_2 : 2;
-    u_char unkB_4 : 4;
+    u_char commandState;
+    u_char command;
+    u_char targetActorId;
+    u_char sfxRequest : 2;
+    u_char readyIndicatorRequest : 2;
     union {
-        int s32[3];
-        short s16[6];
-        u_short u16[6];
-        u_char u8[12];
+        struct {
+            vs_TilePosition tile;
+            int speed;
+        } tileMove;
+        struct {
+            vs_TilePosition tile;
+            int facing;
+        } teleport;
+        SVECTOR direction;
+        SVECTOR position;
+        struct {
+            int x;
+            int z;
+            int y;
+        } point;
+        struct {
+            int x;
+            int z;
+            int y;
+        } nudge;
+        struct {
+            short facing;
+            short step;
+        } turn;
+        struct {
+            short yaw;
+            short speed;
+        } head;
+        struct {
+            short direction;
+            short speed;
+        } walk;
+        struct {
+            u_short limb;
+            u_short actionSlot;
+            union {
+                struct {
+                    u_short actorId;
+                    u_short limb;
+                } target;
+                SVECTOR position;
+            } at;
+        } limbAction;
     } commandArgs;
     u_short id;
-    u_short subType;
+    u_short actorTypeId;
     u_short role;
     u_char unk1E;
     u_char unk1F;
@@ -158,8 +260,8 @@ typedef struct Actor {
     u_char unk2A;
     u_char unk2B;
     vs_TilePosition currentTile;
-    ActorAiSettings aiSettings;
-    int unk38;
+    ActorAiSpawnSettings aiSpawnSettings;
+    ActorAiTraits aiTraits;
     vs_ActorStats* stats;
     int unk40;
     EntityBase* unk44;
@@ -179,16 +281,13 @@ typedef struct {
 typedef struct {
     ActorAndStats unk0;
     D_800F4538_t unk9B4;
-    char unk2290[0x24];
-    ActorSubModel unk22B4[2];
+    vs_WepModels unk22B4[2];
 } Actor_dat;
 
 typedef struct {
     ActorAndStats unk0;
     D_800F4538_t unk9B4;
-    char unk2290[0x24];
     D_800F4538_t unk22B4;
-    char unk3B90[0x24];
 } ActorExtraShp_dat;
 
 void vs_battle_nop0(vs_ActorStats*);

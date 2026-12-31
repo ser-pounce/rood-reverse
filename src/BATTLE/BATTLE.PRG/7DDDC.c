@@ -54,7 +54,10 @@ void func_800E6700(int id)
     Actor* actor = vs_battle_actors[id];
     D_800F4538_t* entity;
 
-    if (actor == NULL || !((1 << actor->unk9) & 0xA41800)) {
+    if (actor == NULL
+        || !((1 << actor->command)
+             & ((1 << actorCommandMoveToTile) | (1 << 12) | (1 << actorCommandFlyToTile)
+                 | (1 << actorCommandLand) | (1 << actorCommandTeleportToTile)))) {
         return;
     }
 
@@ -380,8 +383,9 @@ void func_800E6EB0(int id)
         return;
     }
 
-    if (((1 << actor->unk9) & 0x4800) && state->unk170.surface != 0
-        && state->unk58->unk0.unkC_0 == 0) {
+    if (((1 << actor->command)
+            & ((1 << actorCommandMoveToTile) | (1 << actorCommandHoverToTile)))
+        && state->unk170.surface != 0 && state->unk58->unk0.unkC_0 == 0) {
         func_800E4BD8(state->unk170.surface);
     }
 }
@@ -631,7 +635,7 @@ void func_800E7454(Actor* actor)
         --D_800F58BC->unk12;
     }
 
-    actor->unkB_0 = 0;
+    actor->sfxRequest = 0;
 
     if (state != NULL) {
         func_800D821C(state);
@@ -640,7 +644,7 @@ void func_800E7454(Actor* actor)
         D_800F5878[slot] = NULL;
     }
 
-    if (actor->subType == 172 || actor->subType == 173) {
+    if (actor->actorTypeId == 172 || actor->actorTypeId == 173) {
         vs_main_freeHeap(D_800F5920);
         D_800F5920 = NULL;
     }

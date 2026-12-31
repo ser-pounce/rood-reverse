@@ -397,7 +397,7 @@ void func_800DD604(func_800E78F4_t* arg0)
 
     for (row = 0; row < 6; ++row) {
         for (col = 0; col < 4; ++col) {
-            int action = stats->armor[row][col].id;
+            int action = stats->limbActions[row][col].actionId;
             func_800DD604_t* config = &arg0->unk230[row][col];
             func_800DCAA0_t2 flags;
 
@@ -484,7 +484,7 @@ void func_800DD918(func_800E78F4_t* arg0, int arg1)
 
     for (row = 0; row < 6; ++row) {
         for (col = 0; col < 4; ++col) {
-            int action = arg0->unk5C->armor[row][col].id;
+            int action = arg0->unk5C->limbActions[row][col].actionId;
             func_800DD604_t* config = &arg0->unk230[row][col];
             vs_Action* info = &vs_main_actions[action];
             int flag;
@@ -760,7 +760,7 @@ void func_800DE3E4(func_800E78F4_t* arg0)
     for (row = 0; row < 6; ++row) {
         for (column = 0; column < 4; ++column) {
             for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
-                D_800F5904[actor->slot][stats->armor[row][column].id] = 0;
+                D_800F5904[actor->slot][stats->limbActions[row][column].actionId] = 0;
             }
         }
     }
@@ -866,11 +866,13 @@ void func_800DE3E4(func_800E78F4_t* arg0)
 
     self = (Actor*)arg0->unk54;
 
-    if (getStateFlag(0xA6) == 4 && self->unk9 == 24 && self->commandArgs.s32[0] == 4) {
+    if (getStateFlag(0xA6) == 4 && self->command == actorCommandLimbAction
+        && self->commandArgs.limbAction.limb == 4
+        && self->commandArgs.limbAction.actionSlot == 0) {
         vs_battle_setStateFlag(0xA6, 5);
     }
 
-    if (D_800F5920->unk16 && self->subType - 172 < 2u) {
+    if (D_800F5920->unk16 && self->actorTypeId - 172 < 2u) {
         D_800F5920->unk17 = arg0->unk470;
         arg0->unk470 = 0;
     }
@@ -898,7 +900,7 @@ void func_800DEB10(ActionOutcome* arg0)
         return;
     }
 
-    if (temp_t1->unk9 != 24) {
+    if (temp_t1->command != actorCommandLimbAction) {
         return;
     }
 
@@ -907,8 +909,8 @@ void func_800DEB10(ActionOutcome* arg0)
         func_800DCAA0_t* temp_a2 = list[i];
 
         if ((arg0->actionIndex == temp_a2->unk4_5)
-            && (temp_t1->commandArgs.u16[0] == temp_a2->unk4_0)
-            && (temp_t1->commandArgs.u16[1] == temp_a2->unk4_3)) {
+            && (temp_t1->commandArgs.limbAction.limb == temp_a2->unk4_0)
+            && (temp_t1->commandArgs.limbAction.actionSlot == temp_a2->unk4_3)) {
             entry->unkFB = temp_a2->unkC_0;
             for (j = 0; j < arg0->targetCount; ++j) {
                 ActionEffects* elem = &arg0->targetEffects[j];
@@ -974,7 +976,7 @@ int func_800DEC88(void* arg0)
             func_800DE3E4(state);
 
             if (state->unk13) {
-                if (actor->unk8 & 0x20) {
+                if (actor->commandState & commandStateDormant) {
                     func_800D821C(state);
                 } else {
                     func_800D820C(state->unk88, 128);

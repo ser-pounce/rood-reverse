@@ -1328,7 +1328,7 @@ int parseShp(vs_ObjectData* object)
                 return -2;
             }
 
-            memset(actor, 0, 0x1900);
+            memset(actor, 0, sizeof *actor);
             actor->unk5BB = 0xFF;
             actor->unk0.unk12 = 0xFF;
         }
@@ -1347,7 +1347,7 @@ int parseShp(vs_ObjectData* object)
 
         if (object->dataAddr < 17) {
         copyShared:
-            vs_main_memcpy(actor, D_800F4538[object->dataAddr], 0x1900);
+            vs_main_memcpy(actor, D_800F4538[object->dataAddr], sizeof *actor);
 
             if (actor->unk5B0_5 && actor->unk5BB != 0xFF) {
                 for (i = 0; i < actor->unk0.unk8_4 + 1; ++i) {

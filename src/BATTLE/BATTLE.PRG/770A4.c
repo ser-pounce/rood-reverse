@@ -234,7 +234,7 @@ int func_800DFBCC(func_800E78F4_t* arg0, int index, int area)
 
             if (result < 0) {
             center:
-                if ((arg0->unk15C != 16)
+                if ((arg0->unk15C != actorTargetNone)
                     && VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[arg0->unk15C]) {
                     arg0->unk17C =
                         VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[arg0->unk15C]->unk60->vx;
@@ -983,12 +983,12 @@ void func_800E1908(func_800E78F4_t* arg0)
     result = *VS_SCRATCH_AT(int*, 0x3C8);
 
     if ((0xA0 >> result) & 1) {
-        actor->unk9 = 9;
+        actor->command = actorCommandWalk;
 
         if (result == 5) {
-            actor->commandArgs.u16[0] = arg0->unk188 << 9;
+            actor->commandArgs.walk.direction = arg0->unk188 << 9;
         } else {
-            actor->commandArgs.u16[0] = arg0->unk188;
+            actor->commandArgs.walk.direction = arg0->unk188;
         }
     }
 }
@@ -1464,7 +1464,7 @@ int func_800E24EC(func_800E78F4_t* s, int option)
                 func_800E50A0(
                     s, 1, ratan2(s->unk17C - s->unk4C.vx, s->unk180 - s->unk4C.vz));
 
-                if (s->unk54->unk9 >= 9) {
+                if (s->unk54->command >= actorCommandWalk) {
                     s->unkE8 = 1;
                 }
                 break;
@@ -1604,7 +1604,7 @@ void func_800E2CCC(func_800E78F4_t* arg0)
         return;
     }
 
-    if (arg0->unk15C != 16) {
+    if (arg0->unk15C != actorTargetNone) {
         direction = ratan2(arg0->unk4C.vx - D_800F4538[arg0->unk15C]->unk0.position.vx,
                         arg0->unk4C.vz - D_800F4538[arg0->unk15C]->unk0.position.vz)
                   & 0xFFF;

@@ -45,7 +45,7 @@ static void func_800F9CCC(void);
 // Defaulted elements deliberately omitted for brevity, refer to the definition of
 // vs_CharInitData if you need to modify these.
 static vs_CharInitData D_800FAB18 = {
-    .subType           = 174,
+    .actorTypeId       = 174,
     .reach             = 7,
     .name              = "Ashley|>6|Riot\0",
     .hp                = 250,
@@ -109,12 +109,12 @@ static vs_CharInitData D_800FAB18 = {
         {
             .hp = 200,
             .actions = {
-                {.id = 1},
+                {.actionId = 1},
                 {.index = 1},
                 {.index = 2},
                 {.index = 3},
             },
-            .unk20 = {
+            .armor = {
                 .equip = {
                     .id           = 191,
                     .subId        = 65,
@@ -134,12 +134,12 @@ static vs_CharInitData D_800FAB18 = {
         {
             .hp = 200,
             .actions = {
-                {.id = 1},
+                {.actionId = 1},
                 {.index = 1},
                 {.index = 2},
                 {.index = 3},
             },
-            .unk20 = {
+            .armor = {
                 .equip = {
                     .id           = 191,
                     .subId        = 65,
@@ -164,7 +164,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 2},
                 {.index = 3},
             },
-            .unk20 = {
+            .armor = {
                 .equip = {
                     .id           = 143,
                     .subId        = 17,
@@ -188,7 +188,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 2},
                 {.index = 3},
             },
-            .unk20 = {
+            .armor = {
                 .equip = {
                     .id           = 159,
                     .subId        = 33,
@@ -213,7 +213,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 2},
                 {.index = 3},
             },
-            .unk20 = {
+            .armor = {
                 .equip = {
                     .id           = 175,
                     .subId        = 49,
@@ -331,11 +331,11 @@ static void restoreCharacterSnapshot(void)
     stats->currentMP = snapshot->currentMP;
     stats->maxMP = snapshot->maxMP;
     stats->strength = snapshot->strength;
-    stats->totalStrength = snapshot->totalStrength;
+    stats->baseStrength = snapshot->baseStrength;
     stats->intelligence = snapshot->intelligence;
-    stats->totalIntelligence = snapshot->totalIntelligence;
+    stats->baseIntelligence = snapshot->baseIntelligence;
     stats->agility = snapshot->agility;
-    stats->totalAgility = snapshot->totalAgility;
+    stats->baseAgility = snapshot->baseAgility;
     stats->risk = snapshot->risk;
     stats->cooldown = snapshot->cooldown;
 

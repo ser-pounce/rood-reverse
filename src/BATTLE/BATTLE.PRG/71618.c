@@ -575,7 +575,7 @@ void func_800DAED0(void)
             ((VECTOR*)state)->vy = 0;
             ((VECTOR*)state)->vz = 0;
             *(short*)&state->unkA[2] = 0;
-            state->unk15C = 0x10;
+            state->unk15C = actorTargetNone;
             VS_TILE_CLEAR(state->unk48);
             tile =
                 (*VS_SCRATCH_AT(u_short(**)[32], 0x3C0))[state->unk34.z][state->unk34.x]

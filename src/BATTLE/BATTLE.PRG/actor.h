@@ -121,8 +121,8 @@ typedef struct {
     u_int groupLeaderId : 5;
     u_int patrolRoute : 2;
     u_int wanderRadius : 6;
-    u_int unk30_22 : 5;
-    u_int unk30_27 : 5;
+    u_int homeTileX : 5;
+    u_int homeTileZ : 5;
     u_int unk34_0 : 12;
     u_int unk34_12 : 2;
     u_int unk34_14 : 1;

@@ -138,7 +138,7 @@ int func_800DB4AC(func_800E78F4_t* arg0, int arg1)
 
 void func_800DB5B0(func_800E78F4_t* arg0)
 {
-    func_800DB5B8(arg0, arg0->unkCC, arg0->wanderRadius);
+    func_800DB5B8(arg0, arg0->homeTile, arg0->wanderRadius);
 }
 
 void func_800DB5B8(func_800E78F4_t* arg0, vs_TilePosition arg1, int arg2)

@@ -241,8 +241,8 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     arg0->unk102 = D_80069C08[actor->aiSpawnSettings.unk34_14];
     arg0->patrolRoute = actor->aiSpawnSettings.patrolRoute;
     arg0->wanderRadius = actor->aiSpawnSettings.wanderRadius;
-    arg0->unkCC.x = actor->aiSpawnSettings.unk30_22;
-    arg0->unkCC.z = actor->aiSpawnSettings.unk30_27;
+    arg0->homeTile.x = actor->aiSpawnSettings.homeTileX;
+    arg0->homeTile.z = actor->aiSpawnSettings.homeTileZ;
 
     if (actor->actorTypeId == 172 || actor->actorTypeId == 173) {
         arg0->behavior = func_800E7F8C;

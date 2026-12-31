@@ -45,8 +45,7 @@ static void drawWeaponInfo(vs_UiWeapon* weapon)
         vs_battle_memcpy(vs_mainMenu_equipmentStats + 48, &weapon->classAffinityBaseline,
             sizeof weapon->classAffinityBaseline);
 
-        vs_mainMenu_equipmentStats[63] =
-            weapon == &vs_battle_characterState->stats->weapon;
+        vs_mainMenu_equipmentStats[63] = weapon == &vs_battle_player->stats->weapon;
 
         for (i = 0; i < 4; ++i) {
             vs_mainMenu_equipmentStats[i + 32] = weapon->grip.types[i];
@@ -86,8 +85,7 @@ static void drawShieldInfo(vs_UiShield* shield)
         vs_battle_memcpy(vs_mainMenu_equipmentStats + 48, &shield->classAffinityBaseline,
             sizeof shield->classAffinityBaseline);
 
-        vs_mainMenu_equipmentStats[63] =
-            shield == &vs_battle_characterState->stats->shield;
+        vs_mainMenu_equipmentStats[63] = shield == &vs_battle_player->stats->shield;
 
         for (i = 0; i < 4; ++i) {
             vs_mainMenu_equipmentStats[i + 32] = shield->types[i];
@@ -126,7 +124,7 @@ static void drawArmorInfo(vs_UiArmor* armor)
 
         for (i = 0; i < 5; ++i) {
             vs_mainMenu_equipmentStats[63] |=
-                armor == &vs_battle_characterState->stats->limbs[i].armor;
+                armor == &vs_battle_player->stats->limbs[i].armor;
         }
 
         for (i = 0; i < 4; ++i) {

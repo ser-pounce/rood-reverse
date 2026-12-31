@@ -305,7 +305,7 @@ loop_1:
                 rowTypes[i] = vs_main_stateFlags.introState < 3;
             }
 
-            if (vs_battle_characterState->stats->statuses & 0x80000) {
+            if (vs_battle_player->stats->statuses & 0x80000) {
                 for (i = 0; i < 2; ++i) {
                     menuText[i * 2 + 1] =
                         (char*)&menuTextTable[VS_menuText_OFFSET_equipmentTarnished];

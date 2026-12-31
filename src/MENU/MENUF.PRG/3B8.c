@@ -2892,86 +2892,83 @@ void addHealBonus(void)
 
 void nop2(void) { }
 
-int getTotalStrength(void) { return vs_battle_characterState->stats->baseStrength; }
+int getTotalStrength(void) { return vs_battle_player->stats->baseStrength; }
 
-int getTotalIntelligence(void)
-{
-    return vs_battle_characterState->stats->baseIntelligence;
-}
+int getTotalIntelligence(void) { return vs_battle_player->stats->baseIntelligence; }
 
-int getTotalAgility(void) { return vs_battle_characterState->stats->baseAgility; }
+int getTotalAgility(void) { return vs_battle_player->stats->baseAgility; }
 
 void raiseMaxStrength(int amount)
 {
-    vs_battle_characterState->stats->baseStrength += amount;
+    vs_battle_player->stats->baseStrength += amount;
 
-    if (vs_battle_characterState->stats->baseStrength > 999) {
-        vs_battle_characterState->stats->baseStrength = 999;
+    if (vs_battle_player->stats->baseStrength > 999) {
+        vs_battle_player->stats->baseStrength = 999;
     }
 
-    vs_battle_characterState->stats->strength += amount;
+    vs_battle_player->stats->strength += amount;
 
-    if (vs_battle_characterState->stats->strength > 999) {
-        vs_battle_characterState->stats->strength = 999;
+    if (vs_battle_player->stats->strength > 999) {
+        vs_battle_player->stats->strength = 999;
     }
 }
 
 void raiseMaxIntelligence(int amount)
 {
-    vs_battle_characterState->stats->baseIntelligence += amount;
+    vs_battle_player->stats->baseIntelligence += amount;
 
-    if (vs_battle_characterState->stats->baseIntelligence > 999) {
-        vs_battle_characterState->stats->baseIntelligence = 999;
+    if (vs_battle_player->stats->baseIntelligence > 999) {
+        vs_battle_player->stats->baseIntelligence = 999;
     }
 
-    vs_battle_characterState->stats->intelligence += amount;
+    vs_battle_player->stats->intelligence += amount;
 
-    if (vs_battle_characterState->stats->intelligence > 999) {
-        vs_battle_characterState->stats->intelligence = 999;
+    if (vs_battle_player->stats->intelligence > 999) {
+        vs_battle_player->stats->intelligence = 999;
     }
 }
 
 void raiseMaxAgility(int amount)
 {
-    vs_battle_characterState->stats->baseAgility += amount;
+    vs_battle_player->stats->baseAgility += amount;
 
-    if (vs_battle_characterState->stats->baseAgility > 999) {
-        vs_battle_characterState->stats->baseAgility = 999;
+    if (vs_battle_player->stats->baseAgility > 999) {
+        vs_battle_player->stats->baseAgility = 999;
     }
 
-    vs_battle_characterState->stats->agility += amount;
+    vs_battle_player->stats->agility += amount;
 
-    if (vs_battle_characterState->stats->agility > 999) {
-        vs_battle_characterState->stats->agility = 999;
+    if (vs_battle_player->stats->agility > 999) {
+        vs_battle_player->stats->agility = 999;
     }
 }
 
 void raiseMaxHP(int amount)
 {
-    vs_battle_characterState->stats->maxHP += amount;
+    vs_battle_player->stats->maxHP += amount;
 
-    if (vs_battle_characterState->stats->maxHP > 999) {
-        vs_battle_characterState->stats->maxHP = 999;
+    if (vs_battle_player->stats->maxHP > 999) {
+        vs_battle_player->stats->maxHP = 999;
     }
 
-    vs_battle_characterState->stats->currentHP += amount;
+    vs_battle_player->stats->currentHP += amount;
 
-    if (vs_battle_characterState->stats->currentHP > 999) {
-        vs_battle_characterState->stats->currentHP = 999;
+    if (vs_battle_player->stats->currentHP > 999) {
+        vs_battle_player->stats->currentHP = 999;
     }
 }
 
 void raiseMaxMP(int amount)
 {
-    vs_battle_characterState->stats->maxMP += amount;
+    vs_battle_player->stats->maxMP += amount;
 
-    if (vs_battle_characterState->stats->maxMP > 999) {
-        vs_battle_characterState->stats->maxMP = 999;
+    if (vs_battle_player->stats->maxMP > 999) {
+        vs_battle_player->stats->maxMP = 999;
     }
 
-    vs_battle_characterState->stats->currentMP += amount;
+    vs_battle_player->stats->currentMP += amount;
 
-    if (vs_battle_characterState->stats->currentMP > 999) {
-        vs_battle_characterState->stats->currentMP = 999;
+    if (vs_battle_player->stats->currentMP > 999) {
+        vs_battle_player->stats->currentMP = 999;
     }
 }

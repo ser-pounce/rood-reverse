@@ -165,7 +165,7 @@ static int weaponArtsMenu(int typeCursorMem)
                                             + ((weaponType - 1) * 4)]];
                 rowTypes[rowCount] = 0;
 
-                if ((weaponType != vs_battle_characterState->equippedWeaponCategory)
+                if ((weaponType != vs_battle_player->equippedWeaponCategory)
                     || (vs_battle_getActionFlags(0, actionId) != 0)) {
                     rowTypes[rowCount] = rowTypeDisabled;
                 }
@@ -309,7 +309,7 @@ static int weaponCategoriesMenu(int initialize)
             if (j == 4) {
                 menuStrings[i * 2 + 1] = (char*)&strings[strings[i * 3 + 2]];
                 rowTypes[i] |= rowTypeDisabled;
-            } else if (i == (vs_battle_characterState->equippedWeaponCategory - 1)) {
+            } else if (i == (vs_battle_player->equippedWeaponCategory - 1)) {
                 rowTypes[i] |= rowTypeEmphasized;
             }
         }
@@ -385,7 +385,7 @@ int vs_menu1_exec(u_char* state)
 
         vs_mainMenu_initInformationBox();
 
-        weaponType = vs_battle_characterState->equippedWeaponCategory;
+        weaponType = vs_battle_player->equippedWeaponCategory;
         // Fallthrough
 
     case artsInit:

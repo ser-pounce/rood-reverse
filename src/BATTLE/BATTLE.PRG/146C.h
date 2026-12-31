@@ -57,7 +57,7 @@ void func_8008E88C(void);
 #ifndef VS_146C_INCLUDE
 extern ZoneContext zoneContext;
 extern vs_Actor* vs_battle_actors[];
-extern vs_Actor* vs_battle_characterState;
+extern vs_Actor* vs_battle_player;
 extern MpdRoomSection vs_battle_roomData;
 extern vs_Warp vs_battle_spawnPoint;
 extern short vs_battle_doorEntered;

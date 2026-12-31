@@ -40,7 +40,7 @@ static int teleportMenu(int init)
     if (init != 0) {
         vs_mainMenu_enterSubmenu(4, 1);
         state = initTeleport;
-        currentMp = vs_battle_characterState->stats->currentMP;
+        currentMp = vs_battle_player->stats->currentMP;
         return 0;
     }
 

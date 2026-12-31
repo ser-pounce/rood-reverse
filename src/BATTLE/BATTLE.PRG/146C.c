@@ -316,7 +316,7 @@ u_char D_800F19A8[32];
 int firstPersonRendering;
 D_800F19CC_t* D_800F19CC;
 SphericalCamera vs_battle_cameraCurrentSpherical;
-vs_Actor* vs_battle_characterState;
+vs_Actor* vs_battle_player;
 u_int D_800F1A00;
 u_int D_800F1A04;
 u_int lastValue;
@@ -1045,7 +1045,7 @@ void vs_battle_nop0(UNUSED vs_ActorStats* _) { }
 
 void func_8006B214(void)
 {
-    vs_ActorStats* stats = vs_battle_characterState->stats;
+    vs_ActorStats* stats = vs_battle_player->stats;
 
     if (stats->statuses & 0x100000) {
         func_80093FEC(stats->actorSlot, 0, 0x100000, 1);
@@ -1055,7 +1055,7 @@ void func_8006B214(void)
 
 void func_8006B270(void)
 {
-    vs_ActorStats* stats = vs_battle_characterState->stats;
+    vs_ActorStats* stats = vs_battle_player->stats;
 
     if (stats->statuses & 0x01E00000) {
         func_80093FEC(stats->actorSlot, 0, stats->statuses & 0x01E00000, 1);
@@ -1065,7 +1065,7 @@ void func_8006B270(void)
 
 void func_8006B2D4(void)
 {
-    vs_ActorStats* stats = vs_battle_characterState->stats;
+    vs_ActorStats* stats = vs_battle_player->stats;
 
     if (stats->statuses & 0x1E000000) {
         func_80093FEC(stats->actorSlot, 0, stats->statuses & 0x1E000000, 1);
@@ -1077,17 +1077,17 @@ void vs_battle_equipWeapon(vs_InventoryWeapon* weapon)
 {
     vs_ActorStats* stats;
 
-    vs_battle_applyWeapon(&vs_battle_characterState->stats->weapon, weapon);
-    vs_battle_nop0(vs_battle_characterState->stats);
+    vs_battle_applyWeapon(&vs_battle_player->stats->weapon, weapon);
+    vs_battle_nop0(vs_battle_player->stats);
 
     if (weapon == NULL) {
-        vs_battle_characterState->equippedWeaponCategory = 10;
+        vs_battle_player->equippedWeaponCategory = 10;
     } else {
-        vs_battle_characterState->equippedWeaponCategory =
+        vs_battle_player->equippedWeaponCategory =
             vs_main_inventory.blades[weapon->blade - 1].category;
     }
 
-    stats = vs_battle_characterState->stats;
+    stats = vs_battle_player->stats;
     stats->currentRange.x = stats->weapon.range.x + stats->reach;
     stats->currentRange.y = stats->weapon.range.y + stats->reach;
     stats->currentRange.z = stats->weapon.range.z + stats->reach;
@@ -1100,24 +1100,24 @@ void vs_battle_equipWeapon(vs_InventoryWeapon* weapon)
 
 void vs_battle_equipShield(vs_InventoryShield* shield)
 {
-    vs_battle_applyShield(&vs_battle_characterState->stats->shield, shield);
-    vs_battle_nop0(vs_battle_characterState->stats);
+    vs_battle_applyShield(&vs_battle_player->stats->shield, shield);
+    vs_battle_nop0(vs_battle_player->stats);
     func_8006B214();
     func_8006B2D4();
 }
 
 void vs_battle_equipArmor(int bodyPart, vs_InventoryArmor* armor)
 {
-    vs_battle_applyArmor(&vs_battle_characterState->stats->limbs[bodyPart].armor, armor);
-    vs_battle_nop0(vs_battle_characterState->stats);
+    vs_battle_applyArmor(&vs_battle_player->stats->limbs[bodyPart].armor, armor);
+    vs_battle_nop0(vs_battle_player->stats);
     func_8006B214();
     func_8006B2D4();
 }
 
 void vs_battle_equipAccessory(vs_InventoryArmor* accessory)
 {
-    vs_battle_applyAccessory(&vs_battle_characterState->stats->accessory, accessory);
-    vs_battle_nop0(vs_battle_characterState->stats);
+    vs_battle_applyAccessory(&vs_battle_player->stats->accessory, accessory);
+    vs_battle_nop0(vs_battle_player->stats);
     func_8006B214();
     func_8006B2D4();
 }
@@ -1489,7 +1489,7 @@ void updateEnemyKills(vs_Actor* enemy)
 
 void updateWeaponKillStreak(UNUSED int arg0)
 {
-    vs_ActorStats* stats = vs_battle_characterState->stats;
+    vs_ActorStats* stats = vs_battle_player->stats;
 
     if (D_800F19CC->unk8.actionIndex >= 40) {
         return;
@@ -2595,7 +2595,7 @@ int func_8006E7F0(void)
 
     vs_battle_getActorPosition(0, &position);
     updateCulledGeometry(0, &position.tile);
-    stats = vs_battle_characterState->stats;
+    stats = vs_battle_player->stats;
     temp_s1 = vs_battle_getActorFlags(0);
 
     if (((vs_battle_screenTransitionStep - 1) < 2U)
@@ -3028,7 +3028,7 @@ int isArtOrAbilityUnlocked(void)
     u_int artsLearned;
 
     unlockBattleAbility = 0;
-    category = vs_battle_characterState->equippedWeaponCategory % 10;
+    category = vs_battle_player->equippedWeaponCategory % 10;
     artsLearned = vs_main_artsStatus.artsLearned[category];
     unlockArt = 0;
 
@@ -3342,7 +3342,7 @@ void func_800704D8(void)
     D_800F196C = 5;
     D_800F19CC->unk8.actionIndex = 0;
     cameraMode = 1;
-    func_800CB660((vs_battle_characterState->weaponDrawn & 1) | 2);
+    func_800CB660((vs_battle_player->weaponDrawn & 1) | 2);
     func_800CAB40();
     func_8006C39C();
 }
@@ -3609,18 +3609,17 @@ void func_80070F28(int arg0)
         && (vs_battle_actors[D_800F19CC->unk8.targetEffects[0].affected.actor.slot]
                 ->spawnIndex
             != actorSpawnIndexNone)) {
-        if (vs_battle_characterState->equippedWeaponCategory == 0xA) {
+        if (vs_battle_player->equippedWeaponCategory == 0xA) {
 
             if (vs_main_scoredata.weaponAttacks[0] <= 0xFFFEU) {
                 ++vs_main_scoredata.weaponAttacks[0];
             }
 
         } else {
-            if (vs_main_scoredata
-                    .weaponAttacks[vs_battle_characterState->equippedWeaponCategory]
+            if (vs_main_scoredata.weaponAttacks[vs_battle_player->equippedWeaponCategory]
                 <= 0xFFFEU) {
                 ++vs_main_scoredata
-                      .weaponAttacks[vs_battle_characterState->equippedWeaponCategory];
+                      .weaponAttacks[vs_battle_player->equippedWeaponCategory];
             }
         }
     }
@@ -3690,7 +3689,7 @@ void func_8007138C(void)
 
     D_800F19CC->battleAbilityInputSuccessful = 0;
 
-    if (vs_battle_characterState->stats->statuses & 0x8000) {
+    if (vs_battle_player->stats->statuses & 0x8000) {
         D_800F19CC->battleAbilityInputAttempted = 1;
     } else {
         D_800F19CC->battleAbilityInputAttempted = 0;
@@ -4482,7 +4481,7 @@ void func_8007357C(UNUSED int arg0, UNUSED int arg1)
 {
     D_800F196C = 5;
     cameraMode = 1;
-    func_800CB660((vs_battle_characterState->weaponDrawn & 1) | 2);
+    func_800CB660((vs_battle_player->weaponDrawn & 1) | 2);
     func_8006C39C();
 }
 
@@ -4498,7 +4497,7 @@ void func_800735F8(vs_MenuResult* arg0)
     vs_ActorPosition sp18;
 
     func_8008B4C8(1);
-    func_800CB660(vs_battle_characterState->weaponDrawn & 1);
+    func_800CB660(vs_battle_player->weaponDrawn & 1);
 
     switch (arg0->result) {
     case 5:
@@ -4514,8 +4513,8 @@ void func_800735F8(vs_MenuResult* arg0)
         vs_battle_setStateFlag(0xB7, 1);
         func_8007C694(arg0->params.teleport.roomId, arg0->params.teleport.tileX,
             arg0->params.teleport.tileZ, 0, 8);
-        if (vs_battle_characterState->stats->currentMP >= arg0->params.teleport.mpCost) {
-            vs_battle_characterState->stats->currentMP -= arg0->params.teleport.mpCost;
+        if (vs_battle_player->stats->currentMP >= arg0->params.teleport.mpCost) {
+            vs_battle_player->stats->currentMP -= arg0->params.teleport.mpCost;
         }
         func_8009E070(0, NULL, 7);
         break;
@@ -4530,7 +4529,7 @@ void func_80073718(void)
 
     D_800F196C = 3;
     cameraMode = 2;
-    vs_battle_setStateFlag(savedWeaponDrawn, vs_battle_characterState->weaponDrawn & 1);
+    vs_battle_setStateFlag(savedWeaponDrawn, vs_battle_player->weaponDrawn & 1);
     vs_battle_setStateFlag(
         savedCameraFacing, (vs_battle_cameraCurrentSpherical.delta.pitch / 512) & 7);
     if (vs_battle_cameraCurrentSpherical.initialDistance == 0x600) {
@@ -7060,13 +7059,13 @@ int func_80078828(int arg0)
 
             if (temp_s1->sourceEffects.affected.actor.slot == 0) {
                 if (!(getActionCost(vs_main_settings.mappedChainAbilities[arg0 - 1],
-                          vs_battle_characterState->stats, 0)
+                          vs_battle_player->stats, 0)
                         & 0xFF000000)) {
                     ret = 0;
                 }
             } else {
                 if (!(getActionCost(vs_main_settings.mappedDefenseAbilities[arg0 - 1],
-                          vs_battle_characterState->stats, 0)
+                          vs_battle_player->stats, 0)
                         & 0xFF000000)) {
                     ret = 0;
                 }
@@ -7580,7 +7579,7 @@ void vs_battle_exec(void)
                                 break;
                             }
 
-                            if ((vs_battle_characterState->stats->cooldown == 0)
+                            if ((vs_battle_player->stats->cooldown == 0)
                                 && !(status & 0x4000) && (D_800F1858 == 0)
                                 && (vs_main_buttonsPreviousState & PADL2)) {
                                 func_8007352C();
@@ -7588,7 +7587,7 @@ void vs_battle_exec(void)
                             }
 
                             if (D_800F1858 != 0) {
-                                if ((vs_battle_characterState->stats->cooldown == 0)
+                                if ((vs_battle_player->stats->cooldown == 0)
                                     && !(status & 0x4000) && openMenu(0, 0)) {
                                     func_8007357C(0, 0);
                                     D_800F1858 = 0;
@@ -7596,7 +7595,7 @@ void vs_battle_exec(void)
                                 }
                             } else if ((vs_main_buttonsPressed.all & PADRup)
                                        && !(vs_main_buttonsPreviousState & PADL2)) {
-                                if ((vs_battle_characterState->stats->cooldown == 0)
+                                if ((vs_battle_player->stats->cooldown == 0)
                                     && !(status & 0x4000)) {
                                     if (openMenu(0, 0)) {
                                         func_8007357C(0, 0);
@@ -7609,7 +7608,7 @@ void vs_battle_exec(void)
 
                             if (vs_main_buttonsPressed.all & PADRdown) {
                                 if (func_800A38E0(0) >= 0) {
-                                    if (!(vs_battle_characterState->weaponDrawn & 1)) {
+                                    if (!(vs_battle_player->weaponDrawn & 1)) {
                                         func_800A3E6C(0);
                                         break;
                                     }
@@ -7656,10 +7655,9 @@ void vs_battle_exec(void)
                                 }
 
                                 if (vs_main_buttonsPressed.all & PADRright) {
-                                    if (vs_battle_characterState->weaponDrawn & 1) {
-                                        if ((vs_battle_characterState->stats->cooldown
-                                                == 0)
-                                            && !(vs_battle_characterState->stats->statuses
+                                    if (vs_battle_player->weaponDrawn & 1) {
+                                        if ((vs_battle_player->stats->cooldown == 0)
+                                            && !(vs_battle_player->stats->statuses
                                                  & 0x2000)) {
                                             vs_main_playSfxDefault(0x7E, 9);
                                             func_80072EC4(0, 1);
@@ -7675,7 +7673,7 @@ void vs_battle_exec(void)
                                 }
 
                                 if ((vs_main_buttonsPressed.all & PADRdown)
-                                    && (vs_battle_characterState->weaponDrawn & 1)) {
+                                    && (vs_battle_player->weaponDrawn & 1)) {
                                     func_800734C0();
                                     break;
                                 }
@@ -8736,7 +8734,7 @@ void setWeaponDrawn(int arg0, int arg1)
         func_8009D934(0, arg1, 1);
     }
     if (arg0 == 0) {
-        func_800CB660(vs_battle_characterState->weaponDrawn & 1);
+        func_800CB660(vs_battle_player->weaponDrawn & 1);
     }
 }
 
@@ -8805,7 +8803,7 @@ void fullyRestoreActor(int actorSlot)
     }
 }
 
-void func_8007C31C(void) { func_80086754(0, vs_battle_characterState->stats); }
+void func_8007C31C(void) { func_80086754(0, vs_battle_player->stats); }
 
 void triggerActorDeath(int actorSlot, int animate)
 {
@@ -10307,7 +10305,7 @@ int doesAttackHit(vs_Action* action, ActionEffects* source, ActionEffects* targe
 
 int func_8007F434(void)
 {
-    int var_s0 = ((vs_battle_characterState->stats->risk + 150) * 100 / 256);
+    int var_s0 = ((vs_battle_player->stats->risk + 150) * 100 / 256);
     if (var_s0 > 100) {
         var_s0 = 100;
     }
@@ -13114,7 +13112,7 @@ void func_80085390(
         && (vs_battle_actors[arg2->affected.actor.slot]->weaponKillCredited == 0)) {
         int temp_s0;
         vs_battle_actors[arg2->affected.actor.slot]->weaponKillCredited = 1;
-        temp_s0 = vs_battle_characterState->equippedWeaponCategory % 10;
+        temp_s0 = vs_battle_player->equippedWeaponCategory % 10;
         if ((getStateFlag(0x82) >= 0xA) && (vs_main_artsStatus.artsLearned[temp_s0] < 4)
             && (vs_main_artsStatus.kills.weaponCategories[temp_s0]
                 < vs_main_artsPointsRequirements[temp_s0][vs_main_artsStatus
@@ -14870,8 +14868,8 @@ void func_80088B8C(void)
                  != 0))
             && (D_800F19CC->unk8.sourceEffects.kind == 0)) {
             if (D_800F19CC->unk8.sourceEffects.affected.actor.slot == 0) {
-                if (vs_battle_characterState->stats->risk < 100) {
-                    ++vs_battle_characterState->stats->risk;
+                if (vs_battle_player->stats->risk < 100) {
+                    ++vs_battle_player->stats->risk;
                 }
             }
         }
@@ -15096,15 +15094,13 @@ void func_80089114(void)
 
             switch (enemy->statTest) {
             case 1:
-                if ((enemy->statValue & 0x3FF)
-                    < vs_battle_characterState->stats->currentHP) {
+                if ((enemy->statValue & 0x3FF) < vs_battle_player->stats->currentHP) {
                     visible = 0;
                 }
                 break;
 
             case 2:
-                if (vs_battle_characterState->stats->currentHP
-                    < (enemy->statValue & 0x3FF)) {
+                if (vs_battle_player->stats->currentHP < (enemy->statValue & 0x3FF)) {
                     visible = 0;
                 }
                 break;
@@ -15504,8 +15500,8 @@ void func_80089DC0(int arg0)
     func_80089888();
     func_80089114();
     func_800A35A8();
-    func_80093FEC(0, 0, vs_battle_characterState->stats->statuses & 0x21000, 1);
-    func_80086754(0x21000, vs_battle_characterState->stats);
+    func_80093FEC(0, 0, vs_battle_player->stats->statuses & 0x21000, 1);
+    func_80086754(0x21000, vs_battle_player->stats);
 
     firstPersonRendering = 0;
     renderAllGeometry = 0;
@@ -16018,7 +16014,7 @@ void func_8008AC78(void)
     VS_SCRATCH->nextPrim = nextLine;
     insertTPage(5, getTPage(0, 3, 0, 0));
 
-    if (vs_battle_characterState->weaponDrawn == 1) {
+    if (vs_battle_player->weaponDrawn == 1) {
         int pulse = rsin(D_800F1BA0 << 8) / 64;
         int shade;
         D_800F1BA0 += vs_gametime_vblanksPerFrame / 2;

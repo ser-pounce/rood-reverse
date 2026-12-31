@@ -1255,7 +1255,7 @@ void vs_main_captureSaveState(void)
         vs_main_actionsLearned[actionByte] = actionsLearned;
     }
 
-    stats = vs_battle_characterState->stats;
+    stats = vs_battle_player->stats;
     snapshot = &vs_main_characterSnapshot;
     snapshot->stats.currentHP = stats->currentHP;
     snapshot->stats.maxHP = stats->maxHP;
@@ -1291,7 +1291,7 @@ void vs_main_captureSaveState(void)
         }
     }
 
-    snapshot->stats.weaponDrawn = vs_battle_characterState->weaponDrawn;
+    snapshot->stats.weaponDrawn = vs_battle_player->weaponDrawn;
     snapshot->stats.cameraPitch = vs_battle_cameraCurrentSpherical.delta.pitch;
     snapshot->stats.cameraDistance = vs_battle_cameraCurrentSpherical.initialDistance;
 

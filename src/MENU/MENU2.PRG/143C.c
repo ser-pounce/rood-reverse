@@ -35,7 +35,7 @@ static int breakArtUnlocked(int init)
 
     if (init != 0) {
         int actionId;
-        int weaponCategory = vs_battle_characterState->equippedWeaponCategory;
+        int weaponCategory = vs_battle_player->equippedWeaponCategory;
         int weaponCategoryMod = weaponCategory;
         u_char(*new_var)[12] = &vs_main_artsStatus.artsLearned;
         weaponCategoryMod %= 10;

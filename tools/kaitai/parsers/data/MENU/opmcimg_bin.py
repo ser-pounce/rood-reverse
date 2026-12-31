@@ -3,7 +3,7 @@
 
 import kaitaistruct
 from kaitaistruct import KaitaiStruct, KaitaiStream, BytesIO
-from tools.kaitai.parsers.data.MENU import img
+from tools.kaitai.parsers.lib import img
 
 
 if getattr(kaitaistruct, 'API_VERSION', (0, 9)) < (0, 11):

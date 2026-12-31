@@ -3,7 +3,7 @@
 
 import kaitaistruct
 from kaitaistruct import KaitaiStruct, KaitaiStream, BytesIO
-from tools.kaitai.parsers.data.MENU import vs_range
+from tools.kaitai.parsers.lib import vs_range
 from enum import IntEnum
 
 

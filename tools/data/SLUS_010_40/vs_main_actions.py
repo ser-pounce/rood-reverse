@@ -4,7 +4,7 @@ from kaitaistruct import KaitaiStream
 
 from tools.etc.vsString import decode
 from tools.kaitai.parsers.data.vs_main_actions import VsMainActions
-from tools.kaitai.parsers.data.vs_range import VsRange
+from tools.kaitai.parsers.lib.vs_range import VsRange
 
 ACTION_COUNT = 256
 ACTION_SIZE = 52

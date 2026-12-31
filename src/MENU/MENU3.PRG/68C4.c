@@ -119,11 +119,11 @@ static void populateDataSlot(int wepId, int material)
         var_a3 = 241;
     }
 
-    objData.dataType = 3;
+    objData.dataType = objectDataLoadWep;
     objData.index = index;
     objData.modelId = wepId;
     objData.unk4 = vs_battle_characterState->unk48[index];
-    objData.actorId = 0;
+    objData.param.actorSlot = 0;
     objData.unk11 = var_a3;
     objData.material = material;
 

@@ -13,7 +13,7 @@ enum actorReaction {
 };
 
 typedef struct {
-    u_char id;
+    u_char slot;
     signed char limb;
     u_char hitChance;
     u_char reaction;

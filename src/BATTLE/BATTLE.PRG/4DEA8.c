@@ -240,7 +240,7 @@ static int tryTextBoxPlacement(
     SVECTOR* origin, u_char* script, TextPlacement* result, u_char direction);
 void expandActorSelector(u_short, ActorList*);
 u_short nextActor(ActorList*);
-int getActorScreenPositionAndUpAngle(int actorId, SVECTOR* position);
+int getActorScreenPositionAndUpAngle(int actorSlot, SVECTOR* position);
 void attachCameraToActor(u_short actor);
 void setCameraFollowsAshley(int follows);
 void updateCameraAttachment(void);
@@ -532,7 +532,7 @@ int vs_battle_script_10_initTextBox(u_char* script, UNUSED short slot)
     speakerSelector = getShort(&script[8]);
 
     if (speakerSelector < actorSelectorNone) {
-        box->unk0.speakerActor = resolveActorId(speakerSelector);
+        box->unk0.speakerActor = resolveActorSlot(speakerSelector);
     }
 
     return scriptNext;
@@ -639,7 +639,7 @@ static int tryTextBoxPlacement(
  * Creates a text box next to an actor, using the placement that fits on the screen.
  * @param script Opcode bytes:
  *   - [1] = boxId
- *   - [2-3] = actor to place the box next to (resolved by resolveActorId)
+ *   - [2-3] = actor to place the box next to (resolved by resolveActorSlot)
  *   - [4-5] = flags (passed to initTextBox); [5] & 0xF is the box shape, which also
  *     selects the placement preset
  *   - [6] = width in characters
@@ -657,7 +657,7 @@ int vs_battle_script_13_initTextBoxNearActor(u_char* script, UNUSED short slot)
     int speakerActor;
     short i;
 
-    getActorScreenPositionAndUpAngle(resolveActorId(getShort(script + 2)), &origin);
+    getActorScreenPositionAndUpAngle(resolveActorSlot(getShort(script + 2)), &origin);
 
     origin.vz = ((origin.vz - ONE / 4) & 0xC00) >> 10;
 
@@ -917,13 +917,13 @@ int vs_battle_script_1E_actorDeath(u_char* script, UNUSED short slot)
     expandActorSelector(getShort(script + 1), &actors);
 
     while (1) {
-        int actorId = nextActor(&actors);
+        int actorSlot = nextActor(&actors);
 
-        if (actorId == 1) {
+        if (actorSlot == 1) {
             break;
         }
 
-        triggerActorDeath(actorId, script[3]);
+        triggerActorDeath(actorSlot, script[3]);
     }
 
     return scriptNext;
@@ -952,7 +952,7 @@ int vs_battle_script_1F_getActorTile(u_char* script, UNUSED short slot)
         }
     } else {
 
-        actor = getActorSlotById(actor);
+        actor = getActorSlotByShpId(actor);
 
         if (actor == 1) {
             vs_battle_setStateFlag(flag, 0xFF);
@@ -972,7 +972,7 @@ int vs_battle_script_1F_getActorTile(u_char* script, UNUSED short slot)
  * Creates an actor from a model on a tile.
  * @param script Opcode bytes:
  *   - [1-2] = actor selector for the empty slot to create the actor in
- *   - [3-4] = model index (OBJ/xx.SHP), doubles as the id the actor is looked up by
+ *   - [3-4] = model index (OBJ/xx.SHP), doubles as the shpId the actor is looked up by
  *   - [5-8] = tile to spawn on and facing: x, surface, z and facing (1/256 turn)
  */
 int vs_battle_script_20_spawnActor(u_char* script, UNUSED short slot)
@@ -984,7 +984,7 @@ int vs_battle_script_20_spawnActor(u_char* script, UNUSED short slot)
     tile[0].z = script[7];
     tile[0].extra = script[8];
 
-    spawnModelActor(resolveActorId(getShort(script + 1)), getShort(script + 3), tile);
+    spawnModelActor(resolveActorSlot(getShort(script + 1)), getShort(script + 3), tile);
 
     return scriptNext;
 }
@@ -1000,7 +1000,7 @@ int vs_battle_script_20_spawnActor(u_char* script, UNUSED short slot)
 int vs_battle_script_21_walkActorToTile(u_char* script, UNUSED short slot)
 {
     SVECTOR destination;
-    u_short actor = resolveActorId(getShort(script + 1));
+    u_short actor = resolveActorSlot(getShort(script + 1));
 
     destination.vx = (script[3] << 7) + 0x40;
     destination.vy = 0;
@@ -1030,7 +1030,7 @@ int vs_battle_script_21_walkActorToTile(u_char* script, UNUSED short slot)
  */
 int vs_battle_script_22_playAnimation(u_char* script, UNUSED short slot)
 {
-    vs_battle_setActorAnimation(resolveActorId(getShort(script + 1)),
+    vs_battle_setActorAnimation(resolveActorSlot(getShort(script + 1)),
         animationBankBase[script[5] >> 6] + script[3], script[4], script[5] & 0x3F);
 
     return scriptNext;
@@ -1090,7 +1090,7 @@ int vs_battle_script_23_setActorFlags(u_char* script, UNUSED short slot)
 /**
  * Overrides the stereo pan and volume used for an actor's sound effects.
  * @param script Opcode bytes:
- *   - [1-2] = actor id
+ *   - [1-2] = actor selector
  *   - [3] = mode:
  *     - 0: clear the override, sounds follow the actor's position on screen
  *     - 1: use the pan and volume below, ramped over the duration.
@@ -1102,20 +1102,20 @@ int vs_battle_script_23_setActorFlags(u_char* script, UNUSED short slot)
 int vs_battle_script_24_setActorSfxPanVolume(u_char* script, UNUSED short slot)
 {
     SfxOverride override;
-    int actorId;
+    int actorSlot;
 
     override.mode = script[3];
     override.pan = script[4];
     override.volume = script[5];
     override.duration = script[6];
 
-    actorId = resolveActorId(getShort(script + 1));
+    actorSlot = resolveActorSlot(getShort(script + 1));
 
-    if (actorId == 0x2001) {
-        actorId = -1;
+    if (actorSlot == 0x2001) {
+        actorSlot = -1;
     }
 
-    setActorsSfxOverride(actorId, &override);
+    setActorsSfxOverride(actorSlot, &override);
 
     return scriptNext;
 }
@@ -1136,7 +1136,7 @@ int vs_battle_script_24_setActorSfxPanVolume(u_char* script, UNUSED short slot)
 int vs_battle_script_25_moveActorToTile(u_char* script, UNUSED short slot)
 {
     vs_TilePosition tile[3];
-    u_short actor = resolveActorId(getShort(script + 1));
+    u_short actor = resolveActorSlot(getShort(script + 1));
 
     tile[0].x = script[3];
     tile[0].surface = script[4];
@@ -1173,7 +1173,7 @@ int vs_battle_script_25_moveActorToTile(u_char* script, UNUSED short slot)
 int vs_battle_script_26_moveActorToCoordinate(u_char* script, UNUSED short slot)
 {
     vs_ActorPosition position;
-    u_short actor = resolveActorId(getShort(script + 1));
+    u_short actor = resolveActorSlot(getShort(script + 1));
     short x = getShort(script + 3) >> 1;
     short y = getShort(script + 5);
     short z = getShort(script + 7);
@@ -1216,7 +1216,7 @@ int vs_battle_script_26_moveActorToCoordinate(u_char* script, UNUSED short slot)
 int vs_battle_script_27_slideActorToTile(u_char* script, UNUSED short slot)
 {
     vs_TilePosition tile[4];
-    u_short actor = resolveActorId(getShort(script + 1));
+    u_short actor = resolveActorSlot(getShort(script + 1));
 
     tile[0].x = script[3];
     tile[0].surface = script[4];
@@ -1249,7 +1249,7 @@ int vs_battle_script_27_slideActorToTile(u_char* script, UNUSED short slot)
 int vs_battle_script_28_slideActorToCoordinate(u_char* script, UNUSED short slot)
 {
     vs_ActorPosition position;
-    u_short actor = resolveActorId(getShort(script + 1));
+    u_short actor = resolveActorSlot(getShort(script + 1));
     short x = getShort(script + 3) >> 1;
     short y = getShort(script + 5);
     short z = getShort(script + 7);
@@ -1288,8 +1288,8 @@ int vs_battle_script_28_slideActorToCoordinate(u_char* script, UNUSED short slot
  */
 int vs_battle_script_29_attachActor(u_char* script, UNUSED short slot)
 {
-    u_short actor = resolveActorId(getShort(script + 1));
-    u_short parent = resolveActorId(getShort(script + 3));
+    u_short actor = resolveActorSlot(getShort(script + 1));
+    u_short parent = resolveActorSlot(getShort(script + 3));
 
     if (parent >= actorSelectorNone) {
         detachActor(actor, parent);
@@ -1310,7 +1310,7 @@ int vs_battle_script_29_attachActor(u_char* script, UNUSED short slot)
 int vs_battle_script_2A_walkActorToCoordinate(u_char* script, UNUSED short slot)
 {
     SVECTOR destination;
-    u_short actor = resolveActorId(getShort(script + 1));
+    u_short actor = resolveActorSlot(getShort(script + 1));
     destination.vx = getShort(script + 3);
     destination.vy = 0;
     destination.vz = getShort(script + 5);
@@ -1341,7 +1341,7 @@ int vs_battle_script_2A_walkActorToCoordinate(u_char* script, UNUSED short slot)
 int vs_battle_script_2B_turnActorToFacing(u_char* script, UNUSED short slot)
 {
     vs_ActorPosition position;
-    u_short actor = resolveActorId(getShort(script + 1));
+    u_short actor = resolveActorSlot(getShort(script + 1));
     short frames = script[5] != 0xFF ? script[5] : -1;
 
     if (script[4] != 0) {
@@ -1393,9 +1393,9 @@ int vs_battle_script_2B_turnActorToFacing(u_char* script, UNUSED short slot)
 int vs_battle_script_2C_turnActorToFaceActor(u_char* script, UNUSED short slot)
 {
     vs_ActorPosition position;
-    u_short actor = resolveActorId(getShort(script + 1));
+    u_short actor = resolveActorSlot(getShort(script + 1));
 
-    vs_battle_getActorPosition(resolveActorId(getShort(script + 3)), &position);
+    vs_battle_getActorPosition(resolveActorSlot(getShort(script + 3)), &position);
     turnActorToFaceTile(actor, &position.tile, script[5] != 0xFF ? script[5] : -1);
 
     actorMoved[actor] = 1;
@@ -1414,7 +1414,7 @@ int vs_battle_script_2C_turnActorToFaceActor(u_char* script, UNUSED short slot)
 int vs_battle_script_2D_turnActorToFaceTile(u_char* script, UNUSED short slot)
 {
     vs_TilePosition tile;
-    u_short actor = resolveActorId(getShort(script + 1));
+    u_short actor = resolveActorSlot(getShort(script + 1));
 
     tile.x = script[3];
     tile.surface = script[4];
@@ -1442,7 +1442,7 @@ int vs_battle_script_2E_setActorScale(u_char* script, UNUSED short slot)
     SVECTOR scale;
     setVector(&scale, getShort(script + 3), getShort(script + 5), getShort(script + 7));
 
-    setActorScale(resolveActorId(getShort(script + 1)), &scale, script[9]);
+    setActorScale(resolveActorSlot(getShort(script + 1)), &scale, script[9]);
 
     return scriptNext;
 }
@@ -1481,7 +1481,7 @@ int vs_battle_script_2F_despawnActor(u_char* script, UNUSED short slot)
  */
 int vs_battle_script_30_waitActorActivity(u_char* script, UNUSED short slot)
 {
-    u_short actor = resolveActorId(getShort(script + 1)) & 0xFFFF;
+    u_short actor = resolveActorSlot(getShort(script + 1)) & 0xFFFF;
     u_short status = vs_battle_getActorFlags(actor) ^ 0x81;
     u_short mask = getShort(script + 3);
 
@@ -1510,9 +1510,9 @@ int vs_battle_script_31_setActorLightColor(u_char* script, UNUSED short slot)
     color.b = script[5];
 
     if (color.r | color.g | color.b) {
-        setActorLightColor(resolveActorId(getShort(script + 1)), &color);
+        setActorLightColor(resolveActorSlot(getShort(script + 1)), &color);
     } else {
-        setActorLightColor(resolveActorId(getShort(script + 1)), NULL);
+        setActorLightColor(resolveActorSlot(getShort(script + 1)), NULL);
     }
 
     return scriptNext;
@@ -1528,7 +1528,7 @@ int vs_battle_script_31_setActorLightColor(u_char* script, UNUSED short slot)
  */
 int vs_battle_script_32_queueAnimation(u_char* script, UNUSED short slot)
 {
-    queueActorAnimation(resolveActorId(getShort(script + 1)),
+    queueActorAnimation(resolveActorSlot(getShort(script + 1)),
         animationBankBase[script[5] >> 6] + script[3], script[5] & 0x3F, 0);
 
     return scriptNext;
@@ -1548,7 +1548,7 @@ int vs_battle_script_32_queueAnimation(u_char* script, UNUSED short slot)
 int vs_battle_script_33_rotateActor(u_char* script, UNUSED short slot)
 {
     SVECTOR rotation;
-    u_short actor = resolveActorId(getShort(script + 1));
+    u_short actor = resolveActorSlot(getShort(script + 1));
     short frames = script[10] != 0xFF ? script[10] : -1;
 
     rotation.vx = getShort(script + 4);
@@ -1583,7 +1583,7 @@ int vs_battle_script_34_setActorLookAngles(u_char* script, UNUSED short slot)
     angles.vx = getShort(script + 3);
     angles.vy = getShort(script + 5);
     angles.vz = 0;
-    actor = resolveActorId(getShort(script + 1));
+    actor = resolveActorSlot(getShort(script + 1));
     speed = ONE;
 
     if (script[7] != 0) {
@@ -1606,7 +1606,7 @@ int vs_battle_script_34_setActorLookAngles(u_char* script, UNUSED short slot)
  */
 int vs_battle_script_35_playAnimationFromFrame(u_char* script, UNUSED short slot)
 {
-    setActorAnimationFromFrame(resolveActorId(getShort(script + 1)),
+    setActorAnimationFromFrame(resolveActorSlot(getShort(script + 1)),
         animationBankBase[script[6] >> 6] + script[3], script[6] & 0x3F, script[4]);
 
     return scriptNext;
@@ -1618,7 +1618,7 @@ int vs_battle_script_35_playAnimationFromFrame(u_char* script, UNUSED short slot
  */
 int vs_battle_script_36_queueAnimationFromFrame(u_char* script, UNUSED short slot)
 {
-    queueActorAnimation(resolveActorId(getShort(script + 1)),
+    queueActorAnimation(resolveActorSlot(getShort(script + 1)),
         animationBankBase[script[6] >> 6] + script[3], script[6] & 0x3F, script[4]);
 
     return scriptNext;
@@ -1634,7 +1634,7 @@ int vs_battle_script_36_queueAnimationFromFrame(u_char* script, UNUSED short slo
  */
 int vs_battle_script_37_setActorMoveAnimation(u_char* script, UNUSED short slot)
 {
-    int actor = resolveActorId(getShort(script + 1));
+    int actor = resolveActorSlot(getShort(script + 1));
 
     if (script[4] == 0xFF) {
         setActorMoveAnimation(actor, -1);
@@ -1656,8 +1656,8 @@ int vs_battle_script_38_setActorLookTarget(u_char* script, UNUSED short slot)
 {
     int speed;
 
-    int target = resolveActorId(getShort(script + 3));
-    int actor = resolveActorId(getShort(script + 1));
+    int target = resolveActorSlot(getShort(script + 3));
+    int actor = resolveActorSlot(getShort(script + 1));
 
     int mode = -2;
 
@@ -1694,7 +1694,7 @@ int vs_battle_script_39_setActorLookPosition(u_char* script, UNUSED short slot)
     setVector(
         &position, getShort(script + 3), getShort(script + 5), getShort(script + 7));
 
-    actor = resolveActorId(getShort(script + 1));
+    actor = resolveActorSlot(getShort(script + 1));
     speed = ONE;
 
     if (script[9] != 0) {
@@ -1810,10 +1810,10 @@ int vs_battle_script_3E_setActorEdgeHighlight(u_char* script, UNUSED short slot)
         offset.otDepth = script[6];
 
         vs_battle_setActorEdgeHighlight(
-            resolveActorId(getShort(script + 1)), 1, (EdgeHighlight*)&offset, &color);
+            resolveActorSlot(getShort(script + 1)), 1, (EdgeHighlight*)&offset, &color);
     } else {
         vs_battle_setActorEdgeHighlight(
-            resolveActorId(getShort(script + 1)), 0, NULL, NULL);
+            resolveActorSlot(getShort(script + 1)), 0, NULL, NULL);
     }
 
     return scriptNext;
@@ -2230,7 +2230,7 @@ int vs_battle_script_53_forgetZoneEnemies(u_char* script, UNUSED short slot)
  */
 int vs_battle_script_54_playWeaponSfx(u_char* script, UNUSED short slot)
 {
-    playWeaponSfx(resolveActorId(getShort(script + 1)), script[3]);
+    playWeaponSfx(resolveActorSlot(getShort(script + 1)), script[3]);
 
     return scriptNext;
 }
@@ -2275,7 +2275,7 @@ int vs_battle_script_56_setFlagToButtons(u_char* script, UNUSED short slot)
  */
 int vs_battle_script_57_fullyRestoreActor(u_char* script, UNUSED short slot)
 {
-    fullyRestoreActor(resolveActorId(getShort(script + 1)));
+    fullyRestoreActor(resolveActorSlot(getShort(script + 1)));
 
     return scriptNext;
 }
@@ -2431,7 +2431,7 @@ int vs_battle_script_5B_setTextBoxSpeaker(u_char* script, UNUSED short slot)
     vs_TextBox* box = vs_battle_getTextBox(script[1] & 0xF);
 
     box->unk0.speakerActor =
-        speakerSelector < actorSelectorNone ? resolveActorId(speakerSelector) : 0x20;
+        speakerSelector < actorSelectorNone ? resolveActorSlot(speakerSelector) : 0x20;
     box->speakerAnimation = script[1] >> 4;
 
     return scriptNext;
@@ -2449,7 +2449,7 @@ int vs_battle_script_5B_setTextBoxSpeaker(u_char* script, UNUSED short slot)
  */
 int vs_battle_script_5C_setActorWeaponModels(u_char* script, UNUSED short slot)
 {
-    u_short actor = resolveActorId(getShort(script + 1));
+    u_short actor = resolveActorSlot(getShort(script + 1));
 
     if (script[3] == 0xFE) {
         restoreActorWeaponModels(actor);
@@ -2468,7 +2468,7 @@ int vs_battle_script_5C_setActorWeaponModels(u_char* script, UNUSED short slot)
  */
 int vs_battle_script_5D_setActorSway(u_char* script, UNUSED short slot)
 {
-    setActorSway(resolveActorId(getShort(script + 1)), script[3]);
+    setActorSway(resolveActorSlot(getShort(script + 1)), script[3]);
 
     return scriptNext;
 }
@@ -2848,7 +2848,7 @@ int vs_battle_script_70_transformColors(u_char* script, UNUSED short slot)
  */
 int vs_battle_script_71_fadeActor(u_char* script, UNUSED short slot)
 {
-    fadeActor(resolveActorId(getShort(script + 1)), script[3]);
+    fadeActor(resolveActorSlot(getShort(script + 1)), script[3]);
 
     return scriptNext;
 }
@@ -3162,12 +3162,12 @@ int vs_battle_script_80_playSfx(u_char* script, UNUSED short slot)
 /**
  * Plays one of an actor's sound effects.
  * @param script Opcode bytes:
- *   - [1..2] = actor ID
+ *   - [1..2] = actor selector
  *   - [3] = sound effect type
  */
 int vs_battle_script_81_playActorSfx(u_char* script, UNUSED short slot)
 {
-    playActorSfx(resolveActorId(getShort(script + 1)), script[3]);
+    playActorSfx(resolveActorSlot(getShort(script + 1)), script[3]);
 
     return scriptNext;
 }
@@ -3498,7 +3498,7 @@ int vs_battle_script_9F_queueMusic(u_char* script, UNUSED short slot)
  */
 int vs_battle_script_A0_startEffect(u_char* script, UNUSED short slot)
 {
-    startEffect(getShort(script + 1), resolveActorId(getShort(script + 3)));
+    startEffect(getShort(script + 1), resolveActorSlot(getShort(script + 3)));
 
     return scriptNext;
 }
@@ -3641,7 +3641,7 @@ int vs_battle_script_A9_playVibration(u_char* script, UNUSED short slot)
  */
 int vs_battle_script_AA_setActorTrail(u_char* script, UNUSED short slot)
 {
-    short actor = resolveActorId(getShort(script + 2));
+    short actor = resolveActorSlot(getShort(script + 2));
 
     if (script[1] != 0) {
         startActorTrail(actor, script[4]);
@@ -3681,8 +3681,8 @@ int vs_battle_script_B2_setFlagsToActorDistanceAndAngle(u_char* script, UNUSED s
     int distance;
 
     short flag = getShort(script + 6);
-    vs_battle_getActorPosition(resolveActorId(getShort(script + 1)), &first);
-    vs_battle_getActorPosition(resolveActorId(getShort(script + 3)), &second);
+    vs_battle_getActorPosition(resolveActorSlot(getShort(script + 1)), &first);
+    vs_battle_getActorPosition(resolveActorSlot(getShort(script + 3)), &second);
 
     dx = first.position.vx - second.position.vx;
     dz = first.position.vz - second.position.vz;
@@ -3772,8 +3772,8 @@ int vs_battle_script_B6_setFlagToActorDistance(u_char* script, UNUSED short slot
     short dx;
     short dz;
 
-    vs_battle_getActorPosition(resolveActorId(getShort(script + 1)), &first);
-    vs_battle_getActorPosition(resolveActorId(getShort(script + 3)), &second);
+    vs_battle_getActorPosition(resolveActorSlot(getShort(script + 1)), &first);
+    vs_battle_getActorPosition(resolveActorSlot(getShort(script + 3)), &second);
 
     dx = first.position.vx - second.position.vx;
     dz = first.position.vz - second.position.vz;
@@ -3790,14 +3790,16 @@ int vs_battle_script_B6_setFlagToActorDistance(u_char* script, UNUSED short slot
  */
 void setAllActorsEnabledAndAwake(short awake)
 {
-    short actorId;
+    short actorSlot;
 
-    for (actorId = 1; actorId < 17; ++actorId) {
-        if (getActor(actorId) != NULL) {
+    for (actorSlot = 1; actorSlot < 17; ++actorSlot) {
+        if (getActor(actorSlot) != NULL) {
             if (awake != 0) {
-                vs_battle_setActorFlags(actorId, vs_battle_getActorFlags(actorId) | 1);
+                vs_battle_setActorFlags(
+                    actorSlot, vs_battle_getActorFlags(actorSlot) | 1);
             } else {
-                vs_battle_setActorFlags(actorId, vs_battle_getActorFlags(actorId) & ~1);
+                vs_battle_setActorFlags(
+                    actorSlot, vs_battle_getActorFlags(actorSlot) & ~1);
             }
         }
     }
@@ -4053,11 +4055,11 @@ int vs_battle_script_DF_setCameraMomentum(u_char* script, UNUSED short slot)
 /**
  * Attaches the camera to an actor.
  * @param script Opcode bytes:
- *   - [1-2] = actor id, 0x2000 = detach
+ *   - [1-2] = actor selector, 0x2000 = detach
  */
 int vs_battle_script_E8_attachCameraToActor(u_char* script, UNUSED short slot)
 {
-    attachCameraToActor(resolveActorId(getShort(script + 1)));
+    attachCameraToActor(resolveActorSlot(getShort(script + 1)));
 
     return scriptNext;
 }
@@ -4249,7 +4251,7 @@ int vs_battle_script_F2_playMenuSelectSfx(UNUSED u_char* script, UNUSED short sl
 
 /**
  * 0x2001 selects every actor and 0x2003 selects only the engaged enemies. Any other
- * selector < 0x2000 is a single actor, see resolveActorId.
+ * selector < 0x2000 is a single actor, see resolveActorSlot.
  * @param selector Actor selector.
  * @param list List to fill in, to be read with nextActor.
  */
@@ -4282,12 +4284,12 @@ void expandActorSelector(u_short selector, ActorList* list)
     }
 
     ++list->remaining;
-    list->actors[0] = resolveActorId(selector);
+    list->actors[0] = resolveActorSlot(selector);
 }
 
 /**
  * Takes the next actor from a list filled in by expandActorSelector.
- * @return The actor id, or 1 once the list is empty.
+ * @return The actor slot, or 1 once the list is empty.
  */
 u_short nextActor(ActorList* list)
 {
@@ -4303,22 +4305,22 @@ u_short nextActor(ActorList* list)
 /**
  * Gets an actor's position on the screen, and the angle on the screen of the actor's
  * up direction. Uses the middle of bone 1.
- * @param actorId Actor id.
+ * @param actorSlot Actor slot.
  * @param position Receives x and y in `vx` and `vy`, and the angle in `vz`.
  * @return The angle.
  */
-int getActorScreenPositionAndUpAngle(int actorId, SVECTOR* position)
+int getActorScreenPositionAndUpAngle(int actorSlot, SVECTOR* position)
 {
     MATRIX boneMatrix;
     long scratch[5];
 
     setVector(position, 0, -1000, 0);
 
-    getBoneMatrixById(actorId, 1, &boneMatrix, &scratch[2]);
+    getBoneMatrixById(actorSlot, 1, &boneMatrix, &scratch[2]);
     SetRotMatrix(&boneMatrix);
     SetTransMatrix(&boneMatrix);
     RotTransPers(position, scratch, &scratch[3], &scratch[4]);
-    getActorScreenPoint(actorId, 1, position, scratch[2]);
+    getActorScreenPoint(actorSlot, 1, position, scratch[2]);
 
     position->vz =
         ratan2((scratch[0] >> 16) - position->vy, (short)scratch[0] - position->vx);
@@ -4820,7 +4822,7 @@ int vs_battle_script_controlCameraChannel(u_char* script, UNUSED short unused)
 
     case cameraSetDestinationToActorOffset:
         getActorPoint(
-            resolveActorId(getShort(script + 1)), script[3], &CAMERA_SCRATCH->s1, 2);
+            resolveActorSlot(getShort(script + 1)), script[3], &CAMERA_SCRATCH->s1, 2);
 
         sVectorToFixedPointVector(&CAMERA_SCRATCH->v1, &CAMERA_SCRATCH->s1);
 
@@ -4836,7 +4838,7 @@ int vs_battle_script_controlCameraChannel(u_char* script, UNUSED short unused)
 
     case cameraFollowActor:
         channel->mode = cameraModeFollowActor;
-        channel->value = resolveActorId(getShort(script + 1));
+        channel->value = resolveActorSlot(getShort(script + 1));
         channel->delta = script[3];
         channel->time = 0;
         channel->duration = script[10];
@@ -4855,11 +4857,11 @@ int vs_battle_script_controlCameraChannel(u_char* script, UNUSED short unused)
         return scriptNext;
 
     case cameraSetDestinationToActorLocalOffset: {
-        int id = resolveActorId(getShort(script + 1));
+        int actorSlot = resolveActorSlot(getShort(script + 1));
 
-        CAMERA_SCRATCH->i1 = id;
+        CAMERA_SCRATCH->i1 = actorSlot;
 
-        vs_battle_getActorPosition(id, &scriptCamera->actorPosition);
+        vs_battle_getActorPosition(actorSlot, &scriptCamera->actorPosition);
 
         CAMERA_SCRATCH->s2.vz = 0;
         CAMERA_SCRATCH->s2.vx = 0;
@@ -6236,9 +6238,9 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
     char buf[64];
     vs_ActorPosition position;
     short i;
-    short otherActorId;
+    short otherActorSlot;
     short flagId;
-    short actorId;
+    short actorSlot;
     short flagValue;
     int conditionMet;
     short negate;
@@ -6397,7 +6399,7 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
                     if (getActor(left & 0x1F) != NULL) {
                         conditionMet = 1;
                     }
-                } else if (getActorSlotById(left) != 1) {
+                } else if (getActorSlotByShpId(left) != 1) {
                     conditionMet = 1;
                 }
 
@@ -6420,11 +6422,11 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
 
             case conditionInteractActors:
                 if (mode == 0) {
-                    actorId = resolveActorId(getShort(data + 1));
-                    otherActorId = resolveActorId(getShort(data + 3));
+                    actorSlot = resolveActorSlot(getShort(data + 1));
+                    otherActorSlot = resolveActorSlot(getShort(data + 3));
 
-                    if (actorId != 1 && otherActorId != 1 && arg1 == actorId
-                        && arg2 == otherActorId) {
+                    if (actorSlot != 1 && otherActorSlot != 1 && arg1 == actorSlot
+                        && arg2 == otherActorSlot) {
                         conditionMet = 1;
                     }
                 }
@@ -6433,14 +6435,14 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
                 break;
 
             case conditionActorHpPercent:
-                actorId = resolveActorId(getShort(data + 1));
+                actorSlot = resolveActorSlot(getShort(data + 1));
 
-                if (actorId == 1) {
+                if (actorSlot == 1) {
                     negate = 0;
                     break;
                 }
 
-                left = flagValue = getActorHpPercent(actorId);
+                left = flagValue = getActorHpPercent(actorSlot);
                 flagId = getShort(data + 3);
 
                 if (flagId != 0) {
@@ -6510,14 +6512,14 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
                 break;
 
             case conditionActorOnTile:
-                actorId = resolveActorId(getShort(data + 1));
+                actorSlot = resolveActorSlot(getShort(data + 1));
 
-                if (actorId == 1) {
+                if (actorSlot == 1) {
                     negate = 0;
                     break;
                 }
 
-                vs_battle_getActorPosition(actorId, &position);
+                vs_battle_getActorPosition(actorSlot, &position);
 
                 if (position.tile.x == data[3] && position.tile.z == data[4]) {
                     conditionMet = 1;
@@ -6527,14 +6529,14 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
                 break;
 
             case conditionActorInRectangle:
-                actorId = resolveActorId(getShort(data + 1));
+                actorSlot = resolveActorSlot(getShort(data + 1));
 
-                if (actorId == 1) {
+                if (actorSlot == 1) {
                     negate = 0;
                     break;
                 }
 
-                vs_battle_getActorPosition(actorId, &position);
+                vs_battle_getActorPosition(actorSlot, &position);
 
                 if (position.tile.x >= data[3] && position.tile.x < data[3] + data[5]
                     && position.tile.z >= data[4]
@@ -6546,14 +6548,14 @@ short requestEvent(short trigger, int arg1, int arg2, short mode)
                 break;
 
             case conditionUnk16:
-                actorId = resolveActorId(getShort(data + 1));
+                actorSlot = resolveActorSlot(getShort(data + 1));
 
-                if (actorId == 1) {
+                if (actorSlot == 1) {
                     negate = 0;
                     break;
                 }
 
-                if (func_8007CFCC(actorId) != 0) {
+                if (func_8007CFCC(actorSlot) != 0) {
                     conditionMet = 1;
                 }
 

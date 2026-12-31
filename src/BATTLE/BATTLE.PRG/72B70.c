@@ -172,8 +172,8 @@ int func_800DB61C(func_800E78F4_t* arg0, int arg1)
     int count = 0;
 
     do {
-        if (arg0->unk1A4[actor->id].unk0_5 && arg0->unk1A4[actor->id].unk0_6 == 3) {
-            entry = D_800F4538[actor->id];
+        if (arg0->unk1A4[actor->slot].unk0_5 && arg0->unk1A4[actor->slot].unk0_6 == 3) {
+            entry = D_800F4538[actor->slot];
             ++count;
             sumX += entry->unk0.position.vx;
             sumZ += entry->unk0.position.vz;
@@ -392,20 +392,20 @@ int func_800DBB2C(func_800E78F4_t* arg0, vs_TilePosition* arg1, int arg2)
 int func_800DBB98(func_800E78F4_t* arg0)
 {
     vs_TilePosition tile;
-    int id;
+    int actorSlot;
     int result = func_800DA1D4(arg0);
 
     if (result) {
         return result;
     }
 
-    id = func_800DBB2C(arg0, &tile, 2);
+    actorSlot = func_800DBB2C(arg0, &tile, 2);
 
-    if (id < 0) {
+    if (actorSlot < 0) {
         return 0;
     }
 
-    if (arg0->unk1E4[id] > 640 * 640) {
+    if (arg0->unk1E4[actorSlot] > 640 * 640) {
         func_800DB5DC(arg0, tile, 0);
     } else {
         func_800DB5B8(arg0, tile, 5);
@@ -467,10 +467,10 @@ int func_800DBCEC(func_800E78F4_t* arg0, int arg1)
 
     // Potential bug in original, needs investigating.
     // The walk starts at vs_battle_actors itself, so the first pass reads the array as an
-    // actor and uses vs_battle_actors[1] as its id.
+    // actor and uses vs_battle_actors[1] as its slot.
     for (actor = (Actor*)vs_battle_actors; actor != NULL; actor = actor->next) {
-        if (arg0->unk1A4[actor->id].unk0_6 == 3
-            && func_800E45F4(D_800F4538[actor->id]->unk0.currentTile,
+        if (arg0->unk1A4[actor->slot].unk0_6 == 3
+            && func_800E45F4(D_800F4538[actor->slot]->unk0.currentTile,
                    D_800F45E0[arg1]->unk0.currentTile)
                    < 3) {
             return 0;
@@ -485,18 +485,18 @@ int func_800DBD80(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
     D_800F4538_t* player;
     int distance;
     int range;
-    int id;
+    int actorSlot;
 
     if (arg1->unkC_19 == 0 || D_800F58BC->unk18 < arg1->unk4_13
         || !func_800DBCB4(arg0, arg1)) {
         return 0;
     }
 
-    id = arg1->unkC_0;
-    distance = arg0->unk1E4[id];
+    actorSlot = arg1->unkC_0;
+    distance = arg0->unk1E4[actorSlot];
 
-    if (D_800F45E0[id] != NULL
-        && (distance > 320 * 320 || arg0->unk13 || func_800DBCEC(arg0, id))) {
+    if (D_800F45E0[actorSlot] != NULL
+        && (distance > 320 * 320 || arg0->unk13 || func_800DBCEC(arg0, actorSlot))) {
         return 0;
     }
 
@@ -513,7 +513,7 @@ int func_800DBD80(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         return 0;
     }
 
-    if (!arg0->unk1A4[id].unk0_31) {
+    if (!arg0->unk1A4[actorSlot].unk0_31) {
         return 0;
     }
 
@@ -523,11 +523,11 @@ int func_800DBD80(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         return 0;
     }
 
-    if (!arg1->unk10.unk2 && !arg0->unk1A4[id].unk0_2) {
+    if (!arg1->unk10.unk2 && !arg0->unk1A4[actorSlot].unk0_2) {
         return 0;
     }
 
-    return arg1->unk10.unk3 || !arg0->unk1A4[id].unk0_27;
+    return arg1->unk10.unk3 || !arg0->unk1A4[actorSlot].unk0_27;
 }
 
 #endif

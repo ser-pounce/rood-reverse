@@ -94,12 +94,12 @@ typedef struct {
     u_char isIndestructible : 1;
     u_char isAnalyzed : 1;
     u_char baseCooldown : 6;
-    u_char actorId;
+    u_char actorSlot;
     UiMisc miscItems[2];
     UiMiscRand randomMiscItem;
 } vs_ActorStats;
 
-enum { actorIdNonCombatant = 0x80 };
+enum { actorSlotNonCombatant = 0x80 };
 
 enum ActorRole {
     actorRoleAshley = 1,
@@ -148,7 +148,7 @@ typedef struct {
 } ActorAiTraits;
 
 enum ActorCommandState {
-    commandStateNone = 0,
+    commandStateNone,
     commandStateDropped = 1 << 3,
     commandStateHeld = 1 << 4,
     commandStateDormant = 1 << 5,
@@ -157,101 +157,120 @@ enum ActorCommandState {
 };
 
 enum ActorCommand {
-    actorCommandNone = 0,
-    actorCommandWait = 1,
-    actorCommandIdle = 2,
-    actorCommandTurn = 3,
-    actorCommandTurnAndLook = 4,
+    actorCommandNone,
+    actorCommandWait,
+    actorCommandIdle,
+    actorCommandTurn,
+    actorCommandTurnAndLook,
     // 5: Undefined
     actorCommandTurnHead = 6,
-    actorCommandSnapHead = 7,
-    actorCommandStop = 8,
-    actorCommandWalk = 9,
-    actorCommandRun = 10,
-    actorCommandMoveToTile = 11,
+    actorCommandSnapHead,
+    actorCommandStop,
+    actorCommandWalk,
+    actorCommandRun,
+    actorCommandMoveToTile,
     // 12: Unused
     actorCommandNudge = 13,
-    actorCommandHoverToTile = 14,
-    actorCommandMoveAtSpeed = 15,
-    actorCommandFlySlow = 16,
-    actorCommandFlyFast = 17,
-    actorCommandFlyToTile = 18,
-    actorCommandMoveToPoint = 19,
-    actorCommandRouse = 20,
-    actorCommandLand = 21,
-    actorCommandTakeOff = 22,
-    actorCommandTeleportToTile = 23,
-    actorCommandLimbAction = 24,
+    actorCommandHoverToTile,
+    actorCommandMoveAtSpeed,
+    actorCommandFlySlow,
+    actorCommandFlyFast,
+    actorCommandFlyToTile,
+    actorCommandMoveToPoint,
+    actorCommandRouse,
+    actorCommandLand,
+    actorCommandTakeOff,
+    actorCommandTeleportToTile,
+    actorCommandLimbAction,
 };
 
 enum { actorTargetNone = 16 };
 
-enum ActorReadyIndicatorRequest {
-    actorReadyIndicatorNone = 0,
-    actorReadyIndicatorShow = 1,
-    actorReadyIndicatorHide = 2,
+enum ActorDisposition {
+    actorDispositionDisengaged,
+    actorDispositionFriendly,
+    actorDispositionEngaged,
+    // Is used but handled as actorDispositionDisengaged
+    actorDispositionUnk3,
 };
+
+enum ActorReadyIndicatorRequest {
+    actorReadyIndicatorNone,
+    actorReadyIndicatorShow,
+    actorReadyIndicatorHide,
+};
+
+enum ActorPose {
+    actorPoseNone,
+    actorPoseDormant,
+    actorPoseDormantAlt,
+    actorPoseRouse,
+};
+
+enum { actorInteractable = 4 };
+
+typedef union {
+    struct {
+        vs_TilePosition tile;
+        int speed;
+    } tileMove;
+    struct {
+        vs_TilePosition tile;
+        int facing;
+    } teleport;
+    SVECTOR direction;
+    SVECTOR position;
+    struct {
+        int x;
+        int z;
+        int y;
+    } point;
+    struct {
+        int x;
+        int z;
+        int y;
+    } nudge;
+    struct {
+        short facing;
+        short step;
+    } turn;
+    struct {
+        short yaw;
+        short speed;
+    } head;
+    struct {
+        short direction;
+        short speed;
+    } walk;
+    struct {
+        u_short limb;
+        u_short actionSlot;
+        union {
+            struct {
+                u_short actorSlot;
+                u_short limb;
+            } target;
+            SVECTOR position;
+        } at;
+    } limbAction;
+} ActorCommandArgs;
 
 typedef struct Actor {
     struct Actor* next;
     int slot;
     u_char commandState;
     u_char command;
-    u_char targetActorId;
+    u_char targetActorSlot;
     u_char sfxRequest : 2;
     u_char readyIndicatorRequest : 2;
-    union {
-        struct {
-            vs_TilePosition tile;
-            int speed;
-        } tileMove;
-        struct {
-            vs_TilePosition tile;
-            int facing;
-        } teleport;
-        SVECTOR direction;
-        SVECTOR position;
-        struct {
-            int x;
-            int z;
-            int y;
-        } point;
-        struct {
-            int x;
-            int z;
-            int y;
-        } nudge;
-        struct {
-            short facing;
-            short step;
-        } turn;
-        struct {
-            short yaw;
-            short speed;
-        } head;
-        struct {
-            short direction;
-            short speed;
-        } walk;
-        struct {
-            u_short limb;
-            u_short actionSlot;
-            union {
-                struct {
-                    u_short actorId;
-                    u_short limb;
-                } target;
-                SVECTOR position;
-            } at;
-        } limbAction;
-    } commandArgs;
-    u_short id;
+    ActorCommandArgs commandArgs;
+    u_short shpId;
     u_short actorTypeId;
     u_short role;
-    u_char unk1E;
-    u_char unk1F;
+    u_char disposition;
+    u_char initialPose;
     int weaponDrawn;
-    u_char unk24;
+    u_char interactable;
     u_char equippedWeaponCategory;
     u_char unk26;
     u_char unk27;
@@ -301,7 +320,7 @@ void func_80086FA8(int, vs_ActorStats*);
  * - Bit 1: Requirements not met (i.e. insufficient HP/MP/Risk)
  * - Bit 2: action locked
  */
-int vs_battle_getActionFlags(int actorId, int actionId);
+int vs_battle_getActionFlags(int actorSlot, int actionId);
 
 int vs_battle_unloadWep(int);
 int func_8009CC20(int, int);
@@ -310,10 +329,11 @@ void func_8009D468(int);
 void func_8009D934(int, int, int);
 void func_8009E634(D_800F4538_t*);
 void vs_battle_setActorEdgeHighlight(int, int, EdgeHighlight*, CVECTOR*);
-int vs_battle_setActorAnimation(int actorId, int animation, int unused, int blendFrames);
+int vs_battle_setActorAnimation(
+    int actorSlot, int animation, int unused, int blendFrames);
 int func_800A0768(int, CVECTOR*);
 int setActorLightColor(int, CVECTOR*);
-void vs_battle_setActorFlags(int actorId, int flags);
-u_int vs_battle_getActorFlags(int actorId);
+void vs_battle_setActorFlags(int actorSlot, int flags);
+u_int vs_battle_getActorFlags(int actorSlot);
 int vs_battle_getActorPosition(int, vs_ActorPosition*);
 int func_800A13EC(int, int, int*, int);

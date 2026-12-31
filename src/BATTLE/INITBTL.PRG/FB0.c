@@ -19,7 +19,7 @@ void func_800FA7B0(void)
     D_800E8FC0 = 0;
 
     for (i = 0; i < 16; ++i) {
-        vs_battle_objectDataSlots[i].dataType = 0;
+        vs_battle_objectDataSlots[i].dataType = objectDataNone;
     }
 
     for (i = 0; i < 12; ++i) {

@@ -37,9 +37,9 @@ void func_800E65DC(void)
     memcpy(VS_SCRATCH_AT(char*, 0x3DC), D_800F58BC->unk4, sizeof D_800F58BC->unk4);
 }
 
-short packAiState(int actorId)
+short packAiState(int actorSlot)
 {
-    func_800E78F4_t* state = D_800F5878[actorId];
+    func_800E78F4_t* state = D_800F5878[actorSlot];
 
     if (state == NULL) {
         return -1;
@@ -49,9 +49,9 @@ short packAiState(int actorId)
          | ((state->unk12D == 0) << 5) | (state->unk1A4[0].unk0_20 << 6);
 }
 
-void func_800E6700(int id)
+void func_800E6700(int actorSlot)
 {
-    Actor* actor = vs_battle_actors[id];
+    Actor* actor = vs_battle_actors[actorSlot];
     D_800F4538_t* entity;
 
     if (actor == NULL
@@ -61,17 +61,17 @@ void func_800E6700(int id)
         return;
     }
 
-    entity = D_800F4538[id];
+    entity = D_800F4538[actorSlot];
 
     if (entity->unk0.unkA_0 == 0 && entity->unk0.unkA_3 == 0
-        && (entity->unk0.unkB_0 & 0xB) == 0 && D_800F5878[id] != NULL) {
-        func_800E678C(D_800F5878[id]);
+        && (entity->unk0.unkB_0 & 0xB) == 0 && D_800F5878[actorSlot] != NULL) {
+        func_800E678C(D_800F5878[actorSlot]);
     }
 }
 
-void func_800E6764(int id)
+void func_800E6764(int actorSlot)
 {
-    func_800E78F4_t* state = D_800F5878[id];
+    func_800E78F4_t* state = D_800F5878[actorSlot];
 
     if (state != NULL) {
         func_800E678C(state);
@@ -115,9 +115,9 @@ void func_800E6828(func_800E78F4_t* state)
     }
 }
 
-void func_800E685C(int id, int arg1, int arg2)
+void func_800E685C(int actorSlot, int arg1, int arg2)
 {
-    func_800E78F4_t* state = D_800F5878[id];
+    func_800E78F4_t* state = D_800F5878[actorSlot];
 
     if (state != NULL) {
         state->unkB3 = MAX(arg1, arg2);
@@ -237,9 +237,9 @@ int func_800E6A6C(int x, int z, int toX, int toZ)
     return lowest;
 }
 
-void func_800E6B24(int id)
+void func_800E6B24(int actorSlot)
 {
-    func_800E78F4_t* state = D_800F5878[id];
+    func_800E78F4_t* state = D_800F5878[actorSlot];
 
     if (state != NULL) {
         state->unk1A = 0;
@@ -371,10 +371,10 @@ int func_800E6C34(SVECTOR* from, SVECTOR* to, SVECTOR* out, int self)
 
 void func_800E6EAC(void) { }
 
-void func_800E6EB0(int id)
+void func_800E6EB0(int actorSlot)
 {
-    Actor* actor = vs_battle_actors[id];
-    func_800E78F4_t* state = D_800F5878[id];
+    Actor* actor = vs_battle_actors[actorSlot];
+    func_800E78F4_t* state = D_800F5878[actorSlot];
 
     // Potential bug in original, needs investigating.
     // This only returns when both are NULL, so a NULL actor or state is still
@@ -561,17 +561,17 @@ void func_800E7370(func_800E78F4_t* state)
     Actor* actor;
 
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
-        int slot = actor->slot;
-        func_800E78F4_t* other = D_800F5878[slot];
+        int actorSlot = actor->slot;
+        func_800E78F4_t* other = D_800F5878[actorSlot];
         int value = 2;
         int linked;
 
-        if (state->unk88 != slot) {
-            value = D_80069C0C[state->unk2C * 2 + (slot >= 1 && other->unk2C < 3)];
+        if (state->unk88 != actorSlot) {
+            value = D_80069C0C[state->unk2C * 2 + (actorSlot >= 1 && other->unk2C < 3)];
         }
 
         linked = other->unk1A4[state->unk88].unk0_6;
-        state->unk1A4[slot].unk0_6 = value;
+        state->unk1A4[actorSlot].unk0_6 = value;
 
         if (linked == 0) {
             func_800E7370(other);
@@ -583,7 +583,7 @@ void func_800E7454(Actor* actor)
 {
     func_800E78F4_t* state;
     Actor* other;
-    int slot;
+    int actorSlot;
     int i;
 
     // Potential bug in the original, needs investigating.
@@ -593,19 +593,19 @@ void func_800E7454(Actor* actor)
         return;
     }
 
-    slot = actor->slot;
+    actorSlot = actor->slot;
 
     if (actor->role & (actorRoleEngagedEnemy | actorRoleModelOnly)) {
         // Potential bug in original, needs investigating.
         // The bit is subtracted, not cleared, so a bit that is not set borrows from
         // the ones above it.
-        D_800F590C -= 1 << slot;
+        D_800F590C -= 1 << actorSlot;
     }
 
     for (other = vs_battle_actors[0]; other != NULL; other = other->next) {
         state = D_800F5878[other->slot];
 
-        if (state->unk16 == slot) {
+        if (state->unk16 == actorSlot) {
             state->unk16 = 16;
         }
     }
@@ -620,18 +620,18 @@ void func_800E7454(Actor* actor)
         return;
     }
 
-    state = D_800F5878[slot];
-    func_800E5240(slot);
+    state = D_800F5878[actorSlot];
+    func_800E5240(actorSlot);
     // Potential bug in original, needs investigating.
     // state is passed to func_800E678C before it is tested for NULL below.
     func_800E678C(state);
 
-    if (slot == 0) {
+    if (actorSlot == 0) {
         return;
     }
 
-    if (D_800F58BC->unk10 & (1 << slot)) {
-        D_800F58BC->unk10 &= ~(1 << slot);
+    if (D_800F58BC->unk10 & (1 << actorSlot)) {
+        D_800F58BC->unk10 &= ~(1 << actorSlot);
         --D_800F58BC->unk12;
     }
 
@@ -641,7 +641,7 @@ void func_800E7454(Actor* actor)
         func_800D821C(state);
         func_800DBF00(state);
         vs_main_freeHeap(state);
-        D_800F5878[slot] = NULL;
+        D_800F5878[actorSlot] = NULL;
     }
 
     if (actor->actorTypeId == 172 || actor->actorTypeId == 173) {
@@ -659,7 +659,7 @@ int func_800E75EC(void)
     return D_800F58BC->unk14;
 }
 
-void func_800E7608(int slot)
+void func_800E7608(int actorSlot)
 {
     Actor* actor = vs_battle_actors[0];
     func_800E78F4_t* state;
@@ -667,14 +667,14 @@ void func_800E7608(int slot)
     do {
         state = D_800F5878[actor->slot];
 
-        if (state->unk16 == slot) {
+        if (state->unk16 == actorSlot) {
             state->unk16 = 16;
         }
 
         actor = actor->next;
     } while (actor != NULL);
 
-    func_800D82CC(D_800F5878[slot]);
+    func_800D82CC(D_800F5878[actorSlot]);
 }
 
 void func_800E7660(UNUSED func_800E78F4_t* arg0)

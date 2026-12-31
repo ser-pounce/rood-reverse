@@ -38,7 +38,7 @@ void func_800DC888(func_800DC888_t* arg0)
     if (D_800F5900->sourceEffects.kind == 0) {
         vs_Action* action = &vs_main_actions[D_800F5900->actionIndex];
 
-        row = &arg0[D_800F5900->sourceEffects.affected.actor.id];
+        row = &arg0[D_800F5900->sourceEffects.affected.actor.slot];
 
         switch (action->type) {
         case actionTypeSpell:
@@ -60,7 +60,7 @@ void func_800DC888(func_800DC888_t* arg0)
             i < 0 ? &D_800F5900->sourceEffects : &D_800F5900->targetEffects[i];
 
         if (entry->kind == 0) {
-            row = &arg0[entry->affected.actor.id];
+            row = &arg0[entry->affected.actor.slot];
             func_800DC30C(
                 &row->unk4, &row->unk6, entry->affected.actor.hp, entry->hpEffect);
             func_800DC30C(
@@ -104,12 +104,12 @@ void func_800DCBD8(func_800DCAA0_t* arg0)
 {
     int i;
     int hitChance = 0;
-    int id = arg0->unkC_0;
+    int actorSlot = arg0->unkC_0;
 
     for (i = 0; i < D_800F5900->targetCount; ++i) {
         ActionEffects* entry = &D_800F5900->targetEffects[i];
         if ((entry->kind == 0)
-            && (id == D_800F5900->targetEffects[i].affected.actor.id)) {
+            && (actorSlot == D_800F5900->targetEffects[i].affected.actor.slot)) {
             hitChance = D_800F5900->targetEffects[i].affected.actor.hitChance;
             break;
         }
@@ -150,34 +150,34 @@ static inline int getStatusScore(func_800DC888_t* stats)
     return score;
 }
 
-static inline int getHpRatio(func_800DC888_t* stats, int id)
+static inline int getHpRatio(func_800DC888_t* stats, int actorSlot)
 {
-    if (stats[id].unk6 == 0) {
+    if (stats[actorSlot].unk6 == 0) {
         return 0;
     }
 
-    return stats[id].unk4 * 128 / stats[id].unk6;
+    return stats[actorSlot].unk4 * 128 / stats[actorSlot].unk6;
 }
 
-static inline int getMpRatio(func_800DC888_t* stats, int id)
+static inline int getMpRatio(func_800DC888_t* stats, int actorSlot)
 {
-    if (stats[id].unkA == 0) {
+    if (stats[actorSlot].unkA == 0) {
         return 0;
     }
 
-    return stats[id].unk8 * 128 / stats[id].unkA;
+    return stats[actorSlot].unk8 * 128 / stats[actorSlot].unkA;
 }
 
-static inline int getExtraRatio(func_800DC888_t* stats, int id)
+static inline int getExtraRatio(func_800DC888_t* stats, int actorSlot)
 {
     int ratio = 0;
 
-    if (stats[id].unk12 != 0) {
-        ratio = stats[id].unk10 * 128 / stats[id].unk12;
+    if (stats[actorSlot].unk12 != 0) {
+        ratio = stats[actorSlot].unk10 * 128 / stats[actorSlot].unk12;
     }
 
-    if (stats[id].unk16 != 0) {
-        ratio += stats[id].unk14 * 128 / stats[id].unk16;
+    if (stats[actorSlot].unk16 != 0) {
+        ratio += stats[actorSlot].unk14 * 128 / stats[actorSlot].unk16;
     }
 
     return ratio;
@@ -214,16 +214,17 @@ void func_800DCC94(
     }
 
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
-        int id = actor->slot;
-        int kind = arg0->unk1A4[id].unk0_6;
+        int actorSlot = actor->slot;
+        int kind = arg0->unk1A4[actorSlot].unk0_6;
         int value;
 
         if (kind == 1) {
             continue;
         }
 
-        value = func_800DC284(getStatusScore(&stats[id]), getHpRatio(stats, id),
-            getMpRatio(stats, id), getExtraRatio(stats, id));
+        value =
+            func_800DC284(getStatusScore(&stats[actorSlot]), getHpRatio(stats, actorSlot),
+                getMpRatio(stats, actorSlot), getExtraRatio(stats, actorSlot));
 
         if (kind != 2) {
             value = -value;
@@ -241,7 +242,7 @@ void func_800DCC94(
 
 void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
 {
-    int id;
+    int actorSlot;
     int source;
     int action;
     int i;
@@ -253,9 +254,9 @@ void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
         return;
     }
 
-    id = arg0->unk88;
+    actorSlot = arg0->unk88;
 
-    if (id == 0) {
+    if (actorSlot == 0) {
         return;
     }
 
@@ -267,14 +268,15 @@ void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
         return;
     }
 
-    source = arg1->sourceEffects.affected.actor.id;
+    source = arg1->sourceEffects.affected.actor.slot;
     action = arg1->actionIndex;
     other = D_800F5878[source];
 
     for (i = 0; i < arg1->targetCount; ++i) {
         ActionEffects* entry = &arg1->targetEffects[i];
 
-        if (entry->kind || entry->affected.actor.id != id || source == id) {
+        if (entry->kind || entry->affected.actor.slot != actorSlot
+            || source == actorSlot) {
             continue;
         }
 
@@ -308,9 +310,9 @@ void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
         if (arg0->unk30 && (arg0->unk20 == 0 || source == 0)) {
             func_800DC784(arg0, source);
         } else if (arg0->unk1A4[source].unk0_6 != 3) {
-            if (other->unk1A4[id].unk0_20) {
-                other->unk1A4[id].unk0_20 = 0;
-                other->unk1A4[id].unk0_6 = other->unk1A4[id].unk0_28;
+            if (other->unk1A4[actorSlot].unk0_20) {
+                other->unk1A4[actorSlot].unk0_20 = 0;
+                other->unk1A4[actorSlot].unk0_6 = other->unk1A4[actorSlot].unk0_28;
             } else {
                 arg0->unk1A4[source].unk0_20 = 127;
                 arg0->unk1A4[source].unk0_28 = arg0->unk1A4[source].unk0_6;
@@ -331,16 +333,16 @@ void func_800DD344(func_800E78F4_t* arg0)
 
     if (arg0->unk13) {
         for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
-            int id = actor->slot;
-            func_800E78F4_t* other = D_800F5878[id];
+            int actorSlot = actor->slot;
+            func_800E78F4_t* other = D_800F5878[actorSlot];
             int kind;
 
-            if (id == arg0->unk88 || id == 0 || other->unk2C == 3) {
+            if (actorSlot == arg0->unk88 || actorSlot == 0 || other->unk2C == 3) {
                 kind = 2;
             } else if (!other->unk13) {
                 if (other->unk1A4[0].unk0_6 == 3) {
                     kind = 3;
-                    arg0->unk1A4[id].unk0_20 = 0;
+                    arg0->unk1A4[actorSlot].unk0_20 = 0;
                 } else {
                     kind = 1;
                 }
@@ -348,7 +350,7 @@ void func_800DD344(func_800E78F4_t* arg0)
                 kind = 1;
             }
 
-            arg0->unk1A4[id].unk0_6 = kind;
+            arg0->unk1A4[actorSlot].unk0_6 = kind;
         }
     } else if (arg0->unk21) {
         for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
@@ -360,10 +362,10 @@ void func_800DD344(func_800E78F4_t* arg0)
             }
 
             for (target = vs_battle_actors[0]; target != NULL; target = target->next) {
-                int id = target->slot;
+                int actorSlot = target->slot;
 
-                if (arg0->unk1A4[id].unk0_6 != 1 || !arg0->unk1A4[id].unk0_0
-                    || other->unk1A4[id].unk0_6 != 3) {
+                if (arg0->unk1A4[actorSlot].unk0_6 != 1 || !arg0->unk1A4[actorSlot].unk0_0
+                    || other->unk1A4[actorSlot].unk0_6 != 3) {
                     continue;
                 }
 
@@ -372,15 +374,15 @@ void func_800DD344(func_800E78F4_t* arg0)
 
                     if (arg0->unk1A4[ally->slot].unk0_6 == 2
                         && allyState->unk1A4[arg0->unk88].unk0_6 == 2
-                        && (allyState->unk1A4[id].unk0_6 == 2
-                            || (allyState->unk1A4[id].unk0_20
-                                && allyState->unk1A4[id].unk0_28 == 2))) {
+                        && (allyState->unk1A4[actorSlot].unk0_6 == 2
+                            || (allyState->unk1A4[actorSlot].unk0_20
+                                && allyState->unk1A4[actorSlot].unk0_28 == 2))) {
                         break;
                     }
                 }
 
                 if (ally == NULL) {
-                    func_800DC784(arg0, id);
+                    func_800DC784(arg0, actorSlot);
                 }
             }
         }
@@ -504,18 +506,19 @@ void func_800DD918(func_800E78F4_t* arg0, int arg1)
             list[1].unk8 = config->unk4;
 
             for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
-                u_int id = actor->slot;
+                u_int actorSlot = actor->slot;
 
-                if (D_800F5878[id]->unk1B) {
+                if (D_800F5878[actorSlot]->unk1B) {
                     continue;
                 }
 
-                list[1].unkC_0 = id;
-                list[1].unk10.unk4 = func_800DC484(action, id);
-                list[1].unk10.unk5 = func_800DC48C(action, id);
+                list[1].unkC_0 = actorSlot;
+                list[1].unk10.unk4 = func_800DC484(action, actorSlot);
+                list[1].unk10.unk5 = func_800DC48C(action, actorSlot);
                 list[1].unk10.unk0 = config->unk0_5 && list[1].unk10.unk4;
 
-                if (!func_800E4CF4(arg0, candidate, id) || D_800F5904[id][action]) {
+                if (!func_800E4CF4(arg0, candidate, actorSlot)
+                    || D_800F5904[actorSlot][action]) {
                     continue;
                 }
 
@@ -893,7 +896,7 @@ void func_800DEB10(ActionOutcome* arg0)
         return;
     }
 
-    entry = D_800F5878[arg0->sourceEffects.affected.actor.id];
+    entry = D_800F5878[arg0->sourceEffects.affected.actor.slot];
     temp_t1 = entry->unk54;
 
     if (entry == NULL) {
@@ -916,7 +919,7 @@ void func_800DEB10(ActionOutcome* arg0)
                 ActionEffects* elem = &arg0->targetEffects[j];
 
                 if (elem->kind == 0) {
-                    D_800F45E0_t* actor = D_800F45E0[elem->affected.actor.id];
+                    D_800F45E0_t* actor = D_800F45E0[elem->affected.actor.slot];
 
                     if ((actor == NULL)
                         || (((1 << cubePush | 1 << cubeCarry)
@@ -959,7 +962,7 @@ int func_800DEC88(void* arg0)
             func_800DD604(state);
 
             if (action != NULL && action->sourceEffects.kind == 0
-                && action->sourceEffects.affected.actor.id == state->unk88) {
+                && action->sourceEffects.affected.actor.slot == state->unk88) {
                 state->unk9A = 0;
             }
         }
@@ -998,7 +1001,7 @@ void func_800DEEA4(ActionOutcome* arg0)
 {
     if (arg0 != NULL) {
         if (arg0->sourceEffects.kind == 0) {
-            func_800E78F4_t* entry = D_800F5878[arg0->sourceEffects.affected.actor.id];
+            func_800E78F4_t* entry = D_800F5878[arg0->sourceEffects.affected.actor.slot];
 
             if (entry != NULL) {
                 entry->unk9A = 0;

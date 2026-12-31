@@ -116,10 +116,10 @@ void func_800DC424(func_800DC888_t* arg0)
     Actor* actor = vs_battle_actors[0];
 
     do {
-        func_800DC888_t* row = &arg0[actor->id];
+        func_800DC888_t* row = &arg0[actor->slot];
         vs_ActorStats* stats = actor->stats;
 
-        row->unk0_0 = actor->id;
+        row->unk0_0 = actor->slot;
         row->unk0_4 = 0;
         row->unk4 = stats->currentHP;
         row->unk6 = stats->maxHP;
@@ -301,14 +301,14 @@ void func_800DC810(ActionOutcome* arg0)
     Actor* actor = vs_battle_actors[0];
 
     do {
-        func_800DD000(D_800F5878[actor->id], arg0);
+        func_800DD000(D_800F5878[actor->slot], arg0);
         actor = actor->next;
     } while (actor != NULL);
 
     actor = vs_battle_actors[0];
 
     do {
-        func_800DD344(D_800F5878[actor->id]);
+        func_800DD344(D_800F5878[actor->slot]);
         actor = actor->next;
     } while (actor != NULL);
 }

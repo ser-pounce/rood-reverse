@@ -19,12 +19,12 @@ enum BonePoint {
     bonePointMidpoint,
 };
 
-int getBoneScreenPosition(int actorId, int bone, int* screenXyz, int mode);
-int findBoneIndex(int actorId, int id, int lookup);
+int getBoneScreenPosition(int actorSlot, int bone, int* screenXyz, int mode);
+int findBoneIndex(int actorSlot, int id, int lookup);
 int func_800A1648(int, int, int);
 int func_800A1720(int, int, MATRIX*, int*);
 int func_800A1AF8(int, int, SVECTOR*, int);
-int getActorPoint(int actorId, int point, SVECTOR* position, int mode);
+int getActorPoint(int actorSlot, int point, SVECTOR* position, int mode);
 int getLimbPosition(int, int, SVECTOR*, enum BonePoint);
 void func_800A2574(int arg0, short arg1);
 

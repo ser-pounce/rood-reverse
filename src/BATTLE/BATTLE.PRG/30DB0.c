@@ -391,7 +391,7 @@ int vs_battle_getEmptyObjectDataSlot(void)
     int i;
 
     for (i = 0; i < 16; ++i) {
-        if (vs_battle_objectDataSlots[i].dataType == 0) {
+        if (vs_battle_objectDataSlots[i].dataType == objectDataNone) {
             return i;
         }
     }
@@ -406,7 +406,7 @@ inline int vs_battle_populateDataSlot(vs_ObjectData* objectData)
     vs_ObjectData* dst;
 
     for (i = 0; i < 16; ++i) {
-        if (vs_battle_objectDataSlots[i].dataType == 0) {
+        if (vs_battle_objectDataSlots[i].dataType == objectDataNone) {
             slot = i;
             goto found;
         }
@@ -433,30 +433,30 @@ int vs_battle_processObjectDataQueue(void)
     D_800F4580 = VSync(1);
 
     switch (slot->dataType) {
-    case 0:
+    case objectDataNone:
         return 0;
-    case 1:
+    case objectDataLoadShp:
         ret = loadShp(slot);
         break;
-    case 3:
+    case objectDataLoadWep:
         ret = loadWep(slot);
         break;
-    case 7:
+    case objectDataLoadSeq:
         ret = func_8009BE5C(slot);
         break;
-    case 2:
+    case objectDataParseShp:
         ret = parseShp(slot);
         break;
-    case 4:
+    case objectDataParseWep:
         ret = parseWep(slot);
         break;
-    case 6:
+    case objectDataCube:
         ret = func_8009998C(slot);
         break;
-    case 8:
+    case objectDataParseSeq:
         ret = loadSeq(slot);
         break;
-    case 9:
+    case objectDataLoadEtm:
         ret = loadEtm(slot);
         break;
     default:
@@ -482,7 +482,7 @@ int vs_battle_processObjectDataQueue(void)
             sizeof vs_battle_objectDataSlots[i]);
     }
 
-    vs_battle_objectDataSlots[i - 1].dataType = 0;
+    vs_battle_objectDataSlots[i - 1].dataType = objectDataNone;
 
     return ret < 0 ? -1 : 1;
 }
@@ -500,13 +500,13 @@ void func_80099854(int arg0)
     }
 
     src = &objectData;
-    src->dataType = 7;
+    src->dataType = objectDataLoadSeq;
     src->index = 0;
-    src->actorId = 3;
+    src->param.seqType = seqTypeChainAbility;
     src->material = arg0;
 
     for (i = 0; i < 16; ++i) {
-        if (vs_battle_objectDataSlots[i].dataType == 0) {
+        if (vs_battle_objectDataSlots[i].dataType == objectDataNone) {
             slot = i;
             goto found;
         }
@@ -528,7 +528,7 @@ int func_80099900(vs_ObjectData* arg0)
     for (i = 0; i < 16; ++i) {
         if ((i != arg0->index)
             && ((D_800F45E0[i] != NULL)
-                && (D_800F45E0[i]->cubeState.cubeType == arg0->actorId))) {
+                && (D_800F45E0[i]->cubeState.cubeType == arg0->param.cubeType))) {
             arg0->dataAddr = i;
             return 1;
         }
@@ -563,7 +563,7 @@ int func_8009998C(vs_ObjectData* arg0)
 
     for (i = 0; i < 16; ++i) {
         if ((i != arg0->index) && (D_800F45E0[i] != NULL)
-            && (D_800F45E0[i]->cubeState.cubeType == arg0->actorId)) {
+            && (D_800F45E0[i]->cubeState.cubeType == arg0->param.cubeType)) {
             arg0->dataAddr = i;
             var_v0_2 = 1;
             goto exit;
@@ -574,7 +574,7 @@ exit:
     if (var_v0_2 != 0) {
         vs_main_memcpy(s1, D_800F45E0[arg0->dataAddr], 0x178);
     } else {
-        blob = D_800E8FB4[D_800E919C[arg0->actorId]];
+        blob = D_800E8FB4[D_800E919C[arg0->param.cubeType]];
         *(int*)&s1->unk0 = *(int*)&blob->counts;
         *(int*)&s1->unk0.nQuads = *(int*)&blob->counts.nQuads;
         temp_s0 = blob->polyCount;
@@ -585,7 +585,7 @@ exit:
         }
 
         blob = s1->unk0.unk68->polyOffset;
-        j = arg0->actorId;
+        j = arg0->param.cubeType;
 
         if (j >= 6) {
             j = 5;
@@ -597,7 +597,7 @@ exit:
     var_s0 = s1->unk12C;
 
     s1->unk0.unkF = arg0->index;
-    s1->cubeState.cubeType = arg0->actorId;
+    s1->cubeState.cubeType = arg0->param.cubeType;
 
     vs_main_memcpy(var_s0, (s1->cubeState.cubeType * 32) + D_800F4448, sizeof s1->unk12C);
     vs_main_loadClut(var_s0, 0xD, s1->unk0.unkF * 0x10, 0x10);
@@ -671,12 +671,12 @@ int func_80099D6C(int actorSlot)
     }
 
     sp10.index = actorSlot;
-    sp10.actorId = temp_s0->cubeState.cubeType;
+    sp10.param.cubeType = temp_s0->cubeState.cubeType;
 
     for (i = 0; i < 16; ++i) {
         vs_ObjectData* a2 = &sp10;
         if ((i != a2->index) && (D_800F45E0[i] != NULL)
-            && (D_800F45E0[i]->cubeState.cubeType == a2->actorId)) {
+            && (D_800F45E0[i]->cubeState.cubeType == a2->param.cubeType)) {
             a2->dataAddr = i;
             found = 1;
             goto exit;
@@ -919,7 +919,8 @@ int parseWep(vs_ObjectData* objectData)
                 buf->polygonsOffset += (u_long)dst;
             }
 
-            model->clutSlotOffset = objectData->unk11 + (objectData->actorId << 1) + 16;
+            model->clutSlotOffset =
+                objectData->unk11 + (objectData->param.actorSlot << 1) + 16;
 
             loadMaterialPalette(objectData->index, objectData->material);
 
@@ -927,9 +928,10 @@ int parseWep(vs_ObjectData* objectData)
             model->unk8_4 = 0;
             model->unk8_6 = 0;
             model->unk13 = 0;
-            model->actorSlot = objectData->actorId;
+            model->actorSlot = objectData->param.actorSlot;
             model->unkC = objectData->unk11;
-            model->unkD = findBoneIndex(objectData->actorId, objectData->unk11, 0);
+            model->unkD =
+                findBoneIndex(objectData->param.actorSlot, objectData->unk11, 0);
             D_800E8F29 = 0;
 
             return 0;
@@ -1032,7 +1034,7 @@ int parseWep(vs_ObjectData* objectData)
     }
 
     model->texSlot = i;
-    model->clutSlotOffset = objectData->unk11 + (objectData->actorId << 1) + 16;
+    model->clutSlotOffset = objectData->unk11 + (objectData->param.actorSlot << 1) + 16;
 
     if (size == 96) {
         w = 32;
@@ -1097,9 +1099,9 @@ fixPrims:
     model->unk8_4 = 0;
     model->unk8_6 = 0;
     model->unk13 = 0;
-    model->actorSlot = objectData->actorId;
+    model->actorSlot = objectData->param.actorSlot;
     model->unkC = objectData->unk11;
-    model->unkD = findBoneIndex(objectData->actorId, objectData->unk11, 0);
+    model->unkD = findBoneIndex(objectData->param.actorSlot, objectData->unk11, 0);
     D_800E8F29 = 0;
 
     return 0;
@@ -1401,11 +1403,11 @@ int parseShp(vs_ObjectData* object)
 
     data += size;
 
-    queued.dataType = 8;
+    queued.dataType = objectDataParseSeq;
     queued.index = object->index;
     queued.dataAddr = (u_long)data;
     queued.modelId = 0xFF;
-    queued.actorId = 0;
+    queued.param.seqType = seqTypeActor;
     loadSeq(&queued);
     data += 4;
 
@@ -1673,12 +1675,12 @@ setupPalettes:
     actor->unk0.unk13 = 0;
     actor->unk0.unk9_5 = 0;
 
-    if (object->actorId == 0xFF) {
+    if (object->param.actorSlot == 0xFF) {
         func_800A30A0(
             object->index, (func_80089888_t*)&object->unkC, 0, object->material);
         actor->unk0.unk12 = 0xFF;
     } else if (object->unk11 == 0xFC) {
-        actor->unk0.unk12 = object->actorId;
+        actor->unk0.unk12 = object->param.actorSlot;
         actor->unk0.unk13 = 0xFC;
         D_800F4538[actor->unk0.unk12]->unk17FD = object->index;
         D_800F4538[actor->unk0.unk12]->unk6F4.x = 0;
@@ -1687,7 +1689,7 @@ setupPalettes:
         D_800F4538[actor->unk0.unk12]->unk6F4.otDepth = 8;
     } else {
         actor->unk0.unk12 = 0xFF;
-        attachActor(object->index, object->actorId, object->unk11, 0);
+        attachActor(object->index, object->param.actorSlot, object->unk11, 0);
     }
 
     D_800E8F29 = 0;
@@ -1725,8 +1727,8 @@ int func_8009BE5C(vs_ObjectData* object)
 
     switch (loadShpState) {
     case 0:
-        switch (object->actorId) {
-        case 0:
+        switch (object->param.seqType) {
+        case seqTypeActor:
             if (object->index != 0 && func_8009BD90(object)) {
                 D_800F22D0 = 0;
                 goto parse;
@@ -1735,8 +1737,8 @@ int func_8009BE5C(vs_ObjectData* object)
             D_800F22D0 = 1;
             break;
 
-        case 1:
-        case 2:
+        case seqTypeEffect:
+        case seqTypeEffectTextured:
             D_800F22D0 = 0;
             break;
 
@@ -1747,8 +1749,8 @@ int func_8009BE5C(vs_ObjectData* object)
         // Fallthrough
 
     default:
-        switch (object->actorId) {
-        case 0:
+        switch (object->param.seqType) {
+        case seqTypeActor:
             header = (ShpHeader*)actor->texMapOverlays;
             sectors = header->btSeqSizes[object->modelId] >> 11;
 
@@ -1766,16 +1768,16 @@ int func_8009BE5C(vs_ObjectData* object)
             D_800F22D8.lba = header->btSeqLbas[object->modelId];
 
             if (object->index == 0 && (model = object->modelId) != 0) {
-                queued.dataType = 7;
+                queued.dataType = objectDataLoadSeq;
                 queued.index = 0;
-                queued.actorId = 3;
+                queued.param.seqType = seqTypeChainAbility;
                 queued.material = model;
                 vs_battle_populateDataSlot(&queued);
             }
             break;
 
-        case 1:
-        case 2:
+        case seqTypeEffect:
+        case seqTypeEffectTextured:
             sectors = esqSectorSizes[object->modelId];
 
             if (!sectors) {
@@ -1792,7 +1794,7 @@ int func_8009BE5C(vs_ObjectData* object)
             D_800F22D8.lba = esqLbaOffsets[object->modelId] + VS_E001_ESQ_LBA;
             break;
 
-        case 3:
+        case seqTypeChainAbility:
             sectors = ccbtSectorSizes[object->material - 1];
             D_800F22C8 = vs_main_allocHeapR(sectors << 11);
             object->dataAddr = (u_long)D_800F22C8;
@@ -1804,7 +1806,7 @@ int func_8009BE5C(vs_ObjectData* object)
             D_800F22D8.lba = ccbtLbaOffsets[object->material - 1] + VS_00CCBT1_SEQ_LBA;
             break;
 
-        case 4:
+        case seqTypeBreakArt:
         special:
             sectors = btbSectorSizes[object->material - 1][object->modelId];
 
@@ -1825,7 +1827,7 @@ int func_8009BE5C(vs_ObjectData* object)
                            + VS_00BT1B00_SEQ_LBA;
             break;
 
-        case 5:
+        case seqTypeSpecialAttack:
             if (object->modelId == 0) {
                 return 0;
             }
@@ -1910,7 +1912,7 @@ int loadSeq(vs_ObjectData* object)
         // Fallthrough
 
     default:
-        if (object->actorId == 0) {
+        if (object->param.seqType == seqTypeActor) {
             actor = D_800F4538[object->index];
 
             if (object->modelId != 0 && func_8009BD90(object)) {
@@ -2015,7 +2017,7 @@ int loadSeq(vs_ObjectData* object)
             seq->unk0 += (u_long)seq;
             seq->unk4 += (u_long)seq;
             return 0;
-        } else if (object->actorId == 3) {
+        } else if (object->param.seqType == seqTypeChainAbility) {
             D_800F22E4 += 4;
             size = *(int*)D_800F22E4;
             D_800F22E4 += 4;
@@ -2026,7 +2028,8 @@ int loadSeq(vs_ObjectData* object)
 
             seq = D_800F4768;
             goto copy;
-        } else if (object->actorId == 4 || object->actorId == 5) {
+        } else if (object->param.seqType == seqTypeBreakArt
+                   || object->param.seqType == seqTypeSpecialAttack) {
             actor = D_800F4538[object->index];
             actor->unk5B6 = *D_800F22E4;
             D_800F22E4 += 4;
@@ -2086,7 +2089,7 @@ int loadSeq(vs_ObjectData* object)
                     func_8009CAEC(D_800F4538[i], slot);
                 }
             }
-            if (object->actorId == 1) {
+            if (object->param.seqType == seqTypeEffect) {
                 return 0;
             }
 

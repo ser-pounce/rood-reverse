@@ -214,46 +214,46 @@ int vs_menu9_parseZudFile(void)
         vs_main_freeCdQueueSlot(zudCdSlot);
         zudCdSlot = NULL;
 
-        slot.dataType = 2;
+        slot.dataType = objectDataParseShp;
         slot.index = 1;
         slot.dataAddr = zudData->shpOffset + (u_long)zudData;
         slot.modelId = zudData->characterId;
         slot.unk4 = zudBuffer;
-        slot.actorId = 0xFF;
+        slot.param.actorSlot = 0xFF;
         slot.variant = paletteFlag & 1;
         slot.material = zudData->defaultMaterial;
         vs_battle_populateDataSlot(&slot);
 
         if (modelVariant != 0) {
-            slot.dataType = 1;
+            slot.dataType = objectDataLoadShp;
             slot.index = 16;
             slot.modelId = variantMap[modelVariant];
             slot.unk4 = zudBuffer + sizeof(D_800F4538_t);
-            slot.actorId = 1;
+            slot.param.actorSlot = 1;
             slot.unk11 = 0xFC;
             slot.variant = 0;
             vs_battle_populateDataSlot(&slot);
         } else {
 
             if (zudData->weapon != 0) {
-                slot.dataType = 4;
+                slot.dataType = objectDataParseWep;
                 slot.index = 2;
                 slot.dataAddr = zudData->weaponWepOffset + (u_long)zudData;
                 slot.modelId = zudData->weapon;
                 slot.unk4 = zudBuffer + sizeof(D_800F4538_t);
-                slot.actorId = 1;
+                slot.param.actorSlot = 1;
                 slot.unk11 = 0xF0;
                 slot.material = zudData->weaponMaterial;
                 vs_battle_populateDataSlot(&slot);
             }
 
             if (zudData->shield != 0) {
-                slot.dataType = 4;
+                slot.dataType = objectDataParseWep;
                 slot.index = 3;
                 slot.dataAddr = zudData->shieldWepOffset + (u_long)zudData;
                 slot.modelId = zudData->shield;
                 slot.unk4 = zudBuffer + sizeof(D_800F4538_t) + sizeof(vs_WepModels);
-                slot.actorId = 1;
+                slot.param.actorSlot = 1;
                 slot.unk11 = 0xF1;
                 slot.material = zudData->shieldMaterial;
                 vs_battle_populateDataSlot(&slot);
@@ -261,19 +261,19 @@ int vs_menu9_parseZudFile(void)
         }
 
         if (zudData->battleSeqLen != 0) {
-            slot.dataType = 8;
+            slot.dataType = objectDataParseSeq;
             slot.index = 1;
             slot.dataAddr = zudData->battleSeqOffset + (u_long)zudData;
-            slot.actorId = 0;
+            slot.param.seqType = seqTypeActor;
             slot.modelId = zudData->unk2;
             vs_battle_populateDataSlot(&slot);
         }
 
         if (zudData->commonSeqLen != 0) {
-            slot.dataType = 8;
+            slot.dataType = objectDataParseSeq;
             slot.index = 1;
             slot.dataAddr = zudData->commonSeqOffset + (u_long)zudData;
-            slot.actorId = 0;
+            slot.param.seqType = seqTypeActor;
             slot.modelId = 0;
             vs_battle_populateDataSlot(&slot);
         }

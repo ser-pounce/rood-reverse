@@ -39,12 +39,12 @@ void func_800F9A78(int arg0)
 
     temp_s2 = D_800F4538[arg0];
     temp_s3 = vs_main_allocHeap(sizeof(D_800F4538_t));
-    sp10.dataType = 2;
+    sp10.dataType = objectDataParseShp;
     sp10.index = 1;
     sp10.modelId = temp_s2->unk6E6;
     sp10.dataAddr = arg0;
     sp10.unk4 = temp_s3;
-    sp10.actorId = 0xFF;
+    sp10.param.actorSlot = 0xFF;
     sp10.variant = temp_s2->unk0.unk10;
     sp10.material = 0;
 
@@ -53,12 +53,12 @@ void func_800F9A78(int arg0)
     if (temp_s2->unk17FD >= 2) {
         temp_s0 = D_800F4538[temp_s2->unk17FD];
         temp_v0 = vs_main_allocHeap(sizeof(D_800F4538_t));
-        sp10.dataType = 2;
+        sp10.dataType = objectDataParseShp;
         sp10.index = 16;
         sp10.modelId = temp_s0->unk6E6;
         sp10.dataAddr = temp_s2->unk17FD;
         sp10.unk4 = temp_v0;
-        sp10.actorId = 1;
+        sp10.param.actorSlot = 1;
         sp10.unk11 = 0xFC;
         sp10.variant = temp_s2->unk0.unk10;
         sp10.material = 0;
@@ -70,12 +70,12 @@ void func_800F9A78(int arg0)
         vs_WepModels* temp_s0 = vs_battle_wepModels[(temp_s2->unk0.unkF * 2) + i];
         if (temp_s0 != 0) {
             temp_v0 = vs_main_allocHeap(sizeof *temp_s0);
-            sp10.dataType = 4;
+            sp10.dataType = objectDataParseWep;
             sp10.index = i + 2;
             sp10.modelId = temp_s0->modelId;
             sp10.dataAddr = arg0 * 2 + i;
             sp10.unk4 = temp_v0;
-            sp10.actorId = 1;
+            sp10.param.actorSlot = 1;
             sp10.unk11 = temp_s0->unkC;
             sp10.material = temp_s0->material;
             vs_battle_populateDataSlot(&sp10);
@@ -357,10 +357,10 @@ void func_800FA3FC(int arg0)
 
     func_8009CC20(0, 0);
 
-    sp10.dataType = 7;
+    sp10.dataType = objectDataLoadSeq;
     sp10.index = 0;
     sp10.modelId = arg0;
-    sp10.actorId = 0;
+    sp10.param.seqType = seqTypeActor;
 
     vs_battle_populateDataSlot(&sp10);
 }

@@ -222,7 +222,7 @@ void* func_800962E4();
 void func_8009639C(int);
 void func_80096444(int);
 static void renderOffscreenPointer(SVECTOR*, int);
-void func_8009695C(int, int, D_800F1BAC_t*);
+static void renderEquipmentStatChangeLabel(int, int, D_800F1BAC_t*);
 static void renderBattleAbilityTimingCue(void);
 
 extern int (*D_800E85CC[])(void*);
@@ -1894,7 +1894,7 @@ void func_800941FC(void)
                 break;
             }
 
-            func_8009695C(8, 172, label);
+            renderEquipmentStatChangeLabel(8, 172, label);
 
             if (D_800F1BA4 != 0) {
                 break;
@@ -2728,7 +2728,7 @@ int func_80096768(int arg0, int arg1, int arg2)
     return 0;
 }
 
-void func_8009695C(int x, int y, D_800F1BAC_t* p)
+static void renderEquipmentStatChangeLabel(int x, int y, D_800F1BAC_t* label)
 {
     CVECTOR colors[] = { { 128, 64, 0, 0 }, { 0, 64, 128, 0 } };
     int negative;
@@ -2736,38 +2736,38 @@ void func_8009695C(int x, int y, D_800F1BAC_t* p)
     int i;
     POLY_FT4* prim = VS_SCRATCH->nextPrim;
 
-    y -= p->unk12;
-    negative = p->unkC & 0x8000;
+    y -= label->unk12;
+    negative = label->unkC & 0x8000;
     positive = !negative;
 
     setPolyFT4(prim);
     setRGB0(prim, colors[positive].r, colors[positive].g, colors[positive].b);
-    setXY4(prim, x, y, x + D_80069144[p->unkE].w, y, x, y + D_80069144[p->unkE].h,
-        x + D_80069144[p->unkE].w, y + D_80069144[p->unkE].h);
-    setUV4(prim, D_80069144[p->unkE].x, D_80069144[p->unkE].y,
-        D_80069144[p->unkE].x + D_80069144[p->unkE].w, D_80069144[p->unkE].y,
-        D_80069144[p->unkE].x, D_80069144[p->unkE].y + D_80069144[p->unkE].h,
-        D_80069144[p->unkE].x + D_80069144[p->unkE].w,
-        D_80069144[p->unkE].y + D_80069144[p->unkE].h);
+    setXY4(prim, x, y, x + D_80069144[label->unkE].w, y, x, y + D_80069144[label->unkE].h,
+        x + D_80069144[label->unkE].w, y + D_80069144[label->unkE].h);
+    setUV4(prim, D_80069144[label->unkE].x, D_80069144[label->unkE].y,
+        D_80069144[label->unkE].x + D_80069144[label->unkE].w, D_80069144[label->unkE].y,
+        D_80069144[label->unkE].x, D_80069144[label->unkE].y + D_80069144[label->unkE].h,
+        D_80069144[label->unkE].x + D_80069144[label->unkE].w,
+        D_80069144[label->unkE].y + D_80069144[label->unkE].h);
     vs_uiSetTPage(prim, 0, tex0);
     vs_uiSetClutAt(prim, VS_UI_CLUT_1);
     AddPrim(VS_SCRATCH->depthOt + 2, prim++);
 
-    x += D_80069144[p->unkE].w + 2;
+    x += D_80069144[label->unkE].w + 2;
     setPolyFT4(prim);
     setRGB0(prim, colors[positive].r, colors[positive].g, colors[positive].b);
-    setXY4(prim, x, y, x + D_8006917C[p->unkA].w, y, x, y + D_8006917C[p->unkA].h,
-        x + D_8006917C[p->unkA].w, y + D_8006917C[p->unkA].h);
-    setUV4(prim, D_8006917C[p->unkA].x, D_8006917C[p->unkA].y,
-        D_8006917C[p->unkA].x + D_8006917C[p->unkA].w, D_8006917C[p->unkA].y,
-        D_8006917C[p->unkA].x, D_8006917C[p->unkA].y + D_8006917C[p->unkA].h,
-        D_8006917C[p->unkA].x + D_8006917C[p->unkA].w,
-        D_8006917C[p->unkA].y + D_8006917C[p->unkA].h);
+    setXY4(prim, x, y, x + D_8006917C[label->unkA].w, y, x, y + D_8006917C[label->unkA].h,
+        x + D_8006917C[label->unkA].w, y + D_8006917C[label->unkA].h);
+    setUV4(prim, D_8006917C[label->unkA].x, D_8006917C[label->unkA].y,
+        D_8006917C[label->unkA].x + D_8006917C[label->unkA].w, D_8006917C[label->unkA].y,
+        D_8006917C[label->unkA].x, D_8006917C[label->unkA].y + D_8006917C[label->unkA].h,
+        D_8006917C[label->unkA].x + D_8006917C[label->unkA].w,
+        D_8006917C[label->unkA].y + D_8006917C[label->unkA].h);
     vs_uiSetTPage(prim, 0, tex0);
     vs_uiSetClutAt(prim, VS_UI_CLUT_1);
     AddPrim(VS_SCRATCH->depthOt + 2, prim++);
 
-    x += D_8006917C[p->unkA].w + 2;
+    x += D_8006917C[label->unkA].w + 2;
     setPolyFT4(prim);
     setRGB0(prim, colors[positive].r, colors[positive].g, colors[positive].b);
     setXY4(prim, x, y - 1, x + 8, y - 1, x, y + 7, x + 8, y + 7);
@@ -2780,9 +2780,9 @@ void func_8009695C(int x, int y, D_800F1BAC_t* p)
     AddPrim(VS_SCRATCH->depthOt + 2, prim++);
 
     x += 2;
-    x += p->displayTextLen * 5;
+    x += label->displayTextLen * 5;
 
-    for (i = p->displayTextLen - 1; i >= 0; --i, x -= 5) {
+    for (i = label->displayTextLen - 1; i >= 0; --i, x -= 5) {
         setPolyFT4(prim);
         setRGB0(prim, colors[positive].r, colors[positive].g, colors[positive].b);
         prim->x0 = x;
@@ -2793,10 +2793,10 @@ void func_8009695C(int x, int y, D_800F1BAC_t* p)
         prim->y2 = y + 9;
         prim->x3 = x + 6;
         prim->y3 = y + 9;
-        setUV4(prim, (p->displayText[i] - '0') * 6 + vs_uiU(digitSmall),
-            vs_uiV(digitSmall), (p->displayText[i] - '0') * 6 + vs_uiU2(digitSmall),
-            vs_uiV(digitSmall), (p->displayText[i] - '0') * 6 + vs_uiU(digitSmall),
-            vs_uiV2(digitSmall), (p->displayText[i] - '0') * 6 + vs_uiU2(digitSmall),
+        setUV4(prim, (label->displayText[i] - '0') * 6 + vs_uiU(digitSmall),
+            vs_uiV(digitSmall), (label->displayText[i] - '0') * 6 + vs_uiU2(digitSmall),
+            vs_uiV(digitSmall), (label->displayText[i] - '0') * 6 + vs_uiU(digitSmall),
+            vs_uiV2(digitSmall), (label->displayText[i] - '0') * 6 + vs_uiU2(digitSmall),
             vs_uiV2(digitSmall));
         vs_uiSetTPage(prim, 0, tex0);
         vs_uiSetClut(prim, digitSmall);

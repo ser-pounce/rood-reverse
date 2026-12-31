@@ -596,12 +596,10 @@ void func_800E48A8(func_800E78F4_t* state, int flag, int range)
 
     actor = state->unk54;
     state->unk154[1] = 30;
-    // Potential bug in original, needs investigating.
-    // The original works out (unkB & 0xFC) | flag but stores flag itself, so
-    // unkB_2 and unkB_4 take its upper bits.
-    actor->unkB_0 = flag;
-    actor->unkB_2 = flag >> 2;
-    actor->unkB_4 = flag >> 4;
+    // Bug in original, fixed here: it stores flag over the whole byte that holds
+    // sfxRequest, instead of the merged value it has just built. That also clears
+    // readyIndicatorRequest, losing any pending show or hide of the red ready tint.
+    actor->sfxRequest = flag;
 }
 
 void func_800E48F8(func_800E78F4_t* state)

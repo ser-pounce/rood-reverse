@@ -385,7 +385,7 @@ void func_800D8EF4(void)
         u_int x;
         u_int z;
 
-        actor->unkB_0 = 0;
+        actor->sfxRequest = 0;
         id = actor->slot;
         state = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[id];
         state->unk1D[0] = 0;

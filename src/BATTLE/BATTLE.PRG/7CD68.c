@@ -432,8 +432,8 @@ int func_800E6178(Actor* actor, short arg1)
     }
 
     actor->command = actorCommandNone;
-    actor->unkB_2 = 0;
-    actor->unkB_0 = 0;
+    actor->readyIndicatorRequest = actorReadyIndicatorNone;
+    actor->sfxRequest = 0;
     state->unk124 = actor->command;
     state->unk38 = (vs_TilePosition) { -1, -1, -1, -1 };
     state->unk42 = arg1;

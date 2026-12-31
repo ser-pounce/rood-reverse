@@ -186,15 +186,20 @@ enum ActorCommand {
 
 enum { actorTargetNone = 16 };
 
+enum ActorReadyIndicatorRequest {
+    actorReadyIndicatorNone = 0,
+    actorReadyIndicatorShow = 1,
+    actorReadyIndicatorHide = 2,
+};
+
 typedef struct Actor {
     struct Actor* next;
     int slot;
     u_char commandState;
     u_char command;
     u_char targetActorId;
-    u_char unkB_0 : 2;
-    u_char unkB_2 : 2;
-    u_char unkB_4 : 4;
+    u_char sfxRequest : 2;
+    u_char readyIndicatorRequest : 2;
     union {
         int s32[3];
         short s16[6];

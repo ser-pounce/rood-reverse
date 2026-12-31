@@ -5527,20 +5527,20 @@ int func_80075554(void)
 
         vs_battle_getActorPosition(i, &position);
 
-        if (actor->unkB_0) {
-            func_800AE4FC((D_800F4538_t*)actor->unk44, actor->unkB_0);
+        if (actor->sfxRequest) {
+            func_800AE4FC((D_800F4538_t*)actor->unk44, actor->sfxRequest);
         }
 
-        switch (actor->unkB_2) {
-        case 1:
+        switch (actor->readyIndicatorRequest) {
+        case actorReadyIndicatorShow:
             func_8006D028(i, 0);
             break;
-        case 2:
+        case actorReadyIndicatorHide:
             func_8006D064();
             break;
         }
 
-        actor->unkB_2 = 0;
+        actor->readyIndicatorRequest = actorReadyIndicatorNone;
 
         switch (actor->command) {
         case actorCommandWait:

@@ -635,7 +635,7 @@ void func_800E7454(Actor* actor)
         --D_800F58BC->unk12;
     }
 
-    actor->unkB_0 = 0;
+    actor->sfxRequest = 0;
 
     if (state != NULL) {
         func_800D821C(state);

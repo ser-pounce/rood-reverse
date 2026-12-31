@@ -880,7 +880,7 @@ alabel func_800E47E4
     sll        $t1, $v0, 8
     srl        $t1, 24
     lbu        $t2, 0x15C($a0)
-    la         $a3, D_800F4538
+    la         $a3, vs_battle_shpModels
     slt        $v0, $t2, 0x10
     bnez       $v0, 28f
      sub       $t9, $a1, $t1
@@ -954,7 +954,7 @@ alabel func_800E4904
     sll        $a3, 2
     addu       $a0, $a1, $a3
     lw         $a0, (0x1F80037C & 0xFFFF)($a0)
-    la         $a2, D_800F4538
+    la         $a2, vs_battle_shpModels
     addu       $a1, $a3, $a2
     lw         $a1, 0x0($a1)
     beqz       $a0, 33f
@@ -1196,7 +1196,7 @@ alabel func_800E4C64
      li        $a1, 0x1E
     sb         $a1, 0x13F($a0)
 alabel func_800E4C8C
-    la         $a1, D_800F4538
+    la         $a1, vs_battle_shpModels
     lw         $v0, 0x470($a0)
     lbu        $t0, 0x19($a0)
     blez       $v0, 48f
@@ -1684,7 +1684,7 @@ alabel func_800E5308
     sb         $zero, 0x2($s2)
     sb         $zero, 0x3($s2)
     lw         $t1, 0x4($s0)
-    la         $t0, D_800F4538
+    la         $t0, vs_battle_shpModels
     sll        $t1, 2
     addu       $t0, $t1
     lw         $t0, 0x0($t0)

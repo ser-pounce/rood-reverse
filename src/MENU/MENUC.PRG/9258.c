@@ -10,7 +10,7 @@
 int loadObject(int arg0)
 {
     UNUSED int _[6];
-    D_800F4538_t* new_var = D_800F4538[0];
+    vs_ShpModel* new_var = vs_battle_shpModels[0];
 
     if (arg0 == 1) {
         vs_battle_unloadWep(1);

@@ -313,7 +313,7 @@ void func_800E6158(void) { func_800E6F9C(); }
 int func_800E6178(Actor* actor, short arg1)
 {
     func_800E78F4_t* state;
-    D_800F4538_t* model;
+    vs_ShpModel* model;
     vs_ActorStats* stats;
     int actorSlot = actor->slot;
     ActorAiTraits traits;
@@ -321,12 +321,12 @@ int func_800E6178(Actor* actor, short arg1)
     u_int radius;
     SVECTOR result;
 
-    if (actor->role & 0x15) {
+    if (actor->role & (actorRoleAshley | actorRoleEngagedEnemy | actorRoleModelOnly)) {
         D_800F590C |= 1 << actorSlot;
     }
 
-    if (!actor->unk40) {
-        D_800F45E0_t* object = (D_800F45E0_t*)actor->unk44;
+    if (actor->modelType == actorModelCube) {
+        Cube* object = (Cube*)actor->entity;
 
         if (object->cubeState.cubeType == cubePush
             || object->cubeState.cubeType == cubeCarry) {
@@ -341,7 +341,7 @@ int func_800E6178(Actor* actor, short arg1)
         }
     }
 
-    if (!(actor->role & 5)) {
+    if (!(actor->role & (actorRoleAshley | actorRoleEngagedEnemy))) {
         return 0;
     }
 
@@ -350,7 +350,7 @@ int func_800E6178(Actor* actor, short arg1)
     func_800E4288(state, sizeof *state);
     state->unk88 = actorSlot;
     state->unk54 = actor;
-    model = (D_800F4538_t*)actor->unk44;
+    model = (vs_ShpModel*)actor->entity;
     state->unk58 = model;
     state->unk5C = actor->stats;
     getActorPoint(state->unk88, 250, &result, 0);

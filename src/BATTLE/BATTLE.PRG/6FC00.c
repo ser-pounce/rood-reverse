@@ -218,7 +218,7 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
     u_int targetDistance;
 
     if (D_800F5878[actorSlot] != NULL) {
-        D_800F4538_t* target = D_800F4538[actorSlot];
+        vs_ShpModel* target = vs_battle_shpModels[actorSlot];
 
         if ((target->unk0.unkA_3 << 19) && (target->unk0.position.vy > arg0->unk4C.vy)) {
             height = -D_800F5878[actorSlot]->unkB8;
@@ -229,11 +229,11 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
         height = -64;
     }
 
-    arg0->unk1E4[actorSlot] = func_800E4624(
-        &arg0->unk4C, &vs_battle_actors[actorSlot]->unk44->position, arg0->unk82, height);
+    arg0->unk1E4[actorSlot] = func_800E4624(&arg0->unk4C,
+        &vs_battle_actors[actorSlot]->entity->position, arg0->unk82, height);
 
-    if (D_800F45E0[actorSlot]
-        || ((object = vs_battle_actors[actorSlot]->unk44),
+    if (vs_battle_cubes[actorSlot]
+        || ((object = vs_battle_actors[actorSlot]->entity),
             ((object->currentTile.x == arg0->unk34.x)
                 && (object->currentTile.z == arg0->unk34.z)))
         || ((object->unkA_3 << 19)
@@ -256,7 +256,7 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
     }
 
     arg0->unk1A4[actorSlot].unk0_3 =
-        func_800E437C(&arg0->unk4C, &vs_battle_actors[actorSlot]->unk44->position,
+        func_800E437C(&arg0->unk4C, &vs_battle_actors[actorSlot]->entity->position,
             arg0->unk58->unk0.facing + arg0->unk58->unk0.unk14, arg0->unk1E4[actorSlot])
         >= arg0->unkA8;
 
@@ -281,8 +281,8 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
     }
 
     if ((*VS_SCRATCH_AT(
-            u_short(**)[32], 0x3C0))[vs_battle_actors[actorSlot]->unk44->currentTile.z]
-                                    [vs_battle_actors[actorSlot]->unk44->currentTile.x]
+            u_short(**)[32], 0x3C0))[vs_battle_actors[actorSlot]->entity->currentTile.z]
+                                    [vs_battle_actors[actorSlot]->entity->currentTile.x]
         & 0x2000) {
         relation.unk0_31 = 1;
     } else {
@@ -298,8 +298,8 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
 
     owner = arg0->unk88;
     targetDistance = arg0->unk1E4[actorSlot];
-    heading = ratan2(vs_battle_actors[actorSlot]->unk44->position.vx - x,
-        vs_battle_actors[actorSlot]->unk44->position.vz - z);
+    heading = ratan2(vs_battle_actors[actorSlot]->entity->position.vx - x,
+        vs_battle_actors[actorSlot]->entity->position.vz - z);
     other = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actorSlot];
 
     if (other != NULL) {
@@ -316,8 +316,8 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
             continue;
         }
 
-        angle = ratan2(D_800F4538[candidate]->unk0.position.vx - x,
-                    D_800F4538[candidate]->unk0.position.vz - z)
+        angle = ratan2(vs_battle_shpModels[candidate]->unk0.position.vx - x,
+                    vs_battle_shpModels[candidate]->unk0.position.vz - z)
               - heading;
 
         if (rcos(angle) < 0) {
@@ -379,7 +379,7 @@ void func_800D8EF4(void)
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
         int flags = actor->commandState;
         func_800E78F4_t* state;
-        D_800F4538_t* object;
+        vs_ShpModel* object;
         Actor* other;
         int actorSlot;
         int i;
@@ -581,9 +581,10 @@ void func_800D8EF4(void)
             int targetSlot = state->unk38.extra;
 
             if ((state->unk40 == 0) || (--state->unk40 == 0)
-                || (D_800F4538[targetSlot] == NULL)
-                || (D_800F4538[targetSlot]->unk0.currentTile.x != state->unk3C.x)
-                || (D_800F4538[targetSlot]->unk0.currentTile.z != state->unk3C.z)) {
+                || (vs_battle_shpModels[targetSlot] == NULL)
+                || (vs_battle_shpModels[targetSlot]->unk0.currentTile.x != state->unk3C.x)
+                || (vs_battle_shpModels[targetSlot]->unk0.currentTile.z
+                    != state->unk3C.z)) {
                 func_800E4CE8(state);
             }
         }

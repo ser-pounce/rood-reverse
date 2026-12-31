@@ -36,7 +36,7 @@ int func_800D954C(func_800E78F4_t* arg0, vs_TilePosition arg1)
 
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
         func_800E78F4_t* other;
-        D_800F4538_t* model;
+        vs_ShpModel* model;
         SVECTOR* position;
         int dx;
         int dy;
@@ -47,7 +47,7 @@ int func_800D954C(func_800E78F4_t* arg0, vs_TilePosition arg1)
             continue;
         }
 
-        model = D_800F4538[actor->slot];
+        model = vs_battle_shpModels[actor->slot];
         other = ((func_800E78F4_t**)0x1F80037C)[actor->slot];
 
         if (actor->slot == 0 || (model->unk0.unkA_0 == 0 && model->unk0.unkA_3 == 0)) {
@@ -154,13 +154,13 @@ int func_800D96C8(
 
     if (arg0->unk89 == 1) {
         int reach = arg0->unkDC - 96;
-        u_short(*halves)[2] = (void*)D_800F4538;
+        u_short(*halves)[2] = (void*)vs_battle_shpModels;
         int distance;
 
         // Potential bug in original, needs investigating.
-        // The point is read from the D_800F4538 pointer array, not from the model an
-        // entry points to, and the third argument is whatever the last call left in its
-        // register.
+        // The point is read from the vs_battle_shpModels pointer array, not from the
+        // model an entry points to, and the third argument is whatever the last call left
+        // in its register.
         distance = func_800E4660(x * 128 + 64 - halves[arg0->unkE5 + 7][0],
             z * 128 + 64 - halves[arg0->unkE5 + 8][0], leftover);
 
@@ -212,7 +212,7 @@ int func_800D98E8(func_800E78F4_t* arg0, int arg1)
 
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
         func_800E78F4_t* other;
-        D_800F4538_t* model;
+        vs_ShpModel* model;
         SVECTOR* position;
         int dx;
         int dy;
@@ -223,7 +223,7 @@ int func_800D98E8(func_800E78F4_t* arg0, int arg1)
             continue;
         }
 
-        model = D_800F4538[actor->slot];
+        model = vs_battle_shpModels[actor->slot];
         other = ((func_800E78F4_t**)0x1F80037C)[actor->slot];
 
         if (actor->slot == 0 || (model->unk0.unkA_0 == 0 && model->unk0.unkA_3 == 0)) {

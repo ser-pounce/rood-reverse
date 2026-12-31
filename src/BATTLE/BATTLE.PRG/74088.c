@@ -86,7 +86,7 @@ void func_800DCAA0(
         temp_v0 =
             func_8008631C(arg2->unk4_5, arg0->unk88, temp_s0, arg2->unkC_4, D_800F5900);
     } else {
-        D_800F4538_t* actor = D_800F4538[temp_s0];
+        vs_ShpModel* actor = vs_battle_shpModels[temp_s0];
         sp28.vx = actor->unk0.position.vx;
         sp28.vz = actor->unk0.position.vz;
         sp28.vy = actor->unk0.position.vy - arg2->unkC_7;
@@ -919,7 +919,7 @@ void func_800DEB10(ActionOutcome* arg0)
                 ActionEffects* elem = &arg0->targetEffects[j];
 
                 if (elem->kind == 0) {
-                    D_800F45E0_t* actor = D_800F45E0[elem->affected.actor.slot];
+                    Cube* actor = vs_battle_cubes[elem->affected.actor.slot];
 
                     if ((actor == NULL)
                         || (((1 << cubePush | 1 << cubeCarry)

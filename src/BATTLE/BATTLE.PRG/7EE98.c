@@ -52,7 +52,7 @@ static int D_800F591C;
 D_800F5920_t* D_800F5920;
 int func_800E7698(func_800E78F4_t* arg0)
 {
-    D_800F4538_t* model = arg0->unk58;
+    vs_ShpModel* model = arg0->unk58;
     D_800F5920_t* motion = D_800F5920;
     int angle;
 
@@ -72,7 +72,7 @@ int func_800E7698(func_800E78F4_t* arg0)
         break;
     case 1:
         if (!D_800F17DC[motion->unkB][0] && !D_800F17DC[motion->unkB][1]) {
-            if (D_800F4538[0]->unk0.unkA_0) {
+            if (vs_battle_shpModels[0]->unk0.unkA_0) {
                 func_800E2CCC(arg0);
                 return 0;
             }
@@ -183,8 +183,8 @@ void func_800E7960(func_800E78F4_t* arg0)
 
     center[1] = motion->unk12 * ONE;
     center[2] = 0x7C0 * ONE;
-    playerAngle = ratan2(
-        0x7C0 - D_800F4538[0]->unk0.position.vx, 0x7C0 - D_800F4538[0]->unk0.position.vz);
+    playerAngle = ratan2(0x7C0 - vs_battle_shpModels[0]->unk0.position.vx,
+        0x7C0 - vs_battle_shpModels[0]->unk0.position.vz);
     currentAngle = ratan2(0x7C0 - arg0->unk4C.vx, 0x7C0 - arg0->unk4C.vz);
 
     if (func_800E78F4(arg0) && func_800D826C(arg0)) {
@@ -344,12 +344,12 @@ int func_800E7F8C(func_800E78F4_t* arg0)
                     temp_a1->commandArgs.limbAction.limb = 4;
                     temp_a1->commandArgs.limbAction.actionSlot = 0;
                     temp_a1->commandArgs.limbAction.at.position.vx =
-                        D_800F4538[0]->unk0.position.vx;
+                        vs_battle_shpModels[0]->unk0.position.vx;
                     temp_a1->commandArgs.limbAction.at.position.vy =
-                        D_800F4538[0]->unk0.position.vy
-                        - (D_800F4538[0]->menuCameraHeightOffset >> 1);
+                        vs_battle_shpModels[0]->unk0.position.vy
+                        - (vs_battle_shpModels[0]->menuCameraHeightOffset >> 1);
                     temp_a1->commandArgs.limbAction.at.position.vz =
-                        D_800F4538[0]->unk0.position.vz;
+                        vs_battle_shpModels[0]->unk0.position.vz;
                     temp_a1->command = actorCommandLimbAction;
                     temp_a1->commandState = commandStatePending;
                 }

@@ -16,7 +16,7 @@ int loadObjectData(int category, int wepId, int material)
 {
     UNUSED int _[6];
     int i;
-    D_800F4538_t* temp_s1 = D_800F4538[1];
+    vs_ShpModel* temp_s1 = vs_battle_shpModels[1];
 
     switch (vs_battle_loadObjectDataState) {
     case 0:
@@ -122,7 +122,7 @@ static void populateDataSlot(int wepId, int material)
     objData.dataType = objectDataLoadWep;
     objData.index = index;
     objData.modelId = wepId;
-    objData.unk4 = vs_battle_characterState->unk48[index];
+    objData.unk4 = vs_battle_characterState->attachmentBuffers[index];
     objData.param.actorSlot = 0;
     objData.unk11 = var_a3;
     objData.material = material;

@@ -85,7 +85,7 @@ void unloadEtm(int);
 void selectEventData(int);
 int getEmptyObjectDataSlot(void);
 int getActorSlotByShpId(int);
-int func_8007CFCC(int);
+int hasScriptedDefeat(int);
 void walkActorToCoordinate(int, SVECTOR*);
 int isActorWalkDone(int);
 int setActorAwake(int, int);

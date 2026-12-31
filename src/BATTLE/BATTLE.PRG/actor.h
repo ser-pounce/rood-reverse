@@ -99,15 +99,18 @@ typedef struct {
     UiMiscRand randomMiscItem;
 } vs_ActorStats;
 
-enum { actorSlotNonCombatant = 0x80 };
+enum { actorSlotNonCombatant = 0x80, actorSlotNone = 0xFF };
+
+enum { actorSpawnIndexNone = 0x80 };
 
 enum ActorRole {
-    actorRoleAshley = 1,
-    actorRoleFriendly = 2,
-    actorRoleEngagedEnemy = 4,
-    actorRoleDisengagedEnemy = 8,
-    actorRoleModelOnly = 0x10, // no battle role
+    actorRoleAshley = 1 << 0,
+    actorRoleFriendly = 1 << 1,
+    actorRoleEngagedEnemy = 1 << 2,
+    actorRoleDisengaged = 1 << 3,
+    actorRoleModelOnly = 1 << 4, // no battle role
     actorRoleCombatant = actorRoleAshley | actorRoleFriendly | actorRoleEngagedEnemy,
+    actorRoleDormant = 1 << 15,
 };
 
 typedef struct {
@@ -255,6 +258,8 @@ typedef union {
     } limbAction;
 } ActorCommandArgs;
 
+enum ActorModelType { actorModelCube, actorModelShp, actorModelDoubleShp };
+
 typedef struct Actor {
     struct Actor* next;
     int slot;
@@ -272,19 +277,19 @@ typedef struct Actor {
     int weaponDrawn;
     u_char interactable;
     u_char equippedWeaponCategory;
-    u_char unk26;
-    u_char unk27;
+    u_char scriptedDefeat;
+    u_char spawnIndex;
     u_char defeated;
-    u_char unk29;
-    u_char unk2A;
-    u_char unk2B;
+    u_char weaponKillCredited;
+    u_char bladeWepId;
+    u_char shieldWepId;
     vs_TilePosition currentTile;
     ActorAiSpawnSettings aiSpawnSettings;
     ActorAiTraits aiTraits;
     vs_ActorStats* stats;
-    int unk40;
-    EntityBase* unk44;
-    void* unk48[2];
+    enum ActorModelType modelType;
+    EntityBase* entity;
+    void* attachmentBuffers[2];
 } Actor;
 
 typedef struct {
@@ -294,19 +299,19 @@ typedef struct {
 
 typedef struct {
     ActorAndStats unk0;
-    D_800F45E0_t unk9B4;
-} ObjectActor_dat;
+    Cube unk9B4;
+} CubeActor_dat;
 
 typedef struct {
     ActorAndStats unk0;
-    D_800F4538_t unk9B4;
-    vs_WepModels unk22B4[2];
+    vs_ShpModel unk9B4;
+    vs_WepModel unk22B4[2];
 } Actor_dat;
 
 typedef struct {
     ActorAndStats unk0;
-    D_800F4538_t unk9B4;
-    D_800F4538_t unk22B4;
+    vs_ShpModel unk9B4;
+    vs_ShpModel unk22B4;
 } ActorExtraShp_dat;
 
 void vs_battle_nop0(vs_ActorStats*);
@@ -327,7 +332,7 @@ int func_8009CC20(int, int);
 int func_8009CFB0(int);
 void func_8009D468(int);
 void func_8009D934(int, int, int);
-void func_8009E634(D_800F4538_t*);
+void func_8009E634(vs_ShpModel*);
 void vs_battle_setActorEdgeHighlight(int, int, EdgeHighlight*, CVECTOR*);
 int vs_battle_setActorAnimation(
     int actorSlot, int animation, int unused, int blendFrames);

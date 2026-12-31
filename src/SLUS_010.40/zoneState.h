@@ -4,7 +4,7 @@
 #include <sys/types.h>
 
 typedef struct {
-    u_char index;
+    u_char spawnIndex;
     u_char hidden;
     short aiState;
     short currentHP;

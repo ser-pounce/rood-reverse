@@ -20,7 +20,7 @@ typedef struct {
     int words[2];
 } func_800B28A8_t;
 
-inline void func_800B26B8(D_800F4538_t* actor, MATRIX* parent, int bone, int saved)
+inline void func_800B26B8(vs_ShpModel* actor, MATRIX* parent, int bone, int saved)
 {
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
 
@@ -38,7 +38,7 @@ inline void func_800B26B8(D_800F4538_t* actor, MATRIX* parent, int bone, int sav
     actor->bones[bone] = scratch->matrix;
 }
 
-void func_800B28A8(D_800F4538_t* actor, MATRIX* camera, int mode)
+void func_800B28A8(vs_ShpModel* actor, MATRIX* camera, int mode)
 {
     UNUSED int _[2];
     func_800B28A8_t header;
@@ -266,7 +266,7 @@ void func_800B28A8(D_800F4538_t* actor, MATRIX* camera, int mode)
     if (actor->unk0.visible
         && (actor->unk0.position.vy < 0x100
             || (actor->unk0.unkF != 0 && getEventState() == eventRunning))) {
-        D_800F4538_t* visual;
+        vs_ShpModel* visual;
         int detailed;
 
         header = *(func_800B28A8_t*)actor;
@@ -278,12 +278,12 @@ void func_800B28A8(D_800F4538_t* actor, MATRIX* camera, int mode)
             scratch->unk38 = actor->unk6EA;
             scratch->tpage = D_800F46A8[actor->unk5BB].tpage;
         } else {
-            *(func_800B28A8_t*)actor = *(func_800B28A8_t*)D_800F4538[mode];
-            scratch->model = D_800F4538[mode]->unk0.unk68;
-            scratch->clut = D_800F4538[mode]->unk6E8;
-            scratch->unk38 = D_800F4538[mode]->unk6EA;
-            scratch->tpage = D_800F46A8[D_800F4538[mode]->unk5BB].tpage;
-            visual = D_800F4538[mode];
+            *(func_800B28A8_t*)actor = *(func_800B28A8_t*)vs_battle_shpModels[mode];
+            scratch->model = vs_battle_shpModels[mode]->unk0.unk68;
+            scratch->clut = vs_battle_shpModels[mode]->unk6E8;
+            scratch->unk38 = vs_battle_shpModels[mode]->unk6EA;
+            scratch->tpage = D_800F46A8[vs_battle_shpModels[mode]->unk5BB].tpage;
+            visual = vs_battle_shpModels[mode];
         }
 
         if (func_800B3A68(actor, actor->bones, -vs_main_nearClip * 4, scratch->model)

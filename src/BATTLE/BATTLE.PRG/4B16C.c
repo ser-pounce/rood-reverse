@@ -712,7 +712,7 @@ static int getShadowTiltAngle(
     return 1;
 }
 
-static void computeShadowScale(D_800F4538_t* actor, u_int baseScale, VECTOR* scale)
+static void computeShadowScale(vs_ShpModel* actor, u_int baseScale, VECTOR* scale)
 {
     // The original sign-extends unkC and unkE before a logical right shift by 1.
     u_int scaleZFactor = logicalHalfOfSigned16(actor->unk1864.unkC);
@@ -726,7 +726,7 @@ static void computeShadowScale(D_800F4538_t* actor, u_int baseScale, VECTOR* sca
         rawZ | (rawPad << 16), (((baseScale * rawX) >> 12) * scaleZFactor) >> 12);
 }
 
-static void setMotionMode(D_800F4538_t* actor, u_char mode)
+static void setMotionMode(vs_ShpModel* actor, u_char mode)
 {
     actor->unk1848.unk0 = mode;
     actor->unk1848.unk1 = 0;
@@ -737,7 +737,7 @@ static void setMotionMode(D_800F4538_t* actor, u_char mode)
 static void setActorOffsetMove(
     int actorSlot, SVECTOR* offset, int speed, int facing, u_char mode)
 {
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
     SVECTOR value = *offset;
 
     actor->unk1848.unk8 = speed;
@@ -749,7 +749,7 @@ static void setActorOffsetMove(
 
 static void setActorTargetVec(int actorSlot, void* target, int facing, u_char modeBits)
 {
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
 
     memcpy(&actor->unk5EC.vec, target, sizeof actor->unk5EC.vec);
     actor->unk5EC.vec.pad = facing;
@@ -921,7 +921,7 @@ void func_800B4594(
     VS_SCRATCH->nextPrim = nextPrim;
 }
 
-void func_800B4B14(D_800F4538_t* actor)
+void func_800B4B14(vs_ShpModel* actor)
 {
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
     int groundY = func_800A6EE8(&actor->unk0.position, 0, 0, 3);
@@ -1238,7 +1238,7 @@ void func_800B5C30(
 
 void func_800B63AC(int actorSlot, vs_TilePosition* target, int speed, int facing)
 {
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
 
     if (actor->unk0.unkA_6 != 0) {
         actor->unk0.unkA_5 = 0;
@@ -1261,7 +1261,7 @@ void func_800B63AC(int actorSlot, vs_TilePosition* target, int speed, int facing
 
 void func_800B6404(int actorSlot, vs_TilePosition* target, int speed, int facing)
 {
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
 
     actor->unk0.unkA_5 = 0;
     actor->unk0.unkA_6 = 1;
@@ -1270,7 +1270,7 @@ void func_800B6404(int actorSlot, vs_TilePosition* target, int speed, int facing
 
 void func_800B6438(int actorSlot, vs_TilePosition* target, int speed, int facing)
 {
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
 
     actor->unk0.unkA_5 = 1;
     actor->unk0.unkA_6 = 1;
@@ -1281,12 +1281,12 @@ void func_800B6438(int actorSlot, vs_TilePosition* target, int speed, int facing
 void func_800B64A8(int actorSlot, int direction, int speed)
 {
     func_800B64CC(actorSlot, direction, speed, direction);
-    D_800F4538[actorSlot]->unk1848.unk0 = 0;
+    vs_battle_shpModels[actorSlot]->unk1848.unk0 = 0;
 }
 
 void func_800B64CC(int actorSlot, int direction, int speed, int facing)
 {
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
     u_int rawDirection = direction;
 
     actor->unk1848.unk4 = direction;
@@ -1299,7 +1299,7 @@ void func_800B64CC(int actorSlot, int direction, int speed, int facing)
 
 void func_800B6500(int actorSlot, SVECTOR* offset)
 {
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
 
     actor->unk1848.unk10 = *offset;
     setMotionMode(actor, 2);
@@ -1318,7 +1318,7 @@ void func_800B653C(int actorSlot, SVECTOR* offset, int speed, int facing)
 
 void func_800B6580(int actorSlot, vs_TilePosition* target, int facing)
 {
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
     u_char childId;
 
     if (actor->unk0.unkB_0 != 0) {
@@ -1354,7 +1354,7 @@ void func_800B65F4(int actorSlot, void* target, int facing)
 
 void func_800B6634(int actorSlot, int facing)
 {
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
     int speed = (actor->unk63C < 128) ? 32 : 128;
 
     turnActorToFacing(actorSlot, facing, speed);

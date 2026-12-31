@@ -29,4 +29,4 @@ typedef struct {
 
 void func_8009C378(func_8009C378_t*, func_8009C378_t*);
 
-void func_800B28A8(D_800F4538_t*, MATRIX*, int);
+void func_800B28A8(vs_ShpModel*, MATRIX*, int);

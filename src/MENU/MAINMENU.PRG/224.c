@@ -23,7 +23,7 @@ void func_800F9A24(int arg0)
     func_800F9A78(arg0);
     func_800F9CB0();
 
-    D_800F4538[1]->unk0.weaponDrawn = 1;
+    vs_battle_shpModels[1]->unk0.weaponDrawn = 1;
 
     vs_battle_setActorAnimation(1, 1, 0, 0);
 }
@@ -31,28 +31,28 @@ void func_800F9A24(int arg0)
 void func_800F9A78(int arg0)
 {
     vs_ObjectData sp10;
-    D_800F4538_t* temp_s0;
-    D_800F4538_t* temp_s2;
+    vs_ShpModel* temp_s0;
+    vs_ShpModel* temp_s2;
     int i;
-    D_800F4538_t* temp_s3;
+    vs_ShpModel* temp_s3;
     void* temp_v0;
 
-    temp_s2 = D_800F4538[arg0];
-    temp_s3 = vs_main_allocHeap(sizeof(D_800F4538_t));
+    temp_s2 = vs_battle_shpModels[arg0];
+    temp_s3 = vs_main_allocHeap(sizeof(vs_ShpModel));
     sp10.dataType = objectDataParseShp;
     sp10.index = 1;
     sp10.modelId = temp_s2->unk6E6;
     sp10.dataAddr = arg0;
     sp10.unk4 = temp_s3;
-    sp10.param.actorSlot = 0xFF;
+    sp10.param.actorSlot = actorSlotNone;
     sp10.variant = temp_s2->unk0.unk10;
     sp10.material = 0;
 
     vs_battle_populateDataSlot(&sp10);
 
     if (temp_s2->unk17FD >= 2) {
-        temp_s0 = D_800F4538[temp_s2->unk17FD];
-        temp_v0 = vs_main_allocHeap(sizeof(D_800F4538_t));
+        temp_s0 = vs_battle_shpModels[temp_s2->unk17FD];
+        temp_v0 = vs_main_allocHeap(sizeof(vs_ShpModel));
         sp10.dataType = objectDataParseShp;
         sp10.index = 16;
         sp10.modelId = temp_s0->unk6E6;
@@ -67,7 +67,7 @@ void func_800F9A78(int arg0)
     }
 
     for (i = 0; i < 2; ++i) {
-        vs_WepModels* temp_s0 = vs_battle_wepModels[(temp_s2->unk0.unkF * 2) + i];
+        vs_WepModel* temp_s0 = vs_battle_wepModels[(temp_s2->unk0.unkF * 2) + i];
         if (temp_s0 != 0) {
             temp_v0 = vs_main_allocHeap(sizeof *temp_s0);
             sp10.dataType = objectDataParseWep;
@@ -105,10 +105,10 @@ void func_800F9CB0(void)
     CVECTOR sp10;
     int new_var;
     EdgeHighlight sp18;
-    D_800F4538_t* temp_s0;
+    vs_ShpModel* temp_s0;
     int i;
 
-    temp_s0 = D_800F4538[1];
+    temp_s0 = vs_battle_shpModels[1];
 
     for (i = 0; i < 2; ++i) {
         if (vs_battle_wepModels[2 + i] != NULL) {
@@ -133,10 +133,10 @@ void func_800F9CB0(void)
     sp18.z = 2;
     sp18.otDepth = 16;
 
-    if (D_800F4538[16] == NULL) {
+    if (vs_battle_shpModels[16] == NULL) {
         vs_battle_setActorEdgeHighlight(1, 1, &sp18, &sp10);
     } else {
-        D_800F4538[16]->unk0.skip = 0;
+        vs_battle_shpModels[16]->unk0.skip = 0;
     }
 
     sp10.r = 0;
@@ -154,14 +154,14 @@ void func_800F9E0C(void)
     void* sp10[2];
     void* temp_s1;
 
-    temp_s1 = D_800F4538[1];
+    temp_s1 = vs_battle_shpModels[1];
     sp10[0] = vs_battle_wepModels[2];
     sp10[1] = vs_battle_wepModels[3];
 
     func_8009CFB0(1);
     vs_main_freeHeap(temp_s1);
 
-    temp_s1 = D_800F4538[16];
+    temp_s1 = vs_battle_shpModels[16];
 
     if (temp_s1 != NULL) {
         func_8009CFB0(0x10);
@@ -181,8 +181,8 @@ int func_800F9EB8(MATRIX* arg0)
 {
     int _[2];
     int i;
-    D_800F4538_t* temp_s1;
-    temp_s1 = D_800F4538[1];
+    vs_ShpModel* temp_s1;
+    temp_s1 = vs_battle_shpModels[1];
 
     if (temp_s1 == NULL) {
         return -1;
@@ -212,7 +212,7 @@ int func_800F9EB8(MATRIX* arg0)
     func_800B28A8(temp_s1, arg0, 0);
 
     if (temp_s1->unk17FD > 1) {
-        func_800AB4F0(D_800F4538[16]);
+        func_800AB4F0(vs_battle_shpModels[16]);
     }
 
     if (temp_s1->unk17FD != 0) {
@@ -238,7 +238,7 @@ int func_800F9EB8(MATRIX* arg0)
 
     for (i = 0; i < 2; ++i) {
         int v = i + 2;
-        vs_WepModels* temp_a0 = vs_battle_wepModels[v];
+        vs_WepModel* temp_a0 = vs_battle_wepModels[v];
 
         if ((temp_a0 != 0) && temp_a0->unk8_4) {
             MATRIX* bone = &temp_s1->bones[temp_a0->unkD];
@@ -263,10 +263,10 @@ int vs_mainMenu_getTileActorOffset(u_int arg0, u_int arg1, int* arg2)
     int i;
     int var_t2 = 0;
     int ret = 0;
-    D_800F45E0_t** var_t0 = D_800F45E0;
+    Cube** var_t0 = vs_battle_cubes;
 
     for (i = 0; i < 16; ++i) {
-        D_800F45E0_t* temp_v1 = var_t0[i];
+        Cube* temp_v1 = var_t0[i];
         if ((var_t0[i] != 0)
             && ((((!var_t0[i]->unk0.skip) && (!temp_v1->unk0.unk9_0))
                     && (temp_v1->unk0.unk1A == 0))
@@ -287,11 +287,11 @@ int vs_mainMenu_getTileActorOffset(u_int arg0, u_int arg1, int* arg2)
 static UNUSED int func_800FA238(u_int arg0, u_int arg1, int arg2)
 {
     int i;
-    D_800F45E0_t** var_t0 = D_800F45E0;
+    Cube** var_t0 = vs_battle_cubes;
     int new_var = arg2 + 0x80;
 
     for (i = 0; i < 16; ++i) {
-        D_800F45E0_t* temp_v1 = var_t0[i];
+        Cube* temp_v1 = var_t0[i];
 
         if (var_t0[i] && !var_t0[i]->unk0.skip && !temp_v1->unk0.unk9_0
             && (temp_v1->unk0.currentTile.x == arg0)
@@ -310,12 +310,12 @@ void func_800FA2CC(void)
     u_short* sp10;
     int i;
     int i_2;
-    D_800F4538_t* temp_s1;
+    vs_ShpModel* temp_s1;
 
-    temp_s1 = D_800F4538[0];
+    temp_s1 = vs_battle_shpModels[0];
 
     for (i = 0; i < 2; ++i) {
-        vs_WepModels* var_a0 = vs_battle_wepModels[i];
+        vs_WepModel* var_a0 = vs_battle_wepModels[i];
 
         if (var_a0 != 0) {
             if (temp_s1->unk0.weaponDrawn) {

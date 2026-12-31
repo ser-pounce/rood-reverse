@@ -2807,7 +2807,7 @@ glabel func_800B5C30
 endlabel func_800B5C30
 
 glabel func_800B63AC
-    la         $v0, D_800F4538
+    la         $v0, vs_battle_shpModels
     sll        $v1, $a0, 2
     addu       $v0, $v1
     lw         $v0, 0x0($v0)
@@ -2832,7 +2832,7 @@ glabel func_800B63AC
 endlabel func_800B63AC
 
 glabel func_800B6404
-    la         $v0, D_800F4538
+    la         $v0, vs_battle_shpModels
     sll        $v1, $a0, 2
     addu       $v0, $v1
     lw         $v0, 0x0($v0)
@@ -2848,7 +2848,7 @@ glabel func_800B6404
 endlabel func_800B6404
 
 glabel func_800B6438
-    la         $v0, D_800F4538
+    la         $v0, vs_battle_shpModels
     sll        $v1, $a0, 2
     addu       $v0, $v1
     lw         $v0, 0x0($v0)
@@ -2891,7 +2891,7 @@ glabel func_800B64A8
 endlabel func_800B64A8
 
 glabel func_800B64CC
-    la         $v0, D_800F4538
+    la         $v0, vs_battle_shpModels
     sll        $v1, $a0, 2
     addu       $v0, $v1
     lw         $v0, 0x0($v0)
@@ -2907,7 +2907,7 @@ glabel func_800B64CC
 endlabel func_800B64CC
 
 glabel func_800B6500
-    la         $v0, D_800F4538
+    la         $v0, vs_battle_shpModels
     sll        $v1, $a0, 2
     addu       $v0, $v1
     lw         $v0, 0x0($v0)
@@ -2929,7 +2929,7 @@ endlabel func_800B6530
 glabel func_800B653C
     or         $t4, $zero, 0x3
   .L800B6540:
-    la         $v0, D_800F4538
+    la         $v0, vs_battle_shpModels
     sll        $v1, $a0, 2
     addu       $v0, $v1
     lw         $v0, 0x0($v0)
@@ -2947,7 +2947,7 @@ glabel func_800B653C
 endlabel func_800B653C
 
 glabel func_800B6580
-    la         $v0, D_800F4538
+    la         $v0, vs_battle_shpModels
     sll        $v1, $a0, 2
     addu       $v0, $v1
     lw         $v0, 0x0($v0)
@@ -2984,7 +2984,7 @@ endlabel func_800B65E8
 glabel func_800B65F4
     or         $t1, $zero, 0x40
   .L800B65F8:
-    la         $v0, D_800F4538
+    la         $v0, vs_battle_shpModels
     sll        $v1, $a0, 2
     addu       $v0, $v1
     lw         $v0, 0x0($v0)
@@ -3001,7 +3001,7 @@ glabel func_800B65F4
 endlabel func_800B65F4
 
 glabel func_800B6634
-    la         $v0, D_800F4538
+    la         $v0, vs_battle_shpModels
     sll        $v1, $a0, 2
     addu       $v0, $v1
     lw         $v0, 0x0($v0)

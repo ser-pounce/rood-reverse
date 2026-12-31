@@ -652,7 +652,7 @@ glabel func_800DEEFC
      sw        $a0, 0xC($a1)
   .L800DF7F4:
     lw         $t0, 0x22C($a0)
-    la         $v1, D_800F4538
+    la         $v1, vs_battle_shpModels
     lw         $t1, 0x4($t0)
     li         $t9, 0x18
     srl        $a2, $t1, 3

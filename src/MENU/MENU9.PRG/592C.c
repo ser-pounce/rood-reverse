@@ -2,6 +2,7 @@
 #include "592C.h"
 #include "src/SLUS_010.40/cd.h"
 #include "src/SLUS_010.40/memory.h"
+#include "src/BATTLE/BATTLE.PRG/actor.h"
 #include "src/BATTLE/BATTLE.PRG/entity.h"
 #include "src/BATTLE/BATTLE.PRG/objectData.h"
 #include "build/src/include/lbas.h"
@@ -196,9 +197,9 @@ void vs_menu9_loadZudFile(int id)
     }
 
     if (modelVariant != 0) {
-        zudBuffer = vs_main_allocHeap(2 * sizeof(D_800F4538_t));
+        zudBuffer = vs_main_allocHeap(2 * sizeof(vs_ShpModel));
     } else {
-        zudBuffer = vs_main_allocHeap(sizeof(D_800F4538_t) + 2 * sizeof(vs_WepModels));
+        zudBuffer = vs_main_allocHeap(sizeof(vs_ShpModel) + 2 * sizeof(vs_WepModel));
     }
 }
 
@@ -219,7 +220,7 @@ int vs_menu9_parseZudFile(void)
         slot.dataAddr = zudData->shpOffset + (u_long)zudData;
         slot.modelId = zudData->characterId;
         slot.unk4 = zudBuffer;
-        slot.param.actorSlot = 0xFF;
+        slot.param.actorSlot = actorSlotNone;
         slot.variant = paletteFlag & 1;
         slot.material = zudData->defaultMaterial;
         vs_battle_populateDataSlot(&slot);
@@ -228,7 +229,7 @@ int vs_menu9_parseZudFile(void)
             slot.dataType = objectDataLoadShp;
             slot.index = 16;
             slot.modelId = variantMap[modelVariant];
-            slot.unk4 = zudBuffer + sizeof(D_800F4538_t);
+            slot.unk4 = zudBuffer + sizeof(vs_ShpModel);
             slot.param.actorSlot = 1;
             slot.unk11 = 0xFC;
             slot.variant = 0;
@@ -240,7 +241,7 @@ int vs_menu9_parseZudFile(void)
                 slot.index = 2;
                 slot.dataAddr = zudData->weaponWepOffset + (u_long)zudData;
                 slot.modelId = zudData->weapon;
-                slot.unk4 = zudBuffer + sizeof(D_800F4538_t);
+                slot.unk4 = zudBuffer + sizeof(vs_ShpModel);
                 slot.param.actorSlot = 1;
                 slot.unk11 = 0xF0;
                 slot.material = zudData->weaponMaterial;
@@ -252,7 +253,7 @@ int vs_menu9_parseZudFile(void)
                 slot.index = 3;
                 slot.dataAddr = zudData->shieldWepOffset + (u_long)zudData;
                 slot.modelId = zudData->shield;
-                slot.unk4 = zudBuffer + sizeof(D_800F4538_t) + sizeof(vs_WepModels);
+                slot.unk4 = zudBuffer + sizeof(vs_ShpModel) + sizeof(vs_WepModel);
                 slot.param.actorSlot = 1;
                 slot.unk11 = 0xF1;
                 slot.material = zudData->shieldMaterial;

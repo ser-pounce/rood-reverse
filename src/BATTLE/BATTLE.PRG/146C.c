@@ -5557,14 +5557,15 @@ int func_80075554(void)
             break;
         case actorCommandTurn:
             setActorLook(i, -4, NULL, 0);
-            func_800B6634(i, actor->commandArgs.s16[0]);
+            func_800B6634(i, actor->commandArgs.turn.facing);
             state = 0;
             break;
         case actorCommandTurnAndLook:
             offset.vx = 0;
-            offset.vy = actor->commandArgs.u16[0];
+            offset.vy = actor->commandArgs.turn.facing;
             setActorLook(i, -3, &offset, -1);
-            func_800B668C(i, actor->commandArgs.s16[0], actor->commandArgs.s16[1]);
+            func_800B668C(
+                i, actor->commandArgs.turn.facing, actor->commandArgs.turn.step);
             state = 0;
             break;
         case actorCommandMoveAtSpeed:

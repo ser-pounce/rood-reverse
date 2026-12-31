@@ -112,8 +112,8 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
 
     case 3:
         actor->command = actorCommandTurn;
-        actor->commandArgs.u16[0] = arg0->unk188 & 0xFFF;
-        actor->commandArgs.u16[1] = arg0->unkBA;
+        actor->commandArgs.turn.facing = arg0->unk188 & 0xFFF;
+        actor->commandArgs.turn.step = arg0->unkBA;
         return;
 
     case 4:
@@ -145,8 +145,8 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
             value = sign * step + model->unk0.unk14;
         }
 
-        actor->commandArgs.u16[0] = value;
-        actor->commandArgs.u16[1] = step;
+        actor->commandArgs.turn.facing = value;
+        actor->commandArgs.turn.step = step;
         return;
 
     case 5:

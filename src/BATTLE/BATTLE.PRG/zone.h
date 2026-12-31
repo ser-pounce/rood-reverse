@@ -1,12 +1,9 @@
 #pragma once
+#include "charInit.h"
 #include "mpd.h"
 #include "src/SLUS_010.40/cd.h"
 #include <sys/types.h>
 #include <libgte.h>
-
-typedef struct {
-    u_char unk0[0x464];
-} ZndEnemy;
 
 typedef struct {
     u_char type;
@@ -52,7 +49,7 @@ typedef struct {
     int zndId;
     vs_CdFile* mpdLbas;
     int zndEnemyCount;
-    ZndEnemy* zndEnemies;
+    vs_CharInitData* zndEnemies;
     vs_CdFile* zudFiles;
     int unk14;
     vs_CdQueueSlot* unk18;

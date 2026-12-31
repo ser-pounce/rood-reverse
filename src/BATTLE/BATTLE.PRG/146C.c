@@ -6258,7 +6258,7 @@ void func_80076F24(int id, vs_CharInitData* arg1, int arg2, int arg3, int arg4, 
     temp_s0 = vs_battle_actors[id];
     temp_s0->slot = id;
     stats = temp_s0->stats;
-    temp_s0->id = arg1->unk2;
+    temp_s0->id = arg1->shpId;
     temp_s0->subType = arg1->subType;
     temp_s0->unk2A = arg2;
     temp_s0->unk2B = arg3;
@@ -6482,7 +6482,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         bladeId = (u_char)init->weapon.blade.wepId;
         shieldId = (u_char)init->shield.base.wepId;
 
-        if (vs_main_actorExtraShp[init->unk2]) {
+        if (vs_main_actorExtraShp[init->shpId]) {
             ActorExtraShp_dat* data = vs_main_allocHeap(sizeof *data);
 
             data->unk0.unk0.stats = &data->unk0.unk50;
@@ -6546,7 +6546,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         object.dataType = 2;
         object.index = id;
         object.dataAddr = zud->model + (u_long)zud;
-        object.modelId = zoneContext.zndEnemies[zudIndex].unk0[2];
+        object.modelId = zoneContext.zndEnemies[zudIndex].shpId;
 
         if ((vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].zndId
                 == zoneContext.zndId)
@@ -6573,11 +6573,11 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         object.material = init->walkType;
         vs_battle_populateDataSlot(&object);
 
-        if (init->unk2 != 127) {
-            if (vs_main_actorExtraShp[init->unk2]) {
+        if (init->shpId != 127) {
+            if (vs_main_actorExtraShp[init->shpId]) {
                 object.dataType = 1;
                 object.index = id + 4;
-                object.modelId = zoneContext.zndEnemies[zudIndex].unk0[2] + 1;
+                object.modelId = zoneContext.zndEnemies[zudIndex].shpId + 1;
                 object.unk4 = actor->unk48[0];
                 object.actorId = id;
                 object.unk11 = 0xFC;
@@ -14994,7 +14994,7 @@ void func_80089114(void)
     vs_TilePosition data;
     MpdEnemy* enemy;
     vs_SavedEnemyState* saved;
-    ZndEnemy* template;
+    vs_CharInitData* template;
     int i;
     int visible;
     u_short param;
@@ -15125,7 +15125,7 @@ void func_80089114(void)
             if (slot == 0) {
                 for (j = 2; j < 10; ++j) {
                     if ((vs_battle_actors[j] == NULL) && (slots[j] == 0)) {
-                        if (vs_main_actorExtraShp[template->unk0[2]] != 0) {
+                        if (vs_main_actorExtraShp[template->shpId] != 0) {
                             if ((vs_battle_actors[j + 4] != NULL)
                                 || (slots[j + 4] != 0)) {
                                 continue;
@@ -15149,7 +15149,7 @@ void func_80089114(void)
                     zoneContext.unk14 = 0;
                     return;
                 }
-            } else if (vs_main_actorExtraShp[template->unk0[2]] != 0) {
+            } else if (vs_main_actorExtraShp[template->shpId] != 0) {
                 if ((vs_battle_actors[slot + 4] == NULL) && (slots[slot + 4] == 0)) {
                     slots[slot + 4] = 1;
                 } else {
@@ -15173,7 +15173,7 @@ void func_80089114(void)
                     data.extra = enemy->height * 64;
                     func_800774FC(slot, 0x7F, 0, 0, 0, 0, &data, param);
                 } else {
-                    func_800775C0(slot, enemy, (vs_CharInitData*)template, param);
+                    func_800775C0(slot, enemy, template, param);
                 }
             }
         } else {

@@ -23,7 +23,7 @@ typedef struct {
 
 typedef struct {
     u_short subType;
-    u_char unk2;
+    u_char shpId;
     u_int reach : 5;
     u_int enemyClass : 3;
     char name[24];

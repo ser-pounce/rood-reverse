@@ -173,7 +173,7 @@ void func_800E5998(void)
 
 void func_800E5A74(int* arg0, ActorAiSpawnSettings* arg1)
 {
-    *arg0 = ((u_short)(arg1->unk34_0 & 0xFFE) << 20) | (*arg0 & 0x1FFFFF);
+    *arg0 = ((u_short)(arg1->traitOverride & 0xFFE) << 20) | (*arg0 & 0x1FFFFF);
 }
 
 void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
@@ -395,7 +395,7 @@ int func_800E6178(vs_Actor* actor, short arg1)
 
     func_800E6828(state);
     state->unkB3 = MAX(state->unk226, state->unk227);
-    isOverridden = actor->aiSpawnSettings.unk34_0 & 1;
+    isOverridden = actor->aiSpawnSettings.traitOverride & 1;
     traits = actor->aiTraits;
 
     if (isOverridden) {

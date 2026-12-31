@@ -8,10 +8,7 @@
 
 static void setCommandTile(Actor* actor, vs_TilePosition* tile)
 {
-    actor->commandArgs.u8[0] = tile->x;
-    actor->commandArgs.u8[1] = tile->surface;
-    actor->commandArgs.u8[2] = tile->z;
-    actor->commandArgs.u8[3] = tile->extra;
+    actor->commandArgs.tileMove.tile = *tile;
 }
 
 static int isCornerBlocked(func_800E78F4_t* arg0, int dx, int dz, int checkHeight)
@@ -238,7 +235,7 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
             return;
         }
 
-        actor->commandArgs.s32[1] = speed;
+        actor->commandArgs.tileMove.speed = speed;
 
         if ((actor->id != 0) && (arg0->unk170.surface == 0)) {
             func_800E4C1C(arg0->unk170.x, arg0->unk170.z);

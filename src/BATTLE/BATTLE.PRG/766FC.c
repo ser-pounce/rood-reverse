@@ -175,9 +175,9 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
     case 9:
     case 10:
         actor->command = arg1 == 9 ? actorCommandFlySlow : actorCommandFlyFast;
-        actor->commandArgs.u16[0] = arg0->unk17C;
-        actor->commandArgs.u16[1] = arg0->unk184;
-        actor->commandArgs.u16[2] = arg0->unk180;
+        actor->commandArgs.direction.vx = arg0->unk17C;
+        actor->commandArgs.direction.vy = arg0->unk184;
+        actor->commandArgs.direction.vz = arg0->unk180;
         return;
 
     case 11:
@@ -190,9 +190,9 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
         actor->command = actorCommandTakeOff;
         worldX = arg0->unk170.x * 128 + 64;
         worldZ = arg0->unk170.z * 128 + 64;
-        actor->commandArgs.u16[0] = worldX;
-        actor->commandArgs.u16[1] = func_800E42D4(worldX, worldZ) + arg0->unkBE;
-        actor->commandArgs.u16[2] = worldZ;
+        actor->commandArgs.position.vx = worldX;
+        actor->commandArgs.position.vy = func_800E42D4(worldX, worldZ) + arg0->unkBE;
+        actor->commandArgs.position.vz = worldZ;
         return;
 
     case 13:

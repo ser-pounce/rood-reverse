@@ -5683,7 +5683,7 @@ int func_80075554(void)
                 state = actor->stats->walkSpeed << 12;
             }
 
-            VectorNormalSS((SVECTOR*)actor->commandArgs.s16, &offset);
+            VectorNormalSS(&actor->commandArgs.direction, &offset);
 
             if (actor->targetActorId >= actorTargetNone) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
@@ -5706,7 +5706,7 @@ int func_80075554(void)
                 state = actor->stats->walkSpeed << 12;
             }
 
-            VectorNormalSS((SVECTOR*)actor->commandArgs.s16, &offset);
+            VectorNormalSS(&actor->commandArgs.direction, &offset);
 
             if (actor->targetActorId >= actorTargetNone) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
@@ -5753,9 +5753,9 @@ int func_80075554(void)
             break;
         case actorCommandTakeOff:
             if (actor->targetActorId >= actorTargetNone) {
-                offset.vx = actor->commandArgs.s16[0] / ONE - position.position.vx;
-                offset.vy = actor->commandArgs.s16[1] / ONE - position.position.vy;
-                offset.vz = actor->commandArgs.s16[2] / ONE - position.position.vz;
+                offset.vx = actor->commandArgs.position.vx / ONE - position.position.vx;
+                offset.vy = actor->commandArgs.position.vy / ONE - position.position.vy;
+                offset.vz = actor->commandArgs.position.vz / ONE - position.position.vz;
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
                 vs_battle_getActorPosition(actor->targetActorId, &target);
@@ -5764,7 +5764,7 @@ int func_80075554(void)
                       + 0x800;
             }
 
-            func_800B65F4(i, actor->commandArgs.s32, angle);
+            func_800B65F4(i, &actor->commandArgs.position, angle);
             state = commandStateExecuting;
             break;
         case actorCommandLand:

@@ -213,6 +213,8 @@ typedef struct Actor {
             vs_TilePosition tile;
             int facing;
         } teleport;
+        SVECTOR direction;
+        SVECTOR position;
     } commandArgs;
     u_short id;
     u_short actorTypeId;

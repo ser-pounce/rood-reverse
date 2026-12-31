@@ -289,7 +289,7 @@ typedef struct Actor {
     vs_ActorStats* stats;
     enum ActorModelType modelType;
     EntityBase* entity;
-    void* unk48[2];
+    void* attachmentBuffers[2];
 } Actor;
 
 typedef struct {

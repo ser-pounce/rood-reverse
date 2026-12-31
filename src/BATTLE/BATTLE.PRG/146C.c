@@ -6369,7 +6369,7 @@ void setActorWeaponModel(
             sp10.dataType = objectDataLoadWep;
             sp10.index = temp_s0;
             sp10.modelId = wepId;
-            sp10.unk4 = actor->unk48[isShield];
+            sp10.unk4 = actor->attachmentBuffers[isShield];
             sp10.param.actorSlot = actorSlot;
             if (isShield == 0) {
                 sp10.unk11 = 0xF0;
@@ -6412,8 +6412,8 @@ Actor_dat* func_80077240(int arg0, int arg1, int bladeWepId, int bladeMaterial,
         temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
         temp_v0->unk0.unk0.modelType = actorModelShp;
         temp_v0->unk0.unk0.entity = &temp_v0->unk9B4.unk0;
-        temp_v0->unk0.unk0.unk48[0] = &temp_v0->unk22B4[0];
-        temp_v0->unk0.unk0.unk48[1] = &temp_v0->unk22B4[1];
+        temp_v0->unk0.unk0.attachmentBuffers[0] = &temp_v0->unk22B4[0];
+        temp_v0->unk0.unk0.attachmentBuffers[1] = &temp_v0->unk22B4[1];
 
         if (bladeWepId != 0) {
             for (i = 1; i < 11; ++i) {
@@ -6506,7 +6506,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
             data->unk0.unk0.stats = &data->unk0.unk50;
             data->unk0.unk0.modelType = actorModelDoubleShp;
             data->unk0.unk0.entity = &data->unk9B4.unk0;
-            data->unk0.unk0.unk48[0] = &data->unk22B4;
+            data->unk0.unk0.attachmentBuffers[0] = &data->unk22B4;
             actor = &data->unk0.unk0;
         } else {
             Actor_dat* data = vs_main_allocHeap(sizeof *data);
@@ -6514,8 +6514,8 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
             data->unk0.unk0.stats = &data->unk0.unk50;
             data->unk0.unk0.modelType = actorModelShp;
             data->unk0.unk0.entity = &data->unk9B4.unk0;
-            data->unk0.unk0.unk48[0] = &data->unk22B4[0];
-            data->unk0.unk0.unk48[1] = &data->unk22B4[1];
+            data->unk0.unk0.attachmentBuffers[0] = &data->unk22B4[0];
+            data->unk0.unk0.attachmentBuffers[1] = &data->unk22B4[1];
             actor = &data->unk0.unk0;
         }
 
@@ -6596,7 +6596,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
                 object.dataType = objectDataLoadShp;
                 object.index = actorSlot + 4;
                 object.modelId = zoneContext.zndEnemies[zudIndex].shpId + 1;
-                object.unk4 = actor->unk48[0];
+                object.unk4 = actor->attachmentBuffers[0];
                 object.param.actorSlot = actorSlot;
                 object.unk11 = 0xFC;
                 object.variant = 0;
@@ -6607,7 +6607,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
                     object.index = actorSlot * 2;
                     object.dataAddr = zud->blade + (u_long)zud;
                     object.modelId = bladeId;
-                    object.unk4 = actor->unk48[0];
+                    object.unk4 = actor->attachmentBuffers[0];
                     object.param.actorSlot = actorSlot;
                     object.unk11 = 0xF0;
                     object.material = init->weapon.material;
@@ -6619,7 +6619,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
                     object.index = actorSlot * 2 + 1;
                     object.dataAddr = zud->shield + (u_long)zud;
                     object.modelId = shieldId;
-                    object.unk4 = actor->unk48[1];
+                    object.unk4 = actor->attachmentBuffers[1];
                     object.param.actorSlot = actorSlot;
                     object.unk11 = 0xF1;
                     object.material = init->shield.material;
@@ -9041,8 +9041,8 @@ int spawnModelActor(u_int actorSlot, int modelId, vs_TilePosition* tile)
             temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
             temp_v0->unk0.unk0.modelType = actorModelShp;
             temp_v0->unk0.unk0.entity = &temp_v0->unk9B4.unk0;
-            temp_v0->unk0.unk0.unk48[0] = &temp_v0->unk22B4[0];
-            temp_v0->unk0.unk0.unk48[1] = &temp_v0->unk22B4[1];
+            temp_v0->unk0.unk0.attachmentBuffers[0] = &temp_v0->unk22B4[0];
+            temp_v0->unk0.unk0.attachmentBuffers[1] = &temp_v0->unk22B4[1];
             func_80076D50(actorSlot, modelId, 0, 0, 6);
             s0 = func_80077078(&temp_v0->unk0.unk0, actorSlot, modelId, tile, 0);
             func_800E6178(*temp_s1, -1);

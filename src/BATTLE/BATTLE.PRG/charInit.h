@@ -17,13 +17,13 @@ typedef struct {
     signed char types[4];
     signed char affinities[8];
     LimbActionInit actions[4];
-    ArmorIntermediate unk20;
+    ArmorIntermediate armor;
     char dpSplash[6];
     char unk5A[2];
 } LimbInit;
 
 typedef struct {
-    u_short subType;
+    u_short actorTypeId;
     u_char shpId;
     u_int reach : 5;
     u_int enemyClass : 3;
@@ -42,10 +42,9 @@ typedef struct {
     ActorAiTraits aiTraits;
     char movementLimbs[2];
     char defaultTargetLimb;
-    char unk33;
     vs_WeaponIntermediate weapon;
     vs_ShieldIntermediate shield;
     AccessoryIntermediate accessory;
     LimbInit limbs[6];
-    int mpdIdentifer;
+    int zudIndex;
 } vs_CharInitData;

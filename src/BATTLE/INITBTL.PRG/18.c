@@ -45,7 +45,7 @@ static void func_800F9CCC(void);
 // Defaulted elements deliberately omitted for brevity, refer to the definition of
 // vs_CharInitData if you need to modify these.
 static vs_CharInitData D_800FAB18 = {
-    .subType           = 174,
+    .actorTypeId       = 174,
     .reach             = 7,
     .name              = "Ashley|>6|Riot\0",
     .hp                = 250,
@@ -114,7 +114,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 2},
                 {.index = 3},
             },
-            .unk20 = {
+            .armor = {
                 .equip = {
                     .id           = 191,
                     .subId        = 65,
@@ -139,7 +139,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 2},
                 {.index = 3},
             },
-            .unk20 = {
+            .armor = {
                 .equip = {
                     .id           = 191,
                     .subId        = 65,
@@ -164,7 +164,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 2},
                 {.index = 3},
             },
-            .unk20 = {
+            .armor = {
                 .equip = {
                     .id           = 143,
                     .subId        = 17,
@@ -188,7 +188,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 2},
                 {.index = 3},
             },
-            .unk20 = {
+            .armor = {
                 .equip = {
                     .id           = 159,
                     .subId        = 33,
@@ -213,7 +213,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 2},
                 {.index = 3},
             },
-            .unk20 = {
+            .armor = {
                 .equip = {
                     .id           = 175,
                     .subId        = 49,

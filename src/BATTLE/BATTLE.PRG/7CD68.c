@@ -243,7 +243,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     arg0->unkCC.x = actor->aiSpawnSettings.unk30_22;
     arg0->unkCC.z = actor->aiSpawnSettings.unk30_27;
 
-    if (actor->subType == 172 || actor->subType == 173) {
+    if (actor->actorTypeId == 172 || actor->actorTypeId == 173) {
         arg0->unk68 = func_800E7F8C;
         arg0->unk19 = 1;
         func_800E7660(arg0);

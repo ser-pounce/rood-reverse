@@ -640,7 +640,7 @@ void func_800E7454(Actor* actor)
         D_800F5878[slot] = NULL;
     }
 
-    if (actor->subType == 172 || actor->subType == 173) {
+    if (actor->actorTypeId == 172 || actor->actorTypeId == 173) {
         vs_main_freeHeap(D_800F5920);
         D_800F5920 = NULL;
     }

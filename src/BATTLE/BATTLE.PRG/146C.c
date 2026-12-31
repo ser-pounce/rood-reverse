@@ -1454,7 +1454,7 @@ void dropLoot(Actor* enemy)
 
 void updateEnemyKills(Actor* enemy)
 {
-    u_int subType = enemy->subType;
+    u_int actorTypeId = enemy->actorTypeId;
 
     if ((enemy->stats != NULL) && (enemy->role == actorRoleEngagedEnemy)) {
 
@@ -1481,8 +1481,8 @@ void updateEnemyKills(Actor* enemy)
         }
     }
 
-    if (subType < 256) {
-        vs_main_scoredata.enemyKillFlags[subType / 32] |= 1 << (subType % 32);
+    if (actorTypeId < 256) {
+        vs_main_scoredata.enemyKillFlags[actorTypeId / 32] |= 1 << (actorTypeId % 32);
     }
 }
 
@@ -6135,7 +6135,7 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
             stats->limbs[i].affinities[j] = init->limbs[i].affinities[j];
         }
 
-        applyArmorStats(&stats->limbs[i].armor, &init->limbs[i].unk20);
+        applyArmorStats(&stats->limbs[i].armor, &init->limbs[i].armor);
     }
 
     vs_battle_nop0(stats);
@@ -6181,7 +6181,7 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
 
     temp_s1->slot = id;
     temp_s1->id = arg1;
-    temp_s1->subType = 0;
+    temp_s1->actorTypeId = 0;
     temp_s1->unk2A = arg2;
     temp_s1->unk2B = arg3;
     temp_s1->weaponDrawn = 0;
@@ -6259,7 +6259,7 @@ void func_80076F24(int id, vs_CharInitData* arg1, int arg2, int arg3, int arg4, 
     temp_s0->slot = id;
     stats = temp_s0->stats;
     temp_s0->id = arg1->shpId;
-    temp_s0->subType = arg1->subType;
+    temp_s0->actorTypeId = arg1->actorTypeId;
     temp_s0->unk2A = arg2;
     temp_s0->unk2B = arg3;
     temp_s0->weaponDrawn = 0;
@@ -6478,7 +6478,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
     int height;
 
     if (vs_battle_actors[id] == NULL) {
-        zudIndex = init->mpdIdentifer;
+        zudIndex = init->zudIndex;
         bladeId = (u_char)init->weapon.blade.wepId;
         shieldId = (u_char)init->shield.base.wepId;
 

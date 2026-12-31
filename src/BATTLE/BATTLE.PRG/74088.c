@@ -870,7 +870,7 @@ void func_800DE3E4(func_800E78F4_t* arg0)
         vs_battle_setStateFlag(0xA6, 5);
     }
 
-    if (D_800F5920->unk16 && self->subType - 172 < 2u) {
+    if (D_800F5920->unk16 && self->actorTypeId - 172 < 2u) {
         D_800F5920->unk17 = arg0->unk470;
         arg0->unk470 = 0;
     }

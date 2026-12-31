@@ -167,7 +167,7 @@ typedef struct Actor {
         u_char u8[12];
     } commandArgs;
     u_short id;
-    u_short subType;
+    u_short actorTypeId;
     u_short role;
     u_char unk1E;
     u_char unk1F;

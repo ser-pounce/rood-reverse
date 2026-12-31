@@ -5957,7 +5957,7 @@ void func_8007647C(int arg0, int arg1)
         stats->isIndestructible = 1;
     }
     temp_s1->spawnIndex = actorSpawnIndexNone;
-    temp_s1->unk29 = 0;
+    temp_s1->weaponKillCredited = 0;
     temp_s1->defeated = 0;
     stats->actorSlot = actorSlotNonCombatant;
 }
@@ -6259,7 +6259,7 @@ void func_80076D50(u_int actorSlot, int arg1, int arg2, int arg3, int arg4)
     stats->isIndestructible = 0;
     stats->weapon.range.angle = 0;
     temp_s1->spawnIndex = actorSpawnIndexNone;
-    temp_s1->unk29 = 0;
+    temp_s1->weaponKillCredited = 0;
     temp_s1->defeated = 0;
     stats->actorSlot = actorSlotNonCombatant;
 }
@@ -6671,7 +6671,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
         actor->disposition = spawn->disposition;
         actor->initialPose = spawn->initialPose;
         actor->spawnIndex = spawn->index;
-        actor->unk29 = 0;
+        actor->weaponKillCredited = 0;
         actor->defeated = 0;
         actor->stats->miscItems[0].id = spawn->itemIds[0];
         actor->stats->miscItems[0].count = spawn->itemCounts[0];
@@ -13111,9 +13111,9 @@ void func_80085390(
         && (vs_battle_actors[arg2->affected.actor.slot]->stats->currentHP
             <= arg2->affected.actor.hp)
         && (arg2->affected.actor.slot != 0)
-        && (vs_battle_actors[arg2->affected.actor.slot]->unk29 == 0)) {
+        && (vs_battle_actors[arg2->affected.actor.slot]->weaponKillCredited == 0)) {
         int temp_s0;
-        vs_battle_actors[arg2->affected.actor.slot]->unk29 = 1;
+        vs_battle_actors[arg2->affected.actor.slot]->weaponKillCredited = 1;
         temp_s0 = vs_battle_characterState->equippedWeaponCategory % 10;
         if ((getStateFlag(0x82) >= 0xA) && (vs_main_artsStatus.artsLearned[temp_s0] < 4)
             && (vs_main_artsStatus.kills.weaponCategories[temp_s0]

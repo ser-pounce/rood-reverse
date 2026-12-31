@@ -876,7 +876,7 @@ int func_800E4CF4(func_800E78F4_t* state, func_800DCAA0_t* entry, int id)
 int func_800E4DF8(func_800E78F4_t* state, int limb, int index)
 {
     vs_ActorStats* stats = state->unk54->stats;
-    vs_Action* action = &vs_main_actions[stats->limbActions[limb][index].id];
+    vs_Action* action = &vs_main_actions[stats->limbActions[limb][index].actionId];
     int usable = 0;
 
     if (stats->limbs[limb].hp >= 2

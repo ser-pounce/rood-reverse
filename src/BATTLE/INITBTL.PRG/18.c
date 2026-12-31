@@ -109,7 +109,7 @@ static vs_CharInitData D_800FAB18 = {
         {
             .hp = 200,
             .actions = {
-                {.id = 1},
+                {.actionId = 1},
                 {.index = 1},
                 {.index = 2},
                 {.index = 3},
@@ -134,7 +134,7 @@ static vs_CharInitData D_800FAB18 = {
         {
             .hp = 200,
             .actions = {
-                {.id = 1},
+                {.actionId = 1},
                 {.index = 1},
                 {.index = 2},
                 {.index = 3},

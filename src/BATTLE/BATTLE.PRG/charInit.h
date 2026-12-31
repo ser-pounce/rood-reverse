@@ -5,8 +5,8 @@
 #include <libgte.h>
 
 typedef struct {
-    u_short id;
-    char unk2;
+    u_short actionId;
+    char spSeqId;
     char index;
 } LimbActionInit;
 
@@ -19,7 +19,7 @@ typedef struct {
     LimbActionInit actions[4];
     ArmorIntermediate armor;
     char dpSplash[6];
-    char unk5A[2];
+    UNUSED char _[2];
 } LimbInit;
 
 typedef struct {

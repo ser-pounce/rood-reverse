@@ -3835,13 +3835,13 @@ void func_8007138C(void)
             object.modelId =
                 actor->stats
                     ->limbActions[actor->commandArgs.u16[0]][actor->commandArgs.u16[1]]
-                    .unk2_4;
+                    .spSeqId;
         } else if (object.index) {
             object.actorId = 5;
             object.modelId =
                 actor->stats
                     ->limbActions[actor->commandArgs.u16[0]][actor->commandArgs.u16[1]]
-                    .unk2_4;
+                    .spSeqId;
         } else {
             object.actorId = 4;
             object.modelId = (action->actionIndex - 184) % 4;
@@ -5801,7 +5801,7 @@ int func_80075554(void)
             state =
                 actor->stats
                     ->limbActions[actor->commandArgs.u16[0]][actor->commandArgs.u16[1]]
-                    .id;
+                    .actionId;
 
             if (state == 0) {
                 state = 1;
@@ -6142,9 +6142,9 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
 
     for (i = 0; i < 6; ++i) {
         for (j = 0; j < 4; ++j) {
-            stats->limbActions[i][j].id = init->limbs[i].actions[j].id;
+            stats->limbActions[i][j].actionId = init->limbs[i].actions[j].actionId;
             stats->limbActions[i][j].index = init->limbs[i].actions[j].index;
-            stats->limbActions[i][j].unk2_4 = init->limbs[i].actions[j].unk2;
+            stats->limbActions[i][j].spSeqId = init->limbs[i].actions[j].spSeqId;
             stats->limbActions[i][j].unk3 = 1;
         }
     }

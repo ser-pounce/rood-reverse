@@ -113,7 +113,7 @@ void func_800E5710(func_800E78F4_t* arg0)
 
     for (row = 0; row < 6; ++row) {
         for (column = 0; column < 4; ++column) {
-            int id = arg0->unk5C->limbActions[row][column].id;
+            int id = arg0->unk5C->limbActions[row][column].actionId;
             vs_Action* action = &vs_main_actions[id];
             func_800DD604_t* entry = &arg0->unk230[row][column];
             int mask = 1 << action->unk2_4;

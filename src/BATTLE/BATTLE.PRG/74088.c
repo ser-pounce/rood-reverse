@@ -397,7 +397,7 @@ void func_800DD604(func_800E78F4_t* arg0)
 
     for (row = 0; row < 6; ++row) {
         for (col = 0; col < 4; ++col) {
-            int action = stats->limbActions[row][col].id;
+            int action = stats->limbActions[row][col].actionId;
             func_800DD604_t* config = &arg0->unk230[row][col];
             func_800DCAA0_t2 flags;
 
@@ -484,7 +484,7 @@ void func_800DD918(func_800E78F4_t* arg0, int arg1)
 
     for (row = 0; row < 6; ++row) {
         for (col = 0; col < 4; ++col) {
-            int action = arg0->unk5C->limbActions[row][col].id;
+            int action = arg0->unk5C->limbActions[row][col].actionId;
             func_800DD604_t* config = &arg0->unk230[row][col];
             vs_Action* info = &vs_main_actions[action];
             int flag;
@@ -760,7 +760,7 @@ void func_800DE3E4(func_800E78F4_t* arg0)
     for (row = 0; row < 6; ++row) {
         for (column = 0; column < 4; ++column) {
             for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
-                D_800F5904[actor->slot][stats->limbActions[row][column].id] = 0;
+                D_800F5904[actor->slot][stats->limbActions[row][column].actionId] = 0;
             }
         }
     }

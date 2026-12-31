@@ -11,9 +11,9 @@ typedef struct {
 } ActorSubModel;
 
 typedef struct {
-    u_short id;
+    u_short actionId;
     char index : 4;
-    char unk2_4 : 4;
+    char spSeqId : 4;
     char unk3;
 } ActorLimbAction;
 

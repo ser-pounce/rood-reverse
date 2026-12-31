@@ -6215,7 +6215,7 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
         }
     }
 
-    temp_s1->unk24 = arg4 & 0x1C;
+    temp_s1->interactable = arg4 & 0x1C;
     temp_s1->currentTile.extra = 0;
     temp_s1->currentTile.z = 0;
     temp_s1->currentTile.surface = 0;
@@ -6300,7 +6300,7 @@ void func_80076F24(int id, vs_CharInitData* arg1, int arg2, int arg3, int arg4, 
         temp_s0->unk26 = 0;
     }
 
-    temp_s0->unk24 = arg4 & 0x1C;
+    temp_s0->interactable = arg4 & 0x1C;
     temp_s0->commandState = commandStateNone;
     temp_s0->currentTile.extra = 0;
     temp_s0->currentTile.z = 0;
@@ -7600,7 +7600,9 @@ void vs_battle_exec(void)
                                 } else if (!(status & 0x3F4000)) {
                                     i = func_800A3760(0, 0xA0, 0x80);
 
-                                    if ((i >= 0) && (vs_battle_actors[i]->unk24 == 4)
+                                    if ((i >= 0)
+                                        && (vs_battle_actors[i]->interactable
+                                            == actorInteractable)
                                         && (requestEvent(eventTriggerInteract, 0, i, 0)
                                             == eventRequestMade)) {
                                         func_80073898();

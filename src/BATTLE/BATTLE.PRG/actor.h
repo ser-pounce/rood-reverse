@@ -207,6 +207,8 @@ enum ActorPose {
     actorPoseRouse = 3,
 };
 
+enum { actorInteractable = 4 };
+
 typedef union {
     struct {
         vs_TilePosition tile;
@@ -268,7 +270,7 @@ typedef struct Actor {
     u_char disposition;
     u_char initialPose;
     int weaponDrawn;
-    u_char unk24;
+    u_char interactable;
     u_char equippedWeaponCategory;
     u_char unk26;
     u_char unk27;

@@ -215,6 +215,11 @@ typedef struct Actor {
         } teleport;
         SVECTOR direction;
         SVECTOR position;
+        struct {
+            int x;
+            int z;
+            int y;
+        } point;
     } commandArgs;
     u_short id;
     u_short actorTypeId;

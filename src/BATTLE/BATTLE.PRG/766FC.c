@@ -167,9 +167,9 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
 
     case 8:
         actor->command = actorCommandMoveToPoint;
-        actor->commandArgs.s32[0] = arg0->unk17C;
-        actor->commandArgs.s32[1] = arg0->unk180;
-        actor->commandArgs.s32[2] = arg0->unk184;
+        actor->commandArgs.point.x = arg0->unk17C;
+        actor->commandArgs.point.z = arg0->unk180;
+        actor->commandArgs.point.y = arg0->unk184;
         return;
 
     case 9:

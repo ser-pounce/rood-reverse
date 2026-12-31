@@ -5721,9 +5721,9 @@ int func_80075554(void)
             state = 0;
             break;
         case actorCommandMoveToPoint:
-            offset.vx = actor->commandArgs.s32[0] / ONE - position.position.vx;
-            offset.vy = actor->commandArgs.s32[2] / ONE - position.position.vy;
-            offset.vz = actor->commandArgs.s32[1] / ONE - position.position.vz;
+            offset.vx = actor->commandArgs.point.x / ONE - position.position.vx;
+            offset.vy = actor->commandArgs.point.y / ONE - position.position.vy;
+            offset.vz = actor->commandArgs.point.z / ONE - position.position.vz;
 
             if (actor->targetActorId >= actorTargetNone) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;

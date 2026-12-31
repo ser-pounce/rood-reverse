@@ -355,8 +355,8 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
 
     arg0->unk9C = tile;
     actor->command = actorCommandNudge;
-    actor->commandArgs.s32[0] = pushX * ONE;
-    actor->commandArgs.s32[1] = pushZ * ONE;
+    actor->commandArgs.nudge.x = pushX * ONE;
+    actor->commandArgs.nudge.z = pushZ * ONE;
 }
 
 #endif

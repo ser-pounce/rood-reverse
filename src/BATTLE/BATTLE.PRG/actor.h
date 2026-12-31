@@ -220,6 +220,11 @@ typedef struct Actor {
             int z;
             int y;
         } point;
+        struct {
+            int x;
+            int z;
+            int y;
+        } nudge;
     } commandArgs;
     u_short id;
     u_short actorTypeId;

@@ -5399,52 +5399,52 @@ int func_800751B8(int arg0, vs_ActorPosition* arg1)
 
 void func_800753F8(Actor* arg0, SVECTOR* arg1)
 {
-    if (arg0->commandArgs.s32[0] < 0) {
-        if (arg0->commandArgs.s32[0] >= -0x7FFF) {
-            arg1->vx = arg0->commandArgs.s32[0] / ONE;
-            arg0->commandArgs.s32[0] = 0;
+    if (arg0->commandArgs.nudge.x < 0) {
+        if (arg0->commandArgs.nudge.x >= -0x7FFF) {
+            arg1->vx = arg0->commandArgs.nudge.x / ONE;
+            arg0->commandArgs.nudge.x = 0;
         } else {
             arg1->vx = -8;
-            arg0->commandArgs.s32[0] += 0x8000;
+            arg0->commandArgs.nudge.x += 0x8000;
         }
-    } else if (arg0->commandArgs.s32[0] <= 0x7FFF) {
-        arg1->vx = arg0->commandArgs.s32[0] / ONE;
-        arg0->commandArgs.s32[0] = 0;
+    } else if (arg0->commandArgs.nudge.x <= 0x7FFF) {
+        arg1->vx = arg0->commandArgs.nudge.x / ONE;
+        arg0->commandArgs.nudge.x = 0;
     } else {
         arg1->vx = 8;
-        arg0->commandArgs.s32[0] -= 0x8000;
+        arg0->commandArgs.nudge.x -= 0x8000;
     }
 
-    if (arg0->commandArgs.s32[1] < 0) {
-        if (arg0->commandArgs.s32[1] >= -0x7FFF) {
-            arg1->vz = arg0->commandArgs.s32[1] / ONE;
-            arg0->commandArgs.s32[1] = 0;
+    if (arg0->commandArgs.nudge.z < 0) {
+        if (arg0->commandArgs.nudge.z >= -0x7FFF) {
+            arg1->vz = arg0->commandArgs.nudge.z / ONE;
+            arg0->commandArgs.nudge.z = 0;
         } else {
             arg1->vz = -8;
-            arg0->commandArgs.s32[1] += 0x8000;
+            arg0->commandArgs.nudge.z += 0x8000;
         }
-    } else if (arg0->commandArgs.s32[1] <= 0x7FFF) {
-        arg1->vz = arg0->commandArgs.s32[1] / ONE;
-        arg0->commandArgs.s32[1] = 0;
+    } else if (arg0->commandArgs.nudge.z <= 0x7FFF) {
+        arg1->vz = arg0->commandArgs.nudge.z / ONE;
+        arg0->commandArgs.nudge.z = 0;
     } else {
         arg1->vz = 8;
-        arg0->commandArgs.s32[1] -= 0x8000;
+        arg0->commandArgs.nudge.z -= 0x8000;
     }
 
-    if (arg0->commandArgs.s32[2] < 0) {
-        if (arg0->commandArgs.s32[2] >= -0x7FFF) {
-            arg1->vy = arg0->commandArgs.s32[2] / ONE;
-            arg0->commandArgs.s32[2] = 0;
+    if (arg0->commandArgs.nudge.y < 0) {
+        if (arg0->commandArgs.nudge.y >= -0x7FFF) {
+            arg1->vy = arg0->commandArgs.nudge.y / ONE;
+            arg0->commandArgs.nudge.y = 0;
         } else {
             arg1->vy = -8;
-            arg0->commandArgs.s32[2] += 0x8000;
+            arg0->commandArgs.nudge.y += 0x8000;
         }
-    } else if (arg0->commandArgs.s32[2] <= 0x7FFF) {
-        arg1->vy = arg0->commandArgs.s32[2] / ONE;
-        arg0->commandArgs.s32[2] = 0;
+    } else if (arg0->commandArgs.nudge.y <= 0x7FFF) {
+        arg1->vy = arg0->commandArgs.nudge.y / ONE;
+        arg0->commandArgs.nudge.y = 0;
     } else {
         arg1->vy = 8;
-        arg0->commandArgs.s32[2] -= 0x8000;
+        arg0->commandArgs.nudge.y -= 0x8000;
     }
 }
 
@@ -5488,7 +5488,7 @@ int func_80075554(void)
             case actorCommandNudge:
                 func_800753F8(actor, &offset);
                 func_800B6500(i, &offset);
-                state = ((actor->commandArgs.s32[0] | actor->commandArgs.s32[1]
+                state = ((actor->commandArgs.nudge.x | actor->commandArgs.nudge.z
                              | (vs_battle_getActorFlags(i) & 0x4000))
                             != 0)
                      << 6;
@@ -5654,7 +5654,7 @@ int func_80075554(void)
         case actorCommandNudge:
             func_800753F8(actor, &offset);
             func_800B6500(i, &offset);
-            state = ((actor->commandArgs.s32[0] | actor->commandArgs.s32[1]
+            state = ((actor->commandArgs.nudge.x | actor->commandArgs.nudge.z
                          | (vs_battle_getActorFlags(i) & 0x4000))
                         != 0)
                  << 6;

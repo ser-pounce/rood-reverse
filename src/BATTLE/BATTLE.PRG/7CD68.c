@@ -153,17 +153,18 @@ void func_800E5998(void)
     vs_Actor* actor = vs_battle_actors[0]->next;
 
     while (actor != NULL) {
-        if (D_800F5878[actor->slot]->unk16 == 0x10) {
+        if (D_800F5878[actor->slot]->leaderActorSlot == actorNone) {
             vs_Actor* other = vs_battle_actors[0]->next;
 
             while (other != NULL) {
-                if (other->aiSpawnSettings.unk30_0 == actor->aiSpawnSettings.unk30_9) {
+                if (other->aiSpawnSettings.groupMemberId
+                    == actor->aiSpawnSettings.groupLeaderId) {
                     break;
                 }
                 other = other->next;
             }
             if (other != NULL) {
-                D_800F5878[actor->slot]->unk16 = other->slot;
+                D_800F5878[actor->slot]->leaderActorSlot = other->slot;
             }
         }
         actor = actor->next;
@@ -251,7 +252,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
         arg0->unk68 = D_800F1790[actor->aiSpawnSettings.unk30_4];
     }
 
-    arg0->unk16 = 16;
+    arg0->leaderActorSlot = actorNone;
     func_800E5998();
     func_800E5710(arg0);
 }

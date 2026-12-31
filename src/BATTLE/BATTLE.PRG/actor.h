@@ -114,9 +114,9 @@ enum ActorRole {
 };
 
 typedef struct {
-    u_short unk30_0 : 4;
+    u_short groupMemberId : 4;
     u_short unk30_4 : 5;
-    u_int unk30_9 : 5;
+    u_int groupLeaderId : 5;
     u_int unk30_14 : 2;
     u_int unk30_16 : 6;
     u_int unk30_22 : 5;
@@ -187,7 +187,7 @@ enum ActorCommand {
     actorCommandLimbAction,
 };
 
-enum { actorTargetNone = 16 };
+enum { actorNone = 16 };
 
 enum ActorDisposition {
     actorDispositionDisengaged,

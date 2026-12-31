@@ -157,7 +157,7 @@ typedef struct func_800E78F4_t {
     char unk10[3];
     u_char unk13;
     char unk14[2];
-    int unk16 : 8;
+    int leaderActorSlot : 8;
     u_char unk17;
     u_char unk18;
     char unk19;

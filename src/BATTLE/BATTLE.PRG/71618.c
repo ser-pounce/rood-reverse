@@ -276,7 +276,7 @@ int func_800DA5CC(func_800E78F4_t* arg0)
         return 1;
     }
 
-    actorSlot = arg0->unk16;
+    actorSlot = arg0->leaderActorSlot;
 
     if (actorSlot < 16) {
         if (func_800DB370(arg0, actorSlot, 288, 1)) {
@@ -321,10 +321,10 @@ int func_800DA738(func_800E78F4_t* arg0)
     int active = 0;
     int old;
     int candidate = func_800DBB2C(arg0, &point, 3);
-    int target = arg0->unk16;
+    int target = arg0->leaderActorSlot;
     int valid = candidate >= 0;
 
-    if (arg0->unk88 != target && target != 16
+    if (arg0->unk88 != target && target != actorNone
         && VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[target]
         && arg0->unk1A4[target].unk0_6 == 2) {
         active = 1;
@@ -429,7 +429,7 @@ int func_800DAAD8(func_800E78F4_t* arg0)
         return 1;
     }
 
-    actorSlot = arg0->unk16;
+    actorSlot = arg0->leaderActorSlot;
 
     if (actorSlot < 16) {
         if (func_800DB370(arg0, actorSlot, 384, 0)) {
@@ -577,7 +577,7 @@ void func_800DAED0(void)
             ((VECTOR*)state)->vy = 0;
             ((VECTOR*)state)->vz = 0;
             *(short*)&state->unkA[2] = 0;
-            state->unk15C = actorTargetNone;
+            state->unk15C = actorNone;
             VS_TILE_CLEAR(state->unk48);
             tile =
                 (*VS_SCRATCH_AT(u_short(**)[32], 0x3C0))[state->unk34.z][state->unk34.x]

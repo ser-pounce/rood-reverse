@@ -571,7 +571,7 @@ int func_800E47E4(func_800E78F4_t* state, u_int target)
     dx = tile.fields.x - state->unk34.x;
     dz = tile.fields.z - state->unk34.z;
 
-    if (state->unk15C < actorTargetNone) {
+    if (state->unk15C < actorNone) {
         entity = vs_battle_shpModels[state->unk15C];
         // The original reads these positions unsigned.
         angle = ratan2((u_short)state->unk4C.vx - (u_short)entity->unk0.position.vx,
@@ -1132,7 +1132,7 @@ void func_800E5308(void)
 
         copy->unk6 = 1;
         copy->unk1 = 0;
-        copy->unk15C = actorTargetNone;
+        copy->unk15C = actorNone;
         copy->unk2 = 0;
         copy->unk3 = 0;
         entity = vs_battle_shpModels[actor->slot];

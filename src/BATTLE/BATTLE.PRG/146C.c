@@ -5557,7 +5557,7 @@ int func_80075554(void)
             state = 0;
             break;
         case actorCommandIdle:
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 func_8009E614(i);
             } else {
                 func_8009E5C4(i);
@@ -5581,7 +5581,7 @@ int func_80075554(void)
         case actorCommandMoveAtSpeed:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 func_800B64CC(i, actor->commandArgs.walk.direction,
                     actor->commandArgs.walk.speed << 12,
                     actor->commandArgs.walk.direction);
@@ -5607,7 +5607,7 @@ int func_80075554(void)
                 state = actor->stats->walkSpeed << 12;
             }
 
-            if (actor->targetActorSlot < actorTargetNone) {
+            if (actor->targetActorSlot < actorNone) {
                 vs_battle_getActorPosition(actor->targetActorSlot, &target);
                 angle = ratan2(target.position.vx - position.position.vx,
                             target.position.vz - position.position.vz)
@@ -5675,7 +5675,7 @@ int func_80075554(void)
         case actorCommandTeleportToTile:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 angle = position.position.pad;
             } else {
                 vs_battle_getActorPosition(actor->targetActorSlot, &target);
@@ -5698,7 +5698,7 @@ int func_80075554(void)
 
             VectorNormalSS(&actor->commandArgs.direction, &offset);
 
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
                 vs_battle_getActorPosition(actor->targetActorSlot, &target);
@@ -5721,7 +5721,7 @@ int func_80075554(void)
 
             VectorNormalSS(&actor->commandArgs.direction, &offset);
 
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
                 vs_battle_getActorPosition(actor->targetActorSlot, &target);
@@ -5738,7 +5738,7 @@ int func_80075554(void)
             offset.vy = actor->commandArgs.point.y / ONE - position.position.vy;
             offset.vz = actor->commandArgs.point.z / ONE - position.position.vz;
 
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
                 vs_battle_getActorPosition(actor->targetActorSlot, &target);
@@ -5765,7 +5765,7 @@ int func_80075554(void)
             state = 0;
             break;
         case actorCommandTakeOff:
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 offset.vx = actor->commandArgs.position.vx / ONE - position.position.vx;
                 offset.vy = actor->commandArgs.position.vy / ONE - position.position.vy;
                 offset.vz = actor->commandArgs.position.vz / ONE - position.position.vz;
@@ -5781,7 +5781,7 @@ int func_80075554(void)
             state = commandStateExecuting;
             break;
         case actorCommandLand:
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 offset.vx = actor->commandArgs.tileMove.tile.x / ONE - position.tile.x;
                 offset.vy = actor->commandArgs.tileMove.tile.surface / ONE
                           - position.tile.surface;

@@ -605,8 +605,8 @@ void func_800E7454(vs_Actor* actor)
     for (other = vs_battle_actors[0]; other != NULL; other = other->next) {
         state = D_800F5878[other->slot];
 
-        if (state->unk16 == actorSlot) {
-            state->unk16 = 16;
+        if (state->leaderActorSlot == actorSlot) {
+            state->leaderActorSlot = actorNone;
         }
     }
 
@@ -667,8 +667,8 @@ void func_800E7608(int actorSlot)
     do {
         state = D_800F5878[actor->slot];
 
-        if (state->unk16 == actorSlot) {
-            state->unk16 = 16;
+        if (state->leaderActorSlot == actorSlot) {
+            state->leaderActorSlot = actorNone;
         }
 
         actor = actor->next;

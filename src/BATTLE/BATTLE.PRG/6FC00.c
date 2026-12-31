@@ -53,7 +53,7 @@ D_800F58C8_t* D_800F58C8;
 u_char* D_800F58CC;
 u_short (*D_800F58D0)[32];
 int D_800F58D4;
-D_800F58C8_t* D_800F58D8;
+D_800F58C8_t* patrolRoutes;
 static UNUSED int D_800F58DC;
 
 static inline int historyRepeats(func_800E78F4_t* state)
@@ -610,4 +610,4 @@ VS_HIDDEN(D_800F58C8);
 VS_HIDDEN(D_800F58CC);
 VS_HIDDEN(D_800F58D0);
 VS_HIDDEN(D_800F58D4);
-VS_HIDDEN(D_800F58D8);
+VS_HIDDEN(patrolRoutes);

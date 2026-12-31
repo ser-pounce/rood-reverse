@@ -416,7 +416,7 @@ void func_800E6F9C(void)
     int z;
 
     D_800F58C0 = (void*)func_8008B6FC();
-    D_800F58D8 = (D_800F58C8_t*)((u_char*)D_800F58C0 + 1024);
+    patrolRoutes = (D_800F58C8_t*)((u_char*)D_800F58C0 + 1024);
     D_800F58C8 = (D_800F58C8_t*)((u_char*)D_800F58C0 + 1088);
     D_800F5908 = (u_int*)((u_char*)D_800F58C0 + 1104);
     D_800F5910 = (D_800F5910_t*)((u_char*)D_800F58C0 + 1108);

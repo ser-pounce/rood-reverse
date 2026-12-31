@@ -117,7 +117,7 @@ typedef struct {
     u_short groupMemberId : 4;
     u_short behavior : 5;
     u_int groupLeaderId : 5;
-    u_int unk30_14 : 2;
+    u_int patrolRoute : 2;
     u_int unk30_16 : 6;
     u_int unk30_22 : 5;
     u_int unk30_27 : 5;

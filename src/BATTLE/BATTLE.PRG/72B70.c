@@ -106,7 +106,7 @@ int func_800DB4AC(func_800E78F4_t* arg0, int arg1)
         break;
 
     case 5:
-        waypoints = D_800F58D8[arg0->unk101].unk0;
+        waypoints = patrolRoutes[arg0->patrolRoute].unk0;
         best = -1;
         nearest = -1;
 

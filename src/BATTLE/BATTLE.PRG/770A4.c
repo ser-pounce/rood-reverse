@@ -1316,7 +1316,7 @@ static inline void nextWaypoint(func_800E78F4_t* arg0, D_800F58C8_t2* waypoints)
 
 void func_800E23AC(func_800E78F4_t* arg0)
 {
-    D_800F58C8_t2* waypoints = D_800F58D8[arg0->unk101].unk0;
+    D_800F58C8_t2* waypoints = patrolRoutes[arg0->patrolRoute].unk0;
     D_800F58C8_t2* waypointX;
     D_800F58C8_t2* waypointZ;
 

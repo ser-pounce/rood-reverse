@@ -265,7 +265,7 @@ typedef struct func_800E78F4_t {
     u_char unkFB;
     char unkFC[4];
     u_char unk100;
-    u_char unk101;
+    u_char patrolRoute;
     u_char unk102;
     u_char unk103;
     u_char unk104;
@@ -583,7 +583,7 @@ extern D_800F58C8_t* D_800F58C8;
 extern u_char* D_800F58CC;
 extern u_short (*D_800F58D0)[32];
 extern int D_800F58D4;
-extern D_800F58C8_t* D_800F58D8;
+extern D_800F58C8_t* patrolRoutes;
 extern int D_800F58E0;
 extern int D_800F590C;
 extern D_800F5910_t* D_800F5910;

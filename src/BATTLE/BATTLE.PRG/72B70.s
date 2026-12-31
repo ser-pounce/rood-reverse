@@ -121,7 +121,7 @@ glabel func_800DB4AC
     bne        $v0, $a1, 15f
      add       $v0, $zero, -0x1
     lbu        $t0, 0x101($a0)
-    lw         $t1, D_800F58D8
+    lw         $t1, patrolRoutes
     sll        $t0, 4
     lw         $t3, 0x34($a0)
     addu       $t1, $t0

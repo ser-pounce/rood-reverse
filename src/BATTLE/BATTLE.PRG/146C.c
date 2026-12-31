@@ -6382,14 +6382,14 @@ void setActorWeaponModel(
     }
 }
 
-void func_800771E0(char* arg0, int arg1, int arg2, int arg3)
+void func_800771E0(Actor* arg0, int arg1, int arg2, int arg3)
 {
     vs_ObjectData sp10;
 
     if (((arg2 != 0) || (arg1 >= 2)) && ((arg1 < 2) || ((arg3 & 3) == 1))) {
         sp10.dataType = objectDataLoadSeq;
         sp10.index = arg1;
-        sp10.modelId = arg0[37];
+        sp10.modelId = arg0->equippedWeaponCategory;
         sp10.param.seqType = seqTypeActor;
         vs_battle_populateDataSlot(&sp10);
     }
@@ -6430,8 +6430,8 @@ Actor_dat* func_80077240(int arg0, int arg1, int bladeWepId, int bladeMaterial,
             func_800770FC(&temp_v0->actor, arg0);
             setActorWeaponModel(&temp_v0->actor, arg0, bladeWepId, 0, bladeMaterial);
             setActorWeaponModel(&temp_v0->actor, arg0, shieldWepId, 1, shieldMaterial);
-            func_800771E0((char*)&temp_v0->actor, arg0,
-                temp_v0->actor.equippedWeaponCategory, arg7);
+            func_800771E0(
+                &temp_v0->actor, arg0, temp_v0->actor.equippedWeaponCategory, arg7);
         }
         return temp_v0;
     }

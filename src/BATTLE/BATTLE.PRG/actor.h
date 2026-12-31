@@ -148,7 +148,7 @@ typedef struct {
 } ActorAiTraits;
 
 enum ActorCommandState {
-    commandStateNone = 0,
+    commandStateNone,
     commandStateDropped = 1 << 3,
     commandStateHeld = 1 << 4,
     commandStateDormant = 1 << 5,
@@ -157,54 +157,54 @@ enum ActorCommandState {
 };
 
 enum ActorCommand {
-    actorCommandNone = 0,
-    actorCommandWait = 1,
-    actorCommandIdle = 2,
-    actorCommandTurn = 3,
-    actorCommandTurnAndLook = 4,
+    actorCommandNone,
+    actorCommandWait,
+    actorCommandIdle,
+    actorCommandTurn,
+    actorCommandTurnAndLook,
     // 5: Undefined
     actorCommandTurnHead = 6,
-    actorCommandSnapHead = 7,
-    actorCommandStop = 8,
-    actorCommandWalk = 9,
-    actorCommandRun = 10,
-    actorCommandMoveToTile = 11,
+    actorCommandSnapHead,
+    actorCommandStop,
+    actorCommandWalk,
+    actorCommandRun,
+    actorCommandMoveToTile,
     // 12: Unused
     actorCommandNudge = 13,
-    actorCommandHoverToTile = 14,
-    actorCommandMoveAtSpeed = 15,
-    actorCommandFlySlow = 16,
-    actorCommandFlyFast = 17,
-    actorCommandFlyToTile = 18,
-    actorCommandMoveToPoint = 19,
-    actorCommandRouse = 20,
-    actorCommandLand = 21,
-    actorCommandTakeOff = 22,
-    actorCommandTeleportToTile = 23,
-    actorCommandLimbAction = 24,
+    actorCommandHoverToTile,
+    actorCommandMoveAtSpeed,
+    actorCommandFlySlow,
+    actorCommandFlyFast,
+    actorCommandFlyToTile,
+    actorCommandMoveToPoint,
+    actorCommandRouse,
+    actorCommandLand,
+    actorCommandTakeOff,
+    actorCommandTeleportToTile,
+    actorCommandLimbAction,
 };
 
 enum { actorTargetNone = 16 };
 
 enum ActorDisposition {
-    actorDispositionDisengaged = 0,
-    actorDispositionFriendly = 1,
-    actorDispositionEngaged = 2,
+    actorDispositionDisengaged,
+    actorDispositionFriendly,
+    actorDispositionEngaged,
     // Is used but handled as actorDispositionDisengaged
-    actorDispositionUnk3 = 3,
+    actorDispositionUnk3,
 };
 
 enum ActorReadyIndicatorRequest {
-    actorReadyIndicatorNone = 0,
-    actorReadyIndicatorShow = 1,
-    actorReadyIndicatorHide = 2,
+    actorReadyIndicatorNone,
+    actorReadyIndicatorShow,
+    actorReadyIndicatorHide,
 };
 
 enum ActorPose {
-    actorPoseNone = 0,
-    actorPoseDormant = 1,
-    actorPoseDormantAlt = 2,
-    actorPoseRouse = 3,
+    actorPoseNone,
+    actorPoseDormant,
+    actorPoseDormantAlt,
+    actorPoseRouse,
 };
 
 enum { actorInteractable = 4 };

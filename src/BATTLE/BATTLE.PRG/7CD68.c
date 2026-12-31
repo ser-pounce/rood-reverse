@@ -178,7 +178,7 @@ void func_800E5A74(int* arg0, ActorAiSpawnSettings* arg1)
 
 void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
 {
-    static const u_char D_80069C08[] = { 9, 7, 0, 0 };
+    static const u_char patrolPersistence[] = { 9, 7 };
     vs_Actor* actor = arg0->unk54;
     u_int range = D_80069C1C[arg1->unk0_18];
     u_int step;
@@ -238,7 +238,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     mode = actor->aiSpawnSettings.forcedActions;
     arg0->forceMagic = mode >> 1;
     arg0->forceAttack = mode & 1;
-    arg0->unk102 = D_80069C08[actor->aiSpawnSettings.unk34_14];
+    arg0->patrolPersistence = patrolPersistence[actor->aiSpawnSettings.erraticPatrol];
     arg0->patrolRoute = actor->aiSpawnSettings.patrolRoute;
     arg0->wanderRadius = actor->aiSpawnSettings.wanderRadius;
     arg0->homeTile.x = actor->aiSpawnSettings.homeTileX;
@@ -379,7 +379,7 @@ int func_800E6178(vs_Actor* actor, short arg1)
     state->unk64 = &model->unk0.currentTile;
     state->unk89 = 0;
     state->unk8A = 0;
-    state->unk103 = 1;
+    state->patrolDirection = 1;
     state->unk2A = findBoneIndex(actorSlot, 2, 3) >= 0;
     stats = actor->stats;
     state->unk224 = stats->walkType;

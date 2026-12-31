@@ -266,8 +266,8 @@ typedef struct func_800E78F4_t {
     char unkFC[4];
     u_char unk100;
     u_char patrolRoute;
-    u_char unk102;
-    u_char unk103;
+    u_char patrolPersistence;
+    u_char patrolDirection;
     u_char unk104;
     char unk105[3];
     vs_TilePosition unk108;

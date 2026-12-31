@@ -1296,14 +1296,14 @@ static inline void nextWaypoint(func_800E78F4_t* arg0, D_800F58C8_t2* waypoints)
             --arg0->unk104;
         }
 
-        if (func_800E45D4(1 << arg0->unk102) || (arg0->unk104 != 0)) {
+        if (func_800E45D4(1 << arg0->patrolPersistence) || (arg0->unk104 != 0)) {
             return;
         }
 
-        arg0->unk103 = -arg0->unk103;
+        arg0->patrolDirection = -arg0->patrolDirection;
     }
 
-    step = arg0->unk103 + 8;
+    step = arg0->patrolDirection + 8;
 
     do {
         arg0->unk100 = (arg0->unk100 + step) & 7;

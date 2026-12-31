@@ -46,7 +46,7 @@ ARMOR_FIELDS = (
 ARMOR_STRUCT = struct.Struct("<4B3bx")
 BLADE_STRUCT = struct.Struct("<8B3b5B")
 
-Record = Mapping[str, int]
+Record = Mapping[str, int | Mapping[str, int]]
 
 
 @dataclass(frozen=True)
@@ -62,6 +62,8 @@ def encode_armor_info(record: Record) -> bytes:
 
 def encode_blade_info(record: Record) -> bytes:
     value = record["range"]
+    if not isinstance(value, Mapping):
+        raise TypeError(f"range must be a mapping: {value}")
     shape = value["shape"]
     angle = value["angle"]
     if not 0 <= shape < 1 << 3:

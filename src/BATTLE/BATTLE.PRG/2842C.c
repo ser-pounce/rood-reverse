@@ -220,7 +220,7 @@ void func_80095C18(int, int);
 int func_80096254(int, int);
 void* func_800962E4();
 void func_8009639C(int);
-void func_80096444(int);
+static void removeLabel(int);
 static void renderOffscreenPointer(SVECTOR*, int);
 static void renderEquipmentStatChangeLabel(int, int, D_800F1BAC_t*);
 static void renderBattleAbilityTimingCue(void);
@@ -1598,7 +1598,7 @@ int renderBattleAbilityTimingResult(int arg0)
 
     for (i = 0; i < D_800F227E; ++i, ++p) {
         if (p->unk8.u16 == 4) {
-            func_80096444(i);
+            removeLabel(i);
             break;
         }
     }
@@ -1621,7 +1621,7 @@ int func_80093F24(int arg0)
 
     for (i = 0; i < D_800F227E; ++i, ++p) {
         if (p->unk8.u16 == 5) {
-            func_80096444(i);
+            removeLabel(i);
             break;
         }
     }
@@ -2581,24 +2581,26 @@ void func_8009639C(int arg0)
     for (i = 0; i < arg0; ++i) {
         for (j = 0; j < D_800F227E; ++j) {
             if ((*D_800F1BAC)[j].unk8.u8[0] == 0) {
-                func_80096444(j);
+                removeLabel(j);
                 break;
             }
         }
     }
 }
 
-void func_80096444(int arg0)
+static void removeLabel(int index)
 {
     int i;
 
     --D_800F227E;
-    if (arg0 != D_800F227E) {
-        for (i = arg0; i < D_800F227E; ++i) {
+
+    if (index != D_800F227E) {
+        for (i = index; i < D_800F227E; ++i) {
             vs_main_memcpy(
                 &(*D_800F1BAC)[i], &(*D_800F1BAC)[i + 1], sizeof(*D_800F1BAC)[i]);
         }
     }
+
     vs_main_bzero(&(*D_800F1BAC)[D_800F227E], sizeof(*D_800F1BAC)[D_800F227E]);
 }
 

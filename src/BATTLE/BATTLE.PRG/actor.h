@@ -192,6 +192,52 @@ enum ActorReadyIndicatorRequest {
     actorReadyIndicatorHide = 2,
 };
 
+typedef union {
+    struct {
+        vs_TilePosition tile;
+        int speed;
+    } tileMove;
+    struct {
+        vs_TilePosition tile;
+        int facing;
+    } teleport;
+    SVECTOR direction;
+    SVECTOR position;
+    struct {
+        int x;
+        int z;
+        int y;
+    } point;
+    struct {
+        int x;
+        int z;
+        int y;
+    } nudge;
+    struct {
+        short facing;
+        short step;
+    } turn;
+    struct {
+        short yaw;
+        short speed;
+    } head;
+    struct {
+        short direction;
+        short speed;
+    } walk;
+    struct {
+        u_short limb;
+        u_short actionSlot;
+        union {
+            struct {
+                u_short actorId;
+                u_short limb;
+            } target;
+            SVECTOR position;
+        } at;
+    } limbAction;
+} ActorCommandArgs;
+
 typedef struct Actor {
     struct Actor* next;
     int slot;
@@ -200,51 +246,7 @@ typedef struct Actor {
     u_char targetActorId;
     u_char sfxRequest : 2;
     u_char readyIndicatorRequest : 2;
-    union {
-        struct {
-            vs_TilePosition tile;
-            int speed;
-        } tileMove;
-        struct {
-            vs_TilePosition tile;
-            int facing;
-        } teleport;
-        SVECTOR direction;
-        SVECTOR position;
-        struct {
-            int x;
-            int z;
-            int y;
-        } point;
-        struct {
-            int x;
-            int z;
-            int y;
-        } nudge;
-        struct {
-            short facing;
-            short step;
-        } turn;
-        struct {
-            short yaw;
-            short speed;
-        } head;
-        struct {
-            short direction;
-            short speed;
-        } walk;
-        struct {
-            u_short limb;
-            u_short actionSlot;
-            union {
-                struct {
-                    u_short actorId;
-                    u_short limb;
-                } target;
-                SVECTOR position;
-            } at;
-        } limbAction;
-    } commandArgs;
+    ActorCommandArgs commandArgs;
     u_short id;
     u_short actorTypeId;
     u_short role;

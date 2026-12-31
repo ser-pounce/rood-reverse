@@ -196,7 +196,7 @@ typedef struct func_800E78F4_t {
     vs_TilePosition unk48;
     SVECTOR unk4C;
     Actor* unk54;
-    D_800F4538_t* unk58;
+    vs_ShpModel* unk58;
     vs_ActorStats* unk5C;
     SVECTOR* unk60;
     vs_TilePosition* unk64;

@@ -86,7 +86,7 @@ void func_800DCAA0(
         temp_v0 =
             func_8008631C(arg2->unk4_5, arg0->unk88, temp_s0, arg2->unkC_4, D_800F5900);
     } else {
-        D_800F4538_t* actor = D_800F4538[temp_s0];
+        vs_ShpModel* actor = vs_battle_shpModels[temp_s0];
         sp28.vx = actor->unk0.position.vx;
         sp28.vz = actor->unk0.position.vz;
         sp28.vy = actor->unk0.position.vy - arg2->unkC_7;

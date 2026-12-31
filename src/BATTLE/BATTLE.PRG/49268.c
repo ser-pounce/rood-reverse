@@ -30,13 +30,13 @@ void func_800B1A68(Cube* object, MATRIX* camera)
     if (attachment >= cubeCarry) {
         MATRIX holderRotation;
         SVECTOR anchors[2];
-        D_800F4538_t* holder;
+        vs_ShpModel* holder;
 
         if (object->unk0.unk12 == actorSlotNone) {
             goto rotate;
         }
 
-        holder = D_800F4538[object->unk0.unk12];
+        holder = vs_battle_shpModels[object->unk0.unk12];
         getActorPoint(object->unk0.unk12, 0xF0, &anchors[0], 1);
         getActorPoint(object->unk0.unk12, 0xF1, &anchors[1], 1);
         gte_SetRotMatrix(camera);
@@ -129,7 +129,7 @@ void func_800B217C(vs_WepModels* weapon, MATRIX* source)
 {
     CVECTOR color;
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
-    D_800F4538_t* actor = D_800F4538[weapon->actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[weapon->actorSlot];
     int value;
     int i;
 

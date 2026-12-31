@@ -99,8 +99,9 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
             point.vz = arg0->unk134.z * 128 + 64;
             point.vy = func_800E42D4(point.vx, point.vz);
 
-            if (SquareRoot0(func_800E4624(&point, &D_800F4538[actorSlot]->unk0.position,
-                    arg0->unk82, D_800F5878[actorSlot]->unk82))
+            if (SquareRoot0(
+                    func_800E4624(&point, &vs_battle_shpModels[actorSlot]->unk0.position,
+                        arg0->unk82, D_800F5878[actorSlot]->unk82))
                 < SquareRoot0(arg1->unk8) - arg1->unk10.unk6) {
                 goto normal;
             }
@@ -335,12 +336,13 @@ int func_800DA738(func_800E78F4_t* arg0)
     if (valid && active && arg0->unk1A4[target].unk0_5) {
         int x;
         int z;
-        vs_TilePosition tile = D_800F4538[target]->unk0.currentTile;
-        int angle =
-            ratan2(point.x * 128 - (x = D_800F4538[target]->unk0.position.vx - 64),
-                point.z * 128 - (z = D_800F4538[target]->unk0.position.vz - 64));
-        int heading = ratan2(arg0->unk4C.vx - D_800F4538[target]->unk0.position.vx,
-            arg0->unk4C.vz - D_800F4538[target]->unk0.position.vz);
+        vs_TilePosition tile = vs_battle_shpModels[target]->unk0.currentTile;
+        int angle = ratan2(
+            point.x * 128 - (x = vs_battle_shpModels[target]->unk0.position.vx - 64),
+            point.z * 128 - (z = vs_battle_shpModels[target]->unk0.position.vz - 64));
+        int heading =
+            ratan2(arg0->unk4C.vx - vs_battle_shpModels[target]->unk0.position.vx,
+                arg0->unk4C.vz - vs_battle_shpModels[target]->unk0.position.vz);
         int cosAngle = rcos(angle);
         int cosHeading = rcos(heading);
         int sinAngle = rsin(angle);
@@ -470,11 +472,11 @@ int func_800DAC80(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
     func_800D836C(arg0);
 
     if (func_800D826C(arg0)) {
-        D_800F4538_t* actor;
+        vs_ShpModel* actor;
 
         arg0->unk22C = arg1;
         D_800F58E0 = 1;
-        actor = D_800F4538[arg1->unkC_0];
+        actor = vs_battle_shpModels[arg1->unkC_0];
 
         if (actor != NULL && actor->unk0.unkA_3) {
             arg1->unkC_4 = func_800E45D4(2);
@@ -557,8 +559,8 @@ void func_800DAED0(void)
             int offset;
 
             if (player != NULL) {
-                if (D_800F4538[0]->unk0.unkA_3 != 0
-                    && D_800F4538[0]->unk0.position.vy > state->unk4C.vy) {
+                if (vs_battle_shpModels[0]->unk0.unkA_3 != 0
+                    && vs_battle_shpModels[0]->unk0.position.vy > state->unk4C.vy) {
                     offset = -player->unkB8;
                 } else {
                     offset = D_800F5878[0]->unk82;

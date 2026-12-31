@@ -30,21 +30,21 @@ static int func_800A17BC(int, int, void*, int*);
 static int getBonePosition(int, int, SVECTOR*, enum BonePoint);
 static MATRIX* getBoneWorldMatrix(int, int, MATRIX*);
 static SVECTOR* func_800A4A24(int);
-static D_800F4538_t* func_800A3C34(int, int, int, int);
+static vs_ShpModel* func_800A3C34(int, int, int, int);
 static int func_800A3BC4(int, int);
-static int func_800A76BC(D_800F4538_t*, SVECTOR*, int*, int);
-static void func_800A2FBC(D_800F4538_t*);
+static int func_800A76BC(vs_ShpModel*, SVECTOR*, int*, int);
+static void func_800A2FBC(vs_ShpModel*);
 static inline int func_800A3310(int, SVECTOR*);
 static void func_800A3394(int, SVECTOR*);
-static int func_800A46A4(D_800F4538_t*);
+static int func_800A46A4(vs_ShpModel*);
 static inline SVECTOR* func_800A4A24(int);
-static void func_800A4A88(D_800F4538_t*, int);
+static void func_800A4A88(vs_ShpModel*, int);
 static int func_800A51A0(int, SVECTOR*);
 static int func_800A5280(int, int, int, SVECTOR*);
-static void func_800A6660(D_800F4538_t*, int, SVECTOR*);
-static int func_800A6798(D_800F4538_t*, SVECTOR*, SVECTOR*);
-static int func_800A69B4(D_800F4538_t*);
-static int func_800A6AA0(D_800F4538_t*, int, UNUSED int);
+static void func_800A6660(vs_ShpModel*, int, SVECTOR*);
+static int func_800A6798(vs_ShpModel*, SVECTOR*, SVECTOR*);
+static int func_800A69B4(vs_ShpModel*);
+static int func_800A6AA0(vs_ShpModel*, int, UNUSED int);
 static int func_800A8B34(SVECTOR*, int);
 
 static int D_800E90A8 = 0xFFFFFFFF;
@@ -226,7 +226,7 @@ int func_800A1720(int arg0, int arg1, MATRIX* arg2, int* arg3)
     }
 
     if (arg1 == actorPointPosition) {
-        arg2->t[1] = D_800F4538[arg0]->unk0.position.vy;
+        arg2->t[1] = vs_battle_shpModels[arg0]->unk0.position.vy;
     }
 
     return 0;
@@ -234,14 +234,14 @@ int func_800A1720(int arg0, int arg1, MATRIX* arg2, int* arg3)
 
 static int func_800A17BC(int arg0, int arg1, void* arg2, int* arg3)
 {
-    D_800F4538_t* actor;
+    vs_ShpModel* actor;
     Cube* obj;
     vs_WepModels* model;
     UNUSED int _[22];
 
     *(MATRIX*)arg2 = *getBoneWorldMatrix(arg0, arg1, &D_800F49B8);
 
-    actor = D_800F4538[arg0];
+    actor = vs_battle_shpModels[arg0];
     if (actor == NULL) {
         obj = vs_battle_cubes[arg0];
         if (obj == NULL) {
@@ -271,12 +271,12 @@ static int func_800A17BC(int arg0, int arg1, void* arg2, int* arg3)
  */
 int getActorPoint(int actorSlot, int point, SVECTOR* position, int mode)
 {
-    D_800F4538_t* var_a2;
+    vs_ShpModel* var_a2;
     Cube* object;
     int var_v0;
 
     if (point == actorPointAboveHead) {
-        var_a2 = D_800F4538[actorSlot];
+        var_a2 = vs_battle_shpModels[actorSlot];
 
         if (var_a2 == NULL) {
             object = vs_battle_cubes[actorSlot];
@@ -295,14 +295,14 @@ int getActorPoint(int actorSlot, int point, SVECTOR* position, int mode)
     }
 
     if (point == actorPointPosition) {
-        *position = D_800F4538[actorSlot]->unk0.position;
+        *position = vs_battle_shpModels[actorSlot]->unk0.position;
         return 0;
     }
 
     if ((point & 0xF0) == 0x40) {
         var_v0 = point;
     } else if (point == actorPointRaised) {
-        var_a2 = D_800F4538[actorSlot];
+        var_a2 = vs_battle_shpModels[actorSlot];
         *position = var_a2->unk0.position;
         var_v0 = var_a2->unk65A * var_a2->unk183C / ONE;
         position->vy += var_v0;
@@ -374,7 +374,7 @@ static int getBonePosition(
 {
     SVECTOR local;
     VECTOR transformed;
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
     D_800F4538_unk68* model = actor->unk0.unk68;
     MATRIX* matrix;
 
@@ -430,7 +430,7 @@ static MATRIX* getBoneWorldMatrix(int actorSlot, int bone, MATRIX* unused)
     MATRIX zeroTranslation;
     long flag;
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
 
     if (actor == NULL) {
         Cube* object = vs_battle_cubes[actorSlot];
@@ -475,7 +475,7 @@ static MATRIX* getBoneWorldMatrix(int actorSlot, int bone, MATRIX* unused)
     return &scratch->matrix;
 }
 
-void func_800A208C(D_800F4538_t* actor, vs_TilePosition* target, int speed, short facing)
+void func_800A208C(vs_ShpModel* actor, vs_TilePosition* target, int speed, short facing)
 {
     int x;
     int y;
@@ -626,7 +626,7 @@ void func_800A249C(int arg0, int arg1)
     int var_a2;
     int var_a1;
     int v1;
-    D_800F4538_t* temp_a3 = D_800F4538[arg0];
+    vs_ShpModel* temp_a3 = vs_battle_shpModels[arg0];
 
     if (temp_a3->unk0.unkA_5) {
         return;
@@ -670,13 +670,13 @@ void func_800A249C(int arg0, int arg1)
 
 void func_800A2574(int arg0, short arg1)
 {
-    D_800F4538_t* temp_s1 = D_800F4538[arg0];
+    vs_ShpModel* temp_s1 = vs_battle_shpModels[arg0];
     turnActorToFacing(arg0, arg1, 8);
     func_8009DF3C(arg0, actorPoseRouse);
     temp_s1->unk0.unkB_4 = 6;
 }
 
-static void func_800A25EC(D_800F4538_t* actor)
+static void func_800A25EC(vs_ShpModel* actor)
 {
     SVECTOR next;
 
@@ -720,7 +720,7 @@ static void func_800A25EC(D_800F4538_t* actor)
     actor->unk0.currentTile.surface = 0;
 }
 
-static void func_800A2790(D_800F4538_t* actor)
+static void func_800A2790(vs_ShpModel* actor)
 {
     VECTOR delta;
     int speed = actor->unk1848.unk8;
@@ -755,7 +755,7 @@ static void func_800A2790(D_800F4538_t* actor)
     }
 }
 
-static void func_800A291C(D_800F4538_t* arg0)
+static void func_800A291C(vs_ShpModel* arg0)
 {
     addVector(&arg0->unk0.position, &arg0->unk1848.unk10);
 
@@ -771,7 +771,7 @@ static inline int vs_battleRelativeSampleHeight(
     return samples->unk1C[(sector + offset) & 7] - y;
 }
 
-static void func_800A29A0(D_800F4538_t* arg0)
+static void func_800A29A0(vs_ShpModel* arg0)
 {
     int busy;
 
@@ -791,7 +791,7 @@ static void func_800A29A0(D_800F4538_t* arg0)
         }
 
         if (arg0->unk0.unk13 == 0xFC) {
-            busy = D_800F4538[arg0->unk0.unk12]->unk0.unk9_0 < 9;
+            busy = vs_battle_shpModels[arg0->unk0.unk12]->unk0.unk9_0 < 9;
         } else if (arg0->unkC54.unk548_17) {
             busy = arg0->unk5CC;
         } else {
@@ -814,7 +814,7 @@ static void func_800A29A0(D_800F4538_t* arg0)
             return;
         }
 
-        if (arg0->unk0.unk13 == 0xFC ? D_800F4538[arg0->unk0.unk12]->unk0.unk9_0
+        if (arg0->unk0.unk13 == 0xFC ? vs_battle_shpModels[arg0->unk0.unk12]->unk0.unk9_0
                                      : arg0->unk5CC) {
             return;
         }
@@ -828,7 +828,7 @@ static void func_800A29A0(D_800F4538_t* arg0)
         // fallthrough
 
     case 5:
-        if (arg0->unk17FD >= 2 && D_800F4538[arg0->unk17FD]->unk0.unkB_0) {
+        if (arg0->unk17FD >= 2 && vs_battle_shpModels[arg0->unk17FD]->unk0.unkB_0) {
             arg0->unk0.unkB_0 = 5;
             return;
         }
@@ -838,18 +838,18 @@ static void func_800A29A0(D_800F4538_t* arg0)
     }
 }
 
-void func_800A2C48(D_800F4538_t* arg0)
+void func_800A2C48(vs_ShpModel* arg0)
 {
     slideActorToTile(arg0->unk0.unkF, &arg0->unk5EC.tile, 0);
     arg0->unk6E0 = 0;
     arg0->unk0.unkB_0 = 4;
     func_800A29A0(arg0);
     if (arg0->unk17FD >= 2) {
-        func_800A2C48(D_800F4538[arg0->unk17FD]);
+        func_800A2C48(vs_battle_shpModels[arg0->unk17FD]);
     }
 }
 
-static void func_800A2CD4(D_800F4538_t* arg0)
+static void func_800A2CD4(vs_ShpModel* arg0)
 {
     switch (arg0->unk0.unkB_4) {
     case 1:
@@ -935,7 +935,7 @@ static void func_800A2CD4(D_800F4538_t* arg0)
     }
 }
 
-static void func_800A2FBC(D_800F4538_t* arg0)
+static void func_800A2FBC(vs_ShpModel* arg0)
 {
     int temp_a1 = arg0->unk0.unk34.vx / arg0->unk5CA;
     arg0->unk0.unk34.vx -= temp_a1;
@@ -952,7 +952,7 @@ static void func_800A2FBC(D_800F4538_t* arg0)
     --arg0->unk5CA;
 }
 
-static void func_800A3054(D_800F4538_t* arg0, SVECTOR* arg1)
+static void func_800A3054(vs_ShpModel* arg0, SVECTOR* arg1)
 {
     int var_a2;
     int var_a3;
@@ -972,7 +972,7 @@ static void func_800A3054(D_800F4538_t* arg0, SVECTOR* arg1)
 
 void func_800A30A0(int actorSlot, func_80089888_t* placement, int height, int mode)
 {
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
     short z;
     int value;
 
@@ -1055,7 +1055,7 @@ static inline int func_800A3310(int arg0, SVECTOR* arg1)
     int i;
 
     for (i = 2; i < arg0; ++i) {
-        D_800F4538_t* temp_a2 = D_800F4538[i];
+        vs_ShpModel* temp_a2 = vs_battle_shpModels[i];
         if (temp_a2 != NULL && temp_a2->unk0.unkA_5
             && *(int*)&temp_a2->unk0.position == *(int*)arg1
             && temp_a2->unk0.position.vz == arg1->vz) {
@@ -1070,7 +1070,7 @@ static void func_800A3394(int arg0, SVECTOR* arg1)
     SVECTOR pos;
     int floor;
     int retried;
-    D_800F4538_t* actor = D_800F4538[arg0];
+    vs_ShpModel* actor = vs_battle_shpModels[arg0];
 
     pos.vx = arg1->vx;
     pos.vz = arg1->vz;
@@ -1121,11 +1121,11 @@ void func_800A35A8(void)
     int h;
     int x;
     int z;
-    D_800F4538_t* actor;
+    vs_ShpModel* actor;
     Cube* obj;
 
     for (i = 2; i < 17; ++i) {
-        actor = D_800F4538[i];
+        actor = vs_battle_shpModels[i];
 
         if (actor != NULL && !actor->unk0.unkA_5 && actor->unk0.currentTile.surface < 2
             && !actor->unk0.unkA_0) {
@@ -1150,7 +1150,7 @@ void func_800A35A8(void)
 
 void func_800A36E0(int actorSlot, int arg1, vs_ActorPosition* arg2)
 {
-    D_800F4538_t* temp_a0 = D_800F4538[actorSlot];
+    vs_ShpModel* temp_a0 = vs_battle_shpModels[actorSlot];
     if (temp_a0 != NULL) {
         arg2->tile = temp_a0->unk1868;
         if (temp_a0->unk0.unkA_5 && ((arg1 == 0x10) || (arg1 == 0x20))) {
@@ -1166,7 +1166,7 @@ int func_800A3760(int arg0, int arg1, int arg2)
     int maxDist;
     int bestDist;
     int best = -1;
-    D_800F4538_t* self = D_800F4538[arg0];
+    vs_ShpModel* self = vs_battle_shpModels[arg0];
 
     if (self == NULL) {
         return -1;
@@ -1175,7 +1175,7 @@ int func_800A3760(int arg0, int arg1, int arg2)
     maxDist = arg1 * arg1;
 
     for (i = 0; i < 17; ++i) {
-        D_800F4538_t* actor;
+        vs_ShpModel* actor;
         int dx;
         int dy;
         int dz;
@@ -1185,7 +1185,7 @@ int func_800A3760(int arg0, int arg1, int arg2)
         if (i == arg0) {
             continue;
         }
-        actor = D_800F4538[i];
+        actor = vs_battle_shpModels[i];
         if (actor == NULL || actor->unk0.skip) {
             continue;
         }
@@ -1224,7 +1224,7 @@ int func_800A3760(int arg0, int arg1, int arg2)
 
 int func_800A38E0(int actorSlot)
 {
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
     Cube* object;
     int direction;
     int x;
@@ -1361,13 +1361,13 @@ static int func_800A3BC4(int arg0, int arg1)
     return (temp_v0 << 0x11) >> 0x11;
 }
 
-D_800F4538_t* func_800A3C00(Cube* arg0, u_int arg1)
+vs_ShpModel* func_800A3C00(Cube* arg0, u_int arg1)
 {
     return func_800A3C34(
         arg0->unk0.currentTile.x, arg0->unk0.currentTile.z, arg0->unk0.position.vy, arg1);
 }
 
-static D_800F4538_t* func_800A3C34(int arg0, int arg1, int arg2, int arg3)
+static vs_ShpModel* func_800A3C34(int arg0, int arg1, int arg2, int arg3)
 {
     int i;
 
@@ -1380,7 +1380,7 @@ static D_800F4538_t* func_800A3C34(int arg0, int arg1, int arg2, int arg3)
     }
 
     for (; i < 17; ++i) {
-        D_800F4538_t* actor = D_800F4538[i];
+        vs_ShpModel* actor = vs_battle_shpModels[i];
         if ((actor == NULL) || actor->unk0.skip || (actor->unk6E6 == 0x7F)) {
             continue;
         }
@@ -1434,7 +1434,7 @@ int func_800A3E6C(int actorSlot)
 {
     SVECTOR position;
     vs_TilePosition tile;
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
     Cube* object;
     int objectSlot;
     int height;
@@ -1541,7 +1541,7 @@ int func_800A3E6C(int actorSlot)
     func_800AA620(actorSlot, &position, 4);
 }
 
-void func_800A41D0(D_800F4538_t* actor, int mode)
+void func_800A41D0(vs_ShpModel* actor, int mode)
 {
     Cube* object = vs_battle_cubes[D_800E90A8];
     int direction;
@@ -1635,7 +1635,7 @@ int func_800A4494(int contact, SVECTOR* point)
     int i;
 
     for (i = 0; i < 17; ++i) {
-        D_800F4538_t* actor = D_800F4538[i];
+        vs_ShpModel* actor = vs_battle_shpModels[i];
 
         if (actor == NULL || actor->unk0.skip) {
             continue;
@@ -1701,7 +1701,7 @@ int func_800A4494(int contact, SVECTOR* point)
     return 0;
 }
 
-static int func_800A46A4(D_800F4538_t* actor)
+static int func_800A46A4(vs_ShpModel* actor)
 {
     D_1F8003BC_t* scratch = VS_SCRATCH_AT(D_1F8003BC_t*, 0x3BC);
     int saved = actor->unk0.unkC_0;
@@ -1746,7 +1746,7 @@ int func_800A47C4(void)
 
 void func_800A4828(int arg0, MATRIX* arg1)
 {
-    D_800F4538_t* temp_s1 = D_800F4538[arg0];
+    vs_ShpModel* temp_s1 = vs_battle_shpModels[arg0];
     int visible = temp_s1->unk0.visible;
     temp_s1->unk0.visible = 0;
     temp_s1->unk5B2 = 1;
@@ -1758,7 +1758,7 @@ void func_800A4828(int arg0, MATRIX* arg1)
 
 void func_800A48CC(int index, int direction, int distance)
 {
-    D_800F4538_t* actor = D_800F4538[index];
+    vs_ShpModel* actor = vs_battle_shpModels[index];
 
     if (actor->unk5AC_0 != 0) {
         return;
@@ -1817,7 +1817,7 @@ static inline SVECTOR* func_800A4A24(int arg0)
     return NULL;
 }
 
-static void func_800A4A88(D_800F4538_t* actor, int mode)
+static void func_800A4A88(vs_ShpModel* actor, int mode)
 {
     SVECTOR* contact;
     int contactId;
@@ -1902,7 +1902,8 @@ void func_800A4D8C(void)
         }
     }
     for (i = 0; i < 17; ++i) {
-        if ((D_800F4538[i] != NULL) && (D_800F4538[i]->unk0.skip == 0)) {
+        if ((vs_battle_shpModels[i] != NULL)
+            && (vs_battle_shpModels[i]->unk0.skip == 0)) {
             func_800A4E68(i);
         }
     }
@@ -1912,7 +1913,7 @@ void func_800A4D8C(void)
 void func_800A4E68(int actorSlot)
 {
     SVECTOR movement;
-    D_800F4538_t* actor = D_800F4538[actorSlot];
+    vs_ShpModel* actor = vs_battle_shpModels[actorSlot];
 
     if (actor->unk0.unk9_0 != 0 && actor->unk0.unk9_0 < 6) {
         return;
@@ -2047,7 +2048,7 @@ found:
     return !(arg1->vz < p->vz - 0x40);
 }
 
-void func_800A525C(D_800F4538_t* arg0)
+void func_800A525C(vs_ShpModel* arg0)
 {
     arg0->unk1848.unk0 = 1;
     if (arg0->unk0.unkF == 0) {
@@ -2064,7 +2065,7 @@ static int func_800A5280(int actorSlot, int angle, int speed, SVECTOR* movement)
     SVECTOR savedDelta;
     int step;
     u_int prevUnk5AC_28;
-    D_800F4538_t* actor;
+    vs_ShpModel* actor;
     int result;
     int scaledSpeed;
     int facing;
@@ -2075,7 +2076,7 @@ static int func_800A5280(int actorSlot, int angle, int speed, SVECTOR* movement)
         return 3;
     }
 
-    actor = D_800F4538[actorSlot];
+    actor = vs_battle_shpModels[actorSlot];
 
     if ((actor == NULL) || (actor->unk5AC_0 != 0) || (actor->unk0.unkB_0 != 0)) {
         return 3;
@@ -2718,7 +2719,7 @@ finish_anim:
     return result;
 }
 
-static void func_800A6660(D_800F4538_t* arg0, int arg1, SVECTOR* arg2)
+static void func_800A6660(vs_ShpModel* arg0, int arg1, SVECTOR* arg2)
 {
     int delta;
 
@@ -2758,7 +2759,7 @@ static void func_800A6660(D_800F4538_t* arg0, int arg1, SVECTOR* arg2)
     }
 }
 
-static int func_800A6798(D_800F4538_t* actor, SVECTOR* offset, SVECTOR* motion)
+static int func_800A6798(vs_ShpModel* actor, SVECTOR* offset, SVECTOR* motion)
 {
     func_800A6798_t saved;
     int height;
@@ -2807,7 +2808,7 @@ static int func_800A6798(D_800F4538_t* actor, SVECTOR* offset, SVECTOR* motion)
     return valid;
 }
 
-static int func_800A69B4(D_800F4538_t* arg0)
+static int func_800A69B4(vs_ShpModel* arg0)
 {
     SVECTOR v;
     int ret = 0;
@@ -2830,7 +2831,7 @@ static int func_800A69B4(D_800F4538_t* arg0)
     return ret;
 }
 
-static int func_800A6AA0(D_800F4538_t* actor, int speed, UNUSED int arg2)
+static int func_800A6AA0(vs_ShpModel* actor, int speed, UNUSED int arg2)
 {
     int next;
     int frames;
@@ -3072,7 +3073,7 @@ int func_800A6EE8(SVECTOR* arg0, int arg1, int arg2, int arg3)
     return -3000;
 }
 
-void func_800A70DC(D_800F4538_t* actor, int diagonal)
+void func_800A70DC(vs_ShpModel* actor, int diagonal)
 {
     D_1F8003BC_t* samples = VS_SCRATCH_AT(D_1F8003BC_t*, 0x3BC);
     int i;
@@ -3172,7 +3173,7 @@ void func_800A70DC(D_800F4538_t* actor, int diagonal)
     actor->unk5AC_12 = 0;
 }
 
-void func_800A7524(D_800F4538_t* actor, SVECTOR* motion)
+void func_800A7524(vs_ShpModel* actor, SVECTOR* motion)
 {
     D_1F8003BC_t* scratch;
     int x;
@@ -3260,7 +3261,7 @@ void func_800A7524(D_800F4538_t* actor, SVECTOR* motion)
     actor->unk6EF = 0;
 }
 
-static int func_800A76BC(D_800F4538_t* actor, SVECTOR* motion, int* step, int mode)
+static int func_800A76BC(vs_ShpModel* actor, SVECTOR* motion, int* step, int mode)
 {
     int xSteps[5];
     int zSteps[5];
@@ -3864,7 +3865,7 @@ static int func_800A8B34(SVECTOR* arg0, int arg1)
     int diff;
     int q;
     D_1F8003BC_t* sb = VS_SCRATCH_AT(D_1F8003BC_t*, 0x3BC);
-    D_800F4538_t* actor = sb->unk18;
+    vs_ShpModel* actor = sb->unk18;
     int limit = sb->unk1C[arg1 & 7];
 
     if (actor->unk5AC_9 || actor->unk5AC_10) {

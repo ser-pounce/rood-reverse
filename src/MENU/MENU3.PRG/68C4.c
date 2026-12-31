@@ -16,7 +16,7 @@ int loadObjectData(int category, int wepId, int material)
 {
     UNUSED int _[6];
     int i;
-    D_800F4538_t* temp_s1 = D_800F4538[1];
+    vs_ShpModel* temp_s1 = vs_battle_shpModels[1];
 
     switch (vs_battle_loadObjectDataState) {
     case 0:

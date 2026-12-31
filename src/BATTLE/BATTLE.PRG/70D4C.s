@@ -45,7 +45,7 @@ glabel func_800D954C
     lw         $t0, %lo(vs_battle_actors)($t0)
     lbu        $t1, 0x88($t8)
     lhu        $t2, 0x94($t8)
-    la         $t7, D_800F4538
+    la         $t7, vs_battle_shpModels
     sll        $t1, 2
   0:
     lw         $v1, 0x4($t0)
@@ -209,7 +209,7 @@ glabel func_800D96C8
      li        $v0, 0x1
     bne        $v0, $t2, 17f
      lw        $s3, 0xDC($s0)
-    la         $v0, D_800F4538
+    la         $v0, vs_battle_shpModels
     addu       $v0, $t0
     lhu        $t0, 0x1C($v0)
     sll        $a0, $s1, 7
@@ -334,7 +334,7 @@ glabel func_800D98E8
     la         $t0, vs_battle_actors
     lw         $t0, 0x0($t0)
     lbu        $a1, 0x88($a0)
-    la         $a2, D_800F4538
+    la         $a2, vs_battle_shpModels
     addu       $t5, $a3, $t9
     lbu        $t5, (0x1F8003EC & 0xFFFF)($t5)
     addu       $ra, $t7, $zero

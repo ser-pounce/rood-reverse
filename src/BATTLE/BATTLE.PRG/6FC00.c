@@ -218,7 +218,7 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
     u_int targetDistance;
 
     if (D_800F5878[actorSlot] != NULL) {
-        D_800F4538_t* target = D_800F4538[actorSlot];
+        vs_ShpModel* target = vs_battle_shpModels[actorSlot];
 
         if ((target->unk0.unkA_3 << 19) && (target->unk0.position.vy > arg0->unk4C.vy)) {
             height = -D_800F5878[actorSlot]->unkB8;
@@ -316,8 +316,8 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
             continue;
         }
 
-        angle = ratan2(D_800F4538[candidate]->unk0.position.vx - x,
-                    D_800F4538[candidate]->unk0.position.vz - z)
+        angle = ratan2(vs_battle_shpModels[candidate]->unk0.position.vx - x,
+                    vs_battle_shpModels[candidate]->unk0.position.vz - z)
               - heading;
 
         if (rcos(angle) < 0) {
@@ -379,7 +379,7 @@ void func_800D8EF4(void)
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
         int flags = actor->commandState;
         func_800E78F4_t* state;
-        D_800F4538_t* object;
+        vs_ShpModel* object;
         Actor* other;
         int actorSlot;
         int i;
@@ -581,9 +581,10 @@ void func_800D8EF4(void)
             int targetSlot = state->unk38.extra;
 
             if ((state->unk40 == 0) || (--state->unk40 == 0)
-                || (D_800F4538[targetSlot] == NULL)
-                || (D_800F4538[targetSlot]->unk0.currentTile.x != state->unk3C.x)
-                || (D_800F4538[targetSlot]->unk0.currentTile.z != state->unk3C.z)) {
+                || (vs_battle_shpModels[targetSlot] == NULL)
+                || (vs_battle_shpModels[targetSlot]->unk0.currentTile.x != state->unk3C.x)
+                || (vs_battle_shpModels[targetSlot]->unk0.currentTile.z
+                    != state->unk3C.z)) {
                 func_800E4CE8(state);
             }
         }

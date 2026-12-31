@@ -52,7 +52,7 @@ short packAiState(int actorSlot)
 void func_800E6700(int actorSlot)
 {
     Actor* actor = vs_battle_actors[actorSlot];
-    D_800F4538_t* entity;
+    vs_ShpModel* entity;
 
     if (actor == NULL
         || !((1 << actor->command)
@@ -61,7 +61,7 @@ void func_800E6700(int actorSlot)
         return;
     }
 
-    entity = D_800F4538[actorSlot];
+    entity = vs_battle_shpModels[actorSlot];
 
     if (entity->unk0.unkA_0 == 0 && entity->unk0.unkA_3 == 0
         && (entity->unk0.unkB_0 & 0xB) == 0 && D_800F5878[actorSlot] != NULL) {
@@ -304,7 +304,7 @@ int func_800E6C34(SVECTOR* from, SVECTOR* to, SVECTOR* out, int self)
         for (i = 0; i < 16; ++i) {
             Actor* actor = vs_battle_actors[i];
             Cube* object;
-            D_800F4538_t* entity;
+            vs_ShpModel* entity;
             SVECTOR* position;
             int radius;
             int halfHeight;
@@ -327,7 +327,7 @@ int func_800E6C34(SVECTOR* from, SVECTOR* to, SVECTOR* out, int self)
                 radius = 0x3F;
                 halfHeight = 0x40;
             } else {
-                entity = D_800F4538[i];
+                entity = vs_battle_shpModels[i];
 
                 if (entity == NULL || entity->unk0.unkB_0 == 1 || entity->unk0.unkB_0 == 2
                     || entity->inactive) {

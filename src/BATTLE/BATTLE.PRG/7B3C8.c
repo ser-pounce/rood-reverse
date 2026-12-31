@@ -558,7 +558,7 @@ int func_800E4764(func_800E78F4_t* state, int* target, int* mode)
 int func_800E47E4(func_800E78F4_t* state, u_int target)
 {
     vs_TileWord tile;
-    D_800F4538_t* entity;
+    vs_ShpModel* entity;
     int angle;
     int dx;
     int dz;
@@ -572,12 +572,12 @@ int func_800E47E4(func_800E78F4_t* state, u_int target)
     dz = tile.fields.z - state->unk34.z;
 
     if (state->unk15C < actorTargetNone) {
-        entity = D_800F4538[state->unk15C];
+        entity = vs_battle_shpModels[state->unk15C];
         // The original reads these positions unsigned.
         angle = ratan2((u_short)state->unk4C.vx - (u_short)entity->unk0.position.vx,
             (u_short)state->unk4C.vz - (u_short)entity->unk0.position.vz);
     } else {
-        angle = D_800F4538[state->unk88]->unk0.facing;
+        angle = vs_battle_shpModels[state->unk88]->unk0.facing;
     }
 
     angle = ONE * 3 / 4 - angle;
@@ -611,7 +611,7 @@ void func_800E48F8(func_800E78F4_t* state)
 
 void func_800E4904(func_800E78F4_t* state)
 {
-    D_800F4538_t* entity;
+    vs_ShpModel* entity;
     VECTOR* waypoint;
     int surface;
 
@@ -619,7 +619,7 @@ void func_800E4904(func_800E78F4_t* state)
         return;
     }
 
-    entity = D_800F4538[state->unkE5];
+    entity = vs_battle_shpModels[state->unkE5];
 
     if (entity->unk0.unkA_0 || entity->unk0.unkA_3) {
         surface = entity->unk0.lastTouchedTile.surface;
@@ -821,7 +821,7 @@ void func_800E4C8C(func_800E78F4_t* state)
     state->unk38 = state->unk34;
     state->unk38.extra = actorSlot;
     state->unk40 = 900;
-    state->unk3C = D_800F4538[actorSlot]->unk0.currentTile;
+    state->unk3C = vs_battle_shpModels[actorSlot]->unk0.currentTile;
 }
 
 void func_800E4CE8(func_800E78F4_t* state) { VS_TILE_CLEAR(state->unk38); }
@@ -1095,7 +1095,7 @@ void func_800E5308(void)
 {
     Actor* actor;
     func_800E78F4_t* copy;
-    D_800F4538_t* entity;
+    vs_ShpModel* entity;
     vs_TileWord tile;
     u_short x;
     u_short z;
@@ -1135,7 +1135,7 @@ void func_800E5308(void)
         copy->unk15C = actorTargetNone;
         copy->unk2 = 0;
         copy->unk3 = 0;
-        entity = D_800F4538[actor->slot];
+        entity = vs_battle_shpModels[actor->slot];
         // Potential bug in original, needs investigating.
         // The original clears the low two bits of byte 3 of the actor, the top byte of
         // next, which is 0x80 or 0 and so is left as it was.

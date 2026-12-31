@@ -7,7 +7,7 @@ MATRIX* func_800B396C(MATRIX*, VECTOR*);
 int func_800B3A68(void*, MATRIX*, int, void*);
 void func_800B3CF0(D_800F2458_t*, void*, CVECTOR*, D_800F4538_unk68*);
 void func_800B4594(D_800F2458_t*, void*, CVECTOR*, D_800F4538_unk68*);
-void func_800B4B14(D_800F4538_t*);
+void func_800B4B14(vs_ShpModel*);
 void func_800B516C(D_800F2458_t*, void*, CVECTOR*, D_800F4538_unk68*);
 void func_800B5C30(D_800F2458_t*, void*, CVECTOR*, D_800F4538_unk68*);
 void func_800B63AC(int, vs_TilePosition*, int, int);

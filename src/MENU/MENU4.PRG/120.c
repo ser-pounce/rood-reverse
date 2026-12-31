@@ -2200,8 +2200,8 @@ static void drawScreen(void)
 {
     int temp_lo_5;
     int xOffset = (128 - screenAnimationStep);
-    int z = D_800F4538[1]->menuCameraDistance;
-    int x = D_800F4538[1]->menuCameraHeightOffset;
+    int z = vs_battle_shpModels[1]->menuCameraDistance;
+    int x = vs_battle_shpModels[1]->menuCameraHeightOffset;
     vs_Camera* camera = &vs_scratch.camera;
 
     camera->lookAt.vx = ((-rsin(screenXPos) * xOffset) >> 8) * z;

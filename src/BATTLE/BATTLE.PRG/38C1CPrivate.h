@@ -53,7 +53,7 @@ typedef struct {
     int unk0;
     u_char excluded[17];
     u_char pad15[3];
-    D_800F4538_t* unk18;
+    vs_ShpModel* unk18;
     short unk1C[8];
     u_char blocked[8];
     u_char attributes[8];
@@ -62,21 +62,21 @@ typedef struct {
     int unk40;
 } D_1F8003BC_t;
 
-void func_800A2C48(D_800F4538_t* arg0);
+void func_800A2C48(vs_ShpModel* arg0);
 void func_800A36E0(int, int, vs_ActorPosition*);
 int func_800A3DB4(int x, int z, int minimumHeight);
-void func_800A41D0(D_800F4538_t* actor, int mode);
+void func_800A41D0(vs_ShpModel* actor, int mode);
 int func_800A4494(int, SVECTOR*);
 void func_800A48CC(int, int, int);
 void func_800A4D8C(void);
 void func_800A30A0(int, func_80089888_t*, int, int);
 void func_800A35A8(void);
-D_800F4538_t* func_800A3C00(Cube* arg0, u_int arg1);
+vs_ShpModel* func_800A3C00(Cube* arg0, u_int arg1);
 void func_800A4828(int, MATRIX*);
-void func_800A525C(D_800F4538_t* arg0);
+void func_800A525C(vs_ShpModel* arg0);
 int func_800A6EE8(SVECTOR* position, int dx, int dz, int mode);
-void func_800A70DC(D_800F4538_t* actor, int diagonal);
-void func_800A7524(D_800F4538_t* actor, SVECTOR* motion);
+void func_800A70DC(vs_ShpModel* actor, int diagonal);
+void func_800A7524(vs_ShpModel* actor, SVECTOR* motion);
 int func_800A3760(int, int, int);
 int func_800A38E0(int);
 int func_800A3E6C(int);
@@ -92,5 +92,5 @@ extern u_char D_800F49F9;
 extern short D_800F4B00;
 #endif
 
-void func_800A208C(D_800F4538_t*, vs_TilePosition*, int, short);
+void func_800A208C(vs_ShpModel*, vs_TilePosition*, int, short);
 void func_800A249C(int, int);

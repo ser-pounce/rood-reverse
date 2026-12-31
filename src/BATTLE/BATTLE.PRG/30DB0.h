@@ -49,7 +49,7 @@ extern u_char D_800E8FC0;
 #ifndef VS_30DB0_INCLUDE
 extern vs_ObjectData vs_battle_objectDataSlots[16];
 extern MATRIX D_800F49B8;
-extern D_800F4538_t* D_800F4538[17];
+extern vs_ShpModel* vs_battle_shpModels[17];
 extern vs_WepModels* vs_battle_wepModels[20];
 extern Cube* vs_battle_cubes[16];
 extern char D_800F49DC;

@@ -2,14 +2,14 @@
 #include "common.h"
 #include "44F14.h"
 
-int func_800AD714(D_800F4538_t* actor, D_800F4538_unkC54* state, int mode);
-void func_800AE47C(D_800F4538_t*);
-void func_800AE828(int, D_800F4538_t*, int);
-void func_800AE4FC(D_800F4538_t*, int);
+int func_800AD714(vs_ShpModel* actor, D_800F4538_unkC54* state, int mode);
+void func_800AE47C(vs_ShpModel*);
+void func_800AE828(int, vs_ShpModel*, int);
+void func_800AE4FC(vs_ShpModel*, int);
 void func_800AE68C(int arg0, int arg1);
-void func_800AE6C0(D_800F4538_t*, int, int);
+void func_800AE6C0(vs_ShpModel*, int, int);
 void func_800AE7D8(void* arg0, int arg1, int arg2);
-void func_800B07DC(D_800F4538_t*);
+void func_800B07DC(vs_ShpModel*);
 void func_800B0908(Cube* object, UNUSED int arg1);
 int func_800B13CC(u_int arg0, u_int arg1, int arg2);
 void func_800AEF94(MATRIX*);

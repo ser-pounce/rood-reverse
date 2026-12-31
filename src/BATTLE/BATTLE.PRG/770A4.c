@@ -408,7 +408,7 @@ int func_800E02B4(func_800E78F4_t* arg0, int arg1, int arg2)
 
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
         func_800E78F4_t* other = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actor->slot];
-        D_800F4538_t* model = other->unk58;
+        vs_ShpModel* model = other->unk58;
 
         if (other->unk88 == arg0->unk88 || other->unk88 == 0) {
             continue;
@@ -567,7 +567,7 @@ void func_800E0A68(func_800E78F4_t* state, int action)
         int heading;
         int offsetX;
         int offsetZ;
-        int actorY = D_800F4538[state->unkE5]->unk0.position.vy;
+        int actorY = vs_battle_shpModels[state->unkE5]->unk0.position.vy;
         int rise = func_800E42E0(state->unk34);
 
         if (actorY >= rise) {
@@ -620,7 +620,7 @@ void func_800E0A68(func_800E78F4_t* state, int action)
         int deltaX;
         int tileZ;
         int deltaZ;
-        D_800F4538_t* actor;
+        vs_ShpModel* actor;
 
         if (!state->unk0 || func_800E02B4(state, 0, 0)) {
             func_800E2CCC(state);
@@ -628,7 +628,7 @@ void func_800E0A68(func_800E78F4_t* state, int action)
         }
 
         floorY = state->unkBE;
-        actor = D_800F4538[state->unkE5];
+        actor = vs_battle_shpModels[state->unkE5];
 
         if (!((*VS_SCRATCH_AT(u_short(**)[32], 0x3C0))[state->unk168.z][state->unk168.x]
                 & 0x20)) {
@@ -1336,7 +1336,7 @@ int func_800E24EC(func_800E78F4_t* s, int option)
     if (target == s->unk88) {
         func_800DEEFC(s, 0);
     } else {
-        D_800F4538_t* model = D_800F4538[target];
+        vs_ShpModel* model = vs_battle_shpModels[target];
 
         if (s->unk58->unk0.unkA_5) {
             option = 1;
@@ -1534,7 +1534,7 @@ int func_800E24EC(func_800E78F4_t* s, int option)
 
 int func_800E2B2C(func_800E78F4_t* arg0, int arg1)
 {
-    D_800F4538_t* model = arg0->unk58;
+    vs_ShpModel* model = arg0->unk58;
     int angle;
 
     if (arg1 == arg0->unk88) {
@@ -1594,7 +1594,7 @@ failed:
 
 void func_800E2CCC(func_800E78F4_t* arg0)
 {
-    D_800F4538_t* model = arg0->unk58;
+    vs_ShpModel* model = arg0->unk58;
     int direction;
 
     if ((model->unk0.unkA_5 << 21) && arg0->unk228++ > 120 && (arg0->unk15E & 6)
@@ -1605,9 +1605,10 @@ void func_800E2CCC(func_800E78F4_t* arg0)
     }
 
     if (arg0->unk15C != actorTargetNone) {
-        direction = ratan2(arg0->unk4C.vx - D_800F4538[arg0->unk15C]->unk0.position.vx,
-                        arg0->unk4C.vz - D_800F4538[arg0->unk15C]->unk0.position.vz)
-                  & 0xFFF;
+        direction =
+            ratan2(arg0->unk4C.vx - vs_battle_shpModels[arg0->unk15C]->unk0.position.vx,
+                arg0->unk4C.vz - vs_battle_shpModels[arg0->unk15C]->unk0.position.vz)
+            & 0xFFF;
         arg0->unk18A = direction;
         arg0->unk13A = arg0->unk13C;
         func_800DEEFC(arg0, 4);

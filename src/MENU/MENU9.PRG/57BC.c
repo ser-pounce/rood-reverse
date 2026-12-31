@@ -29,7 +29,7 @@ int vs_menu9_loadZud(int zudIndex)
     case 2:
         func_800F9CB0();
 
-        D_800F4538[1]->unk0.weaponDrawn = 1;
+        vs_battle_shpModels[1]->unk0.weaponDrawn = 1;
 
         vs_battle_setActorAnimation(1, 1, 0, 0);
 
@@ -49,7 +49,7 @@ void vs_menu9_freeZud(void)
 
 void func_801080C8(void)
 {
-    D_800F4538_t* p = D_800F4538[1];
+    vs_ShpModel* p = vs_battle_shpModels[1];
 
     p->animationId = 33;
     p->unk0.weaponDrawn = 0;

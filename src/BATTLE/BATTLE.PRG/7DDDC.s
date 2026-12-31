@@ -102,7 +102,7 @@ glabel func_800E6700
     sll        $v0, $a0, 2
     addu       $a1, $v0
     lw         $a1, 0x0($a1)
-    la         $a2, D_800F4538
+    la         $a2, vs_battle_shpModels
     beqz       $a1, .L800E66F8
      addu      $a2, $v0
     lbu        $a1, 0x9($a1)
@@ -533,8 +533,8 @@ alabel func_800E6C34
     bnez       $v0, 12f
      srl       $v0, $t1, 2
     beq        $v0, $s1, 12f
-     lui       $t3, %hi(D_800F4538)
-    addiu      $t3, %lo(D_800F4538)
+     lui       $t3, %hi(vs_battle_shpModels)
+    addiu      $t3, %lo(vs_battle_shpModels)
     addu       $t4, $t2, $t1
     lw         $t4, 0x0($t4)
     li         $v0, 0x3F

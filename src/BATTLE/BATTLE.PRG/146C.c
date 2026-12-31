@@ -5539,7 +5539,7 @@ int func_80075554(void)
         vs_battle_getActorPosition(i, &position);
 
         if (actor->sfxRequest) {
-            func_800AE4FC((D_800F4538_t*)actor->entity, actor->sfxRequest);
+            func_800AE4FC((vs_ShpModel*)actor->entity, actor->sfxRequest);
         }
 
         switch (actor->readyIndicatorRequest) {
@@ -9004,7 +9004,7 @@ int vs_battle_getCurrentRoomId(void)
 void playActorSfx(int arg0, int arg1)
 {
     if ((vs_battle_actors[arg0] != 0) && (arg0 < 16)) {
-        func_800AE4FC((D_800F4538_t*)vs_battle_actors[arg0]->entity, arg1);
+        func_800AE4FC((vs_ShpModel*)vs_battle_actors[arg0]->entity, arg1);
     }
 }
 

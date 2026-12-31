@@ -290,7 +290,7 @@ ShadowTri D_800E9AD4[24] = { { 0x00, 0x04, 0x0C }, { 0x00, 0x0C, 0x14 },
     { 0x30, 0x2C, 0x24 }, { 0x38, 0x34, 0x2C }, { 0x40, 0x3C, 0x34 },
     { 0x08, 0x04, 0x3C } };
 
-int func_800AD714(D_800F4538_t* actor, D_800F4538_unkC54* state, int mode)
+int func_800AD714(vs_ShpModel* actor, D_800F4538_unkC54* state, int mode)
 {
     u_char op;
     u_short* point;
@@ -299,9 +299,9 @@ int func_800AD714(D_800F4538_t* actor, D_800F4538_unkC54* state, int mode)
     int drawOp;
     short delta;
     short packed;
-    D_800F4538_t* target5;
-    D_800F4538_t* target7;
-    D_800F4538_t* target8;
+    vs_ShpModel* target5;
+    vs_ShpModel* target7;
+    vs_ShpModel* target8;
     int lo51;
     int lo52;
     int lo53a;
@@ -461,7 +461,7 @@ loop:
 
     case 5:
         arg = script[1];
-        target5 = D_800F4538[actorSlot];
+        target5 = vs_battle_shpModels[actorSlot];
         sfx[1] = script[2];
 
         if (target5->unk17E4.mode == sfxOverrideMute) {
@@ -487,7 +487,7 @@ loop:
 
     case 7:
         arg = script[1];
-        target7 = D_800F4538[actorSlot];
+        target7 = vs_battle_shpModels[actorSlot];
 
         if (target7->unk17E4.mode == sfxOverrideMute) {
             sfx[0] = 0x80;
@@ -521,7 +521,7 @@ loop:
 
     case 8:
         arg = script[1];
-        target8 = D_800F4538[actorSlot];
+        target8 = vs_battle_shpModels[actorSlot];
         sfx[1] = script[2];
 
         if (target8->unk17E4.mode == sfxOverrideMute) {
@@ -733,7 +733,7 @@ loop:
         actor->unk0.unk9_0 = 2;
 
         if (actor->unk17FD >= 2) {
-            D_800F4538[actor->unk17FD]->unk0.unk9_0 = 2;
+            vs_battle_shpModels[actor->unk17FD]->unk0.unk9_0 = 2;
         }
         break;
 
@@ -821,7 +821,7 @@ void func_800AE46C(UNUSED u_char* script) { }
 
 void func_800AE474(UNUSED u_char* script) { }
 
-void func_800AE47C(D_800F4538_t* arg0)
+void func_800AE47C(vs_ShpModel* arg0)
 {
     u_short* sp10;
     int var_v1;
@@ -845,9 +845,9 @@ void func_800AE47C(D_800F4538_t* arg0)
     func_800AD714(arg0, &arg0->unk704, 2);
 }
 
-void func_800AE4FC(D_800F4538_t* arg0, int arg1)
+void func_800AE4FC(vs_ShpModel* arg0, int arg1)
 {
-    D_800F4538_t* actor;
+    vs_ShpModel* actor;
     int temp;
     int sp[2];
     int type = arg1;
@@ -856,7 +856,7 @@ void func_800AE4FC(D_800F4538_t* arg0, int arg1)
         return;
     }
 
-    actor = D_800F4538[arg0->unk0.unkF];
+    actor = vs_battle_shpModels[arg0->unk0.unkF];
 
     if (actor->unk17E4.mode == sfxOverrideMute) {
         sp[0] = 0x80;
@@ -894,12 +894,15 @@ void func_800AE4FC(D_800F4538_t* arg0, int arg1)
     }
 }
 
-void func_800AE68C(int arg0, int arg1) { func_800AE4FC(D_800F4538[arg0], arg1 + 4); }
+void func_800AE68C(int arg0, int arg1)
+{
+    func_800AE4FC(vs_battle_shpModels[arg0], arg1 + 4);
+}
 
-void func_800AE6C0(D_800F4538_t* arg0, int arg1, int arg2)
+void func_800AE6C0(vs_ShpModel* arg0, int arg1, int arg2)
 {
     int sp10[2];
-    D_800F4538_t* temp_s0 = D_800F4538[arg0->unk0.unkF];
+    vs_ShpModel* temp_s0 = vs_battle_shpModels[arg0->unk0.unkF];
 
     if (temp_s0->unk17E4.mode == sfxOverrideMute) {
         sp10[0] = 0x80;
@@ -945,7 +948,7 @@ void func_800AE7D8(void* arg0, int arg1, int arg2)
     }
 }
 
-void func_800AE828(int arg0, D_800F4538_t* arg1, int arg2)
+void func_800AE828(int arg0, vs_ShpModel* arg1, int arg2)
 {
     int sp10;
     int sp14;
@@ -1032,7 +1035,7 @@ void func_800AE980(D_800F4538_unkC54* dst, D_800F4538_unkC54* src, int count)
     }
 }
 
-void func_800AEAE8(D_800F4538_t* actor)
+void func_800AEAE8(vs_ShpModel* actor)
 {
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
 
@@ -1092,7 +1095,7 @@ void func_800AECA0(MATRIX* source)
     D_800F49B8.t[2] = source->t[2];
 }
 
-inline void updateActorSfxOverride(D_800F4538_t* actor)
+inline void updateActorSfxOverride(vs_ShpModel* actor)
 {
     UNUSED int _[2];
     int step;
@@ -1130,7 +1133,7 @@ inline void updateActorSfxOverride(D_800F4538_t* actor)
 void func_800AEF94(MATRIX* camera)
 {
     D_1F80035C_t* scratch;
-    D_800F4538_t* actor;
+    vs_ShpModel* actor;
     vs_Scratch* view;
     int i;
     int j;
@@ -1139,7 +1142,7 @@ void func_800AEF94(MATRIX* camera)
     func_800AECA0(camera);
 
     for (i = 0; i < 17; ++i) {
-        actor = D_800F4538[i];
+        actor = vs_battle_shpModels[i];
 
         if (actor == NULL || actor->unk0.nBones == 0 || actor->unk0.skip
             || actor->unk0.unk13 == 252) {
@@ -1162,7 +1165,7 @@ void func_800AEF94(MATRIX* camera)
             updateActorSfxOverride(actor);
 
             for (j = 0; j < i; ++j) {
-                if (D_800F4538[j]->unk6E6 == actor->unk6E6) {
+                if (vs_battle_shpModels[j]->unk6E6 == actor->unk6E6) {
                     goto loaded;
                 }
             }
@@ -1185,14 +1188,14 @@ void func_800AEF94(MATRIX* camera)
         }
 
         if (actor->unk0.unk9_5) {
-            func_800B28A8(
-                actor, &D_800F4538[actor->unk0.unk12]->bones[actor->unk0.unk13], 0);
+            func_800B28A8(actor,
+                &vs_battle_shpModels[actor->unk0.unk12]->bones[actor->unk0.unk13], 0);
         } else {
             func_800B28A8(actor, camera, 0);
 
             if (actor->unk17FD != 0) {
                 if (actor->unk17FD >= 2) {
-                    D_800F4538_t* attached = D_800F4538[actor->unk17FD];
+                    vs_ShpModel* attached = vs_battle_shpModels[actor->unk17FD];
 
                     func_800AAE9C(attached);
 
@@ -1208,7 +1211,7 @@ void func_800AEF94(MATRIX* camera)
                         updateActorSfxOverride(attached);
 
                         for (j = 0; j < i; ++j) {
-                            if (D_800F4538[j]->unk6E6 == attached->unk6E6) {
+                            if (vs_battle_shpModels[j]->unk6E6 == attached->unk6E6) {
                                 goto attachedLoaded;
                             }
                         }
@@ -1242,7 +1245,7 @@ void func_800AEF94(MATRIX* camera)
             continue;
         }
 
-        actor = D_800F4538[weapon->actorSlot];
+        actor = vs_battle_shpModels[weapon->actorSlot];
 
         if (actor == NULL || actor->unk0.skip) {
             continue;
@@ -1298,7 +1301,7 @@ void func_800AEF94(MATRIX* camera)
     ++D_800E9308;
 }
 
-void func_800AF6E8(D_800F4538_t* arg0)
+void func_800AF6E8(vs_ShpModel* arg0)
 {
     func_800AFA28(arg0, &arg0->unkC54, 0);
 
@@ -1377,7 +1380,7 @@ static void alignBoneRotations(SVECTOR* dst, SVECTOR* src, int count)
     }
 }
 
-inline void func_800AF960(D_800F4538_t* arg0)
+inline void func_800AF960(vs_ShpModel* arg0)
 {
     int temp_lo;
 
@@ -1403,7 +1406,7 @@ inline void func_800AF960(D_800F4538_t* arg0)
     }
 }
 
-void func_800AFA28(D_800F4538_t* actor, D_800F4538_unkC54* state, int mode)
+void func_800AFA28(vs_ShpModel* actor, D_800F4538_unkC54* state, int mode)
 {
     u_short* header;
     D_1F8003EC_t* scratch = VS_SCRATCH_AT(void*, 0x3EC);
@@ -1603,7 +1606,7 @@ static void advanceAnimationTrack(int offset, SVECTOR* value, int rotation)
     delta->pad = nextFrame;
 }
 
-void func_800B002C(D_800F4538_t* actor, int arg1)
+void func_800B002C(vs_ShpModel* actor, int arg1)
 {
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
     int dx;
@@ -1752,9 +1755,9 @@ void func_800B002C(D_800F4538_t* actor, int arg1)
                 dx = actor->unk17F4.vx - actor->unk0.position.vx;
                 dz = actor->unk17F4.vz - actor->unk0.position.vz;
             } else {
-                dx = D_800F4538[actor->unk17FC]->unk0.position.vx
+                dx = vs_battle_shpModels[actor->unk17FC]->unk0.position.vx
                    - actor->unk0.position.vx;
-                dz = D_800F4538[actor->unk17FC]->unk0.position.vz
+                dz = vs_battle_shpModels[actor->unk17FC]->unk0.position.vz
                    - actor->unk0.position.vz;
             }
 
@@ -1778,7 +1781,7 @@ void func_800B002C(D_800F4538_t* actor, int arg1)
             if (actor->unk17FC == -1) {
                 dz = actor->unk17F4.vy - actor->unk0.position.vy;
             } else {
-                dz = D_800F4538[actor->unk17FC]->unk0.position.vy
+                dz = vs_battle_shpModels[actor->unk17FC]->unk0.position.vy
                    - actor->unk0.position.vy;
             }
 
@@ -1853,7 +1856,7 @@ void func_800B002C(D_800F4538_t* actor, int arg1)
     }
 }
 
-void func_800B07DC(D_800F4538_t* actor)
+void func_800B07DC(vs_ShpModel* actor)
 {
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
 

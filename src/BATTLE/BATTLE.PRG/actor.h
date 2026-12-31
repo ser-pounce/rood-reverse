@@ -304,14 +304,14 @@ typedef struct {
 
 typedef struct {
     ActorAndStats unk0;
-    D_800F4538_t unk9B4;
+    vs_ShpModel unk9B4;
     vs_WepModels unk22B4[2];
 } Actor_dat;
 
 typedef struct {
     ActorAndStats unk0;
-    D_800F4538_t unk9B4;
-    D_800F4538_t unk22B4;
+    vs_ShpModel unk9B4;
+    vs_ShpModel unk22B4;
 } ActorExtraShp_dat;
 
 void vs_battle_nop0(vs_ActorStats*);
@@ -332,7 +332,7 @@ int func_8009CC20(int, int);
 int func_8009CFB0(int);
 void func_8009D468(int);
 void func_8009D934(int, int, int);
-void func_8009E634(D_800F4538_t*);
+void func_8009E634(vs_ShpModel*);
 void vs_battle_setActorEdgeHighlight(int, int, EdgeHighlight*, CVECTOR*);
 int vs_battle_setActorAnimation(
     int actorSlot, int animation, int unused, int blendFrames);

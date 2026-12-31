@@ -60,7 +60,7 @@ static void func_800DF4EC(func_800E78F4_t* arg0, Actor* actor)
 void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
 {
     Actor* actor;
-    D_800F4538_t* model;
+    vs_ShpModel* model;
     func_800DCAA0_t* node;
     SVECTOR* position;
     int angle;
@@ -254,7 +254,7 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
             actor->commandArgs.limbAction.at.target.actorSlot = node->unkC_0;
             actor->commandArgs.limbAction.at.target.limb = node->unkC_4;
         } else {
-            position = &D_800F4538[node->unkC_0]->unk0.position;
+            position = &vs_battle_shpModels[node->unkC_0]->unk0.position;
             actor->commandArgs.limbAction.at.position.vx = position->vx;
             actor->commandArgs.limbAction.at.position.vy = position->vy - node->unkC_7;
             actor->commandArgs.limbAction.at.position.vz = position->vz;

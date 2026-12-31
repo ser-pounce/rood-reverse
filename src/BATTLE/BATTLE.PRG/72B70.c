@@ -10,7 +10,7 @@
 
 int func_800DB370(func_800E78F4_t* arg0, int arg1, int arg2, int arg3)
 {
-    D_800F4538_t* entry = D_800F4538[arg1];
+    vs_ShpModel* entry = vs_battle_shpModels[arg1];
     VECTOR* waypoint;
     int found;
     int mask;
@@ -166,14 +166,14 @@ void func_800DB5FC(func_800E78F4_t* arg0)
 int func_800DB61C(func_800E78F4_t* arg0, int arg1)
 {
     Actor* actor = vs_battle_actors[0];
-    D_800F4538_t* entry;
+    vs_ShpModel* entry;
     u_int sumX = 0;
     u_int sumZ = 0;
     int count = 0;
 
     do {
         if (arg0->unk1A4[actor->slot].unk0_5 && arg0->unk1A4[actor->slot].unk0_6 == 3) {
-            entry = D_800F4538[actor->slot];
+            entry = vs_battle_shpModels[actor->slot];
             ++count;
             sumX += entry->unk0.position.vx;
             sumZ += entry->unk0.position.vz;
@@ -213,7 +213,7 @@ int func_800DB61C(func_800E78F4_t* arg0, int arg1)
 
 int func_800DB74C(func_800E78F4_t* arg0, int arg1)
 {
-    D_800F4538_t* entry = D_800F4538[arg1];
+    vs_ShpModel* entry = vs_battle_shpModels[arg1];
 
     arg0->unk17C = entry->unk0.position.vx;
     arg0->unk180 = entry->unk0.position.vz;
@@ -470,7 +470,7 @@ int func_800DBCEC(func_800E78F4_t* arg0, int arg1)
     // actor and uses vs_battle_actors[1] as its slot.
     for (actor = (Actor*)vs_battle_actors; actor != NULL; actor = actor->next) {
         if (arg0->unk1A4[actor->slot].unk0_6 == 3
-            && func_800E45F4(D_800F4538[actor->slot]->unk0.currentTile,
+            && func_800E45F4(vs_battle_shpModels[actor->slot]->unk0.currentTile,
                    vs_battle_cubes[arg1]->unk0.currentTile)
                    < 3) {
             return 0;
@@ -482,7 +482,7 @@ int func_800DBCEC(func_800E78F4_t* arg0, int arg1)
 
 int func_800DBD80(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 {
-    D_800F4538_t* player;
+    vs_ShpModel* player;
     int distance;
     int range;
     int actorSlot;
@@ -517,7 +517,7 @@ int func_800DBD80(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         return 0;
     }
 
-    player = D_800F4538[0];
+    player = vs_battle_shpModels[0];
 
     if (player->unk0.unkA_0 || player->unk0.unkA_3 == 1) {
         return 0;

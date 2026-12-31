@@ -9,7 +9,7 @@ glabel func_800DB370
     sw         $s0, 0x10($sp)
     sw         $s1, 0x14($sp)
     sw         $s2, 0xC($sp)
-    la         $t0, D_800F4538
+    la         $t0, vs_battle_shpModels
     sll        $v0, $a1, 2
     addu       $t0, $v0
     lw         $t0, 0x0($t0)
@@ -217,7 +217,7 @@ glabel func_800DB61C
     addu       $t8, $zero, $zero
   16:
     lw         $t1, 0x4($t0)
-    la         $t2, D_800F4538
+    la         $t2, vs_battle_shpModels
     sll        $t1, 2
     addu       $v0, $t1, $s0
     lw         $v0, 0x1A4($v0)
@@ -294,7 +294,7 @@ glabel func_800DB74C
     sw         $s0, 0x10($sp)
     sw         $s1, 0x14($sp)
     sw         $ra, 0x18($sp)
-    la         $v0, D_800F4538
+    la         $v0, vs_battle_shpModels
     sll        $v1, $a1, 2
     addu       $v0, $v1
     lw         $v0, 0x0($v0)
@@ -719,8 +719,8 @@ glabel func_800DBCEC
     and        $v0, 0x3
     slt        $v0, 0x3
     bnez       $v0, 37f
-     lui       $v0, %hi(D_800F4538)
-    addiu      $v0, $v0, %lo(D_800F4538)
+     lui       $v0, %hi(vs_battle_shpModels)
+    addiu      $v0, $v0, %lo(vs_battle_shpModels)
     addu       $v0, $t1
     lw         $v0, 0x0($v0)
     la         $v1, vs_battle_cubes
@@ -808,8 +808,8 @@ glabel func_800DBD80
      nop
   39:
     bgez       $t6, 40f
-     lui       $v1, %hi(D_800F4538)
-    addiu      $v1, $v1, %lo(D_800F4538)
+     lui       $v1, %hi(vs_battle_shpModels)
+    addiu      $v1, $v1, %lo(vs_battle_shpModels)
     lw         $v1, 0x0($v1)
     sll        $a0, $t9, 29
     srl        $a0, 31

@@ -245,7 +245,7 @@ int menuInput(void)
 
         cameraDistance = 0x150;
         cameraHeightOffset = 0x6B;
-        initCameraDistance = D_800F4538[1]->menuCameraDistance;
+        initCameraDistance = vs_battle_shpModels[1]->menuCameraDistance;
         cameraAngles.vx = 0xF40;
         cameraAngles.vy = 0xE47;
         cameraAngles.vz = 0;
@@ -743,9 +743,9 @@ int menuInput(void)
                     .zudIndex)
             == 0) {
 
-            int temp_v1_4 = D_800F4538[1]->menuCameraDistance;
+            int temp_v1_4 = vs_battle_shpModels[1]->menuCameraDistance;
             initCameraDistance = temp_v1_4;
-            cameraHeightOffset = D_800F4538[1]->menuCameraHeightOffset;
+            cameraHeightOffset = vs_battle_shpModels[1]->menuCameraHeightOffset;
             cameraDistance = (temp_v1_4 << 0x10) >> 0xE;
 
             if (cameraDistance < 0x280) {
@@ -1034,9 +1034,9 @@ int menuInput(void)
                     .zudIndex)
             == 0) {
 
-            int temp_v1_10 = D_800F4538[1]->menuCameraDistance;
+            int temp_v1_10 = vs_battle_shpModels[1]->menuCameraDistance;
             initCameraDistance = temp_v1_10;
-            cameraHeightOffset = D_800F4538[1]->menuCameraHeightOffset;
+            cameraHeightOffset = vs_battle_shpModels[1]->menuCameraHeightOffset;
             cameraDistance = (temp_v1_10 << 0x10) >> 0xE;
 
             if (cameraDistance < 0x280) {

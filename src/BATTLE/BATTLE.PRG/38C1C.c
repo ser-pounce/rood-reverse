@@ -671,7 +671,7 @@ void func_800A2574(int arg0, short arg1)
 {
     D_800F4538_t* temp_s1 = D_800F4538[arg0];
     turnActorToFacing(arg0, arg1, 8);
-    func_8009DF3C(arg0, 3);
+    func_8009DF3C(arg0, actorPoseRouse);
     temp_s1->unk0.unkB_4 = 6;
 }
 

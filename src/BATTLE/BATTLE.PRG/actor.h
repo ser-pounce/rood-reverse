@@ -200,6 +200,13 @@ enum ActorReadyIndicatorRequest {
     actorReadyIndicatorHide = 2,
 };
 
+enum ActorPose {
+    actorPoseNone = 0,
+    actorPoseDormant = 1,
+    actorPoseDormantAlt = 2,
+    actorPoseRouse = 3,
+};
+
 typedef union {
     struct {
         vs_TilePosition tile;

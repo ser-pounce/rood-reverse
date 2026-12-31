@@ -6433,7 +6433,7 @@ void func_800773BC(Actor* arg0, int arg1, int arg2, int arg3, int arg4, int arg5
     vs_battle_actors[arg1] = arg0;
     func_80076D50(arg1, arg2, arg3, arg4, arg5);
     func_800A0AFC(arg1, 0x9000, 0x12000);
-    func_8009DF3C(arg1, 0);
+    func_8009DF3C(arg1, actorPoseNone);
     if (arg0->role & actorRoleCombatant) {
         if (arg1 != 0) {
             arg0->next = vs_battle_actors[0]->next;
@@ -6701,7 +6701,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         if (i == 0) {
             func_8009DF3C(id, spawn->initialPose);
         } else {
-            func_8009DF3C(id, 0);
+            func_8009DF3C(id, actorPoseNone);
         }
 
         return actor;

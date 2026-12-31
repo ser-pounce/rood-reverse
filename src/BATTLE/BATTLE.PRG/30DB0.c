@@ -2757,16 +2757,16 @@ void func_8009DF3C(int arg0, int arg1)
     }
 
     switch (arg1) {
-    case 0:
+    case actorPoseNone:
         var_s0 = 6;
         break;
-    case 1:
+    case actorPoseDormant:
         var_s0 = 0xC6;
         break;
-    case 2:
+    case actorPoseDormantAlt:
         var_s0 = 0xC8;
         break;
-    case 3:
+    case actorPoseRouse:
         var_s0 = temp_s2->animationId;
         if ((var_s0 != 0xC6) && (var_s0 != 0xC8)) {
             return;
@@ -2783,7 +2783,7 @@ void func_8009DF3C(int arg0, int arg1)
     }
 
     vs_battle_setActorAnimation(arg0, var_s0, 0, var_s1);
-    if (arg1 < 3) {
+    if (arg1 < actorPoseRouse) {
         vs_main_memcpy(&temp_s2->unk704, &temp_s2->unkC54, sizeof temp_s2->unk704);
     }
 }

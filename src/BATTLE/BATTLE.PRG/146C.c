@@ -3483,8 +3483,8 @@ void func_80070B04(void)
 
     if (D_800F19CC->unk8.sourceEffects.affected.actor.id != 0) {
         D_800F19CC->unk8.unk844 =
-            *(SVECTOR*)&vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]
-                 ->commandArgs.s16[2];
+            vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]
+                ->commandArgs.limbAction.at.position;
         return;
     }
     D_800F19CC->unk8.unk844 = D_800F19CC->unk2990;
@@ -3832,16 +3832,16 @@ void func_8007138C(void)
 
         if (action->actionIndex < 184) {
             object.actorId = 5;
-            object.modelId =
-                actor->stats
-                    ->limbActions[actor->commandArgs.u16[0]][actor->commandArgs.u16[1]]
-                    .spSeqId;
+            object.modelId = actor->stats
+                                 ->limbActions[actor->commandArgs.limbAction.limb]
+                                              [actor->commandArgs.limbAction.actionSlot]
+                                 .spSeqId;
         } else if (object.index) {
             object.actorId = 5;
-            object.modelId =
-                actor->stats
-                    ->limbActions[actor->commandArgs.u16[0]][actor->commandArgs.u16[1]]
-                    .spSeqId;
+            object.modelId = actor->stats
+                                 ->limbActions[actor->commandArgs.limbAction.limb]
+                                              [actor->commandArgs.limbAction.actionSlot]
+                                 .spSeqId;
         } else {
             object.actorId = 4;
             object.modelId = (action->actionIndex - 184) % 4;
@@ -3884,8 +3884,8 @@ void func_800719FC(UNUSED int arg0)
         short dy;
 
         D_800F19CC->unk8.unk844 =
-            *(SVECTOR*)&vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]
-                 ->commandArgs.s16[2];
+            vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]
+                ->commandArgs.limbAction.at.position;
         dx = D_800F19CC->unk8.unk844.vx - origin.vx;
         dz = D_800F19CC->unk8.unk844.vz - origin.vz;
         D_800F19CC->unk29B0.unk2 = ratan2(dx, dz);
@@ -3893,8 +3893,8 @@ void func_800719FC(UNUSED int arg0)
         D_800F19CC->unk29B0.unk4.values[3] =
             ratan2(dy, SquareRoot0(dx * dx + dz * dz)) / 16 + 64;
         D_800F19CC->unk29B0.unk8.vec =
-            *(SVECTOR*)&vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]
-                 ->commandArgs.s16[2];
+            vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]
+                ->commandArgs.limbAction.at.position;
     } else {
         D_800F19CC->unk29B0.unk4.values[3] = 64;
         D_800F19CC->unk29B0.unk2 = 0;
@@ -4098,11 +4098,11 @@ void func_80071F68(int arg0)
         for (count = 0; count < D_800F19CC->unk2C00; ++count) {
             if (D_800F19CC->unk29C0[count].unk9
                     == vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]
-                        ->commandArgs.u16[2]
+                        ->commandArgs.limbAction.at.target.actorId
                 && D_800F19CC->unk29C0[count].unkA
                        == vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor
                                                .id]
-                           ->commandArgs.u16[3]) {
+                           ->commandArgs.limbAction.at.target.limb) {
                 D_800F19CC->unk298C = count;
             }
         }
@@ -4110,7 +4110,7 @@ void func_80071F68(int arg0)
             for (count = 0; count < D_800F19CC->unk2C00; ++count) {
                 if (D_800F19CC->unk29C0[count].unk9
                     == vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]
-                        ->commandArgs.u16[2]) {
+                        ->commandArgs.limbAction.at.target.actorId) {
                     D_800F19CC->unk298C = count;
                 }
             }
@@ -4199,8 +4199,8 @@ void func_80072734(int arg0)
 
     if (D_800F19CC->unk8.sourceEffects.affected.actor.id) {
         D_800F19CC->unk2998 =
-            *(SVECTOR*)&vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]
-                 ->commandArgs.s16[2];
+            vs_battle_actors[D_800F19CC->unk8.sourceEffects.affected.actor.id]
+                ->commandArgs.limbAction.at.position;
         D_800F19CC->unk2998.pad = 0;
     }
     if (D_800F19CC->unk2984) {
@@ -4306,8 +4306,8 @@ void func_80072EC4(int arg0, int arg1)
     }
     D_800F19CC->unk298C = D_800F19CC->unk298D = -1;
     temp_a0 = vs_battle_actors[arg0];
-    D_800F19CC->unk29C0[0].unk9 = temp_a0->commandArgs.u8[4];
-    D_800F19CC->unk29C0[0].unkA = temp_a0->commandArgs.u8[6];
+    D_800F19CC->unk29C0[0].unk9 = temp_a0->commandArgs.limbAction.at.target.actorId;
+    D_800F19CC->unk29C0[0].unkA = temp_a0->commandArgs.limbAction.at.target.limb;
     D_800F19CC->unk8.targetCount = 0;
     D_800F19CC->unk298E = 0;
     D_800F19CC->unk4 = 0;
@@ -5572,15 +5572,16 @@ int func_80075554(void)
             setActorLook(i, -2, NULL, -1);
 
             if (actor->targetActorId >= actorTargetNone) {
-                func_800B64CC(i, actor->commandArgs.s16[0],
-                    actor->commandArgs.s16[1] << 12, actor->commandArgs.s16[0]);
+                func_800B64CC(i, actor->commandArgs.walk.direction,
+                    actor->commandArgs.walk.speed << 12,
+                    actor->commandArgs.walk.direction);
             } else {
                 vs_battle_getActorPosition(actor->targetActorId, &target);
                 angle = ratan2(target.position.vx - position.position.vx,
                             target.position.vz - position.position.vz)
                       + 0x800;
-                func_800B64CC(
-                    i, actor->commandArgs.s16[0], actor->commandArgs.s16[1] << 12, angle);
+                func_800B64CC(i, actor->commandArgs.walk.direction,
+                    actor->commandArgs.walk.speed << 12, angle);
             }
 
             state = ((vs_battle_getActorFlags(i) & 0x4000) != 0) << 6;
@@ -5601,10 +5602,10 @@ int func_80075554(void)
                 angle = ratan2(target.position.vx - position.position.vx,
                             target.position.vz - position.position.vz)
                       + 0x800;
-                func_800B64CC(i, actor->commandArgs.s16[0], state, angle);
+                func_800B64CC(i, actor->commandArgs.walk.direction, state, angle);
             } else {
-                func_800B64CC(
-                    i, actor->commandArgs.s16[0], state, actor->commandArgs.s16[0]);
+                func_800B64CC(i, actor->commandArgs.walk.direction, state,
+                    actor->commandArgs.walk.direction);
             }
 
             state = ((vs_battle_getActorFlags(i) & 0x4000) != 0) << 6;
@@ -5620,7 +5621,8 @@ int func_80075554(void)
                 state = actor->stats->walkSpeed << 12;
             }
 
-            func_800B64CC(i, actor->commandArgs.s16[0], state, actor->commandArgs.s16[0]);
+            func_800B64CC(i, actor->commandArgs.walk.direction, state,
+                actor->commandArgs.walk.direction);
             state = ((vs_battle_getActorFlags(i) & 0x4000) != 0) << 6;
             break;
         case actorCommandMoveToTile:
@@ -5801,10 +5803,10 @@ int func_80075554(void)
             break;
         case actorCommandLimbAction:
             setActorLook(i, -2, NULL, -1);
-            state =
-                actor->stats
-                    ->limbActions[actor->commandArgs.u16[0]][actor->commandArgs.u16[1]]
-                    .actionId;
+            state = actor->stats
+                        ->limbActions[actor->commandArgs.limbAction.limb]
+                                     [actor->commandArgs.limbAction.actionSlot]
+                        .actionId;
 
             if (state == 0) {
                 state = 1;

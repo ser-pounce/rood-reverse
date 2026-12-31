@@ -986,9 +986,9 @@ void func_800E1908(func_800E78F4_t* arg0)
         actor->command = actorCommandWalk;
 
         if (result == 5) {
-            actor->commandArgs.u16[0] = arg0->unk188 << 9;
+            actor->commandArgs.walk.direction = arg0->unk188 << 9;
         } else {
-            actor->commandArgs.u16[0] = arg0->unk188;
+            actor->commandArgs.walk.direction = arg0->unk188;
         }
     }
 }

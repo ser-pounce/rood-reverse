@@ -201,10 +201,6 @@ typedef struct Actor {
     u_char sfxRequest : 2;
     u_char readyIndicatorRequest : 2;
     union {
-        int s32[3];
-        short s16[6];
-        u_short u16[6];
-        u_char u8[12];
         struct {
             vs_TilePosition tile;
             int speed;
@@ -233,6 +229,21 @@ typedef struct Actor {
             short yaw;
             short speed;
         } head;
+        struct {
+            short direction;
+            short speed;
+        } walk;
+        struct {
+            u_short limb;
+            u_short actionSlot;
+            union {
+                struct {
+                    u_short actorId;
+                    u_short limb;
+                } target;
+                SVECTOR position;
+            } at;
+        } limbAction;
     } commandArgs;
     u_short id;
     u_short actorTypeId;

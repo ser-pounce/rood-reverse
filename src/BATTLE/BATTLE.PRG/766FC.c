@@ -245,19 +245,19 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
 
     case 15:
         node = arg0->unk22C;
-        actor->commandArgs.u16[0] = node->unk4_0;
-        actor->commandArgs.u16[1] = node->unk4_3;
+        actor->commandArgs.limbAction.limb = node->unk4_0;
+        actor->commandArgs.limbAction.actionSlot = node->unk4_3;
 
         kind = arg0->unk230[node->unk4_0][node->unk4_3].unk0_3;
 
         if ((kind == 1) || (kind == 2)) {
-            actor->commandArgs.u16[2] = node->unkC_0;
-            actor->commandArgs.u16[3] = node->unkC_4;
+            actor->commandArgs.limbAction.at.target.actorId = node->unkC_0;
+            actor->commandArgs.limbAction.at.target.limb = node->unkC_4;
         } else {
             position = &D_800F4538[node->unkC_0]->unk0.position;
-            actor->commandArgs.u16[2] = position->vx;
-            actor->commandArgs.u16[3] = position->vy - node->unkC_7;
-            actor->commandArgs.u16[4] = position->vz;
+            actor->commandArgs.limbAction.at.position.vx = position->vx;
+            actor->commandArgs.limbAction.at.position.vy = position->vy - node->unkC_7;
+            actor->commandArgs.limbAction.at.position.vz = position->vz;
         }
 
         actor->command = actorCommandLimbAction;
@@ -275,7 +275,7 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
     }
 
     angle &= 0xFFF;
-    actor->commandArgs.u16[0] = angle;
+    actor->commandArgs.walk.direction = angle;
     angle = (ONE * 3 / 4 - angle) & 0xFFF;
 
     if (arg0->unk1 && (arg0->unk224 & 0x84)) {

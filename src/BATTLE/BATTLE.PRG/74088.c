@@ -867,7 +867,8 @@ void func_800DE3E4(func_800E78F4_t* arg0)
     self = (Actor*)arg0->unk54;
 
     if (getStateFlag(0xA6) == 4 && self->command == actorCommandLimbAction
-        && self->commandArgs.s32[0] == 4) {
+        && self->commandArgs.limbAction.limb == 4
+        && self->commandArgs.limbAction.actionSlot == 0) {
         vs_battle_setStateFlag(0xA6, 5);
     }
 
@@ -908,8 +909,8 @@ void func_800DEB10(ActionOutcome* arg0)
         func_800DCAA0_t* temp_a2 = list[i];
 
         if ((arg0->actionIndex == temp_a2->unk4_5)
-            && (temp_t1->commandArgs.u16[0] == temp_a2->unk4_0)
-            && (temp_t1->commandArgs.u16[1] == temp_a2->unk4_3)) {
+            && (temp_t1->commandArgs.limbAction.limb == temp_a2->unk4_0)
+            && (temp_t1->commandArgs.limbAction.actionSlot == temp_a2->unk4_3)) {
             entry->unkFB = temp_a2->unkC_0;
             for (j = 0; j < arg0->targetCount; ++j) {
                 ActionEffects* elem = &arg0->targetEffects[j];

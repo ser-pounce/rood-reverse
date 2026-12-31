@@ -7,10 +7,6 @@
 #include <libgte.h>
 
 typedef struct {
-    char unk0[0x5E8];
-} ActorSubModel;
-
-typedef struct {
     u_short actionId;
     char index : 4;
     char spSeqId : 4;
@@ -202,16 +198,13 @@ typedef struct {
 typedef struct {
     ActorAndStats unk0;
     D_800F4538_t unk9B4;
-    char unk2290[0x24];
-    ActorSubModel unk22B4[2];
+    vs_WepModels unk22B4[2];
 } Actor_dat;
 
 typedef struct {
     ActorAndStats unk0;
     D_800F4538_t unk9B4;
-    char unk2290[0x24];
     D_800F4538_t unk22B4;
-    char unk3B90[0x24];
 } ActorExtraShp_dat;
 
 void vs_battle_nop0(vs_ActorStats*);

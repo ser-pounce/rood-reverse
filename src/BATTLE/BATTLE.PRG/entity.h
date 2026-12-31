@@ -512,6 +512,7 @@ typedef struct {
     u_short unk18D4;
     u_short unk18D6;
     u_short unk18D8;
+    char unk18DA[0x26];
 } D_800F4538_t;
 
 typedef struct {

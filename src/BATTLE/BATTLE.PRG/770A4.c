@@ -1171,7 +1171,7 @@ void func_800E1EAC(func_800E78F4_t* arg0, vs_TilePosition arg1, u_int arg2)
         int heading;
         int result;
 
-        if (arg2 >= 63) {
+        if (arg2 >= actorWanderUnlimited) {
             int i;
             int side;
             int step;

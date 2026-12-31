@@ -236,7 +236,7 @@ typedef struct func_800E78F4_t {
     u_short unkC0;
     u_short unkC2;
     int unkC4;
-    u_int unkC8;
+    u_int wanderRadius;
     vs_TilePosition unkCC;
     short unkD0;
     u_short unkD2;

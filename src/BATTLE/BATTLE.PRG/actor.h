@@ -103,6 +103,8 @@ enum { actorSlotNonCombatant = 0x80, actorSlotNone = 0xFF };
 
 enum { actorSpawnIndexNone = 0x80 };
 
+enum { actorWanderUnlimited = 63 };
+
 enum ActorRole {
     actorRoleAshley = 1 << 0,
     actorRoleFriendly = 1 << 1,
@@ -118,7 +120,7 @@ typedef struct {
     u_short behavior : 5;
     u_int groupLeaderId : 5;
     u_int patrolRoute : 2;
-    u_int unk30_16 : 6;
+    u_int wanderRadius : 6;
     u_int unk30_22 : 5;
     u_int unk30_27 : 5;
     u_int unk34_0 : 12;

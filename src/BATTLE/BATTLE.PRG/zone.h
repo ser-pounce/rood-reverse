@@ -20,7 +20,7 @@ typedef struct {
     u_char direction;
     u_char z;
     u_char height;
-    u_char aiSettings[8];
+    u_char aiSpawnSettings[8];
     u_char unk18[2];
     u_short itemIds[2];
     u_short randomItemId;

@@ -126,7 +126,30 @@ typedef struct {
     u_int unk34_12 : 2;
     u_int unk34_14 : 1;
     u_int unk34_15 : 17;
-} ActorAiSettings;
+} ActorAiSpawnSettings;
+
+typedef struct {
+    u_int unk0_0 : 2;
+    u_int unk0_2 : 2;
+    u_int unk0_4 : 3;
+    u_int unk0_7 : 1;
+    u_int unk0_8 : 2;
+    u_int unk0_10 : 2;
+    u_int unk0_12 : 1;
+    u_int unk0_13 : 1;
+    u_int unk0_14 : 1;
+    u_int unk0_15 : 1;
+    u_int unk0_16 : 2;
+    u_int unk0_18 : 3;
+    u_int unk0_21 : 2;
+    u_int unk0_23 : 1;
+    u_int unk0_24 : 1;
+    u_int unk0_25 : 1;
+    u_int unk0_26 : 1;
+    u_int unk0_27 : 1;
+    u_int unk0_28 : 2;
+    u_int unk0_30 : 2;
+} ActorAiTraits;
 
 typedef struct Actor {
     struct Actor* next;
@@ -158,8 +181,8 @@ typedef struct Actor {
     u_char unk2A;
     u_char unk2B;
     vs_TilePosition currentTile;
-    ActorAiSettings aiSettings;
-    int unk38;
+    ActorAiSpawnSettings aiSpawnSettings;
+    ActorAiTraits aiTraits;
     vs_ActorStats* stats;
     int unk40;
     EntityBase* unk44;

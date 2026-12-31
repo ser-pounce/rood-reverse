@@ -6442,7 +6442,7 @@ void func_800773BC(Actor* arg0, int arg1, int arg2, int arg3, int arg4, int arg5
     } else {
         vs_battle_setActorFlags(arg1, 0x46);
     }
-    arg0->unk38 = 0;
+    arg0->aiTraits = (ActorAiTraits) { 0 };
     func_800E6178(arg0, -1);
 }
 
@@ -6663,10 +6663,11 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
         actor->stats->randomMiscItem.dropRate = spawn->randomItemDropRate;
 
         do {
-            memcpy(&actor->aiSettings, spawn->aiSettings, sizeof actor->aiSettings);
+            memcpy(&actor->aiSpawnSettings, spawn->aiSpawnSettings,
+                sizeof actor->aiSpawnSettings);
         } while (0);
 
-        actor->unk38 = init->unk2C;
+        actor->aiTraits = init->aiTraits;
 
         if ((vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].zndId
                 == zoneContext.zndId)

@@ -1,4 +1,5 @@
 #pragma once
+#include "actor.h"
 #include "uiEquipment.h"
 #include <sys/types.h>
 #include <libgte.h>
@@ -38,7 +39,7 @@ typedef struct {
     char runType;
     char runSpeed;
     int immunities;
-    int unk2C;
+    ActorAiTraits aiTraits;
     char movementLimbs[2];
     char defaultTargetLimb;
     char unk33;

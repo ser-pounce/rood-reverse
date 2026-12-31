@@ -5784,7 +5784,7 @@ int func_80075554(void)
                       + 0x800;
             }
 
-            func_800B65E8(i, &actor->commandArgs.tileMove.tile, angle);
+            func_800B65E8(i, &actor->commandArgs.tileMove, angle);
             state = commandStateExecuting;
             break;
         case actorCommandRouse:

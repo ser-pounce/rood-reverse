@@ -435,7 +435,7 @@ void func_80069D14(void)
         Actor* actor = vs_battle_actors[i];
 
         if ((actor != NULL) && (actor->commandState == commandStatePending)
-            && (vs_battle_actors[i]->unk9 == 0x18)) {
+            && (vs_battle_actors[i]->command == actorCommandLimbAction)) {
             actor->commandState = commandStateDropped;
         }
     }
@@ -5472,20 +5472,20 @@ int func_80075554(void)
         if (actor->commandState == commandStateExecuting) {
             state = actor->commandState;
 
-            switch (actor->unk9) {
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 14:
-            case 15:
-            case 18:
+            switch (actor->command) {
+            case actorCommandWalk:
+            case actorCommandRun:
+            case actorCommandMoveToTile:
+            case 12: // Unused
+            case actorCommandHoverToTile:
+            case actorCommandMoveAtSpeed:
+            case actorCommandFlyToTile:
                 if (!(vs_battle_getActorFlags(i) & 0x4000)) {
                     state = 0;
                 }
 
                 break;
-            case 13:
+            case actorCommandNudge:
                 func_800753F8(actor, &offset);
                 func_800B6500(i, &offset);
                 state = ((actor->commandArgs.s32[0] | actor->commandArgs.s32[1]
@@ -5493,15 +5493,15 @@ int func_80075554(void)
                             != 0)
                      << 6;
                 break;
-            case 23:
+            case actorCommandTeleportToTile:
                 if (!(vs_battle_getActorFlags(i) & 0x12000000)) {
                     state = 0;
                 }
 
                 break;
-            case 20:
-            case 21:
-            case 22:
+            case actorCommandRouse:
+            case actorCommandLand:
+            case actorCommandTakeOff:
                 if (!(vs_battle_getActorFlags(i) & 0x4000000)) {
                     state = 0;
                 }
@@ -5542,11 +5542,11 @@ int func_80075554(void)
 
         actor->unkB_2 = 0;
 
-        switch (actor->unk9) {
-        case 1:
+        switch (actor->command) {
+        case actorCommandWait:
             state = 0;
             break;
-        case 2:
+        case actorCommandIdle:
             if (actor->unkA >= 16) {
                 func_8009E614(i);
             } else {
@@ -5555,19 +5555,19 @@ int func_80075554(void)
 
             state = 0;
             break;
-        case 3:
+        case actorCommandTurn:
             setActorLook(i, -4, NULL, 0);
             func_800B6634(i, actor->commandArgs.s16[0]);
             state = 0;
             break;
-        case 4:
+        case actorCommandTurnAndLook:
             offset.vx = 0;
             offset.vy = actor->commandArgs.u16[0];
             setActorLook(i, -3, &offset, -1);
             func_800B668C(i, actor->commandArgs.s16[0], actor->commandArgs.s16[1]);
             state = 0;
             break;
-        case 15:
+        case actorCommandMoveAtSpeed:
             setActorLook(i, -2, NULL, -1);
 
             if (actor->unkA >= 16) {
@@ -5584,7 +5584,7 @@ int func_80075554(void)
 
             state = ((vs_battle_getActorFlags(i) & 0x4000) != 0) << 6;
             break;
-        case 9:
+        case actorCommandWalk:
             setActorLook(i, -2, NULL, -1);
 
             if (actor->stats->runType == 2) {
@@ -5608,7 +5608,7 @@ int func_80075554(void)
 
             state = ((vs_battle_getActorFlags(i) & 0x4000) != 0) << 6;
             break;
-        case 10:
+        case actorCommandRun:
             setActorLook(i, -2, NULL, -1);
 
             if (actor->stats->runType == 4) {
@@ -5622,10 +5622,10 @@ int func_80075554(void)
             func_800B64CC(i, actor->commandArgs.s16[0], state, actor->commandArgs.s16[0]);
             state = ((vs_battle_getActorFlags(i) & 0x4000) != 0) << 6;
             break;
-        case 11:
+        case actorCommandMoveToTile:
         case 12:
-        case 14:
-        case 18:
+        case actorCommandHoverToTile:
+        case actorCommandFlyToTile:
             setActorLook(i, -2, NULL, -1);
             target.position.vx = (actor->commandArgs.u8[0] << 7) + 64;
             target.position.vz = (actor->commandArgs.u8[2] << 7) + 64;
@@ -5633,17 +5633,17 @@ int func_80075554(void)
                         target.position.vz - position.position.vz)
                   + 0x800;
 
-            switch (actor->unk9) {
-            case 11:
+            switch (actor->command) {
+            case actorCommandMoveToTile:
             case 12:
                 func_800B63AC(
                     i, actor->commandArgs.s32, actor->commandArgs.s32[1], angle);
                 break;
-            case 18:
+            case actorCommandFlyToTile:
                 func_800B6438(
                     i, actor->commandArgs.s32, actor->commandArgs.s32[1], angle);
                 break;
-            case 14:
+            case actorCommandHoverToTile:
                 func_800B6404(
                     i, actor->commandArgs.s32, actor->commandArgs.s32[1], angle);
                 break;
@@ -5651,7 +5651,7 @@ int func_80075554(void)
 
             state = commandStateExecuting;
             break;
-        case 13:
+        case actorCommandNudge:
             func_800753F8(actor, &offset);
             func_800B6500(i, &offset);
             state = ((actor->commandArgs.s32[0] | actor->commandArgs.s32[1]
@@ -5659,7 +5659,7 @@ int func_80075554(void)
                         != 0)
                  << 6;
             break;
-        case 23:
+        case actorCommandTeleportToTile:
             setActorLook(i, -2, NULL, -1);
 
             if (actor->unkA >= 16) {
@@ -5674,7 +5674,7 @@ int func_80075554(void)
             func_800B6580(i, actor->commandArgs.s32, angle);
             state = commandStateExecuting;
             break;
-        case 16:
+        case actorCommandFlySlow:
             setActorLook(i, -2, NULL, -1);
 
             if (actor->stats->runType == 0x10) {
@@ -5697,7 +5697,7 @@ int func_80075554(void)
             func_800B653C(i, &offset, state, angle);
             state = 0;
             break;
-        case 17:
+        case actorCommandFlyFast:
             setActorLook(i, -2, NULL, -1);
 
             if (actor->stats->runType == 0x20) {
@@ -5720,7 +5720,7 @@ int func_80075554(void)
             func_800B653C(i, &offset, state, angle);
             state = 0;
             break;
-        case 19:
+        case actorCommandMoveToPoint:
             offset.vx = actor->commandArgs.s32[0] / ONE - position.position.vx;
             offset.vy = actor->commandArgs.s32[2] / ONE - position.position.vy;
             offset.vz = actor->commandArgs.s32[1] / ONE - position.position.vz;
@@ -5737,21 +5737,21 @@ int func_80075554(void)
             func_800B6530(i, &offset, angle);
             state = 0;
             break;
-        case 6:
+        case actorCommandTurnHead:
             func_800B64CC(i, position.position.pad, 0, position.position.pad);
             offset.vy = actor->commandArgs.u16[0];
             offset.vx = 0;
             setActorLook(i, -4, &offset, actor->commandArgs.s16[1]);
             state = 0;
             break;
-        case 7:
+        case actorCommandSnapHead:
             func_800B64CC(i, position.position.pad, 0, position.position.pad);
             offset.vy = actor->commandArgs.u16[0];
             offset.vx = 0;
             setActorLook(i, -4, &offset, ONE);
             state = 0;
             break;
-        case 22:
+        case actorCommandTakeOff:
             if (actor->unkA >= 16) {
                 offset.vx = actor->commandArgs.s16[0] / ONE - position.position.vx;
                 offset.vy = actor->commandArgs.s16[1] / ONE - position.position.vy;
@@ -5767,7 +5767,7 @@ int func_80075554(void)
             func_800B65F4(i, actor->commandArgs.s32, angle);
             state = commandStateExecuting;
             break;
-        case 21:
+        case actorCommandLand:
             if (actor->unkA >= 16) {
                 offset.vx = actor->commandArgs.u8[0] / ONE - position.tile.x;
                 offset.vy = actor->commandArgs.u8[1] / ONE - position.tile.surface;
@@ -5783,11 +5783,11 @@ int func_80075554(void)
             func_800B65E8(i, actor->commandArgs.s32, angle);
             state = commandStateExecuting;
             break;
-        case 20:
+        case actorCommandRouse:
             func_800A2574(i, position.position.pad);
             state = commandStateExecuting;
             break;
-        case 8:
+        case actorCommandStop:
             if (!(vs_battle_getActorFlags(i) & 0x200000)) {
                 offset.vx = 0;
                 offset.vy = 0;
@@ -5797,7 +5797,7 @@ int func_80075554(void)
 
             state = 0;
             break;
-        case 24:
+        case actorCommandLimbAction:
             setActorLook(i, -2, NULL, -1);
             state =
                 actor->stats

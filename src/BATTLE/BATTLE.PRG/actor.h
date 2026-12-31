@@ -156,11 +156,39 @@ enum ActorCommandState {
     commandStatePending = 1 << 7,
 };
 
+enum ActorCommand {
+    actorCommandNone = 0,
+    actorCommandWait = 1,
+    actorCommandIdle = 2,
+    actorCommandTurn = 3,
+    actorCommandTurnAndLook = 4,
+    // 5: Undefined
+    actorCommandTurnHead = 6,
+    actorCommandSnapHead = 7,
+    actorCommandStop = 8,
+    actorCommandWalk = 9,
+    actorCommandRun = 10,
+    actorCommandMoveToTile = 11,
+    // 12: Unused
+    actorCommandNudge = 13,
+    actorCommandHoverToTile = 14,
+    actorCommandMoveAtSpeed = 15,
+    actorCommandFlySlow = 16,
+    actorCommandFlyFast = 17,
+    actorCommandFlyToTile = 18,
+    actorCommandMoveToPoint = 19,
+    actorCommandRouse = 20,
+    actorCommandLand = 21,
+    actorCommandTakeOff = 22,
+    actorCommandTeleportToTile = 23,
+    actorCommandLimbAction = 24,
+};
+
 typedef struct Actor {
     struct Actor* next;
     int slot;
     u_char commandState;
-    u_char unk9;
+    u_char command;
     u_char unkA;
     u_char unkB_0 : 2;
     u_char unkB_2 : 2;

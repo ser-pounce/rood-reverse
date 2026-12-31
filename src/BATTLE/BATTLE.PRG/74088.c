@@ -866,7 +866,8 @@ void func_800DE3E4(func_800E78F4_t* arg0)
 
     self = (Actor*)arg0->unk54;
 
-    if (getStateFlag(0xA6) == 4 && self->unk9 == 24 && self->commandArgs.s32[0] == 4) {
+    if (getStateFlag(0xA6) == 4 && self->command == actorCommandLimbAction
+        && self->commandArgs.s32[0] == 4) {
         vs_battle_setStateFlag(0xA6, 5);
     }
 
@@ -898,7 +899,7 @@ void func_800DEB10(ActionOutcome* arg0)
         return;
     }
 
-    if (temp_t1->unk9 != 24) {
+    if (temp_t1->command != actorCommandLimbAction) {
         return;
     }
 

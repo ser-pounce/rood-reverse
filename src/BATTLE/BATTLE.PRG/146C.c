@@ -553,9 +553,9 @@ void vs_battle_saveEnemyState(int actorId, int hidden)
     state->maxHP = stats->maxHP;
     state->currentMP = stats->currentMP;
     state->maxMP = stats->maxMP;
-    state->strength = stats->totalStrength;
-    state->intelligence = stats->totalIntelligence;
-    state->agility = stats->totalAgility;
+    state->strength = stats->baseStrength;
+    state->intelligence = stats->baseIntelligence;
+    state->agility = stats->baseAgility;
 
     for (i = 0; i < 6; ++i) {
         state->limbHP[i] = stats->limbs[i].hp;
@@ -6062,7 +6062,7 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
         var_s0 = 999;
     }
 
-    stats->totalStrength = var_s0;
+    stats->baseStrength = var_s0;
     stats->strength = var_s0;
 
     var_s0 = init->intelligence;
@@ -6075,7 +6075,7 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
         var_s0 = 999;
     }
 
-    stats->totalIntelligence = var_s0;
+    stats->baseIntelligence = var_s0;
     stats->intelligence = var_s0;
 
     var_s0 = init->agility;
@@ -6088,13 +6088,13 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
         var_s0 = 999;
     }
 
-    stats->totalAgility = var_s0;
+    stats->baseAgility = var_s0;
     stats->agility = var_s0;
     stats->walkType = init->walkType;
     stats->runType = init->runType;
     stats->walkSpeed = stats->baseWalkSpeed = (init->walkSpeed * 9) / 10;
     stats->runSpeed = stats->baseRunSpeed = (init->runSpeed * 9) / 10;
-    stats->enemyClass = init->unk3_5;
+    stats->enemyClass = init->enemyClass;
     stats->reach = init->reach;
     stats->baseCooldown = init->baseCooldown;
     stats->movementLimbs[0] = init->movementLimbs[0];
@@ -6677,10 +6677,10 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
             actor->stats->maxHP = saved->maxHP;
             actor->stats->currentMP = saved->currentMP;
             actor->stats->maxMP = saved->maxMP;
-            actor->stats->strength = actor->stats->totalStrength = saved->strength;
-            actor->stats->intelligence = actor->stats->totalIntelligence =
+            actor->stats->strength = actor->stats->baseStrength = saved->strength;
+            actor->stats->intelligence = actor->stats->baseIntelligence =
                 saved->intelligence;
-            actor->stats->agility = actor->stats->totalAgility = saved->agility;
+            actor->stats->agility = actor->stats->baseAgility = saved->agility;
 
             for (i = 0; i < 6; ++i) {
                 actor->stats->limbs[i].hp = saved->limbHP[i];
@@ -13646,21 +13646,21 @@ void func_80086754(int arg0, vs_ActorStats* stats)
     }
 
     if (arg0 & 0x60) {
-        stats->strength = stats->totalStrength;
+        stats->strength = stats->baseStrength;
     }
 
     if (arg0 & 0x180) {
-        stats->intelligence = stats->totalIntelligence;
+        stats->intelligence = stats->baseIntelligence;
     }
 
     if (arg0 & 0x600) {
-        stats->agility = stats->totalAgility;
+        stats->agility = stats->baseAgility;
     }
 
     if (arg0 & 0x10000) {
-        stats->strength = stats->totalStrength;
-        stats->intelligence = stats->totalIntelligence;
-        stats->agility = stats->totalAgility;
+        stats->strength = stats->baseStrength;
+        stats->intelligence = stats->baseIntelligence;
+        stats->agility = stats->baseAgility;
     }
 
     if (arg0 & (vsBattleStatusNumbness | vsBattleStatusMovementDown)) {
@@ -13938,32 +13938,32 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
     }
 
     if (arg0 & 0x20) {
-        stats->strength = stats->totalStrength - (stats->totalStrength / 10);
+        stats->strength = stats->baseStrength - (stats->baseStrength / 10);
     }
 
     if (arg0 & 0x40) {
-        stats->strength = stats->totalStrength + (stats->totalStrength / 10);
+        stats->strength = stats->baseStrength + (stats->baseStrength / 10);
     }
 
     if (arg0 & 0x80) {
-        stats->intelligence = stats->totalIntelligence - (stats->totalIntelligence / 10);
+        stats->intelligence = stats->baseIntelligence - (stats->baseIntelligence / 10);
     }
 
     if (arg0 & 0x100) {
-        stats->intelligence = stats->totalIntelligence + (stats->totalIntelligence / 10);
+        stats->intelligence = stats->baseIntelligence + (stats->baseIntelligence / 10);
     }
 
     if (arg0 & 0x200) {
-        stats->agility = stats->totalAgility - (stats->totalAgility / 10);
+        stats->agility = stats->baseAgility - (stats->baseAgility / 10);
     }
     if (arg0 & 0x400) {
-        stats->agility = stats->totalAgility + (stats->totalAgility / 10);
+        stats->agility = stats->baseAgility + (stats->baseAgility / 10);
     }
 
     if (arg0 & 0x10000) {
-        stats->strength = stats->totalStrength - (stats->totalStrength / 10);
-        stats->intelligence = stats->totalIntelligence - (stats->totalIntelligence / 10);
-        stats->agility = stats->totalAgility - (stats->totalAgility / 10);
+        stats->strength = stats->baseStrength - (stats->baseStrength / 10);
+        stats->intelligence = stats->baseIntelligence - (stats->baseIntelligence / 10);
+        stats->agility = stats->baseAgility - (stats->baseAgility / 10);
     }
 
     if (arg0
@@ -14202,10 +14202,10 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
     case 2:
         func_80087578(targetActorId, arg0->affected.actor.limb, arg0->strength, 5);
 
-        stats->totalStrength += arg0->strength;
+        stats->baseStrength += arg0->strength;
 
-        if (stats->totalStrength > 999) {
-            stats->totalStrength = 999;
+        if (stats->baseStrength > 999) {
+            stats->baseStrength = 999;
         }
 
         stats->strength += arg0->strength;
@@ -14220,10 +14220,10 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
         func_80087578(
             targetActorId, arg0->affected.actor.limb, arg0->strength | 0x80000000, 5);
 
-        if (stats->totalStrength > arg0->strength) {
-            stats->totalStrength -= arg0->strength;
+        if (stats->baseStrength > arg0->strength) {
+            stats->baseStrength -= arg0->strength;
         } else {
-            stats->totalStrength = 0;
+            stats->baseStrength = 0;
         }
 
         if (stats->strength > arg0->strength) {
@@ -14239,10 +14239,10 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
     case 2:
         func_80087578(targetActorId, arg0->affected.actor.limb, arg0->intelligence, 6);
 
-        stats->totalIntelligence += arg0->intelligence;
+        stats->baseIntelligence += arg0->intelligence;
 
-        if (stats->totalIntelligence > 999) {
-            stats->totalIntelligence = 999;
+        if (stats->baseIntelligence > 999) {
+            stats->baseIntelligence = 999;
         }
 
         stats->intelligence += arg0->intelligence;
@@ -14257,10 +14257,10 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
         func_80087578(
             targetActorId, arg0->affected.actor.limb, arg0->intelligence | 0x80000000, 6);
 
-        if (stats->totalIntelligence > arg0->intelligence) {
-            stats->totalIntelligence -= arg0->intelligence;
+        if (stats->baseIntelligence > arg0->intelligence) {
+            stats->baseIntelligence -= arg0->intelligence;
         } else {
-            stats->totalIntelligence = 0;
+            stats->baseIntelligence = 0;
         }
 
         if (stats->intelligence > arg0->intelligence) {
@@ -14276,10 +14276,10 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
     case 2:
         func_80087578(targetActorId, arg0->affected.actor.limb, arg0->agility, 7);
 
-        stats->totalAgility += arg0->agility;
+        stats->baseAgility += arg0->agility;
 
-        if (stats->totalAgility > 999) {
-            stats->totalAgility = 999;
+        if (stats->baseAgility > 999) {
+            stats->baseAgility = 999;
         }
 
         stats->agility += arg0->agility;
@@ -14294,10 +14294,10 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
         func_80087578(
             targetActorId, arg0->affected.actor.limb, arg0->agility | 0x80000000, 7);
 
-        if (stats->totalAgility > arg0->agility) {
-            stats->totalAgility -= arg0->agility;
+        if (stats->baseAgility > arg0->agility) {
+            stats->baseAgility -= arg0->agility;
         } else {
-            stats->totalAgility = 0;
+            stats->baseAgility = 0;
         }
 
         if (stats->agility > arg0->agility) {

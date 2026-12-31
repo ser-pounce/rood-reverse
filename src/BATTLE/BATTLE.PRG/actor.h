@@ -69,11 +69,11 @@ typedef struct {
     short maxMP;
     u_short risk;
     u_short strength;
-    u_short totalStrength;
+    u_short baseStrength;
     u_short intelligence;
-    u_short totalIntelligence;
+    u_short baseIntelligence;
     u_short agility;
-    u_short totalAgility;
+    u_short baseAgility;
     char baseWalkSpeed;
     char baseRunSpeed;
     char walkType;

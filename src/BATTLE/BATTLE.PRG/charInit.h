@@ -25,7 +25,7 @@ typedef struct {
     u_short subType;
     u_char unk2;
     u_int reach : 5;
-    u_int unk3_5 : 3;
+    u_int enemyClass : 3;
     char name[24];
     short hp;
     short mp;

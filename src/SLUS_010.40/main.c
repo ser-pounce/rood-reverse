@@ -1262,11 +1262,11 @@ void vs_main_captureSaveState(void)
     snapshot->stats.currentMP = stats->currentMP;
     snapshot->stats.maxMP = stats->maxMP;
     snapshot->stats.strength = stats->strength;
-    snapshot->stats.totalStrength = stats->totalStrength;
+    snapshot->stats.baseStrength = stats->baseStrength;
     snapshot->stats.intelligence = stats->intelligence;
-    snapshot->stats.totalIntelligence = stats->totalIntelligence;
+    snapshot->stats.baseIntelligence = stats->baseIntelligence;
     snapshot->stats.agility = stats->agility;
-    snapshot->stats.totalAgility = stats->totalAgility;
+    snapshot->stats.baseAgility = stats->baseAgility;
     snapshot->stats.risk = stats->risk;
     snapshot->stats.cooldown = stats->cooldown;
     snapshot->stats.statuses = stats->statuses;

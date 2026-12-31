@@ -331,11 +331,11 @@ static void restoreCharacterSnapshot(void)
     stats->currentMP = snapshot->currentMP;
     stats->maxMP = snapshot->maxMP;
     stats->strength = snapshot->strength;
-    stats->totalStrength = snapshot->totalStrength;
+    stats->baseStrength = snapshot->baseStrength;
     stats->intelligence = snapshot->intelligence;
-    stats->totalIntelligence = snapshot->totalIntelligence;
+    stats->baseIntelligence = snapshot->baseIntelligence;
     stats->agility = snapshot->agility;
-    stats->totalAgility = snapshot->totalAgility;
+    stats->baseAgility = snapshot->baseAgility;
     stats->risk = snapshot->risk;
     stats->cooldown = snapshot->cooldown;
 

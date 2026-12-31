@@ -571,7 +571,7 @@ int func_800E47E4(func_800E78F4_t* state, u_int target)
     dx = tile.fields.x - state->unk34.x;
     dz = tile.fields.z - state->unk34.z;
 
-    if (state->unk15C < 16) {
+    if (state->unk15C < actorTargetNone) {
         entity = D_800F4538[state->unk15C];
         // The original reads these positions unsigned.
         angle = ratan2((u_short)state->unk4C.vx - (u_short)entity->unk0.position.vx,

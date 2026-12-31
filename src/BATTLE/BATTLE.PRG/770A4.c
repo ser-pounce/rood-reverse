@@ -234,7 +234,7 @@ int func_800DFBCC(func_800E78F4_t* arg0, int index, int area)
 
             if (result < 0) {
             center:
-                if ((arg0->unk15C != 16)
+                if ((arg0->unk15C != actorTargetNone)
                     && VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[arg0->unk15C]) {
                     arg0->unk17C =
                         VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[arg0->unk15C]->unk60->vx;
@@ -1604,7 +1604,7 @@ void func_800E2CCC(func_800E78F4_t* arg0)
         return;
     }
 
-    if (arg0->unk15C != 16) {
+    if (arg0->unk15C != actorTargetNone) {
         direction = ratan2(arg0->unk4C.vx - D_800F4538[arg0->unk15C]->unk0.position.vx,
                         arg0->unk4C.vz - D_800F4538[arg0->unk15C]->unk0.position.vz)
                   & 0xFFF;

@@ -3,7 +3,7 @@
 #include "6E4CCPrivate.h"
 
 void func_800E65DC(void);
-short packAiState(int actorId);
+short packAiState(int actorSlot);
 void func_800E6700(int);
 void func_800E6764(int);
 void func_800E678C(func_800E78F4_t*);

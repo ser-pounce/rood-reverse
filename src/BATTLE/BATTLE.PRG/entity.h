@@ -21,7 +21,7 @@ typedef struct {
     u_char unk0_7 : 2;
     u_char pushesRemaining;
     u_char orientation;
-    u_char carrierActorId;
+    u_char carrierActorSlot;
     u_char animFrame;
     u_char unk5;
     u_char unk6;
@@ -521,7 +521,7 @@ typedef struct {
     u_short nTriangles;
     u_short nQuads;
     u_short nOther;
-    u_char actorId : 4;
+    u_char actorSlot : 4;
     u_char unk8_4 : 1;
     u_char isWideTexture : 1;
     u_char unk8_6 : 1;
@@ -575,9 +575,9 @@ typedef struct {
 } D_800F45E0_t;
 
 /** Gets the start of the actor or object with the given id, or NULL if there is none. */
-#define getEntityBase(actorId)                                                         \
-    (D_800F4538[actorId] ? &D_800F4538[actorId]->unk0                                  \
-                         : (EntityBase*)&D_800F45E0[actorId]->unk0)
+#define getEntityBase(actorSlot)                                                       \
+    (D_800F4538[actorSlot] ? &D_800F4538[actorSlot]->unk0                              \
+                         : (EntityBase*)&D_800F45E0[actorSlot]->unk0)
 
 /** Gets the bones, which follow the start in both an actor and an object. */
 #define getEntityBones(base) ((MATRIX*)((base) + 1))

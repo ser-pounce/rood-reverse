@@ -315,14 +315,14 @@ int func_800E6178(Actor* actor, short arg1)
     func_800E78F4_t* state;
     D_800F4538_t* model;
     vs_ActorStats* stats;
-    int id = actor->slot;
+    int actorSlot = actor->slot;
     ActorAiTraits traits;
     int isOverridden;
     u_int radius;
     SVECTOR result;
 
     if (actor->role & 0x15) {
-        D_800F590C |= 1 << id;
+        D_800F590C |= 1 << actorSlot;
     }
 
     if (!actor->unk40) {
@@ -346,9 +346,9 @@ int func_800E6178(Actor* actor, short arg1)
     }
 
     state = vs_main_allocHeap(sizeof *state);
-    D_800F5878[id] = state;
+    D_800F5878[actorSlot] = state;
     func_800E4288(state, sizeof *state);
-    state->unk88 = id;
+    state->unk88 = actorSlot;
     state->unk54 = actor;
     model = (D_800F4538_t*)actor->unk44;
     state->unk58 = model;
@@ -357,7 +357,7 @@ int func_800E6178(Actor* actor, short arg1)
     state->unk82 = result.vy - model->unk0.position.vy;
     radius = model->unk63C;
 
-    if (!id) {
+    if (!actorSlot) {
         state->unk92 = 40;
     } else if (radius < 63) {
         state->unk92 = radius;
@@ -379,7 +379,7 @@ int func_800E6178(Actor* actor, short arg1)
     state->unk89 = 0;
     state->unk8A = 0;
     state->unk103 = 1;
-    state->unk2A = findBoneIndex(id, 2, 3) >= 0;
+    state->unk2A = findBoneIndex(actorSlot, 2, 3) >= 0;
     stats = actor->stats;
     state->unk224 = stats->walkType;
     state->unk225 = stats->runType;
@@ -417,7 +417,7 @@ int func_800E6178(Actor* actor, short arg1)
     state->unk9C = -1;
     state->unk184 = state->unk60->vy * ONE;
 
-    if (id) {
+    if (actorSlot) {
         if ((state->unk15E & 0x30) && (state->unk15E & 0xC6)
             && (D_800F58B8[model->unk0.currentTile.z][model->unk0.currentTile.x] & 0x10)
             && !(model->unk0.unkA_5 << 21)) {

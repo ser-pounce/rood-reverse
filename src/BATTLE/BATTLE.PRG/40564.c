@@ -274,7 +274,7 @@ int func_800A91DC(u_int arg0, u_int arg1, int arg2)
         if ((temp_v1 != NULL) && !(temp_v1->unk0.skip)
             && ((arg2 == 0) || (temp_v1->unk0.unk1A == 0))
             && (temp_v1->unk0.unk12 == 0xFF)
-            && (temp_v1->cubeState.carrierActorId == temp_v1->unk0.unk12)
+            && (temp_v1->cubeState.carrierActorSlot == temp_v1->unk0.unk12)
             && (temp_v1->unk0.currentTile.x == arg0)
             && (temp_v1->unk0.currentTile.z == arg1)
             && (var_t2 >= temp_v1->unk0.position.vy)) {
@@ -521,9 +521,9 @@ void moveActorToTile(int arg0, vs_TilePosition* arg1, int arg2, int arg3)
     }
 }
 
-void moveActorToCoordinate(int id, SVECTOR* target, int arg2, int arg3)
+void moveActorToCoordinate(int actorSlot, SVECTOR* target, int arg2, int arg3)
 {
-    D_800F4538_t* actor = D_800F4538[id];
+    D_800F4538_t* actor = D_800F4538[actorSlot];
     int angle;
     int dz;
 
@@ -548,7 +548,7 @@ void moveActorToCoordinate(int id, SVECTOR* target, int arg2, int arg3)
         }
 
         actor->unk0.unk18 = 0;
-        slideActorToCoordinate(id, target, 0);
+        slideActorToCoordinate(actorSlot, target, 0);
         return;
     }
 
@@ -569,7 +569,7 @@ void moveActorToCoordinate(int id, SVECTOR* target, int arg2, int arg3)
     }
 
     angle = (short)angle;
-    turnActorToFacing(id, angle, arg3);
+    turnActorToFacing(actorSlot, angle, arg3);
 
     if (arg2 == -1) {
         actor->unk5C4 = actor->unk5C2;
@@ -1248,9 +1248,9 @@ void func_800AACDC(void)
     VS_SCRATCH->nextPrim = temp_s0 + 1;
 }
 
-int func_800AAD4C(int actorId, int index, int value, int mode)
+int func_800AAD4C(int actorSlot, int index, int value, int mode)
 {
-    D_800F4538_t* actor = D_800F4538[actorId];
+    D_800F4538_t* actor = D_800F4538[actorSlot];
     D_800F4538_unk180C* slot;
 
     if (actor == NULL) {
@@ -1280,7 +1280,7 @@ int func_800AAD4C(int actorId, int index, int value, int mode)
         slot->unk0_0 = value;
         slot->unk2 = 0;
 
-        slot->unk3 = (index == 1) ? actorId * 10 : 0;
+        slot->unk3 = (index == 1) ? actorSlot * 10 : 0;
 
         slot->unk0_4 = mode;
         break;
@@ -2182,9 +2182,9 @@ static int fadeClutColors(
     return changed;
 }
 
-void fadeActor(int actorId, int preset)
+void fadeActor(int actorSlot, int preset)
 {
-    D_800F4538_t* actor = D_800F4538[actorId];
+    D_800F4538_t* actor = D_800F4538[actorSlot];
 
     switch (preset) {
     case 0:
@@ -2302,7 +2302,7 @@ static inline int getJumpAnimationIndex(D_800F4538_t* actor)
     return actor->unk5B0_0 & 3;
 }
 
-void func_800AC690(int actorId, D_800F4538_t* actor)
+void func_800AC690(int actorSlot, D_800F4538_t* actor)
 {
     SVECTOR* position;
     int jumpIndex = getJumpAnimationIndex(actor);
@@ -2315,7 +2315,7 @@ void func_800AC690(int actorId, D_800F4538_t* actor)
             actor->unk0.unk11 -= vs_gametime_vblanksPerFrame / 2;
 
             if (actor->unk0.unk11 < 2) {
-                vs_battle_setActorAnimation(actorId, D_800E92E8[jumpIndex], 0, 8);
+                vs_battle_setActorAnimation(actorSlot, D_800E92E8[jumpIndex], 0, 8);
                 actor->unk0.unk11 = 0;
             }
 
@@ -2375,7 +2375,7 @@ void func_800AC690(int actorId, D_800F4538_t* actor)
             floor <<= 17;
             floor >>= 17;
 
-            if (actorId != 0) {
+            if (actorSlot != 0) {
                 y = 3;
                 D_800F4B00 = actor->menuCameraHeightOffset + 0x40;
             }
@@ -2393,7 +2393,7 @@ void func_800AC690(int actorId, D_800F4538_t* actor)
 
                 actor->unk0.unk34.vy = -actor->unk0.unk34.vy;
 
-                if (actorId != 0) {
+                if (actorSlot != 0) {
                     actor->unk0.unk34.vx = 0;
                     actor->unk0.unk34.vz = 0;
                     actor->unk181A = 0;
@@ -2407,10 +2407,10 @@ void func_800AC690(int actorId, D_800F4538_t* actor)
 
         if (y <= limit) {
             if (y >= -limit) {
-                vs_battle_setActorAnimation(actorId, D_800E92F0[jumpIndex], 0, 16);
+                vs_battle_setActorAnimation(actorSlot, D_800E92F0[jumpIndex], 0, 16);
             }
         } else {
-            vs_battle_setActorAnimation(actorId, D_800E92F8[jumpIndex], 0, 8);
+            vs_battle_setActorAnimation(actorSlot, D_800E92F8[jumpIndex], 0, 8);
         }
 
         switch (actor->unk181A) {
@@ -2479,12 +2479,12 @@ void func_800AC690(int actorId, D_800F4538_t* actor)
                 actor->unk0.currentTile.z = actor->unk0.position.vz / 128;
                 actor->unk0.currentTile.surface = 0;
 
-                func_8008C49C(D_800F49F4 - 2, actorId);
+                func_8008C49C(D_800F49F4 - 2, actorSlot);
                 func_8008C49C(D_800F49F4 - 2, -1);
 
                 D_800F49F4 = 0;
 
-                func_800E6764(actorId);
+                func_800E6764(actorSlot);
                 goto land;
             }
 
@@ -2537,7 +2537,7 @@ void func_800AC690(int actorId, D_800F4538_t* actor)
                 actor->unk0.unk34.vy = y - actor->unk0.position.vy;
                 actor->unk0.unkA_0 = 4;
 
-                func_800AA698(actorId, &actor->unk0.unk34, 0);
+                func_800AA698(actorSlot, &actor->unk0.unk34, 0);
 
                 drop = actor->unk0.position.vy - actor->unk0.lastPosition.vy;
                 drop /= 64;
@@ -2549,27 +2549,27 @@ void func_800AC690(int actorId, D_800F4538_t* actor)
 
                     if (drop >= 4) {
 
-                        func_800AE828(actorId, actor, 0x42);
+                        func_800AE828(actorSlot, actor, 0x42);
 
-                        if (drop >= 6 && actorId == 0) {
+                        if (drop >= 6 && actorSlot == 0) {
                             actor->unk0.unk11 = 8;
                         }
                     } else {
-                        func_800AE828(actorId, actor, 0x41);
+                        func_800AE828(actorSlot, actor, 0x41);
                     }
                 }
 
                 actor->unk181A = 0;
                 actor->unk5AC_26 = 0;
 
-                vs_battle_setActorAnimation(actorId, D_800E9300[jumpIndex], 0, 8);
+                vs_battle_setActorAnimation(actorSlot, D_800E9300[jumpIndex], 0, 8);
 
                 break;
             }
         }
 
     airborne:
-        func_800AA698(actorId, &actor->unk0.unk34, 0);
+        func_800AA698(actorSlot, &actor->unk0.unk34, 0);
         break;
     }
 
@@ -2600,7 +2600,7 @@ void func_800AC690(int actorId, D_800F4538_t* actor)
             }
 
             if (jumpIndex != 3) {
-                vs_battle_setActorAnimation(actorId, 1, 0, 8);
+                vs_battle_setActorAnimation(actorSlot, 1, 0, 8);
             }
 
             func_800E4C28(actor->unk0.currentTile.x, actor->unk0.currentTile.z);
@@ -2839,10 +2839,10 @@ void* func_800AD494(void* arg0, int arg1, u_short** arg2)
     return p;
 }
 
-void getActorSfxPanVolume(int actorId, int* pan, int* volume, UNUSED int arg3)
+void getActorSfxPanVolume(int actorSlot, int* pan, int* volume, UNUSED int arg3)
 {
     int temp_v0;
-    D_800F4538_t* temp_s0 = D_800F4538[actorId];
+    D_800F4538_t* temp_s0 = D_800F4538[actorSlot];
 
     if (temp_s0->unk17E4.mode == sfxOverrideMute) {
         *pan = 0x80;
@@ -2853,7 +2853,7 @@ void getActorSfxPanVolume(int actorId, int* pan, int* volume, UNUSED int arg3)
     } else {
         if (temp_s0->unk0.unk9_0 || temp_s0->unk0.unk9_4 || !temp_s0->unk0.unk9_7
             || temp_s0->unk0.unkA_0 || temp_s0->unk0.unkA_3 || temp_s0->unk0.unkA_5) {
-            getActorScreenPoint(actorId, 0xFF, &temp_s0->unk6FC, 0);
+            getActorScreenPoint(actorSlot, 0xFF, &temp_s0->unk6FC, 0);
         }
 
         temp_v0 = vs_main_computeSfxPan(*(int*)&temp_s0->unk6FC, temp_s0->unk6FC.vz);

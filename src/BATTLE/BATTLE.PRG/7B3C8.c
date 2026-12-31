@@ -23,7 +23,7 @@ static int func_800E3FB4(
 static int func_800E4084(
     func_800E78F4_t* state, func_800E78F4_path_t* path, int direction);
 static u_int func_800E4604(int x, int z, vs_TilePosition tile);
-static int func_800E5158(int id);
+static int func_800E5158(int actorSlot);
 
 extern volatile long Hcount;
 
@@ -791,15 +791,15 @@ void func_800E4C28(int x, int z)
     }
 }
 
-void func_800E4C64(int id)
+void func_800E4C64(int actorSlot)
 {
     func_800E78F4_t* state;
 
-    if (id == 0) {
+    if (actorSlot == 0) {
         return;
     }
 
-    state = D_800F5878[id];
+    state = D_800F5878[actorSlot];
 
     if (state == NULL) {
         return;
@@ -811,24 +811,24 @@ void func_800E4C64(int id)
 
 void func_800E4C8C(func_800E78F4_t* state)
 {
-    int id;
+    int actorSlot;
 
     if (state->unk470 <= 0 || state->unk19 != 0) {
         return;
     }
 
-    id = state->unk430[0]->unkC_0;
+    actorSlot = state->unk430[0]->unkC_0;
     state->unk38 = state->unk34;
-    state->unk38.extra = id;
+    state->unk38.extra = actorSlot;
     state->unk40 = 900;
-    state->unk3C = D_800F4538[id]->unk0.currentTile;
+    state->unk3C = D_800F4538[actorSlot]->unk0.currentTile;
 }
 
 void func_800E4CE8(func_800E78F4_t* state) { VS_TILE_CLEAR(state->unk38); }
 
-int func_800E4CF4(func_800E78F4_t* state, func_800DCAA0_t* entry, int id)
+int func_800E4CF4(func_800E78F4_t* state, func_800DCAA0_t* entry, int actorSlot)
 {
-    func_800E78F4_t* other = D_800F5878[id];
+    func_800E78F4_t* other = D_800F5878[actorSlot];
     vs_ActionFlags flags;
     int level;
     int mask;
@@ -837,7 +837,7 @@ int func_800E4CF4(func_800E78F4_t* state, func_800DCAA0_t* entry, int id)
         return 0;
     }
 
-    level = state->unk1A4[id].unk0_6;
+    level = state->unk1A4[actorSlot].unk0_6;
 
     if (level < 2) {
         return 0;
@@ -864,7 +864,7 @@ int func_800E4CF4(func_800E78F4_t* state, func_800DCAA0_t* entry, int id)
         return 0;
     }
 
-    if (id == state->unk88 && state->unk230[entry->unk4_0][entry->unk4_3].unk0_1) {
+    if (actorSlot == state->unk88 && state->unk230[entry->unk4_0][entry->unk4_3].unk0_1) {
         return 0;
     }
 
@@ -925,12 +925,12 @@ void func_800E4F14(func_800E78F4_t* state)
         || (state->unk17 != 0 && (statuses & vsBattleStatusSilent));
 }
 
-int func_800E4FB0(func_800E78F4_t* state, int id, UNUSED int range)
+int func_800E4FB0(func_800E78F4_t* state, int actorSlot, UNUSED int range)
 {
     // Potential bug in original, needs investigating.
     // range gets 0x80 added for an actor with unk9 10, but the original then squares
     // the 10 it compared unk9 with, so unk1E4 is always tested against 100.
-    return state->unk1E4[id] > 100;
+    return state->unk1E4[actorSlot] > 100;
 }
 
 void func_800E4FE0(func_800E78F4_t* state, int arg1)
@@ -966,13 +966,13 @@ void func_800E50A0(func_800E78F4_t* state, int arg1, int arg2)
 
 void func_800E50C8(void)
 {
-    int slot = D_800F58D4;
+    int actorSlot = D_800F58D4;
 
     do {
-        slot = (slot + 1) & 0xF;
-    } while (!(D_800F590C & (1 << slot)));
+        actorSlot = (actorSlot + 1) & 0xF;
+    } while (!(D_800F590C & (1 << actorSlot)));
 
-    D_800F58D4 = slot;
+    D_800F58D4 = actorSlot;
 }
 
 void func_800E5100(void)
@@ -999,15 +999,15 @@ void func_800E511C(void)
     }
 }
 
-int func_800E5154(int id)
+int func_800E5154(int actorSlot)
 {
     func_800E78F4_t* copy;
 
-    if (!func_800E5158(id)) {
+    if (!func_800E5158(actorSlot)) {
         return 2;
     }
 
-    copy = D_800F5878[id]->unk18C;
+    copy = D_800F5878[actorSlot]->unk18C;
 
     if (copy == NULL) {
         return 2;
@@ -1016,12 +1016,15 @@ int func_800E5154(int id)
     return copy->unk64->x != copy->unk168.x || copy->unk64->z != copy->unk168.z;
 }
 
-static int func_800E5158(int id) { return D_800F58B8 != NULL && D_800F5878[id] != NULL; }
-
-static void func_800E51C8(int id, func_800E78F4_t* copy)
+static int func_800E5158(int actorSlot)
 {
-    vs_main_memcpy(copy, D_800F5878[id], sizeof *copy);
-    copy->unk88 = id;
+    return D_800F58B8 != NULL && D_800F5878[actorSlot] != NULL;
+}
+
+static void func_800E51C8(int actorSlot, func_800E78F4_t* copy)
+{
+    vs_main_memcpy(copy, D_800F5878[actorSlot], sizeof *copy);
+    copy->unk88 = actorSlot;
     copy->unkB0 = 320;
     copy->unkB2 = 3;
     copy->unk190 = (func_800E78F4_path_t) { 0 };
@@ -1030,16 +1033,16 @@ static void func_800E51C8(int id, func_800E78F4_t* copy)
     copy->unk23 = 1;
 }
 
-void func_800E5240(int id)
+void func_800E5240(int actorSlot)
 {
     func_800E78F4_t* state;
     func_800E78F4_t* copy;
 
-    if (!func_800E5158(id)) {
+    if (!func_800E5158(actorSlot)) {
         return;
     }
 
-    state = D_800F5878[id];
+    state = D_800F5878[actorSlot];
     copy = state->unk18C;
 
     if (copy == NULL) {
@@ -1050,16 +1053,16 @@ void func_800E5240(int id)
     vs_main_freeHeapR(copy);
 }
 
-void func_800E527C(int id, int x, int z)
+void func_800E527C(int actorSlot, int x, int z)
 {
     func_800E78F4_t* state;
     func_800E78F4_t* copy;
 
-    if (!func_800E5158(id)) {
+    if (!func_800E5158(actorSlot)) {
         return;
     }
 
-    state = D_800F5878[id];
+    state = D_800F5878[actorSlot];
     func_800D82CC(state);
     func_800D821C(state);
     func_800DBF00(state);

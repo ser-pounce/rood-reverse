@@ -22,9 +22,9 @@ enum ScriptWarpState {
 };
 
 // Actor selectors, as taken by many script opcodes: the top nibble is the kind, the rest
-// the operand (see resolveActorId and expandActorSelector)
+// the operand (see resolveActorSlot and expandActorSelector)
 enum ActorSelector {
-    actorSelectorById = 0x0000, // | id of the actor to find (Actor.id)
+    actorSelectorByShpId = 0x0000, // | shpId of the actor to find
     actorSelectorSlot = 0x1000, // | slot in vs_battle_actors
     actorSelectorNone = 0x2000, // where a single actor is expected: no actor
     actorSelectorAll = 0x2000, // where a list of actors is expected: every actor

@@ -128,7 +128,7 @@ void func_800B217C(vs_WepModels* weapon, MATRIX* source)
 {
     CVECTOR color;
     D_1F80035C_t* scratch = VS_SCRATCH_AT(D_1F80035C_t*, 0x35C);
-    D_800F4538_t* actor = D_800F4538[weapon->actorId];
+    D_800F4538_t* actor = D_800F4538[weapon->actorSlot];
     int value;
     int i;
 

@@ -14,10 +14,10 @@ void func_800D820C(int arg0, int arg1)
 
 void func_800D821C(func_800E78F4_t* arg0)
 {
-    int id = arg0->unk88;
+    int actorSlot = arg0->unk88;
 
-    func_800D820C(id, 0);
-    func_800D820C(id, 0x40);
+    func_800D820C(actorSlot, 0);
+    func_800D820C(actorSlot, 0x40);
 }
 
 void func_800D8260(func_800E78F4_t* arg0, int arg1, int arg2)
@@ -48,8 +48,8 @@ void func_800D82A8(int arg0)
 
 void func_800D82CC(func_800E78F4_t* arg0)
 {
-    int id = arg0->unk88;
-    int bit = 1 << id;
+    int actorSlot = arg0->unk88;
+    int bit = 1 << actorSlot;
 
     if (!(D_800F58BC->unk10 & bit)) {
         return;
@@ -62,7 +62,7 @@ void func_800D82CC(func_800E78F4_t* arg0)
     arg0->unk9A = 90;
     func_800DBF00(arg0);
     --D_800F58BC->unk12;
-    func_800D820C(id, 0);
+    func_800D820C(actorSlot, 0);
 }
 
 int func_800D836C(func_800E78F4_t* arg0)

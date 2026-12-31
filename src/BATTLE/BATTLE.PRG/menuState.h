@@ -26,7 +26,7 @@ typedef struct {
 
 typedef struct vs_LootListNode {
     struct vs_LootListNode* next;
-    int actorId;
+    int actorSlot;
     vs_Loot loot;
 } vs_LootListNode;
 

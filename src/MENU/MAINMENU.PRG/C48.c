@@ -983,10 +983,10 @@ void vs_mainMenu_setStrIntAgi(
     vs_battle_memcpy(&vs_mainMenu_strIntAgi[4], &vs_mainMenu_strIntAgi[0], 8);
 }
 
-void vs_mainMenu_populateBaseStats(int actorId)
+void vs_mainMenu_populateBaseStats(int actorSlot)
 {
-    vs_ActorStats* stats = vs_battle_actors[actorId & 0xF]->stats;
-    D_80102488[3] = actorId & 0xF;
+    vs_ActorStats* stats = vs_battle_actors[actorSlot & 0xF]->stats;
+    D_80102488[3] = actorSlot & 0xF;
     D_80102498[0] = stats->accessory.currentStr;
     D_80102498[1] = stats->accessory.currentInt;
     D_80102498[2] = stats->accessory.currentAgility;
@@ -998,7 +998,7 @@ void vs_mainMenu_populateBaseStats(int actorId)
     vs_mainMenu_equipmentSubtype = 0;
     D_80102488[6] = stats->baseAgility;
 
-    if (actorId < 16) {
+    if (actorSlot < 16) {
         int i;
 
         for (i = 0; i < 3; ++i) {
@@ -1006,7 +1006,7 @@ void vs_mainMenu_populateBaseStats(int actorId)
         }
 
         vs_mainMenu_setStrIntAgi(stats->baseStrength, stats->baseIntelligence,
-            stats->baseAgility, stats->isAnalyzed | (actorId == 0));
+            stats->baseAgility, stats->isAnalyzed | (actorSlot == 0));
         vs_battle_rMemzero(&D_80102490, 8);
     }
 }

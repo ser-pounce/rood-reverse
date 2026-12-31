@@ -115,11 +115,11 @@ short getShort(u_char* arg0)
 
 int getOpcodeLength(u_char* arg0) { return opcodeLengths[arg0[0]]; }
 
-int resolveActorId(u_short arg0)
+int resolveActorSlot(u_short arg0)
 {
     switch (arg0 >> 12) {
     case 0:
-        return getActorSlotById(arg0 & 0xFFF);
+        return getActorSlotByShpId(arg0 & 0xFFF);
     case 1:
         return arg0 & 0x1F;
     case 2:
@@ -222,7 +222,7 @@ static void resetActorAnimationsOnSkip(void)
 
 VS_HIDDEN(runScript);
 VS_HIDDEN(releaseScriptControl);
-VS_HIDDEN(resolveActorId);
+VS_HIDDEN(resolveActorSlot);
 VS_HIDDEN(evaluateEasing);
 VS_HIDDEN(loadEvt);
 VS_HIDDEN(getShort);

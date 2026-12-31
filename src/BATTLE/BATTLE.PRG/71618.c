@@ -19,7 +19,7 @@ static UNUSED int D_800F58E4;
 
 int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 {
-    int id;
+    int actorSlot;
     int flag;
     u_int distance;
     u_int limit;
@@ -33,9 +33,9 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         return 0;
     }
 
-    id = arg1->unkC_0;
+    actorSlot = arg1->unkC_0;
 
-    if (id == 16 || !VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[id]) {
+    if (actorSlot == 16 || !VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actorSlot]) {
         return 0;
     }
 
@@ -50,7 +50,7 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 
         limit = limit * limit;
 
-        if (arg0->unk1A4[id].unk0_6 == 2) {
+        if (arg0->unk1A4[actorSlot].unk0_6 == 2) {
             distance = arg1->unk8;
             flag = 0;
             active = 1;
@@ -77,17 +77,17 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         if (active) {
             ++D_800F58BC->unk24;
 
-            if (arg0->unk1E4[id] < limit && arg0->unk1A4[arg1->unkC_0].unk0_0) {
+            if (arg0->unk1E4[actorSlot] < limit && arg0->unk1A4[arg1->unkC_0].unk0_0) {
                 func_800D836C(arg0);
             }
         }
 
     move:
-        if (func_800DB370(arg0, id, distance, flag)) {
+        if (func_800DB370(arg0, actorSlot, distance, flag)) {
             return 1;
         }
 
-        return func_800DB74C(arg0, id) != 0;
+        return func_800DB74C(arg0, actorSlot) != 0;
 
     case 2:
         if (!func_800DBCB4(arg0, arg1)) {
@@ -99,8 +99,8 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
             point.vz = arg0->unk134.z * 128 + 64;
             point.vy = func_800E42D4(point.vx, point.vz);
 
-            if (SquareRoot0(func_800E4624(&point, &D_800F4538[id]->unk0.position,
-                    arg0->unk82, D_800F5878[id]->unk82))
+            if (SquareRoot0(func_800E4624(&point, &D_800F4538[actorSlot]->unk0.position,
+                    arg0->unk82, D_800F5878[actorSlot]->unk82))
                 < SquareRoot0(arg1->unk8) - arg1->unk10.unk6) {
                 goto normal;
             }
@@ -112,7 +112,7 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 
         if (func_800E4660(x - arg0->unk4C.vx, y - arg0->unk4C.vy, z - arg0->unk4C.vz)
             <= 65535) {
-            arg0->unk15C = id;
+            arg0->unk15C = actorSlot;
             func_800DB5B8(arg0, arg0->unk134, 2);
         } else {
             arg0->unk1 = 1;
@@ -126,10 +126,10 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 
     case 7:
         func_800D82CC(arg0);
-        id = 0;
+        actorSlot = 0;
         flag = 1;
 
-        if (arg0->unk1A4[id].unk0_6 == 3) {
+        if (arg0->unk1A4[actorSlot].unk0_6 == 3) {
             distance = 640;
             goto move;
         }
@@ -142,7 +142,7 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 int func_800DA1D4(func_800E78F4_t* arg0)
 {
     int i;
-    int id = -1;
+    int actorSlot = -1;
     u_int nearest = -1;
     int flag;
     int distance;
@@ -152,7 +152,7 @@ int func_800DA1D4(func_800E78F4_t* arg0)
     switch (arg0->unk131) {
     case 0:
         entry = arg0->unk430[0];
-        id = entry->unkC_0;
+        actorSlot = entry->unkC_0;
 
         if (func_800D9E18(arg0, entry)) {
             return 1;
@@ -161,7 +161,7 @@ int func_800DA1D4(func_800E78F4_t* arg0)
         for (i = 1; i < arg0->unk470; ++i) {
             entry = arg0->unk430[i];
 
-            if (entry->unk4_13 < D_800F58BC->unk18 && entry->unkC_0 != id) {
+            if (entry->unk4_13 < D_800F58BC->unk18 && entry->unkC_0 != actorSlot) {
                 return func_800D9E18(arg0, entry);
             }
         }
@@ -181,9 +181,9 @@ int func_800DA1D4(func_800E78F4_t* arg0)
             }
         }
 
-        id = arg0->unk430[0]->unkC_0;
+        actorSlot = arg0->unk430[0]->unkC_0;
 
-        if (arg0->unk1A4[id].unk0_6 == 3) {
+        if (arg0->unk1A4[actorSlot].unk0_6 == 3) {
             flag = 1;
             distance = 640;
         } else {
@@ -195,11 +195,11 @@ int func_800DA1D4(func_800E78F4_t* arg0)
             distance = SquareRoot0(arg0->unk430[1]->unk8);
         }
 
-        if (func_800DB370(arg0, id, distance, flag)) {
+        if (func_800DB370(arg0, actorSlot, distance, flag)) {
             return 1;
         }
 
-        if (func_800DB74C(arg0, id)) {
+        if (func_800DB74C(arg0, actorSlot)) {
             return 1;
         }
         // Fallthrough
@@ -221,16 +221,16 @@ int func_800DA1D4(func_800E78F4_t* arg0)
             if (arg0->unk1A4[actor->slot].unk0_6 == 3
                 && arg0->unk1E4[actor->slot] < nearest) {
                 nearest = arg0->unk1E4[actor->slot];
-                id = actor->slot;
+                actorSlot = actor->slot;
             }
         }
 
-        if (id >= 0) {
-            if (func_800DB370(arg0, id, 640, 1)) {
+        if (actorSlot >= 0) {
+            if (func_800DB370(arg0, actorSlot, 640, 1)) {
                 return 1;
             }
 
-            if (func_800DB74C(arg0, id)) {
+            if (func_800DB74C(arg0, actorSlot)) {
                 return 1;
             }
         }
@@ -243,22 +243,22 @@ int func_800DA1D4(func_800E78F4_t* arg0)
 int func_800DA4BC(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 {
     if (func_800DB8AC(arg0, arg1)) {
-        int id = arg1->unkC_0;
+        int actorSlot = arg1->unkC_0;
         int distance = SquareRoot0(arg1->unk8);
         int range = distance + arg0->unkB3 * 32;
 
         range *= range;
         ++D_800F58BC->unk24;
 
-        if (arg0->unk1E4[id] < range && arg0->unk1A4[arg1->unkC_0].unk0_0) {
+        if (arg0->unk1E4[actorSlot] < range && arg0->unk1A4[arg1->unkC_0].unk0_0) {
             func_800D836C(arg0);
         }
 
-        if (func_800DB370(arg0, id, distance, 1)) {
+        if (func_800DB370(arg0, actorSlot, distance, 1)) {
             return 1;
         }
 
-        if (func_800DB74C(arg0, id)) {
+        if (func_800DB74C(arg0, actorSlot)) {
             return 1;
         }
     }
@@ -269,16 +269,16 @@ int func_800DA4BC(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 int func_800DA5CC(func_800E78F4_t* arg0)
 {
     func_800DCAA0_t* entry = arg0->unk430[0];
-    int id;
+    int actorSlot;
 
     if (!arg0->unk131 && func_800DA4BC(arg0, entry)) {
         return 1;
     }
 
-    id = arg0->unk16;
+    actorSlot = arg0->unk16;
 
-    if (id < 16) {
-        if (func_800DB370(arg0, id, 288, 1)) {
+    if (actorSlot < 16) {
+        if (func_800DB370(arg0, actorSlot, 288, 1)) {
             if (arg0->unkE9 == 1 && arg0->unk12E != 7) {
                 arg0->unk15C = entry->unkC_0;
                 func_800E678C(arg0);
@@ -288,7 +288,7 @@ int func_800DA5CC(func_800E78F4_t* arg0)
             return 1;
         }
 
-        if (func_800DB74C(arg0, id)) {
+        if (func_800DB74C(arg0, actorSlot)) {
             return 1;
         }
     }
@@ -298,16 +298,16 @@ int func_800DA5CC(func_800E78F4_t* arg0)
 
 int func_800DA6A4(func_800E78F4_t* arg0)
 {
-    int id;
+    int actorSlot;
 
     if (arg0->unkE) {
         return func_800DB61C(arg0, 1);
     }
 
-    id = func_800DBB2C(arg0, NULL, 3);
+    actorSlot = func_800DBB2C(arg0, NULL, 3);
 
-    if (id >= 0 && func_800DBB2C(arg0, NULL, 2) >= 0
-        && func_800DB370(arg0, id, 1024, 1)) {
+    if (actorSlot >= 0 && func_800DBB2C(arg0, NULL, 2) >= 0
+        && func_800DB370(arg0, actorSlot, 1024, 1)) {
         return 1;
     }
 
@@ -420,17 +420,17 @@ int func_800DAA6C(func_800E78F4_t* arg0)
 int func_800DAAD8(func_800E78F4_t* arg0)
 {
     func_800DCAA0_t* entry = arg0->unk430[0];
-    int id;
+    int actorSlot;
     Actor* actor;
 
     if (!arg0->unk131 && func_800DA4BC(arg0, entry)) {
         return 1;
     }
 
-    id = arg0->unk16;
+    actorSlot = arg0->unk16;
 
-    if (id < 16) {
-        if (func_800DB370(arg0, id, 384, 0)) {
+    if (actorSlot < 16) {
+        if (func_800DB370(arg0, actorSlot, 384, 0)) {
             if (arg0->unkE9 == 1 && arg0->unk12E != 7) {
                 arg0->unk15C = entry->unkC_0;
                 func_800E678C(arg0);
@@ -440,7 +440,7 @@ int func_800DAAD8(func_800E78F4_t* arg0)
             return 1;
         }
 
-        if (func_800DB74C(arg0, id)) {
+        if (func_800DB74C(arg0, actorSlot)) {
             return 1;
         }
     }

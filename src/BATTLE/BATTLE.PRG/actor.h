@@ -94,12 +94,12 @@ typedef struct {
     u_char isIndestructible : 1;
     u_char isAnalyzed : 1;
     u_char baseCooldown : 6;
-    u_char actorId;
+    u_char actorSlot;
     UiMisc miscItems[2];
     UiMiscRand randomMiscItem;
 } vs_ActorStats;
 
-enum { actorIdNonCombatant = 0x80 };
+enum { actorSlotNonCombatant = 0x80 };
 
 enum ActorRole {
     actorRoleAshley = 1,
@@ -247,7 +247,7 @@ typedef union {
         u_short actionSlot;
         union {
             struct {
-                u_short actorId;
+                u_short actorSlot;
                 u_short limb;
             } target;
             SVECTOR position;
@@ -260,7 +260,7 @@ typedef struct Actor {
     int slot;
     u_char commandState;
     u_char command;
-    u_char targetActorId;
+    u_char targetActorSlot;
     u_char sfxRequest : 2;
     u_char readyIndicatorRequest : 2;
     ActorCommandArgs commandArgs;
@@ -320,7 +320,7 @@ void func_80086FA8(int, vs_ActorStats*);
  * - Bit 1: Requirements not met (i.e. insufficient HP/MP/Risk)
  * - Bit 2: action locked
  */
-int vs_battle_getActionFlags(int actorId, int actionId);
+int vs_battle_getActionFlags(int actorSlot, int actionId);
 
 int vs_battle_unloadWep(int);
 int func_8009CC20(int, int);
@@ -329,10 +329,11 @@ void func_8009D468(int);
 void func_8009D934(int, int, int);
 void func_8009E634(D_800F4538_t*);
 void vs_battle_setActorEdgeHighlight(int, int, EdgeHighlight*, CVECTOR*);
-int vs_battle_setActorAnimation(int actorId, int animation, int unused, int blendFrames);
+int vs_battle_setActorAnimation(
+    int actorSlot, int animation, int unused, int blendFrames);
 int func_800A0768(int, CVECTOR*);
 int setActorLightColor(int, CVECTOR*);
-void vs_battle_setActorFlags(int actorId, int flags);
-u_int vs_battle_getActorFlags(int actorId);
+void vs_battle_setActorFlags(int actorSlot, int flags);
+u_int vs_battle_getActorFlags(int actorSlot);
 int vs_battle_getActorPosition(int, vs_ActorPosition*);
 int func_800A13EC(int, int, int*, int);

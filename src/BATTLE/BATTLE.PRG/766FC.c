@@ -95,7 +95,7 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
 
     actor = arg0->unk54;
     actor->commandState = commandStatePending;
-    actor->targetActorId = arg0->unk15C;
+    actor->targetActorSlot = arg0->unk15C;
 
     switch (arg1) {
     case 0:
@@ -251,7 +251,7 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
         kind = arg0->unk230[node->unk4_0][node->unk4_3].unk0_3;
 
         if ((kind == 1) || (kind == 2)) {
-            actor->commandArgs.limbAction.at.target.actorId = node->unkC_0;
+            actor->commandArgs.limbAction.at.target.actorSlot = node->unkC_0;
             actor->commandArgs.limbAction.at.target.limb = node->unkC_4;
         } else {
             position = &D_800F4538[node->unkC_0]->unk0.position;

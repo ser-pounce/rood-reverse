@@ -308,7 +308,7 @@ int func_800AD714(D_800F4538_t* actor, D_800F4538_unkC54* state, int mode)
     int lo53b;
     int lo54;
     D_800F4538_unk1864* motion = &actor->unk1864;
-    int id = actor->unk0.unkF;
+    int actorSlot = actor->unk0.unkF;
     u_char* script = state->unk544;
 
 loop:
@@ -342,11 +342,11 @@ loop:
 
     switch (op) {
     case 14:
-        startActorTrail(id, script[1]);
+        startActorTrail(actorSlot, script[1]);
         break;
 
     case 15:
-        stopActorTrails(id, script[1]);
+        stopActorTrails(actorSlot, script[1]);
         break;
 
     case 29:
@@ -357,7 +357,7 @@ loop:
         break;
 
     case 44:
-        func_800AB358(id, script);
+        func_800AB358(actorSlot, script);
         break;
 
     case 28:
@@ -371,7 +371,7 @@ loop:
             arg -= 100;
         }
 
-        vs_battle_setActorAnimation(id, arg, 0, 0);
+        vs_battle_setActorAnimation(actorSlot, arg, 0, 0);
         goto reload;
 
     case 24:
@@ -397,7 +397,7 @@ loop:
         arg = script[1];
         sfx[0] = 1;
     setAnimation:
-        vs_battle_setActorAnimation(id, sfx[0], 0, arg);
+        vs_battle_setActorAnimation(actorSlot, sfx[0], 0, arg);
         goto reload;
 
     case 26:
@@ -410,7 +410,7 @@ loop:
             vs_WepModels* weapon = vs_battle_wepModels[arg];
 
             if (weapon == NULL || weapon->nBones == 0 || weapon->unkD == 0
-                || weapon->actorId != id) {
+                || weapon->actorSlot != actorSlot) {
                 continue;
             }
 
@@ -432,14 +432,14 @@ loop:
         break;
 
     case 21:
-        vs_battle_setActorAnimation(id, script[1], 0, 0);
+        vs_battle_setActorAnimation(actorSlot, script[1], 0, 0);
         actor->unk5AC_16 = 0;
         goto reload;
 
     case 22:
         arg = script[1];
         sfx[0] = script[2];
-        vs_battle_setActorAnimation(id, arg, 0, sfx[0]);
+        vs_battle_setActorAnimation(actorSlot, arg, 0, sfx[0]);
         actor->unk5AC_16 = 0;
         goto reload;
 
@@ -461,7 +461,7 @@ loop:
 
     case 5:
         arg = script[1];
-        target5 = D_800F4538[id];
+        target5 = D_800F4538[actorSlot];
         sfx[1] = script[2];
 
         if (target5->unk17E4.mode == sfxOverrideMute) {
@@ -469,7 +469,7 @@ loop:
         } else {
             if (target5->unk0.unk9_0 || target5->unk0.unk9_4 || !target5->unk0.unk9_7
                 || target5->unk0.unkA_0 || target5->unk0.unkA_3 || target5->unk0.unkA_5) {
-                getActorScreenPoint(id, 0xFF, &target5->unk6FC, 0);
+                getActorScreenPoint(actorSlot, 0xFF, &target5->unk6FC, 0);
             }
 
             sfx[0] =
@@ -487,7 +487,7 @@ loop:
 
     case 7:
         arg = script[1];
-        target7 = D_800F4538[id];
+        target7 = D_800F4538[actorSlot];
 
         if (target7->unk17E4.mode == sfxOverrideMute) {
             sfx[0] = 0x80;
@@ -497,7 +497,7 @@ loop:
 
             if (target7->unk0.unk9_0 || target7->unk0.unk9_4 || !target7->unk0.unk9_7
                 || target7->unk0.unkA_0 || target7->unk0.unkA_3 || target7->unk0.unkA_5) {
-                getActorScreenPoint(id, 0xFF, &target7->unk6FC, 0);
+                getActorScreenPoint(actorSlot, 0xFF, &target7->unk6FC, 0);
             }
 
             value = vs_main_computeSfxPan(*(int*)&target7->unk6FC, target7->unk6FC.vz);
@@ -521,7 +521,7 @@ loop:
 
     case 8:
         arg = script[1];
-        target8 = D_800F4538[id];
+        target8 = D_800F4538[actorSlot];
         sfx[1] = script[2];
 
         if (target8->unk17E4.mode == sfxOverrideMute) {
@@ -529,7 +529,7 @@ loop:
         } else {
             if (target8->unk0.unk9_0 || target8->unk0.unk9_4 || !target8->unk0.unk9_7
                 || target8->unk0.unkA_0 || target8->unk0.unkA_3 || target8->unk0.unkA_5) {
-                getActorScreenPoint(id, 0xFF, &target8->unk6FC, 0);
+                getActorScreenPoint(actorSlot, 0xFF, &target8->unk6FC, 0);
             }
 
             sfx[0] =
@@ -554,7 +554,7 @@ loop:
         break;
 
     case 11:
-        func_800AE828(id, actor, op);
+        func_800AE828(actorSlot, actor, op);
         break;
 
     case 1:
@@ -583,7 +583,7 @@ loop:
         break;
 
     case 2:
-        if (func_8006C84C(id) == 0) {
+        if (func_8006C84C(actorSlot) == 0) {
             sfx[0] = 1;
             goto setAnimation;
         }
@@ -635,19 +635,19 @@ loop:
         break;
 
     case 32:
-        func_800AAD4C(id, 1, 1, 1);
+        func_800AAD4C(actorSlot, 1, 1, 1);
         break;
 
     case 33:
-        func_800AAD4C(id, 1, 1, 0);
+        func_800AAD4C(actorSlot, 1, 1, 0);
         break;
 
     case 34:
-        func_800AAD4C(id, 1, 0, 1);
+        func_800AAD4C(actorSlot, 1, 0, 1);
         break;
 
     case 35:
-        func_800AAD4C(id, 1, 0, 0);
+        func_800AAD4C(actorSlot, 1, 0, 0);
         break;
 
     case 40:
@@ -1242,7 +1242,7 @@ void func_800AEF94(MATRIX* camera)
             continue;
         }
 
-        actor = D_800F4538[weapon->actorId];
+        actor = D_800F4538[weapon->actorSlot];
 
         if (actor == NULL || actor->unk0.skip) {
             continue;
@@ -2050,10 +2050,10 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
             D_800F45E0_t* child = D_800F45E0[step];
 
             if (child != NULL && !child->unk0.skip
-                && child->cubeState.carrierActorId == object->unk0.unkF) {
+                && child->cubeState.carrierActorSlot == object->unk0.unkF) {
                 child->unk0.position.vy += object->unk0.unk34.vy;
                 if (object->unk0.unk1A == 0) {
-                    child->cubeState.carrierActorId = 0xFF;
+                    child->cubeState.carrierActorSlot = 0xFF;
                 }
             }
         }

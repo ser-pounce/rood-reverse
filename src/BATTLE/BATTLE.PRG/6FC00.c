@@ -183,23 +183,25 @@ done:
     return changed;
 }
 
-static inline int checkExtent(SVECTOR* from, SVECTOR* to, func_800E78F4_t* state, int id)
+static inline int checkExtent(
+    SVECTOR* from, SVECTOR* to, func_800E78F4_t* state, int actorSlot)
 {
-    func_800E78F4_t* other = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[id];
+    func_800E78F4_t* other = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actorSlot];
     int extent = other != NULL ? other->unkB8 : 128;
 
     return func_800E44E8(from, to, extent, state->unkB8);
 }
 
-static inline int checkHeight(SVECTOR* from, SVECTOR* to, func_800E78F4_t* state, int id)
+static inline int checkHeight(
+    SVECTOR* from, SVECTOR* to, func_800E78F4_t* state, int actorSlot)
 {
-    func_800E78F4_t* other = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[id];
+    func_800E78F4_t* other = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actorSlot];
     int height = other != NULL ? ABS(other->unk82) : 64;
 
     return func_800E44E8(from, to, height, ABS(state->unk82));
 }
 
-void func_800D87E8(func_800E78F4_t* arg0, int id)
+void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
 {
     int height;
     func_800DA1D4_t relation;
@@ -215,79 +217,79 @@ void func_800D87E8(func_800E78F4_t* arg0, int id)
     u_int radius;
     u_int targetDistance;
 
-    if (D_800F5878[id] != NULL) {
-        D_800F4538_t* target = D_800F4538[id];
+    if (D_800F5878[actorSlot] != NULL) {
+        D_800F4538_t* target = D_800F4538[actorSlot];
 
         if ((target->unk0.unkA_3 << 19) && (target->unk0.position.vy > arg0->unk4C.vy)) {
-            height = -D_800F5878[id]->unkB8;
+            height = -D_800F5878[actorSlot]->unkB8;
         } else {
-            height = D_800F5878[id]->unk82;
+            height = D_800F5878[actorSlot]->unk82;
         }
     } else {
         height = -64;
     }
 
-    arg0->unk1E4[id] = func_800E4624(
-        &arg0->unk4C, &vs_battle_actors[id]->unk44->position, arg0->unk82, height);
+    arg0->unk1E4[actorSlot] = func_800E4624(
+        &arg0->unk4C, &vs_battle_actors[actorSlot]->unk44->position, arg0->unk82, height);
 
-    if (D_800F45E0[id]
-        || ((object = vs_battle_actors[id]->unk44),
+    if (D_800F45E0[actorSlot]
+        || ((object = vs_battle_actors[actorSlot]->unk44),
             ((object->currentTile.x == arg0->unk34.x)
                 && (object->currentTile.z == arg0->unk34.z)))
         || ((object->unkA_3 << 19)
             && ((object->lastTouchedTile.x == arg0->unk34.x)
                 && (object->lastTouchedTile.z == arg0->unk34.z)))) {
-        arg0->unk1A4[id].unk0_2 = 1;
-        arg0->unk1A4[id].unk0_30 = 1;
+        arg0->unk1A4[actorSlot].unk0_2 = 1;
+        arg0->unk1A4[actorSlot].unk0_30 = 1;
     } else {
         if (++arg0->unk12B & 1) {
-            arg0->unk1A4[id].unk0_30 =
-                !checkExtent(&object->position, &arg0->unk4C, arg0, id);
+            arg0->unk1A4[actorSlot].unk0_30 =
+                !checkExtent(&object->position, &arg0->unk4C, arg0, actorSlot);
         } else {
-            arg0->unk1A4[id].unk0_2 =
-                !checkHeight(&object->position, &arg0->unk4C, arg0, id);
+            arg0->unk1A4[actorSlot].unk0_2 =
+                !checkHeight(&object->position, &arg0->unk4C, arg0, actorSlot);
         }
 
-        if (arg0->unk1A4[id].unk0_2) {
-            arg0->unk1A4[id].unk0_30 = 1;
+        if (arg0->unk1A4[actorSlot].unk0_2) {
+            arg0->unk1A4[actorSlot].unk0_30 = 1;
         }
     }
 
-    arg0->unk1A4[id].unk0_3 =
-        func_800E437C(&arg0->unk4C, &vs_battle_actors[id]->unk44->position,
-            arg0->unk58->unk0.facing + arg0->unk58->unk0.unk14, arg0->unk1E4[id])
+    arg0->unk1A4[actorSlot].unk0_3 =
+        func_800E437C(&arg0->unk4C, &vs_battle_actors[actorSlot]->unk44->position,
+            arg0->unk58->unk0.facing + arg0->unk58->unk0.unk14, arg0->unk1E4[actorSlot])
         >= arg0->unkA8;
 
-    memcpy(&relation, &arg0->unk1A4[id], sizeof relation);
+    memcpy(&relation, &arg0->unk1A4[actorSlot], sizeof relation);
 
-    if (arg0->unk88 == id) {
+    if (arg0->unk88 == actorSlot) {
         relation.unk0_0 = 1;
         relation.unk0_5 = 1;
         relation.unk0_1 = 0;
     } else {
-        relation.unk0_0 = (arg0->unk1E4[id] <= arg0->unkAC) && relation.unk0_3
-                       && id != arg0->unk88 && (arg0->unk25 || relation.unk0_30);
+        relation.unk0_0 = (arg0->unk1E4[actorSlot] <= arg0->unkAC) && relation.unk0_3
+                       && actorSlot != arg0->unk88 && (arg0->unk25 || relation.unk0_30);
 
         if (relation.unk0_15) {
             --relation.unk0_15;
             relation.unk0_0 = 1;
         }
 
-        relation.unk0_1 = !relation.unk0_0 && arg0->unk1A4[id].unk0_0;
-        relation.unk0_5 =
-            relation.unk0_0 || ((arg0->unk1E4[id] < arg0->unkA4) && relation.unk0_30);
+        relation.unk0_1 = !relation.unk0_0 && arg0->unk1A4[actorSlot].unk0_0;
+        relation.unk0_5 = relation.unk0_0
+                       || ((arg0->unk1E4[actorSlot] < arg0->unkA4) && relation.unk0_30);
     }
 
     if ((*VS_SCRATCH_AT(
-            u_short(**)[32], 0x3C0))[vs_battle_actors[id]->unk44->currentTile.z]
-                                    [vs_battle_actors[id]->unk44->currentTile.x]
+            u_short(**)[32], 0x3C0))[vs_battle_actors[actorSlot]->unk44->currentTile.z]
+                                    [vs_battle_actors[actorSlot]->unk44->currentTile.x]
         & 0x2000) {
         relation.unk0_31 = 1;
     } else {
         relation.unk0_31 = relation.unk0_0;
     }
 
-    memcpy(&arg0->unk1A4[id], &relation, sizeof relation);
+    memcpy(&arg0->unk1A4[actorSlot], &relation, sizeof relation);
     blocked = 0;
     radius = 63;
 
@@ -295,10 +297,10 @@ void func_800D87E8(func_800E78F4_t* arg0, int id)
     z = arg0->unk58->unk0.position.vz;
 
     owner = arg0->unk88;
-    targetDistance = arg0->unk1E4[id];
-    heading = ratan2(vs_battle_actors[id]->unk44->position.vx - x,
-        vs_battle_actors[id]->unk44->position.vz - z);
-    other = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[id];
+    targetDistance = arg0->unk1E4[actorSlot];
+    heading = ratan2(vs_battle_actors[actorSlot]->unk44->position.vx - x,
+        vs_battle_actors[actorSlot]->unk44->position.vz - z);
+    other = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actorSlot];
 
     if (other != NULL) {
         radius = other->unk92;
@@ -309,7 +311,7 @@ void func_800D87E8(func_800E78F4_t* arg0, int id)
         int angle;
         int distance;
 
-        if (candidate == owner || candidate == id
+        if (candidate == owner || candidate == actorSlot
             || (arg0->unk1E4[candidate] > targetDistance)) {
             continue;
         }
@@ -331,13 +333,14 @@ void func_800D87E8(func_800E78F4_t* arg0, int id)
         }
     }
 
-    arg0->unk1A4[id].unk0_27 = blocked;
+    arg0->unk1A4[actorSlot].unk0_27 = blocked;
 
-    if (arg0->unk88 == id || VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[id] == NULL) {
+    if (arg0->unk88 == actorSlot
+        || VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actorSlot] == NULL) {
         return;
     }
 
-    final = arg0->unk1A4[id];
+    final = arg0->unk1A4[actorSlot];
 
     if (final.unk0_20) {
         --final.unk0_20;
@@ -359,7 +362,7 @@ void func_800D87E8(func_800E78F4_t* arg0, int id)
         }
     }
 
-    arg0->unk1A4[id] = final;
+    arg0->unk1A4[actorSlot] = final;
 }
 
 void func_800D8EF4(void)
@@ -378,7 +381,7 @@ void func_800D8EF4(void)
         func_800E78F4_t* state;
         D_800F4538_t* object;
         Actor* other;
-        int id;
+        int actorSlot;
         int i;
         int arg;
         int alert;
@@ -388,8 +391,8 @@ void func_800D8EF4(void)
         u_int z;
 
         actor->sfxRequest = 0;
-        id = actor->slot;
-        state = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[id];
+        actorSlot = actor->slot;
+        state = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actorSlot];
         state->unk1D[0] = 0;
         object = state->unk58;
         state->unk90 = actor->stats->cooldown;
@@ -414,7 +417,7 @@ void func_800D8EF4(void)
 
         if ((flags & commandStateExecuting) || (state->unk18C != 0)
             || (object->unk0.unkA_0 | object->unk0.unkA_3 | object->unk5AC_15)
-            || (id == 0)) {
+            || (actorSlot == 0)) {
             state->unk14[0] = 1;
             continue;
         }
@@ -575,12 +578,12 @@ void func_800D8EF4(void)
         }
 
         if ((state->unk1C == 0) && VS_TILE_IS_SET(state->unk38)) {
-            int targetId = state->unk38.extra;
+            int targetSlot = state->unk38.extra;
 
             if ((state->unk40 == 0) || (--state->unk40 == 0)
-                || (D_800F4538[targetId] == NULL)
-                || (D_800F4538[targetId]->unk0.currentTile.x != state->unk3C.x)
-                || (D_800F4538[targetId]->unk0.currentTile.z != state->unk3C.z)) {
+                || (D_800F4538[targetSlot] == NULL)
+                || (D_800F4538[targetSlot]->unk0.currentTile.x != state->unk3C.x)
+                || (D_800F4538[targetSlot]->unk0.currentTile.z != state->unk3C.z)) {
                 func_800E4CE8(state);
             }
         }

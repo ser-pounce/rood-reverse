@@ -6197,8 +6197,8 @@ void func_80076D50(u_int actorSlot, int arg1, int arg2, int arg3, int arg4)
     temp_s1->slot = actorSlot;
     temp_s1->shpId = arg1;
     temp_s1->actorTypeId = 0;
-    temp_s1->unk2A = arg2;
-    temp_s1->unk2B = arg3;
+    temp_s1->bladeWepId = arg2;
+    temp_s1->shieldWepId = arg3;
     temp_s1->weaponDrawn = 0;
 
     switch (actorSlot) {
@@ -6276,8 +6276,8 @@ void func_80076F24(
     stats = temp_s0->stats;
     temp_s0->shpId = arg1->shpId;
     temp_s0->actorTypeId = arg1->actorTypeId;
-    temp_s0->unk2A = arg2;
-    temp_s0->unk2B = arg3;
+    temp_s0->bladeWepId = arg2;
+    temp_s0->shieldWepId = arg3;
     temp_s0->weaponDrawn = 0;
 
     switch (actorSlot) {

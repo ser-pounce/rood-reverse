@@ -279,8 +279,8 @@ typedef struct Actor {
     u_char spawnIndex;
     u_char defeated;
     u_char weaponKillCredited;
-    u_char unk2A;
-    u_char unk2B;
+    u_char bladeWepId;
+    u_char shieldWepId;
     vs_TilePosition currentTile;
     ActorAiSpawnSettings aiSpawnSettings;
     ActorAiTraits aiTraits;

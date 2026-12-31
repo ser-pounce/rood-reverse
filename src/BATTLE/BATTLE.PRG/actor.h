@@ -186,6 +186,14 @@ enum ActorCommand {
 
 enum { actorTargetNone = 16 };
 
+enum ActorDisposition {
+    actorDispositionDisengaged = 0,
+    actorDispositionFriendly = 1,
+    actorDispositionEngaged = 2,
+    // Is used but handled as actorDispositionDisengaged
+    actorDispositionUnk3 = 3,
+};
+
 enum ActorReadyIndicatorRequest {
     actorReadyIndicatorNone = 0,
     actorReadyIndicatorShow = 1,
@@ -250,7 +258,7 @@ typedef struct Actor {
     u_short id;
     u_short actorTypeId;
     u_short role;
-    u_char unk1E;
+    u_char disposition;
     u_char unk1F;
     int weaponDrawn;
     u_char unk24;

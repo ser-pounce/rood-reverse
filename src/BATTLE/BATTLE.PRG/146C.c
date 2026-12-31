@@ -6220,7 +6220,7 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
     temp_s1->currentTile.z = 0;
     temp_s1->currentTile.surface = 0;
     temp_s1->currentTile.x = 0;
-    temp_s1->unk1E = 0;
+    temp_s1->disposition = actorDispositionDisengaged;
     temp_s1->commandState = commandStateNone;
     stats->maxHP = 100;
     stats->currentHP = 100;
@@ -6655,7 +6655,7 @@ Actor* func_800775C0(int id, MpdEnemy* spawn, vs_CharInitData* init, int flags)
             vs_battle_actors[0]->next = actor;
         }
 
-        actor->unk1E = spawn->disposition;
+        actor->disposition = spawn->disposition;
         actor->unk1F = spawn->unk26;
         actor->unk27 = spawn->index;
         actor->unk29 = 0;
@@ -15108,16 +15108,16 @@ void func_80089114(void)
             id = enemy->id;
 
             switch (enemy->disposition) {
-            case 0:
-            case 3:
+            case actorDispositionDisengaged:
+            case actorDispositionUnk3:
                 param = 6;
                 break;
 
-            case 1:
+            case actorDispositionFriendly:
                 param = 0;
                 break;
 
-            case 2:
+            case actorDispositionEngaged:
                 param = 1;
                 break;
             }

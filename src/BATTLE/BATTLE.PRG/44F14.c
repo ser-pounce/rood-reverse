@@ -1658,18 +1658,20 @@ void func_800B002C(D_800F4538_t* actor, int arg1)
             actor->unkC54.unk0[0].vx = ONE / 2;
         }
 
-        if (actor->unk0.unk1A != 0) {
-            dx = actor->unk0.unk34.vx / actor->unk0.unk1A;
+        if (actor->unk0.unk1A != 0u) {
+            dx = actor->unk0.unk34.vx / (u_short)actor->unk0.unk1A;
             actor->unk0.unk34.vx -= dx;
             actor->unk0.position.vx += dx;
-            dx = actor->unk0.unk34.vy / actor->unk0.unk1A;
+            dx = actor->unk0.unk34.vy / (u_short)actor->unk0.unk1A;
             actor->unk0.unk34.vy -= dx;
             actor->unk0.position.vy += dx;
-            dx = actor->unk0.unk34.vz / actor->unk0.unk1A;
+            dx = actor->unk0.unk34.vz / (u_short)actor->unk0.unk1A;
             actor->unk0.unk34.vz -= dx;
             actor->unk0.position.vz += dx;
 
-            if (--actor->unk0.unk1A == 0) {
+            --actor->unk0.unk1A;
+
+            if (actor->unk0.unk1A == 0u) {
                 if (actor->unk0.unkA_3 == 1) {
                     actor->unk0.unkA_3 = 0;
                     actor->unk0.unk9_6 = 0;
@@ -1884,14 +1886,14 @@ void func_800B0908(D_800F45E0_t* object, UNUSED int arg1)
         return;
     }
 
-    if (object->unk0.unk18) {
-        step = object->unk0.unk3C / object->unk0.unk18;
+    if ((short)object->unk0.unk18 != 0) {
+        step = object->unk0.unk3C / (short)object->unk0.unk18;
         object->unk0.unk3C -= step;
         object->unk0.unk24 = (object->unk0.unk24 + step) & 0xFFF;
-        step = object->unk0.unk3E / object->unk0.unk18;
+        step = object->unk0.unk3E / (short)object->unk0.unk18;
         object->unk0.unk3E -= step;
         object->unk0.facing = (object->unk0.facing + step) & 0xFFF;
-        step = object->unk0.unk40 / object->unk0.unk18;
+        step = object->unk0.unk40 / (short)object->unk0.unk18;
         object->unk0.unk40 -= step;
         object->unk0.unk28 = (object->unk0.unk28 + step) & 0xFFF;
         --object->unk0.unk18;

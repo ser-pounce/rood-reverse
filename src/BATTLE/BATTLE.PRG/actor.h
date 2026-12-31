@@ -288,7 +288,7 @@ typedef struct Actor {
     ActorAiTraits aiTraits;
     vs_ActorStats* stats;
     enum ActorModelType modelType;
-    EntityBase* unk44;
+    EntityBase* entity;
     void* unk48[2];
 } Actor;
 

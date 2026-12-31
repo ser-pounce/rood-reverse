@@ -326,7 +326,7 @@ int func_800E6178(Actor* actor, short arg1)
     }
 
     if (actor->modelType == actorModelCube) {
-        D_800F45E0_t* object = (D_800F45E0_t*)actor->unk44;
+        D_800F45E0_t* object = (D_800F45E0_t*)actor->entity;
 
         if (object->cubeState.cubeType == cubePush
             || object->cubeState.cubeType == cubeCarry) {
@@ -350,7 +350,7 @@ int func_800E6178(Actor* actor, short arg1)
     func_800E4288(state, sizeof *state);
     state->unk88 = actorSlot;
     state->unk54 = actor;
-    model = (D_800F4538_t*)actor->unk44;
+    model = (D_800F4538_t*)actor->entity;
     state->unk58 = model;
     state->unk5C = actor->stats;
     getActorPoint(state->unk88, 250, &result, 0);

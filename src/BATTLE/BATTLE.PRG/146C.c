@@ -5539,7 +5539,7 @@ int func_80075554(void)
         vs_battle_getActorPosition(i, &position);
 
         if (actor->sfxRequest) {
-            func_800AE4FC((D_800F4538_t*)actor->unk44, actor->sfxRequest);
+            func_800AE4FC((D_800F4538_t*)actor->entity, actor->sfxRequest);
         }
 
         switch (actor->readyIndicatorRequest) {
@@ -5988,7 +5988,7 @@ Actor* func_800765B0(
         temp_v0 = vs_main_allocHeap(sizeof *temp_v0);
         vs_main_bzero(temp_v0, sizeof temp_v0->unk0);
         temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
-        temp_v0->unk0.unk0.unk44 = (EntityBase*)&temp_v0->unk9B4.unk0;
+        temp_v0->unk0.unk0.entity = &temp_v0->unk9B4.unk0;
         temp_v0->unk0.unk0.shpId = 0xFE;
         temp_v0->unk0.unk0.role = actorRoleModelOnly;
         temp_v0->unk0.unk0.modelType = actorModelCube;
@@ -6000,7 +6000,7 @@ Actor* func_800765B0(
         objData.unkC = *arg2;
         objData.unkC.surface &= 1;
         var_v1_2 = cubeType;
-        objData.unk4 = temp_v0->unk0.unk0.unk44;
+        objData.unk4 = temp_v0->unk0.unk0.entity;
         objData.param.cubeType = cubeType;
         if (cubeType < 0) {
             var_v1_2 = cubeType + 0xFF;
@@ -6329,7 +6329,7 @@ int func_80077078(Actor* arg0, int index, int wepId, vs_TilePosition* arg3, int 
     sp10.index = index;
     sp10.modelId = wepId;
     sp10.unkC = *arg3;
-    sp10.unk4 = arg0->unk44;
+    sp10.unk4 = arg0->entity;
     if (arg4 & 0x80) {
         sp10.param.actorSlot = (arg4 & 0xF00) >> 8;
         sp10.unk11 = (arg4 & 0xF000) >> 0xC;
@@ -6411,7 +6411,7 @@ Actor_dat* func_80077240(int arg0, int arg1, int bladeWepId, int bladeMaterial,
         i = 0xA;
         temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
         temp_v0->unk0.unk0.modelType = actorModelShp;
-        temp_v0->unk0.unk0.unk44 = &temp_v0->unk9B4.unk0;
+        temp_v0->unk0.unk0.entity = &temp_v0->unk9B4.unk0;
         temp_v0->unk0.unk0.unk48[0] = &temp_v0->unk22B4[0];
         temp_v0->unk0.unk0.unk48[1] = &temp_v0->unk22B4[1];
 
@@ -6505,7 +6505,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
 
             data->unk0.unk0.stats = &data->unk0.unk50;
             data->unk0.unk0.modelType = actorModelDoubleShp;
-            data->unk0.unk0.unk44 = &data->unk9B4.unk0;
+            data->unk0.unk0.entity = &data->unk9B4.unk0;
             data->unk0.unk0.unk48[0] = &data->unk22B4;
             actor = &data->unk0.unk0;
         } else {
@@ -6513,7 +6513,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
 
             data->unk0.unk0.stats = &data->unk0.unk50;
             data->unk0.unk0.modelType = actorModelShp;
-            data->unk0.unk0.unk44 = &data->unk9B4.unk0;
+            data->unk0.unk0.entity = &data->unk9B4.unk0;
             data->unk0.unk0.unk48[0] = &data->unk22B4[0];
             data->unk0.unk0.unk48[1] = &data->unk22B4[1];
             actor = &data->unk0.unk0;
@@ -6585,7 +6585,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
         }
 
         object.unkC.extra = height;
-        object.unk4 = actor->unk44;
+        object.unk4 = actor->entity;
         object.param.actorSlot = actorSlotNone;
         object.variant = spawn->variant & 1;
         object.material = init->walkType;
@@ -9004,7 +9004,7 @@ int vs_battle_getCurrentRoomId(void)
 void playActorSfx(int arg0, int arg1)
 {
     if ((vs_battle_actors[arg0] != 0) && (arg0 < 16)) {
-        func_800AE4FC((D_800F4538_t*)vs_battle_actors[arg0]->unk44, arg1);
+        func_800AE4FC((D_800F4538_t*)vs_battle_actors[arg0]->entity, arg1);
     }
 }
 
@@ -9040,7 +9040,7 @@ int spawnModelActor(u_int actorSlot, int modelId, vs_TilePosition* tile)
             *temp_s1 = &temp_v0->unk0.unk0;
             temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
             temp_v0->unk0.unk0.modelType = actorModelShp;
-            temp_v0->unk0.unk0.unk44 = &temp_v0->unk9B4.unk0;
+            temp_v0->unk0.unk0.entity = &temp_v0->unk9B4.unk0;
             temp_v0->unk0.unk0.unk48[0] = &temp_v0->unk22B4[0];
             temp_v0->unk0.unk0.unk48[1] = &temp_v0->unk22B4[1];
             func_80076D50(actorSlot, modelId, 0, 0, 6);

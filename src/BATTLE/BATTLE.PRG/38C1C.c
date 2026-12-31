@@ -885,7 +885,7 @@ static void func_800A2CD4(D_800F4538_t* arg0)
         return;
 
     case 3:
-        if (arg0->unk0.unk1A == 0 && arg0->unkC54.unk548_17) {
+        if (arg0->unk0.unk1A == 0u && arg0->unkC54.unk548_17) {
         land:
             arg0->unk0.unkA_5 = 0;
             func_800ACF54(arg0);
@@ -1617,7 +1617,7 @@ void func_800A41D0(D_800F4538_t* actor, int mode)
         object->unk0.unk34.vz += step;
     }
 
-    facing = (object->unk0.facing + (4 - D_800F49E8) * (ONE / 4)) & 0xFFF;
+    facing = ((u_short)object->unk0.facing + (4 - D_800F49E8) * (ONE / 4)) & 0xFFF;
     direction = facing + ONE / 8;
     direction &= 0xFFF;
     object->unk0.facing = facing;
@@ -2118,7 +2118,7 @@ static int func_800A5280(int actorSlot, int angle, int speed, SVECTOR* movement)
             goto drop;
         }
 
-        if (actor->unk0.unk1A != 0) {
+        if (actor->unk0.unk1A != 0u) {
             return 3;
         }
 

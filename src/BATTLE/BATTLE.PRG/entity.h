@@ -215,7 +215,7 @@ typedef struct {
     short unk14;
     u_short unk16;
     u_short unk18;
-    u_short unk1A;
+    short unk1A;
     SVECTOR position;
     short unk24;
     short facing;
@@ -239,68 +239,6 @@ typedef struct {
     D_800F4538_unk64 unk64;
     D_800F4538_unk68* unk68;
 } EntityBase;
-
-typedef struct {
-    u_char nBones;
-    u_char nVertexGroups;
-    u_short nTriangles;
-    u_short nQuads;
-    u_short nOther;
-    char skip : 1;
-    char visible : 1;
-    char freeze : 1;
-    char unk8_3 : 1;
-    char unk8_4 : 3;
-    char unk8_7 : 1;
-    u_char unk9_0 : 4;
-    u_char unk9_4 : 1;
-    u_char unk9_5 : 1;
-    u_char unk9_6 : 1;
-    u_char unk9_7 : 1;
-    u_char unkA_0 : 3;
-    u_char unkA_3 : 2;
-    u_char unkA_5 : 1;
-    u_char unkA_6 : 1;
-    u_char weaponDrawn : 1;
-    u_char unkB_0 : 4;
-    u_char unkB_4 : 3;
-    u_char unkB_7 : 1;
-    u_char unkC_0 : 4;
-    u_char unkC_4 : 4;
-    u_char unkD;
-    u_char unkE;
-    u_char unkF;
-    u_char unk10;
-    signed char unk11;
-    u_char unk12;
-    u_char unk13;
-    short unk14;
-    u_short unk16;
-    short unk18;
-    short unk1A;
-    SVECTOR position;
-    short unk24;
-    u_short facing;
-    short unk28;
-    short unk2A;
-    short unk2C;
-    short unk2E;
-    short unk30;
-    short unk32;
-    SVECTOR unk34;
-    short unk3C;
-    short unk3E;
-    short unk40;
-    u_short unk42;
-    SVECTOR unk44;
-    SVECTOR lastPosition;
-    CVECTOR unk54;
-    CVECTOR unk58;
-    vs_TilePosition currentTile;
-    vs_TilePosition lastTouchedTile;
-    D_800F4538_unk64 unk64;
-    D_800F4538_unk68* unk68;
-} D_800F45E0_unk0;
 
 typedef struct {
     u_char unk0_0 : 4;
@@ -565,7 +503,7 @@ typedef struct {
 } vs_WepModels;
 
 typedef struct {
-    D_800F45E0_unk0 unk0;
+    EntityBase unk0;
     MATRIX bones[5];
     SVECTOR unk10C;
     u_char unk114[0x18];
@@ -577,7 +515,7 @@ typedef struct {
 /** Gets the start of the actor or object with the given id, or NULL if there is none. */
 #define getEntityBase(actorSlot)                                                       \
     (D_800F4538[actorSlot] ? &D_800F4538[actorSlot]->unk0                              \
-                         : (EntityBase*)&D_800F45E0[actorSlot]->unk0)
+                         : &D_800F45E0[actorSlot]->unk0)
 
 /** Gets the bones, which follow the start in both an actor and an object. */
 #define getEntityBones(base) ((MATRIX*)((base) + 1))

@@ -378,7 +378,7 @@ int func_800DBB2C(func_800E78F4_t* arg0, vs_TilePosition* arg1, int arg2)
     do {
         if ((actor->slot != arg0->unk88) && (arg0->unk1A4[actor->slot].unk0_6 == arg2)) {
             if (arg1 != NULL) {
-                *arg1 = actor->unk44->currentTile;
+                *arg1 = actor->entity->currentTile;
             }
             return actor->slot;
         }

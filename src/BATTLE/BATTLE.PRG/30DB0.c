@@ -4493,7 +4493,7 @@ u_int vs_battle_getActorFlags(int actorSlot)
         if (temp_a1->unk5AC_0) {
             D_800F49E0 = D_800F49E0 | 0x18;
         } else {
-            if (temp_a1->unk0.unk1A != 0) {
+            if (temp_a1->unk0.unk1A != 0u) {
                 D_800F49E0 |= 8;
             }
             if (temp_a1->unk0.unk18 != 0) {

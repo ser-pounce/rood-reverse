@@ -3457,7 +3457,7 @@ int func_800CABE0(int arg0)
         var_a0 |= vsMenuLockHanging;
     }
 
-    if (!(vs_battle_characterState->unk44->weaponDrawn)) {
+    if (!(vs_battle_characterState->entity->weaponDrawn)) {
         var_a0 |= vsMenuLockWeaponSheathed;
     }
 

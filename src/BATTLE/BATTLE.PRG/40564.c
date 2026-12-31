@@ -886,7 +886,7 @@ void func_800AA290(int arg0, vs_TilePosition* arg1, int arg2, int arg3)
         if (dist & 0x7F) {
             actor->unk0.unk1A = temp + 1;
         }
-        if (actor->unk0.unk1A == 0) {
+        if (actor->unk0.unk1A == 0u) {
             goto move;
         }
         return;
@@ -1027,7 +1027,7 @@ void func_800AA698(int arg0, SVECTOR* arg1, int arg2)
         if (dist & 0x7F) {
             actor->unk0.unk1A = dist / 128 + 1;
         }
-        if (actor->unk0.unk1A == 0) {
+        if (actor->unk0.unk1A == 0u) {
             goto move;
         }
         return;
@@ -2260,7 +2260,7 @@ void processActorMove(int arg0, D_800F4538_t* arg1)
         break;
 
     case 2:
-        if (arg1->unk0.unk1A == 0) {
+        if (arg1->unk0.unk1A == 0u) {
             u_short facing;
 
             vs_battle_setActorAnimation(arg0, 1, 0, 8);

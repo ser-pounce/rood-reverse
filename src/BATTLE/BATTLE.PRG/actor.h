@@ -264,7 +264,7 @@ typedef struct Actor {
     u_char sfxRequest : 2;
     u_char readyIndicatorRequest : 2;
     ActorCommandArgs commandArgs;
-    u_short id;
+    u_short shpId;
     u_short actorTypeId;
     u_short role;
     u_char disposition;

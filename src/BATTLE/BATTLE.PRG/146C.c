@@ -5978,7 +5978,7 @@ Actor* func_800765B0(
         vs_main_bzero(temp_v0, sizeof temp_v0->unk0);
         temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
         temp_v0->unk0.unk0.unk44 = (EntityBase*)&temp_v0->unk9B4.unk0;
-        temp_v0->unk0.unk0.id = 0xFE;
+        temp_v0->unk0.unk0.shpId = 0xFE;
         temp_v0->unk0.unk0.role = actorRoleModelOnly;
         temp_v0->unk0.unk0.unk40 = 0;
         temp_v0->unk0.unk0.slot = index;
@@ -6185,7 +6185,7 @@ void func_80076D50(u_int id, int arg1, int arg2, int arg3, int arg4)
     vs_ActorStats* stats = temp_s1->stats;
 
     temp_s1->slot = id;
-    temp_s1->id = arg1;
+    temp_s1->shpId = arg1;
     temp_s1->actorTypeId = 0;
     temp_s1->unk2A = arg2;
     temp_s1->unk2B = arg3;
@@ -6263,7 +6263,7 @@ void func_80076F24(int id, vs_CharInitData* arg1, int arg2, int arg3, int arg4, 
     temp_s0 = vs_battle_actors[id];
     temp_s0->slot = id;
     stats = temp_s0->stats;
-    temp_s0->id = arg1->shpId;
+    temp_s0->shpId = arg1->shpId;
     temp_s0->actorTypeId = arg1->actorTypeId;
     temp_s0->unk2A = arg2;
     temp_s0->unk2B = arg3;
@@ -9224,7 +9224,7 @@ int getActorSlotById(int id)
     u_int i;
 
     for (i = 0; i < 16; ++i) {
-        if ((vs_battle_actors[i] != 0) && (vs_battle_actors[i]->id == id)) {
+        if ((vs_battle_actors[i] != 0) && (vs_battle_actors[i]->shpId == id)) {
             return i;
         }
     }

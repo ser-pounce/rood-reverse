@@ -1125,7 +1125,7 @@ void vs_battle_equipAccessory(vs_InventoryArmor* accessory)
     func_8006B2D4();
 }
 
-void vs_battle_copyUiBladeStats(vs_InventoryBlade* target, vs_Equipment* source)
+void vs_battle_saveBladeStats(vs_InventoryBlade* target, vs_Equipment* source)
 {
     int i;
     vs_InventoryBlade* tempBlade;
@@ -1160,7 +1160,7 @@ void vs_battle_copyUiBladeStats(vs_InventoryBlade* target, vs_Equipment* source)
     target->material = source->material;
 }
 
-void vs_battle_copyUiGripStats(vs_InventoryGrip* target, vs_Equipment* source)
+void vs_battle_saveGripStats(vs_InventoryGrip* target, vs_Equipment* source)
 {
     int i;
 
@@ -1177,7 +1177,7 @@ void vs_battle_copyUiGripStats(vs_InventoryGrip* target, vs_Equipment* source)
     }
 }
 
-void vs_battle_copyUiGemStats(vs_InventoryGem* target, vs_Equipment* source)
+void vs_battle_saveGemStats(vs_InventoryGem* target, vs_Equipment* source)
 {
     int i;
 
@@ -1240,14 +1240,14 @@ void vs_battle_copyWeaponStats(vs_InventoryWeapon* target, vs_Weapon* source)
         source->blade.currentDp = source->currentDp;
         source->blade.currentPp = source->currentPp;
 
-        vs_battle_copyUiBladeStats(
+        vs_battle_saveBladeStats(
             &vs_main_inventory.blades[target->blade - 1], &source->blade);
-        vs_battle_copyUiGripStats(
+        vs_battle_saveGripStats(
             &vs_main_inventory.grips[target->grip - 1], &source->grip);
 
         for (i = 0; i < 3; ++i) {
             if (source->gems[i].id != 0) {
-                vs_battle_copyUiGemStats(
+                vs_battle_saveGemStats(
                     &vs_main_inventory.gems[target->gems[i] - 1], &source->gems[i]);
             }
         }
@@ -1270,7 +1270,7 @@ void vs_battle_copyShieldStats(vs_InventoryShield* target, vs_Shield* source)
 
         for (i = 0; i < 3; ++i) {
             if (source->gems[i].id != 0) {
-                vs_battle_copyUiGemStats(
+                vs_battle_saveGemStats(
                     &vs_main_inventory.gems[target->gems[i] - 1], &source->gems[i]);
             }
         }
@@ -1297,12 +1297,12 @@ int dropWeaponRand(vs_LootedWeapon* looted, vs_Weapon* base)
     if (vs_main_getRand(0xFF) < base->dropRate) {
         int i;
 
-        vs_battle_copyUiBladeStats(&looted->blade, &base->blade);
-        vs_battle_copyUiGripStats(&looted->grip, &base->grip);
+        vs_battle_saveBladeStats(&looted->blade, &base->blade);
+        vs_battle_saveGripStats(&looted->grip, &base->grip);
 
         for (i = 0; i < 3; ++i) {
             if (base->gems[i].id != 0) {
-                vs_battle_copyUiGemStats(&looted->gems[i], &base->gems[i]);
+                vs_battle_saveGemStats(&looted->gems[i], &base->gems[i]);
             }
         }
 
@@ -1325,7 +1325,7 @@ int dropShieldRand(vs_LootedShield* looted, vs_Shield* base)
 
         for (i = 0; i < 3; ++i) {
             if (base->gems[i].id != 0) {
-                vs_battle_copyUiGemStats(&looted->gems[i], &base->gems[i]);
+                vs_battle_saveGemStats(&looted->gems[i], &base->gems[i]);
             }
         }
 

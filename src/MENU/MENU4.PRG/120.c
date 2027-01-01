@@ -1368,11 +1368,11 @@ static void setWeaponRow(int row, vs_Weapon* weapon, int init)
 
     if (row == 1) {
         vs_InventoryBlade blade;
-        vs_battle_copyUiBladeStats(&blade, &weapon->blade);
+        vs_battle_saveBladeStats(&blade, &weapon->blade);
         vs_mainMenu_setBladeRow(&blade, menuText, &rowType, vs_battle_stringBuf);
     } else if (row == 2) {
         vs_InventoryGrip grip;
-        vs_battle_copyUiGripStats(&grip, &weapon->grip);
+        vs_battle_saveGripStats(&grip, &weapon->grip);
         vs_mainMenu_setGripRow(&grip, menuText, &rowType, vs_battle_stringBuf);
     } else {
 
@@ -1386,7 +1386,7 @@ static void setWeaponRow(int row, vs_Weapon* weapon, int init)
 
             if (weapon->gems[xOffset].id != 0) {
                 vs_InventoryGem gem;
-                vs_battle_copyUiGemStats(&gem, &weapon->gems[xOffset]);
+                vs_battle_saveGemStats(&gem, &weapon->gems[xOffset]);
                 vs_mainMenu_setGemRow(&gem, menuText, &rowType, vs_battle_stringBuf);
             }
 
@@ -1433,7 +1433,7 @@ static void setShieldRow(int row, vs_Shield* shield, int init)
 
         if (shield->gems[gemSlot].id != 0) {
             vs_InventoryGem gem;
-            vs_battle_copyUiGemStats(&gem, &shield->gems[gemSlot]);
+            vs_battle_saveGemStats(&gem, &shield->gems[gemSlot]);
             vs_mainMenu_setGemRow(&gem, menuText, &rowType, vs_battle_stringBuf);
         }
 

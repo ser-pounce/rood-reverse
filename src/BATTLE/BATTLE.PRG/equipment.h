@@ -74,7 +74,7 @@ typedef struct {
 } vs_Weapon;
 
 typedef struct {
-    int unk0[6];
+    UNUSED char name[24];
     vs_Equipment base;
     vs_Equipment gems[3];
     char wepId;
@@ -201,9 +201,9 @@ void vs_battle_equipArmor(int part, vs_InventoryArmor* armor);
 void vs_battle_equipAccessory(vs_InventoryArmor* accessory);
 void vs_battle_applyShieldStats(vs_Shield*, vs_ShieldData*);
 void vs_battle_applyWeaponStats(vs_Weapon*, vs_WeaponData const*);
-void vs_battle_copyUiBladeStats(vs_InventoryBlade* dropBlade, vs_Equipment* targetBlade);
-void vs_battle_copyUiGripStats(vs_InventoryGrip*, vs_Equipment*);
-void vs_battle_copyUiGemStats(vs_InventoryGem*, vs_Equipment*);
+void vs_battle_saveBladeStats(vs_InventoryBlade* target, vs_Equipment* source);
+void vs_battle_saveGripStats(vs_InventoryGrip*, vs_Equipment*);
+void vs_battle_saveGemStats(vs_InventoryGem*, vs_Equipment*);
 void vs_battle_copyWeaponStats(vs_InventoryWeapon* arg0, vs_Weapon* arg1);
 void vs_battle_copyShieldStats(vs_InventoryShield*, vs_Shield*);
 void vs_battle_copyArmorStats(vs_InventoryArmor*, vs_Armor*);

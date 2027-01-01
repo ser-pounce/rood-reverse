@@ -3067,7 +3067,7 @@ int vs_battle_getStatusFlags(vs_ActorStats* stats)
     return var_a2;
 }
 
-int vs_battle_getLimbStatus(vs_Equipment_limb* limb)
+int vs_battle_getLimbStatus(vs_ActorLimb* limb)
 {
     int maxHp = limb->maxHp;
 

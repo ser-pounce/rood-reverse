@@ -640,7 +640,7 @@ void func_800DE030(int arg0)
 
         if (D_800F58BC->unk18 > 2880) {
             for (limb = 0; limb < 6; ++limb) {
-                vs_Equipment_limb* limbs = &stats->limbs[limb];
+                vs_ActorLimb* limbs = &stats->limbs[limb];
 
                 limbs->hp += 2;
 

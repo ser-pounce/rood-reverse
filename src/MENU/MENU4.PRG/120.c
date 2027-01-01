@@ -1154,7 +1154,7 @@ static int renderLimbUi(int init)
 
     int lineXy[2];
     vs_ActorStats* stats;
-    vs_Equipment_limb* limb;
+    vs_ActorLimb* limb;
     int limbCount;
     int sp20;
     int sp24;
@@ -1906,7 +1906,7 @@ static int equipmentScreen(int element)
     int new_var;
 
     vs_ActorStats* stats = vs_battle_actors[selectedActor - 1]->stats;
-    vs_Equipment_limb* limbs = stats->limbs;
+    vs_ActorLimb* limbs = stats->limbs;
 
     limbCount = getLimbCount(selectedActor - 1);
     rowCount = getEquipmentListRowCount();
@@ -2234,7 +2234,7 @@ static void drawScreen(void)
  */
 static void renderSelectedLimbCondition(void)
 {
-    vs_Equipment_limb* limb =
+    vs_ActorLimb* limb =
         &vs_battle_actors[selectedActor - 1]->stats->limbs[selectedElement];
     vs_battle_printfArgs.strings[0] =
         (char*)&vs_battle_statusStrings[vs_battle_statusStrings[limb->nameIndex]];
@@ -2252,7 +2252,7 @@ static void renderSelectedLimbCondition(void)
 static void renderSelectedLimbStats(void)
 {
     int i;
-    vs_Equipment_limb* limb =
+    vs_ActorLimb* limb =
         &vs_battle_actors[selectedActor - 1]->stats->limbs[selectedElement];
 
     for (i = 0; i < 16; ++i) {

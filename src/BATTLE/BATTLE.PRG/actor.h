@@ -68,6 +68,18 @@ enum ActorFlags {
 };
 
 typedef struct {
+    short hp;
+    short maxHp;
+    signed char evasionBonus;
+    char unk5;
+    u_char nameIndex;
+    char chainEvasion;
+    short damageTypeValues[4];
+    short affinities[8];
+    vs_Armor armor;
+} vs_ActorLimb;
+
+typedef struct {
     char name[24];
     short currentHP;
     short maxHP;
@@ -94,7 +106,7 @@ typedef struct {
     vs_Weapon weapon;
     vs_Shield shield;
     vs_Accessory accessory;
-    vs_Equipment_limb limbs[6];
+    vs_ActorLimb limbs[6];
     ActorLimbAction limbActions[6][4];
     char dpSplash[6][6];
     int immunities;

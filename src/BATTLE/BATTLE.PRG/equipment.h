@@ -116,18 +116,6 @@ typedef struct {
 } vs_Armor;
 
 typedef struct {
-    short hp;
-    short maxHp;
-    signed char evasionBonus;
-    char unk5;
-    u_char nameIndex;
-    char chainEvasion;
-    short damageTypeValues[4];
-    short affinities[8];
-    vs_Armor armor;
-} vs_Equipment_limb;
-
-typedef struct {
     vs_Equipment accessory;
     short currentStr;
     short currentInt;

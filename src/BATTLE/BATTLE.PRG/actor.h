@@ -209,7 +209,7 @@ enum ActorCommand {
     actorCommandLand,
     actorCommandTakeOff,
     actorCommandTeleportToTile,
-    actorCommandLimbAction,
+    actorCommandAction,
 };
 
 enum { actorNone = 16 };

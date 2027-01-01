@@ -426,7 +426,7 @@ void func_80069C6C(int arg0)
     }
 }
 
-void func_80069D14(void)
+static void dropPendingActions(void)
 {
     int i;
 
@@ -435,7 +435,7 @@ void func_80069D14(void)
         vs_Actor* actor = vs_battle_actors[i];
 
         if ((actor != NULL) && (actor->commandState == commandStatePending)
-            && (vs_battle_actors[i]->command == actorCommandLimbAction)) {
+            && (vs_battle_actors[i]->command == actorCommandAction)) {
             actor->commandState = commandStateDropped;
         }
     }
@@ -5812,7 +5812,7 @@ int func_80075554(void)
 
             state = 0;
             break;
-        case actorCommandLimbAction:
+        case actorCommandAction:
             setActorLook(i, -2, NULL, -1);
             state = actor->stats
                         ->limbActions[actor->commandArgs.limbAction.limb]
@@ -7306,7 +7306,7 @@ void func_80079030(void) { func_8007138C(); }
 void func_80079050(void)
 {
     if (func_800DEC88(&D_800F19CC->unk854[D_800F19CC->unk0 & 3]) == 0) {
-        func_80069D14();
+        dropPendingActions();
         func_8006FCBC();
     }
 }

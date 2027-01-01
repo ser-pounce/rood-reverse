@@ -260,7 +260,7 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
             actor->commandArgs.limbAction.at.position.vz = position->vz;
         }
 
-        actor->command = actorCommandLimbAction;
+        actor->command = actorCommandAction;
         return;
 
     case 16:

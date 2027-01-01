@@ -305,7 +305,7 @@ void func_800B28A8(vs_ShpModel* actor, MATRIX* camera, int mode)
                 detailed = 1;
             }
 
-            if (!actor->unk0.unk8_3) {
+            if (!actor->unk0.gouraudShaded) {
                 if (mode == 1) {
                     func_800B3CF0(&D_800F2458, actor, &actor->unk6F8, scratch->model);
                 } else {

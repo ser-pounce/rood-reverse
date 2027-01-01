@@ -187,7 +187,7 @@ typedef struct {
     char disabled : 1;
     char visible : 1;
     char animated : 1;
-    char unk8_3 : 1;
+    char gouraudShaded : 1;
     char unk8_4 : 3;
     char unk8_7 : 1;
     u_char unk9_0 : 4;

@@ -1436,7 +1436,7 @@ int parseShp(vs_ObjectData* object)
         D_800F22B8 = actor->unk0.unkE;
         vs_main_memcpy(actor->unk11A4, other->unk11A4, D_800F22B8 * 4);
         actor->unk5BB = other->unk5BB;
-        actor->unk0.unk8_3 = other->unk0.unk8_3;
+        actor->unk0.gouraudShaded = other->unk0.gouraudShaded;
         actor->unk5B0_5 = 0;
         actor->unk5AC_27 = 1;
         goto fixUVs;
@@ -1444,7 +1444,7 @@ int parseShp(vs_ObjectData* object)
 
     D_800F22BC = *data;
     actor->unk5AC_27 = D_800F22BC;
-    actor->unk0.unk8_3 = D_800F22BC >> 4;
+    actor->unk0.gouraudShaded = D_800F22BC >> 4;
     ++data;
     D_800F22C0 = *data++ * 2;
     D_800F22C4 = *data++ * 2;
@@ -1549,7 +1549,7 @@ fixUVs:
     pData = actor->unk0.unk68->polyOffset;
     texV = D_800E8F90[actor->unk5BB] * 64;
 
-    switch (actor->unk0.unk8_3) {
+    switch (actor->unk0.gouraudShaded) {
     case 0:
         for (k = 0; k < j; ++k) {
             vertices = 4;

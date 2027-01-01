@@ -8,15 +8,15 @@
 
 #ifdef NON_MATCHING
 
-void func_800DC19C(func_800E78F4_t* arg0)
+void breakCharm(func_800E78F4_t* arg0)
 {
-    arg0->unk126 = 0;
+    arg0->charmProgress = 0;
 
-    if (arg0->unk13 == 0) {
+    if (arg0->charmed == 0) {
         return;
     }
 
-    arg0->unk13 = 0;
+    arg0->charmed = 0;
     func_800D820C(arg0->unk88, 0x40);
     func_800E7370(arg0);
 
@@ -26,27 +26,27 @@ void func_800DC19C(func_800E78F4_t* arg0)
 
     arg0->unk6C = NULL;
 
-    if (arg0->unk30 == 0) {
+    if (arg0->acquiresPermanentAggro == 0) {
         func_800D8260(arg0, 6, 40);
         func_800E48A8(arg0, 2, 128);
     }
 }
 
-void func_800DC210(func_800E78F4_t* arg0, int arg1)
+void charmActor(func_800E78F4_t* arg0, int arg1)
 {
     if (arg1 == 0) {
         if ((rand() & 0x7F) >= 76) {
             return;
         }
 
-        if (++arg0->unk126 < 2) {
+        if (++arg0->charmProgress < 2) {
             return;
         }
     }
 
-    arg0->unk13 = 1;
+    arg0->charmed = 1;
     arg0->unk6C = arg0->behavior;
-    arg0->behavior = chasePlayerBehavior;
+    arg0->behavior = followPlayerBehavior;
     func_800D820C(arg0->unk88, 0x80);
 }
 
@@ -278,9 +278,9 @@ void func_800DC638(void)
 
 void func_800DC784(func_800E78F4_t* arg0, int arg1)
 {
-    func_800DA1D4_t state = arg0->unk1A4[arg1];
+    ActorRelation state = arg0->relations[arg1];
 
-    if (state.unk0_6 < 3) {
+    if (state.attitude < attitudeHostile) {
         // Potential bug in original, needs investigating.
         // rand() & 0x7F is always below 128, so unk18 is always set.
         if ((rand() & 0x7F) < 128) {
@@ -291,9 +291,9 @@ void func_800DC784(func_800E78F4_t* arg0, int arg1)
         func_800E48A8(arg0, 2, 128);
     }
 
-    state.unk0_6 = 3;
-    state.unk0_8 = 0;
-    arg0->unk1A4[arg1] = state;
+    state.attitude = attitudeHostile;
+    state.undetectedTime = 0;
+    arg0->relations[arg1] = state;
 }
 
 void func_800DC810(ActionOutcome* arg0)
@@ -316,8 +316,8 @@ void func_800DC810(ActionOutcome* arg0)
 #endif
 
 VS_HIDDEN(func_800DC638);
-VS_HIDDEN(func_800DC19C);
-VS_HIDDEN(func_800DC210);
+VS_HIDDEN(breakCharm);
+VS_HIDDEN(charmActor);
 VS_HIDDEN(func_800DC284);
 VS_HIDDEN(func_800DC2E0);
 VS_HIDDEN(func_800DC30C);

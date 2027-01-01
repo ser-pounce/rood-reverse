@@ -634,7 +634,7 @@ glabel func_800DBB2C
   alabel D_800DBC04
     bgez       $zero, func_800DB89C
      li        $v0, 0x1
-  alabel chasePlayerBehavior
+  alabel followPlayerBehavior
     addu       $sp, -0x30
     sw         $ra, 0x18($sp)
     sw         $s0, 0x10($sp)

@@ -5,9 +5,9 @@
 
 .section .rodata
 
-dlabel D_80069C0C
+dlabel initialAttitudes
     .byte 0x03, 0x02, 0x01, 0x01, 0x01, 0x02, 0x02, 0x03, 0xB4, 0x5A, 0x0F, 0x00
-enddlabel D_80069C0C
+enddlabel initialAttitudes
 
 .section .bss
 
@@ -959,7 +959,7 @@ alabel restoreAiState
     and        $t3, $t4, 0x1
     beqz       $t3, 30f
      addu      $a0, $t1, $zero
-    jal        func_800DC210
+    jal        charmActor
      li        $a1, 0x1
   30:
     lw         $s0, 0x0($s0)
@@ -992,7 +992,7 @@ alabel func_800E7370
     xor        $a2, 0x1
     or         $t2, $a2
     xor        $t2, 0x1
-    la         $t1, D_80069C0C
+    la         $t1, initialAttitudes
     sll        $v1, 1
     addu       $v1, $t2
     addu       $v1, $t1

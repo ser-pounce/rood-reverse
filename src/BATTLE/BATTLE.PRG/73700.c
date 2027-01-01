@@ -90,7 +90,7 @@ void func_800DC0D0(void)
     do {
         vs_Actor* data = state->unk54;
 
-        if (state->unk1A4[0].unk0_6 != 2) {
+        if (state->relations[0].attitude != attitudeAlly) {
             if (state->unk12F == 0) {
                 state->unk130 = 1;
                 data->readyIndicatorRequest = actorReadyIndicatorShow;

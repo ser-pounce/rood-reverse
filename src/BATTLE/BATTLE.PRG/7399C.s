@@ -3,7 +3,7 @@
 .set noat
 .set noreorder
 
-glabel func_800DC19C
+glabel breakCharm
     lbu        $v0, 0x13($a0)
     addu       $sp, -0x20
     sw         $s0, 0x10($sp)
@@ -33,9 +33,9 @@ glabel func_800DC19C
     la         $ra, .L800DC274
     bgez       $zero, func_800E48A8
      addu      $a0, $s0, $zero
-endlabel func_800DC19C
+endlabel breakCharm
 
-glabel func_800DC210
+glabel charmActor
     addu       $sp, -0x20
     sw         $s0, 0x10($sp)
     sw         $ra, 0x14($sp)
@@ -55,7 +55,7 @@ glabel func_800DC210
     li         $v0, 0x1
     sb         $v0, 0x13($s0)
     lw         $v1, 0x68($s0)
-    la         $v0, chasePlayerBehavior
+    la         $v0, followPlayerBehavior
     lbu        $a0, 0x88($s0)
     sw         $v0, 0x68($s0)
     sw         $v1, 0x6C($s0)
@@ -66,7 +66,7 @@ glabel func_800DC210
     lw         $s0, 0x10($sp)
     jr         $ra
      addu      $sp, 0x20
-endlabel func_800DC210
+endlabel charmActor
 
 glabel func_800DC284
     li         $v0, 0x6

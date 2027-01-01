@@ -215,10 +215,10 @@ void func_800DCC94(
 
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
         int actorSlot = actor->slot;
-        int kind = arg0->unk1A4[actorSlot].unk0_6;
+        int kind = arg0->relations[actorSlot].attitude;
         int value;
 
-        if (kind == 1) {
+        if (kind == attitudeNeutral) {
             continue;
         }
 
@@ -226,7 +226,7 @@ void func_800DCC94(
             func_800DC284(getStatusScore(&stats[actorSlot]), getHpRatio(stats, actorSlot),
                 getMpRatio(stats, actorSlot), getExtraRatio(stats, actorSlot));
 
-        if (kind != 2) {
+        if (kind != attitudeAlly) {
             value = -value;
         }
 
@@ -285,14 +285,14 @@ void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
         }
 
         if (func_800DC48C(action, arg0->unk88)) {
-            if (source == 0 && arg0->unk13 == 0 && arg0->unk27) {
-                func_800DC210(arg0, 0);
-            } else if (other->unk1A4[0].unk0_6 == 3) {
-                func_800DC19C(arg0);
+            if (source == 0 && arg0->charmed == 0 && arg0->charmable) {
+                charmActor(arg0, 0);
+            } else if (other->relations[0].attitude == attitudeHostile) {
+                breakCharm(arg0);
             }
         }
 
-        arg0->unk1A4[source].unk0_15 = 28;
+        arg0->relations[source].unk0_15 = 28;
 
         if (!func_800DC484(action, arg0->unk88)) {
             continue;
@@ -303,21 +303,23 @@ void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
             D_800F5920->unkA = 0;
         }
 
-        if (source == 0 && arg0->unk27) {
-            func_800DC19C(arg0);
+        if (source == 0 && arg0->charmable) {
+            breakCharm(arg0);
         }
 
-        if (arg0->unk30 && (arg0->unk20 == 0 || source == 0)) {
+        if (arg0->acquiresPermanentAggro
+            && (arg0->acquiresTemporaryAggro == 0 || source == 0)) {
             func_800DC784(arg0, source);
-        } else if (arg0->unk1A4[source].unk0_6 != 3) {
-            if (other->unk1A4[actorSlot].unk0_20) {
-                other->unk1A4[actorSlot].unk0_20 = 0;
-                other->unk1A4[actorSlot].unk0_6 = other->unk1A4[actorSlot].unk0_28;
+        } else if (arg0->relations[source].attitude != attitudeHostile) {
+            if (other->relations[actorSlot].unk0_20) {
+                other->relations[actorSlot].unk0_20 = 0;
+                other->relations[actorSlot].attitude =
+                    other->relations[actorSlot].unk0_28;
             } else {
-                arg0->unk1A4[source].unk0_20 = 127;
-                arg0->unk1A4[source].unk0_28 = arg0->unk1A4[source].unk0_6;
+                arg0->relations[source].unk0_20 = 127;
+                arg0->relations[source].unk0_28 = arg0->relations[source].attitude;
 
-                if (arg0->unk20) {
+                if (arg0->acquiresTemporaryAggro) {
                     func_800DC784(arg0, source);
                 }
             }
@@ -331,52 +333,55 @@ void func_800DD344(func_800E78F4_t* arg0)
     vs_Actor* target;
     vs_Actor* ally;
 
-    if (arg0->unk13) {
+    if (arg0->charmed) {
         for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
             int actorSlot = actor->slot;
             func_800E78F4_t* other = D_800F5878[actorSlot];
             int kind;
 
-            if (actorSlot == arg0->unk88 || actorSlot == 0 || other->unk2C == 3) {
-                kind = 2;
-            } else if (!other->unk13) {
-                if (other->unk1A4[0].unk0_6 == 3) {
-                    kind = 3;
-                    arg0->unk1A4[actorSlot].unk0_20 = 0;
+            if (actorSlot == arg0->unk88 || actorSlot == 0
+                || other->allegiance == allegiancePlayer) {
+                kind = attitudeAlly;
+            } else if (!other->charmed) {
+                if (other->relations[0].attitude == attitudeHostile) {
+                    kind = attitudeHostile;
+                    arg0->relations[actorSlot].unk0_20 = 0;
                 } else {
-                    kind = 1;
+                    kind = attitudeNeutral;
                 }
             } else {
-                kind = 1;
+                kind = attitudeNeutral;
             }
 
-            arg0->unk1A4[actorSlot].unk0_6 = kind;
+            arg0->relations[actorSlot].attitude = kind;
         }
-    } else if (arg0->unk21) {
+    } else if (arg0->acquiresAllyAggro) {
         for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
             func_800E78F4_t* other = D_800F5878[actor->slot];
 
-            if (arg0->unk1A4[actor->slot].unk0_6 != 2
-                || other->unk1A4[arg0->unk88].unk0_6 != 2) {
+            if (arg0->relations[actor->slot].attitude != attitudeAlly
+                || other->relations[arg0->unk88].attitude != attitudeAlly) {
                 continue;
             }
 
             for (target = vs_battle_actors[0]; target != NULL; target = target->next) {
                 int actorSlot = target->slot;
 
-                if (arg0->unk1A4[actorSlot].unk0_6 != 1 || !arg0->unk1A4[actorSlot].unk0_0
-                    || other->unk1A4[actorSlot].unk0_6 != 3) {
+                if (arg0->relations[actorSlot].attitude != attitudeNeutral
+                    || !arg0->relations[actorSlot].detected
+                    || other->relations[actorSlot].attitude != attitudeHostile) {
                     continue;
                 }
 
                 for (ally = vs_battle_actors[0]; ally != NULL; ally = ally->next) {
                     func_800E78F4_t* allyState = D_800F5878[ally->slot];
 
-                    if (arg0->unk1A4[ally->slot].unk0_6 == 2
-                        && allyState->unk1A4[arg0->unk88].unk0_6 == 2
-                        && (allyState->unk1A4[actorSlot].unk0_6 == 2
-                            || (allyState->unk1A4[actorSlot].unk0_20
-                                && allyState->unk1A4[actorSlot].unk0_28 == 2))) {
+                    if (arg0->relations[ally->slot].attitude == attitudeAlly
+                        && allyState->relations[arg0->unk88].attitude == attitudeAlly
+                        && (allyState->relations[actorSlot].attitude == attitudeAlly
+                            || (allyState->relations[actorSlot].unk0_20
+                                && allyState->relations[actorSlot].unk0_28
+                                       == attitudeAlly))) {
                         break;
                     }
                 }
@@ -978,7 +983,7 @@ int func_800DEC88(void* arg0)
 
             func_800DE3E4(state);
 
-            if (state->unk13) {
+            if (state->charmed) {
                 if (actor->commandState & commandStateDormant) {
                     func_800D821C(state);
                 } else {

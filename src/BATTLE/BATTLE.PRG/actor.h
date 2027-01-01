@@ -1,4 +1,5 @@
 #pragma once
+#include "common.h"
 #include "entity.h"
 #include "uiEquipment.h"
 #include "tilePosition.h"
@@ -128,8 +129,22 @@ typedef struct {
     u_int erraticPatrol : 1;
 } ActorAiSpawnSettings;
 
+enum ActorAllegiance {
+    allegianceEnemy,
+    allegianceNeutral,
+    allegiancePeacefulEnemy,
+    allegiancePlayer
+};
+
+enum ActorRetreatCondition {
+    retreatNever,
+    retreatBelowQuarterHp,
+    retreatBelowHalfHp,
+    retreatWhenThreatened
+};
+
 typedef struct {
-    u_int unk0_0 : 2;
+    UNUSED u_int _ : 2;
     u_int trackingSpeed : 2;
     u_int wanderPattern : 3;
     u_int turnsToRetreat : 1;
@@ -139,16 +154,16 @@ typedef struct {
     u_int searchesForLostTarget : 1;
     u_int usesRegionRoutes : 1;
     u_int ignoresLineOfSight : 1;
-    u_int unk0_16 : 2;
-    u_int unk0_18 : 3;
-    u_int unk0_21 : 2;
-    u_int unk0_23 : 1;
-    u_int unk0_24 : 1;
-    u_int unk0_25 : 1;
-    u_int unk0_26 : 1;
-    u_int unk0_27 : 1;
-    u_int unk0_28 : 2;
-    u_int unk0_30 : 2;
+    u_int detectionFov : 2;
+    u_int detectionRange : 3;
+    u_int allegiance : 2;
+    u_int dropsAggroOnTargetLost : 1;
+    u_int acquiresAllyAggro : 1;
+    u_int acquiresPermanentAggro : 1;
+    u_int acquiresTemporaryAggro : 1;
+    u_int charmable : 1;
+    enum ActorRetreatCondition retreatCondition : 2;
+    u_int trapAwareness : 2;
 } ActorAiTraits;
 
 enum ActorCommandState {

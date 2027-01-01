@@ -24,11 +24,11 @@ static int (*behaviors[])(func_800E78F4_t*) = {
     takeCoverBehavior,
     patrolBehavior,
     looseFollowBehavior,
-    chasePlayerBehavior,
+    followPlayerBehavior,
     NULL,
 };
 
-static u_int D_800F17B8[] = { 360, 190, 85, 40 };
+static u_int detectionFovs[] = { 360, 190, 85, 40 };
 
 static u_int climbHeights[] = { 0, 130, 258, 514 };
 
@@ -170,19 +170,19 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
 {
     static const u_char patrolPersistence[] = { 9, 7 };
     vs_Actor* actor = arg0->unk54;
-    u_int range = D_80069C1C[arg1->unk0_18];
+    u_int range = detectionRanges[arg1->detectionRange];
     u_int step;
     int mode;
 
-    arg0->unkAC = range;
+    arg0->detectionRange = range;
 
     if (range >= 1536 * 1536) {
         range = 1536 * 1536;
     }
 
-    arg0->unkA4 = range;
-    arg0->unk128 = D_800F17B8[arg1->unk0_16];
-    arg0->unkA8 = rcos(arg0->unk128 / 2 * ONE / 360);
+    arg0->trackingRange = range;
+    arg0->detectionFov = detectionFovs[arg1->detectionFov];
+    arg0->detectionFovCos = rcos(arg0->detectionFov / 2 * ONE / 360);
     arg0->ignoresLineOfSight = arg1->ignoresLineOfSight;
     arg0->usesRegionRoutes = arg1->usesRegionRoutes;
     arg0->searchesForLostTarget = arg1->searchesForLostTarget;
@@ -208,20 +208,20 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
 
     arg0->trackingTurnStep = step * trackingSpeeds[arg1->trackingSpeed] / 16;
     arg0->unk23 = 1;
-    arg0->unk21 = arg1->unk0_24;
-    arg0->unk22 = arg1->unk0_23;
-    arg0->unk2C = arg1->unk0_21;
-    arg0->unk2F = arg1->unk0_28;
-    arg0->unk31 = arg1->unk0_30;
-    arg0->unk20 = arg1->unk0_26;
+    arg0->acquiresAllyAggro = arg1->acquiresAllyAggro;
+    arg0->dropsAggroOnTargetLost = arg1->dropsAggroOnTargetLost;
+    arg0->allegiance = arg1->allegiance;
+    arg0->retreatCondition = arg1->retreatCondition;
+    arg0->trapAwareness = arg1->trapAwareness;
+    arg0->acquiresTemporaryAggro = arg1->acquiresTemporaryAggro;
     arg0->moveTime = wanderTimings[arg1->wanderPattern].moveTime;
     arg0->restTime = wanderTimings[arg1->wanderPattern].restTime;
     arg0->wanderPersistence = wanderTimings[arg1->wanderPattern].wanderPersistence;
-    arg0->unk27 = arg1->unk0_27;
-    arg0->unk30 = arg1->unk0_25;
+    arg0->charmable = arg1->charmable;
+    arg0->acquiresPermanentAggro = arg1->acquiresPermanentAggro;
 
     if (!(arg0->unk15E & 0xC0)) {
-        arg0->unk32 = D_80069C18[arg0->unk31];
+        arg0->trapAvoidanceMask = trapAvoidanceMasks[arg0->trapAwareness];
     }
 
     arg0->turnsToRetreat = arg1->turnsToRetreat;
@@ -395,8 +395,8 @@ int func_800E6178(vs_Actor* actor, short arg1)
     func_800E5A9C(state, &traits);
     func_800E7370(state);
 
-    if (state->unkAC < (state->unkB4 - 64) * (state->unkB4 - 64)) {
-        state->unkB4 = SquareRoot0(state->unkAC) - 64;
+    if (state->detectionRange < (state->unkB4 - 64) * (state->unkB4 - 64)) {
+        state->unkB4 = SquareRoot0(state->detectionRange) - 64;
     }
 
     state->unkBC = -256;

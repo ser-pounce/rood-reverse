@@ -169,7 +169,7 @@ int func_800D85D8(func_800E78F4_t* arg0)
 done:
     if (!arg0->unk470) {
         for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
-            if (arg0->unk1A4[actor->slot].unk0_6 == 3) {
+            if (arg0->relations[actor->slot].attitude == attitudeHostile) {
                 break;
             }
         }
@@ -204,8 +204,8 @@ static inline int checkHeight(
 void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
 {
     int height;
-    func_800DA1D4_t relation;
-    func_800DA1D4_t final;
+    ActorRelation relation;
+    ActorRelation final;
     EntityBase* object;
     func_800E78F4_t* other;
     vs_Actor* actor;
@@ -239,46 +239,47 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
         || ((object->unkA_3 << 19)
             && ((object->lastTouchedTile.x == arg0->unk34.x)
                 && (object->lastTouchedTile.z == arg0->unk34.z)))) {
-        arg0->unk1A4[actorSlot].unk0_2 = 1;
-        arg0->unk1A4[actorSlot].unk0_30 = 1;
+        arg0->relations[actorSlot].unk0_2 = 1;
+        arg0->relations[actorSlot].unk0_30 = 1;
     } else {
         if (++arg0->unk12B & 1) {
-            arg0->unk1A4[actorSlot].unk0_30 =
+            arg0->relations[actorSlot].unk0_30 =
                 !checkExtent(&object->position, &arg0->unk4C, arg0, actorSlot);
         } else {
-            arg0->unk1A4[actorSlot].unk0_2 =
+            arg0->relations[actorSlot].unk0_2 =
                 !checkHeight(&object->position, &arg0->unk4C, arg0, actorSlot);
         }
 
-        if (arg0->unk1A4[actorSlot].unk0_2) {
-            arg0->unk1A4[actorSlot].unk0_30 = 1;
+        if (arg0->relations[actorSlot].unk0_2) {
+            arg0->relations[actorSlot].unk0_30 = 1;
         }
     }
 
-    arg0->unk1A4[actorSlot].unk0_3 =
+    arg0->relations[actorSlot].unk0_3 =
         func_800E437C(&arg0->unk4C, &vs_battle_actors[actorSlot]->entity->position,
             arg0->unk58->unk0.facing + arg0->unk58->unk0.unk14, arg0->unk1E4[actorSlot])
-        >= arg0->unkA8;
+        >= arg0->detectionFovCos;
 
-    memcpy(&relation, &arg0->unk1A4[actorSlot], sizeof relation);
+    memcpy(&relation, &arg0->relations[actorSlot], sizeof relation);
 
     if (arg0->unk88 == actorSlot) {
-        relation.unk0_0 = 1;
-        relation.unk0_5 = 1;
+        relation.detected = 1;
+        relation.tracked = 1;
         relation.unk0_1 = 0;
     } else {
-        relation.unk0_0 = (arg0->unk1E4[actorSlot] <= arg0->unkAC) && relation.unk0_3
-                       && actorSlot != arg0->unk88
-                       && (arg0->ignoresLineOfSight || relation.unk0_30);
+        relation.detected = (arg0->unk1E4[actorSlot] <= arg0->detectionRange)
+                         && relation.unk0_3 && actorSlot != arg0->unk88
+                         && (arg0->ignoresLineOfSight || relation.unk0_30);
 
         if (relation.unk0_15) {
             --relation.unk0_15;
-            relation.unk0_0 = 1;
+            relation.detected = 1;
         }
 
-        relation.unk0_1 = !relation.unk0_0 && arg0->unk1A4[actorSlot].unk0_0;
-        relation.unk0_5 = relation.unk0_0
-                       || ((arg0->unk1E4[actorSlot] < arg0->unkA4) && relation.unk0_30);
+        relation.unk0_1 = !relation.detected && arg0->relations[actorSlot].detected;
+        relation.tracked =
+            relation.detected
+            || ((arg0->unk1E4[actorSlot] < arg0->trackingRange) && relation.unk0_30);
     }
 
     if ((*VS_SCRATCH_AT(
@@ -287,10 +288,10 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
         & 0x2000) {
         relation.unk0_31 = 1;
     } else {
-        relation.unk0_31 = relation.unk0_0;
+        relation.unk0_31 = relation.detected;
     }
 
-    memcpy(&arg0->unk1A4[actorSlot], &relation, sizeof relation);
+    memcpy(&arg0->relations[actorSlot], &relation, sizeof relation);
     blocked = 0;
     radius = 63;
 
@@ -334,36 +335,36 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
         }
     }
 
-    arg0->unk1A4[actorSlot].unk0_27 = blocked;
+    arg0->relations[actorSlot].unk0_27 = blocked;
 
     if (arg0->unk88 == actorSlot
         || VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actorSlot] == NULL) {
         return;
     }
 
-    final = arg0->unk1A4[actorSlot];
+    final = arg0->relations[actorSlot];
 
     if (final.unk0_20) {
         --final.unk0_20;
 
         if (!final.unk0_20) {
-            final.unk0_6 = final.unk0_28;
+            final.attitude = final.unk0_28;
         }
     }
 
-    if (arg0->unk22 && final.unk0_6 == 3) {
-        if (final.unk0_0) {
-            final.unk0_8 = 0;
+    if (arg0->dropsAggroOnTargetLost && final.attitude == attitudeHostile) {
+        if (final.detected) {
+            final.undetectedTime = 0;
         } else {
-            ++final.unk0_8;
+            ++final.undetectedTime;
 
-            if (final.unk0_8 >= 121) {
-                final.unk0_6 = 1;
+            if (final.undetectedTime >= 121) {
+                final.attitude = attitudeNeutral;
             }
         }
     }
 
-    arg0->unk1A4[actorSlot] = final;
+    arg0->relations[actorSlot] = final;
 }
 
 void func_800D8EF4(void)
@@ -548,10 +549,10 @@ void func_800D8EF4(void)
         current = *(u_int*)&state->unk54->stats->currentHP & 0xFFFF;
         max = *(u_int*)&state->unk54->stats->currentHP >> 16;
 
-        if (state->unk2F != 0) {
-            if (state->unk2F == 1) {
+        if (state->retreatCondition != retreatNever) {
+            if (state->retreatCondition == retreatBelowQuarterHp) {
                 alert = current * 4 < max;
-            } else if (state->unk2F == 2) {
+            } else if (state->retreatCondition == retreatBelowHalfHp) {
                 if (current * 2 < max) {
                     alert = 1;
                 }
@@ -559,8 +560,8 @@ void func_800D8EF4(void)
                 alert = 1;
             } else {
                 for (other = vs_battle_actors[0]; other != NULL; other = other->next) {
-                    if (state->unk1A4[other->slot].unk0_5
-                        && (state->unk1A4[other->slot].unk0_6 == 3)) {
+                    if (state->relations[other->slot].tracked
+                        && (state->relations[other->slot].attitude == attitudeHostile)) {
                         alert = 1;
                         break;
                     }
@@ -572,7 +573,7 @@ void func_800D8EF4(void)
             }
         }
 
-        state->unkE = alert;
+        state->retreating = alert;
 
         if (state->unk156 != 0) {
             --state->unk156;

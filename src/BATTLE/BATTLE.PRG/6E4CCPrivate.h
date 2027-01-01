@@ -8,6 +8,7 @@
 
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
+#define SQUARE(x) ((x) * (x))
 
 typedef struct {
     u_short unk0_0 : 5;
@@ -109,22 +110,24 @@ typedef struct {
     u_int unk4;
 } func_800DD604_t;
 
+enum ActorAttitude { attitudeUnset, attitudeNeutral, attitudeAlly, attitudeHostile };
+
 typedef struct {
-    u_int unk0_0 : 1;
+    u_int detected : 1;
     u_int unk0_1 : 1;
     u_int unk0_2 : 1;
     u_int unk0_3 : 1;
     u_int unk0_4 : 1;
-    u_int unk0_5 : 1;
-    u_int unk0_6 : 2;
-    u_int unk0_8 : 7;
+    u_int tracked : 1;
+    u_int attitude : 2;
+    u_int undetectedTime : 7;
     u_int unk0_15 : 5;
     u_int unk0_20 : 7;
     u_int unk0_27 : 1;
     u_int unk0_28 : 2;
     u_int unk0_30 : 1;
     u_int unk0_31 : 1;
-} func_800DA1D4_t;
+} ActorRelation;
 
 typedef struct {
     u_int unk0 : 1;
@@ -152,10 +155,10 @@ typedef struct func_800E78F4_t {
     u_char unk9;
     char unkA[3];
     u_char unkD;
-    u_char unkE;
+    u_char retreating;
     u_char unkF;
     char unk10[3];
-    u_char unk13;
+    u_char charmed;
     char unk14[2];
     int leaderActorSlot : 8;
     u_char unk17;
@@ -165,25 +168,25 @@ typedef struct func_800E78F4_t {
     u_char unk1B;
     u_char unk1C;
     char unk1D[3];
-    u_char unk20;
-    u_char unk21;
-    u_char unk22;
+    u_char acquiresTemporaryAggro;
+    u_char acquiresAllyAggro;
+    u_char dropsAggroOnTargetLost;
     u_char unk23;
     u_char searchesForLostTarget;
     u_char ignoresLineOfSight;
     u_char forceMagic;
-    u_char unk27;
+    u_char charmable;
     char unk28;
     u_char usesRegionRoutes;
     char unk2A;
     u_char forceAttack;
-    u_char unk2C;
+    u_char allegiance;
     u_char usesLongRangeAnchors;
     char unk2E;
-    u_char unk2F;
-    u_char unk30;
-    u_char unk31;
-    u_char unk32;
+    enum ActorRetreatCondition retreatCondition : 8;
+    u_char acquiresPermanentAggro;
+    u_char trapAwareness;
+    u_char trapAvoidanceMask;
     u_char turnsToRetreat;
     vs_TilePosition unk34;
     vs_TilePosition unk38;
@@ -222,9 +225,9 @@ typedef struct func_800E78F4_t {
     u_short unk9A;
     int unk9C;
     char unkA0[4];
-    u_int unkA4;
-    int unkA8;
-    u_int unkAC;
+    u_int trackingRange;
+    int detectionFovCos;
+    u_int detectionRange;
     u_short climbHeight;
     u_char jumpDistance;
     u_char unkB3;
@@ -281,9 +284,9 @@ typedef struct func_800E78F4_t {
     u_int unk120;
     u_char unk124;
     char unk125;
-    u_char unk126;
+    u_char charmProgress;
     char unk127;
-    u_short unk128;
+    u_short detectionFov;
     u_char unk12A;
     u_char unk12B;
     char unk12C;
@@ -328,7 +331,7 @@ typedef struct func_800E78F4_t {
     u_char unk19B;
     vs_TilePosition unk19C;
     struct func_800E78F4_t* unk1A0;
-    func_800DA1D4_t unk1A4[16];
+    ActorRelation relations[16];
     u_int unk1E4[16];
     u_char unk224;
     u_char unk225;
@@ -475,15 +478,15 @@ int standardBehavior(func_800E78F4_t*);
 int closeRangeBehavior(func_800E78F4_t*);
 int func_800DBB2C(func_800E78F4_t*, vs_TilePosition*, int);
 int seekAllyBehavior(func_800E78F4_t*);
-int chasePlayerBehavior(func_800E78F4_t*);
+int followPlayerBehavior(func_800E78F4_t*);
 int func_800DBC60(func_800E78F4_t*, func_800DCAA0_t*);
 int func_800DBCB4(func_800E78F4_t*, func_800DCAA0_t*);
 int func_800DBD80(func_800E78F4_t*, func_800DCAA0_t*);
 void func_800DBF00(func_800E78F4_t*);
 void func_800DBFE4(func_800E78F4_t*);
 void func_800DC0D0(void);
-void func_800DC19C(func_800E78F4_t*);
-void func_800DC210(func_800E78F4_t*, int);
+void breakCharm(func_800E78F4_t*);
+void charmActor(func_800E78F4_t*, int);
 int func_800DC284(int, int, int, int);
 void func_800DC2E0(func_800DCAA0_t*, func_800DCAA0_t*);
 void func_800DC30C(short*, short*, int, int);

@@ -395,7 +395,7 @@ void vs_mainMenu_setStatsFromWeapon(int weaponIndex)
             weapon->currentDp, weapon->maxDp, weapon->currentPp, weapon->maxPp);
         vs_mainMenu_setStrIntAgi(
             weapon->currentStr, weapon->currentInt, weapon->currentAgility, 1);
-        vs_mainMenu_setRangeRisk(weapon->range.x, weapon->risk, 0, 1);
+        vs_mainMenu_setRangeRisk(weapon->range.x, weapon->cost, 0, 1);
 
         vs_mainMenu_strIntAgi[4] = weapon->baseStr;
         vs_mainMenu_strIntAgi[5] = weapon->baseInt;

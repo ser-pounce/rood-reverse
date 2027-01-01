@@ -683,9 +683,9 @@ void vs_battle_applyWeaponStats(vs_Weapon* target, vs_WeaponData const* source)
     target->index = source->index;
     target->blade.material = source->material;
     target->damageType = source->blade.damageType;
-    target->actionType = source->blade.costType;
+    target->costType = source->blade.costType;
     target->damageTypeValue = source->grip.damageTypeValues[target->damageType];
-    target->risk = source->blade.cost;
+    target->cost = source->blade.cost;
     target->cooldown = source->blade.cooldown;
     target->range = source->blade.range;
     target->currentDp = source->blade.currentDp;
@@ -13164,8 +13164,8 @@ int getActionCost(u_int actionId, vs_ActorStats* stats, int updateStat)
         statValue = stats->weapon.currentPp;
         break;
     case actionTypeBaseAttack:
-        cost = stats->weapon.risk;
-        switch (stats->weapon.actionType) {
+        cost = stats->weapon.cost;
+        switch (stats->weapon.costType) {
         case actionTypeSpell:
             statValue = stats->currentMP;
             break;
@@ -13180,7 +13180,7 @@ int getActionCost(u_int actionId, vs_ActorStats* stats, int updateStat)
             statValue = stats->weapon.currentPp;
             break;
         }
-        actionType = stats->weapon.actionType;
+        actionType = stats->weapon.costType;
         break;
     default:
         statValue = 0;

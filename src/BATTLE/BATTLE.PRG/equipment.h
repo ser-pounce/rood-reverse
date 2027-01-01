@@ -51,12 +51,12 @@ typedef struct {
     vs_Equipment gems[3];
     char wepId;
     char damageTypeValue;
-    char risk;
+    char cost;
     char cooldown;
     char dropRate;
     u_char index;
     u_char damageType;
-    u_char actionType;
+    u_char costType;
     u_short currentPp;
     u_short maxPp;
     u_short currentDp;

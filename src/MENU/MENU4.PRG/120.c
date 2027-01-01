@@ -62,7 +62,7 @@ static void drawWeaponInfo(vs_Weapon* weapon)
         vs_mainMenu_strIntAgi[5] = weapon->baseInt;
         vs_mainMenu_strIntAgi[6] = weapon->baseAgility;
 
-        vs_mainMenu_setRangeRisk(weapon->range.x, weapon->risk, 0, 1);
+        vs_mainMenu_setRangeRisk(weapon->range.x, weapon->cost, 0, 1);
     }
 
     vs_mainMenu_updateStatPage(7);

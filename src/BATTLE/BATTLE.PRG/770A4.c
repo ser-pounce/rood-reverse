@@ -1285,9 +1285,9 @@ void func_800E1EAC(func_800E78F4_t* arg0, vs_TilePosition arg1, u_int arg2)
     func_800E2CCC(arg0);
 }
 
-static inline void nextWaypoint(func_800E78F4_t* arg0, D_800F58C8_t2* waypoints)
+static inline void nextWaypoint(func_800E78F4_t* arg0, TileMarker* waypoints)
 {
-    D_800F58C8_t2* waypoint = &waypoints[arg0->unk100];
+    TileMarker* waypoint = &waypoints[arg0->unk100];
     int step;
     int active;
 
@@ -1316,9 +1316,9 @@ static inline void nextWaypoint(func_800E78F4_t* arg0, D_800F58C8_t2* waypoints)
 
 void func_800E23AC(func_800E78F4_t* arg0)
 {
-    D_800F58C8_t2* waypoints = patrolRoutes[arg0->patrolRoute].unk0;
-    D_800F58C8_t2* waypointX;
-    D_800F58C8_t2* waypointZ;
+    TileMarker* waypoints = patrolRoutes[arg0->patrolRoute].markers;
+    TileMarker* waypointX;
+    TileMarker* waypointZ;
 
     nextWaypoint(arg0, waypoints);
     waypointX = &waypoints[arg0->unk100];

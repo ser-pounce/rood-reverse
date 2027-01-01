@@ -178,7 +178,7 @@ typedef struct func_800E78F4_t {
     char unk2A;
     u_char forceAttack;
     u_char unk2C;
-    u_char unk2D;
+    u_char usesLongRangeAnchors;
     char unk2E;
     u_char unk2F;
     u_char unk30;
@@ -293,7 +293,7 @@ typedef struct func_800E78F4_t {
     signed char unk130;
     u_char unk131;
     char unk132[2];
-    vs_TilePosition unk134;
+    vs_TilePosition longRangeAnchor;
     u_short unk138;
     u_short currentTurnStep;
     u_short fullTurnStep;
@@ -397,11 +397,11 @@ typedef struct {
     u_short z : 5;
     u_short unk0_10 : 5;
     u_short active : 1;
-} D_800F58C8_t2;
+} TileMarker;
 
 typedef struct {
-    D_800F58C8_t2 unk0[8];
-} D_800F58C8_t;
+    TileMarker markers[8];
+} TileMarkerList;
 
 void func_800D7890(int arg0);
 void func_800D78B8(void);
@@ -579,11 +579,11 @@ extern u_short (*D_800F58B8)[32];
 extern D_800F58BC_t* D_800F58BC;
 extern u_int* D_800F58C0;
 extern int D_800F58C4;
-extern D_800F58C8_t* D_800F58C8;
+extern TileMarkerList* longRangeAnchors;
 extern u_char* D_800F58CC;
 extern u_short (*D_800F58D0)[32];
 extern int D_800F58D4;
-extern D_800F58C8_t* patrolRoutes;
+extern TileMarkerList* patrolRoutes;
 extern int D_800F58E0;
 extern int D_800F590C;
 extern D_800F5910_t* D_800F5910;

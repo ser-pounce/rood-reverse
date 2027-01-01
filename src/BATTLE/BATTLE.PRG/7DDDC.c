@@ -416,8 +416,8 @@ void func_800E6F9C(void)
     int z;
 
     D_800F58C0 = (void*)func_8008B6FC();
-    patrolRoutes = (D_800F58C8_t*)((u_char*)D_800F58C0 + 1024);
-    D_800F58C8 = (D_800F58C8_t*)((u_char*)D_800F58C0 + 1088);
+    patrolRoutes = (TileMarkerList*)((u_char*)D_800F58C0 + 1024);
+    longRangeAnchors = (TileMarkerList*)((u_char*)D_800F58C0 + 1088);
     D_800F5908 = (u_int*)((u_char*)D_800F58C0 + 1104);
     D_800F5910 = (D_800F5910_t*)((u_char*)D_800F58C0 + 1108);
     D_800F58CC = (u_char*)D_800F58C0 + 1176;

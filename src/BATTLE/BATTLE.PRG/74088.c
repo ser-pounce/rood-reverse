@@ -443,20 +443,20 @@ void func_800DD7CC(func_800E78F4_t* arg0, vs_TilePosition* arg1)
         int dz;
         u_int distance;
 
-        if (!D_800F58C8->unk0[i].active) {
+        if (!longRangeAnchors->markers[i].active) {
             continue;
         }
 
-        x = D_800F58C8->unk0[i].x * 128 + 64;
-        z = D_800F58C8->unk0[i].z * 128 + 64;
+        x = longRangeAnchors->markers[i].x * 128 + 64;
+        z = longRangeAnchors->markers[i].z * 128 + 64;
         dx = arg0->unk4C.vx - x;
         dz = arg0->unk4C.vz - z;
         distance = func_800E4660(dx, arg0->unk4C.vy - func_800E42D4(x, z), dz);
 
         if (distance < nearest) {
-            arg1->x = D_800F58C8->unk0[i].x;
+            arg1->x = longRangeAnchors->markers[i].x;
             nearest = distance;
-            arg1->z = D_800F58C8->unk0[i].z;
+            arg1->z = longRangeAnchors->markers[i].z;
         }
     }
 

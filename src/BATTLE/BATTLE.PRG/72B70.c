@@ -74,7 +74,7 @@ int func_800DB370(func_800E78F4_t* arg0, int arg1, int arg2, int arg3)
 
 int func_800DB4AC(func_800E78F4_t* arg0, int arg1)
 {
-    D_800F58C8_t2* waypoints;
+    TileMarker* waypoints;
     u_int best;
     int nearest;
     int i;
@@ -106,7 +106,7 @@ int func_800DB4AC(func_800E78F4_t* arg0, int arg1)
         break;
 
     case 5:
-        waypoints = patrolRoutes[arg0->patrolRoute].unk0;
+        waypoints = patrolRoutes[arg0->patrolRoute].markers;
         best = -1;
         nearest = -1;
 

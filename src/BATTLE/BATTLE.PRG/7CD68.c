@@ -186,19 +186,19 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     arg0->unk25 = arg1->unk0_15;
     arg0->unk29 = arg1->unk0_14;
     arg0->unk24 = arg1->unk0_13;
-    arg0->unk2D = 0;
+    arg0->usesLongRangeAnchors = 0;
 
     if (D_800F58C0) {
         int i;
 
         for (i = 0; i < 8; ++i) {
-            if (D_800F58C8->unk0[i].active) {
+            if (longRangeAnchors->markers[i].active) {
                 break;
             }
         }
 
         if (i != 8) {
-            arg0->unk2D = arg1->unk0_12;
+            arg0->usesLongRangeAnchors = arg1->usesLongRangeAnchors;
         }
     }
 

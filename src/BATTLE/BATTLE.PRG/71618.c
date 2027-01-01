@@ -95,8 +95,8 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         }
 
         if (arg1->unk10.unk1) {
-            point.vx = arg0->unk134.x * 128 + 64;
-            point.vz = arg0->unk134.z * 128 + 64;
+            point.vx = arg0->longRangeAnchor.x * 128 + 64;
+            point.vz = arg0->longRangeAnchor.z * 128 + 64;
             point.vy = func_800E42D4(point.vx, point.vz);
 
             if (SquareRoot0(
@@ -114,10 +114,10 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         if (func_800E4660(x - arg0->unk4C.vx, y - arg0->unk4C.vy, z - arg0->unk4C.vz)
             <= 65535) {
             arg0->unk15C = actorSlot;
-            func_800DB5B8(arg0, arg0->unk134, 2);
+            func_800DB5B8(arg0, arg0->longRangeAnchor, 2);
         } else {
             arg0->unk1 = 1;
-            func_800DB5DC(arg0, arg0->unk134, 256);
+            func_800DB5DC(arg0, arg0->longRangeAnchor, 256);
         }
 
         return 1;

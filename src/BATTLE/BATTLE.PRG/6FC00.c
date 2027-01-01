@@ -49,11 +49,11 @@ u_short (*D_800F58B8)[32];
 D_800F58BC_t* D_800F58BC;
 u_int* D_800F58C0;
 int D_800F58C4;
-D_800F58C8_t* D_800F58C8;
+TileMarkerList* longRangeAnchors;
 u_char* D_800F58CC;
 u_short (*D_800F58D0)[32];
 int D_800F58D4;
-D_800F58C8_t* patrolRoutes;
+TileMarkerList* patrolRoutes;
 static UNUSED int D_800F58DC;
 
 static inline int historyRepeats(func_800E78F4_t* state)
@@ -606,7 +606,7 @@ VS_HIDDEN(D_800F58B8);
 VS_HIDDEN(D_800F58BC);
 VS_HIDDEN(D_800F58C0);
 VS_HIDDEN(D_800F58C4);
-VS_HIDDEN(D_800F58C8);
+VS_HIDDEN(longRangeAnchors);
 VS_HIDDEN(D_800F58CC);
 VS_HIDDEN(D_800F58D0);
 VS_HIDDEN(D_800F58D4);

@@ -779,24 +779,24 @@ void applyAccessoryStats(vs_Accessory* target, vs_AccessoryData* source)
 {
     int i;
 
-    vs_main_memcpy(target, &source->equip, sizeof target->base);
+    vs_main_memcpy(target, &source->base, sizeof target->base);
 
-    target->currentStr = source->equip.strength;
-    target->currentInt = source->equip.intelligence;
-    target->currentAgility = source->equip.agility;
+    target->currentStr = source->base.strength;
+    target->currentInt = source->base.intelligence;
+    target->currentAgility = source->base.agility;
     target->dropRate = source->dropRate;
     target->index = source->index;
 
     for (i = 0; i < 4; ++i) {
-        target->damageTypeValues[i] = source->equip.damageTypeValues[i];
+        target->damageTypeValues[i] = source->base.damageTypeValues[i];
     }
 
     for (i = 0; i < 6; ++i) {
-        target->classes[i] = source->equip.classes[i];
+        target->classes[i] = source->base.classes[i];
     }
 
     for (i = 0; i < 7; ++i) {
-        target->affinities[i] = source->equip.affinities[i];
+        target->affinities[i] = source->base.affinities[i];
     }
 }
 
@@ -804,29 +804,29 @@ void applyArmorStats(vs_Armor* target, vs_ArmorData* source)
 {
     int i;
 
-    vs_main_memcpy(&target->base, &source->equip, sizeof target->base);
+    vs_main_memcpy(&target->base, &source->base, sizeof target->base);
 
     target->base.material = source->material;
-    target->currentDp = source->equip.currentDp;
-    target->maxDp = source->equip.maxDp;
-    target->currentStr = target->baseStr = source->equip.strength;
-    target->currentInt = target->baseInt = source->equip.intelligence;
-    target->currentAgility = target->baseAgility = source->equip.agility;
+    target->currentDp = source->base.currentDp;
+    target->maxDp = source->base.maxDp;
+    target->currentStr = target->baseStr = source->base.strength;
+    target->currentInt = target->baseInt = source->base.intelligence;
+    target->currentAgility = target->baseAgility = source->base.agility;
     target->index = source->index;
 
     for (i = 0; i < 4; ++i) {
-        target->damageTypeValues[i] = source->equip.damageTypeValues[i];
+        target->damageTypeValues[i] = source->base.damageTypeValues[i];
     }
 
     for (i = 0; i < 6; ++i) {
-        signed char v = source->equip.classes[i];
+        signed char v = source->base.classes[i];
         target->classAffinity.class.unbuffed[i] = v;
         target->classAffinity.class.buffed[i] = v;
         target->classAffinityBaseline.class[i] = v;
     }
 
     for (i = 0; i < 7; ++i) {
-        signed char v = source->equip.affinities[i];
+        signed char v = source->base.affinities[i];
         target->affinityBuff[i] = 0;
         target->classAffinity.affinity.unbuffed[i] = v;
         target->classAffinity.affinity.buffed[i] = v;
@@ -1020,7 +1020,7 @@ void vs_battle_applyArmor(vs_Armor* target, vs_InventoryArmor* source)
     if (source != NULL) {
         tempArmor->index = source->index;
 
-        vs_battle_copyInventoryArmorStats(&tempArmor->equip, source);
+        vs_battle_copyInventoryArmorStats(&tempArmor->base, source);
 
         tempArmor->material = source->material;
     }
@@ -1037,7 +1037,7 @@ void vs_battle_applyAccessory(vs_Accessory* target, vs_InventoryArmor* source)
     if (source != NULL) {
         tempAccessory->index = source->index;
 
-        vs_battle_copyInventoryArmorStats(&tempAccessory->equip, source);
+        vs_battle_copyInventoryArmorStats(&tempAccessory->base, source);
     }
 
     applyAccessoryStats(target, tempAccessory);

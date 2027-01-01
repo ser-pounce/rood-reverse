@@ -96,7 +96,7 @@ static vs_CharInitData D_800FAB18 = {
         .name = "Fandango\0",
     },
     .accessory = {
-        .equip = {
+        .base = {
             .id           = 223,
             .subId        = 97,
             .category     = 7,
@@ -115,7 +115,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 3},
             },
             .armor = {
-                .equip = {
+                .base = {
                     .id           = 191,
                     .subId        = 65,
                     .category     = 5,
@@ -140,7 +140,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 3},
             },
             .armor = {
-                .equip = {
+                .base = {
                     .id           = 191,
                     .subId        = 65,
                     .category     = 5,
@@ -165,7 +165,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 3},
             },
             .armor = {
-                .equip = {
+                .base = {
                     .id           = 143,
                     .subId        = 17,
                     .category     = 2,
@@ -189,7 +189,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 3},
             },
             .armor = {
-                .equip = {
+                .base = {
                     .id           = 159,
                     .subId        = 33,
                     .category     = 3,
@@ -214,7 +214,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 3},
             },
             .armor = {
-                .equip = {
+                .base = {
                     .id           = 175,
                     .subId        = 49,
                     .category     = 4,

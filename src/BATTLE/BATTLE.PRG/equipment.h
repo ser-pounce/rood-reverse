@@ -144,7 +144,7 @@ typedef struct {
     char material;
     char dropRate;
     short index;
-    char name[24]; /* vs_string */
+    char name[24];
 } vs_WeaponData;
 
 typedef struct {
@@ -156,7 +156,7 @@ typedef struct {
 } vs_ShieldData;
 
 typedef struct {
-    vs_Equipment equip;
+    vs_Equipment base;
     char material;
     char dropRate;
     char unk32;
@@ -164,11 +164,10 @@ typedef struct {
 } vs_ArmorData;
 
 typedef struct {
-    vs_Equipment equip;
+    vs_Equipment base;
     char dropRate;
     char index;
     char unk32;
-    char unk33;
 } vs_AccessoryData;
 
 void vs_battle_copyInventoryBladeStats(vs_Equipment*, vs_InventoryBlade*);

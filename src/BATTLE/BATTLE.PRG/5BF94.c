@@ -8102,7 +8102,8 @@ int updateSourceActorColorTrack(EffectInstance* instance, func_800D5780_t* track
 
     if (event->frame == instance->unkD1C.unk30->unk2) {
         if ((instance->unkD1C.unkC.type == 4)
-            && (vs_battle_getActorFlags(instance->unkD1C.unkC.value.actor.actor) & 2)) {
+            && (vs_battle_getActorFlags(instance->unkD1C.unkC.value.actor.actor)
+                & vsBattleActorFlagVisible)) {
             transformActorColors(event->mode, event->duration,
                 instance->unkD1C.unkC.value.actor.actor, event->rOffset - 0x80,
                 event->gOffset - 0x80, event->bOffset - 0x80);
@@ -8127,7 +8128,8 @@ int updateTargetActorColorTrack(
 
         for (i = 0; i < D_800F5230.count; ++i) {
             if ((effect->targets[i].type == 4)
-                && (vs_battle_getActorFlags(effect->targets[i].value.actor.actor) & 2)) {
+                && (vs_battle_getActorFlags(effect->targets[i].value.actor.actor)
+                    & vsBattleActorFlagVisible)) {
                 transformActorColors(event->mode, event->duration,
                     effect->targets[i].value.actor.actor, event->rOffset - 128,
                     event->gOffset - 128, event->bOffset - 128);
@@ -8150,7 +8152,8 @@ int updateOtherActorColorTrack(EffectInstance* instance, func_800D5780_t* track)
 
     if (event->frame == instance->unkD1C.unk30->unk2) {
         for (i = 0; i < D_800F5230.otherCount; ++i) {
-            if (vs_battle_getActorFlags(D_800F5230.others[i]) & 2) {
+            if (vs_battle_getActorFlags(D_800F5230.others[i])
+                & vsBattleActorFlagVisible) {
                 transformActorColors(event->mode, event->duration, D_800F5230.others[i],
                     event->rOffset - 0x80, (event->gOffset - 0x80),
                     (event->bOffset - 0x80));

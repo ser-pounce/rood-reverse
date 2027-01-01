@@ -52,6 +52,9 @@ enum statuses {
 };
 
 enum ActorFlags {
+    vsBattleActorFlagEnabled = 1 << 0,
+    vsBattleActorFlagVisible = 1 << 1,
+    vsBattleActorFlagAnimated = 1 << 2,
     vsBattleActorFlagBladeVisible = 1 << 11,
     vsBattleActorFlagShieldVisible = 1 << 12,
     vsBattleActorFlagWeaponsVisible =

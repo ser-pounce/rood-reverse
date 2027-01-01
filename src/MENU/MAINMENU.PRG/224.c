@@ -122,7 +122,7 @@ void func_800F9CB0(void)
     temp_s0->unk0.position.vy = 0;
     temp_s0->unk0.position.vz = 0;
     temp_s0->unk5B0_4 = 0;
-    temp_s0->unk0.skip = 0;
+    temp_s0->unk0.disabled = 0;
     temp_s0->unk0.unk9_7 = 0;
     sp10.r = -1;
     sp10.g = -1;
@@ -136,7 +136,7 @@ void func_800F9CB0(void)
     if (vs_battle_shpModels[16] == NULL) {
         vs_battle_setActorEdgeHighlight(1, 1, &sp18, &sp10);
     } else {
-        vs_battle_shpModels[16]->unk0.skip = 0;
+        vs_battle_shpModels[16]->unk0.disabled = 0;
     }
 
     sp10.r = 0;
@@ -192,7 +192,7 @@ int func_800F9EB8(MATRIX* arg0)
         return -1;
     }
 
-    if (temp_s1->unk0.skip) {
+    if (temp_s1->unk0.disabled) {
         return -1;
     }
 
@@ -268,7 +268,7 @@ int vs_mainMenu_getTileActorOffset(u_int arg0, u_int arg1, int* arg2)
     for (i = 0; i < 16; ++i) {
         Cube* temp_v1 = var_t0[i];
         if ((var_t0[i] != 0)
-            && ((((!var_t0[i]->unk0.skip) && (!temp_v1->unk0.unk9_0))
+            && ((((!var_t0[i]->unk0.disabled) && (!temp_v1->unk0.unk9_0))
                     && (temp_v1->unk0.unk1A == 0))
                 && (temp_v1->unk0.currentTile.x == arg0))
             && (temp_v1->unk0.currentTile.z == arg1)) {
@@ -293,7 +293,7 @@ static UNUSED int func_800FA238(u_int arg0, u_int arg1, int arg2)
     for (i = 0; i < 16; ++i) {
         Cube* temp_v1 = var_t0[i];
 
-        if (var_t0[i] && !var_t0[i]->unk0.skip && !temp_v1->unk0.unk9_0
+        if (var_t0[i] && !var_t0[i]->unk0.disabled && !temp_v1->unk0.unk9_0
             && (temp_v1->unk0.currentTile.x == arg0)
             && (temp_v1->unk0.currentTile.z == arg1)
             && (temp_v1->unk0.position.vy >= arg2)

@@ -184,7 +184,7 @@ typedef struct {
     u_short nTriangles;
     u_short nQuads;
     u_short nOther;
-    char skip : 1;
+    char disabled : 1;
     char visible : 1;
     char animated : 1;
     char unk8_3 : 1;

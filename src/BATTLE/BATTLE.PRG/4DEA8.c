@@ -3795,11 +3795,11 @@ void setAllActorsEnabledAndAwake(short awake)
     for (actorSlot = 1; actorSlot < 17; ++actorSlot) {
         if (getActor(actorSlot) != NULL) {
             if (awake != 0) {
-                vs_battle_setActorFlags(
-                    actorSlot, vs_battle_getActorFlags(actorSlot) | 1);
+                vs_battle_setActorFlags(actorSlot,
+                    vs_battle_getActorFlags(actorSlot) | vsBattleActorFlagEnabled);
             } else {
-                vs_battle_setActorFlags(
-                    actorSlot, vs_battle_getActorFlags(actorSlot) & ~1);
+                vs_battle_setActorFlags(actorSlot,
+                    vs_battle_getActorFlags(actorSlot) & ~vsBattleActorFlagEnabled);
             }
         }
     }

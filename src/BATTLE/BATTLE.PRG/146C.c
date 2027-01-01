@@ -1529,8 +1529,8 @@ void func_8006C250(void)
 
     for (i = 0; i < 16; ++i) {
         int temp_v0 = vs_battle_getActorFlags(i);
-        if (!(temp_v0 & 4)) {
-            vs_battle_setActorFlags(i, temp_v0 | 4);
+        if (!(temp_v0 & vsBattleActorFlagAnimated)) {
+            vs_battle_setActorFlags(i, temp_v0 | vsBattleActorFlagAnimated);
         }
     }
 }
@@ -1541,8 +1541,8 @@ void func_8006C2A0(void)
 
     for (i = 0; i < 16; ++i) {
         int temp_v0 = vs_battle_getActorFlags(i);
-        if (temp_v0 & 4) {
-            vs_battle_setActorFlags(i, temp_v0 & ~4);
+        if (temp_v0 & vsBattleActorFlagAnimated) {
+            vs_battle_setActorFlags(i, temp_v0 & ~vsBattleActorFlagAnimated);
         }
     }
 }
@@ -3146,7 +3146,7 @@ void func_8006FBCC(int arg0)
     for (i = 0; i < 16; ++i) {
         if ((i != D_800F19CC->unk8.sourceEffects.affected.actor.slot)
             && !(vs_battle_getActorFlags(i) & 0x01000000)
-            && (vs_battle_getActorFlags(i) & 1)) {
+            && (vs_battle_getActorFlags(i) & vsBattleActorFlagEnabled)) {
             func_8009E5C4(i);
         }
     }
@@ -4332,8 +4332,8 @@ void func_80072EC4(int arg0, int arg1)
     for (i = 0; i < 16; ++i) {
         if (i != D_800F19CC->unk8.sourceEffects.affected.actor.slot) {
             temp_v0 = vs_battle_getActorFlags(i);
-            if (temp_v0 & 4) {
-                vs_battle_setActorFlags(i, temp_v0 & ~4);
+            if (temp_v0 & vsBattleActorFlagAnimated) {
+                vs_battle_setActorFlags(i, temp_v0 & ~vsBattleActorFlagAnimated);
             }
         }
     }
@@ -4975,7 +4975,8 @@ int func_800744B8(void)
 void func_80074580(void)
 {
     if (vs_main_projectionDistance < 272) {
-        vs_battle_setActorFlags(0, vs_battle_getActorFlags(0) & ~2);
+        vs_battle_setActorFlags(
+            0, vs_battle_getActorFlags(0) & ~vsBattleActorFlagVisible);
     }
 
     if (stepCameraTransition() != 0) {
@@ -5032,7 +5033,7 @@ void checkFirstPersonViewExit(void)
 void func_80074744(void)
 {
     if (vs_main_projectionDistance > 272) {
-        vs_battle_setActorFlags(0, vs_battle_getActorFlags(0) | 2);
+        vs_battle_setActorFlags(0, vs_battle_getActorFlags(0) | vsBattleActorFlagVisible);
     }
     if (stepCameraTransition() != 0) {
         endBattleCameraTransition();
@@ -8678,7 +8679,8 @@ void hideCurrentRoom(void) { hideRoom(0); }
 void enableActor(int actorSlot)
 {
     if (vs_battle_actors[actorSlot] != NULL) {
-        vs_battle_setActorFlags(actorSlot, vs_battle_getActorFlags(actorSlot) | 1);
+        vs_battle_setActorFlags(
+            actorSlot, vs_battle_getActorFlags(actorSlot) | vsBattleActorFlagEnabled);
     }
 }
 
@@ -8694,7 +8696,8 @@ void enableAllActors(void)
 void disableActor(int actorSlot)
 {
     if (vs_battle_actors[actorSlot] != NULL) {
-        vs_battle_setActorFlags(actorSlot, vs_battle_getActorFlags(actorSlot) & ~1);
+        vs_battle_setActorFlags(
+            actorSlot, vs_battle_getActorFlags(actorSlot) & ~vsBattleActorFlagEnabled);
     }
 }
 

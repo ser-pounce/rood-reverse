@@ -154,7 +154,7 @@ typedef struct func_800E78F4_t {
     u_char unk9;
     char unkA[3];
     u_char unkD;
-    u_char unkE;
+    u_char retreating;
     u_char unkF;
     char unk10[3];
     u_char charmed;
@@ -182,7 +182,7 @@ typedef struct func_800E78F4_t {
     u_char allegiance;
     u_char usesLongRangeAnchors;
     char unk2E;
-    u_char unk2F;
+    enum ActorRetreatCondition retreatCondition : 8;
     u_char acquiresPermanentAggro;
     u_char unk31;
     u_char unk32;

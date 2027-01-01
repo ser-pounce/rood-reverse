@@ -135,6 +135,13 @@ enum ActorAllegiance {
     allegiancePlayer
 };
 
+enum ActorRetreatCondition {
+    retreatNever,
+    retreatBelowQuarterHp,
+    retreatBelowHalfHp,
+    retreatWhenThreatened
+};
+
 typedef struct {
     u_int unk0_0 : 2;
     u_int trackingSpeed : 2;
@@ -154,7 +161,7 @@ typedef struct {
     u_int acquiresPermanentAggro : 1;
     u_int acquiresTemporaryAggro : 1;
     u_int charmable : 1;
-    u_int unk0_28 : 2;
+    enum ActorRetreatCondition retreatCondition : 2;
     u_int unk0_30 : 2;
 } ActorAiTraits;
 

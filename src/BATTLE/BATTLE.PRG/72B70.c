@@ -327,7 +327,7 @@ u_int func_800DB93C(
 
 int standardBehavior(func_800E78F4_t* arg0)
 {
-    if (arg0->unkE == 0) {
+    if (arg0->retreating == 0) {
         return func_800DA1D4(arg0);
     }
 
@@ -345,7 +345,7 @@ int closeRangeBehavior(func_800E78F4_t* arg0)
     int result;
     int mask;
 
-    if (arg0->unkE != 0) {
+    if (arg0->retreating != 0) {
         return func_800DB61C(arg0, 1);
     }
 

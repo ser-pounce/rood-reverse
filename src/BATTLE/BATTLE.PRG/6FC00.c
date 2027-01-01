@@ -549,10 +549,10 @@ void func_800D8EF4(void)
         current = *(u_int*)&state->unk54->stats->currentHP & 0xFFFF;
         max = *(u_int*)&state->unk54->stats->currentHP >> 16;
 
-        if (state->unk2F != 0) {
-            if (state->unk2F == 1) {
+        if (state->retreatCondition != retreatNever) {
+            if (state->retreatCondition == retreatBelowQuarterHp) {
                 alert = current * 4 < max;
-            } else if (state->unk2F == 2) {
+            } else if (state->retreatCondition == retreatBelowHalfHp) {
                 if (current * 2 < max) {
                     alert = 1;
                 }
@@ -573,7 +573,7 @@ void func_800D8EF4(void)
             }
         }
 
-        state->unkE = alert;
+        state->retreating = alert;
 
         if (state->unk156 != 0) {
             --state->unk156;

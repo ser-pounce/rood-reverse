@@ -302,7 +302,7 @@ int leadBehavior(func_800E78F4_t* arg0)
 {
     int actorSlot;
 
-    if (arg0->unkE) {
+    if (arg0->retreating) {
         return func_800DB61C(arg0, 1);
     }
 
@@ -405,7 +405,7 @@ int takeCoverBehavior(func_800E78F4_t* arg0)
 
 int patrolBehavior(func_800E78F4_t* arg0)
 {
-    if (arg0->unkE) {
+    if (arg0->retreating) {
         if (!func_800DB61C(arg0, 1)) {
             func_800DB5B0(arg0);
         }

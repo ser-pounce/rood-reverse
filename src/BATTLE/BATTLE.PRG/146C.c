@@ -15680,31 +15680,31 @@ int vs_battle_getSavePointId(void)
     return 0;
 }
 
-int vs_battle_getActionFlags(int actorSlot, int actionId)
+int vs_battle_getActionBlockers(int actorSlot, int actionId)
 {
     vs_Action* action = &vs_main_actions[actionId];
     vs_ActorStats* stats = vs_battle_actors[actorSlot]->stats;
     int ret = stats->cooldown != 0;
 
     if (!(getActionCost(actionId, stats, 0) & 0xFF000000)) {
-        ret |= 2;
+        ret |= vsBattleActionBlockerCost;
     }
 
     if ((actorSlot == 0) && (!(action->unlocked << 15))) {
-        ret |= 4;
+        ret |= vsBattleActionBlockerRestricted;
     }
 
     if (actionId < 141) {
         if (stats->statuses & 0x1000) {
-            ret |= 4;
+            ret |= vsBattleActionBlockerRestricted;
         }
     } else if (actionId < 224) {
         if (vs_battle_actors[actorSlot]->weaponDrawn == 0) {
-            ret |= 4;
+            ret |= vsBattleActionBlockerRestricted;
         }
 
         if (stats->statuses & 0x2000) {
-            ret |= 4;
+            ret |= vsBattleActionBlockerRestricted;
         }
     }
     return ret;

@@ -51,6 +51,12 @@ enum statuses {
     vsBattleStatusWaterDefUp = 1 << 28
 };
 
+enum actionBlockers {
+    vsBattleActionBlockerCooldown = 1 << 0,
+    vsBattleActionBlockerCost = 1 << 1,
+    vsBattleActionBlockerRestricted = 1 << 2
+};
+
 enum ActorFlags {
     vsBattleActorFlagEnabled = 1 << 0,
     vsBattleActorFlagVisible = 1 << 1,
@@ -335,14 +341,11 @@ void vs_battle_nop0(vs_ActorStats*);
 void func_80086FA8(int, vs_ActorStats*);
 
 /**
- * Retrieve action availability info.
+ * Retrieve the reasons an action cannot be used.
  *
- * @return Packed value
- * - Bit 0:
- * - Bit 1: Requirements not met (i.e. insufficient HP/MP/Risk)
- * - Bit 2: action locked
+ * @return Mask of enum actionBlockers, 0 if the action is available
  */
-int vs_battle_getActionFlags(int actorSlot, int actionId);
+int vs_battle_getActionBlockers(int actorSlot, int actionId);
 
 int vs_battle_unloadWep(int);
 int func_8009CC20(int, int);

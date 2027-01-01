@@ -22,7 +22,7 @@ static signed char MPCostTextBuffer[16];
  */
 static void setMPCost(int id)
 {
-    int flags;
+    int blockers;
     int i;
     int cost;
     int variableCost = 0;
@@ -32,8 +32,8 @@ static void setMPCost(int id)
         id = -id;
     }
 
-    flags = vs_battle_getActionFlags(0, id);
-    vs_mainmenu_setActionCost(actionCostLabel, "MP", uiMargin, (flags >> 1) & 1);
+    blockers = vs_battle_getActionBlockers(0, id);
+    vs_mainmenu_setActionCost(actionCostLabel, "MP", uiMargin, (blockers >> 1) & 1);
 
     cost = vs_main_actions[id].cost;
     MPCostTextBuffer[15] = NULL;
@@ -58,7 +58,7 @@ static void setMPCost(int id)
     MPCostTextBuffer[--i] = rawTextAlignRight;
 
     vs_mainmenu_setActionCost(actionCostValue, &MPCostTextBuffer[i],
-        variableCost * 4 + actionCostValueX, (flags >> 1) & 1);
+        variableCost * 4 + actionCostValueX, (blockers >> 1) & 1);
 }
 
 static char MPCostDirectTextBuffer[16];
@@ -191,7 +191,7 @@ enum spellClass {
                     magicStrings[i + VS_magic_INDEX_##CLASS##SpellDescs]];               \
             rowTypes[rowCount] = 0;                                                      \
                                                                                          \
-            if (vs_battle_getActionFlags(0, actionId) != 0) {                            \
+            if (vs_battle_getActionBlockers(0, actionId) != 0) {                         \
                 rowTypes[rowCount] |= rowTypeDisabled;                                   \
             }                                                                            \
                                                                                          \
@@ -409,7 +409,7 @@ int warlockMagicMenu(enum spellMenuMode mode)
         }
 
         if (vs_main_buttonsPressed.all & PADRright) {
-            if (vs_battle_getActionFlags(0, selectedRow + i) == 0) {
+            if (vs_battle_getActionBlockers(0, selectedRow + i) == 0) {
 
                 vs_battle_playMenuSelectSfx();
 

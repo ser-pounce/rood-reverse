@@ -569,7 +569,8 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
             }
 
             if ((vs_battle_menuLockFlags & vsMenuLockItems) || (misc->id >= bronzeKey)
-                || (vs_battle_getActionFlags(0, actions[i]) & 2)) {
+                || (vs_battle_getActionBlockers(0, actions[i])
+                    & vsBattleActionBlockerCost)) {
                 rowTypes[i] |= rowTypeDisabled;
             }
         }

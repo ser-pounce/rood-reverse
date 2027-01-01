@@ -17,12 +17,10 @@ static void setHPCost(int id)
 {
     static char digitBuffer[16];
 
-    int flags;
     int i;
     int cost;
-
-    flags = vs_battle_getActionFlags(0, id);
-    vs_mainmenu_setActionCost(actionCostLabel, "HP", uiMargin, (flags >> 1) & 1);
+    int blockers = vs_battle_getActionBlockers(0, id);
+    vs_mainmenu_setActionCost(actionCostLabel, "HP", uiMargin, (blockers >> 1) & 1);
 
     cost = vs_main_actions[id].cost;
     digitBuffer[15] = 0;
@@ -39,7 +37,7 @@ static void setHPCost(int id)
     digitBuffer[i] = rawTextAlignRight;
 
     vs_mainmenu_setActionCost(
-        actionCostValue, &digitBuffer[i], actionCostValueX, (flags >> 1) & 1);
+        actionCostValue, &digitBuffer[i], actionCostValueX, (blockers >> 1) & 1);
 }
 
 /**
@@ -166,7 +164,7 @@ static int weaponArtsMenu(int typeCursorMem)
                 rowTypes[rowCount] = 0;
 
                 if ((weaponType != vs_battle_player->equippedWeaponCategory)
-                    || (vs_battle_getActionFlags(0, actionId) != 0)) {
+                    || (vs_battle_getActionBlockers(0, actionId) != 0)) {
                     rowTypes[rowCount] = rowTypeDisabled;
                 }
 

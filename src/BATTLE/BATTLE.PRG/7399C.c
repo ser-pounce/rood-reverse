@@ -292,7 +292,7 @@ void func_800DC784(func_800E78F4_t* arg0, int arg1)
     }
 
     state.attitude = attitudeHostile;
-    state.unk0_8 = 0;
+    state.undetectedTime = 0;
     arg0->relations[arg1] = state;
 }
 

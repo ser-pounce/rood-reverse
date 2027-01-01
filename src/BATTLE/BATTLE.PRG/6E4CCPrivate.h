@@ -119,7 +119,7 @@ typedef struct {
     u_int unk0_4 : 1;
     u_int tracked : 1;
     u_int attitude : 2;
-    u_int unk0_8 : 7;
+    u_int undetectedTime : 7;
     u_int unk0_15 : 5;
     u_int unk0_20 : 7;
     u_int unk0_27 : 1;
@@ -169,7 +169,7 @@ typedef struct func_800E78F4_t {
     char unk1D[3];
     u_char unk20;
     u_char unk21;
-    u_char unk22;
+    u_char dropsAggroOnTargetLost;
     u_char unk23;
     u_char searchesForLostTarget;
     u_char ignoresLineOfSight;

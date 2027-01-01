@@ -352,13 +352,13 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
         }
     }
 
-    if (arg0->unk22 && final.attitude == attitudeHostile) {
+    if (arg0->dropsAggroOnTargetLost && final.attitude == attitudeHostile) {
         if (final.detected) {
-            final.unk0_8 = 0;
+            final.undetectedTime = 0;
         } else {
-            ++final.unk0_8;
+            ++final.undetectedTime;
 
-            if (final.unk0_8 >= 121) {
+            if (final.undetectedTime >= 121) {
                 final.attitude = attitudeNeutral;
             }
         }

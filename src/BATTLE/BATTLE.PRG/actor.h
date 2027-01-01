@@ -149,7 +149,7 @@ typedef struct {
     u_int detectionFov : 2;
     u_int detectionRange : 3;
     u_int allegiance : 2;
-    u_int unk0_23 : 1;
+    u_int dropsAggroOnTargetLost : 1;
     u_int unk0_24 : 1;
     u_int unk0_25 : 1;
     u_int unk0_26 : 1;

@@ -14,7 +14,7 @@ typedef struct {
     u_short hp;
     char evasionBonus;
     char chainEvasion;
-    signed char types[4];
+    signed char damageTypeValues[4];
     signed char affinities[8];
     LimbActionInit actions[4];
     vs_ArmorData armor;

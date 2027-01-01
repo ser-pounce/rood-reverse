@@ -48,7 +48,7 @@ static void drawWeaponInfo(vs_Weapon* weapon)
         vs_mainMenu_equipmentStats[63] = weapon == &vs_battle_player->stats->weapon;
 
         for (i = 0; i < 4; ++i) {
-            vs_mainMenu_equipmentStats[i + 32] = weapon->grip.types[i];
+            vs_mainMenu_equipmentStats[i + 32] = weapon->grip.damageTypeValues[i];
         }
 
         vs_mainMenu_equipmentStats[36] = weapon->damageType;
@@ -88,7 +88,7 @@ static void drawShieldInfo(vs_Shield* shield)
         vs_mainMenu_equipmentStats[63] = shield == &vs_battle_player->stats->shield;
 
         for (i = 0; i < 4; ++i) {
-            vs_mainMenu_equipmentStats[i + 32] = shield->types[i];
+            vs_mainMenu_equipmentStats[i + 32] = shield->damageTypeValues[i];
         }
 
         vs_mainMenu_setDpPp(
@@ -128,7 +128,7 @@ static void drawArmorInfo(vs_Armor* armor)
         }
 
         for (i = 0; i < 4; ++i) {
-            vs_mainMenu_equipmentStats[i + 32] = armor->types[i];
+            vs_mainMenu_equipmentStats[i + 32] = armor->damageTypeValues[i];
         }
 
         vs_mainMenu_setDpPp(armor->currentDp, armor->maxDp, 0, 0);
@@ -158,7 +158,7 @@ static void drawAccessoryInfo(vs_Accessory* accessory)
             vs_mainMenu_equipmentStats[i] = accessory->classes[i & 7];
             vs_mainMenu_equipmentStats[i + 16] = accessory->affinities[i & 7];
             vs_mainMenu_equipmentStats[i + 32] =
-                accessory->types[i & 7]; // BUG? Copies past end
+                accessory->damageTypeValues[i & 7]; // BUG? Copies past end
         }
 
         vs_mainMenu_setStrIntAgi(
@@ -200,7 +200,7 @@ static void drawGripInfo(vs_Equipment* grip)
     vs_mainMenu_equipmentSubtype = 4;
 
     for (i = 0; i < 4; ++i) {
-        vs_mainMenu_equipmentStats[i + 32] = grip->types[i];
+        vs_mainMenu_equipmentStats[i + 32] = grip->damageTypeValues[i];
     }
 
     vs_mainMenu_setStrIntAgi(grip->strength, grip->intelligence, grip->agility, 1);
@@ -2259,7 +2259,7 @@ static void renderSelectedLimbStats(void)
         vs_mainMenu_equipmentStats[i + 16] = limb->affinities[i & 7];
     }
     for (i = 0; i < 4; ++i) {
-        vs_mainMenu_equipmentStats[i + 32] = limb->types[i];
+        vs_mainMenu_equipmentStats[i + 32] = limb->damageTypeValues[i];
     }
 
     renderLimbUi(selectedElement + 0x81);

@@ -383,7 +383,7 @@ void vs_mainMenu_setStatsFromWeapon(int weaponIndex)
             sizeof weapon->classAffinity);
 
         for (i = 0; i < 4; ++i) {
-            vs_mainMenu_equipmentStats[32 + i] = weapon->grip.types[i];
+            vs_mainMenu_equipmentStats[32 + i] = weapon->grip.damageTypeValues[i];
         }
 
         vs_mainMenu_equipmentStats[36] = weapon->damageType;
@@ -434,7 +434,7 @@ void vs_mainMenu_setStatsFromGrip(int gripIndex)
     vs_InventoryGrip* grip = &vs_mainMenu_grips[gripIndex - 1];
 
     for (i = 0; i < 4; ++i) {
-        vs_mainMenu_equipmentStats[i + 32] = grip->types[i];
+        vs_mainMenu_equipmentStats[i + 32] = grip->damageTypeValues[i];
     }
     vs_mainMenu_setStrIntAgi(grip->strength, grip->intelligence, grip->agility, 1);
 
@@ -466,7 +466,7 @@ void vs_mainMenu_setStatsFromShield(int shieldIndex)
         vs_battle_memcpy(vs_mainMenu_equipmentStats, &shield->classAffinity, 0x40);
 
         for (i = 0; i < 4; ++i) {
-            vs_mainMenu_equipmentStats[32 + i] = shield->types[i];
+            vs_mainMenu_equipmentStats[32 + i] = shield->damageTypeValues[i];
         }
 
         vs_mainMenu_setDpPp(
@@ -509,7 +509,7 @@ void vs_mainMenu_setStatsFromArmor(int armorIndex)
         vs_battle_memcpy(vs_mainMenu_equipmentStats, &armor->classAffinity, 0x40);
 
         for (i = 0; i < 4; ++i) {
-            vs_mainMenu_equipmentStats[32 + i] = armor->types[i];
+            vs_mainMenu_equipmentStats[32 + i] = armor->damageTypeValues[i];
         }
 
         vs_mainMenu_setDpPp(armor->currentDp, armor->maxDp, 0, 0);

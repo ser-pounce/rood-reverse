@@ -90,7 +90,7 @@ static vs_CharInitData D_800FAB18 = {
             .category     = 1,
             .strength     = 1,
             .agility      = -1,
-            .types        = {0, 0, 4, 1},
+            .damageTypeValues        = {0, 0, 4, 1},
         },
         .material = 3,
         .name = "Fandango\0",
@@ -123,7 +123,7 @@ static vs_CharInitData D_800FAB18 = {
                     .intelligence = 13,
                     .currentDp    = 3350,
                     .maxDp        = 3350,
-                    .types        = {0, 1, 0, 0},
+                    .damageTypeValues        = {0, 1, 0, 0},
                     .affinities   = {2, 5, 5, -1, -1, -5, -5, 0},
                 },
                 .material = 2,
@@ -148,7 +148,7 @@ static vs_CharInitData D_800FAB18 = {
                     .intelligence = 13,
                     .currentDp    = 3350,
                     .maxDp        = 3350,
-                    .types        = {0, 1, 0, 0},
+                    .damageTypeValues        = {0, 1, 0, 0},
                     .affinities   = {2, 5, 5, -1, -1, -5, -5, 0},
                  },
                 .material = 2,
@@ -197,7 +197,7 @@ static vs_CharInitData D_800FAB18 = {
                     .intelligence = 10,
                     .currentDp    = 5500,
                     .maxDp        = 5500,
-                    .types        = {0, 1, 1, 0},
+                    .damageTypeValues        = {0, 1, 1, 0},
                     .affinities   = {2, 5, 5, -1, -1, -5, -5, 0},
                 },
                 .material = 2,
@@ -350,7 +350,7 @@ static void restoreCharacterSnapshot(void)
         stats->limbs[i].maxHp = snapshot->limbs[i].maxHp;
 
         for (j = 0; j < 4; ++j) {
-            stats->limbs[i].types[j] = snapshot->limbs[i].types[j];
+            stats->limbs[i].damageTypeValues[j] = snapshot->limbs[i].damageTypeValues[j];
         }
 
         for (j = 0; j < 8; ++j) {

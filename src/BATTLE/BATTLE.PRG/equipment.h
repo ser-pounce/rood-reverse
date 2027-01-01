@@ -36,10 +36,10 @@ typedef struct {
     char material;
     char cooldown;
     char gemSlots;
-    char gemEffects;
+    char gemEffect;
     char index;
     vs_Range range;
-    signed char types[4];
+    signed char damageTypeValues[4];
     signed char classes[8];
     signed char affinities[8];
 } vs_Equipment;
@@ -91,7 +91,7 @@ typedef struct {
     u_short baseInt;
     short currentAgility;
     u_short baseAgility;
-    char types[4];
+    char damageTypeValues[4];
     vs_ClassAffinity classAffinity;
     short affinityBuff[8];
     vs_ClassAffinityBaseline classAffinityBaseline;
@@ -107,7 +107,7 @@ typedef struct {
     u_short baseInt;
     short currentAgility;
     u_short baseAgility;
-    u_short types[4];
+    u_short damageTypeValues[4];
     vs_ClassAffinity classAffinity;
     short affinityBuff[8];
     char dropRate;
@@ -124,7 +124,7 @@ typedef struct {
     char unk5;
     u_char nameIndex;
     char chainEvasion;
-    short types[4];
+    short damageTypeValues[4];
     short affinities[8];
     vs_Armor armor;
 } vs_Equipment_limb;
@@ -136,7 +136,7 @@ typedef struct {
     short currentAgility;
     char dropRate;
     u_char index;
-    u_short types[4];
+    u_short damageTypeValues[4];
     u_short classes[8];
     u_short affinities[8];
 } vs_Accessory;

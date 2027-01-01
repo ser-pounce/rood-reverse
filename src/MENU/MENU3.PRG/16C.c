@@ -319,7 +319,7 @@ static void populateAccessory(int accessoryId)
         for (i = 0; i < 16; ++i) {
             vs_mainMenu_equipmentStats[i] = accessory.classes[i & 7];
             vs_mainMenu_equipmentStats[i + 16] = accessory.affinities[i & 7];
-            vs_mainMenu_equipmentStats[i + 32] = accessory.types[i & 7];
+            vs_mainMenu_equipmentStats[i + 32] = accessory.damageTypeValues[i & 7];
         }
 
         vs_mainMenu_setStrIntAgi(

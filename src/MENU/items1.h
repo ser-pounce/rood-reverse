@@ -816,7 +816,7 @@ static int getShieldStatValue(int stat, vs_Shield* shield)
         }
 
         if (stat > 39) {
-            return shield->types[stat - 39];
+            return shield->damageTypeValues[stat - 39];
         }
 
         return shield->classAffinity.affinity.buffed[stat - 33];
@@ -983,7 +983,7 @@ static int getEquipmentStatValue(int stat, vs_Equipment* equipment)
         }
 
         if (stat > 23) {
-            return equipment->types[stat - 23];
+            return equipment->damageTypeValues[stat - 23];
         }
 
         return equipment->affinities[stat - 17];

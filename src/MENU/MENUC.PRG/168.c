@@ -3343,7 +3343,7 @@ static void setShieldUi(vs_InventoryShield* shield)
     }
 
     for (i = 0; i < 4; ++i) {
-        vs_mainMenu_equipmentStats[32 + i] = base->types[i];
+        vs_mainMenu_equipmentStats[32 + i] = base->damageTypeValues[i];
     }
 
     vs_mainMenu_setDpPp(base->currentDp, base->maxDp, 0, 0);
@@ -4006,7 +4006,7 @@ static void initCombineArmor(int arg0)
             }
 
             for (i = 0; i < 4; ++i) {
-                vs_mainMenu_equipmentStats[32 + i] = armor->types[i];
+                vs_mainMenu_equipmentStats[32 + i] = armor->damageTypeValues[i];
                 var_a0 += 2;
             }
 
@@ -5060,12 +5060,14 @@ static vs_InventoryArmor* combineShields(vs_InventoryArmor* first,
         setClassAffinities(first->classes, second->classes, result->classes, 0, 0);
         setClassAffinities(
             first->affinities, second->affinities, result->affinities, 0, 1);
-        setTypeValues(first->types, second->types, result->types, 0);
+        setTypeValues(first->damageTypeValues, second->damageTypeValues,
+            result->damageTypeValues, 0);
     } else {
         setClassAffinities(first->classes, second->classes, result->classes, 1, 0);
         setClassAffinities(
             first->affinities, second->affinities, result->affinities, 1, 1);
-        setTypeValues(first->types, second->types, result->types, 1);
+        setTypeValues(first->damageTypeValues, second->damageTypeValues,
+            result->damageTypeValues, 1);
     }
     return result;
 }
@@ -5107,12 +5109,14 @@ static vs_InventoryArmor* combineArmor(vs_InventoryArmor* first,
         setClassAffinities(first->classes, second->classes, result->classes, 0, 0);
         setClassAffinities(
             first->affinities, second->affinities, result->affinities, 0, 1);
-        setTypeValues(first->types, second->types, result->types, 0);
+        setTypeValues(first->damageTypeValues, second->damageTypeValues,
+            result->damageTypeValues, 0);
     } else {
         setClassAffinities(first->classes, second->classes, result->classes, 1, 0);
         setClassAffinities(
             first->affinities, second->affinities, result->affinities, 1, 1);
-        setTypeValues(first->types, second->types, result->types, 1);
+        setTypeValues(first->damageTypeValues, second->damageTypeValues,
+            result->damageTypeValues, 1);
     }
     return result;
 }

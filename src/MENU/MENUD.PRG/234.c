@@ -1379,7 +1379,7 @@ static int getShieldStatValue(int arg0, vs_Shield* shield)
             return shield->classAffinity.class.buffed[arg0 - 27];
         }
         if (arg0 >= 40) {
-            return shield->types[arg0 - 39];
+            return shield->damageTypeValues[arg0 - 39];
         }
         return shield->classAffinity.affinity.buffed[arg0 - 33];
     }
@@ -1519,7 +1519,7 @@ static int getEquipmentStat(int stat, vs_Equipment* item)
             return item->classes[stat - 11];
         }
         if (stat >= 24) {
-            return item->types[stat - 23];
+            return item->damageTypeValues[stat - 23];
         }
         return item->affinities[stat - 17];
     }

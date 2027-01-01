@@ -1283,7 +1283,8 @@ void vs_main_captureSaveState(void)
         snapshot->stats.limbs[i].maxHp = stats->limbs[i].maxHp;
 
         for (j = 0; j < 4; ++j) {
-            snapshot->stats.limbs[i].types[j] = stats->limbs[i].types[j];
+            snapshot->stats.limbs[i].damageTypeValues[j] =
+                stats->limbs[i].damageTypeValues[j];
         }
 
         for (j = 0; j < 8; ++j) {

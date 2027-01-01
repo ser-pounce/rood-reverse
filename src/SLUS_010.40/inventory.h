@@ -36,7 +36,7 @@ typedef struct {
     signed char strength;
     signed char intelligence;
     signed char agility;
-    signed char types[4];
+    signed char damageTypeValues[4];
     u_short assembledWeaponIndex;
     u_short index;
 } vs_InventoryGrip;
@@ -45,7 +45,7 @@ typedef struct {
     u_short id;
     char subId;
     char unk3;
-    char gemEffects;
+    char gemEffect;
     signed char strength;
     signed char intelligence;
     signed char agility;
@@ -77,7 +77,7 @@ typedef struct {
     signed char strength;
     signed char intelligence;
     signed char agility;
-    signed char types[4]; // 0x10
+    signed char damageTypeValues[4]; // 0x10
     signed char classes[8];
     signed char affinities[8];
     u_short material;

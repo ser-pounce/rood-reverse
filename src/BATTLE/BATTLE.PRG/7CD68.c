@@ -28,7 +28,7 @@ static int (*behaviors[])(func_800E78F4_t*) = {
     NULL,
 };
 
-static u_int D_800F17B8[] = { 360, 190, 85, 40 };
+static u_int detectionFovs[] = { 360, 190, 85, 40 };
 
 static u_int climbHeights[] = { 0, 130, 258, 514 };
 
@@ -170,19 +170,19 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
 {
     static const u_char patrolPersistence[] = { 9, 7 };
     vs_Actor* actor = arg0->unk54;
-    u_int range = D_80069C1C[arg1->unk0_18];
+    u_int range = detectionRanges[arg1->detectionRange];
     u_int step;
     int mode;
 
-    arg0->unkAC = range;
+    arg0->detectionRange = range;
 
     if (range >= 1536 * 1536) {
         range = 1536 * 1536;
     }
 
-    arg0->unkA4 = range;
-    arg0->unk128 = D_800F17B8[arg1->unk0_16];
-    arg0->unkA8 = rcos(arg0->unk128 / 2 * ONE / 360);
+    arg0->trackingRange = range;
+    arg0->detectionFov = detectionFovs[arg1->detectionFov];
+    arg0->detectionFovCos = rcos(arg0->detectionFov / 2 * ONE / 360);
     arg0->ignoresLineOfSight = arg1->ignoresLineOfSight;
     arg0->usesRegionRoutes = arg1->usesRegionRoutes;
     arg0->searchesForLostTarget = arg1->searchesForLostTarget;
@@ -395,8 +395,8 @@ int func_800E6178(vs_Actor* actor, short arg1)
     func_800E5A9C(state, &traits);
     func_800E7370(state);
 
-    if (state->unkAC < (state->unkB4 - 64) * (state->unkB4 - 64)) {
-        state->unkB4 = SquareRoot0(state->unkAC) - 64;
+    if (state->detectionRange < (state->unkB4 - 64) * (state->unkB4 - 64)) {
+        state->unkB4 = SquareRoot0(state->detectionRange) - 64;
     }
 
     state->unkBC = -256;

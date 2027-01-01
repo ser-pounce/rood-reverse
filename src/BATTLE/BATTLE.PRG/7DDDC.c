@@ -539,7 +539,7 @@ void restoreAiState(void)
         value = state->unk42;
 
         if (value >= 0) {
-            state->unk1A4[0].unk0_0 = 0;
+            state->unk1A4[0].detected = 0;
             state->unk1A4[0].unk0_1 = 0;
             state->unk1A4[0].unk0_2 = 0;
             state->unk1A4[0].unk0_3 = 0;

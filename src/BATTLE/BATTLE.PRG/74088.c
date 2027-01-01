@@ -364,7 +364,8 @@ void func_800DD344(func_800E78F4_t* arg0)
             for (target = vs_battle_actors[0]; target != NULL; target = target->next) {
                 int actorSlot = target->slot;
 
-                if (arg0->unk1A4[actorSlot].unk0_6 != 1 || !arg0->unk1A4[actorSlot].unk0_0
+                if (arg0->unk1A4[actorSlot].unk0_6 != 1
+                    || !arg0->unk1A4[actorSlot].detected
                     || other->unk1A4[actorSlot].unk0_6 != 3) {
                     continue;
                 }

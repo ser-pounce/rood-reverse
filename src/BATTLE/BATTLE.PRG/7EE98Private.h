@@ -4,7 +4,7 @@
 
 int func_800E7F8C(func_800E78F4_t*);
 extern const u_char D_80069C18[];
-extern const u_int D_80069C1C[];
+extern const u_int detectionRanges[];
 extern const WanderTiming wanderTimings[];
 
 // Avoids breaking .bss order

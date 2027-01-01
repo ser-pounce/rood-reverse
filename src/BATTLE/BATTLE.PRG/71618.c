@@ -77,7 +77,7 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         if (active) {
             ++D_800F58BC->unk24;
 
-            if (arg0->unk1E4[actorSlot] < limit && arg0->unk1A4[arg1->unkC_0].unk0_0) {
+            if (arg0->unk1E4[actorSlot] < limit && arg0->unk1A4[arg1->unkC_0].detected) {
                 func_800D836C(arg0);
             }
         }
@@ -251,7 +251,7 @@ int func_800DA4BC(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         range *= range;
         ++D_800F58BC->unk24;
 
-        if (arg0->unk1E4[actorSlot] < range && arg0->unk1A4[arg1->unkC_0].unk0_0) {
+        if (arg0->unk1E4[actorSlot] < range && arg0->unk1A4[arg1->unkC_0].detected) {
             func_800D836C(arg0);
         }
 
@@ -333,7 +333,7 @@ int takeCoverBehavior(func_800E78F4_t* arg0)
     old = arg0->unkF;
     arg0->unkF = active;
 
-    if (valid && active && arg0->unk1A4[target].unk0_5) {
+    if (valid && active && arg0->unk1A4[target].tracked) {
         int x;
         int z;
         vs_TilePosition tile = vs_battle_shpModels[target]->unk0.currentTile;

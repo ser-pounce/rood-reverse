@@ -172,7 +172,7 @@ int func_800DB61C(func_800E78F4_t* arg0, int arg1)
     int count = 0;
 
     do {
-        if (arg0->unk1A4[actor->slot].unk0_5 && arg0->unk1A4[actor->slot].unk0_6 == 3) {
+        if (arg0->unk1A4[actor->slot].tracked && arg0->unk1A4[actor->slot].unk0_6 == 3) {
             entry = vs_battle_shpModels[actor->slot];
             ++count;
             sumX += entry->unk0.position.vx;
@@ -265,7 +265,7 @@ int func_800DB8AC(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         return 1;
     }
 
-    if (arg0->unk98 != 0 || !arg0->unk1A4[arg1->unkC_0].unk0_0
+    if (arg0->unk98 != 0 || !arg0->unk1A4[arg1->unkC_0].detected
         || D_800F58BC->unkD < D_800F58BC->unk24) {
         return 0;
     }

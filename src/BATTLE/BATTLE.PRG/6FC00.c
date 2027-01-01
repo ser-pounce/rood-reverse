@@ -258,27 +258,28 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
     arg0->unk1A4[actorSlot].unk0_3 =
         func_800E437C(&arg0->unk4C, &vs_battle_actors[actorSlot]->entity->position,
             arg0->unk58->unk0.facing + arg0->unk58->unk0.unk14, arg0->unk1E4[actorSlot])
-        >= arg0->unkA8;
+        >= arg0->detectionFovCos;
 
     memcpy(&relation, &arg0->unk1A4[actorSlot], sizeof relation);
 
     if (arg0->unk88 == actorSlot) {
-        relation.unk0_0 = 1;
-        relation.unk0_5 = 1;
+        relation.detected = 1;
+        relation.tracked = 1;
         relation.unk0_1 = 0;
     } else {
-        relation.unk0_0 = (arg0->unk1E4[actorSlot] <= arg0->unkAC) && relation.unk0_3
-                       && actorSlot != arg0->unk88
-                       && (arg0->ignoresLineOfSight || relation.unk0_30);
+        relation.detected = (arg0->unk1E4[actorSlot] <= arg0->detectionRange)
+                         && relation.unk0_3 && actorSlot != arg0->unk88
+                         && (arg0->ignoresLineOfSight || relation.unk0_30);
 
         if (relation.unk0_15) {
             --relation.unk0_15;
-            relation.unk0_0 = 1;
+            relation.detected = 1;
         }
 
-        relation.unk0_1 = !relation.unk0_0 && arg0->unk1A4[actorSlot].unk0_0;
-        relation.unk0_5 = relation.unk0_0
-                       || ((arg0->unk1E4[actorSlot] < arg0->unkA4) && relation.unk0_30);
+        relation.unk0_1 = !relation.detected && arg0->unk1A4[actorSlot].detected;
+        relation.tracked =
+            relation.detected
+            || ((arg0->unk1E4[actorSlot] < arg0->trackingRange) && relation.unk0_30);
     }
 
     if ((*VS_SCRATCH_AT(
@@ -287,7 +288,7 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
         & 0x2000) {
         relation.unk0_31 = 1;
     } else {
-        relation.unk0_31 = relation.unk0_0;
+        relation.unk0_31 = relation.detected;
     }
 
     memcpy(&arg0->unk1A4[actorSlot], &relation, sizeof relation);
@@ -352,7 +353,7 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
     }
 
     if (arg0->unk22 && final.unk0_6 == 3) {
-        if (final.unk0_0) {
+        if (final.detected) {
             final.unk0_8 = 0;
         } else {
             ++final.unk0_8;
@@ -559,7 +560,7 @@ void func_800D8EF4(void)
                 alert = 1;
             } else {
                 for (other = vs_battle_actors[0]; other != NULL; other = other->next) {
-                    if (state->unk1A4[other->slot].unk0_5
+                    if (state->unk1A4[other->slot].tracked
                         && (state->unk1A4[other->slot].unk0_6 == 3)) {
                         alert = 1;
                         break;

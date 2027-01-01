@@ -374,7 +374,7 @@ int func_800E7F8C(func_800E78F4_t* arg0)
 
 const u_char D_80069C18[] = { 4, 5, 5, 7 };
 
-const u_int D_80069C1C[] = { 0x24000, 0x40000, 0x90000, 0xC4000, 0x100000, 0x240000,
+const u_int detectionRanges[] = { 0x24000, 0x40000, 0x90000, 0xC4000, 0x100000, 0x240000,
     0x310000, 0x4000000 };
 
 const WanderTiming wanderTimings[] = { { 40, 5400, 6 }, { 40, 30, 6 }, { 240, 60, 7 },
@@ -383,5 +383,5 @@ const WanderTiming wanderTimings[] = { { 40, 5400, 6 }, { 40, 30, 6 }, { 240, 60
 VS_HIDDEN(D_800F5920);
 VS_HIDDEN(func_800E7F8C);
 VS_HIDDEN(D_80069C18);
-VS_HIDDEN(D_80069C1C);
+VS_HIDDEN(detectionRanges);
 VS_HIDDEN(wanderTimings);

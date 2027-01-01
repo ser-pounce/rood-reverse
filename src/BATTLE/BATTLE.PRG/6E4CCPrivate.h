@@ -110,12 +110,12 @@ typedef struct {
 } func_800DD604_t;
 
 typedef struct {
-    u_int unk0_0 : 1;
+    u_int detected : 1;
     u_int unk0_1 : 1;
     u_int unk0_2 : 1;
     u_int unk0_3 : 1;
     u_int unk0_4 : 1;
-    u_int unk0_5 : 1;
+    u_int tracked : 1;
     u_int unk0_6 : 2;
     u_int unk0_8 : 7;
     u_int unk0_15 : 5;
@@ -222,9 +222,9 @@ typedef struct func_800E78F4_t {
     u_short unk9A;
     int unk9C;
     char unkA0[4];
-    u_int unkA4;
-    int unkA8;
-    u_int unkAC;
+    u_int trackingRange;
+    int detectionFovCos;
+    u_int detectionRange;
     u_short climbHeight;
     u_char jumpDistance;
     u_char unkB3;
@@ -283,7 +283,7 @@ typedef struct func_800E78F4_t {
     char unk125;
     u_char unk126;
     char unk127;
-    u_short unk128;
+    u_short detectionFov;
     u_char unk12A;
     u_char unk12B;
     char unk12C;

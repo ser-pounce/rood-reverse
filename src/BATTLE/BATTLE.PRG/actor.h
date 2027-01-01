@@ -139,8 +139,8 @@ typedef struct {
     u_int searchesForLostTarget : 1;
     u_int usesRegionRoutes : 1;
     u_int ignoresLineOfSight : 1;
-    u_int unk0_16 : 2;
-    u_int unk0_18 : 3;
+    u_int detectionFov : 2;
+    u_int detectionRange : 3;
     u_int unk0_21 : 2;
     u_int unk0_23 : 1;
     u_int unk0_24 : 1;

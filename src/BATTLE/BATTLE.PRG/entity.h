@@ -186,7 +186,7 @@ typedef struct {
     u_short nOther;
     char skip : 1;
     char visible : 1;
-    char freeze : 1;
+    char animated : 1;
     char unk8_3 : 1;
     char unk8_4 : 3;
     char unk8_7 : 1;

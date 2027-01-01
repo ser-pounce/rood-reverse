@@ -2464,7 +2464,7 @@ void func_8009D468(int arg0)
         temp_s1->inactive = 0;
         temp_s1->unk0.skip = 1;
         temp_s1->unk0.visible = 1;
-        temp_s1->unk0.freeze = 1;
+        temp_s1->unk0.animated = 1;
         temp_s1->unk5AC_15 = 0;
         s0 = &temp_s1->unk1864;
         memset(s0, 0, sizeof *s0);
@@ -4365,7 +4365,7 @@ void vs_battle_setActorFlags(int actorSlot, int flags)
 
         temp_t0->unk0.skip = (flags & 1) ^ 1;
         temp_t0->unk0.visible = flags >> 1;
-        temp_t0->unk0.freeze = flags >> 2;
+        temp_t0->unk0.animated = flags >> 2;
         temp_t0->unk0.unk9_7 = flags >> 6;
 
         model = vs_battle_wepModels[actorSlot * 2];
@@ -4488,7 +4488,7 @@ u_int vs_battle_getActorFlags(int actorSlot)
         if (temp_a1->unk0.visible) {
             D_800F49E0 |= 2;
         }
-        if (temp_a1->unk0.freeze) {
+        if (temp_a1->unk0.animated) {
             D_800F49E0 |= 4;
         }
         if (temp_a1->unk5AC_0) {

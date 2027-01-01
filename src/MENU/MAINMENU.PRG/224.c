@@ -202,7 +202,7 @@ int func_800F9EB8(MATRIX* arg0)
                              + (((u_int)vs_gametime_vblanksPerFrame) >> 0x1F)))
                    >> 1;
 
-    if (temp_s1->unk0.freeze) {
+    if (temp_s1->unk0.animated) {
         func_800AB4F0(temp_s1);
         func_800AF6E8(temp_s1);
     } else {

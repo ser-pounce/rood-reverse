@@ -1161,7 +1161,7 @@ void func_800AEF94(MATRIX* camera)
 
         actor->unk0.unkB_7 = 0;
 
-        if (actor->unk0.freeze) {
+        if (actor->unk0.animated) {
             updateActorSfxOverride(actor);
 
             for (j = 0; j < i; ++j) {
@@ -1207,7 +1207,7 @@ void func_800AEF94(MATRIX* camera)
                         func_800AB9A4(attached);
                     }
 
-                    if (actor->unk0.freeze) {
+                    if (actor->unk0.animated) {
                         updateActorSfxOverride(attached);
 
                         for (j = 0; j < i; ++j) {
@@ -1433,7 +1433,7 @@ void func_800AFA28(vs_ShpModel* actor, D_800F4538_unkC54* state, int mode)
             }
         }
 
-        if (actor->unk0.freeze && state->unk542 == state->unk540) {
+        if (actor->unk0.animated && state->unk542 == state->unk540) {
             func_800AD714(actor, state, mode);
         }
 

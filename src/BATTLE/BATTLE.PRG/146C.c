@@ -608,7 +608,7 @@ static int insertCombatant(vs_Actor* actor)
     return 0;
 }
 
-int removeCombatant(vs_Actor* actor)
+static int removeCombatant(vs_Actor* actor)
 {
     if (actor->slot != 0) {
         int i;
@@ -626,17 +626,16 @@ int removeCombatant(vs_Actor* actor)
     return 0;
 }
 
-int removeActorBySlot(u_int actorSlot, int arg1)
+static int removeActorBySlot(u_int actorSlot, int hidden)
 {
-    int i;
-
     if (actorSlot < 16) {
 
         vs_Actor* actor = vs_battle_actors[actorSlot];
 
-        if (actor != NULL) {
+        if (actor != NULL) {    
+            int i;
 
-            vs_battle_saveEnemyState(actorSlot, arg1);
+            vs_battle_saveEnemyState(actorSlot, hidden);
 
             if (actor->role == actorRoleModelOnly) {
                 func_8009F530(actorSlot);

@@ -49,10 +49,10 @@ typedef struct {
 } D_1F8003D0_t;
 
 typedef struct {
-    u_short unk0;
-    u_short unk2;
-    u_char unk4;
-} D_80069C3C_t;
+    u_short moveTime;
+    u_short restTime;
+    u_char wanderPersistence;
+} WanderTiming;
 
 typedef struct {
     signed char dx : 2;
@@ -234,15 +234,15 @@ typedef struct func_800E78F4_t {
     short unkBC;
     short unkBE;
     u_short unkC0;
-    u_short unkC2;
+    u_short wanderTimer;
     int unkC4;
     u_int wanderRadius;
     vs_TilePosition homeTile;
     short unkD0;
     u_short unkD2;
-    u_short unkD4;
-    u_short unkD6;
-    u_char unkD8;
+    u_short restTime;
+    u_short moveTime;
+    u_char wanderPersistence;
     char unkD9[3];
     int unkDC;
     int unkE0;

@@ -1132,40 +1132,40 @@ static inline int randomHeading(int direction)
 
 void func_800E1EAC(func_800E78F4_t* arg0, vs_TilePosition arg1, u_int arg2)
 {
-    int rate = arg0->unkD8;
-    u_short rest = arg0->unkD4;
-    u_short move = arg0->unkD6;
+    int rate = arg0->wanderPersistence;
+    u_short rest = arg0->restTime;
+    u_short move = arg0->moveTime;
     int value;
     int (*check)(func_800E78F4_t*, int);
 
-    ++arg0->unkC2;
+    ++arg0->wanderTimer;
     check = (arg0->unk58->unk0.unkA_5 << 21) ? func_800E0678 : func_800D9B6C;
 
     if (arg0->unk12D == 1) {
-        if (arg0->unkC2 < 31) {
+        if (arg0->wanderTimer < 31) {
             return;
         }
 
         if (func_800E45D4(128) < 44u) {
             arg0->unk12D = 2;
         } else {
-            arg0->unkC2 = 0;
+            arg0->wanderTimer = 0;
             return;
         }
     }
 
-    if (arg0->unkC2 == move) {
+    if (arg0->wanderTimer == move) {
         if (func_800E45D4(128) < 44u) {
-            arg0->unkC2 = 0;
+            arg0->wanderTimer = 0;
         }
-    } else if (arg0->unkC2 >= rest + move) {
-        arg0->unkC2 = func_800E45D4(128) < 44u ? move : 0;
+    } else if (arg0->wanderTimer >= rest + move) {
+        arg0->wanderTimer = func_800E45D4(128) < 44u ? move : 0;
     }
 
     arg0->unk2 = 1;
     *VS_SCRATCH_AT(u_char*, 0x3D0) = 0;
 
-    value = arg0->unkC2 < move;
+    value = arg0->wanderTimer < move;
 
     if (value) {
         int heading;

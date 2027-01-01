@@ -377,12 +377,11 @@ const u_char D_80069C18[] = { 4, 5, 5, 7 };
 const u_int D_80069C1C[] = { 0x24000, 0x40000, 0x90000, 0xC4000, 0x100000, 0x240000,
     0x310000, 0x4000000 };
 
-const D_80069C3C_t D_80069C3C[] = { { 0x28, 0x1518, 6 }, { 0x28, 0x1E, 6 },
-    { 0xF0, 0x3C, 7 }, { 0x5A, 0xF, 0xA }, { 0x12C, 0x12C, 7 }, { 0, 0, 0 },
-    { 0x46, 0x47, 0x48 }, { 0, 1, 0x46 } };
+const WanderTiming wanderTimings[] = { { 40, 5400, 6 }, { 40, 30, 6 }, { 240, 60, 7 },
+    { 90, 15, 10 }, { 300, 300, 7 }, { 0, 0, 0 }, { 70, 71, 72 }, { 0, 1, 70 } };
 
 VS_HIDDEN(D_800F5920);
 VS_HIDDEN(func_800E7F8C);
 VS_HIDDEN(D_80069C18);
 VS_HIDDEN(D_80069C1C);
-VS_HIDDEN(D_80069C3C);
+VS_HIDDEN(wanderTimings);

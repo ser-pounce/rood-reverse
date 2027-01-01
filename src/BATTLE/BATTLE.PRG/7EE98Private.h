@@ -5,7 +5,7 @@
 int func_800E7F8C(func_800E78F4_t*);
 extern const u_char D_80069C18[];
 extern const u_int D_80069C1C[];
-extern const D_80069C3C_t D_80069C3C[];
+extern const WanderTiming wanderTimings[];
 
 // Avoids breaking .bss order
 #ifndef VS_7EE98_INCLUDE

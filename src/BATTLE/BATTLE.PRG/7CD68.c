@@ -224,9 +224,9 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     arg0->unk2F = arg1->unk0_28;
     arg0->unk31 = arg1->unk0_30;
     arg0->unk20 = arg1->unk0_26;
-    arg0->unkD6 = D_80069C3C[arg1->unk0_4].unk0;
-    arg0->unkD4 = D_80069C3C[arg1->unk0_4].unk2;
-    arg0->unkD8 = D_80069C3C[arg1->unk0_4].unk4;
+    arg0->moveTime = wanderTimings[arg1->wanderPattern].moveTime;
+    arg0->restTime = wanderTimings[arg1->wanderPattern].restTime;
+    arg0->wanderPersistence = wanderTimings[arg1->wanderPattern].wanderPersistence;
     arg0->unk27 = arg1->unk0_27;
     arg0->unk30 = arg1->unk0_25;
 

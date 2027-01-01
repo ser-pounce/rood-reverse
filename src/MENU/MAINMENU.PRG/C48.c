@@ -110,25 +110,25 @@ int vs_mainMenu_getEquipmentMaxStats(void* item, u_int itemCategory)
     switch (itemCategory) {
     case 0:
         for (i = 0; i < 6; ++i) {
-            if (maxParam < ((vs_Weapon*)(item))->classAffinityCurrent.class[1][i]) {
+            if (maxParam < ((vs_Weapon*)(item))->classAffinity.class.unbuffed[i]) {
                 subMaxParam = maxParam;
-                maxParam = ((vs_Weapon*)(item))->classAffinityCurrent.class[1][i];
+                maxParam = ((vs_Weapon*)(item))->classAffinity.class.unbuffed[i];
                 param = i;
             } else if (subMaxParam
-                       < ((vs_Weapon*)(item))->classAffinityCurrent.class[1][i]) {
-                subMaxParam = ((vs_Weapon*)(item))->classAffinityCurrent.class[1][i];
+                       < ((vs_Weapon*)(item))->classAffinity.class.unbuffed[i]) {
+                subMaxParam = ((vs_Weapon*)(item))->classAffinity.class.unbuffed[i];
             }
         }
 
         for (i = 0; i < 7; ++i) {
-            if (maxParam < ((vs_Weapon*)(item))->classAffinityCurrent.affinity[1][i]) {
+            if (maxParam < ((vs_Weapon*)(item))->classAffinity.affinity.unbuffed[i]) {
                 subMaxParam = maxParam;
-                maxParam = ((vs_Weapon*)(item))->classAffinityCurrent.affinity[1][i];
+                maxParam = ((vs_Weapon*)(item))->classAffinity.affinity.unbuffed[i];
                 param = i;
                 isAffinity = 1;
             } else if (subMaxParam
-                       < ((vs_Weapon*)(item))->classAffinityCurrent.affinity[1][i]) {
-                subMaxParam = ((vs_Weapon*)(item))->classAffinityCurrent.affinity[1][i];
+                       < ((vs_Weapon*)(item))->classAffinity.affinity.unbuffed[i]) {
+                subMaxParam = ((vs_Weapon*)(item))->classAffinity.affinity.unbuffed[i];
             }
         }
 
@@ -136,25 +136,25 @@ int vs_mainMenu_getEquipmentMaxStats(void* item, u_int itemCategory)
 
     case 1:
         for (i = 0; i < 6; ++i) {
-            if (maxParam < ((vs_Shield*)(item))->classAffinityCurrent.class[1][i]) {
+            if (maxParam < ((vs_Shield*)(item))->classAffinity.class.unbuffed[i]) {
                 subMaxParam = maxParam;
-                maxParam = ((vs_Shield*)(item))->classAffinityCurrent.class[1][i];
+                maxParam = ((vs_Shield*)(item))->classAffinity.class.unbuffed[i];
                 param = i;
             } else if (subMaxParam
-                       < ((vs_Shield*)(item))->classAffinityCurrent.class[1][i]) {
-                subMaxParam = ((vs_Shield*)(item))->classAffinityCurrent.class[1][i];
+                       < ((vs_Shield*)(item))->classAffinity.class.unbuffed[i]) {
+                subMaxParam = ((vs_Shield*)(item))->classAffinity.class.unbuffed[i];
             }
         }
 
         for (i = 0; i < 7; ++i) {
-            if (maxParam < ((vs_Shield*)(item))->classAffinityCurrent.affinity[1][i]) {
+            if (maxParam < ((vs_Shield*)(item))->classAffinity.affinity.unbuffed[i]) {
                 subMaxParam = maxParam;
-                maxParam = ((vs_Shield*)(item))->classAffinityCurrent.affinity[1][i];
+                maxParam = ((vs_Shield*)(item))->classAffinity.affinity.unbuffed[i];
                 param = i;
                 isAffinity = 1;
             } else if (subMaxParam
-                       < ((vs_Shield*)(item))->classAffinityCurrent.affinity[1][i]) {
-                subMaxParam = ((vs_Shield*)(item))->classAffinityCurrent.affinity[1][i];
+                       < ((vs_Shield*)(item))->classAffinity.affinity.unbuffed[i]) {
+                subMaxParam = ((vs_Shield*)(item))->classAffinity.affinity.unbuffed[i];
             }
         }
 
@@ -163,25 +163,25 @@ int vs_mainMenu_getEquipmentMaxStats(void* item, u_int itemCategory)
     case 2:
     default:
         for (i = 0; i < 6; ++i) {
-            if (maxParam < ((vs_Armor*)(item))->classAffinityCurrent.class[1][i]) {
+            if (maxParam < ((vs_Armor*)(item))->classAffinity.class.unbuffed[i]) {
                 subMaxParam = maxParam;
-                maxParam = ((vs_Armor*)(item))->classAffinityCurrent.class[1][i];
+                maxParam = ((vs_Armor*)(item))->classAffinity.class.unbuffed[i];
                 param = i;
             } else if (subMaxParam
-                       < ((vs_Armor*)(item))->classAffinityCurrent.class[1][i]) {
-                subMaxParam = ((vs_Armor*)(item))->classAffinityCurrent.class[1][i];
+                       < ((vs_Armor*)(item))->classAffinity.class.unbuffed[i]) {
+                subMaxParam = ((vs_Armor*)(item))->classAffinity.class.unbuffed[i];
             }
         }
 
         for (i = 0; i < 7; ++i) {
-            if (maxParam < ((vs_Armor*)(item))->classAffinityCurrent.affinity[1][i]) {
+            if (maxParam < ((vs_Armor*)(item))->classAffinity.affinity.unbuffed[i]) {
                 subMaxParam = maxParam;
-                maxParam = ((vs_Armor*)(item))->classAffinityCurrent.affinity[1][i];
+                maxParam = ((vs_Armor*)(item))->classAffinity.affinity.unbuffed[i];
                 param = i;
                 isAffinity = 1;
             } else if (subMaxParam
-                       < ((vs_Armor*)(item))->classAffinityCurrent.affinity[1][i]) {
-                subMaxParam = ((vs_Armor*)(item))->classAffinityCurrent.affinity[1][i];
+                       < ((vs_Armor*)(item))->classAffinity.affinity.unbuffed[i]) {
+                subMaxParam = ((vs_Armor*)(item))->classAffinity.affinity.unbuffed[i];
             }
         }
 

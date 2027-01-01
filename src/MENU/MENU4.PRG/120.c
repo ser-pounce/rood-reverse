@@ -40,8 +40,8 @@ static void drawWeaponInfo(vs_Weapon* weapon)
     if (weapon->blade.id != 0) {
         int i;
 
-        vs_battle_memcpy(vs_mainMenu_equipmentStats, &weapon->classAffinityCurrent,
-            sizeof weapon->classAffinityCurrent);
+        vs_battle_memcpy(vs_mainMenu_equipmentStats, &weapon->classAffinity,
+            sizeof weapon->classAffinity);
         vs_battle_memcpy(vs_mainMenu_equipmentStats + 48, &weapon->classAffinityBaseline,
             sizeof weapon->classAffinityBaseline);
 
@@ -80,8 +80,8 @@ static void drawShieldInfo(vs_Shield* shield)
     if (shield->base.id != 0) {
         int i;
 
-        vs_battle_memcpy(vs_mainMenu_equipmentStats, &shield->classAffinityCurrent,
-            sizeof shield->classAffinityCurrent);
+        vs_battle_memcpy(vs_mainMenu_equipmentStats, &shield->classAffinity,
+            sizeof shield->classAffinity);
         vs_battle_memcpy(vs_mainMenu_equipmentStats + 48, &shield->classAffinityBaseline,
             sizeof shield->classAffinityBaseline);
 
@@ -115,8 +115,8 @@ static void drawArmorInfo(vs_Armor* armor)
     if (armor->armor.id != 0) {
         int i;
 
-        vs_battle_memcpy(vs_mainMenu_equipmentStats, &armor->classAffinityCurrent,
-            sizeof armor->classAffinityCurrent);
+        vs_battle_memcpy(vs_mainMenu_equipmentStats, &armor->classAffinity,
+            sizeof armor->classAffinity);
         vs_battle_memcpy(vs_mainMenu_equipmentStats + 48, &armor->classAffinityBaseline,
             sizeof armor->classAffinityBaseline);
 

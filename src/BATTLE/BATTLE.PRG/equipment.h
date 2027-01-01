@@ -4,14 +4,20 @@
 #include <libgte.h>
 
 typedef struct {
-    /* 0x00 */ short class[2][8];
-    /* 0x20 */ short affinity[2][8];
+    /* 0x00 */ short buffed[8];
+    /* 0x10 */ short unbuffed[8];
+    /* 0x20 */
+} vs_BuffableValues;
+
+typedef struct {
+    /* 0x00 */ vs_BuffableValues class;
+    /* 0x20 */ vs_BuffableValues affinity;
     /* 0x40 */
-} vs_ClassAffinityCurrent;
+} vs_ClassAffinity;
 
 typedef struct {
     /* 0x00 */ short class[8];
-    /* 0x10 */ u_short affinity[8];
+    /* 0x10 */ short affinity[8];
     /* 0x20 */
 } vs_ClassAffinityBaseline;
 
@@ -66,7 +72,7 @@ typedef struct {
     /* 0x120 */ short currentAgility;
     /* 0x122 */ u_short baseAgility;
     /* 0x124 */ vs_Range range;
-    /* 0x128 */ vs_ClassAffinityCurrent classAffinityCurrent;
+    /* 0x128 */ vs_ClassAffinity classAffinity;
     /* 0x168 */ short affinityBuff[8];
     /* 0x178 */ vs_ClassAffinityBaseline classAffinityBaseline;
     /* 0x198 */
@@ -91,7 +97,7 @@ typedef struct {
     /* 0x0EC */ short currentAgility;
     /* 0x0EE */ u_short baseAgility;
     /* 0x0F0 */ char types[4];
-    /* 0x0F4 */ vs_ClassAffinityCurrent classAffinityCurrent;
+    /* 0x0F4 */ vs_ClassAffinity classAffinity;
     /* 0x134 */ short affinityBuff[8];
     /* 0x144 */ vs_ClassAffinityBaseline classAffinityBaseline;
     /* 0x164 */
@@ -108,7 +114,7 @@ typedef struct {
     /* 0x3C */ short currentAgility;
     /* 0x3E */ u_short baseAgility;
     /* 0x40 */ u_short types[4];
-    /* 0x48 */ vs_ClassAffinityCurrent classAffinityCurrent;
+    /* 0x48 */ vs_ClassAffinity classAffinity;
     /* 0x88 */ short affinityBuff[8];
     /* 0x98 */ char dropRate;
     /* 0x99 */ char unk99;

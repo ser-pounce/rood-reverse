@@ -721,9 +721,9 @@ static int getWeaponStatValue(int stat, vs_Weapon* weapon)
         return weapon->currentAgility;
     default:
         if (stat >= 17) {
-            return weapon->classAffinityCurrent.affinity[0][stat - 17];
+            return weapon->classAffinity.affinity.buffed[stat - 17];
         }
-        return weapon->classAffinityCurrent.class[0][stat - 11];
+        return weapon->classAffinity.class.buffed[stat - 11];
     }
 }
 
@@ -812,14 +812,14 @@ static int getShieldStatValue(int stat, vs_Shield* shield)
         return shield->currentAgility;
     default:
         if (stat < 33) {
-            return shield->classAffinityCurrent.class[0][stat - 27];
+            return shield->classAffinity.class.buffed[stat - 27];
         }
 
         if (stat > 39) {
             return shield->types[stat - 39];
         }
 
-        return shield->classAffinityCurrent.affinity[0][stat - 33];
+        return shield->classAffinity.affinity.buffed[stat - 33];
     }
 }
 

@@ -379,8 +379,8 @@ void vs_mainMenu_setStatsFromWeapon(int weaponIndex)
                 &vs_menuD_containerData->data);
         }
 
-        vs_battle_memcpy(vs_mainMenu_equipmentStats, &weapon->classAffinityCurrent,
-            sizeof weapon->classAffinityCurrent);
+        vs_battle_memcpy(vs_mainMenu_equipmentStats, &weapon->classAffinity,
+            sizeof weapon->classAffinity);
 
         for (i = 0; i < 4; ++i) {
             vs_mainMenu_equipmentStats[32 + i] = weapon->grip.types[i];
@@ -463,7 +463,7 @@ void vs_mainMenu_setStatsFromShield(int shieldIndex)
                 &vs_menuD_containerData->data);
         }
 
-        vs_battle_memcpy(vs_mainMenu_equipmentStats, &shield->classAffinityCurrent, 0x40);
+        vs_battle_memcpy(vs_mainMenu_equipmentStats, &shield->classAffinity, 0x40);
 
         for (i = 0; i < 4; ++i) {
             vs_mainMenu_equipmentStats[32 + i] = shield->types[i];
@@ -506,7 +506,7 @@ void vs_mainMenu_setStatsFromArmor(int armorIndex)
 
         isAccessory = armor->armor.category == 7;
 
-        vs_battle_memcpy(vs_mainMenu_equipmentStats, &armor->classAffinityCurrent, 0x40);
+        vs_battle_memcpy(vs_mainMenu_equipmentStats, &armor->classAffinity, 0x40);
 
         for (i = 0; i < 4; ++i) {
             vs_mainMenu_equipmentStats[32 + i] = armor->types[i];

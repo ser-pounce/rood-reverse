@@ -42,7 +42,7 @@ vs_MenuItem* vs_mainMenu_initWeaponDetailsRow(int row, int weaponIndex, int slid
             int gem;
 
             menuText[1] = NULL;
-            rowType = 0x58000000;
+            rowType = menuRowIconGem;
             menuText[0] = (char*)&vs_mainMenu_itemHelp[VS_ITEMHELP_BIN_OFFSET_none];
             gem = weapon->gems[xOffset];
 
@@ -94,7 +94,7 @@ vs_MenuItem* vs_mainMenu_initShieldDetailsRow(int row, int shieldIndex, int slid
         char gem;
 
         menuText[1] = 0;
-        rowType = 0x58000000;
+        rowType = menuRowIconGem;
         menuText[0] = (char*)&vs_mainMenu_itemHelp[0x0340B];
         gem = shield->gems[xOffset];
 
@@ -166,7 +166,7 @@ void vs_mainMenu_setWeaponRow(
         (char*)&vs_mainMenu_itemHelp[VS_ITEMHELP_BIN_OFFSET_weaponDescTemplate]);
 
     menuText[1] = buf;
-    *rowType = (blade->category << 0x1A) + (blade->material << 0x10);
+    *rowType = menuRowIcon(blade->category) + (blade->material << 0x10);
 }
 
 void vs_mainMenu_setWeaponRowFromInventory(
@@ -206,7 +206,7 @@ void vs_mainMenu_setBladeRow(
 
     menuText[0] = vs_mainMenu_itemNames[blade->id + VS_ITEMNAME_BIN_INDEX_item0];
     menuText[1] = buf;
-    *rowType = (blade->category << 0x1A) + (blade->material << 0x10);
+    *rowType = menuRowIcon(blade->category) + (blade->material << 0x10);
 }
 
 void vs_mainMenu_setGripRow(
@@ -223,7 +223,7 @@ void vs_mainMenu_setGripRow(
 
     menuText[0] = vs_mainMenu_itemNames[grip->id + VS_ITEMNAME_BIN_INDEX_item0];
     menuText[1] = buf;
-    *rowType = (grip->category + 0xA) << 0x1A;
+    *rowType = menuRowIcon(grip->category + mainMenuIconGripBase);
 }
 
 void vs_mainMenu_setShieldRow(
@@ -256,7 +256,7 @@ void vs_mainMenu_setShieldRow(
 
     menuText[0] = vs_mainMenu_itemNames[shieldBase->id + VS_ITEMNAME_BIN_INDEX_item0];
     menuText[1] = buf;
-    *rowType = (shieldBase->material << 0x10) + 0x3C000000;
+    *rowType = (shieldBase->material << 0x10) + menuRowIconShield;
 }
 
 void vs_mainMenu_setShieldRowFromInventory(
@@ -281,7 +281,8 @@ void vs_mainMenu_setArmorRow(
     vs_UiEquipment* armorBase = &armor->armor;
 
     menuText[0] = vs_mainMenu_itemNames[armorBase->id];
-    *rowType = ((armorBase->category + 14) << 0x1A) + (armorBase->material << 0x10);
+    *rowType = menuRowIcon(armorBase->category + mainMenuIconArmorBase)
+             + (armorBase->material << 0x10);
 
     if (armorBase->category == 7) {
         menuText[1] = (char*)&vs_mainMenu_itemHelp[vs_mainMenu_itemHelp
@@ -335,7 +336,7 @@ void vs_mainMenu_setGemRow(
 
     menuText[0] = vs_mainMenu_itemNames[gem->id];
     menuText[1] = buf;
-    *rowType = 0x58000000;
+    *rowType = menuRowIconGem;
 }
 
 void vs_mainMenu_setMiscRow(

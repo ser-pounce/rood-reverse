@@ -578,9 +578,18 @@ void vs_battle_saveEnemyState(int actorSlot, int hidden)
     state->tile = position.tile;
 }
 
-int insertCombatant(vs_Actor* actor)
+static inline void linkCombatant(vs_Actor* actor, int slot)
 {
+    if (slot != 0) {
+        actor->nextCombatant = vs_battle_actors[0]->nextCombatant;
+        vs_battle_actors[0]->nextCombatant = actor;
+    } else {
+        actor->nextCombatant = NULL;
+    }
+}
 
+static int insertCombatant(vs_Actor* actor)
+{
     if ((actor->role & actorRoleCombatant) && (actor->slot != 0)) {
         int i;
 
@@ -591,12 +600,7 @@ int insertCombatant(vs_Actor* actor)
             }
         }
 
-        if (actor->slot != 0) {
-            actor->nextCombatant = vs_battle_actors[0]->nextCombatant;
-            vs_battle_actors[0]->nextCombatant = actor;
-        } else {
-            actor->nextCombatant = NULL;
-        }
+        linkCombatant(actor, actor->slot);
 
         return 1;
     }
@@ -6449,12 +6453,7 @@ void func_800773BC(vs_Actor* arg0, int arg1, int arg2, int arg3, int arg4, int a
     func_800A0AFC(arg1, 0x9000, 0x12000);
     func_8009DF3C(arg1, actorPoseNone);
     if (arg0->role & actorRoleCombatant) {
-        if (arg1 != 0) {
-            arg0->nextCombatant = vs_battle_actors[0]->nextCombatant;
-            vs_battle_actors[0]->nextCombatant = arg0;
-        } else {
-            arg0->nextCombatant = NULL;
-        }
+        linkCombatant(arg0, arg1);
     }
     if (arg0->weaponDrawn & 1) {
         vs_battle_setActorFlags(arg1, 0x1846);

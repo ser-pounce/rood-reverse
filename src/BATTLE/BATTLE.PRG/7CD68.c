@@ -234,7 +234,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
         arg0->unk32 = D_80069C18[arg0->unk31];
     }
 
-    arg0->unk33 = arg1->unk0_7;
+    arg0->turnsToRetreat = arg1->turnsToRetreat;
     mode = actor->aiSpawnSettings.forcedActions;
     arg0->forceMagic = mode >> 1;
     arg0->forceAttack = mode & 1;

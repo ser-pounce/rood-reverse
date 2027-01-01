@@ -132,7 +132,7 @@ typedef struct {
     u_int unk0_0 : 2;
     u_int trackingSpeed : 2;
     u_int wanderPattern : 3;
-    u_int unk0_7 : 1;
+    u_int turnsToRetreat : 1;
     u_int unk0_8 : 2;
     u_int unk0_10 : 2;
     u_int unk0_12 : 1;

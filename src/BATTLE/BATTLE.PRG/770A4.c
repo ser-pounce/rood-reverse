@@ -1452,7 +1452,7 @@ int func_800E24EC(func_800E78F4_t* s, int option)
                 s->unk17C = model->unk0.position.vx;
                 s->unk180 = model->unk0.position.vz;
 
-                if (s->unk33) {
+                if (s->turnsToRetreat) {
                     s->unk1 = 1;
                     s->unk9 = 1;
                     s->unk158 = s->unk17C;

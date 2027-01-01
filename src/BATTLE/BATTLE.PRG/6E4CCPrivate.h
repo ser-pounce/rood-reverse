@@ -184,7 +184,7 @@ typedef struct func_800E78F4_t {
     u_char unk30;
     u_char unk31;
     u_char unk32;
-    u_char unk33;
+    u_char turnsToRetreat;
     vs_TilePosition unk34;
     vs_TilePosition unk38;
     vs_TilePosition unk3C;

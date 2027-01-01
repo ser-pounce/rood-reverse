@@ -152,7 +152,7 @@ static void drawAccessoryInfo(vs_Accessory* accessory)
 
     vs_mainMenu_resetStats();
 
-    if (accessory->accessory.id != 0) {
+    if (accessory->base.id != 0) {
         int i;
         for (i = 0; i < 16; ++i) {
             vs_mainMenu_equipmentStats[i] = accessory->classes[i & 7];
@@ -1135,7 +1135,7 @@ static int getLimbCount(int actor)
 static int getEquipmentListRowCount(void)
 {
     return getLimbCount(selectedActor - 1) + 2
-         + (vs_battle_actors[selectedActor - 1]->stats->accessory.accessory.id != 0);
+         + (vs_battle_actors[selectedActor - 1]->stats->accessory.base.id != 0);
 }
 
 enum renderLimbUiState { renderLimbUiNone, renderLimbUiInit };

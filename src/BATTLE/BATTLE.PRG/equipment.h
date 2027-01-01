@@ -116,7 +116,7 @@ typedef struct {
 } vs_Armor;
 
 typedef struct {
-    vs_Equipment accessory;
+    vs_Equipment base;
     short currentStr;
     short currentInt;
     short currentAgility;

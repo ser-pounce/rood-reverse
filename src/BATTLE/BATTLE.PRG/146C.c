@@ -779,7 +779,7 @@ void applyAccessoryStats(vs_Accessory* target, vs_AccessoryData* source)
 {
     int i;
 
-    vs_main_memcpy(target, &source->equip, sizeof target->accessory);
+    vs_main_memcpy(target, &source->equip, sizeof target->base);
 
     target->currentStr = source->equip.strength;
     target->currentInt = source->equip.intelligence;
@@ -1287,8 +1287,8 @@ void vs_battle_copyArmorStats(vs_InventoryArmor* target, vs_Armor* source)
 
 void vs_battle_copyAccessoryStats(vs_InventoryArmor* target, vs_Accessory* source)
 {
-    if (source->accessory.id != 0) {
-        copyEquipmentStats(target, &source->accessory);
+    if (source->base.id != 0) {
+        copyEquipmentStats(target, &source->base);
     }
 }
 
@@ -1336,11 +1336,11 @@ int dropShieldRand(vs_LootedShield* looted, vs_Shield* shield)
     return 0;
 }
 
-int dropAccessoryRand(LootedAccessory* looted, vs_Accessory* base)
+int dropAccessoryRand(LootedAccessory* looted, vs_Accessory* accessory)
 {
-    if (vs_main_getRand(0xFF) < base->dropRate) {
+    if (vs_main_getRand(0xFF) < accessory->dropRate) {
 
-        copyEquipmentStats(&looted->accessory, &base->accessory);
+        copyEquipmentStats(&looted->accessory, &accessory->base);
 
         looted->difficultyFlags = 3;
         return 1;

@@ -106,7 +106,7 @@ int func_800DB4AC(func_800E78F4_t* arg0, int arg1)
         break;
 
     case 5:
-        waypoints = D_800F58D8[arg0->unk101].unk0;
+        waypoints = patrolRoutes[arg0->patrolRoute].unk0;
         best = -1;
         nearest = -1;
 
@@ -138,7 +138,7 @@ int func_800DB4AC(func_800E78F4_t* arg0, int arg1)
 
 void func_800DB5B0(func_800E78F4_t* arg0)
 {
-    func_800DB5B8(arg0, arg0->unkCC, arg0->unkC8);
+    func_800DB5B8(arg0, arg0->homeTile, arg0->wanderRadius);
 }
 
 void func_800DB5B8(func_800E78F4_t* arg0, vs_TilePosition arg1, int arg2)
@@ -165,7 +165,7 @@ void func_800DB5FC(func_800E78F4_t* arg0)
 
 int func_800DB61C(func_800E78F4_t* arg0, int arg1)
 {
-    Actor* actor = vs_battle_actors[0];
+    vs_Actor* actor = vs_battle_actors[0];
     vs_ShpModel* entry;
     u_int sumX = 0;
     u_int sumZ = 0;
@@ -248,7 +248,7 @@ void func_800DB820(func_800E78F4_t* arg0)
         return;
     }
 
-    if (arg0->unk68 != NULL && arg0->unk68(arg0)) {
+    if (arg0->behavior != NULL && arg0->behavior(arg0)) {
         return;
     }
 
@@ -324,7 +324,7 @@ u_int func_800DB93C(
     return (result << 24) | (tileZ << 16) | tileX;
 }
 
-int func_800DBA4C(func_800E78F4_t* arg0)
+int standardBehavior(func_800E78F4_t* arg0)
 {
     if (arg0->unkE == 0) {
         return func_800DA1D4(arg0);
@@ -337,7 +337,7 @@ int func_800DBA4C(func_800E78F4_t* arg0)
     return 1;
 }
 
-int func_800DBA88(func_800E78F4_t* arg0)
+int closeRangeBehavior(func_800E78F4_t* arg0)
 {
     func_800DCAA0_t* target;
     int distance;
@@ -373,7 +373,7 @@ int func_800DBA88(func_800E78F4_t* arg0)
 
 int func_800DBB2C(func_800E78F4_t* arg0, vs_TilePosition* arg1, int arg2)
 {
-    Actor* actor = vs_battle_actors[0];
+    vs_Actor* actor = vs_battle_actors[0];
 
     do {
         if ((actor->slot != arg0->unk88) && (arg0->unk1A4[actor->slot].unk0_6 == arg2)) {
@@ -389,7 +389,7 @@ int func_800DBB2C(func_800E78F4_t* arg0, vs_TilePosition* arg1, int arg2)
     return -1;
 }
 
-int func_800DBB98(func_800E78F4_t* arg0)
+int seekAllyBehavior(func_800E78F4_t* arg0)
 {
     vs_TilePosition tile;
     int actorSlot;
@@ -414,7 +414,7 @@ int func_800DBB98(func_800E78F4_t* arg0)
     return 1;
 }
 
-int D_800DBC0C(func_800E78F4_t* arg0)
+int chasePlayerBehavior(func_800E78F4_t* arg0)
 {
     int result;
 
@@ -463,12 +463,12 @@ int func_800DBCB4(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 
 int func_800DBCEC(func_800E78F4_t* arg0, int arg1)
 {
-    Actor* actor;
+    vs_Actor* actor;
 
     // Potential bug in original, needs investigating.
     // The walk starts at vs_battle_actors itself, so the first pass reads the array as an
     // actor and uses vs_battle_actors[1] as its slot.
-    for (actor = (Actor*)vs_battle_actors; actor != NULL; actor = actor->next) {
+    for (actor = (vs_Actor*)vs_battle_actors; actor != NULL; actor = actor->next) {
         if (arg0->unk1A4[actor->slot].unk0_6 == 3
             && func_800E45F4(vs_battle_shpModels[actor->slot]->unk0.currentTile,
                    vs_battle_cubes[arg1]->unk0.currentTile)
@@ -544,11 +544,11 @@ VS_HIDDEN(func_800DB7B4);
 VS_HIDDEN(func_800DB820);
 VS_HIDDEN(func_800DB8AC);
 VS_HIDDEN(func_800DB93C);
-VS_HIDDEN(func_800DBA4C);
-VS_HIDDEN(func_800DBA88);
+VS_HIDDEN(standardBehavior);
+VS_HIDDEN(closeRangeBehavior);
 VS_HIDDEN(func_800DBB2C);
-VS_HIDDEN(func_800DBB98);
-VS_HIDDEN(D_800DBC0C);
+VS_HIDDEN(seekAllyBehavior);
+VS_HIDDEN(chasePlayerBehavior);
 VS_HIDDEN(func_800DBC60);
 VS_HIDDEN(func_800DBCB4);
 VS_HIDDEN(func_800DBD80);

@@ -722,8 +722,8 @@ alabel func_800E6F9C
     lui        $at, %hi(D_800F58C0)
     sw         $v0, %lo(D_800F58C0)($at)
     addu       $v0, 0x400
-    lui        $at, %hi(D_800F58D8)
-    sw         $v0, %lo(D_800F58D8)($at)
+    lui        $at, %hi(patrolRoutes)
+    sw         $v0, %lo(patrolRoutes)($at)
     addu       $v0, 0x40
     lui        $at, %hi(D_800F58C8)
     sw         $v0, %lo(D_800F58C8)($at)

@@ -21,7 +21,7 @@ void func_800E6F1C(void);
 void func_800E6F9C(void);
 void restoreAiState(void);
 void func_800E7370(func_800E78F4_t*);
-void func_800E7454(Actor*);
+void func_800E7454(vs_Actor*);
 int func_800E75EC(void);
 void func_800E7608(int);
 void func_800E7660(func_800E78F4_t*);

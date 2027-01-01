@@ -218,7 +218,7 @@ int vs_menu9_parseZudFile(void)
         slot.dataType = objectDataParseShp;
         slot.index = 1;
         slot.dataAddr = zudData->shpOffset + (u_long)zudData;
-        slot.modelId = zudData->characterId;
+        slot.fileId = zudData->characterId;
         slot.unk4 = zudBuffer;
         slot.param.actorSlot = actorSlotNone;
         slot.variant = paletteFlag & 1;
@@ -228,7 +228,7 @@ int vs_menu9_parseZudFile(void)
         if (modelVariant != 0) {
             slot.dataType = objectDataLoadShp;
             slot.index = 16;
-            slot.modelId = variantMap[modelVariant];
+            slot.fileId = variantMap[modelVariant];
             slot.unk4 = zudBuffer + sizeof(vs_ShpModel);
             slot.param.actorSlot = 1;
             slot.unk11 = 0xFC;
@@ -240,7 +240,7 @@ int vs_menu9_parseZudFile(void)
                 slot.dataType = objectDataParseWep;
                 slot.index = 2;
                 slot.dataAddr = zudData->weaponWepOffset + (u_long)zudData;
-                slot.modelId = zudData->weapon;
+                slot.fileId = zudData->weapon;
                 slot.unk4 = zudBuffer + sizeof(vs_ShpModel);
                 slot.param.actorSlot = 1;
                 slot.unk11 = 0xF0;
@@ -252,7 +252,7 @@ int vs_menu9_parseZudFile(void)
                 slot.dataType = objectDataParseWep;
                 slot.index = 3;
                 slot.dataAddr = zudData->shieldWepOffset + (u_long)zudData;
-                slot.modelId = zudData->shield;
+                slot.fileId = zudData->shield;
                 slot.unk4 = zudBuffer + sizeof(vs_ShpModel) + sizeof(vs_WepModel);
                 slot.param.actorSlot = 1;
                 slot.unk11 = 0xF1;
@@ -266,7 +266,7 @@ int vs_menu9_parseZudFile(void)
             slot.index = 1;
             slot.dataAddr = zudData->battleSeqOffset + (u_long)zudData;
             slot.param.seqType = seqTypeActor;
-            slot.modelId = zudData->unk2;
+            slot.fileId = zudData->unk2;
             vs_battle_populateDataSlot(&slot);
         }
 
@@ -275,7 +275,7 @@ int vs_menu9_parseZudFile(void)
             slot.index = 1;
             slot.dataAddr = zudData->commonSeqOffset + (u_long)zudData;
             slot.param.seqType = seqTypeActor;
-            slot.modelId = 0;
+            slot.fileId = 0;
             vs_battle_populateDataSlot(&slot);
         }
         return 1;

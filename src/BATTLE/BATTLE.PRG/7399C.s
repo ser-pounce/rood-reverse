@@ -55,7 +55,7 @@ glabel func_800DC210
     li         $v0, 0x1
     sb         $v0, 0x13($s0)
     lw         $v1, 0x68($s0)
-    la         $v0, D_800DBC0C
+    la         $v0, chasePlayerBehavior
     lbu        $a0, 0x88($s0)
     sw         $v0, 0x68($s0)
     sw         $v1, 0x6C($s0)

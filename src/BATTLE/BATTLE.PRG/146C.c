@@ -306,7 +306,7 @@ CameraTransition* vs_battle_cameraTransition;
 int D_800F1908;
 int D_800F190C;
 D_800F1910_t D_800F1910;
-Actor* vs_battle_actors[16];
+vs_Actor* vs_battle_actors[16];
 int D_800F1968;
 u_int D_800F196C;
 DR_STP D_800F1970[2];
@@ -316,7 +316,7 @@ u_char D_800F19A8[32];
 int firstPersonRendering;
 D_800F19CC_t* D_800F19CC;
 SphericalCamera vs_battle_cameraCurrentSpherical;
-Actor* vs_battle_characterState;
+vs_Actor* vs_battle_player;
 u_int D_800F1A00;
 u_int D_800F1A04;
 u_int lastValue;
@@ -432,7 +432,7 @@ void func_80069D14(void)
 
     for (i = 0; i < 16; ++i) {
 
-        Actor* actor = vs_battle_actors[i];
+        vs_Actor* actor = vs_battle_actors[i];
 
         if ((actor != NULL) && (actor->commandState == commandStatePending)
             && (vs_battle_actors[i]->command == actorCommandLimbAction)) {
@@ -540,7 +540,7 @@ void vs_battle_saveEnemyState(int actorSlot, int hidden)
     int i;
     vs_SavedEnemyState* state;
     vs_ActorStats const* stats;
-    Actor const* actor = vs_battle_actors[actorSlot];
+    vs_Actor const* actor = vs_battle_actors[actorSlot];
 
     if ((actor == NULL) || (actor->spawnIndex == actorSpawnIndexNone)) {
         return;
@@ -578,7 +578,7 @@ void vs_battle_saveEnemyState(int actorSlot, int hidden)
     state->tile = position.tile;
 }
 
-int insertCombatant(Actor* actor)
+int insertCombatant(vs_Actor* actor)
 {
 
     if ((actor->role & actorRoleCombatant) && (actor->slot != 0)) {
@@ -603,7 +603,7 @@ int insertCombatant(Actor* actor)
     return 0;
 }
 
-int removeCombatant(Actor* actor)
+int removeCombatant(vs_Actor* actor)
 {
     if (actor->slot != 0) {
         int i;
@@ -626,7 +626,7 @@ int removeActorBySlot(u_int actorSlot, int arg1)
 
     if (actorSlot < 16) {
 
-        Actor* actor = vs_battle_actors[actorSlot];
+        vs_Actor* actor = vs_battle_actors[actorSlot];
 
         if (actor != NULL) {
 
@@ -1045,7 +1045,7 @@ void vs_battle_nop0(UNUSED vs_ActorStats* _) { }
 
 void func_8006B214(void)
 {
-    vs_ActorStats* stats = vs_battle_characterState->stats;
+    vs_ActorStats* stats = vs_battle_player->stats;
 
     if (stats->statuses & 0x100000) {
         func_80093FEC(stats->actorSlot, 0, 0x100000, 1);
@@ -1055,7 +1055,7 @@ void func_8006B214(void)
 
 void func_8006B270(void)
 {
-    vs_ActorStats* stats = vs_battle_characterState->stats;
+    vs_ActorStats* stats = vs_battle_player->stats;
 
     if (stats->statuses & 0x01E00000) {
         func_80093FEC(stats->actorSlot, 0, stats->statuses & 0x01E00000, 1);
@@ -1065,7 +1065,7 @@ void func_8006B270(void)
 
 void func_8006B2D4(void)
 {
-    vs_ActorStats* stats = vs_battle_characterState->stats;
+    vs_ActorStats* stats = vs_battle_player->stats;
 
     if (stats->statuses & 0x1E000000) {
         func_80093FEC(stats->actorSlot, 0, stats->statuses & 0x1E000000, 1);
@@ -1077,17 +1077,17 @@ void vs_battle_equipWeapon(vs_InventoryWeapon* weapon)
 {
     vs_ActorStats* stats;
 
-    vs_battle_applyWeapon(&vs_battle_characterState->stats->weapon, weapon);
-    vs_battle_nop0(vs_battle_characterState->stats);
+    vs_battle_applyWeapon(&vs_battle_player->stats->weapon, weapon);
+    vs_battle_nop0(vs_battle_player->stats);
 
     if (weapon == NULL) {
-        vs_battle_characterState->equippedWeaponCategory = 10;
+        vs_battle_player->equippedWeaponCategory = 10;
     } else {
-        vs_battle_characterState->equippedWeaponCategory =
+        vs_battle_player->equippedWeaponCategory =
             vs_main_inventory.blades[weapon->blade - 1].category;
     }
 
-    stats = vs_battle_characterState->stats;
+    stats = vs_battle_player->stats;
     stats->currentRange.x = stats->weapon.range.x + stats->reach;
     stats->currentRange.y = stats->weapon.range.y + stats->reach;
     stats->currentRange.z = stats->weapon.range.z + stats->reach;
@@ -1100,24 +1100,24 @@ void vs_battle_equipWeapon(vs_InventoryWeapon* weapon)
 
 void vs_battle_equipShield(vs_InventoryShield* shield)
 {
-    vs_battle_applyShield(&vs_battle_characterState->stats->shield, shield);
-    vs_battle_nop0(vs_battle_characterState->stats);
+    vs_battle_applyShield(&vs_battle_player->stats->shield, shield);
+    vs_battle_nop0(vs_battle_player->stats);
     func_8006B214();
     func_8006B2D4();
 }
 
 void vs_battle_equipArmor(int bodyPart, vs_InventoryArmor* armor)
 {
-    vs_battle_applyArmor(&vs_battle_characterState->stats->limbs[bodyPart].armor, armor);
-    vs_battle_nop0(vs_battle_characterState->stats);
+    vs_battle_applyArmor(&vs_battle_player->stats->limbs[bodyPart].armor, armor);
+    vs_battle_nop0(vs_battle_player->stats);
     func_8006B214();
     func_8006B2D4();
 }
 
 void vs_battle_equipAccessory(vs_InventoryArmor* accessory)
 {
-    vs_battle_applyAccessory(&vs_battle_characterState->stats->accessory, accessory);
-    vs_battle_nop0(vs_battle_characterState->stats);
+    vs_battle_applyAccessory(&vs_battle_player->stats->accessory, accessory);
+    vs_battle_nop0(vs_battle_player->stats);
     func_8006B214();
     func_8006B2D4();
 }
@@ -1401,7 +1401,7 @@ int dropMiscRand(vs_Loot* looted, UiMiscRand* base)
     return 0;
 }
 
-void dropLoot(Actor* enemy)
+void dropLoot(vs_Actor* enemy)
 {
     int i;
     vs_ActorStats* stats = enemy->stats;
@@ -1453,7 +1453,7 @@ void dropLoot(Actor* enemy)
     vs_main_freeHeapR(lootList);
 }
 
-void updateEnemyKills(Actor* enemy)
+void updateEnemyKills(vs_Actor* enemy)
 {
     u_int actorTypeId = enemy->actorTypeId;
 
@@ -1489,7 +1489,7 @@ void updateEnemyKills(Actor* enemy)
 
 void updateWeaponKillStreak(UNUSED int arg0)
 {
-    vs_ActorStats* stats = vs_battle_characterState->stats;
+    vs_ActorStats* stats = vs_battle_player->stats;
 
     if (D_800F19CC->unk8.actionIndex >= 40) {
         return;
@@ -1507,7 +1507,7 @@ void updateWeaponKillStreak(UNUSED int arg0)
 
 void enemyDefeated(int arg0, int actorSlot, int arg2)
 {
-    Actor* enemy = vs_battle_actors[actorSlot];
+    vs_Actor* enemy = vs_battle_actors[actorSlot];
 
     if ((enemy->spawnIndex == actorSpawnIndexNone) || (enemy->defeated != 0)) {
         return;
@@ -2595,7 +2595,7 @@ int func_8006E7F0(void)
 
     vs_battle_getActorPosition(0, &position);
     updateCulledGeometry(0, &position.tile);
-    stats = vs_battle_characterState->stats;
+    stats = vs_battle_player->stats;
     temp_s1 = vs_battle_getActorFlags(0);
 
     if (((vs_battle_screenTransitionStep - 1) < 2U)
@@ -3028,7 +3028,7 @@ int isArtOrAbilityUnlocked(void)
     u_int artsLearned;
 
     unlockBattleAbility = 0;
-    category = vs_battle_characterState->equippedWeaponCategory % 10;
+    category = vs_battle_player->equippedWeaponCategory % 10;
     artsLearned = vs_main_artsStatus.artsLearned[category];
     unlockArt = 0;
 
@@ -3342,7 +3342,7 @@ void func_800704D8(void)
     D_800F196C = 5;
     D_800F19CC->unk8.actionIndex = 0;
     cameraMode = 1;
-    func_800CB660((vs_battle_characterState->weaponDrawn & 1) | 2);
+    func_800CB660((vs_battle_player->weaponDrawn & 1) | 2);
     func_800CAB40();
     func_8006C39C();
 }
@@ -3609,18 +3609,17 @@ void func_80070F28(int arg0)
         && (vs_battle_actors[D_800F19CC->unk8.targetEffects[0].affected.actor.slot]
                 ->spawnIndex
             != actorSpawnIndexNone)) {
-        if (vs_battle_characterState->equippedWeaponCategory == 0xA) {
+        if (vs_battle_player->equippedWeaponCategory == 0xA) {
 
             if (vs_main_scoredata.weaponAttacks[0] <= 0xFFFEU) {
                 ++vs_main_scoredata.weaponAttacks[0];
             }
 
         } else {
-            if (vs_main_scoredata
-                    .weaponAttacks[vs_battle_characterState->equippedWeaponCategory]
+            if (vs_main_scoredata.weaponAttacks[vs_battle_player->equippedWeaponCategory]
                 <= 0xFFFEU) {
                 ++vs_main_scoredata
-                      .weaponAttacks[vs_battle_characterState->equippedWeaponCategory];
+                      .weaponAttacks[vs_battle_player->equippedWeaponCategory];
             }
         }
     }
@@ -3690,7 +3689,7 @@ void func_8007138C(void)
 
     D_800F19CC->battleAbilityInputSuccessful = 0;
 
-    if (vs_battle_characterState->stats->statuses & 0x8000) {
+    if (vs_battle_player->stats->statuses & 0x8000) {
         D_800F19CC->battleAbilityInputAttempted = 1;
     } else {
         D_800F19CC->battleAbilityInputAttempted = 0;
@@ -3830,27 +3829,27 @@ void func_8007138C(void)
     func_800CF0E8(&request, mode, action->unk2);
 
     if (action->actionIndex >= 141 && action->actionIndex < 224) {
-        Actor* actor = vs_battle_actors[action->sourceEffects.affected.actor.slot];
+        vs_Actor* actor = vs_battle_actors[action->sourceEffects.affected.actor.slot];
 
         object.dataType = objectDataLoadSeq;
         object.index = action->sourceEffects.affected.actor.slot;
-        object.modelId = 0;
+        object.fileId = 0;
 
         if (action->actionIndex < 184) {
             object.param.seqType = seqTypeSpecialAttack;
-            object.modelId = actor->stats
-                                 ->limbActions[actor->commandArgs.limbAction.limb]
-                                              [actor->commandArgs.limbAction.actionSlot]
-                                 .spSeqId;
+            object.fileId = actor->stats
+                                ->limbActions[actor->commandArgs.limbAction.limb]
+                                             [actor->commandArgs.limbAction.actionSlot]
+                                .spSeqId;
         } else if (object.index) {
             object.param.seqType = seqTypeSpecialAttack;
-            object.modelId = actor->stats
-                                 ->limbActions[actor->commandArgs.limbAction.limb]
-                                              [actor->commandArgs.limbAction.actionSlot]
-                                 .spSeqId;
+            object.fileId = actor->stats
+                                ->limbActions[actor->commandArgs.limbAction.limb]
+                                             [actor->commandArgs.limbAction.actionSlot]
+                                .spSeqId;
         } else {
             object.param.seqType = seqTypeBreakArt;
-            object.modelId = (action->actionIndex - 184) % 4;
+            object.fileId = (action->actionIndex - 184) % 4;
         }
 
         object.material = actor->equippedWeaponCategory;
@@ -4300,7 +4299,7 @@ void func_80072EC4(int arg0, int arg1)
 {
     int i;
     u_int temp_v0;
-    Actor* temp_a0;
+    vs_Actor* temp_a0;
 
     D_800F196C = 2;
     vs_main_bzero(&D_800F19CC->unk8, 0x84C);
@@ -4482,7 +4481,7 @@ void func_8007357C(UNUSED int arg0, UNUSED int arg1)
 {
     D_800F196C = 5;
     cameraMode = 1;
-    func_800CB660((vs_battle_characterState->weaponDrawn & 1) | 2);
+    func_800CB660((vs_battle_player->weaponDrawn & 1) | 2);
     func_8006C39C();
 }
 
@@ -4498,7 +4497,7 @@ void func_800735F8(vs_MenuResult* arg0)
     vs_ActorPosition sp18;
 
     func_8008B4C8(1);
-    func_800CB660(vs_battle_characterState->weaponDrawn & 1);
+    func_800CB660(vs_battle_player->weaponDrawn & 1);
 
     switch (arg0->result) {
     case 5:
@@ -4514,8 +4513,8 @@ void func_800735F8(vs_MenuResult* arg0)
         vs_battle_setStateFlag(0xB7, 1);
         func_8007C694(arg0->params.teleport.roomId, arg0->params.teleport.tileX,
             arg0->params.teleport.tileZ, 0, 8);
-        if (vs_battle_characterState->stats->currentMP >= arg0->params.teleport.mpCost) {
-            vs_battle_characterState->stats->currentMP -= arg0->params.teleport.mpCost;
+        if (vs_battle_player->stats->currentMP >= arg0->params.teleport.mpCost) {
+            vs_battle_player->stats->currentMP -= arg0->params.teleport.mpCost;
         }
         func_8009E070(0, NULL, 7);
         break;
@@ -4530,7 +4529,7 @@ void func_80073718(void)
 
     D_800F196C = 3;
     cameraMode = 2;
-    vs_battle_setStateFlag(savedWeaponDrawn, vs_battle_characterState->weaponDrawn & 1);
+    vs_battle_setStateFlag(savedWeaponDrawn, vs_battle_player->weaponDrawn & 1);
     vs_battle_setStateFlag(
         savedCameraFacing, (vs_battle_cameraCurrentSpherical.delta.pitch / 512) & 7);
     if (vs_battle_cameraCurrentSpherical.initialDistance == 0x600) {
@@ -5180,7 +5179,7 @@ int func_80074BAC(int actorSlot, vs_ActorPosition* position)
     int actorOffset;
     int result = 0;
     MpdTile* cell;
-    Actor* actor;
+    vs_Actor* actor;
     int layer = (u_int)flags >> 14;
 
     layer &= 1;
@@ -5202,7 +5201,7 @@ int func_80074BAC(int actorSlot, vs_ActorPosition* position)
     }
 
     actorOffset = actorSlot * sizeof(*vs_battle_actors);
-    actor = *(Actor**)((char*)vs_battle_actors + actorOffset);
+    actor = *(vs_Actor**)((char*)vs_battle_actors + actorOffset);
 
     if (coordinates->tile.x != actor->currentTile.x
         || coordinates->tile.surface != actor->currentTile.surface
@@ -5348,7 +5347,7 @@ int func_800751B8(int arg0, vs_ActorPosition* arg1)
     int temp_s3;
     u_int temp_a2;
     u_int temp_v0;
-    Actor* temp_s0;
+    vs_Actor* temp_s0;
     vs_ActorPosition* s2 = arg1;
     UNUSED int _[4];
 
@@ -5408,7 +5407,7 @@ int func_800751B8(int arg0, vs_ActorPosition* arg1)
     return 0;
 }
 
-void func_800753F8(Actor* arg0, SVECTOR* arg1)
+void func_800753F8(vs_Actor* arg0, SVECTOR* arg1)
 {
     if (arg0->commandArgs.nudge.x < 0) {
         if (arg0->commandArgs.nudge.x >= -0x7FFF) {
@@ -5468,7 +5467,7 @@ int func_80075554(void)
         vs_ActorPosition position;
         vs_ActorPosition target;
         int state;
-        Actor* actor = vs_battle_actors[i];
+        vs_Actor* actor = vs_battle_actors[i];
         int angle;
 
         if (actor == NULL || (vs_battle_getActorFlags(i) & 0x1000000)) {
@@ -5558,7 +5557,7 @@ int func_80075554(void)
             state = 0;
             break;
         case actorCommandIdle:
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 func_8009E614(i);
             } else {
                 func_8009E5C4(i);
@@ -5582,7 +5581,7 @@ int func_80075554(void)
         case actorCommandMoveAtSpeed:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 func_800B64CC(i, actor->commandArgs.walk.direction,
                     actor->commandArgs.walk.speed << 12,
                     actor->commandArgs.walk.direction);
@@ -5608,7 +5607,7 @@ int func_80075554(void)
                 state = actor->stats->walkSpeed << 12;
             }
 
-            if (actor->targetActorSlot < actorTargetNone) {
+            if (actor->targetActorSlot < actorNone) {
                 vs_battle_getActorPosition(actor->targetActorSlot, &target);
                 angle = ratan2(target.position.vx - position.position.vx,
                             target.position.vz - position.position.vz)
@@ -5676,7 +5675,7 @@ int func_80075554(void)
         case actorCommandTeleportToTile:
             setActorLook(i, -2, NULL, -1);
 
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 angle = position.position.pad;
             } else {
                 vs_battle_getActorPosition(actor->targetActorSlot, &target);
@@ -5699,7 +5698,7 @@ int func_80075554(void)
 
             VectorNormalSS(&actor->commandArgs.direction, &offset);
 
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
                 vs_battle_getActorPosition(actor->targetActorSlot, &target);
@@ -5722,7 +5721,7 @@ int func_80075554(void)
 
             VectorNormalSS(&actor->commandArgs.direction, &offset);
 
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
                 vs_battle_getActorPosition(actor->targetActorSlot, &target);
@@ -5739,7 +5738,7 @@ int func_80075554(void)
             offset.vy = actor->commandArgs.point.y / ONE - position.position.vy;
             offset.vz = actor->commandArgs.point.z / ONE - position.position.vz;
 
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 angle = ratan2(offset.vx, offset.vz) + 0x800;
             } else {
                 vs_battle_getActorPosition(actor->targetActorSlot, &target);
@@ -5766,7 +5765,7 @@ int func_80075554(void)
             state = 0;
             break;
         case actorCommandTakeOff:
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 offset.vx = actor->commandArgs.position.vx / ONE - position.position.vx;
                 offset.vy = actor->commandArgs.position.vy / ONE - position.position.vy;
                 offset.vz = actor->commandArgs.position.vz / ONE - position.position.vz;
@@ -5782,7 +5781,7 @@ int func_80075554(void)
             state = commandStateExecuting;
             break;
         case actorCommandLand:
-            if (actor->targetActorSlot >= actorTargetNone) {
+            if (actor->targetActorSlot >= actorNone) {
                 offset.vx = actor->commandArgs.tileMove.tile.x / ONE - position.tile.x;
                 offset.vy = actor->commandArgs.tileMove.tile.surface / ONE
                           - position.tile.surface;
@@ -5930,7 +5929,7 @@ void func_8007647C(int arg0, int arg1)
 {
     int i;
 
-    Actor* temp_s1 = vs_battle_actors[arg0];
+    vs_Actor* temp_s1 = vs_battle_actors[arg0];
     vs_ActorStats* stats = temp_s1->stats;
 
     vs_main_bzero(stats, sizeof *stats);
@@ -5963,13 +5962,13 @@ void func_8007647C(int arg0, int arg1)
     stats->actorSlot = actorSlotNonCombatant;
 }
 
-Actor* func_800765B0(
+vs_Actor* func_800765B0(
     int index, int cubeType, vs_TilePosition* arg2, int material, int arg4)
 {
     vs_ObjectData objData;
     int i;
     int var_v1_2;
-    CubeActor_dat* temp_v0;
+    CubeActor* temp_v0;
 
     if (index == actorSlotNone) {
         for (i = 2; i < 16; ++i) {
@@ -5986,21 +5985,21 @@ Actor* func_800765B0(
 
     if (vs_battle_actors[index] == NULL) {
         temp_v0 = vs_main_allocHeap(sizeof *temp_v0);
-        vs_main_bzero(temp_v0, sizeof temp_v0->unk0);
-        temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
-        temp_v0->unk0.unk0.entity = &temp_v0->unk9B4.unk0;
-        temp_v0->unk0.unk0.shpId = 0xFE;
-        temp_v0->unk0.unk0.role = actorRoleModelOnly;
-        temp_v0->unk0.unk0.modelType = actorModelCube;
-        temp_v0->unk0.unk0.slot = index;
-        temp_v0->unk0.unk0.next = NULL;
-        temp_v0->unk0.unk0.scriptedDefeat = 0;
+        vs_main_bzero(temp_v0, sizeof temp_v0->actor + sizeof temp_v0->stats);
+        temp_v0->actor.stats = &temp_v0->stats;
+        temp_v0->actor.entity = &temp_v0->cube.unk0;
+        temp_v0->actor.shpId = 0xFE;
+        temp_v0->actor.role = actorRoleModelOnly;
+        temp_v0->actor.modelType = actorModelCube;
+        temp_v0->actor.slot = index;
+        temp_v0->actor.next = NULL;
+        temp_v0->actor.scriptedDefeat = 0;
         objData.dataType = objectDataCube;
         objData.index = index;
         objData.unkC = *arg2;
         objData.unkC.surface &= 1;
         var_v1_2 = cubeType;
-        objData.unk4 = temp_v0->unk0.unk0.entity;
+        objData.unk4 = temp_v0->actor.entity;
         objData.param.cubeType = cubeType;
         if (cubeType < 0) {
             var_v1_2 = cubeType + 0xFF;
@@ -6016,13 +6015,13 @@ Actor* func_800765B0(
             vs_main_gametimeUpdate(0);
         }
 
-        vs_battle_actors[index] = &temp_v0->unk0.unk0;
+        vs_battle_actors[index] = &temp_v0->actor;
 
         func_8007647C(index, cubeType);
-        func_800E6178(&temp_v0->unk0.unk0, -1);
+        func_800E6178(&temp_v0->actor, -1);
         vs_battle_setActorFlags(index, 0x1846);
 
-        return &temp_v0->unk0.unk0;
+        return &temp_v0->actor;
     }
     return NULL;
 }
@@ -6192,7 +6191,7 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
 
 void func_80076D50(u_int actorSlot, int arg1, int arg2, int arg3, int arg4)
 {
-    Actor* temp_s1 = vs_battle_actors[actorSlot];
+    vs_Actor* temp_s1 = vs_battle_actors[actorSlot];
     vs_ActorStats* stats = temp_s1->stats;
 
     temp_s1->slot = actorSlot;
@@ -6269,7 +6268,7 @@ void func_80076F24(
     int actorSlot, vs_CharInitData* arg1, int arg2, int arg3, int arg4, int arg5)
 {
     int temp_v1;
-    Actor* temp_s0;
+    vs_Actor* temp_s0;
     vs_ActorStats* stats;
 
     temp_s0 = vs_battle_actors[actorSlot];
@@ -6321,13 +6320,13 @@ void func_80076F24(
     func_80076784(actorSlot, stats, arg1, arg5);
 }
 
-int func_80077078(Actor* arg0, int index, int wepId, vs_TilePosition* arg3, int arg4)
+int func_80077078(vs_Actor* arg0, int index, int wepId, vs_TilePosition* arg3, int arg4)
 {
     vs_ObjectData sp10;
 
     sp10.dataType = objectDataLoadShp;
     sp10.index = index;
-    sp10.modelId = wepId;
+    sp10.fileId = wepId;
     sp10.unkC = *arg3;
     sp10.unk4 = arg0->entity;
     if (arg4 & 0x80) {
@@ -6341,13 +6340,13 @@ int func_80077078(Actor* arg0, int index, int wepId, vs_TilePosition* arg3, int 
     return vs_battle_populateDataSlot(&sp10);
 }
 
-void func_800770FC(UNUSED Actor* arg0, int arg1)
+void func_800770FC(UNUSED vs_Actor* arg0, int arg1)
 {
     vs_ObjectData sp10;
 
     sp10.dataType = objectDataLoadSeq;
     sp10.index = arg1;
-    sp10.modelId = 0;
+    sp10.fileId = 0;
     sp10.param.seqType = seqTypeActor;
     vs_battle_populateDataSlot(&sp10);
 }
@@ -6358,7 +6357,7 @@ void func_800770FC(UNUSED Actor* arg0, int arg1)
  * @param isShield 0 = blade model, 1 = shield model.
  */
 void setActorWeaponModel(
-    Actor* actor, int actorSlot, int wepId, int isShield, int material)
+    vs_Actor* actor, int actorSlot, int wepId, int isShield, int material)
 {
     vs_ObjectData sp10;
 
@@ -6368,7 +6367,7 @@ void setActorWeaponModel(
         if (wepId != 0) {
             sp10.dataType = objectDataLoadWep;
             sp10.index = temp_s0;
-            sp10.modelId = wepId;
+            sp10.fileId = wepId;
             sp10.unk4 = actor->attachmentBuffers[isShield];
             sp10.param.actorSlot = actorSlot;
             if (isShield == 0) {
@@ -6382,24 +6381,24 @@ void setActorWeaponModel(
     }
 }
 
-void func_800771E0(char* arg0, int arg1, int arg2, int arg3)
+void func_800771E0(vs_Actor* arg0, int arg1, int arg2, int arg3)
 {
     vs_ObjectData sp10;
 
     if (((arg2 != 0) || (arg1 >= 2)) && ((arg1 < 2) || ((arg3 & 3) == 1))) {
         sp10.dataType = objectDataLoadSeq;
         sp10.index = arg1;
-        sp10.modelId = arg0[37];
+        sp10.fileId = arg0->equippedWeaponCategory;
         sp10.param.seqType = seqTypeActor;
         vs_battle_populateDataSlot(&sp10);
     }
 }
 
-Actor_dat* func_80077240(int arg0, int arg1, int bladeWepId, int bladeMaterial,
+ShpActor* func_80077240(int arg0, int arg1, int bladeWepId, int bladeMaterial,
     int shieldWepId, int shieldMaterial, vs_TilePosition* arg6, int arg7)
 {
     int i;
-    Actor_dat* temp_v0;
+    ShpActor* temp_v0;
     UNUSED int _[6];
 
     if (vs_battle_actors[arg0] != NULL) {
@@ -6407,13 +6406,13 @@ Actor_dat* func_80077240(int arg0, int arg1, int bladeWepId, int bladeMaterial,
     }
     if (arg0 < 0xA) {
         temp_v0 = vs_main_allocHeap(sizeof *temp_v0);
-        vs_main_bzero(temp_v0, sizeof temp_v0->unk0);
+        vs_main_bzero(temp_v0, sizeof temp_v0->actor + sizeof temp_v0->stats);
         i = 0xA;
-        temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
-        temp_v0->unk0.unk0.modelType = actorModelShp;
-        temp_v0->unk0.unk0.entity = &temp_v0->unk9B4.unk0;
-        temp_v0->unk0.unk0.attachmentBuffers[0] = &temp_v0->unk22B4[0];
-        temp_v0->unk0.unk0.attachmentBuffers[1] = &temp_v0->unk22B4[1];
+        temp_v0->actor.stats = &temp_v0->stats;
+        temp_v0->actor.modelType = actorModelShp;
+        temp_v0->actor.entity = &temp_v0->model.unk0;
+        temp_v0->actor.attachmentBuffers[0] = &temp_v0->wepModels[0];
+        temp_v0->actor.attachmentBuffers[1] = &temp_v0->wepModels[1];
 
         if (bladeWepId != 0) {
             for (i = 1; i < 11; ++i) {
@@ -6423,23 +6422,22 @@ Actor_dat* func_80077240(int arg0, int arg1, int bladeWepId, int bladeMaterial,
             }
         }
 
-        temp_v0->unk0.unk0.equippedWeaponCategory = i;
+        temp_v0->actor.equippedWeaponCategory = i;
 
-        func_80077078(&temp_v0->unk0.unk0, arg0, arg1, arg6, arg7);
+        func_80077078(&temp_v0->actor, arg0, arg1, arg6, arg7);
         if (arg1 != 0x7F) {
-            func_800770FC(&temp_v0->unk0.unk0, arg0);
-            setActorWeaponModel(&temp_v0->unk0.unk0, arg0, bladeWepId, 0, bladeMaterial);
-            setActorWeaponModel(
-                &temp_v0->unk0.unk0, arg0, shieldWepId, 1, shieldMaterial);
-            func_800771E0((char*)&temp_v0->unk0, arg0,
-                temp_v0->unk0.unk0.equippedWeaponCategory, arg7);
+            func_800770FC(&temp_v0->actor, arg0);
+            setActorWeaponModel(&temp_v0->actor, arg0, bladeWepId, 0, bladeMaterial);
+            setActorWeaponModel(&temp_v0->actor, arg0, shieldWepId, 1, shieldMaterial);
+            func_800771E0(
+                &temp_v0->actor, arg0, temp_v0->actor.equippedWeaponCategory, arg7);
         }
         return temp_v0;
     }
     return NULL;
 }
 
-void func_800773BC(Actor* arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+void func_800773BC(vs_Actor* arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
     vs_battle_setActorAnimation(arg1, 0, 0, 0);
     vs_battle_setActorFlags(arg1, 0x1847);
@@ -6464,10 +6462,10 @@ void func_800773BC(Actor* arg0, int arg1, int arg2, int arg3, int arg4, int arg5
     func_800E6178(arg0, -1);
 }
 
-Actor* func_800774FC(int arg0, int arg1, int bladeWepId, int bladeMaterial,
+vs_Actor* func_800774FC(int arg0, int arg1, int bladeWepId, int bladeMaterial,
     int shieldWepId, int shieldMaterial, vs_TilePosition* arg6, int arg7)
 {
-    Actor* temp_v0 = (Actor*)func_80077240(
+    vs_Actor* temp_v0 = (vs_Actor*)func_80077240(
         arg0, arg1, bladeWepId, bladeMaterial, shieldWepId, shieldMaterial, arg6, arg7);
     if (temp_v0 != NULL) {
         while (vs_battle_getEmptyObjectDataSlot() != 0) {
@@ -6480,11 +6478,11 @@ Actor* func_800774FC(int arg0, int arg1, int bladeWepId, int bladeMaterial,
     return 0;
 }
 
-Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int flags)
+vs_Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int flags)
 {
     vs_ObjectData object;
     vs_CdFile file;
-    Actor* actor;
+    vs_Actor* actor;
     ZudHeader* zud;
     vs_SavedEnemyState* saved;
     int zudIndex;
@@ -6501,22 +6499,22 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
         shieldId = (u_char)init->shield.base.wepId;
 
         if (vs_main_actorExtraShp[init->shpId]) {
-            ActorExtraShp_dat* data = vs_main_allocHeap(sizeof *data);
+            DoubleShpActor* data = vs_main_allocHeap(sizeof *data);
 
-            data->unk0.unk0.stats = &data->unk0.unk50;
-            data->unk0.unk0.modelType = actorModelDoubleShp;
-            data->unk0.unk0.entity = &data->unk9B4.unk0;
-            data->unk0.unk0.attachmentBuffers[0] = &data->unk22B4;
-            actor = &data->unk0.unk0;
+            data->actor.stats = &data->stats;
+            data->actor.modelType = actorModelDoubleShp;
+            data->actor.entity = &data->model.unk0;
+            data->actor.attachmentBuffers[0] = &data->extraModel;
+            actor = &data->actor;
         } else {
-            Actor_dat* data = vs_main_allocHeap(sizeof *data);
+            ShpActor* data = vs_main_allocHeap(sizeof *data);
 
-            data->unk0.unk0.stats = &data->unk0.unk50;
-            data->unk0.unk0.modelType = actorModelShp;
-            data->unk0.unk0.entity = &data->unk9B4.unk0;
-            data->unk0.unk0.attachmentBuffers[0] = &data->unk22B4[0];
-            data->unk0.unk0.attachmentBuffers[1] = &data->unk22B4[1];
-            actor = &data->unk0.unk0;
+            data->actor.stats = &data->stats;
+            data->actor.modelType = actorModelShp;
+            data->actor.entity = &data->model.unk0;
+            data->actor.attachmentBuffers[0] = &data->wepModels[0];
+            data->actor.attachmentBuffers[1] = &data->wepModels[1];
+            actor = &data->actor;
         }
 
         category = 10;
@@ -6564,7 +6562,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
         object.dataType = objectDataParseShp;
         object.index = actorSlot;
         object.dataAddr = zud->model + (u_long)zud;
-        object.modelId = zoneContext.zndEnemies[zudIndex].shpId;
+        object.fileId = zoneContext.zndEnemies[zudIndex].shpId;
 
         if ((vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].zndId
                 == zoneContext.zndId)
@@ -6595,7 +6593,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
             if (vs_main_actorExtraShp[init->shpId]) {
                 object.dataType = objectDataLoadShp;
                 object.index = actorSlot + 4;
-                object.modelId = zoneContext.zndEnemies[zudIndex].shpId + 1;
+                object.fileId = zoneContext.zndEnemies[zudIndex].shpId + 1;
                 object.unk4 = actor->attachmentBuffers[0];
                 object.param.actorSlot = actorSlot;
                 object.unk11 = 0xFC;
@@ -6606,7 +6604,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
                     object.dataType = objectDataParseWep;
                     object.index = actorSlot * 2;
                     object.dataAddr = zud->blade + (u_long)zud;
-                    object.modelId = bladeId;
+                    object.fileId = bladeId;
                     object.unk4 = actor->attachmentBuffers[0];
                     object.param.actorSlot = actorSlot;
                     object.unk11 = 0xF0;
@@ -6618,7 +6616,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
                     object.dataType = objectDataParseWep;
                     object.index = actorSlot * 2 + 1;
                     object.dataAddr = zud->shield + (u_long)zud;
-                    object.modelId = shieldId;
+                    object.fileId = shieldId;
                     object.unk4 = actor->attachmentBuffers[1];
                     object.param.actorSlot = actorSlot;
                     object.unk11 = 0xF1;
@@ -6632,7 +6630,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
                 object.index = actorSlot;
                 object.dataAddr = zud->weaponEffect + (u_long)zud;
                 object.param.seqType = seqTypeActor;
-                object.modelId = actor->equippedWeaponCategory;
+                object.fileId = actor->equippedWeaponCategory;
                 vs_battle_populateDataSlot(&object);
             }
 
@@ -6641,7 +6639,7 @@ Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, int 
                 object.index = actorSlot;
                 object.dataAddr = zud->effect + (u_long)zud;
                 object.param.seqType = seqTypeActor;
-                object.modelId = 0;
+                object.fileId = 0;
                 vs_battle_populateDataSlot(&object);
             }
         }
@@ -7061,13 +7059,13 @@ int func_80078828(int arg0)
 
             if (temp_s1->sourceEffects.affected.actor.slot == 0) {
                 if (!(getActionCost(vs_main_settings.mappedChainAbilities[arg0 - 1],
-                          vs_battle_characterState->stats, 0)
+                          vs_battle_player->stats, 0)
                         & 0xFF000000)) {
                     ret = 0;
                 }
             } else {
                 if (!(getActionCost(vs_main_settings.mappedDefenseAbilities[arg0 - 1],
-                          vs_battle_characterState->stats, 0)
+                          vs_battle_player->stats, 0)
                         & 0xFF000000)) {
                     ret = 0;
                 }
@@ -7581,7 +7579,7 @@ void vs_battle_exec(void)
                                 break;
                             }
 
-                            if ((vs_battle_characterState->stats->cooldown == 0)
+                            if ((vs_battle_player->stats->cooldown == 0)
                                 && !(status & 0x4000) && (D_800F1858 == 0)
                                 && (vs_main_buttonsPreviousState & PADL2)) {
                                 func_8007352C();
@@ -7589,7 +7587,7 @@ void vs_battle_exec(void)
                             }
 
                             if (D_800F1858 != 0) {
-                                if ((vs_battle_characterState->stats->cooldown == 0)
+                                if ((vs_battle_player->stats->cooldown == 0)
                                     && !(status & 0x4000) && openMenu(0, 0)) {
                                     func_8007357C(0, 0);
                                     D_800F1858 = 0;
@@ -7597,7 +7595,7 @@ void vs_battle_exec(void)
                                 }
                             } else if ((vs_main_buttonsPressed.all & PADRup)
                                        && !(vs_main_buttonsPreviousState & PADL2)) {
-                                if ((vs_battle_characterState->stats->cooldown == 0)
+                                if ((vs_battle_player->stats->cooldown == 0)
                                     && !(status & 0x4000)) {
                                     if (openMenu(0, 0)) {
                                         func_8007357C(0, 0);
@@ -7610,7 +7608,7 @@ void vs_battle_exec(void)
 
                             if (vs_main_buttonsPressed.all & PADRdown) {
                                 if (func_800A38E0(0) >= 0) {
-                                    if (!(vs_battle_characterState->weaponDrawn & 1)) {
+                                    if (!(vs_battle_player->weaponDrawn & 1)) {
                                         func_800A3E6C(0);
                                         break;
                                     }
@@ -7657,10 +7655,9 @@ void vs_battle_exec(void)
                                 }
 
                                 if (vs_main_buttonsPressed.all & PADRright) {
-                                    if (vs_battle_characterState->weaponDrawn & 1) {
-                                        if ((vs_battle_characterState->stats->cooldown
-                                                == 0)
-                                            && !(vs_battle_characterState->stats->statuses
+                                    if (vs_battle_player->weaponDrawn & 1) {
+                                        if ((vs_battle_player->stats->cooldown == 0)
+                                            && !(vs_battle_player->stats->statuses
                                                  & 0x2000)) {
                                             vs_main_playSfxDefault(0x7E, 9);
                                             func_80072EC4(0, 1);
@@ -7676,7 +7673,7 @@ void vs_battle_exec(void)
                                 }
 
                                 if ((vs_main_buttonsPressed.all & PADRdown)
-                                    && (vs_battle_characterState->weaponDrawn & 1)) {
+                                    && (vs_battle_player->weaponDrawn & 1)) {
                                     func_800734C0();
                                     break;
                                 }
@@ -8642,7 +8639,7 @@ void startEffect(int effectId, int actorSlot)
     int i;
 
     int count = 0;
-    Actor** actors = vs_battle_actors;
+    vs_Actor** actors = vs_battle_actors;
 
     request.count = 1;
     request.source.type = 5;
@@ -8737,7 +8734,7 @@ void setWeaponDrawn(int arg0, int arg1)
         func_8009D934(0, arg1, 1);
     }
     if (arg0 == 0) {
-        func_800CB660(vs_battle_characterState->weaponDrawn & 1);
+        func_800CB660(vs_battle_player->weaponDrawn & 1);
     }
 }
 
@@ -8806,7 +8803,7 @@ void fullyRestoreActor(int actorSlot)
     }
 }
 
-void func_8007C31C(void) { func_80086754(0, vs_battle_characterState->stats); }
+void func_8007C31C(void) { func_80086754(0, vs_battle_player->stats); }
 
 void triggerActorDeath(int actorSlot, int animate)
 {
@@ -9019,7 +9016,7 @@ int queueShpLoad(int modelId)
 {
     vs_ObjectData objectData;
 
-    objectData.modelId = modelId;
+    objectData.fileId = modelId;
     objectData.dataType = objectDataLoadShp;
     objectData.index = 0;
 
@@ -9029,22 +9026,22 @@ int queueShpLoad(int modelId)
 int spawnModelActor(u_int actorSlot, int modelId, vs_TilePosition* tile)
 {
     UNUSED int _[6];
-    Actor_dat* temp_v0;
-    Actor** temp_s1;
+    ShpActor* temp_v0;
+    vs_Actor** temp_s1;
     int s0;
 
     if (actorSlot < 16) {
         if (vs_battle_actors[actorSlot] == NULL) {
             temp_s1 = &vs_battle_actors[actorSlot];
             temp_v0 = vs_main_allocHeap(sizeof *temp_v0);
-            *temp_s1 = &temp_v0->unk0.unk0;
-            temp_v0->unk0.unk0.stats = &temp_v0->unk0.unk50;
-            temp_v0->unk0.unk0.modelType = actorModelShp;
-            temp_v0->unk0.unk0.entity = &temp_v0->unk9B4.unk0;
-            temp_v0->unk0.unk0.attachmentBuffers[0] = &temp_v0->unk22B4[0];
-            temp_v0->unk0.unk0.attachmentBuffers[1] = &temp_v0->unk22B4[1];
+            *temp_s1 = &temp_v0->actor;
+            temp_v0->actor.stats = &temp_v0->stats;
+            temp_v0->actor.modelType = actorModelShp;
+            temp_v0->actor.entity = &temp_v0->model.unk0;
+            temp_v0->actor.attachmentBuffers[0] = &temp_v0->wepModels[0];
+            temp_v0->actor.attachmentBuffers[1] = &temp_v0->wepModels[1];
             func_80076D50(actorSlot, modelId, 0, 0, 6);
-            s0 = func_80077078(&temp_v0->unk0.unk0, actorSlot, modelId, tile, 0);
+            s0 = func_80077078(&temp_v0->actor, actorSlot, modelId, tile, 0);
             func_800E6178(*temp_s1, -1);
             return s0 + 1;
         }
@@ -9057,7 +9054,7 @@ int spawnModelActor(u_int actorSlot, int modelId, vs_TilePosition* tile)
  */
 void setActorWeaponModels(int actorSlot, int bladeWepId, int shieldWepId)
 {
-    Actor* actor = vs_battle_actors[actorSlot];
+    vs_Actor* actor = vs_battle_actors[actorSlot];
 
     if (actor != NULL) {
         setActorWeaponModel(actor, actorSlot, bladeWepId, 0, 0);
@@ -9071,7 +9068,7 @@ void setActorWeaponModels(int actorSlot, int bladeWepId, int shieldWepId)
 void restoreActorWeaponModels(int actorSlot)
 {
     vs_ActorStats* stats;
-    Actor* actor = vs_battle_actors[actorSlot];
+    vs_Actor* actor = vs_battle_actors[actorSlot];
 
     if (actor == NULL) {
         return;
@@ -9104,7 +9101,7 @@ void enqueueEsq(int index, int effectId)
 
     objData.dataType = objectDataLoadSeq;
     objData.index = index;
-    objData.modelId = effectId;
+    objData.fileId = effectId;
     objData.param.seqType = seqTypeEffect;
     vs_battle_populateDataSlot(&objData);
 }
@@ -9117,7 +9114,7 @@ void enqueueEsqAndEtm(int index, int effectId, int textureSlot)
 
     objData.dataType = objectDataLoadSeq;
     objData.index = index;
-    objData.modelId = effectId;
+    objData.fileId = effectId;
     objData.param.seqType = seqTypeEffectTextured;
     objData.unk11 = textureSlot;
     vs_battle_populateDataSlot(&objData);
@@ -9129,7 +9126,7 @@ void enqueueEtm(int index, int effectId, int textureSlot)
 
     objData.dataType = objectDataLoadEtm;
     objData.index = index;
-    objData.modelId = effectId;
+    objData.fileId = effectId;
     objData.unk11 = textureSlot;
     vs_battle_populateDataSlot(&objData);
 }
@@ -9249,7 +9246,7 @@ int getActorSlotByShpId(int shpId)
     return 1;
 }
 
-Actor* getActor(int actorSlot) { return vs_battle_actors[actorSlot]; }
+vs_Actor* getActor(int actorSlot) { return vs_battle_actors[actorSlot]; }
 
 int countActorsByRole(enum ActorRole role)
 {
@@ -9342,7 +9339,7 @@ int setActorsAwake(int awake)
 void setActorInactive(int actorSlot, int inactive)
 {
     int listChanged;
-    Actor* actor = vs_battle_actors[actorSlot];
+    vs_Actor* actor = vs_battle_actors[actorSlot];
 
     if (actor != NULL) {
         if (inactive != 0) {
@@ -9373,7 +9370,7 @@ void setActorInactive(int actorSlot, int inactive)
  */
 void releaseActorControl(int actorSlot)
 {
-    Actor* actor = vs_battle_actors[actorSlot];
+    vs_Actor* actor = vs_battle_actors[actorSlot];
 
     if ((actor != NULL) && (actor->commandState != commandStateDormant)) {
         actor->commandState = commandStateNone;
@@ -10308,7 +10305,7 @@ int doesAttackHit(vs_Action* action, ActionEffects* source, ActionEffects* targe
 
 int func_8007F434(void)
 {
-    int var_s0 = ((vs_battle_characterState->stats->risk + 150) * 100 / 256);
+    int var_s0 = ((vs_battle_player->stats->risk + 150) * 100 / 256);
     if (var_s0 > 100) {
         var_s0 = 100;
     }
@@ -13115,7 +13112,7 @@ void func_80085390(
         && (vs_battle_actors[arg2->affected.actor.slot]->weaponKillCredited == 0)) {
         int temp_s0;
         vs_battle_actors[arg2->affected.actor.slot]->weaponKillCredited = 1;
-        temp_s0 = vs_battle_characterState->equippedWeaponCategory % 10;
+        temp_s0 = vs_battle_player->equippedWeaponCategory % 10;
         if ((getStateFlag(0x82) >= 0xA) && (vs_main_artsStatus.artsLearned[temp_s0] < 4)
             && (vs_main_artsStatus.kills.weaponCategories[temp_s0]
                 < vs_main_artsPointsRequirements[temp_s0][vs_main_artsStatus
@@ -14677,7 +14674,7 @@ int func_80088554(void)
 
     for (i = 0; i < 16; ++i) {
 
-        Actor* temp_s3 = vs_battle_actors[i];
+        vs_Actor* temp_s3 = vs_battle_actors[i];
         var_s1 = 0;
 
         if ((temp_s3 != NULL)
@@ -14871,8 +14868,8 @@ void func_80088B8C(void)
                  != 0))
             && (D_800F19CC->unk8.sourceEffects.kind == 0)) {
             if (D_800F19CC->unk8.sourceEffects.affected.actor.slot == 0) {
-                if (vs_battle_characterState->stats->risk < 100) {
-                    ++vs_battle_characterState->stats->risk;
+                if (vs_battle_player->stats->risk < 100) {
+                    ++vs_battle_player->stats->risk;
                 }
             }
         }
@@ -15097,15 +15094,13 @@ void func_80089114(void)
 
             switch (enemy->statTest) {
             case 1:
-                if ((enemy->statValue & 0x3FF)
-                    < vs_battle_characterState->stats->currentHP) {
+                if ((enemy->statValue & 0x3FF) < vs_battle_player->stats->currentHP) {
                     visible = 0;
                 }
                 break;
 
             case 2:
-                if (vs_battle_characterState->stats->currentHP
-                    < (enemy->statValue & 0x3FF)) {
+                if (vs_battle_player->stats->currentHP < (enemy->statValue & 0x3FF)) {
                     visible = 0;
                 }
                 break;
@@ -15505,8 +15500,8 @@ void func_80089DC0(int arg0)
     func_80089888();
     func_80089114();
     func_800A35A8();
-    func_80093FEC(0, 0, vs_battle_characterState->stats->statuses & 0x21000, 1);
-    func_80086754(0x21000, vs_battle_characterState->stats);
+    func_80093FEC(0, 0, vs_battle_player->stats->statuses & 0x21000, 1);
+    func_80086754(0x21000, vs_battle_player->stats);
 
     firstPersonRendering = 0;
     renderAllGeometry = 0;
@@ -16019,7 +16014,7 @@ void func_8008AC78(void)
     VS_SCRATCH->nextPrim = nextLine;
     insertTPage(5, getTPage(0, 3, 0, 0));
 
-    if (vs_battle_characterState->weaponDrawn == 1) {
+    if (vs_battle_player->weaponDrawn == 1) {
         int pulse = rsin(D_800F1BA0 << 8) / 64;
         int shade;
         D_800F1BA0 += vs_gametime_vblanksPerFrame / 2;

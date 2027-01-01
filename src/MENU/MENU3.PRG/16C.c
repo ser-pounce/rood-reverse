@@ -809,7 +809,7 @@ static int equipShieldMenu(int initialize)
                 vs_InventoryShield* shield = &vs_main_inventory.shields[equippedItem - 1];
                 shield->isEquipped = 1;
 
-                stats = vs_battle_characterState->stats;
+                stats = vs_battle_player->stats;
                 wepId = shield->base.wepId;
                 material = shield->base.material;
 

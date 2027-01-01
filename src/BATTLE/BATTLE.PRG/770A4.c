@@ -234,7 +234,7 @@ int func_800DFBCC(func_800E78F4_t* arg0, int index, int area)
 
             if (result < 0) {
             center:
-                if ((arg0->unk15C != actorTargetNone)
+                if ((arg0->unk15C != actorNone)
                     && VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[arg0->unk15C]) {
                     arg0->unk17C =
                         VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[arg0->unk15C]->unk60->vx;
@@ -371,7 +371,7 @@ int func_800E02B4(func_800E78F4_t* arg0, int arg1, int arg2)
     int dz;
     u_int radius;
     u_int height;
-    Actor* actor;
+    vs_Actor* actor;
 
     if ((VS_SCRATCH_AT(D_1F8003D0_t*, 0x3D0)->unk2 >> arg1) & 1) {
         return VS_SCRATCH_AT(D_1F8003D0_t*, 0x3D0)->unk4[arg1];
@@ -973,7 +973,7 @@ void func_800E1908(func_800E78F4_t* arg0)
     u_char* tile = &(*VS_SCRATCH_AT(
         u_char**, 0x3C4))[arg0->unk34.z * *VS_SCRATCH_AT(u_char*, 0x3DC) + arg0->unk34.x];
     int old = *tile;
-    Actor* actor = arg0->unk54;
+    vs_Actor* actor = arg0->unk54;
     int result;
 
     *tile = func_800E1850(old, arg0->unk34, arg0->unk4C.vy);
@@ -1171,7 +1171,7 @@ void func_800E1EAC(func_800E78F4_t* arg0, vs_TilePosition arg1, u_int arg2)
         int heading;
         int result;
 
-        if (arg2 >= 63) {
+        if (arg2 >= actorWanderUnlimited) {
             int i;
             int side;
             int step;
@@ -1296,14 +1296,14 @@ static inline void nextWaypoint(func_800E78F4_t* arg0, D_800F58C8_t2* waypoints)
             --arg0->unk104;
         }
 
-        if (func_800E45D4(1 << arg0->unk102) || (arg0->unk104 != 0)) {
+        if (func_800E45D4(1 << arg0->patrolPersistence) || (arg0->unk104 != 0)) {
             return;
         }
 
-        arg0->unk103 = -arg0->unk103;
+        arg0->patrolDirection = -arg0->patrolDirection;
     }
 
-    step = arg0->unk103 + 8;
+    step = arg0->patrolDirection + 8;
 
     do {
         arg0->unk100 = (arg0->unk100 + step) & 7;
@@ -1316,7 +1316,7 @@ static inline void nextWaypoint(func_800E78F4_t* arg0, D_800F58C8_t2* waypoints)
 
 void func_800E23AC(func_800E78F4_t* arg0)
 {
-    D_800F58C8_t2* waypoints = D_800F58D8[arg0->unk101].unk0;
+    D_800F58C8_t2* waypoints = patrolRoutes[arg0->patrolRoute].unk0;
     D_800F58C8_t2* waypointX;
     D_800F58C8_t2* waypointZ;
 
@@ -1604,7 +1604,7 @@ void func_800E2CCC(func_800E78F4_t* arg0)
         return;
     }
 
-    if (arg0->unk15C != actorTargetNone) {
+    if (arg0->unk15C != actorNone) {
         direction =
             ratan2(arg0->unk4C.vx - vs_battle_shpModels[arg0->unk15C]->unk0.position.vx,
                 arg0->unk4C.vz - vs_battle_shpModels[arg0->unk15C]->unk0.position.vz)

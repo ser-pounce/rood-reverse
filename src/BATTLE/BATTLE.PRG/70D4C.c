@@ -14,7 +14,7 @@ int func_800D954C(func_800E78F4_t* arg0, vs_TilePosition arg1)
     int y;
     int px;
     int pz;
-    Actor* actor;
+    vs_Actor* actor;
 
     if (arg0->unk38.x == arg1.x && arg0->unk38.surface == 0 && arg0->unk38.z == arg1.z) {
         return 0;
@@ -181,7 +181,7 @@ int func_800D98E8(func_800E78F4_t* arg0, int arg1)
     int dir;
     int blocked;
     int result;
-    Actor* actor;
+    vs_Actor* actor;
 
     if ((((D_1F8003D0_t*)0x1F8003D0)->unk2 >> arg1) & 1) {
         return ((D_1F8003D0_t*)0x1F8003D0)->unk4[arg1];
@@ -331,7 +331,7 @@ int func_800D9B6C(func_800E78F4_t* arg0, int arg1)
 
 void func_800D9DD8(func_800E78F4_t* arg0)
 {
-    if (arg0->unk68 != func_800DAA6C
+    if (arg0->behavior != patrolBehavior
         && (*(u_int*)&arg0->unk430[0]->unk10 & arg0->unk2D)) {
         arg0->unk12E = 2;
         func_800DD7CC(arg0, &arg0->unk134);

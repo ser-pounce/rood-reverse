@@ -103,6 +103,8 @@ enum { actorSlotNonCombatant = 0x80, actorSlotNone = 0xFF };
 
 enum { actorSpawnIndexNone = 0x80 };
 
+enum { actorWanderUnlimited = 63 };
+
 enum ActorRole {
     actorRoleAshley = 1 << 0,
     actorRoleFriendly = 1 << 1,
@@ -114,17 +116,16 @@ enum ActorRole {
 };
 
 typedef struct {
-    u_short unk30_0 : 4;
-    u_short unk30_4 : 5;
-    u_int unk30_9 : 5;
-    u_int unk30_14 : 2;
-    u_int unk30_16 : 6;
-    u_int unk30_22 : 5;
-    u_int unk30_27 : 5;
-    u_int unk34_0 : 12;
-    u_int unk34_12 : 2;
-    u_int unk34_14 : 1;
-    u_int unk34_15 : 17;
+    u_short groupMemberId : 4;
+    u_short behavior : 5;
+    u_int groupLeaderId : 5;
+    u_int patrolRoute : 2;
+    u_int wanderRadius : 6;
+    u_int homeTileX : 5;
+    u_int homeTileZ : 5;
+    u_int traitOverride : 12;
+    u_int forcedActions : 2;
+    u_int erraticPatrol : 1;
 } ActorAiSpawnSettings;
 
 typedef struct {
@@ -187,7 +188,7 @@ enum ActorCommand {
     actorCommandLimbAction,
 };
 
-enum { actorTargetNone = 16 };
+enum { actorNone = 16 };
 
 enum ActorDisposition {
     actorDispositionDisengaged,
@@ -260,8 +261,8 @@ typedef union {
 
 enum ActorModelType { actorModelCube, actorModelShp, actorModelDoubleShp };
 
-typedef struct Actor {
-    struct Actor* next;
+typedef struct vs_Actor {
+    struct vs_Actor* next;
     int slot;
     u_char commandState;
     u_char command;
@@ -290,29 +291,27 @@ typedef struct Actor {
     enum ActorModelType modelType;
     EntityBase* entity;
     void* attachmentBuffers[2];
-} Actor;
+} vs_Actor;
 
 typedef struct {
-    Actor unk0;
-    vs_ActorStats unk50;
-} ActorAndStats;
+    vs_Actor actor;
+    vs_ActorStats stats;
+    Cube cube;
+} CubeActor;
 
 typedef struct {
-    ActorAndStats unk0;
-    Cube unk9B4;
-} CubeActor_dat;
+    vs_Actor actor;
+    vs_ActorStats stats;
+    vs_ShpModel model;
+    vs_WepModel wepModels[2];
+} ShpActor;
 
 typedef struct {
-    ActorAndStats unk0;
-    vs_ShpModel unk9B4;
-    vs_WepModel unk22B4[2];
-} Actor_dat;
-
-typedef struct {
-    ActorAndStats unk0;
-    vs_ShpModel unk9B4;
-    vs_ShpModel unk22B4;
-} ActorExtraShp_dat;
+    vs_Actor actor;
+    vs_ActorStats stats;
+    vs_ShpModel model;
+    vs_ShpModel extraModel;
+} DoubleShpActor;
 
 void vs_battle_nop0(vs_ActorStats*);
 void func_80086FA8(int, vs_ActorStats*);

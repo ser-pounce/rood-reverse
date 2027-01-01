@@ -3213,7 +3213,7 @@ void func_800CA2DC(void)
     u_int flags;
     u_char icon;
     u_long* prim;
-    vs_ActorStats* stats = vs_battle_characterState->stats;
+    vs_ActorStats* stats = vs_battle_player->stats;
     void* nextPrim = vs_scratch.depthOt - 1;
 
     func_800C9FE8();
@@ -3254,7 +3254,7 @@ void func_800CA2DC(void)
                 prim = vs_battle_setSpriteDefaultTexPage(
                     0, k + D_800EBCEC[j], D_800EBD14[j], nextPrim);
                 prim[2] = D_800EBC54[vs_battle_getLimbStatus(
-                              &vs_battle_characterState->stats->limbs[i])]
+                              &vs_battle_player->stats->limbs[i])]
                         | 0x64000000;
                 prim[4] = D_800EBD3C[j];
             }
@@ -3450,7 +3450,7 @@ void func_800CAB40(void)
 int func_800CABE0(int arg0)
 {
     int ret;
-    vs_ActorStats* stats = vs_battle_characterState->stats;
+    vs_ActorStats* stats = vs_battle_player->stats;
     int temp_v0 = vs_battle_getActorFlags(0);
     int var_a0 = ((temp_v0 & 0x80000) != 0) * vsMenuLockCube;
 
@@ -3458,7 +3458,7 @@ int func_800CABE0(int arg0)
         var_a0 |= vsMenuLockHanging;
     }
 
-    if (!(vs_battle_characterState->entity->weaponDrawn)) {
+    if (!(vs_battle_player->entity->weaponDrawn)) {
         var_a0 |= vsMenuLockWeaponSheathed;
     }
 
@@ -3559,10 +3559,9 @@ int breakArtsUnlocked(void)
 {
     int i;
     for (i = 0; i < 4; ++i) {
-        if ((vs_main_actions
-                    [0xB8 + ((vs_battle_characterState->equippedWeaponCategory - 1) * 4)
-                        + i]
-                        .unlocked)) {
+        if ((vs_main_actions[0xB8 + ((vs_battle_player->equippedWeaponCategory - 1) * 4)
+                             + i]
+                    .unlocked)) {
             return 1;
         }
     }

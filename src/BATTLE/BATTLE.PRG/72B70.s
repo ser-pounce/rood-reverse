@@ -121,7 +121,7 @@ glabel func_800DB4AC
     bne        $v0, $a1, 15f
      add       $v0, $zero, -0x1
     lbu        $t0, 0x101($a0)
-    lw         $t1, D_800F58D8
+    lw         $t1, patrolRoutes
     sll        $t0, 4
     lw         $t3, 0x34($a0)
     addu       $t1, $t0
@@ -514,7 +514,7 @@ glabel func_800DB93C
     sll        $v0, 24
     bgez       $zero, func_800DB898
      or        $v0, $s2, $v0
-  alabel func_800DBA4C
+  alabel standardBehavior
     lbu        $v0, 0xE($a0)
     addu       $a1, $sp, -0x30
     beqz       $v0, func_800DA1D4
@@ -530,7 +530,7 @@ glabel func_800DB93C
      addu      $a0, $s0, $zero
     bgez       $zero, func_800DB89C
      li        $v0, 0x1
-  alabel func_800DBA88
+  alabel closeRangeBehavior
     lbu        $v0, 0xE($a0)
     lbu        $v1, 0x131($a0)
     bnez       $v0, func_800DB61C
@@ -605,7 +605,7 @@ glabel func_800DBB2C
      nop
     jr         $ra
      add       $v0, $zero, -0x1
-  alabel func_800DBB98
+  alabel seekAllyBehavior
     addu       $sp, -0x30
     sw         $ra, 0x18($sp)
     sw         $s0, 0x10($sp)
@@ -634,7 +634,7 @@ glabel func_800DBB2C
   alabel D_800DBC04
     bgez       $zero, func_800DB89C
      li        $v0, 0x1
-  alabel D_800DBC0C
+  alabel chasePlayerBehavior
     addu       $sp, -0x30
     sw         $ra, 0x18($sp)
     sw         $s0, 0x10($sp)

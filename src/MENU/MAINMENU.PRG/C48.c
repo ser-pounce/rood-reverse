@@ -53,7 +53,7 @@ vs_InventoryWeapon* vs_mainMenu_weapons;
 void vs_mainMenu_initInventory(void)
 {
     int i;
-    vs_ActorStats* stats = vs_battle_characterState->stats;
+    vs_ActorStats* stats = vs_battle_player->stats;
 
     if (stats->weapon.index != 0) {
         vs_battle_copyUiWeaponStats(
@@ -429,9 +429,8 @@ void vs_mainMenu_exec(int arg0)
                 menuItem->targetPosition = menuTopY;
 
                 if (selectedMenu == 5) {
-                    menuItem =
-                        vs_battle_setMenuItem(4, menuStartX, menuTopY, menuTitleWidth,
-                            menuItemBgTeal, vs_battle_characterState->stats->name);
+                    menuItem = vs_battle_setMenuItem(4, menuStartX, menuTopY,
+                        menuTitleWidth, menuItemBgTeal, vs_battle_player->stats->name);
                     menuItem->state = menuItemStateSlideRightEdge;
                     menuItem->targetPosition = menuTitleX;
                     menuItem->highlighted = state;

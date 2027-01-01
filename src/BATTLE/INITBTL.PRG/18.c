@@ -323,7 +323,7 @@ static void restoreCharacterSnapshot(void)
 {
     int j;
     int i;
-    vs_ActorStats* stats = vs_battle_characterState->stats;
+    vs_ActorStats* stats = vs_battle_player->stats;
     vs_CharacterSnapshotStats* snapshot = &vs_main_characterSnapshot.stats;
 
     stats->currentHP = snapshot->currentHP;
@@ -358,7 +358,7 @@ static void restoreCharacterSnapshot(void)
         }
     }
 
-    vs_battle_characterState->weaponDrawn = snapshot->weaponDrawn;
+    vs_battle_player->weaponDrawn = snapshot->weaponDrawn;
 
     if (snapshot->weaponDrawn & 1) {
         func_8009D934(0, 1, 2);
@@ -412,58 +412,55 @@ static void func_800F9CCC(void)
         }
     }
 
-    vs_battle_characterState = func_800774FC(
+    vs_battle_player = func_800774FC(
         0, 0, bladeWepId, bladeMaterial, shieldWepId, shieldMaterial, &sp20, 0);
 
     func_80076F24(0, &D_800FAB18, 0x10, 0, 0x80, 0);
     if (bladeIndex != 0) {
-        vs_battle_applyWeapon(&vs_battle_characterState->stats->weapon,
-            &vs_main_inventory.weapons[bladeIndex - 1]);
+        vs_battle_applyWeapon(
+            &vs_battle_player->stats->weapon, &vs_main_inventory.weapons[bladeIndex - 1]);
     } else {
-        vs_battle_applyWeapon(&vs_battle_characterState->stats->weapon, NULL);
+        vs_battle_applyWeapon(&vs_battle_player->stats->weapon, NULL);
     }
 
-    vs_battle_characterState->stats->currentRange.x =
-        vs_battle_characterState->stats->weapon.range.x
-        + vs_battle_characterState->stats->reach;
-    vs_battle_characterState->stats->currentRange.y =
-        vs_battle_characterState->stats->weapon.range.y
-        + vs_battle_characterState->stats->reach;
-    vs_battle_characterState->stats->currentRange.z =
-        vs_battle_characterState->stats->weapon.range.z
-        + vs_battle_characterState->stats->reach;
-    vs_battle_characterState->stats->currentRange.angle =
-        vs_battle_characterState->stats->weapon.range.angle;
-    vs_battle_characterState->stats->currentRange.shape = 1;
+    vs_battle_player->stats->currentRange.x =
+        vs_battle_player->stats->weapon.range.x + vs_battle_player->stats->reach;
+    vs_battle_player->stats->currentRange.y =
+        vs_battle_player->stats->weapon.range.y + vs_battle_player->stats->reach;
+    vs_battle_player->stats->currentRange.z =
+        vs_battle_player->stats->weapon.range.z + vs_battle_player->stats->reach;
+    vs_battle_player->stats->currentRange.angle =
+        vs_battle_player->stats->weapon.range.angle;
+    vs_battle_player->stats->currentRange.shape = 1;
 
     if (shieldIndex != 0) {
-        vs_battle_applyShield(&vs_battle_characterState->stats->shield,
+        vs_battle_applyShield(&vs_battle_player->stats->shield,
             &vs_main_inventory.shields[shieldIndex - 1]);
     } else {
-        vs_battle_applyShield(&vs_battle_characterState->stats->shield, NULL);
+        vs_battle_applyShield(&vs_battle_player->stats->shield, NULL);
     }
 
     for (i = 0; i < 6; ++i) {
-        vs_battle_applyArmor(&vs_battle_characterState->stats->limbs[i].armor, NULL);
+        vs_battle_applyArmor(&vs_battle_player->stats->limbs[i].armor, NULL);
 
         for (j = 0; j < 16; ++j) {
             if (vs_main_inventory.armor[j].limb == i + 1) {
-                vs_battle_applyArmor(&vs_battle_characterState->stats->limbs[i].armor,
+                vs_battle_applyArmor(&vs_battle_player->stats->limbs[i].armor,
                     &vs_main_inventory.armor[j]);
             }
         }
     }
 
-    vs_battle_applyAccessory(&vs_battle_characterState->stats->accessory, NULL);
+    vs_battle_applyAccessory(&vs_battle_player->stats->accessory, NULL);
 
     for (i = 0; i < 16; ++i) {
         if (vs_main_inventory.armor[i].limb == 7) {
             vs_battle_applyAccessory(
-                &vs_battle_characterState->stats->accessory, &vs_main_inventory.armor[i]);
+                &vs_battle_player->stats->accessory, &vs_main_inventory.armor[i]);
         }
     }
 
-    vs_battle_nop0(vs_battle_characterState->stats);
+    vs_battle_nop0(vs_battle_player->stats);
 
     if (vs_main_characterSnapshot.stats.restorePending != 0) {
         restoreCharacterSnapshot();

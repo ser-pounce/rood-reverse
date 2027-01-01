@@ -148,7 +148,7 @@ int func_800DA1D4(func_800E78F4_t* arg0)
     int flag;
     int distance;
     func_800DCAA0_t* entry;
-    Actor* actor;
+    vs_Actor* actor;
 
     switch (arg0->unk131) {
     case 0:
@@ -267,7 +267,7 @@ int func_800DA4BC(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
     return 0;
 }
 
-int func_800DA5CC(func_800E78F4_t* arg0)
+int followBehavior(func_800E78F4_t* arg0)
 {
     func_800DCAA0_t* entry = arg0->unk430[0];
     int actorSlot;
@@ -276,7 +276,7 @@ int func_800DA5CC(func_800E78F4_t* arg0)
         return 1;
     }
 
-    actorSlot = arg0->unk16;
+    actorSlot = arg0->leaderActorSlot;
 
     if (actorSlot < 16) {
         if (func_800DB370(arg0, actorSlot, 288, 1)) {
@@ -297,7 +297,7 @@ int func_800DA5CC(func_800E78F4_t* arg0)
     return 0;
 }
 
-int func_800DA6A4(func_800E78F4_t* arg0)
+int leadBehavior(func_800E78F4_t* arg0)
 {
     int actorSlot;
 
@@ -315,16 +315,16 @@ int func_800DA6A4(func_800E78F4_t* arg0)
     return func_800DA1D4(arg0);
 }
 
-int func_800DA738(func_800E78F4_t* arg0)
+int takeCoverBehavior(func_800E78F4_t* arg0)
 {
     vs_TilePosition point;
     int active = 0;
     int old;
     int candidate = func_800DBB2C(arg0, &point, 3);
-    int target = arg0->unk16;
+    int target = arg0->leaderActorSlot;
     int valid = candidate >= 0;
 
-    if (arg0->unk88 != target && target != 16
+    if (arg0->unk88 != target && target != actorNone
         && VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[target]
         && arg0->unk1A4[target].unk0_6 == 2) {
         active = 1;
@@ -402,7 +402,7 @@ int func_800DA738(func_800E78F4_t* arg0)
     return func_800DB61C(arg0, 1);
 }
 
-int func_800DAA6C(func_800E78F4_t* arg0)
+int patrolBehavior(func_800E78F4_t* arg0)
 {
     if (arg0->unkE) {
         if (!func_800DB61C(arg0, 1)) {
@@ -419,17 +419,17 @@ int func_800DAA6C(func_800E78F4_t* arg0)
     return 1;
 }
 
-int func_800DAAD8(func_800E78F4_t* arg0)
+int looseFollowBehavior(func_800E78F4_t* arg0)
 {
     func_800DCAA0_t* entry = arg0->unk430[0];
     int actorSlot;
-    Actor* actor;
+    vs_Actor* actor;
 
     if (!arg0->unk131 && func_800DA4BC(arg0, entry)) {
         return 1;
     }
 
-    actorSlot = arg0->unk16;
+    actorSlot = arg0->leaderActorSlot;
 
     if (actorSlot < 16) {
         if (func_800DB370(arg0, actorSlot, 384, 0)) {
@@ -513,7 +513,7 @@ int func_800DAD9C(func_800E78F4_t* arg0)
 
     if (entry->unk4_5) {
         for (j = 0; j < 4; ++j) {
-            Actor* actor = D_800F58BC->unk28[j];
+            vs_Actor* actor = D_800F58BC->unk28[j];
 
             if (actor != NULL) {
                 Cube* model;
@@ -534,7 +534,7 @@ int func_800DAD9C(func_800E78F4_t* arg0)
 
 void func_800DAED0(void)
 {
-    Actor* actor;
+    vs_Actor* actor;
 
     for (actor = vs_battle_actors[0]->next; actor != NULL; actor = actor->next) {
         func_800E78F4_t* state = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actor->slot];
@@ -577,7 +577,7 @@ void func_800DAED0(void)
             ((VECTOR*)state)->vy = 0;
             ((VECTOR*)state)->vz = 0;
             *(short*)&state->unkA[2] = 0;
-            state->unk15C = actorTargetNone;
+            state->unk15C = actorNone;
             VS_TILE_CLEAR(state->unk48);
             tile =
                 (*VS_SCRATCH_AT(u_short(**)[32], 0x3C0))[state->unk34.z][state->unk34.x]
@@ -680,11 +680,11 @@ int func_800DB0BC(func_800E78F4_t* arg0)
 
 VS_HIDDEN(func_800D9E18);
 VS_HIDDEN(func_800DA1D4);
-VS_HIDDEN(func_800DA5CC);
-VS_HIDDEN(func_800DA6A4);
-VS_HIDDEN(func_800DA738);
-VS_HIDDEN(func_800DAA6C);
-VS_HIDDEN(func_800DAAD8);
+VS_HIDDEN(followBehavior);
+VS_HIDDEN(leadBehavior);
+VS_HIDDEN(takeCoverBehavior);
+VS_HIDDEN(patrolBehavior);
+VS_HIDDEN(looseFollowBehavior);
 VS_HIDDEN(func_800DAD9C);
 VS_HIDDEN(func_800DAED0);
 VS_HIDDEN(func_800DB0BC);

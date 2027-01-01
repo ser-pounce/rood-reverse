@@ -6,7 +6,7 @@
 
 #ifdef NON_MATCHING
 
-static void setCommandTile(Actor* actor, vs_TilePosition* tile)
+static void setCommandTile(vs_Actor* actor, vs_TilePosition* tile)
 {
     actor->commandArgs.tileMove.tile = *tile;
 }
@@ -37,7 +37,7 @@ static int isCornerBlocked(func_800E78F4_t* arg0, int dx, int dz, int checkHeigh
     return ((blockedDirections >> direction) & 1) || (height < neighbourHeight);
 }
 
-static void func_800DF4EC(func_800E78F4_t* arg0, Actor* actor)
+static void func_800DF4EC(func_800E78F4_t* arg0, vs_Actor* actor)
 {
     int worldX;
     int worldZ;
@@ -59,7 +59,7 @@ static void func_800DF4EC(func_800E78F4_t* arg0, Actor* actor)
 
 void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
 {
-    Actor* actor;
+    vs_Actor* actor;
     vs_ShpModel* model;
     func_800DCAA0_t* node;
     SVECTOR* position;

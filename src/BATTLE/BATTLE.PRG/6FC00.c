@@ -53,7 +53,7 @@ D_800F58C8_t* D_800F58C8;
 u_char* D_800F58CC;
 u_short (*D_800F58D0)[32];
 int D_800F58D4;
-D_800F58C8_t* D_800F58D8;
+D_800F58C8_t* patrolRoutes;
 static UNUSED int D_800F58DC;
 
 static inline int historyRepeats(func_800E78F4_t* state)
@@ -138,7 +138,7 @@ int func_800D85D8(func_800E78F4_t* arg0)
     int i;
     int changed = 0;
     u_char status;
-    Actor* actor;
+    vs_Actor* actor;
 
     for (i = 0; i < arg0->unk470; ++i) {
         func_800DCAA0_t* entry = arg0->unk430[i];
@@ -208,7 +208,7 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
     func_800DA1D4_t final;
     EntityBase* object;
     func_800E78F4_t* other;
-    Actor* actor;
+    vs_Actor* actor;
     int owner;
     int blocked;
     int heading;
@@ -367,7 +367,7 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
 
 void func_800D8EF4(void)
 {
-    Actor* actor;
+    vs_Actor* actor;
 
     D_800F58E0 = 0;
     D_800F58BC->unk24 = 0;
@@ -380,7 +380,7 @@ void func_800D8EF4(void)
         int flags = actor->commandState;
         func_800E78F4_t* state;
         vs_ShpModel* object;
-        Actor* other;
+        vs_Actor* other;
         int actorSlot;
         int i;
         int arg;
@@ -610,4 +610,4 @@ VS_HIDDEN(D_800F58C8);
 VS_HIDDEN(D_800F58CC);
 VS_HIDDEN(D_800F58D0);
 VS_HIDDEN(D_800F58D4);
-VS_HIDDEN(D_800F58D8);
+VS_HIDDEN(patrolRoutes);

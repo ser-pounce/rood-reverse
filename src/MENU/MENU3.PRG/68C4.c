@@ -121,8 +121,8 @@ static void populateDataSlot(int wepId, int material)
 
     objData.dataType = objectDataLoadWep;
     objData.index = index;
-    objData.modelId = wepId;
-    objData.unk4 = vs_battle_characterState->attachmentBuffers[index];
+    objData.fileId = wepId;
+    objData.unk4 = vs_battle_player->attachmentBuffers[index];
     objData.param.actorSlot = 0;
     objData.unk11 = var_a3;
     objData.material = material;

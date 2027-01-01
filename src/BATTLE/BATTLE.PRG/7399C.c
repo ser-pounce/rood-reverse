@@ -21,7 +21,7 @@ void func_800DC19C(func_800E78F4_t* arg0)
     func_800E7370(arg0);
 
     if (arg0->unk6C != NULL) {
-        arg0->unk68 = arg0->unk6C;
+        arg0->behavior = arg0->unk6C;
     }
 
     arg0->unk6C = NULL;
@@ -45,8 +45,8 @@ void func_800DC210(func_800E78F4_t* arg0, int arg1)
     }
 
     arg0->unk13 = 1;
-    arg0->unk6C = arg0->unk68;
-    arg0->unk68 = D_800DBC0C;
+    arg0->unk6C = arg0->behavior;
+    arg0->behavior = chasePlayerBehavior;
     func_800D820C(arg0->unk88, 0x80);
 }
 
@@ -113,7 +113,7 @@ void func_800DC3E8(vs_ActorStats* src, vs_ActorStats* dst)
 
 void func_800DC424(func_800DC888_t* arg0)
 {
-    Actor* actor = vs_battle_actors[0];
+    vs_Actor* actor = vs_battle_actors[0];
 
     do {
         func_800DC888_t* row = &arg0[actor->slot];
@@ -298,7 +298,7 @@ void func_800DC784(func_800E78F4_t* arg0, int arg1)
 
 void func_800DC810(ActionOutcome* arg0)
 {
-    Actor* actor = vs_battle_actors[0];
+    vs_Actor* actor = vs_battle_actors[0];
 
     do {
         func_800DD000(D_800F5878[actor->slot], arg0);

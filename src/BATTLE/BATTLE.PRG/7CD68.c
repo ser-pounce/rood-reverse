@@ -15,16 +15,16 @@
 
 void func_800E5EC0(int, int, int);
 
-static int (*D_800F1790[])(func_800E78F4_t*) = {
-    func_800DBA4C,
-    func_800DBA88,
-    func_800DBB98,
-    func_800DA5CC,
-    func_800DA6A4,
-    func_800DA738,
-    func_800DAA6C,
-    func_800DAAD8,
-    D_800DBC0C,
+static int (*behaviors[])(func_800E78F4_t*) = {
+    standardBehavior,
+    closeRangeBehavior,
+    seekAllyBehavior,
+    followBehavior,
+    leadBehavior,
+    takeCoverBehavior,
+    patrolBehavior,
+    looseFollowBehavior,
+    chasePlayerBehavior,
     NULL,
 };
 
@@ -150,20 +150,21 @@ void func_800E5710(func_800E78F4_t* arg0)
 
 void func_800E5998(void)
 {
-    Actor* actor = vs_battle_actors[0]->next;
+    vs_Actor* actor = vs_battle_actors[0]->next;
 
     while (actor != NULL) {
-        if (D_800F5878[actor->slot]->unk16 == 0x10) {
-            Actor* other = vs_battle_actors[0]->next;
+        if (D_800F5878[actor->slot]->leaderActorSlot == actorNone) {
+            vs_Actor* other = vs_battle_actors[0]->next;
 
             while (other != NULL) {
-                if (other->aiSpawnSettings.unk30_0 == actor->aiSpawnSettings.unk30_9) {
+                if (other->aiSpawnSettings.groupMemberId
+                    == actor->aiSpawnSettings.groupLeaderId) {
                     break;
                 }
                 other = other->next;
             }
             if (other != NULL) {
-                D_800F5878[actor->slot]->unk16 = other->slot;
+                D_800F5878[actor->slot]->leaderActorSlot = other->slot;
             }
         }
         actor = actor->next;
@@ -172,13 +173,13 @@ void func_800E5998(void)
 
 void func_800E5A74(int* arg0, ActorAiSpawnSettings* arg1)
 {
-    *arg0 = ((u_short)(arg1->unk34_0 & 0xFFE) << 20) | (*arg0 & 0x1FFFFF);
+    *arg0 = ((u_short)(arg1->traitOverride & 0xFFE) << 20) | (*arg0 & 0x1FFFFF);
 }
 
 void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
 {
-    static const u_char D_80069C08[] = { 9, 7, 0, 0 };
-    Actor* actor = arg0->unk54;
+    static const u_char patrolPersistence[] = { 9, 7 };
+    vs_Actor* actor = arg0->unk54;
     u_int range = D_80069C1C[arg1->unk0_18];
     u_int step;
     int mode;
@@ -234,24 +235,24 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     }
 
     arg0->unk33 = arg1->unk0_7;
-    mode = actor->aiSpawnSettings.unk34_12;
-    arg0->unk26 = mode >> 1;
-    arg0->unk2B = mode & 1;
-    arg0->unk102 = D_80069C08[actor->aiSpawnSettings.unk34_14];
-    arg0->unk101 = actor->aiSpawnSettings.unk30_14;
-    arg0->unkC8 = actor->aiSpawnSettings.unk30_16;
-    arg0->unkCC.x = actor->aiSpawnSettings.unk30_22;
-    arg0->unkCC.z = actor->aiSpawnSettings.unk30_27;
+    mode = actor->aiSpawnSettings.forcedActions;
+    arg0->forceMagic = mode >> 1;
+    arg0->forceAttack = mode & 1;
+    arg0->patrolPersistence = patrolPersistence[actor->aiSpawnSettings.erraticPatrol];
+    arg0->patrolRoute = actor->aiSpawnSettings.patrolRoute;
+    arg0->wanderRadius = actor->aiSpawnSettings.wanderRadius;
+    arg0->homeTile.x = actor->aiSpawnSettings.homeTileX;
+    arg0->homeTile.z = actor->aiSpawnSettings.homeTileZ;
 
     if (actor->actorTypeId == 172 || actor->actorTypeId == 173) {
-        arg0->unk68 = func_800E7F8C;
+        arg0->behavior = func_800E7F8C;
         arg0->unk19 = 1;
         func_800E7660(arg0);
     } else {
-        arg0->unk68 = D_800F1790[actor->aiSpawnSettings.unk30_4];
+        arg0->behavior = behaviors[actor->aiSpawnSettings.behavior];
     }
 
-    arg0->unk16 = 16;
+    arg0->leaderActorSlot = actorNone;
     func_800E5998();
     func_800E5710(arg0);
 }
@@ -310,7 +311,7 @@ void func_800E6098(void)
 
 void func_800E6158(void) { func_800E6F9C(); }
 
-int func_800E6178(Actor* actor, short arg1)
+int func_800E6178(vs_Actor* actor, short arg1)
 {
     func_800E78F4_t* state;
     vs_ShpModel* model;
@@ -378,7 +379,7 @@ int func_800E6178(Actor* actor, short arg1)
     state->unk64 = &model->unk0.currentTile;
     state->unk89 = 0;
     state->unk8A = 0;
-    state->unk103 = 1;
+    state->patrolDirection = 1;
     state->unk2A = findBoneIndex(actorSlot, 2, 3) >= 0;
     stats = actor->stats;
     state->unk224 = stats->walkType;
@@ -394,7 +395,7 @@ int func_800E6178(Actor* actor, short arg1)
 
     func_800E6828(state);
     state->unkB3 = MAX(state->unk226, state->unk227);
-    isOverridden = actor->aiSpawnSettings.unk34_0 & 1;
+    isOverridden = actor->aiSpawnSettings.traitOverride & 1;
     traits = actor->aiTraits;
 
     if (isOverridden) {

@@ -382,8 +382,8 @@ const u_char trapAvoidanceMasks[] = { trapTileRevealed, trapTileRevealed | trapT
     trapTileRevealed | trapTileClass0,
     trapTileRevealed | trapTileClass0 | trapTileClass1 };
 
-const u_int detectionRanges[] = { 0x24000, 0x40000, 0x90000, 0xC4000, 0x100000, 0x240000,
-    0x310000, 0x4000000 };
+const u_int detectionRanges[] = { SQUARE(384), SQUARE(512), SQUARE(768), SQUARE(896),
+    SQUARE(1024), SQUARE(1536), SQUARE(1792), SQUARE(8192) };
 
 const WanderTiming wanderTimings[] = { { 40, 5400, 6 }, { 40, 30, 6 }, { 240, 60, 7 },
     { 90, 15, 10 }, { 300, 300, 7 }, { 0, 0, 0 }, { 70, 71, 72 }, { 0, 1, 70 } };

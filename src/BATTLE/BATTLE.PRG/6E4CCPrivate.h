@@ -8,6 +8,7 @@
 
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
+#define SQUARE(x) ((x) * (x))
 
 typedef struct {
     u_short unk0_0 : 5;

@@ -406,7 +406,7 @@ int func_800E02B4(func_800E78F4_t* arg0, int arg1, int arg2)
         }
     }
 
-    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
         func_800E78F4_t* other = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actor->slot];
         vs_ShpModel* model = other->unk58;
 

@@ -58,7 +58,8 @@ void func_800D82CC(func_800E78F4_t* arg0)
     D_800F58BC->unk10 &= ~bit;
     arg0->unk8E = 0;
     arg0->unk98 =
-        vs_battle_actors[0] != NULL && vs_battle_actors[0]->next == NULL ? 0 : 48;
+        vs_battle_actors[0] != NULL && vs_battle_actors[0]->nextCombatant == NULL ? 0
+                                                                                  : 48;
     arg0->unk9A = 90;
     func_800DBF00(arg0);
     --D_800F58BC->unk12;

@@ -35,7 +35,7 @@ int func_800D954C(func_800E78F4_t* arg0, vs_TilePosition arg1)
         return 0;
     }
 
-    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
         func_800E78F4_t* other;
         vs_ShpModel* model;
         SVECTOR* position;
@@ -211,7 +211,7 @@ int func_800D98E8(func_800E78F4_t* arg0, int arg1)
     y = blocked ? arg0->unk4C.vy : func_800E42D4(x, z);
     result = 0;
 
-    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
         func_800E78F4_t* other;
         vs_ShpModel* model;
         SVECTOR* position;

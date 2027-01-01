@@ -168,7 +168,7 @@ int func_800D85D8(func_800E78F4_t* arg0)
 
 done:
     if (!arg0->unk470) {
-        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
             if (arg0->relations[actor->slot].attitude == attitudeHostile) {
                 break;
             }
@@ -308,7 +308,7 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
         radius = other->unk92;
     }
 
-    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
         int candidate = actor->slot;
         int angle;
         int distance;
@@ -378,7 +378,7 @@ void func_800D8EF4(void)
         ++D_800F58BC->unk18;
     }
 
-    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
         int flags = actor->commandState;
         func_800E78F4_t* state;
         vs_ShpModel* object;
@@ -559,7 +559,8 @@ void func_800D8EF4(void)
             } else if (state->unk114 != 0) {
                 alert = 1;
             } else {
-                for (other = vs_battle_actors[0]; other != NULL; other = other->next) {
+                for (other = vs_battle_actors[0]; other != NULL;
+                    other = other->nextCombatant) {
                     if (state->relations[other->slot].tracked
                         && (state->relations[other->slot].attitude == attitudeHostile)) {
                         alert = 1;

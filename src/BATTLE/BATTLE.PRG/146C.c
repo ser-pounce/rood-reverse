@@ -585,16 +585,17 @@ int insertCombatant(vs_Actor* actor)
         int i;
 
         for (i = 0; i < 16; ++i) {
-            if ((vs_battle_actors[i] != NULL) && (vs_battle_actors[i]->next == actor)) {
+            if ((vs_battle_actors[i] != NULL)
+                && (vs_battle_actors[i]->nextCombatant == actor)) {
                 return 0;
             }
         }
 
         if (actor->slot != 0) {
-            actor->next = vs_battle_actors[0]->next;
-            vs_battle_actors[0]->next = actor;
+            actor->nextCombatant = vs_battle_actors[0]->nextCombatant;
+            vs_battle_actors[0]->nextCombatant = actor;
         } else {
-            actor->next = NULL;
+            actor->nextCombatant = NULL;
         }
 
         return 1;
@@ -609,9 +610,10 @@ int removeCombatant(vs_Actor* actor)
         int i;
 
         for (i = 0; i < 16; ++i) {
-            if (vs_battle_actors[i] != NULL && vs_battle_actors[i]->next == actor) {
-                vs_battle_actors[i]->next = actor->next;
-                actor->next = NULL;
+            if (vs_battle_actors[i] != NULL
+                && vs_battle_actors[i]->nextCombatant == actor) {
+                vs_battle_actors[i]->nextCombatant = actor->nextCombatant;
+                actor->nextCombatant = NULL;
                 return 1;
             }
         }
@@ -645,8 +647,8 @@ int removeActorBySlot(u_int actorSlot, int arg1)
             func_800E7454(actor);
 
             for (i = 0; i < 16; ++i) {
-                if (vs_battle_actors[i]->next == actor) {
-                    vs_battle_actors[i]->next = actor->next;
+                if (vs_battle_actors[i]->nextCombatant == actor) {
+                    vs_battle_actors[i]->nextCombatant = actor->nextCombatant;
                     break;
                 }
             }
@@ -5993,7 +5995,7 @@ vs_Actor* func_800765B0(
         temp_v0->actor.role = actorRoleModelOnly;
         temp_v0->actor.modelType = actorModelCube;
         temp_v0->actor.slot = index;
-        temp_v0->actor.next = NULL;
+        temp_v0->actor.nextCombatant = NULL;
         temp_v0->actor.scriptedDefeat = 0;
         objData.dataType = objectDataCube;
         objData.index = index;
@@ -6448,10 +6450,10 @@ void func_800773BC(vs_Actor* arg0, int arg1, int arg2, int arg3, int arg4, int a
     func_8009DF3C(arg1, actorPoseNone);
     if (arg0->role & actorRoleCombatant) {
         if (arg1 != 0) {
-            arg0->next = vs_battle_actors[0]->next;
-            vs_battle_actors[0]->next = arg0;
+            arg0->nextCombatant = vs_battle_actors[0]->nextCombatant;
+            vs_battle_actors[0]->nextCombatant = arg0;
         } else {
-            arg0->next = NULL;
+            arg0->nextCombatant = NULL;
         }
     }
     if (arg0->weaponDrawn & 1) {
@@ -6664,8 +6666,8 @@ vs_Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, i
             actorSlot, actor->stats->walkSpeed * ONE, actor->stats->runSpeed * ONE);
 
         if (actor->role & actorRoleCombatant) {
-            actor->next = vs_battle_actors[0]->next;
-            vs_battle_actors[0]->next = actor;
+            actor->nextCombatant = vs_battle_actors[0]->nextCombatant;
+            vs_battle_actors[0]->nextCombatant = actor;
         }
 
         actor->disposition = spawn->disposition;

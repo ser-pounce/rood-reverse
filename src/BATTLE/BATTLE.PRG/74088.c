@@ -213,7 +213,7 @@ void func_800DCC94(
         func_800DCBD8(arg1);
     }
 
-    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
         int actorSlot = actor->slot;
         int kind = arg0->relations[actorSlot].attitude;
         int value;
@@ -334,7 +334,7 @@ void func_800DD344(func_800E78F4_t* arg0)
     vs_Actor* ally;
 
     if (arg0->charmed) {
-        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
             int actorSlot = actor->slot;
             func_800E78F4_t* other = D_800F5878[actorSlot];
             int kind;
@@ -356,7 +356,7 @@ void func_800DD344(func_800E78F4_t* arg0)
             arg0->relations[actorSlot].attitude = kind;
         }
     } else if (arg0->acquiresAllyAggro) {
-        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
             func_800E78F4_t* other = D_800F5878[actor->slot];
 
             if (arg0->relations[actor->slot].attitude != attitudeAlly
@@ -364,7 +364,8 @@ void func_800DD344(func_800E78F4_t* arg0)
                 continue;
             }
 
-            for (target = vs_battle_actors[0]; target != NULL; target = target->next) {
+            for (target = vs_battle_actors[0]; target != NULL;
+                target = target->nextCombatant) {
                 int actorSlot = target->slot;
 
                 if (arg0->relations[actorSlot].attitude != attitudeNeutral
@@ -373,7 +374,8 @@ void func_800DD344(func_800E78F4_t* arg0)
                     continue;
                 }
 
-                for (ally = vs_battle_actors[0]; ally != NULL; ally = ally->next) {
+                for (ally = vs_battle_actors[0]; ally != NULL;
+                    ally = ally->nextCombatant) {
                     func_800E78F4_t* allyState = D_800F5878[ally->slot];
 
                     if (arg0->relations[ally->slot].attitude == attitudeAlly
@@ -510,7 +512,8 @@ void func_800DD918(func_800E78F4_t* arg0, int arg1)
             list[1].unk10.unk6 = config->unk0_8;
             list[1].unk8 = config->unk4;
 
-            for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+            for (actor = vs_battle_actors[0]; actor != NULL;
+                actor = actor->nextCombatant) {
                 u_int actorSlot = actor->slot;
 
                 if (D_800F5878[actorSlot]->unk1B) {
@@ -625,7 +628,7 @@ void func_800DE030(int arg0)
 
     D_800F58BC->unk18 += arg0;
 
-    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
         vs_ActorStats* stats = actor->stats;
         int statuses = stats->statuses;
         func_800E78F4_t* state;
@@ -728,7 +731,7 @@ static inline int snapshotActorStats(void)
         return 0;
     }
 
-    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
         func_800DC3E8(actor->stats, &D_800F58E8[actor->slot]);
     }
 
@@ -739,7 +742,7 @@ static inline void restoreActorStats(void)
 {
     vs_Actor* actor;
 
-    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
         func_800DC3E8(&D_800F58E8[actor->slot], actor->stats);
     }
 
@@ -767,7 +770,8 @@ void func_800DE3E4(func_800E78F4_t* arg0)
 
     for (row = 0; row < 6; ++row) {
         for (column = 0; column < 4; ++column) {
-            for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+            for (actor = vs_battle_actors[0]; actor != NULL;
+                actor = actor->nextCombatant) {
                 D_800F5904[actor->slot][stats->limbActions[row][column].actionId] = 0;
             }
         }
@@ -957,7 +961,7 @@ int func_800DEC88(void* arg0)
     if (heap != NULL) {
         func_800DEB10(action);
 
-        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
             func_800E78F4_t* state = D_800F5878[actor->slot];
 
             state->unkE8 = 0;
@@ -974,11 +978,11 @@ int func_800DEC88(void* arg0)
 
         func_800DC810(action);
 
-        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
             D_800F5878[actor->slot]->unk1B = actor->stats->currentHP == 0;
         }
 
-        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
             func_800E78F4_t* state = D_800F5878[actor->slot];
 
             func_800DE3E4(state);

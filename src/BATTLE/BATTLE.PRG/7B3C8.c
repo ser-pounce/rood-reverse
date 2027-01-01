@@ -1177,7 +1177,7 @@ void func_800E5308(void)
 
         func_800DEEFC(copy, 0);
         func_800E5240(copy->unk88);
-    } while ((actor = actor->next) != NULL);
+    } while ((actor = actor->nextCombatant) != NULL);
 
     func_800D9538();
 }

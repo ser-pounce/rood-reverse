@@ -286,7 +286,7 @@ typedef union {
 enum ActorModelType { actorModelCube, actorModelShp, actorModelDoubleShp };
 
 typedef struct vs_Actor {
-    struct vs_Actor* next;
+    struct vs_Actor* nextCombatant;
     int slot;
     u_char commandState;
     u_char command;

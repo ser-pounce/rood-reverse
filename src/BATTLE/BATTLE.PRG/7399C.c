@@ -130,7 +130,7 @@ void func_800DC424(func_800DC888_t* arg0)
         row->unk12 = stats->weapon.maxDp;
         row->unk14 = stats->shield.currentDp;
         row->unk16 = stats->shield.maxDp;
-        actor = actor->next;
+        actor = actor->nextCombatant;
     } while (actor != NULL);
 }
 
@@ -302,14 +302,14 @@ void func_800DC810(ActionOutcome* arg0)
 
     do {
         func_800DD000(D_800F5878[actor->slot], arg0);
-        actor = actor->next;
+        actor = actor->nextCombatant;
     } while (actor != NULL);
 
     actor = vs_battle_actors[0];
 
     do {
         func_800DD344(D_800F5878[actor->slot]);
-        actor = actor->next;
+        actor = actor->nextCombatant;
     } while (actor != NULL);
 }
 

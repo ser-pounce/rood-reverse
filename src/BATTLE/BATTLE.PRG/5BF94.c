@@ -3143,7 +3143,7 @@ static void renderQuickMenuBullet(int xy, int brightnessTransparency)
     prim[4] = vs_uiUV0Clut(quickMenuBullet);
 }
 
-void func_800C9FE8(void)
+static void renderQuickMenu(void)
 {
     int temp_s3;
     int temp_v0;
@@ -3216,7 +3216,7 @@ void func_800CA2DC(void)
     vs_ActorStats* stats = vs_battle_player->stats;
     void* nextPrim = vs_scratch.depthOt - 1;
 
-    func_800C9FE8();
+    renderQuickMenu();
 
     if (D_800EB9CC == 1) {
         if (D_800EB9CD < 4) {

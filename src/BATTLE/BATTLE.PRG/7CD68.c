@@ -202,7 +202,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
         }
     }
 
-    arg0->unkB2 = arg1->unk0_10 + 1;
+    arg0->jumpDistance = arg1->jumpLevel + 1;
     arg0->climbHeight = climbHeights[arg1->climbLevel];
     step = arg0->unk94 > 128 ? 32 : 128;
 

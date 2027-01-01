@@ -1026,7 +1026,7 @@ static void func_800E51C8(int actorSlot, func_800E78F4_t* copy)
     vs_main_memcpy(copy, D_800F5878[actorSlot], sizeof *copy);
     copy->unk88 = actorSlot;
     copy->climbHeight = 320;
-    copy->unkB2 = 3;
+    copy->jumpDistance = 3;
     copy->unk190 = (func_800E78F4_path_t) { 0 };
     copy->unk19A = 0;
     copy->unk29 = 3;

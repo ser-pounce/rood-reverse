@@ -1906,9 +1906,9 @@ void func_800E3600(func_800E78F4_t* state, u_int angle, int type)
 
     {
 #ifdef NON_MATCHING
-        int limit = state->unkB2;
+        int limit = state->jumpDistance;
 #else
-        register int limit asm("$3") = state->unkB2;
+        register int limit asm("$3") = state->jumpDistance;
 #endif
 
         if (abs(to - from) <= limit) {

@@ -134,7 +134,7 @@ typedef struct {
     u_int wanderPattern : 3;
     u_int turnsToRetreat : 1;
     u_int climbLevel : 2;
-    u_int unk0_10 : 2;
+    u_int jumpLevel : 2;
     u_int unk0_12 : 1;
     u_int unk0_13 : 1;
     u_int unk0_14 : 1;

@@ -134,7 +134,7 @@ int func_800D96C8(
     }
 
     if (!adjacent || arg0->unk3 != 0 || climb < 1) {
-        if (arg0->unkB2 < dx + dz) {
+        if (arg0->jumpDistance < dx + dz) {
             return 0;
         }
 

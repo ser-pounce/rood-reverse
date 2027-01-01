@@ -226,7 +226,7 @@ typedef struct func_800E78F4_t {
     int unkA8;
     u_int unkAC;
     u_short climbHeight;
-    u_char unkB2;
+    u_char jumpDistance;
     u_char unkB3;
     int unkB4;
     short unkB8;

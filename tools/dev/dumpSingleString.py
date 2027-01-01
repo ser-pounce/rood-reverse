@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import sys
-import struct
 import argparse
 from tools.etc.vsString import decode
 

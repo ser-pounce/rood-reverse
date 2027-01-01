@@ -354,7 +354,7 @@ void func_800DD344(func_800E78F4_t* arg0)
 
             arg0->relations[actorSlot].attitude = kind;
         }
-    } else if (arg0->unk21) {
+    } else if (arg0->acquiresAllyAggro) {
         for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
             func_800E78F4_t* other = D_800F5878[actor->slot];
 

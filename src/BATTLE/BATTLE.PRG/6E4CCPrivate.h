@@ -168,7 +168,7 @@ typedef struct func_800E78F4_t {
     u_char unk1C;
     char unk1D[3];
     u_char unk20;
-    u_char unk21;
+    u_char acquiresAllyAggro;
     u_char dropsAggroOnTargetLost;
     u_char unk23;
     u_char searchesForLostTarget;

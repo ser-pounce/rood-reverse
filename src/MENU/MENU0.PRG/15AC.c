@@ -40,7 +40,7 @@ static int teleportMenu(int init)
     if (init != 0) {
         vs_mainMenu_enterSubmenu(4, 1);
         state = initTeleport;
-        currentMp = vs_battle_player->stats->currentMP;
+        currentMp = vs_battle_player->stats->currentMp;
         return 0;
     }
 
@@ -130,7 +130,7 @@ static int teleportMenu(int init)
 
         } else {
             i = teleportCosts[vs_mainMenu_getConfirmedRow()];
-            setMPCostDirect(i, currentMp < i);
+            setMpCostDirect(i, currentMp < i);
         }
 
         break;

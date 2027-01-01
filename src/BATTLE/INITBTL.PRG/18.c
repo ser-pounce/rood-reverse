@@ -96,7 +96,7 @@ static vs_CharInitData D_800FAB18 = {
         .name = "Fandango\0",
     },
     .accessory = {
-        .equip = {
+        .base = {
             .id           = 223,
             .subId        = 97,
             .category     = 7,
@@ -115,7 +115,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 3},
             },
             .armor = {
-                .equip = {
+                .base = {
                     .id           = 191,
                     .subId        = 65,
                     .category     = 5,
@@ -140,7 +140,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 3},
             },
             .armor = {
-                .equip = {
+                .base = {
                     .id           = 191,
                     .subId        = 65,
                     .category     = 5,
@@ -165,7 +165,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 3},
             },
             .armor = {
-                .equip = {
+                .base = {
                     .id           = 143,
                     .subId        = 17,
                     .category     = 2,
@@ -189,7 +189,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 3},
             },
             .armor = {
-                .equip = {
+                .base = {
                     .id           = 159,
                     .subId        = 33,
                     .category     = 3,
@@ -214,7 +214,7 @@ static vs_CharInitData D_800FAB18 = {
                 {.index = 3},
             },
             .armor = {
-                .equip = {
+                .base = {
                     .id           = 175,
                     .subId        = 49,
                     .category     = 4,
@@ -326,10 +326,10 @@ static void restoreCharacterSnapshot(void)
     vs_ActorStats* stats = vs_battle_player->stats;
     vs_CharacterSnapshotStats* snapshot = &vs_main_characterSnapshot.stats;
 
-    stats->currentHP = snapshot->currentHP;
-    stats->maxHP = snapshot->maxHP;
-    stats->currentMP = snapshot->currentMP;
-    stats->maxMP = snapshot->maxMP;
+    stats->currentHp = snapshot->currentHp;
+    stats->maxHp = snapshot->maxHp;
+    stats->currentMp = snapshot->currentMp;
+    stats->maxMp = snapshot->maxMp;
     stats->strength = snapshot->strength;
     stats->baseStrength = snapshot->baseStrength;
     stats->intelligence = snapshot->intelligence;
@@ -346,7 +346,7 @@ static void restoreCharacterSnapshot(void)
     }
 
     for (i = 0; i < 6; ++i) {
-        stats->limbs[i].hp = snapshot->limbs[i].hp;
+        stats->limbs[i].currentHp = snapshot->limbs[i].hp;
         stats->limbs[i].maxHp = snapshot->limbs[i].maxHp;
 
         for (j = 0; j < 4; ++j) {

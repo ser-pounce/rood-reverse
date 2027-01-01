@@ -300,7 +300,7 @@ void vs_battle_renderStatBar(int colorIndex, int w, u_long* before, int xy);
  * @return Packed bits.
  */
 int vs_battle_getStatusFlags(vs_ActorStats*);
-int vs_battle_getLimbStatus(vs_Equipment_limb*);
+int vs_battle_getLimbStatus(vs_ActorLimb*);
 /**
  * Determines whether the selected spell class is available
  *

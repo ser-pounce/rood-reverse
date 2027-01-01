@@ -73,10 +73,10 @@ typedef struct {
 
 typedef struct {
     int restorePending;
-    short currentHP;
-    short maxHP;
-    short currentMP;
-    short maxMP;
+    short currentHp;
+    short maxHp;
+    short currentMp;
+    short maxMp;
     u_short strength;
     u_short baseStrength;
     u_short intelligence;

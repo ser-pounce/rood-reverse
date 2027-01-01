@@ -877,17 +877,17 @@ int func_800E4DF8(func_800E78F4_t* state, int limb, int index)
     vs_Action* action = &vs_main_actions[stats->limbActions[limb][index].actionId];
     int usable = 0;
 
-    if (stats->limbs[limb].hp >= 2
+    if (stats->limbs[limb].currentHp >= 2
         && (!(stats->statuses & vsBattleStatusParalysis) || ((1 << action->type) & 6))) {
         switch (action->type) {
         case actionTypeSpell:
-            usable = stats->currentMP >= action->cost
+            usable = stats->currentMp >= action->cost
                   && !(stats->statuses & vsBattleStatusSilent);
             break;
 
         case actionTypeBreakArt:
             usable =
-                (u_short)stats->currentHP >= action->cost + (u_short)stats->maxHP / 2;
+                (u_short)stats->currentHp >= action->cost + (u_short)stats->maxHp / 2;
             break;
 
         case 4:
@@ -910,10 +910,10 @@ void func_800E4F14(func_800E78F4_t* state)
     vs_ActorStats* stats = state->unk54->stats;
     int statuses = stats->statuses;
 
-    state->unk10[2] = (u_short)stats->currentHP * 2 < (u_short)stats->maxHP;
+    state->unk10[2] = (u_short)stats->currentHp * 2 < (u_short)stats->maxHp;
     state->unk10[1] = state->unk17 != 0
-                   && ((u_short)stats->currentMP < state->unk17
-                       || (u_short)stats->currentMP * 2 < (u_short)stats->maxMP);
+                   && ((u_short)stats->currentMp < state->unk17
+                       || (u_short)stats->currentMp * 2 < (u_short)stats->maxMp);
     // Potential bug in original, needs investigating.
     // The mask is loaded as 0x9E2B0 but the low half is put in with an or from
     // $zero, so Curse and EquDown (0x90000) are not tested.

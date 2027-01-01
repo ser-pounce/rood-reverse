@@ -278,7 +278,7 @@ void vs_mainMenu_setArmorRow(
 {
     int stats;
     int maxStatRank;
-    vs_Equipment* armorBase = &armor->armor;
+    vs_Equipment* armorBase = &armor->base;
 
     menuText[0] = vs_mainMenu_itemNames[armorBase->id];
     *rowType = menuRowIcon(armorBase->category + mainMenuIconArmorBase)
@@ -504,7 +504,7 @@ void vs_mainMenu_setStatsFromArmor(int armorIndex)
             vs_battle_applyArmor(armor, &vs_mainMenu_armor[armorIndex - 1]);
         }
 
-        isAccessory = armor->armor.category == 7;
+        isAccessory = armor->base.category == 7;
 
         vs_battle_memcpy(vs_mainMenu_equipmentStats, &armor->classAffinity, 0x40);
 

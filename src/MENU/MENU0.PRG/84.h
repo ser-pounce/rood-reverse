@@ -5,7 +5,7 @@ enum { teleportBaseCost = 15 };
 
 enum spellMenuMode { spellMenuRun, spellMenuInit, spellMenuResume };
 
-void setMPCostDirect(int costDecimal, int disabled);
+void setMpCostDirect(int costDecimal, int disabled);
 int getTeleportCost(int targetSavePointId);
 int warlockMagicMenu(enum spellMenuMode mode);
 int shamanMagicMenu(enum spellMenuMode mode);

@@ -13,7 +13,7 @@
 /**
  * Prints the HP cost of a Break Art using action data.
  */
-static void setHPCost(int id)
+static void setHpCost(int id)
 {
     static char digitBuffer[16];
 
@@ -234,7 +234,7 @@ static int weaponArtsMenu(int typeCursorMem)
         } else {
             i = actionIds[vs_mainMenu_getConfirmedRow()];
             if (i != artsViewArts) {
-                setHPCost(i);
+                setHpCost(i);
             }
         }
         break;

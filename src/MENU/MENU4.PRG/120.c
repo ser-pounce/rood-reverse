@@ -112,7 +112,7 @@ static void drawArmorInfo(vs_Armor* armor)
 
     vs_mainMenu_resetStats();
 
-    if (armor->armor.id != 0) {
+    if (armor->base.id != 0) {
         int i;
 
         vs_battle_memcpy(vs_mainMenu_equipmentStats, &armor->classAffinity,
@@ -152,7 +152,7 @@ static void drawAccessoryInfo(vs_Accessory* accessory)
 
     vs_mainMenu_resetStats();
 
-    if (accessory->accessory.id != 0) {
+    if (accessory->base.id != 0) {
         int i;
         for (i = 0; i < 16; ++i) {
             vs_mainMenu_equipmentStats[i] = accessory->classes[i & 7];
@@ -804,13 +804,13 @@ static void renderBasicStats(void)
 
     if (stats->isAnalyzed) {
 
-        i = vs_battle_renderValue(0, y | 66, stats->maxHP, insertBefore);
+        i = vs_battle_renderValue(0, y | 66, stats->maxHp, insertBefore);
         vs_battle_renderValue(2, i, 0, insertBefore);
-        vs_battle_renderValue(1, i + 0xFFFEFFF9, stats->currentHP, insertBefore);
+        vs_battle_renderValue(1, i + 0xFFFEFFF9, stats->currentHp, insertBefore);
 
-        i = vs_battle_renderValue(0, y | 136, stats->maxMP, insertBefore);
+        i = vs_battle_renderValue(0, y | 136, stats->maxMp, insertBefore);
         vs_battle_renderValue(2, i, 0, insertBefore);
-        vs_battle_renderValue(1, i + vs_getXY(-7, -2), stats->currentMP, insertBefore);
+        vs_battle_renderValue(1, i + vs_getXY(-7, -2), stats->currentMp, insertBefore);
 
         y += 15 << 16;
 
@@ -835,8 +835,8 @@ static void renderBasicStats(void)
     y += -8 << 16;
     i = stats->isAnalyzed << 8;
 
-    renderStatBar(i, stats->currentHP, stats->maxHP, y | 10);
-    renderStatBar(i | 1, stats->currentMP, stats->maxMP, y | 80);
+    renderStatBar(i, stats->currentHp, stats->maxHp, y | 10);
+    renderStatBar(i | 1, stats->currentMp, stats->maxMp, y | 80);
 
     y += 4 << 16;
 
@@ -1135,7 +1135,7 @@ static int getLimbCount(int actor)
 static int getEquipmentListRowCount(void)
 {
     return getLimbCount(selectedActor - 1) + 2
-         + (vs_battle_actors[selectedActor - 1]->stats->accessory.accessory.id != 0);
+         + (vs_battle_actors[selectedActor - 1]->stats->accessory.base.id != 0);
 }
 
 enum renderLimbUiState { renderLimbUiNone, renderLimbUiInit };
@@ -1154,7 +1154,7 @@ static int renderLimbUi(int init)
 
     int lineXy[2];
     vs_ActorStats* stats;
-    vs_Equipment_limb* limb;
+    vs_ActorLimb* limb;
     int limbCount;
     int sp20;
     int sp24;
@@ -1213,7 +1213,7 @@ static int renderLimbUi(int init)
                 (vs_battle_rowAnimationSteps[step] + 224) | ((34 + i * 16) << 16), 0);
 
             if (step < 8) {
-                func_800A13EC(1, limb->unk5, lineXy, 0);
+                func_800A13EC(1, limb->boneIndex, lineXy, 0);
                 drawLimbLeaderLine(i, lineXy[0], 8 - step, 0);
             }
 
@@ -1260,7 +1260,7 @@ static int renderLimbUi(int init)
                           : vs_getRGB888(128, 128, 128) >> temp_s6,
                 0);
 
-            func_800A13EC(1, limb->unk5, lineXy, 0);
+            func_800A13EC(1, limb->boneIndex, lineXy, 0);
 
             if (!(step & 0x80) && ((fadeScreen | drawBackgroundFirst) == 0)) {
                 drawLimbLeaderLine(i, lineXy[0], 8, i == step);
@@ -1639,7 +1639,7 @@ static int equipmentDetailScreen(int row)
 
                 default:
                     if ((var_s2 - 2) >= limbs
-                        || (stats->limbs[var_s2 - 2].armor.armor.id != 0)) {
+                        || (stats->limbs[var_s2 - 2].armor.base.id != 0)) {
                         equipmentCount = 0;
                     }
                 }
@@ -1906,7 +1906,7 @@ static int equipmentScreen(int element)
     int new_var;
 
     vs_ActorStats* stats = vs_battle_actors[selectedActor - 1]->stats;
-    vs_Equipment_limb* limbs = stats->limbs;
+    vs_ActorLimb* limbs = stats->limbs;
 
     limbCount = getLimbCount(selectedActor - 1);
     rowCount = getEquipmentListRowCount();
@@ -1948,7 +1948,7 @@ static int equipmentScreen(int element)
             rowType = temp_s5 | 0xF400;
 
             if ((i - 2) < limbCount) {
-                if (limbs->armor.armor.id != 0) {
+                if (limbs->armor.base.id != 0) {
                     vs_mainMenu_setArmorRow(&limbs->armor, &rowStrings[i * 2],
                         &rowTypes[i], equipmentDescriptions[i]);
                 }
@@ -2234,7 +2234,7 @@ static void drawScreen(void)
  */
 static void renderSelectedLimbCondition(void)
 {
-    vs_Equipment_limb* limb =
+    vs_ActorLimb* limb =
         &vs_battle_actors[selectedActor - 1]->stats->limbs[selectedElement];
     vs_battle_printfArgs.strings[0] =
         (char*)&vs_battle_statusStrings[vs_battle_statusStrings[limb->nameIndex]];
@@ -2252,7 +2252,7 @@ static void renderSelectedLimbCondition(void)
 static void renderSelectedLimbStats(void)
 {
     int i;
-    vs_Equipment_limb* limb =
+    vs_ActorLimb* limb =
         &vs_battle_actors[selectedActor - 1]->stats->limbs[selectedElement];
 
     for (i = 0; i < 16; ++i) {

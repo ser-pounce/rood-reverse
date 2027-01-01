@@ -695,14 +695,14 @@ static void packageGameSaveData(int targetFile)
 
     s5->identity.base.version = SAVE_FORMAT_VERSION;
     s5->stats.gameTime.t = vs_main_gametime.t;
-    s5->stats.currentHP = vs_main_characterSnapshot.stats.currentHP;
-    s5->stats.maxHP = vs_main_characterSnapshot.stats.maxHP;
+    s5->stats.currentHp = vs_main_characterSnapshot.stats.currentHp;
+    s5->stats.maxHp = vs_main_characterSnapshot.stats.maxHp;
     s5->stats.cumulativeSaveCount = vs_main_settings.cumulativeSaveCount;
     s5->stats.currentGameSaveCount = vs_main_settings.currentGameSaveCount;
     PACKAGE_SAVE_SET_LOCATION();
     s5->stats.clearCount = vs_main_stateFlags.clearCount;
-    s5->stats.currentMP = vs_main_characterSnapshot.stats.currentMP;
-    s5->stats.maxMP = vs_main_characterSnapshot.stats.maxMP;
+    s5->stats.currentMp = vs_main_characterSnapshot.stats.currentMp;
+    s5->stats.maxMp = vs_main_characterSnapshot.stats.maxMp;
     rMemcpy(savedata->stateFlags, &vs_main_stateFlags, sizeof savedata->stateFlags);
     rMemcpy(savedata->actionsLearned, vs_main_actionsLearned,
         sizeof savedata->actionsLearned);
@@ -1107,11 +1107,11 @@ static void drawSaveInfoUI(int xy, enum vs_fileMenuUiIds_e id)
 {
     static int saveInfoUVClut[] = { vs_uiUV0Clut(colon), vs_uiUV0Clut(labelNumber),
         vs_uiUV0Clut(labelMAP), vs_uiUV0Clut(labelSAVE), vs_uiUV0Clut(labelCLEAR),
-        vs_uiUV0Clut(labelTIME), vs_uiUV0Clut(percent), vs_uiUV0Clut(labelHP),
-        vs_uiUV0Clut(labelMP), vs_uiUV0Clut(dot) };
+        vs_uiUV0Clut(labelTIME), vs_uiUV0Clut(percent), vs_uiUV0Clut(labelHp),
+        vs_uiUV0Clut(labelMp), vs_uiUV0Clut(dot) };
     static int saveInfoWh[] = { vs_uiWH(colon), vs_uiWH(labelNumber), vs_uiWH(labelMAP),
         vs_uiWH(labelSAVE), vs_uiWH(labelCLEAR), vs_uiWH(labelTIME), vs_uiWH(percent),
-        vs_uiWH(labelHP), vs_uiWH(labelMP), vs_uiWH(dot) };
+        vs_uiWH(labelHp), vs_uiWH(labelMp), vs_uiWH(dot) };
     drawSprt(xy, saveInfoUVClut[id], saveInfoWh[id], 0xC);
 }
 
@@ -1146,12 +1146,12 @@ static int countDigits(int val)
     return i;
 }
 
-enum statType_e { statTypeHP = 0, statTypeMP = 1 };
+enum statType_e { statTypeHp = 0, statTypeMp = 1 };
 
 /**
  * Draws the HP or MP label, current/max values, and proportional status bar.
  */
-static void drawHPMP(int xy, enum statType_e stat, u_int currentValue, u_int maxValue)
+static void drawHpMp(int xy, enum statType_e stat, u_int currentValue, u_int maxValue)
 {
     static char digitDivisors[] = { 0, 1, 10, 100 };
 
@@ -1173,7 +1173,7 @@ static void drawHPMP(int xy, enum statType_e stat, u_int currentValue, u_int max
     }
 
     rgb0 = ((207 << 16) | (224 << 8)) | 45;
-    if (stat != statTypeHP) {
+    if (stat != statTypeHp) {
         rgb0 = ((159 << 16) | (120 << 8)) | 220;
     }
 
@@ -1810,10 +1810,10 @@ static void drawFileMenuElement(vs_FileMenuElements* element)
                 drawInteger(y | 282, saveInfo->stats.gameTime.t.m, 10);
                 drawSaveInfoUI(y | 293, vs_uiids_colon);
                 drawInteger(y | 296, saveInfo->stats.gameTime.t.s, 10);
-                drawHPMP(
-                    y | 88, statTypeHP, saveInfo->stats.currentHP, saveInfo->stats.maxHP);
-                drawHPMP(y | 158, statTypeMP, saveInfo->stats.currentMP,
-                    saveInfo->stats.maxMP);
+                drawHpMp(
+                    y | 88, statTypeHp, saveInfo->stats.currentHp, saveInfo->stats.maxHp);
+                drawHpMp(y | 158, statTypeMp, saveInfo->stats.currentMp,
+                    saveInfo->stats.maxMp);
                 y -= 17 << 16;
             }
             if ((element->selected != 0) && (fileProgressCounter != 0)) {

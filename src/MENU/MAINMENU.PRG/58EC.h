@@ -426,8 +426,8 @@ extern char vs_mainMenu_itemStatPage;
  * as a flat array.
  *
  * struct vs_mainMenu_equipmentStats_t {
- *   vs_ClassAffinityCurrent classAffinityCurrent;
- *   short types[4];
+ *   vs_ClassAffinity classAffinity;
+ *   short damageTypeValues[4];
  *   short damageType;
  *   short unk4A[11];
  *   vs_ClassAffinityBaseline classAffinityBaseline;

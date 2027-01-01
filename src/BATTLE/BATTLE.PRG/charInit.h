@@ -1,6 +1,6 @@
 #pragma once
 #include "actor.h"
-#include "uiEquipment.h"
+#include "equipment.h"
 #include <sys/types.h>
 #include <libgte.h>
 
@@ -14,10 +14,10 @@ typedef struct {
     u_short hp;
     char evasionBonus;
     char chainEvasion;
-    signed char types[4];
+    signed char damageTypeValues[4];
     signed char affinities[8];
     LimbActionInit actions[4];
-    ArmorIntermediate armor;
+    vs_ArmorData armor;
     char dpSplash[6];
     UNUSED char _[2];
 } LimbInit;
@@ -42,9 +42,9 @@ typedef struct {
     ActorAiTraits aiTraits;
     char movementLimbs[2];
     char defaultTargetLimb;
-    vs_WeaponIntermediate weapon;
-    vs_ShieldIntermediate shield;
-    AccessoryIntermediate accessory;
+    vs_WeaponData weapon;
+    vs_ShieldData shield;
+    vs_AccessoryData accessory;
     LimbInit limbs[6];
     int zudIndex;
 } vs_CharInitData;

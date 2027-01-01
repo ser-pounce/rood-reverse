@@ -67,7 +67,7 @@ typedef struct {
 typedef struct {
     short hp;
     short maxHp;
-    short types[4];
+    short damageTypeValues[4];
     short affinities[8];
 } vs_CharacterSnapshotLimb;
 

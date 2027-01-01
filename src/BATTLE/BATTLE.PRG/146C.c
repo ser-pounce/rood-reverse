@@ -578,9 +578,18 @@ void vs_battle_saveEnemyState(int actorSlot, int hidden)
     state->tile = position.tile;
 }
 
-int insertCombatant(vs_Actor* actor)
+static inline void linkCombatant(vs_Actor* actor, int slot)
 {
+    if (slot != 0) {
+        actor->nextCombatant = vs_battle_actors[0]->nextCombatant;
+        vs_battle_actors[0]->nextCombatant = actor;
+    } else {
+        actor->nextCombatant = NULL;
+    }
+}
 
+static int insertCombatant(vs_Actor* actor)
+{
     if ((actor->role & actorRoleCombatant) && (actor->slot != 0)) {
         int i;
 
@@ -591,12 +600,7 @@ int insertCombatant(vs_Actor* actor)
             }
         }
 
-        if (actor->slot != 0) {
-            actor->nextCombatant = vs_battle_actors[0]->nextCombatant;
-            vs_battle_actors[0]->nextCombatant = actor;
-        } else {
-            actor->nextCombatant = NULL;
-        }
+        linkCombatant(actor, actor->slot);
 
         return 1;
     }
@@ -604,7 +608,7 @@ int insertCombatant(vs_Actor* actor)
     return 0;
 }
 
-int removeCombatant(vs_Actor* actor)
+static int removeCombatant(vs_Actor* actor)
 {
     if (actor->slot != 0) {
         int i;
@@ -622,17 +626,16 @@ int removeCombatant(vs_Actor* actor)
     return 0;
 }
 
-int removeActorBySlot(u_int actorSlot, int arg1)
+static int removeActorBySlot(u_int actorSlot, int hidden)
 {
-    int i;
-
     if (actorSlot < 16) {
 
         vs_Actor* actor = vs_battle_actors[actorSlot];
 
         if (actor != NULL) {
+            int i;
 
-            vs_battle_saveEnemyState(actorSlot, arg1);
+            vs_battle_saveEnemyState(actorSlot, hidden);
 
             if (actor->role == actorRoleModelOnly) {
                 func_8009F530(actorSlot);
@@ -664,15 +667,15 @@ int removeActorBySlot(u_int actorSlot, int arg1)
     return 0;
 }
 
-void vs_battle_applyWeaponStats(vs_UiWeapon* target, vs_WeaponIntermediate* source)
+void vs_battle_applyWeaponStats(vs_Weapon* target, vs_WeaponData const* source)
 {
     int i;
 
-    vs_main_memcpy(&target->blade, &source->blade, sizeof target->blade);
-    vs_main_memcpy(&target->grip, &source->grip, sizeof target->grip);
+    vs_main_memcpy(&target->blade, (void*)&source->blade, sizeof target->blade);
+    vs_main_memcpy(&target->grip, (void*)&source->grip, sizeof target->grip);
 
     for (i = 0; i < 3; ++i) {
-        vs_main_memcpy(&target->gems[i], &source->gems[i], sizeof source->gems[i]);
+        vs_main_memcpy(&target->gems[i], (void*)&source->gems[i], sizeof source->gems[i]);
     }
 
     target->wepId = source->blade.wepId;
@@ -680,9 +683,9 @@ void vs_battle_applyWeaponStats(vs_UiWeapon* target, vs_WeaponIntermediate* sour
     target->index = source->index;
     target->blade.material = source->material;
     target->damageType = source->blade.damageType;
-    target->actionType = source->blade.costType;
-    target->damageTypeValue = source->grip.types[target->damageType];
-    target->risk = source->blade.cost;
+    target->costType = source->blade.costType;
+    target->damageTypeValue = source->grip.damageTypeValues[target->damageType];
+    target->cost = source->blade.cost;
     target->cooldown = source->blade.cooldown;
     target->range = source->blade.range;
     target->currentDp = source->blade.currentDp;
@@ -702,20 +705,19 @@ void vs_battle_applyWeaponStats(vs_UiWeapon* target, vs_WeaponIntermediate* sour
         + source->gems[1].agility + source->gems[2].agility;
 
     for (i = 0; i < 6; ++i) {
-        target->classAffinityBaseline.class[i] =
-            target->classAffinityCurrent.class[0][i] =
-                target->classAffinityCurrent.class[1][i] =
-                    source->blade.classes[i] + source->gems[0].classes[i]
-                    + source->gems[1].classes[i] + source->gems[2].classes[i];
+        target->classAffinityBaseline.class[i] = target->classAffinity.class.buffed[i] =
+            target->classAffinity.class.unbuffed[i] =
+                source->blade.classes[i] + source->gems[0].classes[i]
+                + source->gems[1].classes[i] + source->gems[2].classes[i];
     }
 
     for (i = 0; i < 7; ++i) {
         target->classAffinityBaseline.affinity[i] =
-            target->classAffinityCurrent.affinity[0][i] =
-                target->classAffinityCurrent.affinity[1][i] =
+            target->classAffinity.affinity.buffed[i] =
+                target->classAffinity.affinity.unbuffed[i] =
                     source->blade.affinities[i] + source->gems[0].affinities[i]
                     + source->gems[1].affinities[i] + source->gems[2].affinities[i];
-        target->unk168[i] = 0;
+        target->affinityBuff[i] = 0;
     }
 
     for (i = 0; i < 24; ++i) {
@@ -723,7 +725,7 @@ void vs_battle_applyWeaponStats(vs_UiWeapon* target, vs_WeaponIntermediate* sour
     }
 }
 
-void vs_battle_applyShieldStats(vs_UiShield* target, vs_ShieldIntermediate* source)
+void vs_battle_applyShieldStats(vs_Shield* target, vs_ShieldData* source)
 {
     int i;
 
@@ -739,7 +741,7 @@ void vs_battle_applyShieldStats(vs_UiShield* target, vs_ShieldIntermediate* sour
     target->base.material = source->material;
 
     for (i = 0; i < 4; ++i) {
-        target->types[i] = source->base.types[i];
+        target->damageTypeValues[i] = source->base.damageTypeValues[i];
     }
 
     target->currentDp = source->base.currentDp;
@@ -757,24 +759,23 @@ void vs_battle_applyShieldStats(vs_UiShield* target, vs_ShieldIntermediate* sour
         + source->gems[2].agility;
 
     for (i = 0; i < 6; ++i) {
-        target->classAffinityBaseline.class[i] =
-            target->classAffinityCurrent.class[0][i] =
-                target->classAffinityCurrent.class[1][i] =
-                    source->base.classes[i] + source->gems[0].classes[i]
-                    + source->gems[1].classes[i] + source->gems[2].classes[i];
+        target->classAffinityBaseline.class[i] = target->classAffinity.class.buffed[i] =
+            target->classAffinity.class.unbuffed[i] =
+                source->base.classes[i] + source->gems[0].classes[i]
+                + source->gems[1].classes[i] + source->gems[2].classes[i];
     }
 
     for (i = 0; i < 7; ++i) {
         target->classAffinityBaseline.affinity[i] =
-            target->classAffinityCurrent.affinity[0][i] =
-                target->classAffinityCurrent.affinity[1][i] =
+            target->classAffinity.affinity.buffed[i] =
+                target->classAffinity.affinity.unbuffed[i] =
                     source->base.affinities[i] + source->gems[0].affinities[i]
                     + source->gems[1].affinities[i] + source->gems[2].affinities[i];
-        target->unk134[i] = 0;
+        target->affinityBuff[i] = 0;
     }
 }
 
-void applyAccessoryStats(vs_UiAccessory* target, AccessoryIntermediate* source)
+void applyAccessoryStats(vs_Accessory* target, vs_AccessoryData* source)
 {
     int i;
 
@@ -787,7 +788,7 @@ void applyAccessoryStats(vs_UiAccessory* target, AccessoryIntermediate* source)
     target->index = source->index;
 
     for (i = 0; i < 4; ++i) {
-        target->types[i] = source->equip.types[i];
+        target->damageTypeValues[i] = source->equip.damageTypeValues[i];
     }
 
     for (i = 0; i < 6; ++i) {
@@ -799,7 +800,7 @@ void applyAccessoryStats(vs_UiAccessory* target, AccessoryIntermediate* source)
     }
 }
 
-void applyArmorStats(vs_UiArmor* target, ArmorIntermediate* source)
+void applyArmorStats(vs_Armor* target, vs_ArmorData* source)
 {
     int i;
 
@@ -814,21 +815,21 @@ void applyArmorStats(vs_UiArmor* target, ArmorIntermediate* source)
     target->index = source->index;
 
     for (i = 0; i < 4; ++i) {
-        target->types[i] = source->equip.types[i];
+        target->damageTypeValues[i] = source->equip.damageTypeValues[i];
     }
 
     for (i = 0; i < 6; ++i) {
         signed char v = source->equip.classes[i];
-        target->classAffinityCurrent.class[1][i] = v;
-        target->classAffinityCurrent.class[0][i] = v;
+        target->classAffinity.class.unbuffed[i] = v;
+        target->classAffinity.class.buffed[i] = v;
         target->classAffinityBaseline.class[i] = v;
     }
 
     for (i = 0; i < 7; ++i) {
         signed char v = source->equip.affinities[i];
-        target->unk88[i] = 0;
-        target->classAffinityCurrent.affinity[1][i] = v;
-        target->classAffinityCurrent.affinity[0][i] = v;
+        target->affinityBuff[i] = 0;
+        target->classAffinity.affinity.unbuffed[i] = v;
+        target->classAffinity.affinity.buffed[i] = v;
         target->classAffinityBaseline.affinity[i] = v;
     }
 
@@ -836,7 +837,7 @@ void applyArmorStats(vs_UiArmor* target, ArmorIntermediate* source)
     target->unk99 = source->unk32;
 }
 
-void vs_battle_copyInventoryBladeStats(vs_UiEquipment* target, vs_InventoryBlade* source)
+void vs_battle_copyInventoryBladeStats(vs_Equipment* target, vs_InventoryBlade* source)
 {
     int i;
     vs_InventoryBlade* tempBlade;
@@ -872,7 +873,7 @@ void vs_battle_copyInventoryBladeStats(vs_UiEquipment* target, vs_InventoryBlade
     target->material = source->material;
 }
 
-void vs_battle_copyInventoryGripStats(vs_UiEquipment* target, vs_InventoryGrip* source)
+void vs_battle_copyInventoryGripStats(vs_Equipment* target, vs_InventoryGrip* source)
 {
     int i;
 
@@ -886,11 +887,11 @@ void vs_battle_copyInventoryGripStats(vs_UiEquipment* target, vs_InventoryGrip* 
     target->index = source->index;
 
     for (i = 0; i < 4; ++i) {
-        target->types[i] = source->types[i];
+        target->damageTypeValues[i] = source->damageTypeValues[i];
     }
 }
 
-void vs_battle_copyInventoryArmorStats(vs_UiEquipment* target, vs_InventoryArmor* source)
+void vs_battle_copyInventoryArmorStats(vs_Equipment* target, vs_InventoryArmor* source)
 {
     int i;
     vs_InventoryArmor* tempArmor;
@@ -912,7 +913,7 @@ void vs_battle_copyInventoryArmorStats(vs_UiEquipment* target, vs_InventoryArmor
     tempArmor = source;
 
     for (i = 0; i < 4; ++i) {
-        target->types[i] = tempArmor->types[i];
+        target->damageTypeValues[i] = tempArmor->damageTypeValues[i];
     }
 
     for (i = 0; i < 6; ++i) {
@@ -926,13 +927,13 @@ void vs_battle_copyInventoryArmorStats(vs_UiEquipment* target, vs_InventoryArmor
     target->material = source->material;
 }
 
-void vs_battle_copyInventoryGemStats(vs_UiEquipment* target, vs_InventoryGem* source)
+void vs_battle_copyInventoryGemStats(vs_Equipment* target, vs_InventoryGem* source)
 {
     int i;
 
     target->id = source->id;
     target->subId = source->subId;
-    target->gemEffects = source->gemEffects;
+    target->gemEffect = source->gemEffect;
     target->strength = source->strength;
     target->intelligence = source->intelligence;
     target->agility = source->agility;
@@ -947,11 +948,11 @@ void vs_battle_copyInventoryGemStats(vs_UiEquipment* target, vs_InventoryGem* so
     }
 }
 
-void vs_battle_applyWeapon(vs_UiWeapon* target, vs_InventoryWeapon* source)
+void vs_battle_applyWeapon(vs_Weapon* target, vs_InventoryWeapon* source)
 {
     int i;
 
-    vs_WeaponIntermediate* tempWeapon = vs_main_allocHeapR(sizeof *tempWeapon);
+    vs_WeaponData* tempWeapon = vs_main_allocHeapR(sizeof *tempWeapon);
     vs_main_bzero(tempWeapon, sizeof *tempWeapon);
 
     if (source != NULL) {
@@ -985,9 +986,9 @@ void vs_battle_applyWeapon(vs_UiWeapon* target, vs_InventoryWeapon* source)
     vs_main_freeHeapR(tempWeapon);
 }
 
-void vs_battle_applyShield(vs_UiShield* target, vs_InventoryShield* source)
+void vs_battle_applyShield(vs_Shield* target, vs_InventoryShield* source)
 {
-    vs_ShieldIntermediate* tempShield = vs_main_allocHeapR(sizeof *tempShield);
+    vs_ShieldData* tempShield = vs_main_allocHeapR(sizeof *tempShield);
     vs_main_bzero(tempShield, sizeof *tempShield);
 
     if (source != NULL) {
@@ -1011,9 +1012,9 @@ void vs_battle_applyShield(vs_UiShield* target, vs_InventoryShield* source)
     vs_main_freeHeapR(tempShield);
 }
 
-void vs_battle_applyArmor(vs_UiArmor* target, vs_InventoryArmor* source)
+void vs_battle_applyArmor(vs_Armor* target, vs_InventoryArmor* source)
 {
-    ArmorIntermediate* tempArmor = vs_main_allocHeapR(sizeof *tempArmor);
+    vs_ArmorData* tempArmor = vs_main_allocHeapR(sizeof *tempArmor);
     vs_main_bzero(tempArmor, sizeof *tempArmor);
 
     if (source != NULL) {
@@ -1028,9 +1029,9 @@ void vs_battle_applyArmor(vs_UiArmor* target, vs_InventoryArmor* source)
     vs_main_freeHeapR(tempArmor);
 }
 
-void vs_battle_applyAccessory(vs_UiAccessory* target, vs_InventoryArmor* source)
+void vs_battle_applyAccessory(vs_Accessory* target, vs_InventoryArmor* source)
 {
-    AccessoryIntermediate* tempAccessory = vs_main_allocHeapR(sizeof *tempAccessory);
+    vs_AccessoryData* tempAccessory = vs_main_allocHeapR(sizeof *tempAccessory);
     vs_main_bzero(tempAccessory, sizeof *tempAccessory);
 
     if (source != NULL) {
@@ -1124,7 +1125,7 @@ void vs_battle_equipAccessory(vs_InventoryArmor* accessory)
     func_8006B2D4();
 }
 
-void vs_battle_copyUiBladeStats(vs_InventoryBlade* target, vs_UiEquipment* source)
+void vs_battle_saveBladeStats(vs_InventoryBlade* target, vs_Equipment* source)
 {
     int i;
     vs_InventoryBlade* tempBlade;
@@ -1159,7 +1160,7 @@ void vs_battle_copyUiBladeStats(vs_InventoryBlade* target, vs_UiEquipment* sourc
     target->material = source->material;
 }
 
-void vs_battle_copyUiGripStats(vs_InventoryGrip* target, vs_UiEquipment* source)
+void vs_battle_saveGripStats(vs_InventoryGrip* target, vs_Equipment* source)
 {
     int i;
 
@@ -1172,17 +1173,17 @@ void vs_battle_copyUiGripStats(vs_InventoryGrip* target, vs_UiEquipment* source)
     target->agility = source->agility;
 
     for (i = 0; i < 4; ++i) {
-        target->types[i] = source->types[i];
+        target->damageTypeValues[i] = source->damageTypeValues[i];
     }
 }
 
-void vs_battle_copyUiGemStats(vs_InventoryGem* target, vs_UiEquipment* source)
+void vs_battle_saveGemStats(vs_InventoryGem* target, vs_Equipment* source)
 {
     int i;
 
     target->id = source->id;
     target->subId = source->subId;
-    target->gemEffects = source->gemEffects;
+    target->gemEffect = source->gemEffect;
     target->strength = source->strength;
     target->intelligence = source->intelligence;
     target->agility = source->agility;
@@ -1196,7 +1197,7 @@ void vs_battle_copyUiGemStats(vs_InventoryGem* target, vs_UiEquipment* source)
     }
 }
 
-static void copyUiEquipmentStats(vs_InventoryArmor* target, vs_UiEquipment* source)
+static void copyEquipmentStats(vs_InventoryArmor* target, vs_Equipment* source)
 {
     int i;
     vs_InventoryArmor* tempArmor;
@@ -1217,7 +1218,7 @@ static void copyUiEquipmentStats(vs_InventoryArmor* target, vs_UiEquipment* sour
     tempArmor = target;
 
     for (i = 0; i < 4; ++i) {
-        tempArmor->types[i] = source->types[i];
+        tempArmor->damageTypeValues[i] = source->damageTypeValues[i];
     }
 
     for (i = 0; i < 6; ++i) {
@@ -1231,7 +1232,7 @@ static void copyUiEquipmentStats(vs_InventoryArmor* target, vs_UiEquipment* sour
     target->material = source->material;
 }
 
-void vs_battle_copyUiWeaponStats(vs_InventoryWeapon* target, vs_UiWeapon* source)
+void vs_battle_copyWeaponStats(vs_InventoryWeapon* target, vs_Weapon* source)
 {
     if (source->blade.id != 0) {
         int i;
@@ -1239,14 +1240,14 @@ void vs_battle_copyUiWeaponStats(vs_InventoryWeapon* target, vs_UiWeapon* source
         source->blade.currentDp = source->currentDp;
         source->blade.currentPp = source->currentPp;
 
-        vs_battle_copyUiBladeStats(
+        vs_battle_saveBladeStats(
             &vs_main_inventory.blades[target->blade - 1], &source->blade);
-        vs_battle_copyUiGripStats(
+        vs_battle_saveGripStats(
             &vs_main_inventory.grips[target->grip - 1], &source->grip);
 
         for (i = 0; i < 3; ++i) {
             if (source->gems[i].id != 0) {
-                vs_battle_copyUiGemStats(
+                vs_battle_saveGemStats(
                     &vs_main_inventory.gems[target->gems[i] - 1], &source->gems[i]);
             }
         }
@@ -1257,7 +1258,7 @@ void vs_battle_copyUiWeaponStats(vs_InventoryWeapon* target, vs_UiWeapon* source
     }
 }
 
-void vs_battle_copyUiShieldStats(vs_InventoryShield* target, vs_UiShield* source)
+void vs_battle_copyShieldStats(vs_InventoryShield* target, vs_Shield* source)
 {
     if (source->base.id != 0) {
         int i;
@@ -1265,43 +1266,43 @@ void vs_battle_copyUiShieldStats(vs_InventoryShield* target, vs_UiShield* source
         source->base.currentDp = source->currentDp;
         source->base.currentPp = source->currentPp;
 
-        copyUiEquipmentStats(&target->base, &source->base);
+        copyEquipmentStats(&target->base, &source->base);
 
         for (i = 0; i < 3; ++i) {
             if (source->gems[i].id != 0) {
-                vs_battle_copyUiGemStats(
+                vs_battle_saveGemStats(
                     &vs_main_inventory.gems[target->gems[i] - 1], &source->gems[i]);
             }
         }
     }
 }
 
-void vs_battle_copyUiArmorStats(vs_InventoryArmor* target, vs_UiArmor* source)
+void vs_battle_copyArmorStats(vs_InventoryArmor* target, vs_Armor* source)
 {
     if (source->armor.id != 0) {
         source->armor.currentDp = source->currentDp;
-        copyUiEquipmentStats(target, &source->armor);
+        copyEquipmentStats(target, &source->armor);
     }
 }
 
-void vs_battle_copyUiAccessoryStats(vs_InventoryArmor* target, vs_UiAccessory* source)
+void vs_battle_copyAccessoryStats(vs_InventoryArmor* target, vs_Accessory* source)
 {
     if (source->accessory.id != 0) {
-        copyUiEquipmentStats(target, &source->accessory);
+        copyEquipmentStats(target, &source->accessory);
     }
 }
 
-int dropWeaponRand(vs_LootedWeapon* looted, vs_UiWeapon* base)
+int dropWeaponRand(vs_LootedWeapon* looted, vs_Weapon* base)
 {
     if (vs_main_getRand(0xFF) < base->dropRate) {
         int i;
 
-        vs_battle_copyUiBladeStats(&looted->blade, &base->blade);
-        vs_battle_copyUiGripStats(&looted->grip, &base->grip);
+        vs_battle_saveBladeStats(&looted->blade, &base->blade);
+        vs_battle_saveGripStats(&looted->grip, &base->grip);
 
         for (i = 0; i < 3; ++i) {
             if (base->gems[i].id != 0) {
-                vs_battle_copyUiGemStats(&looted->gems[i], &base->gems[i]);
+                vs_battle_saveGemStats(&looted->gems[i], &base->gems[i]);
             }
         }
 
@@ -1315,16 +1316,16 @@ int dropWeaponRand(vs_LootedWeapon* looted, vs_UiWeapon* base)
     return 0;
 }
 
-int dropShieldRand(vs_LootedShield* looted, vs_UiShield* base)
+int dropShieldRand(vs_LootedShield* looted, vs_Shield* base)
 {
     if (vs_main_getRand(0xFF) < base->dropRate) {
         int i;
 
-        copyUiEquipmentStats(&looted->shield, &base->base);
+        copyEquipmentStats(&looted->shield, &base->base);
 
         for (i = 0; i < 3; ++i) {
             if (base->gems[i].id != 0) {
-                vs_battle_copyUiGemStats(&looted->gems[i], &base->gems[i]);
+                vs_battle_saveGemStats(&looted->gems[i], &base->gems[i]);
             }
         }
 
@@ -1335,11 +1336,11 @@ int dropShieldRand(vs_LootedShield* looted, vs_UiShield* base)
     return 0;
 }
 
-int dropAccessoryRand(LootedAccessory* looted, vs_UiAccessory* base)
+int dropAccessoryRand(LootedAccessory* looted, vs_Accessory* base)
 {
     if (vs_main_getRand(0xFF) < base->dropRate) {
 
-        copyUiEquipmentStats(&looted->accessory, &base->accessory);
+        copyEquipmentStats(&looted->accessory, &base->accessory);
 
         looted->difficultyFlags = 3;
         return 1;
@@ -1348,7 +1349,7 @@ int dropAccessoryRand(LootedAccessory* looted, vs_UiAccessory* base)
     return 0;
 }
 
-int dropArmorRand(LootedArmor* looted, vs_UiArmor* base)
+int dropArmorRand(LootedArmor* looted, vs_Armor* base)
 {
     if (vs_main_getRand(0xFF) < base->dropRate) {
         int i;
@@ -1356,7 +1357,7 @@ int dropArmorRand(LootedArmor* looted, vs_UiArmor* base)
         for (i = 0; i < 2; ++i) {
             if (looted[i].armor.id == 0) {
 
-                copyUiEquipmentStats(&looted[i].armor, &base->armor);
+                copyEquipmentStats(&looted[i].armor, &base->armor);
 
                 looted[i].difficultyFlags = 3;
                 return 1;
@@ -1367,7 +1368,7 @@ int dropArmorRand(LootedArmor* looted, vs_UiArmor* base)
     return 0;
 }
 
-int dropMisc(vs_Loot* looted, UiMisc* base)
+int dropMisc(vs_Loot* looted, vs_Misc* base)
 {
     int ret;
     int i;
@@ -1388,7 +1389,7 @@ int dropMisc(vs_Loot* looted, UiMisc* base)
     return ret;
 }
 
-int dropMiscRand(vs_Loot* looted, UiMiscRand* base)
+int dropMiscRand(vs_Loot* looted, vs_MiscDrop* base)
 {
     looted->misc[2].id = base->id;
 
@@ -6146,7 +6147,7 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
         stats->limbs[i].chainEvasion = init->limbs[i].chainEvasion;
 
         for (j = 0; j < 4; ++j) {
-            stats->limbs[i].types[j] = init->limbs[i].types[j];
+            stats->limbs[i].damageTypeValues[j] = init->limbs[i].damageTypeValues[j];
         }
 
         for (j = 0; j < 7; ++j) {
@@ -6449,12 +6450,7 @@ void func_800773BC(vs_Actor* arg0, int arg1, int arg2, int arg3, int arg4, int a
     func_800A0AFC(arg1, 0x9000, 0x12000);
     func_8009DF3C(arg1, actorPoseNone);
     if (arg0->role & actorRoleCombatant) {
-        if (arg1 != 0) {
-            arg0->nextCombatant = vs_battle_actors[0]->nextCombatant;
-            vs_battle_actors[0]->nextCombatant = arg0;
-        } else {
-            arg0->nextCombatant = NULL;
-        }
+        linkCombatant(arg0, arg1);
     }
     if (arg0->weaponDrawn & 1) {
         vs_battle_setActorFlags(arg1, 0x1846);
@@ -9776,15 +9772,15 @@ void calculateArmorClassAffinity(vs_ActorStats* stats, int arg1)
 
     for (i = 0; i < 6; ++i) {
         u_short v = stats->limbs[arg1].armor.armor.classes[i];
-        stats->limbs[arg1].armor.classAffinityCurrent.class[1][i] = v;
-        stats->limbs[arg1].armor.classAffinityCurrent.class[0][i] = v;
+        stats->limbs[arg1].armor.classAffinity.class.unbuffed[i] = v;
+        stats->limbs[arg1].armor.classAffinity.class.buffed[i] = v;
     }
 
     for (i = 0; i < 7; ++i) {
         u_short v = stats->limbs[arg1].armor.armor.affinities[i];
-        stats->limbs[arg1].armor.classAffinityCurrent.affinity[1][i] = v;
-        stats->limbs[arg1].armor.classAffinityCurrent.affinity[0][i] =
-            v + stats->limbs[arg1].armor.unk88[i];
+        stats->limbs[arg1].armor.classAffinity.affinity.unbuffed[i] = v;
+        stats->limbs[arg1].armor.classAffinity.affinity.buffed[i] =
+            v + stats->limbs[arg1].armor.affinityBuff[i];
     }
 }
 
@@ -9796,17 +9792,17 @@ void calculateShieldClassAffinity(vs_ActorStats* stats)
     for (i = 0; i < 6; ++i) {
         temp_v0_2 = stats->shield.base.classes[i] + stats->shield.gems[0].classes[i]
                   + stats->shield.gems[1].classes[i] + stats->shield.gems[2].classes[i];
-        stats->shield.classAffinityCurrent.class[1][i] = temp_v0_2;
-        stats->shield.classAffinityCurrent.class[0][i] = temp_v0_2;
+        stats->shield.classAffinity.class.unbuffed[i] = temp_v0_2;
+        stats->shield.classAffinity.class.buffed[i] = temp_v0_2;
     }
 
     for (i = 0; i < 7; ++i) {
         temp_v0_2 = stats->shield.base.affinities[i] + stats->shield.gems[0].affinities[i]
                   + stats->shield.gems[1].affinities[i]
                   + stats->shield.gems[2].affinities[i];
-        stats->shield.classAffinityCurrent.affinity[1][i] = temp_v0_2;
-        stats->shield.classAffinityCurrent.affinity[0][i] =
-            temp_v0_2 + stats->shield.unk134[i];
+        stats->shield.classAffinity.affinity.unbuffed[i] = temp_v0_2;
+        stats->shield.classAffinity.affinity.buffed[i] =
+            temp_v0_2 + stats->shield.affinityBuff[i];
     }
 }
 
@@ -9818,17 +9814,17 @@ void calculateWeaponClassAffinity(vs_ActorStats* stats)
     for (i = 0; i < 6; ++i) {
         temp_v0_2 = stats->weapon.blade.classes[i] + stats->weapon.gems[0].classes[i]
                   + stats->weapon.gems[1].classes[i] + stats->weapon.gems[2].classes[i];
-        stats->weapon.classAffinityCurrent.class[1][i] = temp_v0_2;
-        stats->weapon.classAffinityCurrent.class[0][i] = temp_v0_2;
+        stats->weapon.classAffinity.class.unbuffed[i] = temp_v0_2;
+        stats->weapon.classAffinity.class.buffed[i] = temp_v0_2;
     }
 
     for (i = 0; i < 7; ++i) {
         temp_v0_2 =
             stats->weapon.blade.affinities[i] + stats->weapon.gems[0].affinities[i]
             + stats->weapon.gems[1].affinities[i] + stats->weapon.gems[2].affinities[i];
-        stats->weapon.classAffinityCurrent.affinity[1][i] = temp_v0_2;
-        stats->weapon.classAffinityCurrent.affinity[0][i] =
-            temp_v0_2 + stats->weapon.unk168[i];
+        stats->weapon.classAffinity.affinity.unbuffed[i] = temp_v0_2;
+        stats->weapon.classAffinity.affinity.buffed[i] =
+            temp_v0_2 + stats->weapon.affinityBuff[i];
     }
 }
 
@@ -9910,14 +9906,14 @@ short getAttackGemBuff(vs_Action* action, vs_ActorStats* stats)
         if (action->type == actionTypeSpell) {
             hasGemBuff = 0;
             for (i = 0; i < 3; ++i) {
-                if (stats->weapon.gems[i].gemEffects == 2) {
+                if (stats->weapon.gems[i].gemEffect == 2) {
                     hasGemBuff = 1;
                 }
             }
         } else {
             hasGemBuff = 0;
             for (i = 0; i < 3; ++i) {
-                if (stats->weapon.gems[i].gemEffects == 1) {
+                if (stats->weapon.gems[i].gemEffect == 1) {
                     hasGemBuff = 1;
                 }
             }
@@ -9939,7 +9935,7 @@ short getDefenseGemBuff(vs_Action* action, vs_ActorStats* stats, int hitNumber)
         hasGemBuff = 0;
         if (action->type == 1) {
             for (i = 0; i < 3; ++i) {
-                if (stats->shield.gems[i].gemEffects == 6) {
+                if (stats->shield.gems[i].gemEffect == 6) {
                     hasGemBuff = 1;
                 }
             }
@@ -9951,7 +9947,7 @@ short getDefenseGemBuff(vs_Action* action, vs_ActorStats* stats, int hitNumber)
             if ((v < 40) || (((v - 54) & 0xFF) < 170)) {
                 hasGemBuff = 0;
                 for (i = 0; i < 3; ++i) {
-                    if (stats->shield.gems[i].gemEffects == 5) {
+                    if (stats->shield.gems[i].gemEffect == 5) {
                         hasGemBuff = 1;
                     }
                 }
@@ -9965,7 +9961,7 @@ short getDefenseGemBuff(vs_Action* action, vs_ActorStats* stats, int hitNumber)
         switch (action->hitParams[hitNumber].effect) {
         case 1:
             for (i = 0; i < 3; ++i) {
-                if (stats->shield.gems[i].gemEffects == 11) {
+                if (stats->shield.gems[i].gemEffect == 11) {
                     hasGemBuff = 1;
                 }
             }
@@ -9975,7 +9971,7 @@ short getDefenseGemBuff(vs_Action* action, vs_ActorStats* stats, int hitNumber)
             break;
         case 2:
             for (i = 0; i < 3; ++i) {
-                if (stats->shield.gems[i].gemEffects == 12) {
+                if (stats->shield.gems[i].gemEffect == 12) {
                     hasGemBuff = 1;
                 }
             }
@@ -9985,7 +9981,7 @@ short getDefenseGemBuff(vs_Action* action, vs_ActorStats* stats, int hitNumber)
             break;
         case 3:
             for (i = 0; i < 3; ++i) {
-                if (stats->shield.gems[i].gemEffects == 13) {
+                if (stats->shield.gems[i].gemEffect == 13) {
                     hasGemBuff = 1;
                 }
             }
@@ -9995,7 +9991,7 @@ short getDefenseGemBuff(vs_Action* action, vs_ActorStats* stats, int hitNumber)
             break;
         case 5:
             for (i = 0; i < 3; ++i) {
-                if (stats->shield.gems[i].gemEffects == 14) {
+                if (stats->shield.gems[i].gemEffect == 14) {
                     hasGemBuff = 1;
                 }
             }
@@ -10005,7 +10001,7 @@ short getDefenseGemBuff(vs_Action* action, vs_ActorStats* stats, int hitNumber)
             break;
         case 11:
             for (i = 0; i < 3; ++i) {
-                if (stats->shield.gems[i].gemEffects == 16) {
+                if (stats->shield.gems[i].gemEffect == 16) {
                     hasGemBuff = 1;
                 }
             }
@@ -10015,7 +10011,7 @@ short getDefenseGemBuff(vs_Action* action, vs_ActorStats* stats, int hitNumber)
             break;
         case 15:
             for (i = 0; i < 3; ++i) {
-                if (stats->shield.gems[i].gemEffects == 18) {
+                if (stats->shield.gems[i].gemEffect == 18) {
                     hasGemBuff = 1;
                 }
             }
@@ -10025,7 +10021,7 @@ short getDefenseGemBuff(vs_Action* action, vs_ActorStats* stats, int hitNumber)
             break;
         case 16:
             for (i = 0; i < 3; ++i) {
-                if (stats->shield.gems[i].gemEffects == 19) {
+                if (stats->shield.gems[i].gemEffect == 19) {
                     hasGemBuff = 1;
                 }
             }
@@ -10035,7 +10031,7 @@ short getDefenseGemBuff(vs_Action* action, vs_ActorStats* stats, int hitNumber)
             break;
         case 17:
             for (i = 0; i < 3; ++i) {
-                if (stats->shield.gems[i].gemEffects == 21) {
+                if (stats->shield.gems[i].gemEffect == 21) {
                     hasGemBuff = 1;
                 }
             }
@@ -10681,7 +10677,7 @@ short func_8007FE5C(
         var_a0 = 0;
 
         for (i = 0; i < 3; ++i) {
-            if (sourceStats->weapon.gems[i].gemEffects == 4) {
+            if (sourceStats->weapon.gems[i].gemEffect == 4) {
                 var_a0 = 1;
             }
         }
@@ -10693,7 +10689,7 @@ short func_8007FE5C(
         var_a0 = 0;
 
         for (i = 0; i < 3; ++i) {
-            if (targetStats->shield.gems[i].gemEffects == 8) {
+            if (targetStats->shield.gems[i].gemEffect == 8) {
                 var_a0 = 1;
             }
         }
@@ -10703,7 +10699,7 @@ short func_8007FE5C(
         var_a0 = 0;
 
         for (i = 0; i < 3; ++i) {
-            if (sourceStats->weapon.gems[i].gemEffects == 3) {
+            if (sourceStats->weapon.gems[i].gemEffect == 3) {
                 var_a0 = 1;
             }
         }
@@ -10715,7 +10711,7 @@ short func_8007FE5C(
         var_a0 = 0;
 
         for (i = 0; i < 3; ++i) {
-            if (targetStats->shield.gems[i].gemEffects == 7) {
+            if (targetStats->shield.gems[i].gemEffect == 7) {
                 var_a0 = 1;
             }
         }
@@ -10867,7 +10863,7 @@ void func_800803A4(
         var_t0 = 0;
 
         for (i = 0; i < 3; ++i) {
-            if (sourceStats->weapon.gems[i].gemEffects == 9) {
+            if (sourceStats->weapon.gems[i].gemEffect == 9) {
                 var_t0 = 1;
             }
         }
@@ -10889,7 +10885,7 @@ void func_800803A4(
     if (vs_battle_actors[targetStats->actorSlot]->weaponDrawn & 1) {
         var_t0 = 0;
         for (i = 0; i < 3; ++i) {
-            if (targetStats->shield.gems[i].gemEffects == 9) {
+            if (targetStats->shield.gems[i].gemEffect == 9) {
                 var_t0 = 1;
             }
         }
@@ -10907,7 +10903,7 @@ void func_800803A4(
 }
 
 void triggerArmorAffinityChange(
-    vs_Action* action, vs_UiEquipment* equipment, int affinity, int arg3, int actorSlot)
+    vs_Action* action, vs_Equipment* equipment, int affinity, int arg3, int actorSlot)
 {
     int targetAffinity;
     int i;
@@ -11025,8 +11021,8 @@ void triggerArmorAffinityChange(
     }
 }
 
-void triggerWeaponAffinityChange(vs_Action* action, vs_UiEquipment* equipment,
-    int affinity, int arg3, int suppressNotification)
+void triggerWeaponAffinityChange(vs_Action* action, vs_Equipment* equipment, int affinity,
+    int arg3, int suppressNotification)
 {
     int targetAffinity;
     int i;
@@ -11144,8 +11140,8 @@ void triggerWeaponAffinityChange(vs_Action* action, vs_UiEquipment* equipment,
     }
 }
 
-void triggerClassChange(UNUSED vs_Action* action, vs_UiEquipment* equipment, int class,
-    int arg3, int actorSlot)
+void triggerClassChange(
+    UNUSED vs_Action* action, vs_Equipment* equipment, int class, int arg3, int actorSlot)
 {
     int opposingClass0;
     int opposingClass1;
@@ -11228,7 +11224,7 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
     int sp10[8];
     int temp_s2;
     int i;
-    vs_UiEquipment* equipment;
+    vs_Equipment* equipment;
     int var_a0 = 0;
 
     switch (arg0->unk2_4) {
@@ -11276,7 +11272,7 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
     temp_s2 = sp10[vs_main_getRand(var_a0)];
 
     if (temp_s2 == 0xFF) {
-        vs_UiEquipment* equipment = &stats->shield.base;
+        vs_Equipment* equipment = &stats->shield.base;
 
         if (stats->shield.base.id != 0) {
 
@@ -11313,7 +11309,7 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
 void func_80080F78(vs_Action* action, vs_ActorStats* stats, int arg2, int arg3)
 {
     if (action->type != actionTypeSpell) {
-        vs_UiEquipment* temp_s1 = &stats->weapon.blade;
+        vs_Equipment* temp_s1 = &stats->weapon.blade;
         if (stats->weapon.blade.id != 0) {
             if (arg2 != 0) {
                 triggerClassChange(action, temp_s1, arg2 - 1, 0xF0, stats->actorSlot);
@@ -11437,9 +11433,8 @@ static short getPhysicalAttackDamage(vs_Action* action, ActionEffects* source,
             affinity = 0;
             maxAffinity = 0;
             for (i = 0; i < 7; ++i) {
-                if (maxAffinity
-                    < sourceStats->weapon.classAffinityCurrent.affinity[0][i]) {
-                    maxAffinity = sourceStats->weapon.classAffinityCurrent.affinity[0][i];
+                if (maxAffinity < sourceStats->weapon.classAffinity.affinity.buffed[i]) {
+                    maxAffinity = sourceStats->weapon.classAffinity.affinity.buffed[i];
                     affinity = i;
                 }
             }
@@ -11456,11 +11451,11 @@ static short getPhysicalAttackDamage(vs_Action* action, ActionEffects* source,
 
         sp18.tempTargetAffinity =
             targetStats->limbs[limb].affinities[i]
-            + targetStats->limbs[limb].armor.classAffinityCurrent.affinity[0][i];
+            + targetStats->limbs[limb].armor.classAffinity.affinity.buffed[i];
 
         if (vs_battle_actors[targetStats->actorSlot]->weaponDrawn & 1) {
             sp18.tempTargetAffinity +=
-                targetStats->shield.classAffinityCurrent.affinity[0][i];
+                targetStats->shield.classAffinity.affinity.buffed[i];
         }
 
         if (maxAffinity < sp18.tempTargetAffinity) {
@@ -11477,9 +11472,9 @@ static short getPhysicalAttackDamage(vs_Action* action, ActionEffects* source,
         sp18.value = sp18.value + sourceStats->weapon.currentStr;
         sp18.typeValue = sourceStats->weapon.damageTypeValue;
         sp18.weaponAffinity =
-            sourceStats->weapon.classAffinityCurrent.affinity[0][sp18.sourceAffinity];
+            sourceStats->weapon.classAffinity.affinity.buffed[sp18.sourceAffinity];
         sp18.weaponClass =
-            sourceStats->weapon.classAffinityCurrent.class[0][targetStats->enemyClass];
+            sourceStats->weapon.classAffinity.class.buffed[targetStats->enemyClass];
         sp18.weaponDamage = sp18.weaponClass + (sp18.typeValue + sp18.weaponAffinity);
 
         if (sourceStats->weapon.maxDp != 0) {
@@ -11504,7 +11499,7 @@ static short getPhysicalAttackDamage(vs_Action* action, ActionEffects* source,
     }
 
     sp18.value += sourceStats->accessory.currentStr;
-    sp18.weaponDamage += sourceStats->accessory.types[sp18.type]
+    sp18.weaponDamage += sourceStats->accessory.damageTypeValues[sp18.type]
                        + sourceStats->accessory.classes[sp18.targetClass]
                        + sourceStats->accessory.affinities[sp18.sourceAffinity];
     sp18.weaponDamage = sp18.weaponDamage / 4 + 100;
@@ -11514,13 +11509,13 @@ static short getPhysicalAttackDamage(vs_Action* action, ActionEffects* source,
     sp18.armorStatFactor = 100;
     sp18.shieldStatFactor = 100;
     sp18.statFactor = 100;
-    sp18.statFactor = targetStats->limbs[limb].types[sp18.type]
+    sp18.statFactor = targetStats->limbs[limb].damageTypeValues[sp18.type]
                     + targetStats->limbs[limb].affinities[sp18.sourceAffinity] + 100;
     sp18.armorStatFactor =
-        targetStats->limbs[limb].armor.classAffinityCurrent.class[0][sp18.sourceClass]
-        + (targetStats->limbs[limb].armor.types[sp18.type]
+        targetStats->limbs[limb].armor.classAffinity.class.buffed[sp18.sourceClass]
+        + (targetStats->limbs[limb].armor.damageTypeValues[sp18.type]
             + targetStats->limbs[limb]
-                .armor.classAffinityCurrent.affinity[0][sp18.sourceAffinity])
+                .armor.classAffinity.affinity.buffed[sp18.sourceAffinity])
         + 100;
 
     if (targetStats->limbs[limb].armor.maxDp != 0) {
@@ -11536,10 +11531,10 @@ static short getPhysicalAttackDamage(vs_Action* action, ActionEffects* source,
         sp18.shieldStat += targetStats->shield.currentStr;
         sp18.shieldStatFactor =
             sp18.shieldStatFactor
-            + ((targetStats->shield.types[sp18.type]
-                   + targetStats->shield.classAffinityCurrent
-                       .affinity[0][sp18.sourceAffinity])
-                + targetStats->shield.classAffinityCurrent.class[0][sp18.sourceClass]);
+            + ((targetStats->shield.damageTypeValues[sp18.type]
+                   + targetStats->shield.classAffinity.affinity
+                       .buffed[sp18.sourceAffinity])
+                + targetStats->shield.classAffinity.class.buffed[sp18.sourceClass]);
 
         if (targetStats->shield.maxDp != 0) {
             sp18.shieldStatFactor -=
@@ -11555,7 +11550,7 @@ static short getPhysicalAttackDamage(vs_Action* action, ActionEffects* source,
 
     sp18.mediatingStat = sp18.mediatingStat + targetStats->accessory.currentStr;
     sp18.statFactor = sp18.statFactor
-                    + ((targetStats->accessory.types[sp18.type]
+                    + ((targetStats->accessory.damageTypeValues[sp18.type]
                            + targetStats->accessory.classes[sp18.sourceClass])
                         + targetStats->accessory.affinities[sp18.sourceAffinity]);
     attack = (sp18.value * sp18.weaponDamage) / 100;
@@ -11631,9 +11626,8 @@ short getMagicAttackDamage(vs_Action* action, ActionEffects* source,
             affinity = 0;
             maxAffinity = 0;
             for (i = 0; i < 7; ++i) {
-                if (maxAffinity
-                    < sourceStats->weapon.classAffinityCurrent.affinity[0][i]) {
-                    maxAffinity = sourceStats->weapon.classAffinityCurrent.affinity[0][i];
+                if (maxAffinity < sourceStats->weapon.classAffinity.affinity.buffed[i]) {
+                    maxAffinity = sourceStats->weapon.classAffinity.affinity.buffed[i];
                     affinity = i;
                 }
             }
@@ -11647,10 +11641,10 @@ short getMagicAttackDamage(vs_Action* action, ActionEffects* source,
         for (i = 0; i < 7; ++i) {
             sp18.tempTargetAffinity =
                 targetStats->limbs[limb].affinities[i]
-                + targetStats->limbs[limb].armor.classAffinityCurrent.affinity[0][i];
+                + targetStats->limbs[limb].armor.classAffinity.affinity.buffed[i];
             if (vs_battle_actors[targetStats->actorSlot]->weaponDrawn & 1) {
                 sp18.tempTargetAffinity +=
-                    targetStats->shield.classAffinityCurrent.affinity[0][i];
+                    targetStats->shield.classAffinity.affinity.buffed[i];
             }
             if (maxAffinity < sp18.tempTargetAffinity) {
                 maxAffinity = sp18.tempTargetAffinity;
@@ -11670,7 +11664,7 @@ short getMagicAttackDamage(vs_Action* action, ActionEffects* source,
 
         sp18.value = sp18.value + sourceStats->weapon.currentInt;
         sp18.weaponDamage = sp18.weaponAffinity =
-            sourceStats->weapon.classAffinityCurrent.affinity[0][sp18.sourceAffinity];
+            sourceStats->weapon.classAffinity.affinity.buffed[sp18.sourceAffinity];
 
         if (sourceStats->weapon.maxDp != 0) {
             sp18.weaponDamage -=
@@ -11689,7 +11683,7 @@ short getMagicAttackDamage(vs_Action* action, ActionEffects* source,
     }
 
     sp18.value += sourceStats->accessory.currentInt;
-    sp18.weaponDamage += sourceStats->accessory.types[sp18.type]
+    sp18.weaponDamage += sourceStats->accessory.damageTypeValues[sp18.type]
                        + sourceStats->accessory.affinities[sp18.sourceAffinity];
     sp18.weaponDamage = sp18.weaponDamage / 4 + 100;
     sp18.mediatingStat = targetStats->intelligence;
@@ -11700,14 +11694,14 @@ short getMagicAttackDamage(vs_Action* action, ActionEffects* source,
     sp18.statFactor = 100;
 
     if (sp18.type != 0) {
-        sp18.statFactor = targetStats->limbs[limb].types[sp18.type] + 100;
-        sp18.armorStatFactor = targetStats->limbs[limb].armor.types[sp18.type] + 100;
+        sp18.statFactor = targetStats->limbs[limb].damageTypeValues[sp18.type] + 100;
+        sp18.armorStatFactor =
+            targetStats->limbs[limb].armor.damageTypeValues[sp18.type] + 100;
     }
 
     sp18.statFactor += targetStats->limbs[limb].affinities[sp18.sourceAffinity];
     sp18.armorStatFactor +=
-        targetStats->limbs[limb]
-            .armor.classAffinityCurrent.affinity[0][sp18.sourceAffinity];
+        targetStats->limbs[limb].armor.classAffinity.affinity.buffed[sp18.sourceAffinity];
 
     if (targetStats->limbs[limb].armor.maxDp != 0) {
         sp18.armorStatFactor -= (((targetStats->limbs[limb].armor.maxDp
@@ -11722,12 +11716,12 @@ short getMagicAttackDamage(vs_Action* action, ActionEffects* source,
         sp18.shieldStat = targetStats->shield.currentInt;
 
         if (sp18.type != 0) {
-            sp18.shieldStatFactor += targetStats->shield.types[sp18.type];
+            sp18.shieldStatFactor += targetStats->shield.damageTypeValues[sp18.type];
         }
 
         sp18.shieldStatFactor =
             sp18.shieldStatFactor
-            + targetStats->shield.classAffinityCurrent.affinity[0][sp18.sourceAffinity];
+            + targetStats->shield.classAffinity.affinity.buffed[sp18.sourceAffinity];
 
         if (targetStats->shield.maxDp != 0) {
             sp18.shieldStatFactor -=
@@ -11743,7 +11737,7 @@ short getMagicAttackDamage(vs_Action* action, ActionEffects* source,
     }
 
     sp18.mediatingStat = sp18.mediatingStat + targetStats->accessory.currentInt;
-    sp18.statFactor += targetStats->accessory.types[sp18.type]
+    sp18.statFactor += targetStats->accessory.damageTypeValues[sp18.type]
                      + targetStats->accessory.affinities[sp18.sourceAffinity];
     attack = (sp18.value * sp18.weaponDamage) / 100;
     attack = (attack * (action->hitParams[nHit].statFactor * 10 + 100)) / 100;
@@ -11881,15 +11875,14 @@ short damageFromTrapPanel(vs_Action* action, UNUSED ActionEffects* arg1,
     sp10.statFactor = 100;
 
     if (sp10.type != 0) {
-        sp10.statFactor = stats->limbs[limb].types[sp10.type] + 100;
-        sp10.armorStatFactor = stats->limbs[limb].armor.types[sp10.type] + 100;
+        sp10.statFactor = stats->limbs[limb].damageTypeValues[sp10.type] + 100;
+        sp10.armorStatFactor = stats->limbs[limb].armor.damageTypeValues[sp10.type] + 100;
     }
 
     if (sp10.sourceAffinity) {
         sp10.statFactor += stats->limbs[limb].affinities[sp10.sourceAffinity];
         sp10.armorStatFactor +=
-            stats->limbs[limb]
-                .armor.classAffinityCurrent.affinity[0][sp10.sourceAffinity];
+            stats->limbs[limb].armor.classAffinity.affinity.buffed[sp10.sourceAffinity];
     }
 
     if (stats->limbs[limb].armor.maxDp != 0) {
@@ -11910,12 +11903,12 @@ short damageFromTrapPanel(vs_Action* action, UNUSED ActionEffects* arg1,
         sp10.shieldStat = stats->shield.currentStr;
 
         if (sp10.type != 0) {
-            sp10.shieldStatFactor += stats->shield.types[sp10.type];
+            sp10.shieldStatFactor += stats->shield.damageTypeValues[sp10.type];
         }
 
         if (sp10.sourceAffinity != 0) {
             sp10.shieldStatFactor +=
-                stats->shield.classAffinityCurrent.affinity[0][sp10.sourceAffinity];
+                stats->shield.classAffinity.affinity.buffed[sp10.sourceAffinity];
         }
 
         if (stats->shield.maxDp != 0) {
@@ -11943,7 +11936,7 @@ short damageFromTrapPanel(vs_Action* action, UNUSED ActionEffects* arg1,
     }
 
     sp10.mediatingStat += stats->accessory.currentStr;
-    sp10.statFactor += stats->accessory.types[sp10.type]
+    sp10.statFactor += stats->accessory.damageTypeValues[sp10.type]
                      + stats->accessory.affinities[sp10.sourceAffinity];
     defense = (sp10.mediatingStat - 20) * sp10.statFactor;
     defense += sp10.shieldStat * sp10.shieldStatFactor;
@@ -11999,7 +11992,7 @@ short calculateHpHealed(vs_Action* action, ActionEffects* source, ActionEffects*
 
         if (sp18.sourceAffinity) {
             sp18.weaponAffinity =
-                sourceStats->weapon.classAffinityCurrent.affinity[0][sp18.sourceAffinity];
+                sourceStats->weapon.classAffinity.affinity.buffed[sp18.sourceAffinity];
         }
 
         sp18.weaponDamage = sp18.weaponAffinity;
@@ -12023,7 +12016,7 @@ short calculateHpHealed(vs_Action* action, ActionEffects* source, ActionEffects*
     }
 
     sp18.value += sourceStats->accessory.currentInt;
-    sp18.weaponDamage += sourceStats->accessory.types[sp18.type]
+    sp18.weaponDamage += sourceStats->accessory.damageTypeValues[sp18.type]
                        + sourceStats->accessory.affinities[sp18.sourceAffinity];
     sp18.weaponDamage = (sp18.weaponDamage / 4) + 100;
     sp18.mediatingStat = targetStats->intelligence;
@@ -12034,15 +12027,16 @@ short calculateHpHealed(vs_Action* action, ActionEffects* source, ActionEffects*
     sp18.statFactor = 100;
 
     if (sp18.type != 0) {
-        sp18.statFactor = targetStats->limbs[limb].types[sp18.type] + 100;
-        sp18.armorStatFactor = targetStats->limbs[limb].armor.types[sp18.type] + 100;
+        sp18.statFactor = targetStats->limbs[limb].damageTypeValues[sp18.type] + 100;
+        sp18.armorStatFactor =
+            targetStats->limbs[limb].armor.damageTypeValues[sp18.type] + 100;
     }
 
     if (sp18.sourceAffinity != 0) {
         sp18.statFactor += targetStats->limbs[limb].affinities[sp18.sourceAffinity];
         sp18.armorStatFactor +=
             targetStats->limbs[limb]
-                .armor.classAffinityCurrent.affinity[0][sp18.sourceAffinity];
+                .armor.classAffinity.affinity.buffed[sp18.sourceAffinity];
     }
 
     if (targetStats->limbs[limb].armor.maxDp != 0) {
@@ -12058,12 +12052,12 @@ short calculateHpHealed(vs_Action* action, ActionEffects* source, ActionEffects*
         sp18.shieldStat = targetStats->shield.currentInt;
 
         if (sp18.type != 0) {
-            sp18.shieldStatFactor += targetStats->shield.types[sp18.type];
+            sp18.shieldStatFactor += targetStats->shield.damageTypeValues[sp18.type];
         }
 
         if (sp18.sourceAffinity != 0) {
             sp18.shieldStatFactor +=
-                targetStats->shield.classAffinityCurrent.affinity[0][sp18.sourceAffinity];
+                targetStats->shield.classAffinity.affinity.buffed[sp18.sourceAffinity];
         }
 
         if (targetStats->shield.maxDp != 0) {
@@ -12080,7 +12074,7 @@ short calculateHpHealed(vs_Action* action, ActionEffects* source, ActionEffects*
     }
 
     sp18.mediatingStat += targetStats->accessory.currentInt;
-    sp18.statFactor += targetStats->accessory.types[sp18.type]
+    sp18.statFactor += targetStats->accessory.damageTypeValues[sp18.type]
                      + targetStats->accessory.affinities[sp18.sourceAffinity];
     attack = (sp18.value * sp18.weaponDamage) / 100;
     attack = (attack * ((action->hitParams[nHit].statFactor * 10) + 100)) / 100;
@@ -12143,15 +12137,14 @@ short hpHealedFromHealPanel(vs_Action* action, UNUSED ActionEffects* arg1,
     sp10.statFactor = 100;
 
     if (sp10.type != 0) {
-        sp10.statFactor = stats->limbs[limb].types[sp10.type] + 100;
-        sp10.armorStatFactor = stats->limbs[limb].armor.types[sp10.type] + 100;
+        sp10.statFactor = stats->limbs[limb].damageTypeValues[sp10.type] + 100;
+        sp10.armorStatFactor = stats->limbs[limb].armor.damageTypeValues[sp10.type] + 100;
     }
 
     if (sp10.sourceAffinity) {
         sp10.statFactor += stats->limbs[limb].affinities[sp10.sourceAffinity];
         sp10.armorStatFactor +=
-            stats->limbs[limb]
-                .armor.classAffinityCurrent.affinity[0][sp10.sourceAffinity];
+            stats->limbs[limb].armor.classAffinity.affinity.buffed[sp10.sourceAffinity];
     }
 
     if (stats->limbs[limb].armor.maxDp != 0) {
@@ -12172,12 +12165,12 @@ short hpHealedFromHealPanel(vs_Action* action, UNUSED ActionEffects* arg1,
         sp10.shieldStat = stats->shield.currentStr;
 
         if (sp10.type != 0) {
-            sp10.shieldStatFactor += stats->shield.types[sp10.type];
+            sp10.shieldStatFactor += stats->shield.damageTypeValues[sp10.type];
         }
 
         if (sp10.sourceAffinity != 0) {
             sp10.shieldStatFactor +=
-                stats->shield.classAffinityCurrent.affinity[0][sp10.sourceAffinity];
+                stats->shield.classAffinity.affinity.buffed[sp10.sourceAffinity];
         }
 
         if (stats->shield.maxDp != 0) {
@@ -12205,7 +12198,7 @@ short hpHealedFromHealPanel(vs_Action* action, UNUSED ActionEffects* arg1,
     }
 
     sp10.mediatingStat += stats->accessory.currentStr;
-    sp10.statFactor += stats->accessory.types[sp10.type]
+    sp10.statFactor += stats->accessory.damageTypeValues[sp10.type]
                      + stats->accessory.affinities[sp10.sourceAffinity];
     defense = (sp10.mediatingStat - 20) * sp10.statFactor;
     defense += sp10.shieldStat * sp10.shieldStatFactor;
@@ -13171,8 +13164,8 @@ int getActionCost(u_int actionId, vs_ActorStats* stats, int updateStat)
         statValue = stats->weapon.currentPp;
         break;
     case actionTypeBaseAttack:
-        cost = stats->weapon.risk;
-        switch (stats->weapon.actionType) {
+        cost = stats->weapon.cost;
+        switch (stats->weapon.costType) {
         case actionTypeSpell:
             statValue = stats->currentMP;
             break;
@@ -13187,7 +13180,7 @@ int getActionCost(u_int actionId, vs_ActorStats* stats, int updateStat)
             statValue = stats->weapon.currentPp;
             break;
         }
-        actionType = stats->weapon.actionType;
+        actionType = stats->weapon.costType;
         break;
     default:
         statValue = 0;
@@ -13351,8 +13344,8 @@ void func_80085B10(int action, ActionOutcome* result, ActionOutcome* input, int 
         if ((vs_battle_actors[attackerStats->actorSlot]->weaponDrawn & 1)
             && attackerStats->weapon.blade.id) {
             for (i = 0; i < 7; ++i) {
-                if (max < attackerStats->weapon.classAffinityCurrent.affinity[0][i]) {
-                    max = attackerStats->weapon.classAffinityCurrent.affinity[0][i];
+                if (max < attackerStats->weapon.classAffinity.affinity.buffed[i]) {
+                    max = attackerStats->weapon.classAffinity.affinity.buffed[i];
                     best = i;
                 }
             }
@@ -13800,8 +13793,8 @@ void func_80086754(int arg0, vs_ActorStats* stats)
                 }
             }
 
-            stats->weapon.unk168[statIncrease] = 0;
-            stats->weapon.unk168[statDecrease] = 0;
+            stats->weapon.affinityBuff[statIncrease] = 0;
+            stats->weapon.affinityBuff[statDecrease] = 0;
 
             calculateWeaponClassAffinity(stats);
         }
@@ -13862,8 +13855,8 @@ void func_80086754(int arg0, vs_ActorStats* stats)
                 }
             }
 
-            stats->shield.unk134[statIncrease] = 0;
-            stats->shield.unk134[statDecrease] = 0;
+            stats->shield.affinityBuff[statIncrease] = 0;
+            stats->shield.affinityBuff[statDecrease] = 0;
 
             calculateShieldClassAffinity(stats);
 
@@ -13892,8 +13885,8 @@ void func_80086754(int arg0, vs_ActorStats* stats)
                     }
                 }
 
-                stats->limbs[i].armor.unk88[statIncrease] = 0;
-                stats->limbs[i].armor.unk88[statDecrease] = 0;
+                stats->limbs[i].armor.affinityBuff[statIncrease] = 0;
+                stats->limbs[i].armor.affinityBuff[statDecrease] = 0;
 
                 calculateArmorClassAffinity(stats, i);
             }
@@ -13903,33 +13896,33 @@ void func_80086754(int arg0, vs_ActorStats* stats)
     }
 }
 
-void func_80086EA4(vs_ActorStats* stats, int arg1, int arg2, int arg3)
+void buffWeaponAffinity(vs_ActorStats* stats, int arg1, int arg2, int arg3)
 {
     if (stats->weapon.blade.id != 0) {
-        stats->weapon.classAffinityCurrent.affinity[0][arg1] += arg3;
-        stats->weapon.classAffinityCurrent.affinity[0][arg2] -= arg3;
-        stats->weapon.unk168[arg1] = arg3;
-        stats->weapon.unk168[arg2] = -arg3;
+        stats->weapon.classAffinity.affinity.buffed[arg1] += arg3;
+        stats->weapon.classAffinity.affinity.buffed[arg2] -= arg3;
+        stats->weapon.affinityBuff[arg1] = arg3;
+        stats->weapon.affinityBuff[arg2] = -arg3;
     }
 }
 
-void func_80086EF4(vs_ActorStats* stats, int arg1, int arg2, int arg3)
+void buffDefenseAffinity(vs_ActorStats* stats, int arg1, int arg2, int arg3)
 {
     int i;
 
     if (stats->shield.base.id != 0) {
-        stats->shield.classAffinityCurrent.affinity[0][arg1] += arg3;
-        stats->shield.classAffinityCurrent.affinity[0][arg2] -= arg3;
-        stats->shield.unk134[arg1] = arg3;
-        stats->shield.unk134[arg2] = -arg3;
+        stats->shield.classAffinity.affinity.buffed[arg1] += arg3;
+        stats->shield.classAffinity.affinity.buffed[arg2] -= arg3;
+        stats->shield.affinityBuff[arg1] = arg3;
+        stats->shield.affinityBuff[arg2] = -arg3;
     }
 
     for (i = 0; i < 6; ++i) {
         if (stats->limbs[i].armor.armor.id != 0) {
-            stats->limbs[i].armor.classAffinityCurrent.affinity[0][arg1] += arg3;
-            stats->limbs[i].armor.classAffinityCurrent.affinity[0][arg2] -= arg3;
-            stats->limbs[i].armor.unk88[arg1] = arg3;
-            stats->limbs[i].armor.unk88[arg2] = -arg3;
+            stats->limbs[i].armor.classAffinity.affinity.buffed[arg1] += arg3;
+            stats->limbs[i].armor.classAffinity.affinity.buffed[arg2] -= arg3;
+            stats->limbs[i].armor.affinityBuff[arg1] = arg3;
+            stats->limbs[i].armor.affinityBuff[arg2] = -arg3;
         }
     }
 }
@@ -14073,16 +14066,16 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
 
         switch (temp_a0) {
         case 0x200000:
-            func_80086EA4(stats, 1, 3, var_a3);
+            buffWeaponAffinity(stats, 1, 3, var_a3);
             break;
         case 0x400000:
-            func_80086EA4(stats, 2, 4, var_a3);
+            buffWeaponAffinity(stats, 2, 4, var_a3);
             break;
         case 0x800000:
-            func_80086EA4(stats, 3, 1, var_a3);
+            buffWeaponAffinity(stats, 3, 1, var_a3);
             break;
         case 0x01000000:
-            func_80086EA4(stats, 4, 2, var_a3);
+            buffWeaponAffinity(stats, 4, 2, var_a3);
             break;
         }
     }
@@ -14099,16 +14092,16 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
 
         switch (temp_a0) {
         case 0x2000000:
-            func_80086EF4(stats, 1, 3, var_a3);
+            buffDefenseAffinity(stats, 1, 3, var_a3);
             break;
         case 0x4000000:
-            func_80086EF4(stats, 2, 4, var_a3);
+            buffDefenseAffinity(stats, 2, 4, var_a3);
             break;
         case 0x8000000:
-            func_80086EF4(stats, 3, 1, var_a3);
+            buffDefenseAffinity(stats, 3, 1, var_a3);
             break;
         case 0x10000000:
-            func_80086EF4(stats, 4, 2, var_a3);
+            buffDefenseAffinity(stats, 4, 2, var_a3);
             break;
         }
     }

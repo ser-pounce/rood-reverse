@@ -10,7 +10,7 @@
 #include "src/SLUS_010.40/sound.h"
 #include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "src/BATTLE/BATTLE.PRG/mpd.h"
-#include "src/BATTLE/BATTLE.PRG/uiEquipment.h"
+#include "src/BATTLE/BATTLE.PRG/equipment.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
 #include "src/MENU/MAINMENU.PRG/58EC.h"
 #include "src/MENU/MAINMENU.PRG/C48.h"
@@ -3343,7 +3343,7 @@ static void setShieldUi(vs_InventoryShield* shield)
     }
 
     for (i = 0; i < 4; ++i) {
-        vs_mainMenu_equipmentStats[32 + i] = base->types[i];
+        vs_mainMenu_equipmentStats[32 + i] = base->damageTypeValues[i];
     }
 
     vs_mainMenu_setDpPp(base->currentDp, base->maxDp, 0, 0);
@@ -3417,7 +3417,7 @@ static void initCombineShields(int arg0)
 /**
  * Builds a shield list row while temporarily hiding its installed gems.
  */
-static void initUiShield(
+static void initShield(
     vs_InventoryShield* shield, char const** menuText, int* rowTypes, char* stringBuf)
 {
     int gems = *(int*)shield->gems;
@@ -3478,7 +3478,7 @@ static int selectShields(int arg0)
                     (char*)&vs_mainMenu_menu12Text[VS_MENU12_BIN_OFFSET_selectShield];
                 *vs_battle_rowTypeBuf = 1;
             } else {
-                initUiShield(shield, menuText, vs_battle_rowTypeBuf, stringBuf);
+                initShield(shield, menuText, vs_battle_rowTypeBuf, stringBuf);
             }
 
             availableItems[0] = itemId;
@@ -3493,7 +3493,7 @@ static int selectShields(int arg0)
 
                     shield = &vs_main_inventory.shields[itemId - 1];
 
-                    initUiShield(shield, menuText + rowType * 2,
+                    initShield(shield, menuText + rowType * 2,
                         &vs_battle_rowTypeBuf[rowType], stringBuf + rowType * 0x60);
 
                     if (!((workshopMaterials[currentWorkshop] >> shield->base.material)
@@ -3778,7 +3778,7 @@ static int combineShieldMenu(int arg0)
                 switch (temp_s2) {
                 case 0:
                     if (shieldBuf.base.id != 0) {
-                        initUiShield(&shieldBuf, menuText, &rowType, vs_battle_stringBuf);
+                        initShield(&shieldBuf, menuText, &rowType, vs_battle_stringBuf);
                     }
                     break;
 
@@ -3792,7 +3792,7 @@ static int combineShieldMenu(int arg0)
                         var_s1 = *(int*)shield1->gems;
                         *(int*)shield1->gems = 0;
 
-                        initUiShield(shield1, menuText, &rowType, vs_battle_stringBuf);
+                        initShield(shield1, menuText, &rowType, vs_battle_stringBuf);
 
                         *(int*)shield1->gems = var_s1;
                     }
@@ -4006,7 +4006,7 @@ static void initCombineArmor(int arg0)
             }
 
             for (i = 0; i < 4; ++i) {
-                vs_mainMenu_equipmentStats[32 + i] = armor->types[i];
+                vs_mainMenu_equipmentStats[32 + i] = armor->damageTypeValues[i];
                 var_a0 += 2;
             }
 
@@ -4030,7 +4030,7 @@ static void initCombineArmor(int arg0)
  * @return Zero while pending, -2 when cancelled to battle, or the selected
  *         one-based armor index.
  */
-static int initUiArmor(int arg0)
+static int initArmor(int arg0)
 {
     static int D_8010BC74;
     static char D_8010BC78;
@@ -4274,7 +4274,7 @@ static int combineArmorMenu(int arg0)
                             state = 4;
                         } else {
                             vs_mainMenu_clearMenuExcept(vs_mainMenu_menuItemIds_none);
-                            initUiArmor(i_2);
+                            initArmor(i_2);
                             state = 3;
                         }
                         break;
@@ -4349,7 +4349,7 @@ static int combineArmorMenu(int arg0)
         D_8010BC7C = 0;
         break;
     case 3:
-        itemId = initUiArmor(0);
+        itemId = initArmor(0);
         if (itemId == 0) {
             break;
         }
@@ -5060,12 +5060,14 @@ static vs_InventoryArmor* combineShields(vs_InventoryArmor* first,
         setClassAffinities(first->classes, second->classes, result->classes, 0, 0);
         setClassAffinities(
             first->affinities, second->affinities, result->affinities, 0, 1);
-        setTypeValues(first->types, second->types, result->types, 0);
+        setTypeValues(first->damageTypeValues, second->damageTypeValues,
+            result->damageTypeValues, 0);
     } else {
         setClassAffinities(first->classes, second->classes, result->classes, 1, 0);
         setClassAffinities(
             first->affinities, second->affinities, result->affinities, 1, 1);
-        setTypeValues(first->types, second->types, result->types, 1);
+        setTypeValues(first->damageTypeValues, second->damageTypeValues,
+            result->damageTypeValues, 1);
     }
     return result;
 }
@@ -5107,12 +5109,14 @@ static vs_InventoryArmor* combineArmor(vs_InventoryArmor* first,
         setClassAffinities(first->classes, second->classes, result->classes, 0, 0);
         setClassAffinities(
             first->affinities, second->affinities, result->affinities, 0, 1);
-        setTypeValues(first->types, second->types, result->types, 0);
+        setTypeValues(first->damageTypeValues, second->damageTypeValues,
+            result->damageTypeValues, 0);
     } else {
         setClassAffinities(first->classes, second->classes, result->classes, 1, 0);
         setClassAffinities(
             first->affinities, second->affinities, result->affinities, 1, 1);
-        setTypeValues(first->types, second->types, result->types, 1);
+        setTypeValues(first->damageTypeValues, second->damageTypeValues,
+            result->damageTypeValues, 1);
     }
     return result;
 }

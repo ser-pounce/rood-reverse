@@ -4,7 +4,7 @@
 #include "src/SLUS_010.40/memory.h"
 #include "src/SLUS_010.40/pad.h"
 #include "src/SLUS_010.40/sound.h"
-#include "src/BATTLE/BATTLE.PRG/uiEquipment.h"
+#include "src/BATTLE/BATTLE.PRG/equipment.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
 #include "src/MENU/MAINMENU.PRG/58EC.h"
 #include "src/MENU/MAINMENU.PRG/C48.h"
@@ -21,11 +21,11 @@ enum copyContainerFlags { copyContainerFlagsCopy = 0x10 };
 static int copyContainerItem(int, vs_ContainerData*, int, vs_ContainerData*);
 static int func_80106C64(int, char const**, int*, char*);
 
-void vs_menuD_initUiWeapon(
-    vs_UiWeapon* target, vs_InventoryWeapon* source, vs_ContainerData* container)
+void vs_menuD_initWeapon(
+    vs_Weapon* target, vs_InventoryWeapon* source, vs_ContainerData* container)
 {
     int i;
-    vs_WeaponIntermediate* temp = vs_main_allocHeapR(sizeof *temp);
+    vs_WeaponData* temp = vs_main_allocHeapR(sizeof *temp);
     vs_main_bzero(temp, sizeof *temp);
 
     if (source != NULL) {
@@ -57,11 +57,11 @@ void vs_menuD_initUiWeapon(
     vs_main_freeHeapR(temp);
 }
 
-void vs_menuD_initUiShield(
-    vs_UiShield* target, vs_InventoryShield* source, vs_ContainerData* container)
+void vs_menuD_initShield(
+    vs_Shield* target, vs_InventoryShield* source, vs_ContainerData* container)
 {
     int i;
-    vs_ShieldIntermediate* temp = vs_main_allocHeapR(sizeof *temp);
+    vs_ShieldData* temp = vs_main_allocHeapR(sizeof *temp);
     vs_main_bzero(temp, sizeof *temp);
 
     if (source != NULL) {
@@ -810,9 +810,9 @@ static void func_80104170(int arg0)
 static void setWeaponUi(vs_ContainerData* container, char const* rowStrings[],
     int* rowTypes, char* buf, int index)
 {
-    vs_UiWeapon weapon;
+    vs_Weapon weapon;
 
-    vs_menuD_initUiWeapon(&weapon, &container->weapons[index], container);
+    vs_menuD_initWeapon(&weapon, &container->weapons[index], container);
     vs_mainMenu_setWeaponRow(&weapon, rowStrings, rowTypes, buf);
     rowStrings[0] = container->weapons[index].name;
 }
@@ -820,9 +820,9 @@ static void setWeaponUi(vs_ContainerData* container, char const* rowStrings[],
 static void setShieldUi(vs_ContainerData* container, char const* rowStrings[],
     int* rowTypes, char* buf, int index)
 {
-    vs_UiShield shield;
+    vs_Shield shield;
 
-    vs_menuD_initUiShield(&shield, &container->shields[index], container);
+    vs_menuD_initShield(&shield, &container->shields[index], container);
     vs_mainMenu_setShieldRow(&shield, rowStrings, rowTypes, buf);
 }
 
@@ -1270,7 +1270,7 @@ static int func_80105008(int arg0)
     return temp_v0;
 }
 
-static int getWeaponStat(int type, vs_UiWeapon* weapon)
+static int getWeaponStat(int type, vs_Weapon* weapon)
 {
     switch (type) {
     case 0:
@@ -1297,15 +1297,15 @@ static int getWeaponStat(int type, vs_UiWeapon* weapon)
         return weapon->currentAgility;
     default:
         if (type >= 17) {
-            return weapon->classAffinityCurrent.affinity[0][type - 17];
+            return weapon->classAffinity.affinity.buffed[type - 17];
         }
-        return weapon->classAffinityCurrent.class[0][type - 11];
+        return weapon->classAffinity.class.buffed[type - 11];
     }
 }
 
 static void sortWeaponsByStat(int stat)
 {
-    vs_UiWeapon target;
+    vs_Weapon target;
     u_short sortedIndices[32];
     int i;
     int maxStatValue;
@@ -1327,7 +1327,7 @@ static void sortWeaponsByStat(int stat)
             if (sourceIndex == 0) {
                 continue;
             }
-            vs_menuD_initUiWeapon(
+            vs_menuD_initWeapon(
                 &target, &sourceWeapons[sourceIndex - 1], &vs_menuD_containerData->data);
             statValue = getWeaponStat(stat, &target);
             if (maxStatValue < statValue) {
@@ -1344,7 +1344,7 @@ static void sortWeaponsByStat(int stat)
             if (sourceIndex == 0) {
                 continue;
             }
-            vs_menuD_initUiWeapon(
+            vs_menuD_initWeapon(
                 &target, &sourceWeapons[sourceIndex - 1], &vs_menuD_containerData->data);
             if (getWeaponStat(stat, &target) == maxStatValue) {
                 sortedIndices[sortedIndex++] = sourceIndex;
@@ -1355,7 +1355,7 @@ static void sortWeaponsByStat(int stat)
     vs_battle_memcpy(targetIndices, &sortedIndices, sizeof sortedIndices);
 }
 
-static int getShieldStatValue(int arg0, vs_UiShield* shield)
+static int getShieldStatValue(int arg0, vs_Shield* shield)
 {
     switch (arg0) {
     case 1:
@@ -1376,18 +1376,18 @@ static int getShieldStatValue(int arg0, vs_UiShield* shield)
         return shield->currentAgility;
     default:
         if (arg0 < 33) {
-            return shield->classAffinityCurrent.class[0][arg0 - 27];
+            return shield->classAffinity.class.buffed[arg0 - 27];
         }
         if (arg0 >= 40) {
-            return shield->types[arg0 - 39];
+            return shield->damageTypeValues[arg0 - 39];
         }
-        return shield->classAffinityCurrent.affinity[0][arg0 - 33];
+        return shield->classAffinity.affinity.buffed[arg0 - 33];
     }
 }
 
 static void sortShieldsByStat(int arg0)
 {
-    vs_UiShield sp10;
+    vs_Shield sp10;
     u_short sp178[0x20];
     int temp_v0;
     int i;
@@ -1406,7 +1406,7 @@ static void sortShieldsByStat(int arg0)
         for (i = 0; i < 32; ++i) {
             temp_s0 = temp_s6[i];
             if (temp_s0 != 0) {
-                vs_menuD_initUiShield(
+                vs_menuD_initShield(
                     &sp10, &temp_s5[temp_s0 - 1], &vs_menuD_containerData->data);
                 temp_v0 = getShieldStatValue(arg0, &sp10);
                 if (var_s3 < temp_v0) {
@@ -1422,7 +1422,7 @@ static void sortShieldsByStat(int arg0)
         for (i = 0; i < 32; ++i) {
             temp_s0 = temp_s6[i];
             if (temp_s0 != 0) {
-                vs_menuD_initUiShield(
+                vs_menuD_initShield(
                     &sp10, &temp_s5[temp_s0 - 1], &vs_menuD_containerData->data);
                 if (getShieldStatValue(arg0, &sp10) == var_s3) {
                     sp178[var_s4++] = temp_s0;
@@ -1486,7 +1486,7 @@ static void sortItemsByStat(int arg0)
     vs_battle_memcpy(temp_s7, &sp10, sizeof sp10);
 }
 
-static int getEquipmentStat(int stat, vs_UiEquipment* item)
+static int getEquipmentStat(int stat, vs_Equipment* item)
 {
     switch (stat) {
     case 0:
@@ -1519,13 +1519,13 @@ static int getEquipmentStat(int stat, vs_UiEquipment* item)
             return item->classes[stat - 11];
         }
         if (stat >= 24) {
-            return item->types[stat - 23];
+            return item->damageTypeValues[stat - 23];
         }
         return item->affinities[stat - 17];
     }
 }
 
-static void sortEquipment(vs_UiEquipment* item, int type, int index)
+static void sortEquipment(vs_Equipment* item, int type, int index)
 {
     switch (type) {
     case itemCategoryBlade:
@@ -1548,7 +1548,7 @@ static void sortEquipment(vs_UiEquipment* item, int type, int index)
 
 static void copyEquipmentByStat(int arg0, int arg1)
 {
-    vs_UiEquipment sp10;
+    vs_Equipment sp10;
     int temp_v0;
     int i;
     int var_s4;

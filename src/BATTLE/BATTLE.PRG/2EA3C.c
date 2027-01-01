@@ -773,7 +773,7 @@ void func_800981B8(int minX, int minY, int maxX, int maxY)
     clipMaxY = maxY;
 }
 
-void func_8009820C(const Skybox* skybox)
+void renderSkybox(const Skybox* skybox)
 {
     const SkyboxVertex* srcVerts = skybox->vertices;
     const SkyboxTri* tris = skybox->tris;
@@ -1388,7 +1388,7 @@ u_char func_80099514(u_int x, int z, int layer)
 
 #endif
 
-VS_HIDDEN(func_8009820C);
+VS_HIDDEN(renderSkybox);
 VS_HIDDEN(func_800985AC);
 VS_HIDDEN(func_80098648);
 VS_HIDDEN(func_80098F8C);

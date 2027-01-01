@@ -2,7 +2,7 @@
 #include "common.h"
 #include "2EA3C.h"
 
-void func_8009820C(const Skybox*);
+void renderSkybox(const Skybox*);
 void func_800985AC(VECTOR*, VECTOR*, MATRIX*);
 void func_80098648(VECTOR*, VECTOR*, MATRIX*);
 void func_80098F8C(void*);

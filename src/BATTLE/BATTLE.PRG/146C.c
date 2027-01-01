@@ -17776,7 +17776,7 @@ void func_8008EC48(VECTOR* arg0)
         }
         SetRotMatrix(&matrix);
         SetTransMatrix(&matrix);
-        func_8009820C(&skybox);
+        renderSkybox(&skybox);
     }
 }
 

@@ -1073,7 +1073,7 @@ glabel func_800981B8
      nop
 endlabel func_800981B8
 
-glabel func_8009820C
+glabel renderSkybox
     lui        $a3, %hi(0x1F800100)
     or         $t1, $a3, (0x1F800100 & 0xFFFF)
     lw         $a1, %lo(0x1F800004)($a3)
@@ -1205,7 +1205,7 @@ glabel func_8009820C
     li         $a3, 0x1F800000
     jr         $ra
      sw        $a2, %lo(0x1F800000)($a3)
-endlabel func_8009820C
+endlabel renderSkybox
 
 glabel func_800983F8
     lui        $at, %hi(0x1F800030)
@@ -2403,3 +2403,5 @@ glabel func_80099514
     jr         $ra
      or        $v0, $t1
 endlabel func_80099514
+
+.hidden renderSkybox

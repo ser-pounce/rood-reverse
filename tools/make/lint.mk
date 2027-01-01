@@ -19,5 +19,5 @@ lintsrc:
 		$(FORMAT) $(FORMATFLAGS)
 
 typecheck: $(VPYDIR)
-	$(ECHO) Type checking changed tools
-	$(GIT) diff -z --name-only --diff-filter=d HEAD -- 'tools/*.py' | xargs -0 -r $(TYPECHECK) --pythonpath $(VPYTHON)
+	$(ECHO) Type checking tools
+	$(GIT) ls-files -z --cached --others --exclude-standard -- 'tools/*.py' | xargs -0 -r $(TYPECHECK) --pythonpath $(VPYTHON)

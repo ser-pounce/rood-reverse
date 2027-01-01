@@ -24,7 +24,7 @@ static int (*behaviors[])(func_800E78F4_t*) = {
     takeCoverBehavior,
     patrolBehavior,
     looseFollowBehavior,
-    chasePlayerBehavior,
+    followPlayerBehavior,
     NULL,
 };
 
@@ -217,7 +217,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     arg0->moveTime = wanderTimings[arg1->wanderPattern].moveTime;
     arg0->restTime = wanderTimings[arg1->wanderPattern].restTime;
     arg0->wanderPersistence = wanderTimings[arg1->wanderPattern].wanderPersistence;
-    arg0->unk27 = arg1->unk0_27;
+    arg0->charmable = arg1->charmable;
     arg0->acquiresPermanentAggro = arg1->acquiresPermanentAggro;
 
     if (!(arg0->unk15E & 0xC0)) {

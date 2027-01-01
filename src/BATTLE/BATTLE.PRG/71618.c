@@ -489,7 +489,7 @@ int func_800DAC80(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         func_800DEEFC(arg0, 15);
 
         if (func_800DBC60(arg0, arg1)) {
-            arg0->unk13F = arg0->unk13 == 0 ? D_800F58BC->unk8 : 50;
+            arg0->unk13F = arg0->charmed == 0 ? D_800F58BC->unk8 : 50;
         }
 
         return 1;

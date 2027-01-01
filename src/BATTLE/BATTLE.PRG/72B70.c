@@ -416,7 +416,7 @@ int seekAllyBehavior(func_800E78F4_t* arg0)
     return 1;
 }
 
-int chasePlayerBehavior(func_800E78F4_t* arg0)
+int followPlayerBehavior(func_800E78F4_t* arg0)
 {
     int result;
 
@@ -439,7 +439,7 @@ int chasePlayerBehavior(func_800E78F4_t* arg0)
 
 int func_800DBC60(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 {
-    if (arg0->unk13) {
+    if (arg0->charmed) {
         return 1;
     }
 
@@ -498,7 +498,7 @@ int func_800DBD80(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
     distance = arg0->unk1E4[actorSlot];
 
     if (vs_battle_cubes[actorSlot] != NULL
-        && (distance > 320 * 320 || arg0->unk13 || func_800DBCEC(arg0, actorSlot))) {
+        && (distance > 320 * 320 || arg0->charmed || func_800DBCEC(arg0, actorSlot))) {
         return 0;
     }
 
@@ -550,7 +550,7 @@ VS_HIDDEN(standardBehavior);
 VS_HIDDEN(closeRangeBehavior);
 VS_HIDDEN(func_800DBB2C);
 VS_HIDDEN(seekAllyBehavior);
-VS_HIDDEN(chasePlayerBehavior);
+VS_HIDDEN(followPlayerBehavior);
 VS_HIDDEN(func_800DBC60);
 VS_HIDDEN(func_800DBCB4);
 VS_HIDDEN(func_800DBD80);

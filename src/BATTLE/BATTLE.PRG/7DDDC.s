@@ -959,7 +959,7 @@ alabel restoreAiState
     and        $t3, $t4, 0x1
     beqz       $t3, 30f
      addu      $a0, $t1, $zero
-    jal        func_800DC210
+    jal        charmActor
      li        $a1, 0x1
   30:
     lw         $s0, 0x0($s0)

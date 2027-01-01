@@ -45,7 +45,7 @@ short packAiState(int actorSlot)
         return -1;
     }
 
-    return state->unk13 | (state->relations[0].attitude << 1)
+    return state->charmed | (state->relations[0].attitude << 1)
          | (state->relations[0].unk0_28 << 3) | ((state->unk12D == 0) << 5)
          | (state->relations[0].unk0_20 << 6);
 }
@@ -549,7 +549,7 @@ void restoreAiState(void)
             state->relations[0].unk0_20 = value >> 6;
 
             if (value & 1) {
-                func_800DC210(state, 1);
+                charmActor(state, 1);
             }
         }
 

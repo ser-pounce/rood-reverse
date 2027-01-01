@@ -285,10 +285,10 @@ void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
         }
 
         if (func_800DC48C(action, arg0->unk88)) {
-            if (source == 0 && arg0->unk13 == 0 && arg0->unk27) {
-                func_800DC210(arg0, 0);
+            if (source == 0 && arg0->charmed == 0 && arg0->charmable) {
+                charmActor(arg0, 0);
             } else if (other->relations[0].attitude == attitudeHostile) {
-                func_800DC19C(arg0);
+                breakCharm(arg0);
             }
         }
 
@@ -303,8 +303,8 @@ void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
             D_800F5920->unkA = 0;
         }
 
-        if (source == 0 && arg0->unk27) {
-            func_800DC19C(arg0);
+        if (source == 0 && arg0->charmable) {
+            breakCharm(arg0);
         }
 
         if (arg0->acquiresPermanentAggro
@@ -333,7 +333,7 @@ void func_800DD344(func_800E78F4_t* arg0)
     vs_Actor* target;
     vs_Actor* ally;
 
-    if (arg0->unk13) {
+    if (arg0->charmed) {
         for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
             int actorSlot = actor->slot;
             func_800E78F4_t* other = D_800F5878[actorSlot];
@@ -342,7 +342,7 @@ void func_800DD344(func_800E78F4_t* arg0)
             if (actorSlot == arg0->unk88 || actorSlot == 0
                 || other->allegiance == allegiancePlayer) {
                 kind = attitudeAlly;
-            } else if (!other->unk13) {
+            } else if (!other->charmed) {
                 if (other->relations[0].attitude == attitudeHostile) {
                     kind = attitudeHostile;
                     arg0->relations[actorSlot].unk0_20 = 0;
@@ -983,7 +983,7 @@ int func_800DEC88(void* arg0)
 
             func_800DE3E4(state);
 
-            if (state->unk13) {
+            if (state->charmed) {
                 if (actor->commandState & commandStateDormant) {
                     func_800D821C(state);
                 } else {

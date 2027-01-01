@@ -1029,7 +1029,8 @@ static void func_800E51C8(int actorSlot, func_800E78F4_t* copy)
     copy->jumpDistance = 3;
     copy->unk190 = (func_800E78F4_path_t) { 0 };
     copy->unk19A = 0;
-    copy->unk29 = 3;
+    // 3 behaves the same as 1: no reader distinguishes them.
+    copy->usesRegionRoutes = 3;
     copy->unk23 = 1;
 }
 

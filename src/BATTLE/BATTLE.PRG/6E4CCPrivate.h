@@ -174,7 +174,7 @@ typedef struct func_800E78F4_t {
     u_char forceMagic;
     u_char unk27;
     char unk28;
-    u_char unk29;
+    u_char usesRegionRoutes;
     char unk2A;
     u_char forceAttack;
     u_char unk2C;

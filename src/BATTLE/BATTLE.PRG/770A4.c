@@ -1010,7 +1010,7 @@ void func_800E19FC(func_800E78F4_t* arg0)
     next = (*VS_SCRATCH_AT(u_short(**)[32], 0x3C0))[arg0->unk168.z][arg0->unk168.x] & 15;
 
     if (current != next) {
-        if (arg0->unk29) {
+        if (arg0->usesRegionRoutes) {
             int mode = func_800DFBCC(arg0, current, next);
 
             if (mode == 6) {

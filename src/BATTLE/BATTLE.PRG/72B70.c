@@ -42,7 +42,7 @@ int func_800DB370(func_800E78F4_t* arg0, int arg1, int arg2, int arg3)
         if (mask == 0 && (entry->unk0.unkA_0 || entry->unk0.unkA_3)) {
             arg0->unk168 = entry->unk0.lastTouchedTile;
             surface = arg0->unk168.surface;
-        } else if ((arg0->unk29 || mask) && entry->unk0.unkC_0) {
+        } else if ((arg0->usesRegionRoutes || mask) && entry->unk0.unkC_0) {
             surface = entry->unk0.unkC_0;
         } else {
             arg0->unk168 = entry->unk0.currentTile;

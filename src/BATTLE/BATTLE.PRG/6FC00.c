@@ -268,7 +268,8 @@ void func_800D87E8(func_800E78F4_t* arg0, int actorSlot)
         relation.unk0_1 = 0;
     } else {
         relation.unk0_0 = (arg0->unk1E4[actorSlot] <= arg0->unkAC) && relation.unk0_3
-                       && actorSlot != arg0->unk88 && (arg0->unk25 || relation.unk0_30);
+                       && actorSlot != arg0->unk88
+                       && (arg0->ignoresLineOfSight || relation.unk0_30);
 
         if (relation.unk0_15) {
             --relation.unk0_15;

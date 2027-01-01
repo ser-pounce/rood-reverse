@@ -183,7 +183,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     arg0->unkA4 = range;
     arg0->unk128 = D_800F17B8[arg1->unk0_16];
     arg0->unkA8 = rcos(arg0->unk128 / 2 * ONE / 360);
-    arg0->unk25 = arg1->unk0_15;
+    arg0->ignoresLineOfSight = arg1->ignoresLineOfSight;
     arg0->usesRegionRoutes = arg1->usesRegionRoutes;
     arg0->searchesForLostTarget = arg1->searchesForLostTarget;
     arg0->usesLongRangeAnchors = 0;

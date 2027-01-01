@@ -138,7 +138,7 @@ typedef struct {
     u_int usesLongRangeAnchors : 1;
     u_int searchesForLostTarget : 1;
     u_int usesRegionRoutes : 1;
-    u_int unk0_15 : 1;
+    u_int ignoresLineOfSight : 1;
     u_int unk0_16 : 2;
     u_int unk0_18 : 3;
     u_int unk0_21 : 2;

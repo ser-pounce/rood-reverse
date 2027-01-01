@@ -170,7 +170,7 @@ typedef struct func_800E78F4_t {
     u_char unk22;
     u_char unk23;
     u_char searchesForLostTarget;
-    u_char unk25;
+    u_char ignoresLineOfSight;
     u_char forceMagic;
     u_char unk27;
     char unk28;

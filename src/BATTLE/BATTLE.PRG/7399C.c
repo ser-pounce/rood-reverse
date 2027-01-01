@@ -99,10 +99,10 @@ void func_800DC3CC(func_800E78F4_t* arg0)
 
 void func_800DC3E8(vs_ActorStats* src, vs_ActorStats* dst)
 {
-    dst->currentHP = src->currentHP;
-    dst->maxHP = src->maxHP;
-    dst->currentMP = src->currentMP;
-    dst->maxMP = src->maxMP;
+    dst->currentHp = src->currentHp;
+    dst->maxHp = src->maxHp;
+    dst->currentMp = src->currentMp;
+    dst->maxMp = src->maxMp;
     dst->statuses = src->statuses;
     dst->walkType = src->walkType;
     dst->walkSpeed = src->walkSpeed;
@@ -121,10 +121,10 @@ void func_800DC424(func_800DC888_t* arg0)
 
         row->unk0_0 = actor->slot;
         row->unk0_4 = 0;
-        row->unk4 = stats->currentHP;
-        row->unk6 = stats->maxHP;
-        row->unk8 = stats->currentMP;
-        row->unkA = stats->maxMP;
+        row->unk4 = stats->currentHp;
+        row->unk6 = stats->maxHp;
+        row->unk8 = stats->currentMp;
+        row->unkA = stats->maxMp;
         row->unkC = stats->statuses;
         row->unk10 = stats->weapon.currentDp;
         row->unk12 = stats->weapon.maxDp;

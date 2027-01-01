@@ -219,7 +219,7 @@ void func_800E7960(func_800E78F4_t* arg0)
         D_800F5918 = sign * 0x820000;
     }
 
-    ratio = (arg0->unk5C->currentHP << 16) / arg0->unk5C->maxHP;
+    ratio = (arg0->unk5C->currentHp << 16) / arg0->unk5C->maxHp;
 
     if (!motion->unkC) {
         if ((!motion->unk14 && ratio < 0xC000)
@@ -322,7 +322,7 @@ int func_800E7F8C(func_800E78F4_t* arg0)
         func_800E7960(arg0);
 
         if ((temp_s0->unkE != 0) && (temp_s0->unkC == 0)
-            && (arg0->unk5C->limbs[4].hp >= 2)) {
+            && (arg0->unk5C->limbs[4].currentHp >= 2)) {
             temp_s0->unkC = 900;
             temp_s0->unkE = 0;
             temp_s0->unk17 = arg0->unk470;
@@ -340,7 +340,7 @@ int func_800E7F8C(func_800E78F4_t* arg0)
             if (temp_s0->unkA != 0) {
                 vs_Actor* temp_a1 = arg0->unk54;
 
-                if (temp_a1->stats->limbs[4].hp >= 2) {
+                if (temp_a1->stats->limbs[4].currentHp >= 2) {
                     temp_a1->commandArgs.limbAction.limb = 4;
                     temp_a1->commandArgs.limbAction.actionSlot = 0;
                     temp_a1->commandArgs.limbAction.at.position.vx =

@@ -20,7 +20,7 @@ static signed char MPCostTextBuffer[16];
  * Prints the MP cost of a spell using action data.
  * @param id Action ID. Value can be negated to indicate a variable cost spell.
  */
-static void setMPCost(int id)
+static void setMpCost(int id)
 {
     int blockers;
     int i;
@@ -66,7 +66,7 @@ static char MPCostDirectTextBuffer[16];
 /**
  * Prints the MP cost of a spell.
  */
-void setMPCostDirect(int costDecimal, int disabled)
+void setMpCostDirect(int costDecimal, int disabled)
 {
     int cost;
     int i;
@@ -336,7 +336,7 @@ int warlockMagicMenu(enum spellMenuMode mode)
                 }
             }
 
-            setMPCost(i);
+            setMpCost(i);
         }
 
         break;
@@ -440,7 +440,7 @@ int warlockMagicMenu(enum spellMenuMode mode)
             menuCursorRow(vsSubmenuWarlockLevel) = i;
         }
 
-        setMPCost(selectedRow + i);
+        setMpCost(selectedRow + i);
 
         ot = vs_scratch.depthOt - 1;
 
@@ -591,7 +591,7 @@ int CLASS##MagicMenu(enum spellMenuMode mode)                                   
             state = returnIfReady;                                                       \
                                                                                          \
         } else {                                                                         \
-            setMPCost(CLASS##AvailableSpells[vs_mainMenu_getConfirmedRow()]);            \
+            setMpCost(CLASS##AvailableSpells[vs_mainMenu_getConfirmedRow()]);            \
         }                                                                                \
                                                                                          \
         break;                                                                           \
@@ -635,7 +635,7 @@ SPELL_MENU(enchanter)
 
 static UNUSED const int _ = 0;
 
-VS_HIDDEN(setMPCostDirect);
+VS_HIDDEN(setMpCostDirect);
 VS_HIDDEN(magicStrings);
 VS_HIDDEN(teleportationStrings);
 VS_HIDDEN(savePointData);

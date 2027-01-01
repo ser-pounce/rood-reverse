@@ -68,10 +68,10 @@ enum ActorFlags {
 };
 
 typedef struct {
-    short hp;
+    short currentHp;
     short maxHp;
     signed char evasionBonus;
-    char unk5;
+    char boneIndex;
     u_char nameIndex;
     char chainEvasion;
     short damageTypeValues[4];
@@ -81,10 +81,10 @@ typedef struct {
 
 typedef struct {
     char name[24];
-    short currentHP;
-    short maxHP;
-    short currentMP;
-    short maxMP;
+    short currentHp;
+    short maxHp;
+    short currentMp;
+    short maxMp;
     u_short risk;
     u_short strength;
     u_short baseStrength;

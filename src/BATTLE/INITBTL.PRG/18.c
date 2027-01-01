@@ -326,10 +326,10 @@ static void restoreCharacterSnapshot(void)
     vs_ActorStats* stats = vs_battle_player->stats;
     vs_CharacterSnapshotStats* snapshot = &vs_main_characterSnapshot.stats;
 
-    stats->currentHP = snapshot->currentHP;
-    stats->maxHP = snapshot->maxHP;
-    stats->currentMP = snapshot->currentMP;
-    stats->maxMP = snapshot->maxMP;
+    stats->currentHp = snapshot->currentHp;
+    stats->maxHp = snapshot->maxHp;
+    stats->currentMp = snapshot->currentMp;
+    stats->maxMp = snapshot->maxMp;
     stats->strength = snapshot->strength;
     stats->baseStrength = snapshot->baseStrength;
     stats->intelligence = snapshot->intelligence;
@@ -346,7 +346,7 @@ static void restoreCharacterSnapshot(void)
     }
 
     for (i = 0; i < 6; ++i) {
-        stats->limbs[i].hp = snapshot->limbs[i].hp;
+        stats->limbs[i].currentHp = snapshot->limbs[i].hp;
         stats->limbs[i].maxHp = snapshot->limbs[i].maxHp;
 
         for (j = 0; j < 4; ++j) {

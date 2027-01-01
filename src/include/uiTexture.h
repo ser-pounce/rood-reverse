@@ -22,8 +22,8 @@
 #define VS_UI_CLUT_18 1008, 223
 #define VS_UI_CLUT_NONE -1, -1
 
-#define VS_UI_labelHP 144, 0, 16, 9, VS_UI_CLUT_2
-#define VS_UI_labelMP 160, 0, 18, 9, VS_UI_CLUT_2
+#define VS_UI_labelHp 144, 0, 16, 9, VS_UI_CLUT_2
+#define VS_UI_labelMp 160, 0, 18, 9, VS_UI_CLUT_2
 #define VS_UI_font 0, 76, 256, 20, VS_UI_CLUT_2
 #define VS_UI_fontMinus 154, 76, 8, 10, VS_UI_CLUT_2
 #define VS_UI_fontPlus 162, 76, 8, 10, VS_UI_CLUT_2
@@ -273,8 +273,8 @@
 #define VS_UI_statusTextEarth 40, 88, 30, 12, VS_UI_CLUT_11
 #define VS_UI_statusTextWater 72, 88, 32, 12, VS_UI_CLUT_11
 #define VS_UI_statChangeFull 82, 76, 20, 12, VS_UI_CLUT_11
-#define VS_UI_statChangeHP 102, 76, 16, 12, VS_UI_CLUT_11
-#define VS_UI_statChangeMP 220, 100, 18, 12, VS_UI_CLUT_11
+#define VS_UI_statChangeHp 102, 76, 16, 12, VS_UI_CLUT_11
+#define VS_UI_statChangeMp 220, 100, 18, 12, VS_UI_CLUT_11
 #define VS_UI_statChangeRisk 152, 52, 26, 12, VS_UI_CLUT_11
 #define VS_UI_limbDebuffPercent200 182, 40, 30, 12, VS_UI_CLUT_11
 #define VS_UI_limbDebuffPercent50 214, 40, 24, 12, VS_UI_CLUT_11

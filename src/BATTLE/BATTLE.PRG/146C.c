@@ -549,23 +549,23 @@ void vs_battle_saveEnemyState(int actorSlot, int hidden)
     stats = actor->stats;
     state = getSavedEnemySlot(actor->spawnIndex);
     state->spawnIndex = actor->spawnIndex + 1;
-    state->currentHP = stats->currentHP;
-    state->maxHP = stats->maxHP;
-    state->currentMP = stats->currentMP;
-    state->maxMP = stats->maxMP;
+    state->currentHp = stats->currentHp;
+    state->maxHp = stats->maxHp;
+    state->currentMp = stats->currentMp;
+    state->maxMp = stats->maxMp;
     state->strength = stats->baseStrength;
     state->intelligence = stats->baseIntelligence;
     state->agility = stats->baseAgility;
 
     for (i = 0; i < 6; ++i) {
-        state->limbHP[i] = stats->limbs[i].hp;
+        state->limbHp[i] = stats->limbs[i].currentHp;
     }
 
     state->statuses = stats->statuses;
 
     if (vs_battle_getActorFlags(actorSlot) & 0x01000000) {
         state->hidden = hidden;
-        state->currentHP = 1;
+        state->currentHp = 1;
     } else {
         state->hidden = hidden;
     }
@@ -1476,9 +1476,9 @@ void updateEnemyKills(vs_Actor* enemy)
         }
 
         vs_main_scoredata.streakScore +=
-            stats->maxHP + ((stats->maxHP * vs_main_scoredata.killStreakEnemyCount) / 2)
-            + ((stats->maxHP * vs_main_scoredata.weaponKillStreak) / 2)
-            + ((stats->maxHP * vs_main_scoredata.chainStreak) / 2);
+            stats->maxHp + ((stats->maxHp * vs_main_scoredata.killStreakEnemyCount) / 2)
+            + ((stats->maxHp * vs_main_scoredata.weaponKillStreak) / 2)
+            + ((stats->maxHp * vs_main_scoredata.chainStreak) / 2);
 
         if (vs_main_scoredata.streakScore > 999999999) {
             vs_main_scoredata.streakScore = 999999999;
@@ -3198,7 +3198,7 @@ void func_8006FD1C(void)
 
     if ((D_800F19CC->battleAbilityInputSuccessful == 1)
         && (vs_battle_actors[action->targetEffects[0].affected.actor.slot]
-                ->stats->currentHP
+                ->stats->currentHp
             != 0)) {
         func_800DEEA4(action);
         cameraMode = 8;
@@ -4516,8 +4516,8 @@ void func_800735F8(vs_MenuResult* arg0)
         vs_battle_setStateFlag(0xB7, 1);
         func_8007C694(arg0->params.teleport.roomId, arg0->params.teleport.tileX,
             arg0->params.teleport.tileZ, 0, 8);
-        if (vs_battle_player->stats->currentMP >= arg0->params.teleport.mpCost) {
-            vs_battle_player->stats->currentMP -= arg0->params.teleport.mpCost;
+        if (vs_battle_player->stats->currentMp >= arg0->params.teleport.mpCost) {
+            vs_battle_player->stats->currentMp -= arg0->params.teleport.mpCost;
         }
         func_8009E070(0, NULL, 7);
         break;
@@ -5134,7 +5134,7 @@ int func_80074A20(int arg0)
 
     if (vs_battle_actors[arg0] != NULL) {
         vs_battle_actors[arg0]->commandState = commandStateNone;
-        if (vs_battle_actors[arg0]->stats->currentHP == 0) {
+        if (vs_battle_actors[arg0]->stats->currentHp == 0) {
             func_80095B7C(arg0, 0);
             vs_battle_actors[arg0]->commandState = commandStateDormant;
             if (vs_battle_actors[arg0]->scriptedDefeat == 0) {
@@ -5322,17 +5322,17 @@ int func_80074BAC(int actorSlot, vs_ActorPosition* position)
             return 0;
         }
 
-        if (actor->stats->currentHP <= 20) {
-            if (actor->stats->currentHP != 0) {
+        if (actor->stats->currentHp <= 20) {
+            if (actor->stats->currentHp != 0) {
                 func_80093B68(actor->stats->actorSlot, 0, 0x80000014, 0);
             }
 
-            actor->stats->currentHP = 0;
+            actor->stats->currentHp = 0;
             func_80074A20(actor->stats->actorSlot);
             return 1;
         }
 
-        actor->stats->currentHP -= 20;
+        actor->stats->currentHp -= 20;
         vs_battle_setDoorEntered();
         warpToMap(&vs_battle_spawnPoint, 0, 8);
         func_80093B68(actor->stats->actorSlot, 0, 0x80000014, 0);
@@ -5396,7 +5396,7 @@ int func_800751B8(int arg0, vs_ActorPosition* arg1)
             }
             if ((temp_s4->unk0_17)) {
                 if (arg1->position.vy >= 0x11) {
-                    vs_battle_actors[arg0]->stats->currentHP = 0;
+                    vs_battle_actors[arg0]->stats->currentHp = 0;
                     func_800792E4(0, arg0, 0);
 
                     if (requestEvent(eventTriggerInteract | eventTriggerDefeat, 0, 0, 0)
@@ -5938,8 +5938,8 @@ void func_8007647C(int arg0, int arg1)
 
     vs_main_bzero(stats, sizeof *stats);
 
-    stats->maxHP = 1;
-    stats->currentHP = 1;
+    stats->maxHp = 1;
+    stats->currentHp = 1;
 
     // BUG: Performs a fixed size string copy on a variable width string.
     for (i = 0; i < 24; ++i) {
@@ -6052,8 +6052,8 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
         var_s0 = 999;
     }
 
-    stats->maxHP = var_s0;
-    stats->currentHP = var_s0;
+    stats->maxHp = var_s0;
+    stats->currentHp = var_s0;
     stats->risk = 0;
 
     var_s0 = init->mp;
@@ -6068,8 +6068,8 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
         }
     }
 
-    stats->maxMP = var_s0;
-    stats->currentMP = var_s0;
+    stats->maxMp = var_s0;
+    stats->currentMp = var_s0;
 
     var_s0 = init->strength;
     if (arg3 != 0) {
@@ -6131,17 +6131,17 @@ void func_80076784(int arg0, vs_ActorStats* stats, vs_CharInitData* init, int ar
     applyAccessoryStats(&stats->accessory, &init->accessory);
 
     for (i = 0; i < 6; ++i) {
-        stats->limbs[i].hp = stats->limbs[i].maxHp = init->limbs[i].hp;
+        stats->limbs[i].currentHp = stats->limbs[i].maxHp = init->limbs[i].hp;
         stats->limbs[i].evasionBonus = init->limbs[i].evasionBonus;
 
         j = findBoneIndex(arg0, i, 2);
 
         if (j >= 0) {
-            stats->limbs[i].unk5 = j;
+            stats->limbs[i].boneIndex = j;
             stats->limbs[i].nameIndex = func_800A1648(arg0, j, 0);
         } else {
             stats->limbs[i].nameIndex = 0;
-            stats->limbs[i].unk5 = 0;
+            stats->limbs[i].boneIndex = 0;
         }
 
         stats->limbs[i].chainEvasion = init->limbs[i].chainEvasion;
@@ -6236,10 +6236,10 @@ void func_80076D50(u_int actorSlot, int arg1, int arg2, int arg3, int arg4)
     temp_s1->currentTile.x = 0;
     temp_s1->disposition = actorDispositionDisengaged;
     temp_s1->commandState = commandStateNone;
-    stats->maxHP = 100;
-    stats->currentHP = 100;
-    stats->maxMP = 100;
-    stats->currentMP = 100;
+    stats->maxHp = 100;
+    stats->currentHp = 100;
+    stats->maxMp = 100;
+    stats->currentMp = 100;
     stats->risk = 0;
     stats->cooldown = 0;
 
@@ -6690,17 +6690,17 @@ vs_Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, i
             && (vs_main_savedZoneEnemies[vs_main_savedZoneEnemiesIndex].mapId
                 == zoneContext.mapId)
             && ((saved = findSavedEnemy(spawn->index)) != NULL)) {
-            actor->stats->currentHP = saved->currentHP;
-            actor->stats->maxHP = saved->maxHP;
-            actor->stats->currentMP = saved->currentMP;
-            actor->stats->maxMP = saved->maxMP;
+            actor->stats->currentHp = saved->currentHp;
+            actor->stats->maxHp = saved->maxHp;
+            actor->stats->currentMp = saved->currentMp;
+            actor->stats->maxMp = saved->maxMp;
             actor->stats->strength = actor->stats->baseStrength = saved->strength;
             actor->stats->intelligence = actor->stats->baseIntelligence =
                 saved->intelligence;
             actor->stats->agility = actor->stats->baseAgility = saved->agility;
 
             for (i = 0; i < 6; ++i) {
-                actor->stats->limbs[i].hp = saved->limbHP[i];
+                actor->stats->limbs[i].currentHp = saved->limbHp[i];
             }
 
             func_80086FA8(saved->statuses, actor->stats);
@@ -7288,7 +7288,7 @@ static void resolveBattleAbilityTiming(void)
 
         if ((temp_s3->targetEffects[0].kind == 0)
             && (vs_battle_actors[temp_s3->targetEffects[0].affected.actor.slot]
-                    ->stats->currentHP
+                    ->stats->currentHp
                 == 0)) {
             func_8009E5C4(temp_s3->sourceEffects.affected.actor.slot);
         }
@@ -7364,7 +7364,7 @@ int func_800792E4(int arg0, int arg1, int arg2)
 {
     int ret = 0;
     if (vs_battle_actors[arg1] != NULL) {
-        if (vs_battle_actors[arg1]->stats->currentHP == 0) {
+        if (vs_battle_actors[arg1]->stats->currentHp == 0) {
             enemyDefeated(arg0, arg1, arg2);
             if (arg1 == 0) {
                 func_8009722C();
@@ -8759,9 +8759,9 @@ int getActorHpPercent(int actor)
     vs_ActorStats* stats = vs_battle_actors[actor]->stats;
 
     if (stats != NULL) {
-        if (stats->currentHP > 0) {
+        if (stats->currentHp > 0) {
 
-            int percent = (stats->currentHP * 100) / stats->maxHP;
+            int percent = (stats->currentHp * 100) / stats->maxHp;
 
             if (percent == 0) {
                 percent = 1;
@@ -8790,11 +8790,11 @@ void fullyRestoreActor(int actorSlot)
 
             stats->risk = 0;
             stats->cooldown = 0;
-            stats->currentHP = stats->maxHP;
-            stats->currentMP = stats->maxMP;
+            stats->currentHp = stats->maxHp;
+            stats->currentMp = stats->maxMp;
 
             for (i = 0; i < 6; ++i) {
-                stats->limbs[i].hp = stats->limbs[i].maxHp;
+                stats->limbs[i].currentHp = stats->limbs[i].maxHp;
             }
 
             func_80086754(0x7FFFFFFF, stats);
@@ -10151,7 +10151,7 @@ int getIntelligenceDifference(vs_Action* action, ActionEffects* source,
     sourceActorValue = (sourceActorValue * (100 - sourceStats->risk)) / 100;
     targetActorValue += targetStats->limbs[targetLimb].evasionBonus;
     targetActorValue = (targetActorValue * (100 - targetStats->risk) / 100);
-    targetActorValue = targetActorValue * targetStats->currentHP / targetStats->maxHP;
+    targetActorValue = targetActorValue * targetStats->currentHp / targetStats->maxHp;
     intDiff = sourceActorValue - targetActorValue;
 
     if (addVariance != 0) {
@@ -10802,15 +10802,16 @@ void func_800801E0(vs_Action* action, ActionEffects* entity, short amount)
 
     for (i = 0; i < 6; ++i) {
         if (stats->limbs[i].maxHp != 0) {
-            limbDamageTaken += stats->limbs[i].maxHp - stats->limbs[i].hp;
+            limbDamageTaken += stats->limbs[i].maxHp - stats->limbs[i].currentHp;
         }
     }
 
     if (limbDamageTaken != 0) {
         for (i = 0; i < 6; ++i) {
             if (stats->limbs[i].maxHp != 0) {
-                int temp_lo = (amount * (stats->limbs[i].maxHp - stats->limbs[i].hp))
-                            / limbDamageTaken;
+                int temp_lo =
+                    (amount * (stats->limbs[i].maxHp - stats->limbs[i].currentHp))
+                    / limbDamageTaken;
                 armorDpAdjustmentAmounts[i] = temp_lo;
                 entity->limbs[i].hp = entity->limbs[i].hp + ((temp_lo << 0x10) >> 0xF);
             }
@@ -11779,7 +11780,7 @@ short hpLostFactor(vs_Action* arg0, ActionEffects* arg1, UNUSED ActionEffects* a
     int arg3, UNUSED int arg4)
 {
     vs_ActorStats* stats = vs_battle_actors[arg1->affected.actor.slot]->stats;
-    int v = (stats->maxHP - stats->currentHP) * arg0->hitParams[arg3].statFactor;
+    int v = (stats->maxHp - stats->currentHp) * arg0->hitParams[arg3].statFactor;
     return (v / 10) + (D_800F19CC->unk0 - 1);
 }
 
@@ -11796,7 +11797,7 @@ short previousHitFactor1(vs_Action* arg0, UNUSED ActionEffects* arg1,
 short factorCurrentHp(vs_Action* arg0, UNUSED ActionEffects* arg1,
     UNUSED ActionEffects* arg2, int arg3, UNUSED int arg4)
 {
-    int v = vs_battle_actors[arg2->affected.actor.slot]->stats->currentHP
+    int v = vs_battle_actors[arg2->affected.actor.slot]->stats->currentHp
           * arg0->hitParams[arg3].statFactor;
     return (v / 100) + (D_800F19CC->unk0 - 1);
 }
@@ -11844,7 +11845,7 @@ short mpLostFactor(
     vs_Action* arg0, ActionEffects* arg1, ActionEffects* arg2, int arg3, int arg4)
 {
     vs_ActorStats* stats = vs_battle_actors[arg1->affected.actor.slot]->stats;
-    return (stats->maxMP - stats->currentMP) * arg0->hitParams[arg3].statFactor / 10
+    return (stats->maxMp - stats->currentMp) * arg0->hitParams[arg3].statFactor / 10
          + (D_800F19CC->unk0 - 1);
 }
 
@@ -11862,7 +11863,7 @@ short damageFromTrapPanel(vs_Action* action, UNUSED ActionEffects* arg1,
     vs_ActorStats* stats = vs_battle_actors[hit->affected.actor.slot]->stats;
     int limb = hit->affected.actor.limb;
 
-    sp10.value = stats->maxHP / 10;
+    sp10.value = stats->maxHp / 10;
     sp10.value *= action->hitParams[nHit].statFactor;
     sp10.value += (getRoomTrapLevel() + 1) * 10;
     sp10.type = action->hitParams[nHit].type;
@@ -11961,8 +11962,8 @@ short damageFromTrapPanel(vs_Action* action, UNUSED ActionEffects* arg1,
         damage = 0;
     }
 
-    if (damage >= stats->currentHP) {
-        damage = stats->currentHP - 1;
+    if (damage >= stats->currentHp) {
+        damage = stats->currentHp - 1;
     }
 
     return damage;
@@ -12124,7 +12125,7 @@ short hpHealedFromHealPanel(vs_Action* action, UNUSED ActionEffects* arg1,
     vs_ActorStats* stats = vs_battle_actors[hit->affected.actor.slot]->stats;
     int limb = hit->affected.actor.limb;
 
-    sp10.value = stats->maxHP / 10;
+    sp10.value = stats->maxHp / 10;
     sp10.value *= action->hitParams[nHit].statFactor;
     sp10.value += (getRoomTrapLevel() + 1) * 10;
     sp10.type = action->hitParams[nHit].type;
@@ -12250,15 +12251,15 @@ short itemRecovery(vs_Action* arg0, UNUSED ActionEffects* arg1,
 short getRecoverableHp(UNUSED vs_Action* arg0, UNUSED ActionEffects* arg1,
     ActionEffects* arg2, UNUSED int arg3, UNUSED int arg4)
 {
-    return vs_battle_actors[arg2->affected.actor.slot]->stats->maxHP
-         - vs_battle_actors[arg2->affected.actor.slot]->stats->currentHP;
+    return vs_battle_actors[arg2->affected.actor.slot]->stats->maxHp
+         - vs_battle_actors[arg2->affected.actor.slot]->stats->currentHp;
 }
 
 short getRecoverableMp(UNUSED vs_Action* arg0, UNUSED ActionEffects* arg1,
     ActionEffects* arg2, UNUSED int arg3, UNUSED int arg4)
 {
-    return vs_battle_actors[arg2->affected.actor.slot]->stats->maxMP
-         - vs_battle_actors[arg2->affected.actor.slot]->stats->currentMP;
+    return vs_battle_actors[arg2->affected.actor.slot]->stats->maxMp
+         - vs_battle_actors[arg2->affected.actor.slot]->stats->currentMp;
 }
 
 short previousHitFactor2(vs_Action* arg0, UNUSED ActionEffects* arg1,
@@ -12634,7 +12635,7 @@ int func_80084248(UNUSED vs_Action* arg0, UNUSED ActionEffects* arg1, ActionEffe
 {
     clearStatus(0x1E, arg2);
     arg2->affected.actor.hp =
-        vs_battle_actors[arg2->affected.actor.slot]->stats->currentHP;
+        vs_battle_actors[arg2->affected.actor.slot]->stats->currentHp;
     arg2->hpEffect = 1;
 }
 
@@ -12886,9 +12887,9 @@ int func_80084CAC(
     vs_ActorStats* stats = vs_battle_actors[arg2->affected.actor.slot]->stats;
     short amount = calculateStatChange(arg0, arg1, arg2, arg3, arg4);
 
-    if (stats->currentMP < amount) {
-        amount = stats->currentMP;
-        lastValue = stats->currentMP;
+    if (stats->currentMp < amount) {
+        amount = stats->currentMp;
+        lastValue = stats->currentMp;
     }
 
     arg2->affected.actor.mp += amount;
@@ -12995,21 +12996,21 @@ void func_80085008(ActionEffects* arg0)
 
     switch (arg0->hpEffect) {
     case 2:
-        var_a2 = stats->limbs[stats->movementLimbs[0]].hp
+        var_a2 = stats->limbs[stats->movementLimbs[0]].currentHp
                + arg0->limbs[stats->movementLimbs[0]].hp;
-        var_a1 = stats->limbs[stats->movementLimbs[1]].hp
+        var_a1 = stats->limbs[stats->movementLimbs[1]].currentHp
                + arg0->limbs[stats->movementLimbs[1]].hp;
         break;
     case 3:
     case 1:
-        var_a2 = stats->limbs[stats->movementLimbs[0]].hp
+        var_a2 = stats->limbs[stats->movementLimbs[0]].currentHp
                - arg0->limbs[stats->movementLimbs[0]].hp;
-        var_a1 = stats->limbs[stats->movementLimbs[1]].hp
+        var_a1 = stats->limbs[stats->movementLimbs[1]].currentHp
                - arg0->limbs[stats->movementLimbs[1]].hp;
         break;
     default:
-        var_a2 = stats->limbs[stats->movementLimbs[0]].hp;
-        var_a1 = stats->limbs[stats->movementLimbs[1]].hp;
+        var_a2 = stats->limbs[stats->movementLimbs[0]].currentHp;
+        var_a1 = stats->limbs[stats->movementLimbs[1]].currentHp;
         break;
     }
     if (!(stats->statuses & vsBattleStatusMovementDown)) {
@@ -13043,14 +13044,14 @@ void func_80085008(ActionEffects* arg0)
         for (i = 0; i < 4; ++i) {
             switch (arg0->hpEffect) {
             case 2:
-                var_a2 = stats->limbs[i].hp + arg0->limbs[i].hp;
+                var_a2 = stats->limbs[i].currentHp + arg0->limbs[i].hp;
                 break;
             case 3:
             case 1:
-                var_a2 = stats->limbs[i].hp - arg0->limbs[i].hp;
+                var_a2 = stats->limbs[i].currentHp - arg0->limbs[i].hp;
                 break;
             default:
-                var_a2 = stats->limbs[i].hp;
+                var_a2 = stats->limbs[i].currentHp;
                 break;
             }
             if (!(stats->statuses & vs_main_statusEffectParams[D_800E8200[i]].status)) {
@@ -13104,7 +13105,7 @@ void func_80085390(
             != actorSlotNonCombatant)
         && (action->type == actionTypeAbility || action->type == actionTypeBreakArt
             || action->type == actionTypeBaseAttack)
-        && (vs_battle_actors[arg2->affected.actor.slot]->stats->currentHP
+        && (vs_battle_actors[arg2->affected.actor.slot]->stats->currentHp
             <= arg2->affected.actor.hp)
         && (arg2->affected.actor.slot != 0)
         && (vs_battle_actors[arg2->affected.actor.slot]->weaponKillCredited == 0)) {
@@ -13151,13 +13152,13 @@ int getActionCost(u_int actionId, vs_ActorStats* stats, int updateStat)
 
     switch (actionType) {
     case actionTypeSpell:
-        statValue = stats->currentMP;
+        statValue = stats->currentMp;
         break;
     case actionTypeAbility:
         statValue = 100 - stats->risk;
         break;
     case actionTypeBreakArt:
-        statValue = stats->currentHP;
+        statValue = stats->currentHp;
         ++cost;
         break;
     case 4:
@@ -13167,13 +13168,13 @@ int getActionCost(u_int actionId, vs_ActorStats* stats, int updateStat)
         cost = stats->weapon.cost;
         switch (stats->weapon.costType) {
         case actionTypeSpell:
-            statValue = stats->currentMP;
+            statValue = stats->currentMp;
             break;
         case actionTypeAbility:
             statValue = 100 - stats->risk;
             break;
         case actionTypeBreakArt:
-            statValue = stats->currentHP;
+            statValue = stats->currentHp;
             ++cost;
             break;
         case 4:
@@ -13212,13 +13213,13 @@ int getActionCost(u_int actionId, vs_ActorStats* stats, int updateStat)
     if (updateStat != 0) {
         switch (actionType) {
         case actionTypeSpell:
-            stats->currentMP = statValue;
+            stats->currentMp = statValue;
             break;
         case actionTypeAbility:
             stats->risk = 100 - statValue;
             break;
         case actionTypeBreakArt:
-            stats->currentHP = statValue;
+            stats->currentHp = statValue;
             break;
         case 4:
             stats->weapon.currentPp = statValue;
@@ -13692,14 +13693,14 @@ void func_80086754(int arg0, vs_ActorStats* stats)
 
             if ((stats->movementLimbs[0] != 0)
                 && (stats->limbs[stats->movementLimbs[0]].maxHp != 0)
-                && (stats->limbs[stats->movementLimbs[0]].hp < 2)) {
-                stats->limbs[stats->movementLimbs[0]].hp = 2;
+                && (stats->limbs[stats->movementLimbs[0]].currentHp < 2)) {
+                stats->limbs[stats->movementLimbs[0]].currentHp = 2;
             }
 
             if ((stats->movementLimbs[1] != 0)
                 && (stats->limbs[stats->movementLimbs[1]].maxHp != 0)
-                && (stats->limbs[stats->movementLimbs[1]].hp < 2)) {
-                stats->limbs[stats->movementLimbs[1]].hp = 2;
+                && (stats->limbs[stats->movementLimbs[1]].currentHp < 2)) {
+                stats->limbs[stats->movementLimbs[1]].currentHp = 2;
             }
         }
 
@@ -14136,18 +14137,18 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
         func_80087578(
             targetActorSlot, arg0->affected.actor.limb, arg0->affected.actor.hp, 0);
 
-        stats->currentHP += arg0->affected.actor.hp;
+        stats->currentHp += arg0->affected.actor.hp;
 
-        if (stats->maxHP < stats->currentHP) {
-            stats->currentHP = stats->maxHP;
+        if (stats->maxHp < stats->currentHp) {
+            stats->currentHp = stats->maxHp;
         }
 
         for (i = 0; i < 6; ++i) {
 
-            stats->limbs[i].hp += arg0->limbs[i].hp;
+            stats->limbs[i].currentHp += arg0->limbs[i].hp;
 
-            if (stats->limbs[i].maxHp < stats->limbs[i].hp) {
-                stats->limbs[i].hp = stats->limbs[i].maxHp;
+            if (stats->limbs[i].maxHp < stats->limbs[i].currentHp) {
+                stats->limbs[i].currentHp = stats->limbs[i].maxHp;
             }
         }
 
@@ -14159,17 +14160,17 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
         func_80087578(targetActorSlot, arg0->affected.actor.limb,
             arg0->affected.actor.hp | 0x80000000, 0);
 
-        if (stats->currentHP > arg0->affected.actor.hp) {
-            stats->currentHP -= arg0->affected.actor.hp;
+        if (stats->currentHp > arg0->affected.actor.hp) {
+            stats->currentHp -= arg0->affected.actor.hp;
         } else {
-            stats->currentHP = 0;
+            stats->currentHp = 0;
         }
 
         for (i = 0; i < 6; ++i) {
-            if (stats->limbs[i].hp > arg0->limbs[i].hp) {
-                stats->limbs[i].hp -= arg0->limbs[i].hp;
+            if (stats->limbs[i].currentHp > arg0->limbs[i].hp) {
+                stats->limbs[i].currentHp -= arg0->limbs[i].hp;
             } else {
-                stats->limbs[i].hp = 0;
+                stats->limbs[i].currentHp = 0;
             }
             if (stats->limbs[i].armor.currentDp > arg0->limbs[i].armorDp) {
                 stats->limbs[i].armor.currentDp -= arg0->limbs[i].armorDp;
@@ -14186,10 +14187,10 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
         func_80087578(
             targetActorSlot, arg0->affected.actor.limb, arg0->affected.actor.mp, 1);
 
-        stats->currentMP += arg0->affected.actor.mp;
+        stats->currentMp += arg0->affected.actor.mp;
 
-        if (stats->maxMP < stats->currentMP) {
-            stats->currentMP = stats->maxMP;
+        if (stats->maxMp < stats->currentMp) {
+            stats->currentMp = stats->maxMp;
         }
 
         break;
@@ -14198,10 +14199,10 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
         func_80087578(targetActorSlot, arg0->affected.actor.limb,
             arg0->affected.actor.mp | 0x80000000, 1);
 
-        if (stats->currentMP > arg0->affected.actor.mp) {
-            stats->currentMP -= arg0->affected.actor.mp;
+        if (stats->currentMp > arg0->affected.actor.mp) {
+            stats->currentMp -= arg0->affected.actor.mp;
         } else {
-            stats->currentMP = 0;
+            stats->currentMp = 0;
         }
         break;
     }
@@ -14338,10 +14339,10 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
     case 2:
         func_80087578(targetActorSlot, arg0->affected.actor.limb, arg0->maxHp, 3);
 
-        stats->maxHP += arg0->maxHp;
+        stats->maxHp += arg0->maxHp;
 
-        if (stats->maxHP > 999) {
-            stats->maxHP = 999;
+        if (stats->maxHp > 999) {
+            stats->maxHp = 999;
         }
         break;
     }
@@ -14352,10 +14353,10 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
     case 2:
         func_80087578(targetActorSlot, arg0->affected.actor.limb, arg0->maxMp, 4);
 
-        stats->maxMP += arg0->maxMp;
+        stats->maxMp += arg0->maxMp;
 
-        if (stats->maxMP > 999) {
-            stats->maxMP = 999;
+        if (stats->maxMp > 999) {
+            stats->maxMp = 999;
         }
         break;
     }
@@ -14432,7 +14433,7 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
 
                 if (targetActorSlot != 0) {
 
-                    if (stats->currentHP != 0) {
+                    if (stats->currentHp != 0) {
                         func_80093FEC(targetActorSlot, 0, status, 1);
                     }
 
@@ -14459,7 +14460,7 @@ void applyBattleAbilityEffect(ActionEffects* arg0)
 
                 if (targetActorSlot != 0) {
 
-                    if (stats->currentHP != 0) {
+                    if (stats->currentHp != 0) {
                         func_80093FEC(targetActorSlot, 0, status, 0);
                     }
 
@@ -14511,16 +14512,16 @@ void func_80087EF4(vs_ActorStats* stats)
         if (stats->statuses & 0x4000) {
 
             stats->statusTimers[5] = vs_main_statusEffectParams[14].tickInterval;
-            hp = (stats->currentHP / 20) + vs_main_getRand(6);
+            hp = (stats->currentHp / 20) + vs_main_getRand(6);
 
             if (hp <= 0) {
                 hp = 1;
             }
 
-            if (stats->currentHP < hp) {
-                stats->currentHP = 0;
+            if (stats->currentHp < hp) {
+                stats->currentHp = 0;
             } else {
-                stats->currentHP -= hp;
+                stats->currentHp -= hp;
             }
 
             func_80093B68(stats->actorSlot, 0, hp | 0x80000000, 0);
@@ -14529,11 +14530,11 @@ void func_80087EF4(vs_ActorStats* stats)
 
             stats->statusTimers[5] = vs_main_statusEffectParams[17].tickInterval;
             hp = 2;
-            hp = (stats->maxHP / 20) - hp + vs_main_getRandSmoothed(5);
-            stats->currentHP += hp;
+            hp = (stats->maxHp / 20) - hp + vs_main_getRandSmoothed(5);
+            stats->currentHp += hp;
 
-            if (stats->maxHP < stats->currentHP) {
-                stats->currentHP = stats->maxHP;
+            if (stats->maxHp < stats->currentHp) {
+                stats->currentHp = stats->maxHp;
             }
 
             for (i = 0; i < 6; ++i) {
@@ -14544,10 +14545,10 @@ void func_80087EF4(vs_ActorStats* stats)
                         var_v1 = hp + 7;
                     }
 
-                    stats->limbs[i].hp += (var_v1 >> 3);
+                    stats->limbs[i].currentHp += (var_v1 >> 3);
 
-                    if (stats->limbs[i].maxHp < stats->limbs[i].hp) {
-                        stats->limbs[i].hp = stats->limbs[i].maxHp;
+                    if (stats->limbs[i].maxHp < stats->limbs[i].currentHp) {
+                        stats->limbs[i].currentHp = stats->limbs[i].maxHp;
                     }
                 }
             }
@@ -14561,11 +14562,11 @@ void func_80087EF4(vs_ActorStats* stats)
         var_a0_2 = 0;
 
         if (stats->movementLimbs[0] != 0) {
-            var_a0_2 = stats->limbs[stats->movementLimbs[0]].hp >= 2;
+            var_a0_2 = stats->limbs[stats->movementLimbs[0]].currentHp >= 2;
         }
 
         if ((stats->movementLimbs[1] != 0)
-            && (stats->limbs[stats->movementLimbs[1]].hp >= 2)) {
+            && (stats->limbs[stats->movementLimbs[1]].currentHp >= 2)) {
             var_a0_2 = 1;
         }
 
@@ -14585,7 +14586,7 @@ void func_80087EF4(vs_ActorStats* stats)
                     var_a0_2 = 0;
 
                     if (stats->movementLimbs[0] != 0) {
-                        var_a0_2 = stats->limbs[i].hp >= 2;
+                        var_a0_2 = stats->limbs[i].currentHp >= 2;
                     }
 
                     if (var_a0_2 != 0) {
@@ -14709,7 +14710,7 @@ int func_80088554(void)
                         stats->cooldown = 0;
                     }
 
-                    if ((D_800E8490 % 30 == 0) && (stats->currentHP != 0)) {
+                    if ((D_800E8490 % 30 == 0) && (stats->currentHp != 0)) {
 
                         if (temp_s3->weaponDrawn & 1) {
 
@@ -14721,8 +14722,8 @@ int func_80088554(void)
 
                             if (D_800E8490 % 180 == 0) {
 
-                                if (stats->currentMP < stats->maxMP) {
-                                    ++stats->currentMP;
+                                if (stats->currentMp < stats->maxMp) {
+                                    ++stats->currentMp;
                                 }
 
                                 if (temp_s3->weaponDrawn & 1) {
@@ -14739,16 +14740,16 @@ int func_80088554(void)
 
                             if (D_800E8490 % 240 == 0) {
 
-                                if (stats->currentHP < stats->maxHP) {
-                                    if (stats->currentHP != 0) {
-                                        ++stats->currentHP;
+                                if (stats->currentHp < stats->maxHp) {
+                                    if (stats->currentHp != 0) {
+                                        ++stats->currentHp;
                                     }
                                 }
 
                                 if (stats->limbs[D_800E8494].maxHp != 0) {
-                                    if (stats->limbs[D_800E8494].hp
+                                    if (stats->limbs[D_800E8494].currentHp
                                         < stats->limbs[D_800E8494].maxHp) {
-                                        ++stats->limbs[D_800E8494].hp;
+                                        ++stats->limbs[D_800E8494].currentHp;
                                     }
                                 }
                             }
@@ -14765,8 +14766,8 @@ int func_80088554(void)
 
                             if (D_800E8490 % 60 == 0) {
 
-                                if (stats->currentMP < stats->maxMP) {
-                                    ++stats->currentMP;
+                                if (stats->currentMp < stats->maxMp) {
+                                    ++stats->currentMp;
                                 }
 
                                 if (temp_s3->weaponDrawn & 1) {
@@ -14783,16 +14784,16 @@ int func_80088554(void)
 
                             if (D_800E8490 % 120 == 0) {
 
-                                if (stats->currentHP < stats->maxHP) {
-                                    if (stats->currentHP != 0) {
-                                        ++stats->currentHP;
+                                if (stats->currentHp < stats->maxHp) {
+                                    if (stats->currentHp != 0) {
+                                        ++stats->currentHp;
                                     }
                                 }
 
                                 if (stats->limbs[D_800E8494].maxHp != 0) {
-                                    if (stats->limbs[D_800E8494].hp
+                                    if (stats->limbs[D_800E8494].currentHp
                                         < stats->limbs[D_800E8494].maxHp) {
-                                        ++stats->limbs[D_800E8494].hp;
+                                        ++stats->limbs[D_800E8494].currentHp;
                                     }
                                 }
                             }
@@ -14801,11 +14802,11 @@ int func_80088554(void)
 
                     if (D_800E8490 % 60 == 0) {
 
-                        if (stats->currentHP != 0) {
+                        if (stats->currentHp != 0) {
                             func_80087EF4(stats);
                         }
 
-                        if (stats->currentHP == 0) {
+                        if (stats->currentHp == 0) {
 
                             if (temp_s3->scriptedDefeat == 0) {
                                 func_80074A20(i);
@@ -15092,13 +15093,13 @@ void func_80089114(void)
 
             switch (enemy->statTest) {
             case 1:
-                if ((enemy->statValue & 0x3FF) < vs_battle_player->stats->currentHP) {
+                if ((enemy->statValue & 0x3FF) < vs_battle_player->stats->currentHp) {
                     visible = 0;
                 }
                 break;
 
             case 2:
-                if (vs_battle_player->stats->currentHP < (enemy->statValue & 0x3FF)) {
+                if (vs_battle_player->stats->currentHp < (enemy->statValue & 0x3FF)) {
                     visible = 0;
                 }
                 break;

@@ -1257,10 +1257,10 @@ void vs_main_captureSaveState(void)
 
     stats = vs_battle_player->stats;
     snapshot = &vs_main_characterSnapshot;
-    snapshot->stats.currentHP = stats->currentHP;
-    snapshot->stats.maxHP = stats->maxHP;
-    snapshot->stats.currentMP = stats->currentMP;
-    snapshot->stats.maxMP = stats->maxMP;
+    snapshot->stats.currentHp = stats->currentHp;
+    snapshot->stats.maxHp = stats->maxHp;
+    snapshot->stats.currentMp = stats->currentMp;
+    snapshot->stats.maxMp = stats->maxMp;
     snapshot->stats.strength = stats->strength;
     snapshot->stats.baseStrength = stats->baseStrength;
     snapshot->stats.intelligence = stats->intelligence;
@@ -1279,7 +1279,7 @@ void vs_main_captureSaveState(void)
 
         int j;
 
-        snapshot->stats.limbs[i].hp = stats->limbs[i].hp;
+        snapshot->stats.limbs[i].hp = stats->limbs[i].currentHp;
         snapshot->stats.limbs[i].maxHp = stats->limbs[i].maxHp;
 
         for (j = 0; j < 4; ++j) {

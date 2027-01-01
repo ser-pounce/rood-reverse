@@ -546,8 +546,8 @@ void func_800D8EF4(void)
         }
 
         alert = 0;
-        current = *(u_int*)&state->unk54->stats->currentHP & 0xFFFF;
-        max = *(u_int*)&state->unk54->stats->currentHP >> 16;
+        current = *(u_int*)&state->unk54->stats->currentHp & 0xFFFF;
+        max = *(u_int*)&state->unk54->stats->currentHp >> 16;
 
         if (state->retreatCondition != retreatNever) {
             if (state->retreatCondition == retreatBelowQuarterHp) {

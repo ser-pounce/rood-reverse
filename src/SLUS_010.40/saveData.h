@@ -27,14 +27,14 @@ typedef struct {
     vs_Gametime gameTime;
     u_short cumulativeSaveCount;
     u_short currentGameSaveCount;
-    u_short currentHP;
-    u_short maxHP;
+    u_short currentHp;
+    u_short maxHp;
     char saveLocation;
     char clearCount;
     char mapCompletion;
     char unk1B;
-    u_short currentMP;
-    u_short maxMP;
+    u_short currentMp;
+    u_short maxMp;
 } Stats;
 
 typedef struct {

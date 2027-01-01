@@ -804,13 +804,13 @@ static void renderBasicStats(void)
 
     if (stats->isAnalyzed) {
 
-        i = vs_battle_renderValue(0, y | 66, stats->maxHP, insertBefore);
+        i = vs_battle_renderValue(0, y | 66, stats->maxHp, insertBefore);
         vs_battle_renderValue(2, i, 0, insertBefore);
-        vs_battle_renderValue(1, i + 0xFFFEFFF9, stats->currentHP, insertBefore);
+        vs_battle_renderValue(1, i + 0xFFFEFFF9, stats->currentHp, insertBefore);
 
-        i = vs_battle_renderValue(0, y | 136, stats->maxMP, insertBefore);
+        i = vs_battle_renderValue(0, y | 136, stats->maxMp, insertBefore);
         vs_battle_renderValue(2, i, 0, insertBefore);
-        vs_battle_renderValue(1, i + vs_getXY(-7, -2), stats->currentMP, insertBefore);
+        vs_battle_renderValue(1, i + vs_getXY(-7, -2), stats->currentMp, insertBefore);
 
         y += 15 << 16;
 
@@ -835,8 +835,8 @@ static void renderBasicStats(void)
     y += -8 << 16;
     i = stats->isAnalyzed << 8;
 
-    renderStatBar(i, stats->currentHP, stats->maxHP, y | 10);
-    renderStatBar(i | 1, stats->currentMP, stats->maxMP, y | 80);
+    renderStatBar(i, stats->currentHp, stats->maxHp, y | 10);
+    renderStatBar(i | 1, stats->currentMp, stats->maxMp, y | 80);
 
     y += 4 << 16;
 
@@ -1213,7 +1213,7 @@ static int renderLimbUi(int init)
                 (vs_battle_rowAnimationSteps[step] + 224) | ((34 + i * 16) << 16), 0);
 
             if (step < 8) {
-                func_800A13EC(1, limb->unk5, lineXy, 0);
+                func_800A13EC(1, limb->boneIndex, lineXy, 0);
                 drawLimbLeaderLine(i, lineXy[0], 8 - step, 0);
             }
 
@@ -1260,7 +1260,7 @@ static int renderLimbUi(int init)
                           : vs_getRGB888(128, 128, 128) >> temp_s6,
                 0);
 
-            func_800A13EC(1, limb->unk5, lineXy, 0);
+            func_800A13EC(1, limb->boneIndex, lineXy, 0);
 
             if (!(step & 0x80) && ((fadeScreen | drawBackgroundFirst) == 0)) {
                 drawLimbLeaderLine(i, lineXy[0], 8, i == step);

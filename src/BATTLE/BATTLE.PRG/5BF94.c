@@ -3071,19 +3071,19 @@ int vs_battle_getLimbStatus(vs_ActorLimb* limb)
 {
     int maxHp = limb->maxHp;
 
-    if (limb->hp < 2) {
+    if (limb->currentHp < 2) {
         return limbStatusCritical;
     }
 
-    if ((limb->hp * 4) < maxHp) {
+    if ((limb->currentHp * 4) < maxHp) {
         return limbStatusDamaged;
     }
 
-    if ((limb->hp * 4) < (maxHp * 3)) {
+    if ((limb->currentHp * 4) < (maxHp * 3)) {
         return limbStatusWounded;
     }
 
-    if (limb->hp < maxHp) {
+    if (limb->currentHp < maxHp) {
         return limbStatusGood;
     }
 
@@ -3264,8 +3264,8 @@ void func_800CA2DC(void)
         }
     }
 
-    renderStatBar(0, stats->currentHP, stats->maxHP);
-    renderStatBar(1, stats->currentMP, stats->maxMP);
+    renderStatBar(0, stats->currentHp, stats->maxHp);
+    renderStatBar(1, stats->currentMp, stats->maxMp);
 
     risk = stats->risk;
     k = risk;
@@ -3464,12 +3464,12 @@ int func_800CABE0(int arg0)
 
     ret = var_a0;
 
-    if (stats->currentMP == 0) {
-        ret |= vsMenuLockNoMP;
+    if (stats->currentMp == 0) {
+        ret |= vsMenuLockNoMp;
     }
 
-    if (stats->currentHP == 0) {
-        ret |= vsMenuLockNoHP;
+    if (stats->currentHp == 0) {
+        ret |= vsMenuLockNoHp;
     }
 
     if (stats->statuses & (vsBattleStatusSilent | vsBattleStatusHeadDown)) {

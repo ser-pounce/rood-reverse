@@ -642,58 +642,58 @@ void func_800DE030(int arg0)
             for (limb = 0; limb < 6; ++limb) {
                 vs_ActorLimb* limbs = &stats->limbs[limb];
 
-                limbs->hp += 2;
+                limbs->currentHp += 2;
 
-                if (limbs->hp > limbs->maxHp) {
-                    limbs->hp = limbs->maxHp;
+                if (limbs->currentHp > limbs->maxHp) {
+                    limbs->currentHp = limbs->maxHp;
                 }
             }
         }
 
-        if (stats->limbs[stats->movementLimbs[0]].hp >= 2
-            || stats->limbs[stats->movementLimbs[1]].hp >= 2) {
+        if (stats->limbs[stats->movementLimbs[0]].currentHp >= 2
+            || stats->limbs[stats->movementLimbs[1]].currentHp >= 2) {
             statuses &= ~vsBattleStatusMovementDown;
         }
 
         amount = arg0 / 240;
 
         if (amount > 0) {
-            stats->currentHP += amount - 1;
+            stats->currentHp += amount - 1;
         }
 
-        if (stats->currentHP > stats->maxHP) {
-            stats->currentHP = stats->maxHP;
+        if (stats->currentHp > stats->maxHp) {
+            stats->currentHp = stats->maxHp;
         }
 
         amount = arg0 / 180;
 
         if (amount > 0) {
-            stats->currentMP += amount - 1;
+            stats->currentMp += amount - 1;
         }
 
-        if (stats->currentMP > stats->maxMP) {
-            stats->currentMP = stats->maxMP;
+        if (stats->currentMp > stats->maxMp) {
+            stats->currentMp = stats->maxMp;
         }
 
         if (statuses & 0x4000) {
-            int scale = stats->maxHP * 5;
+            int scale = stats->maxHp * 5;
 
-            stats->currentHP -=
+            stats->currentHp -=
                 ticks / vs_main_statusEffectParams[14].tickInterval * scale / 100;
 
-            if (stats->currentHP < 0) {
-                stats->currentHP = 0;
+            if (stats->currentHp < 0) {
+                stats->currentHp = 0;
             }
         }
 
         if (statuses & 0x20000) {
-            int scale = stats->maxHP * 5;
+            int scale = stats->maxHp * 5;
 
-            stats->currentHP +=
+            stats->currentHp +=
                 ticks / vs_main_statusEffectParams[17].tickInterval * scale / 100;
 
-            if (stats->currentHP < 0) {
-                stats->currentHP = 0;
+            if (stats->currentHp < 0) {
+                stats->currentHp = 0;
             }
         }
 
@@ -979,7 +979,7 @@ int func_800DEC88(void* arg0)
         func_800DC810(action);
 
         for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
-            D_800F5878[actor->slot]->unk1B = actor->stats->currentHP == 0;
+            D_800F5878[actor->slot]->unk1B = actor->stats->currentHp == 0;
         }
 
         for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {

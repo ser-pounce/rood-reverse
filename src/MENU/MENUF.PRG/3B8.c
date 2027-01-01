@@ -765,8 +765,8 @@ static void renderMapCompletion(int arg0, int arg1, int arg2, int arg3);
 static void raiseMaxStrength(int amount);
 static void raiseMaxIntelligence(int amount);
 static void raiseMaxAgility(int amount);
-static void raiseMaxHP(int amount);
-static void raiseMaxMP(int amount);
+static void raiseMaxHp(int amount);
+static void raiseMaxMp(int amount);
 
 static int incrementingScore;
 static int incrementingMapCompletion;
@@ -890,11 +890,11 @@ int renderCongratulationsScreen(void)
                 break;
 
             case 3:
-                raiseMaxHP(amount);
+                raiseMaxHp(amount);
                 break;
 
             case 4:
-                raiseMaxMP(amount);
+                raiseMaxMp(amount);
                 break;
             }
 
@@ -2943,32 +2943,32 @@ void raiseMaxAgility(int amount)
     }
 }
 
-void raiseMaxHP(int amount)
+void raiseMaxHp(int amount)
 {
-    vs_battle_player->stats->maxHP += amount;
+    vs_battle_player->stats->maxHp += amount;
 
-    if (vs_battle_player->stats->maxHP > 999) {
-        vs_battle_player->stats->maxHP = 999;
+    if (vs_battle_player->stats->maxHp > 999) {
+        vs_battle_player->stats->maxHp = 999;
     }
 
-    vs_battle_player->stats->currentHP += amount;
+    vs_battle_player->stats->currentHp += amount;
 
-    if (vs_battle_player->stats->currentHP > 999) {
-        vs_battle_player->stats->currentHP = 999;
+    if (vs_battle_player->stats->currentHp > 999) {
+        vs_battle_player->stats->currentHp = 999;
     }
 }
 
-void raiseMaxMP(int amount)
+void raiseMaxMp(int amount)
 {
-    vs_battle_player->stats->maxMP += amount;
+    vs_battle_player->stats->maxMp += amount;
 
-    if (vs_battle_player->stats->maxMP > 999) {
-        vs_battle_player->stats->maxMP = 999;
+    if (vs_battle_player->stats->maxMp > 999) {
+        vs_battle_player->stats->maxMp = 999;
     }
 
-    vs_battle_player->stats->currentMP += amount;
+    vs_battle_player->stats->currentMp += amount;
 
-    if (vs_battle_player->stats->currentMP > 999) {
-        vs_battle_player->stats->currentMP = 999;
+    if (vs_battle_player->stats->currentMp > 999) {
+        vs_battle_player->stats->currentMp = 999;
     }
 }

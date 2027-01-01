@@ -20,17 +20,17 @@ enum vsMenuLock {
     vsMenuLockHanging = 1 << 2,
     vsMenuLockWeaponSheathed = 1 << 3,
     vsMenuLockUnused4 = 1 << 4,
-    vsMenuLockNoMP = 1 << 5,
-    vsMenuLockNoHP = 1 << 6,
+    vsMenuLockNoMp = 1 << 5,
+    vsMenuLockNoHp = 1 << 6,
     vsMenuLockSilenced = 1 << 7,
     vsMenuLockParalyzed = 1 << 8,
     vsMenuLockScripted = 1 << 9,
     vsMenuLockContainerSave = 1 << 10,
     vsMenuLockItems = vsMenuLockUnused0 | vsMenuLockCube | vsMenuLockHanging,
     vsMenuLockMagic =
-        vsMenuLockItems | vsMenuLockUnused4 | vsMenuLockNoMP | vsMenuLockSilenced,
+        vsMenuLockItems | vsMenuLockUnused4 | vsMenuLockNoMp | vsMenuLockSilenced,
     vsMenuLockBreakArts = vsMenuLockItems | vsMenuLockWeaponSheathed | vsMenuLockUnused4
-                        | vsMenuLockNoHP | vsMenuLockParalyzed
+                        | vsMenuLockNoHp | vsMenuLockParalyzed
 };
 
 /**

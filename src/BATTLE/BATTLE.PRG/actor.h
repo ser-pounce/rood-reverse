@@ -117,8 +117,8 @@ typedef struct {
     u_char isAnalyzed : 1;
     u_char baseCooldown : 6;
     u_char actorSlot;
-    vs_Misc miscItems[2];
-    vs_MiscDrop randomMiscItem;
+    vs_MiscDrop miscItems[2];
+    vs_MiscDropRand randomMiscItem;
 } vs_ActorStats;
 
 enum { actorSlotNonCombatant = 0x80, actorSlotNone = 0xFF };

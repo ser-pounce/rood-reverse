@@ -130,14 +130,12 @@ typedef struct {
 typedef struct {
     u_short id;
     char count;
-    char unk3;
-} vs_Misc;
+} vs_MiscDrop;
 
 typedef struct {
     u_short id;
     char dropRate;
-    char unk3;
-} vs_MiscDrop;
+} vs_MiscDropRand;
 
 typedef struct {
     vs_Equipment blade;

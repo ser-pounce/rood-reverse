@@ -1368,7 +1368,7 @@ int dropArmorRand(LootedArmor* looted, vs_Armor* armor)
     return 0;
 }
 
-int dropMisc(vs_Loot* looted, vs_Misc* base)
+int dropMisc(vs_Loot* looted, vs_MiscDrop* items)
 {
     int ret;
     int i;
@@ -1377,10 +1377,10 @@ int dropMisc(vs_Loot* looted, vs_Misc* base)
 
     for (i = 0; i < 2; ++i) {
 
-        looted->misc[i].id = base[i].id;
+        looted->misc[i].id = items[i].id;
 
         if (looted->misc[i].id) {
-            looted->misc[i].count = base[i].count;
+            looted->misc[i].count = items[i].count;
             looted->misc[i].difficultyFlags = 3;
             ret = 1;
         }
@@ -1389,12 +1389,12 @@ int dropMisc(vs_Loot* looted, vs_Misc* base)
     return ret;
 }
 
-int dropMiscRand(vs_Loot* looted, vs_MiscDrop* base)
+int dropMiscRand(vs_Loot* looted, vs_MiscDropRand* item)
 {
-    looted->misc[2].id = base->id;
+    looted->misc[2].id = item->id;
 
     if (looted->misc[2].id) {
-        if (vs_main_getRand(0xFF) < base->dropRate) {
+        if (vs_main_getRand(0xFF) < item->dropRate) {
             looted->misc[2].count = 1;
             looted->misc[2].difficultyFlags = 3;
             return 1;

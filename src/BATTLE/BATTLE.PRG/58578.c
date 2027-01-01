@@ -922,7 +922,7 @@ void func_800C20B4(void)
     }
 }
 
-int func_800C2254(int angle, int index)
+static int appendCircleVertices(int angle, int index)
 {
     short (*basis)[3] = VS_SCRATCH_AT(void*, 0x398);
     int point = 0;
@@ -978,12 +978,12 @@ int func_800C2368(int step, int radius, int index)
     basis[1] = -radius;
     basis[3] = radius;
     basis[8] = radius;
-    index = func_800C2254(step * 7, index);
+    index = appendCircleVertices(step * 7, index);
     if (radius >= 5) {
         basis[1] = -ONE / 2;
         basis[3] = ONE / 2;
         basis[8] = ONE / 2;
-        index = func_800C2254(step * 4, index);
+        index = appendCircleVertices(step * 4, index);
     }
     return index;
 }

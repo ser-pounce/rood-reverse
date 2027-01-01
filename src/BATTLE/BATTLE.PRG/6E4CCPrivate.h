@@ -169,7 +169,7 @@ typedef struct func_800E78F4_t {
     u_char unk21;
     u_char unk22;
     u_char unk23;
-    u_char unk24;
+    u_char searchesForLostTarget;
     u_char unk25;
     u_char forceMagic;
     u_char unk27;
@@ -246,15 +246,15 @@ typedef struct func_800E78F4_t {
     char unkD9[3];
     int unkDC;
     int unkE0;
-    u_char unkE4;
+    u_char searching;
     u_char unkE5;
-    u_char unkE6;
+    u_char searchTimer;
     u_char unkE7;
     u_char unkE8;
     u_char unkE9;
     u_char unkEA;
     u_char unkEB;
-    vs_TilePosition unkEC;
+    vs_TilePosition searchTile;
     char unkF0[4];
     u_char unkF4;
     char unkF5;

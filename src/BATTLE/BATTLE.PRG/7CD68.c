@@ -185,7 +185,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     arg0->unkA8 = rcos(arg0->unk128 / 2 * ONE / 360);
     arg0->unk25 = arg1->unk0_15;
     arg0->unk29 = arg1->unk0_14;
-    arg0->unk24 = arg1->unk0_13;
+    arg0->searchesForLostTarget = arg1->searchesForLostTarget;
     arg0->usesLongRangeAnchors = 0;
 
     if (D_800F58C0) {

@@ -26,8 +26,8 @@ int func_800DB370(func_800E78F4_t* arg0, int arg1, int arg2, int arg3)
         mask = arg0->unk15E & 0x38;
 
         if (arg0->unkE5 != arg1) {
-            arg0->unkE4 = 0;
-            arg0->unkE6 = 0;
+            arg0->searching = 0;
+            arg0->searchTimer = 0;
             arg0->unkE7 = 0;
             arg0->unkE8 = 0;
             arg0->unkE9 = 0;
@@ -51,7 +51,7 @@ int func_800DB370(func_800E78F4_t* arg0, int arg1, int arg2, int arg3)
         if (surface != 0) {
             waypoint = func_8008E2D4(surface - 2);
             func_800DFA54(surface - 2, waypoint->vx, waypoint->vz, &arg0->unk168);
-            arg0->unkEC = arg0->unk168;
+            arg0->searchTile = arg0->unk168;
             // Potential bug in original, needs investigating.
             // x * 2 and z * 2 are ORed into one word at unkF4, so unkF6 is cleared where
             // z * 2 would be expected.
@@ -87,9 +87,9 @@ int func_800DB4AC(func_800E78F4_t* arg0, int arg1)
 
     switch (arg1) {
     case 1:
-        arg0->unkE4 = 0;
+        arg0->searching = 0;
         arg0->unkE5 = 0;
-        arg0->unkE6 = 0;
+        arg0->searchTimer = 0;
         arg0->unkE7 = 0;
         arg0->unkE8 = 0;
         arg0->unkE9 = 0;

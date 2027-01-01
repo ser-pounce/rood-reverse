@@ -1359,7 +1359,7 @@ int func_800E24EC(func_800E78F4_t* s, int option)
         s->unkE0 = s->unkDC;
 
         if (s->unk1A4[target].unk0_0) {
-            s->unkE4 = 0;
+            s->searching = 0;
 
             if (!s->unk1A4[target].unk0_2) {
                 s->unkE9 = 0;
@@ -1470,12 +1470,12 @@ int func_800E24EC(func_800E78F4_t* s, int option)
                 break;
             }
         } else {
-            if (!s->unkE4 && s->unk1A4[target].unk0_1) {
-                if (s->unk24) {
-                    s->unkE4 = 1;
-                    s->unkE6 = 255;
-                    s->unkEC.x = s->unkF4 >> 1;
-                    s->unkEC.z = s->unkF6 >> 1;
+            if (!s->searching && s->unk1A4[target].unk0_1) {
+                if (s->searchesForLostTarget) {
+                    s->searching = 1;
+                    s->searchTimer = 255;
+                    s->searchTile.x = s->unkF4 >> 1;
+                    s->searchTile.z = s->unkF6 >> 1;
                 } else {
                     if (s->unk1A4[target].unk0_5) {
                         result = 0;
@@ -1496,11 +1496,11 @@ int func_800E24EC(func_800E78F4_t* s, int option)
                 goto recover;
             }
 
-            if (s->unkE4) {
-                s->unk168 = s->unkEC;
+            if (s->searching) {
+                s->unk168 = s->searchTile;
 
-                if (s->unkE6 != 0) {
-                    --s->unkE6;
+                if (s->searchTimer != 0) {
+                    --s->searchTimer;
                 }
 
                 if ((s->unk168.x == s->unk34.x) && (s->unk168.z == s->unk34.z)) {
@@ -1511,11 +1511,11 @@ int func_800E24EC(func_800E78F4_t* s, int option)
 
                         if (!func_800E4180(s, 128, 1, 1)) {
                         cancel:
-                            s->unkE4 = 0;
+                            s->searching = 0;
                             result = 0;
                         }
                     }
-                } else if (s->unkE6 != 0) {
+                } else if (s->searchTimer != 0) {
                     s->unk1 = 1;
                     s->unkA[2] = 1;
                     func_800E50A0(s, 0, 0);
@@ -1710,7 +1710,7 @@ int func_800E2F5C(func_800E78F4_t* state, int (*test)(func_800E78F4_t*, int), in
                 || (x < D_800F58BC->unk2) || (z < D_800F58BC->unk3)) {
                 state->unkE8 = 0;
                 state->unkE7 = 0;
-                state->unkE4 = 0;
+                state->searching = 0;
                 goto stop;
             }
         }

@@ -136,7 +136,7 @@ typedef struct {
     u_int climbLevel : 2;
     u_int jumpLevel : 2;
     u_int usesLongRangeAnchors : 1;
-    u_int unk0_13 : 1;
+    u_int searchesForLostTarget : 1;
     u_int unk0_14 : 1;
     u_int unk0_15 : 1;
     u_int unk0_16 : 2;

@@ -837,14 +837,14 @@ int func_800E4CF4(func_800E78F4_t* state, func_800DCAA0_t* entry, int actorSlot)
         return 0;
     }
 
-    level = state->unk1A4[actorSlot].unk0_6;
+    level = state->relations[actorSlot].attitude;
 
-    if (level < 2) {
+    if (level < attitudeAlly) {
         return 0;
     }
 
     if (entry->unk10.unk5) {
-        if (level >= 3) {
+        if (level >= attitudeHostile) {
             return 0;
         }
 
@@ -860,7 +860,7 @@ int func_800E4CF4(func_800E78F4_t* state, func_800DCAA0_t* entry, int actorSlot)
         }
     }
 
-    if (entry->unk10.unk4 && level < 3) {
+    if (entry->unk10.unk4 && level < attitudeHostile) {
         return 0;
     }
 

@@ -128,6 +128,13 @@ typedef struct {
     u_int erraticPatrol : 1;
 } ActorAiSpawnSettings;
 
+enum ActorAllegiance {
+    allegianceEnemy,
+    allegianceNeutral,
+    allegiancePeacefulEnemy,
+    allegiancePlayer
+};
+
 typedef struct {
     u_int unk0_0 : 2;
     u_int trackingSpeed : 2;
@@ -141,7 +148,7 @@ typedef struct {
     u_int ignoresLineOfSight : 1;
     u_int detectionFov : 2;
     u_int detectionRange : 3;
-    u_int unk0_21 : 2;
+    u_int allegiance : 2;
     u_int unk0_23 : 1;
     u_int unk0_24 : 1;
     u_int unk0_25 : 1;

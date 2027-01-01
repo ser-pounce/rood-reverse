@@ -172,7 +172,8 @@ int func_800DB61C(func_800E78F4_t* arg0, int arg1)
     int count = 0;
 
     do {
-        if (arg0->unk1A4[actor->slot].tracked && arg0->unk1A4[actor->slot].unk0_6 == 3) {
+        if (arg0->relations[actor->slot].tracked
+            && arg0->relations[actor->slot].attitude == attitudeHostile) {
             entry = vs_battle_shpModels[actor->slot];
             ++count;
             sumX += entry->unk0.position.vx;
@@ -265,7 +266,7 @@ int func_800DB8AC(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         return 1;
     }
 
-    if (arg0->unk98 != 0 || !arg0->unk1A4[arg1->unkC_0].detected
+    if (arg0->unk98 != 0 || !arg0->relations[arg1->unkC_0].detected
         || D_800F58BC->unkD < D_800F58BC->unk24) {
         return 0;
     }
@@ -376,7 +377,8 @@ int func_800DBB2C(func_800E78F4_t* arg0, vs_TilePosition* arg1, int arg2)
     vs_Actor* actor = vs_battle_actors[0];
 
     do {
-        if ((actor->slot != arg0->unk88) && (arg0->unk1A4[actor->slot].unk0_6 == arg2)) {
+        if ((actor->slot != arg0->unk88)
+            && (arg0->relations[actor->slot].attitude == arg2)) {
             if (arg1 != NULL) {
                 *arg1 = actor->entity->currentTile;
             }
@@ -399,7 +401,7 @@ int seekAllyBehavior(func_800E78F4_t* arg0)
         return result;
     }
 
-    actorSlot = func_800DBB2C(arg0, &tile, 2);
+    actorSlot = func_800DBB2C(arg0, &tile, attitudeAlly);
 
     if (actorSlot < 0) {
         return 0;
@@ -469,7 +471,7 @@ int func_800DBCEC(func_800E78F4_t* arg0, int arg1)
     // The walk starts at vs_battle_actors itself, so the first pass reads the array as an
     // actor and uses vs_battle_actors[1] as its slot.
     for (actor = (vs_Actor*)vs_battle_actors; actor != NULL; actor = actor->next) {
-        if (arg0->unk1A4[actor->slot].unk0_6 == 3
+        if (arg0->relations[actor->slot].attitude == attitudeHostile
             && func_800E45F4(vs_battle_shpModels[actor->slot]->unk0.currentTile,
                    vs_battle_cubes[arg1]->unk0.currentTile)
                    < 3) {
@@ -513,7 +515,7 @@ int func_800DBD80(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         return 0;
     }
 
-    if (!arg0->unk1A4[actorSlot].unk0_31) {
+    if (!arg0->relations[actorSlot].unk0_31) {
         return 0;
     }
 
@@ -523,11 +525,11 @@ int func_800DBD80(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         return 0;
     }
 
-    if (!arg1->unk10.unk2 && !arg0->unk1A4[actorSlot].unk0_2) {
+    if (!arg1->unk10.unk2 && !arg0->relations[actorSlot].unk0_2) {
         return 0;
     }
 
-    return arg1->unk10.unk3 || !arg0->unk1A4[actorSlot].unk0_27;
+    return arg1->unk10.unk3 || !arg0->relations[actorSlot].unk0_27;
 }
 
 #endif

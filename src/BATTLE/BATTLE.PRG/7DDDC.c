@@ -16,7 +16,7 @@
 static void func_800E6974(func_800DCAA0_t** list, int lo, int hi);
 static int func_800E71DC(int x, int z);
 
-extern u_char D_80069C0C[];
+extern u_char initialAttitudes[];
 
 static u_int* D_800F5908;
 int D_800F590C;
@@ -45,8 +45,9 @@ short packAiState(int actorSlot)
         return -1;
     }
 
-    return state->unk13 | (state->unk1A4[0].unk0_6 << 1) | (state->unk1A4[0].unk0_28 << 3)
-         | ((state->unk12D == 0) << 5) | (state->unk1A4[0].unk0_20 << 6);
+    return state->unk13 | (state->relations[0].attitude << 1)
+         | (state->relations[0].unk0_28 << 3) | ((state->unk12D == 0) << 5)
+         | (state->relations[0].unk0_20 << 6);
 }
 
 void func_800E6700(int actorSlot)
@@ -539,13 +540,13 @@ void restoreAiState(void)
         value = state->unk42;
 
         if (value >= 0) {
-            state->unk1A4[0].detected = 0;
-            state->unk1A4[0].unk0_1 = 0;
-            state->unk1A4[0].unk0_2 = 0;
-            state->unk1A4[0].unk0_3 = 0;
-            state->unk1A4[0].unk0_28 = value >> 3;
-            state->unk1A4[0].unk0_6 = value >> 1;
-            state->unk1A4[0].unk0_20 = value >> 6;
+            state->relations[0].detected = 0;
+            state->relations[0].unk0_1 = 0;
+            state->relations[0].unk0_2 = 0;
+            state->relations[0].unk0_3 = 0;
+            state->relations[0].unk0_28 = value >> 3;
+            state->relations[0].attitude = value >> 1;
+            state->relations[0].unk0_20 = value >> 6;
 
             if (value & 1) {
                 func_800DC210(state, 1);
@@ -563,17 +564,19 @@ void func_800E7370(func_800E78F4_t* state)
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
         int actorSlot = actor->slot;
         func_800E78F4_t* other = D_800F5878[actorSlot];
-        int value = 2;
+        int value = attitudeAlly;
         int linked;
 
         if (state->unk88 != actorSlot) {
-            value = D_80069C0C[state->unk2C * 2 + (actorSlot >= 1 && other->unk2C < 3)];
+            value = initialAttitudes[state->allegiance * 2
+                                     + (actorSlot >= 1
+                                         && other->allegiance < allegiancePlayer)];
         }
 
-        linked = other->unk1A4[state->unk88].unk0_6;
-        state->unk1A4[actorSlot].unk0_6 = value;
+        linked = other->relations[state->unk88].attitude;
+        state->relations[actorSlot].attitude = value;
 
-        if (linked == 0) {
+        if (linked == attitudeUnset) {
             func_800E7370(other);
         }
     }

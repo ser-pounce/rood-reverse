@@ -210,7 +210,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     arg0->unk23 = 1;
     arg0->unk21 = arg1->unk0_24;
     arg0->unk22 = arg1->unk0_23;
-    arg0->unk2C = arg1->unk0_21;
+    arg0->allegiance = arg1->allegiance;
     arg0->unk2F = arg1->unk0_28;
     arg0->unk31 = arg1->unk0_30;
     arg0->unk20 = arg1->unk0_26;

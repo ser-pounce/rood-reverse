@@ -50,7 +50,7 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
 
         limit = limit * limit;
 
-        if (arg0->unk1A4[actorSlot].unk0_6 == 2) {
+        if (arg0->relations[actorSlot].attitude == attitudeAlly) {
             distance = arg1->unk8;
             flag = 0;
             active = 1;
@@ -77,7 +77,8 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         if (active) {
             ++D_800F58BC->unk24;
 
-            if (arg0->unk1E4[actorSlot] < limit && arg0->unk1A4[arg1->unkC_0].detected) {
+            if (arg0->unk1E4[actorSlot] < limit
+                && arg0->relations[arg1->unkC_0].detected) {
                 func_800D836C(arg0);
             }
         }
@@ -130,7 +131,7 @@ int func_800D9E18(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         actorSlot = 0;
         flag = 1;
 
-        if (arg0->unk1A4[actorSlot].unk0_6 == 3) {
+        if (arg0->relations[actorSlot].attitude == attitudeHostile) {
             distance = 640;
             goto move;
         }
@@ -172,7 +173,7 @@ int func_800DA1D4(func_800E78F4_t* arg0)
     case 1:
         func_800D82CC(arg0);
 
-        if (arg0->unk1A4[0].unk0_6 == 3) {
+        if (arg0->relations[0].attitude == attitudeHostile) {
             if (func_800DB370(arg0, 0, 640, 1)) {
                 return 1;
             }
@@ -184,7 +185,7 @@ int func_800DA1D4(func_800E78F4_t* arg0)
 
         actorSlot = arg0->unk430[0]->unkC_0;
 
-        if (arg0->unk1A4[actorSlot].unk0_6 == 3) {
+        if (arg0->relations[actorSlot].attitude == attitudeHostile) {
             flag = 1;
             distance = 640;
         } else {
@@ -208,7 +209,7 @@ int func_800DA1D4(func_800E78F4_t* arg0)
     case 2:
         func_800D82CC(arg0);
 
-        if (arg0->unk1A4[0].unk0_6 == 3) {
+        if (arg0->relations[0].attitude == attitudeHostile) {
             if (func_800DB370(arg0, 0, 640, 1)) {
                 return 1;
             }
@@ -219,7 +220,7 @@ int func_800DA1D4(func_800E78F4_t* arg0)
         }
 
         for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
-            if (arg0->unk1A4[actor->slot].unk0_6 == 3
+            if (arg0->relations[actor->slot].attitude == attitudeHostile
                 && arg0->unk1E4[actor->slot] < nearest) {
                 nearest = arg0->unk1E4[actor->slot];
                 actorSlot = actor->slot;
@@ -251,7 +252,7 @@ int func_800DA4BC(func_800E78F4_t* arg0, func_800DCAA0_t* arg1)
         range *= range;
         ++D_800F58BC->unk24;
 
-        if (arg0->unk1E4[actorSlot] < range && arg0->unk1A4[arg1->unkC_0].detected) {
+        if (arg0->unk1E4[actorSlot] < range && arg0->relations[arg1->unkC_0].detected) {
             func_800D836C(arg0);
         }
 
@@ -305,9 +306,9 @@ int leadBehavior(func_800E78F4_t* arg0)
         return func_800DB61C(arg0, 1);
     }
 
-    actorSlot = func_800DBB2C(arg0, NULL, 3);
+    actorSlot = func_800DBB2C(arg0, NULL, attitudeHostile);
 
-    if (actorSlot >= 0 && func_800DBB2C(arg0, NULL, 2) >= 0
+    if (actorSlot >= 0 && func_800DBB2C(arg0, NULL, attitudeAlly) >= 0
         && func_800DB370(arg0, actorSlot, 1024, 1)) {
         return 1;
     }
@@ -320,20 +321,20 @@ int takeCoverBehavior(func_800E78F4_t* arg0)
     vs_TilePosition point;
     int active = 0;
     int old;
-    int candidate = func_800DBB2C(arg0, &point, 3);
+    int candidate = func_800DBB2C(arg0, &point, attitudeHostile);
     int target = arg0->leaderActorSlot;
     int valid = candidate >= 0;
 
     if (arg0->unk88 != target && target != actorNone
         && VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[target]
-        && arg0->unk1A4[target].unk0_6 == 2) {
+        && arg0->relations[target].attitude == attitudeAlly) {
         active = 1;
     }
 
     old = arg0->unkF;
     arg0->unkF = active;
 
-    if (valid && active && arg0->unk1A4[target].tracked) {
+    if (valid && active && arg0->relations[target].tracked) {
         int x;
         int z;
         vs_TilePosition tile = vs_battle_shpModels[target]->unk0.currentTile;
@@ -448,15 +449,17 @@ int looseFollowBehavior(func_800E78F4_t* arg0)
     }
 
     for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
-        if (arg0->unk1A4[actor->slot].unk0_6 != 3 && arg0->unk1A4[actor->slot].unk0_20) {
-            arg0->unk1A4[actor->slot].unk0_6 = 3;
+        if (arg0->relations[actor->slot].attitude != attitudeHostile
+            && arg0->relations[actor->slot].unk0_20) {
+            arg0->relations[actor->slot].attitude = attitudeHostile;
 
             if (func_800DB61C(arg0, 0)) {
-                arg0->unk1A4[actor->slot].unk0_6 = arg0->unk1A4[actor->slot].unk0_28;
+                arg0->relations[actor->slot].attitude =
+                    arg0->relations[actor->slot].unk0_28;
                 return 1;
             }
 
-            arg0->unk1A4[actor->slot].unk0_6 = arg0->unk1A4[actor->slot].unk0_28;
+            arg0->relations[actor->slot].attitude = arg0->relations[actor->slot].unk0_28;
         }
     }
 

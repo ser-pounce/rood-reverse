@@ -109,6 +109,8 @@ typedef struct {
     u_int unk4;
 } func_800DD604_t;
 
+enum ActorAttitude { attitudeUnset, attitudeNeutral, attitudeAlly, attitudeHostile };
+
 typedef struct {
     u_int detected : 1;
     u_int unk0_1 : 1;
@@ -116,7 +118,7 @@ typedef struct {
     u_int unk0_3 : 1;
     u_int unk0_4 : 1;
     u_int tracked : 1;
-    u_int unk0_6 : 2;
+    u_int attitude : 2;
     u_int unk0_8 : 7;
     u_int unk0_15 : 5;
     u_int unk0_20 : 7;
@@ -124,7 +126,7 @@ typedef struct {
     u_int unk0_28 : 2;
     u_int unk0_30 : 1;
     u_int unk0_31 : 1;
-} func_800DA1D4_t;
+} ActorRelation;
 
 typedef struct {
     u_int unk0 : 1;
@@ -177,7 +179,7 @@ typedef struct func_800E78F4_t {
     u_char usesRegionRoutes;
     char unk2A;
     u_char forceAttack;
-    u_char unk2C;
+    u_char allegiance;
     u_char usesLongRangeAnchors;
     char unk2E;
     u_char unk2F;
@@ -328,7 +330,7 @@ typedef struct func_800E78F4_t {
     u_char unk19B;
     vs_TilePosition unk19C;
     struct func_800E78F4_t* unk1A0;
-    func_800DA1D4_t unk1A4[16];
+    ActorRelation relations[16];
     u_int unk1E4[16];
     u_char unk224;
     u_char unk225;

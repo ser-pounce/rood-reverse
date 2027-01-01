@@ -5,9 +5,9 @@
 
 .section .rodata
 
-dlabel D_80069C0C
+dlabel initialAttitudes
     .byte 0x03, 0x02, 0x01, 0x01, 0x01, 0x02, 0x02, 0x03, 0xB4, 0x5A, 0x0F, 0x00
-enddlabel D_80069C0C
+enddlabel initialAttitudes
 
 .section .bss
 
@@ -992,7 +992,7 @@ alabel func_800E7370
     xor        $a2, 0x1
     or         $t2, $a2
     xor        $t2, 0x1
-    la         $t1, D_80069C0C
+    la         $t1, initialAttitudes
     sll        $v1, 1
     addu       $v1, $t2
     addu       $v1, $t1

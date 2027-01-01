@@ -278,9 +278,9 @@ void func_800DC638(void)
 
 void func_800DC784(func_800E78F4_t* arg0, int arg1)
 {
-    func_800DA1D4_t state = arg0->unk1A4[arg1];
+    ActorRelation state = arg0->relations[arg1];
 
-    if (state.unk0_6 < 3) {
+    if (state.attitude < attitudeHostile) {
         // Potential bug in original, needs investigating.
         // rand() & 0x7F is always below 128, so unk18 is always set.
         if ((rand() & 0x7F) < 128) {
@@ -291,9 +291,9 @@ void func_800DC784(func_800E78F4_t* arg0, int arg1)
         func_800E48A8(arg0, 2, 128);
     }
 
-    state.unk0_6 = 3;
+    state.attitude = attitudeHostile;
     state.unk0_8 = 0;
-    arg0->unk1A4[arg1] = state;
+    arg0->relations[arg1] = state;
 }
 
 void func_800DC810(ActionOutcome* arg0)

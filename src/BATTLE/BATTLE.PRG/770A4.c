@@ -1358,10 +1358,10 @@ int func_800E24EC(func_800E78F4_t* s, int option)
         s->unkEB = target;
         s->unkE0 = s->unkDC;
 
-        if (s->unk1A4[target].detected) {
+        if (s->relations[target].detected) {
             s->searching = 0;
 
-            if (!s->unk1A4[target].unk0_2) {
+            if (!s->relations[target].unk0_2) {
                 s->unkE9 = 0;
             } else {
                 int mode = s->unkE9;
@@ -1470,14 +1470,14 @@ int func_800E24EC(func_800E78F4_t* s, int option)
                 break;
             }
         } else {
-            if (!s->searching && s->unk1A4[target].unk0_1) {
+            if (!s->searching && s->relations[target].unk0_1) {
                 if (s->searchesForLostTarget) {
                     s->searching = 1;
                     s->searchTimer = 255;
                     s->searchTile.x = s->unkF4 >> 1;
                     s->searchTile.z = s->unkF6 >> 1;
                 } else {
-                    if (s->unk1A4[target].tracked) {
+                    if (s->relations[target].tracked) {
                         result = 0;
                     } else {
                         func_800D8260(s, 7, 40);
@@ -1504,7 +1504,7 @@ int func_800E24EC(func_800E78F4_t* s, int option)
                 }
 
                 if ((s->unk168.x == s->unk34.x) && (s->unk168.z == s->unk34.z)) {
-                    if (s->unk1A4[target].tracked) {
+                    if (s->relations[target].tracked) {
                         result = 0;
                     } else {
                         func_800D8260(s, 7, 40);
@@ -1558,7 +1558,7 @@ int func_800E2B2C(func_800E78F4_t* arg0, int arg1)
     angle = ratan2(arg0->unk4C.vx - arg0->unk17C, arg0->unk4C.vz - arg0->unk180);
 
     if (((arg0->unk168.x != arg0->unk108.x) || (arg0->unk168.z != arg0->unk108.z))
-        && arg0->unk1A4[arg1].tracked && !arg0->unk10C) {
+        && arg0->relations[arg1].tracked && !arg0->unk10C) {
         arg0->unk10C = 1;
         arg0->unk18A = angle;
         arg0->unk108 = arg0->unk168;
@@ -1571,7 +1571,7 @@ int func_800E2B2C(func_800E78F4_t* arg0, int arg1)
     arg0->currentTurnStep = arg0->trackingTurnStep;
 
     if (((model->unk0.facing + model->unk0.unk14) & 0xFFF) == (arg0->unk18A & 0xFFF)) {
-        if (!arg0->unk1A4[arg1].tracked) {
+        if (!arg0->relations[arg1].tracked) {
             if (func_800E4180(arg0, 128, 1, 6)) {
                 return 1;
             }

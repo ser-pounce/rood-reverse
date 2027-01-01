@@ -469,7 +469,7 @@ int vs_menu1_exec(u_char* state)
         if (vs_mainmenu_ready() != 0) {
             vs_battle_menuResult.result = menuResultArt;
             vs_battle_menuState.returnState = vs_battle_menuState.currentMenu;
-            vs_battle_menuState.currentMenu = 2;
+            vs_battle_menuState.currentMenu = vsMenuIdBreakArts;
             *state = none;
 
             return 1;
@@ -482,7 +482,7 @@ int vs_menu1_exec(u_char* state)
         vs_mainMenu_setMenuCommand(menuActionNone);
 
         if (vs_mainmenu_ready() != 0) {
-            vs_battle_menuState.currentMenu = 2;
+            vs_battle_menuState.currentMenu = vsMenuIdBreakArts;
             *state = none;
             return 1;
         }

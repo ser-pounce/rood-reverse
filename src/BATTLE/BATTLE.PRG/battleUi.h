@@ -112,15 +112,29 @@ typedef struct {
     char* subText;
 } vs_MenuItem;
 
-enum menuStates {
-    menuStateMainMenu,
-    menuStateNoneClosing = 0x1F,
-    menuStateNoneClosed = 0x3F,
-    menuStateOpenedFromMainMenu = 0x40
+enum vs_menuId {
+    vsMenuIdMain = 0,
+    vsMenuIdMagic = 1,
+    vsMenuIdBreakArts = 2,
+    vsMenuIdBattleAbilities = 3,
+    vsMenuIdItems = 4,
+    vsMenuIdStatus = 5,
+    vsMenuIdMap = 6,
+    vsMenuIdData = 7,
+    vsMenuIdOptions = 8,
+    vsMenuIdScore = 9,
+    vsMenuIdQuickManual = 10,
+    vsMenuIdLoot = 12,
+    vsMenuIdSetup = 13,
+    vsMenuIdContainer = 14,
+    vsMenuIdMenuF = 15,
+    vsMenuIdClosing = 0x1F,
+    vsMenuIdClosed = 0x3F,
+    vsMenuIdFromMainMenu = 0x40
 };
 
 typedef struct {
-    char currentMenu;
+    enum vs_menuId currentMenu : 8;
     char returnState;
     char resumeState;
     char loading;

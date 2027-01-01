@@ -198,7 +198,7 @@ enum vsSubmenu {
     vsSubmenuItemCategory,
     vsSubmenuItemListBase,
     vsSubmenuEquip = 52,
-    vsSubmenuWorkshop,
+    vsSubmenuSetup,
     vsSubmenuAttachGemsTop,
     vsSubmenuAttachGemsBase,
     vsSubmenuDisassembleTop = 57,

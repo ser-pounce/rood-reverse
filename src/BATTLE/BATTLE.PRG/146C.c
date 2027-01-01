@@ -7589,7 +7589,7 @@ void vs_battle_exec(void)
 
                             if (D_800F1858 != 0) {
                                 if ((vs_battle_player->stats->cooldown == 0)
-                                    && !(status & 0x4000) && openMenu(0, 0)) {
+                                    && !(status & 0x4000) && openMenu(vsMenuIdMain, 0)) {
                                     func_8007357C(0, 0);
                                     D_800F1858 = 0;
                                     break;
@@ -7598,7 +7598,7 @@ void vs_battle_exec(void)
                                        && !(vs_main_buttonsPreviousState & PADL2)) {
                                 if ((vs_battle_player->stats->cooldown == 0)
                                     && !(status & 0x4000)) {
-                                    if (openMenu(0, 0)) {
+                                    if (openMenu(vsMenuIdMain, 0)) {
                                         func_8007357C(0, 0);
                                         break;
                                     }

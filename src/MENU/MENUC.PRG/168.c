@@ -4630,7 +4630,7 @@ int vs_menuC_exec(u_char* state)
             }
             D_8010BC7F = 0;
             vs_mainmenu_setMenuRows(
-                6, menuRowInfo(vsSubmenuWorkshop, 1, 0), menuText, vs_battle_rowTypeBuf);
+                6, menuRowInfo(vsSubmenuSetup, 1, 0), menuText, vs_battle_rowTypeBuf);
             vs_main_settings.cursorMemory = i;
             *state = 3;
         }
@@ -4688,7 +4688,7 @@ int vs_menuC_exec(u_char* state)
             if (i != menuSelectionQuit) {
                 *state = 0xA;
                 if (i == 1) {
-                    vs_battle_menuState.currentMenu = 8;
+                    vs_battle_menuState.currentMenu = vsMenuIdOptions;
                     vs_mainMenu_dismissInformationBox();
                 } else {
                     vs_mainMenu_initInformationBox();
@@ -4724,7 +4724,7 @@ int vs_menuC_exec(u_char* state)
             if (i != menuSelectionQuit) {
                 *state = 0xA;
                 if (i == 1) {
-                    vs_battle_menuState.currentMenu = 8;
+                    vs_battle_menuState.currentMenu = vsMenuIdOptions;
                 }
             } else {
                 *state = 0xB;

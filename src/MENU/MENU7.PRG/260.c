@@ -809,7 +809,7 @@ int vs_menu7_saveContainerMenu(u_char* state)
         shutdownMemcard();
         *state = 8;
         vs_battle_menuState.returnState = vs_battle_menuState.currentMenu;
-        vs_battle_menuState.currentMenu = 14;
+        vs_battle_menuState.currentMenu = vsMenuIdContainer;
         break;
     case 8:
         if (vs_mainmenu_ready() != 0) {
@@ -1089,7 +1089,7 @@ int vs_menu7_dataMenu(u_char* state)
         }
         shutdownMemcard();
         if (*state == 14) {
-            vs_battle_menuState.currentMenu = 7;
+            vs_battle_menuState.currentMenu = vsMenuIdData;
         }
         *state = none;
         return 1;

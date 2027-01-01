@@ -888,7 +888,7 @@ int vs_menu8_execRename(char* state)
     case 3:
         if (animStep == 10) {
             *state = 0;
-            vs_battle_menuState.currentMenu = 13;
+            vs_battle_menuState.currentMenu = vsMenuIdSetup;
         }
 
         break;

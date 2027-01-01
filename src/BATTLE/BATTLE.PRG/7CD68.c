@@ -28,19 +28,9 @@ static int (*behaviors[])(func_800E78F4_t*) = {
     NULL,
 };
 
-static u_short D_800F17B8[][2] = {
-    { 360, 0 },
-    { 190, 0 },
-    { 85, 0 },
-    { 40, 0 },
-};
+static u_int D_800F17B8[] = { 360, 190, 85, 40 };
 
-static u_short D_800F17C8[][2] = {
-    { 0, 0 },
-    { 130, 0 },
-    { 258, 0 },
-    { 514, 0 },
-};
+static u_int climbHeights[] = { 0, 130, 258, 514 };
 
 static u_char trackingSpeeds[] = { 0, 4, 8, 16 };
 
@@ -191,7 +181,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     }
 
     arg0->unkA4 = range;
-    arg0->unk128 = D_800F17B8[arg1->unk0_16][0];
+    arg0->unk128 = D_800F17B8[arg1->unk0_16];
     arg0->unkA8 = rcos(arg0->unk128 / 2 * ONE / 360);
     arg0->unk25 = arg1->unk0_15;
     arg0->unk29 = arg1->unk0_14;
@@ -213,7 +203,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     }
 
     arg0->unkB2 = arg1->unk0_10 + 1;
-    arg0->unkB0 = D_800F17C8[arg1->unk0_8][0];
+    arg0->climbHeight = climbHeights[arg1->climbLevel];
     step = arg0->unk94 > 128 ? 32 : 128;
 
     arg0->trackingTurnStep = step * trackingSpeeds[arg1->trackingSpeed] / 16;

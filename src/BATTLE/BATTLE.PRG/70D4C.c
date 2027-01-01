@@ -138,7 +138,7 @@ int func_800D96C8(
             return 0;
         }
 
-        limit = (arg0->unk15E & 0xF8) ? 0x2000 : arg0->unkB0;
+        limit = (arg0->unk15E & 0xF8) ? 0x2000 : arg0->climbHeight;
 
         if ((limit < climb) & arg0->unk3) {
             return 0;

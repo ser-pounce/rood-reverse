@@ -203,7 +203,7 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
         from = func_800E42E0(arg0->unk34);
         to = func_800E42E0(arg0->unk170);
 
-        if (ABS(to - from) < arg0->unkB0) {
+        if (ABS(to - from) < arg0->climbHeight) {
             actor->command = actorCommandMoveToTile;
         } else if (arg0->unk15E & 8) {
             func_800DF4EC(arg0, actor);

@@ -26,7 +26,7 @@ all: check
 
 check: $$(TARGETS) | $$(BACKPORT_OBJS)
 
-commit-check: format
+commit-check: format typecheck
 	$(MAKE) remake
 	$(MAKE) objdiff
 

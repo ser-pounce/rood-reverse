@@ -1,9 +1,10 @@
 FORMAT      ?= clang-format
 FORMATFLAGS ?= -i --style=file:tools/.clang-format
+TYPECHECK   ?= $(VPYTHON) -m pyright
 
-SKIPSPLAT += format sortsyms lintsrc
+SKIPSPLAT += format sortsyms lintsrc typecheck
 
-.PHONY: format sortsyms lintsrc
+.PHONY: format sortsyms lintsrc typecheck
 
 format: sortsyms lintsrc
 
@@ -16,3 +17,7 @@ lintsrc:
 	$(ECHO) Linting source
 	$(FIND) src/ -type f -name *.h -o -name *.c | xargs \
 		$(FORMAT) $(FORMATFLAGS)
+
+typecheck: $(VPYDIR)
+	$(ECHO) Type checking changed tools
+	$(GIT) diff -z --name-only --diff-filter=d HEAD -- 'tools/*.py' | xargs -0 -r $(TYPECHECK) --pythonpath $(VPYTHON)

@@ -13,15 +13,16 @@ preprocessor leaves in its output for large `#embed`s into plain byte lists, so 
 compilers can read them.
 """
 import base64
+import io
 import re
 import sys
 from ast import literal_eval
 from functools import partial
-from typing import Callable, Dict, List, Match
+from typing import Callable, Dict, List, Match, Sequence
 
 from tools.etc.vsString import encode_raw
 
-Encoder = Callable[[str], List[int]]
+Encoder = Callable[[str], Sequence[int]]
 
 
 def encode_sjis(text: str) -> List[int]:
@@ -97,7 +98,7 @@ process_vsstring_block = partial(process_block, encode=ENCODERS['vsstring'])
 process_sjis_block = partial(process_block, encode=ENCODERS['sjis'])
 
 
-def process_lines(lines: List[str]) -> List[str]:
+def process_lines(lines: Sequence[str]) -> List[str]:
     output: List[str] = []
     active = None  # name of the encoding whose block is open
     block: List[str] = []
@@ -135,6 +136,8 @@ def process_lines(lines: List[str]) -> List[str]:
 
 if __name__ == "__main__":
     # Pass bytes through untouched; only literals inside pragma blocks are rewritten.
+    assert isinstance(sys.stdin, io.TextIOWrapper)
+    assert isinstance(sys.stdout, io.TextIOWrapper)
     sys.stdin.reconfigure(encoding='utf-8', errors='surrogateescape')
     sys.stdout.reconfigure(encoding='utf-8', errors='surrogateescape')
     sys.stdout.writelines(process_lines(sys.stdin.readlines()))

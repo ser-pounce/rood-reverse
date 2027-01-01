@@ -11,7 +11,7 @@
 #include "src/BATTLE/BATTLE.PRG/5BF94.h"
 #include "src/BATTLE/BATTLE.PRG/camera.h"
 #include "src/BATTLE/BATTLE.PRG/menuState.h"
-#include "src/BATTLE/BATTLE.PRG/uiEquipment.h"
+#include "src/BATTLE/BATTLE.PRG/equipment.h"
 #include "src/MENU/MAINMENU.PRG/224.h"
 #include "src/MENU/MAINMENU.PRG/2D10.h"
 #include "src/MENU/MAINMENU.PRG/58EC.h"
@@ -30,7 +30,7 @@ static u_short statusStrings[] = {
 /**
  * Renders stats for the supplied weapon.
  */
-static void drawWeaponInfo(vs_UiWeapon* weapon)
+static void drawWeaponInfo(vs_Weapon* weapon)
 {
     vs_mainMenu_equipmentSubtype = 1;
 
@@ -71,7 +71,7 @@ static void drawWeaponInfo(vs_UiWeapon* weapon)
 /**
  * Renders stats for the supplied shield.
  */
-static void drawShieldInfo(vs_UiShield* shield)
+static void drawShieldInfo(vs_Shield* shield)
 {
     vs_mainMenu_equipmentSubtype = 8;
 
@@ -106,7 +106,7 @@ static void drawShieldInfo(vs_UiShield* shield)
 /**
  * Renders stats for the supplied armor.
  */
-static void drawArmorInfo(vs_UiArmor* armor)
+static void drawArmorInfo(vs_Armor* armor)
 {
     vs_mainMenu_equipmentSubtype = 16;
 
@@ -146,7 +146,7 @@ static void drawArmorInfo(vs_UiArmor* armor)
 /**
  * Renders stats for the supplied accessory.
  */
-static void drawAccessoryInfo(vs_UiAccessory* accessory)
+static void drawAccessoryInfo(vs_Accessory* accessory)
 {
     vs_mainMenu_equipmentSubtype = 32;
 
@@ -171,11 +171,11 @@ static void drawAccessoryInfo(vs_UiAccessory* accessory)
 /**
  * Renders stats for the supplied blade.
  */
-static void drawBladeInfo(vs_UiWeapon* weapon)
+static void drawBladeInfo(vs_Weapon* weapon)
 {
     int i;
 
-    vs_UiEquipment* blade = &weapon->blade;
+    vs_Equipment* blade = &weapon->blade;
     vs_mainMenu_equipmentSubtype = 2;
 
     for (i = 0; i < 16; ++i) {
@@ -193,7 +193,7 @@ static void drawBladeInfo(vs_UiWeapon* weapon)
 /**
  * Renders stats for the supplied grip.
  */
-static void drawGripInfo(vs_UiEquipment* grip)
+static void drawGripInfo(vs_Equipment* grip)
 {
     int i;
 
@@ -211,7 +211,7 @@ static void drawGripInfo(vs_UiEquipment* grip)
 /**
  * Renders stats for the supplied gem.
  */
-static void drawGemInfo(vs_UiEquipment* gem)
+static void drawGemInfo(vs_Equipment* gem)
 {
     int i;
 
@@ -231,7 +231,7 @@ static void drawGemInfo(vs_UiEquipment* gem)
  * Prints the blade description.
  */
 static void initBladeDescription(
-    vs_UiEquipment* blade, char const* menuText[], UNUSED int rowTypes[])
+    vs_Equipment* blade, char const* menuText[], UNUSED int rowTypes[])
 {
     char* str;
 
@@ -257,7 +257,7 @@ static void initBladeDescription(
  * Prints the grip description.
  */
 static void initGripInfo(
-    vs_UiEquipment* grip, char const* menuText[], UNUSED int rowTypes[])
+    vs_Equipment* grip, char const* menuText[], UNUSED int rowTypes[])
 {
     char* str;
 
@@ -277,8 +277,7 @@ static void initGripInfo(
 /**
  * Prints the gem description.
  */
-static void initGemInfo(
-    vs_UiEquipment* gem, char const* menuText[], UNUSED int rowTypes[])
+static void initGemInfo(vs_Equipment* gem, char const* menuText[], UNUSED int rowTypes[])
 {
     vs_battle_memcpy(vs_battle_stringBuf,
         &vs_mainMenu_itemHelp[vs_mainMenu_itemHelp[gem->id - 261
@@ -295,7 +294,7 @@ static char* limbStatuses[] = { "DYING", "BAD", "AVERAGE", "GOOD", "EXCELLENT", 
  *
  * @return The description text.
  */
-static char const* drawWeaponInfoRow(int row, vs_UiWeapon* weapon)
+static char const* drawWeaponInfoRow(int row, vs_Weapon* weapon)
 {
     char const* menuText[2];
     int rowType;
@@ -341,7 +340,7 @@ static char const* drawWeaponInfoRow(int row, vs_UiWeapon* weapon)
  *
  * @return The description text.
  */
-static char const* drawShieldInfoRow(int row, vs_UiShield* shield)
+static char const* drawShieldInfoRow(int row, vs_Shield* shield)
 {
     char const* menuText[2];
     int rowType;
@@ -370,7 +369,7 @@ static char const* drawShieldInfoRow(int row, vs_UiShield* shield)
  *
  * @return The description text.
  */
-static char const* drawArmorInfoRow(vs_UiArmor* arg0)
+static char const* drawArmorInfoRow(vs_Armor* arg0)
 {
     char const* menuText[2];
     int rowType;
@@ -385,13 +384,13 @@ static char const* drawArmorInfoRow(vs_UiArmor* arg0)
  *
  * @return The description text.
  */
-static char const* drawAccessoryInfoRow(vs_UiAccessory* arg0)
+static char const* drawAccessoryInfoRow(vs_Accessory* arg0)
 {
     char const* menuText[2];
     vs_InventoryArmor armor;
     int rowType[2];
 
-    vs_battle_copyUiAccessoryStats(&armor, arg0);
+    vs_battle_copyAccessoryStats(&armor, arg0);
     vs_mainMenu_setArmorRowFromInventory(&armor, menuText, rowType, vs_battle_stringBuf);
 
     return menuText[1];
@@ -1155,7 +1154,7 @@ static int renderLimbUi(int init)
 
     int lineXy[2];
     vs_ActorStats* stats;
-    vs_UiEquipment_limb* limb;
+    vs_Equipment_limb* limb;
     int limbCount;
     int sp20;
     int sp24;
@@ -1359,7 +1358,7 @@ static void initUi(int selectedRow, int classAffinity)
 /**
  * Renders the weapon and gems if any.
  */
-static void setWeaponRow(int row, vs_UiWeapon* weapon, int init)
+static void setWeaponRow(int row, vs_Weapon* weapon, int init)
 {
     char const* menuText[2];
     u_int rowType;
@@ -1420,7 +1419,7 @@ static void setWeaponRow(int row, vs_UiWeapon* weapon, int init)
 /**
  * Renders the shield and gems if any.
  */
-static void setShieldRow(int row, vs_UiShield* shield, int init)
+static void setShieldRow(int row, vs_Shield* shield, int init)
 {
     char const* menuText[2];
     int rowType;
@@ -1698,8 +1697,8 @@ static int equipmentDetailScreen(int row)
                     } else {
                         vs_mainMenu_renderDpPpBars(
                             renderDpPpBarsTargetNone | renderDpPpBarsStateStatic);
-                        drawAccessoryInfo((vs_UiAccessory*)&stats->accessory);
-                        vs_battle_copyUiAccessoryStats(&armor, &stats->accessory);
+                        drawAccessoryInfo((vs_Accessory*)&stats->accessory);
+                        vs_battle_copyAccessoryStats(&armor, &stats->accessory);
                         vs_mainMenu_setArmorRowFromInventory(
                             &armor, sp18, &sp48, vs_battle_stringBuf);
                     }
@@ -1907,7 +1906,7 @@ static int equipmentScreen(int element)
     int new_var;
 
     vs_ActorStats* stats = vs_battle_actors[selectedActor - 1]->stats;
-    vs_UiEquipment_limb* limbs = stats->limbs;
+    vs_Equipment_limb* limbs = stats->limbs;
 
     limbCount = getLimbCount(selectedActor - 1);
     rowCount = getEquipmentListRowCount();
@@ -1957,7 +1956,7 @@ static int equipmentScreen(int element)
                 rowTypes[i] |= ((limbs->nameIndex + 103) << 9) + temp_s5;
 
             } else {
-                vs_battle_copyUiAccessoryStats(p, &stats->accessory);
+                vs_battle_copyAccessoryStats(p, &stats->accessory);
                 vs_mainMenu_setArmorRowFromInventory(
                     p, &rowStrings[i * 2], &rowTypes[i], equipmentDescriptions[i]);
 
@@ -2235,7 +2234,7 @@ static void drawScreen(void)
  */
 static void renderSelectedLimbCondition(void)
 {
-    vs_UiEquipment_limb* limb =
+    vs_Equipment_limb* limb =
         &vs_battle_actors[selectedActor - 1]->stats->limbs[selectedElement];
     vs_battle_printfArgs.strings[0] =
         (char*)&vs_battle_statusStrings[vs_battle_statusStrings[limb->nameIndex]];
@@ -2253,7 +2252,7 @@ static void renderSelectedLimbCondition(void)
 static void renderSelectedLimbStats(void)
 {
     int i;
-    vs_UiEquipment_limb* limb =
+    vs_Equipment_limb* limb =
         &vs_battle_actors[selectedActor - 1]->stats->limbs[selectedElement];
 
     for (i = 0; i < 16; ++i) {

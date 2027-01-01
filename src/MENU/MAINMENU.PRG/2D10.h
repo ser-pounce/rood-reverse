@@ -24,7 +24,7 @@ vs_MenuItem* vs_mainMenu_initShieldDetailsRow(int row, int shieldIndex, int slid
  * and sets the row type to display the correct category and material.
  */
 void vs_mainMenu_setWeaponRow(
-    vs_UiWeapon* weapon, char const* menuText[], int* rowType, void* buf);
+    vs_Weapon* weapon, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Identical to `vs_mainMenu_setWeaponRow`, but operates on a
@@ -55,7 +55,7 @@ void vs_mainMenu_setGripRow(
  * display the correct category and material.
  */
 void vs_mainMenu_setShieldRow(
-    vs_UiShield* shield, char const* menuText[], int* rowType, void* buf);
+    vs_Shield* shield, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Identical to `vs_mainMenu_setShieldRow`, but operates on a
@@ -70,7 +70,7 @@ void vs_mainMenu_setShieldRowFromInventory(
  * display the correct category and material.
  */
 void vs_mainMenu_setArmorRow(
-    vs_UiArmor* armor, char const* menuText[], int* rowType, void* buf);
+    vs_Armor* armor, char const* menuText[], int* rowType, void* buf);
 
 /**
  * Identical to `vs_mainMenu_setArmorRow`, but operates on a

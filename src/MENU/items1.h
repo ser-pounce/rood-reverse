@@ -694,7 +694,7 @@ static int itemStatusDispatcher(int itemInfo)
  *
  * @param stat Must be in the range 0-24
  */
-static int getWeaponStatValue(int stat, vs_UiWeapon* weapon)
+static int getWeaponStatValue(int stat, vs_Weapon* weapon)
 {
     switch (stat) {
     case 0:
@@ -732,7 +732,7 @@ static int getWeaponStatValue(int stat, vs_UiWeapon* weapon)
  */
 static void sortWeapons(int stat)
 {
-    vs_UiWeapon uiWeapon;
+    vs_Weapon weaponStats;
     char sortedIndices[8];
     int i;
     int sortedPos;
@@ -754,9 +754,9 @@ static void sortWeapons(int stat)
             if (index != 0) {
                 int value;
 
-                vs_battle_applyWeapon(&uiWeapon, &weapon[index - 1]);
+                vs_battle_applyWeapon(&weaponStats, &weapon[index - 1]);
 
-                value = getWeaponStatValue(stat, &uiWeapon);
+                value = getWeaponStatValue(stat, &weaponStats);
 
                 if (maxValue < value) {
                     maxValue = value;
@@ -773,9 +773,9 @@ static void sortWeapons(int stat)
 
             if (index != 0) {
 
-                vs_battle_applyWeapon(&uiWeapon, &weapon[index - 1]);
+                vs_battle_applyWeapon(&weaponStats, &weapon[index - 1]);
 
-                if (getWeaponStatValue(stat, &uiWeapon) == maxValue) {
+                if (getWeaponStatValue(stat, &weaponStats) == maxValue) {
                     sortedIndices[sortedPos++] = index;
                     indices[i] = 0;
                 }
@@ -791,7 +791,7 @@ static void sortWeapons(int stat)
  *
  * @param stat Must be in the disjoint range 0-10 | 27-43
  */
-static int getShieldStatValue(int stat, vs_UiShield* shield)
+static int getShieldStatValue(int stat, vs_Shield* shield)
 {
     switch (stat) {
     case 1:
@@ -828,7 +828,7 @@ static int getShieldStatValue(int stat, vs_UiShield* shield)
  */
 static void sortShields(int stat)
 {
-    vs_UiShield uiShield;
+    vs_Shield shieldStats;
     char sortedIndices[8];
     int i;
     int sortedPos;
@@ -850,9 +850,9 @@ static void sortShields(int stat)
 
             if (index != 0) {
 
-                vs_battle_applyShield(&uiShield, &shield[index - 1]);
+                vs_battle_applyShield(&shieldStats, &shield[index - 1]);
 
-                value = getShieldStatValue(stat, &uiShield);
+                value = getShieldStatValue(stat, &shieldStats);
 
                 if (maxValue < value) {
                     maxValue = value;
@@ -869,9 +869,9 @@ static void sortShields(int stat)
 
             if (index != 0) {
 
-                vs_battle_applyShield(&uiShield, &shield[index - 1]);
+                vs_battle_applyShield(&shieldStats, &shield[index - 1]);
 
-                if (getShieldStatValue(stat, &uiShield) == maxValue) {
+                if (getShieldStatValue(stat, &shieldStats) == maxValue) {
                     sortedIndices[sortedPos++] = index;
                     indices[i] = 0;
                 }
@@ -948,7 +948,7 @@ static void sortMisc(int stat)
  *
  * @param stat Must be in the range 0-42
  */
-static int getEquipmentStatValue(int stat, vs_UiEquipment* equipment)
+static int getEquipmentStatValue(int stat, vs_Equipment* equipment)
 {
     switch (stat) {
     case 0:
@@ -993,7 +993,7 @@ static int getEquipmentStatValue(int stat, vs_UiEquipment* equipment)
 /**
  * Copies equipment for the selected category.
  */
-static void copyEquipment(vs_UiEquipment* equipment, int itemCategory, int itemIndex)
+static void copyEquipment(vs_Equipment* equipment, int itemCategory, int itemIndex)
 {
     switch (itemCategory) {
     case itemCategoryBlade:
@@ -1017,7 +1017,7 @@ static void copyEquipment(vs_UiEquipment* equipment, int itemCategory, int itemI
  */
 static void sortEquipment(int itemCategory, int stat)
 {
-    vs_UiEquipment uiEquipment;
+    vs_Equipment equipment;
     int i;
     int sortedPos = 0;
     int capacity = vs_mainMenu_inventoryItemCapacities[itemCategory];
@@ -1037,9 +1037,9 @@ static void sortEquipment(int itemCategory, int stat)
                 if (index != 0) {
                     int value;
 
-                    copyEquipment(&uiEquipment, itemCategory, index - 1);
+                    copyEquipment(&equipment, itemCategory, index - 1);
 
-                    value = getEquipmentStatValue(stat, &uiEquipment);
+                    value = getEquipmentStatValue(stat, &equipment);
 
                     if (maxValue < value) {
                         maxValue = value;
@@ -1056,9 +1056,9 @@ static void sortEquipment(int itemCategory, int stat)
 
                 if (index != 0) {
 
-                    copyEquipment(&uiEquipment, itemCategory, index - 1);
+                    copyEquipment(&equipment, itemCategory, index - 1);
 
-                    if (getEquipmentStatValue(stat, &uiEquipment) == maxValue) {
+                    if (getEquipmentStatValue(stat, &equipment) == maxValue) {
                         sortedIndices[sortedPos++] = index;
                         indices[i] = 0;
                     }

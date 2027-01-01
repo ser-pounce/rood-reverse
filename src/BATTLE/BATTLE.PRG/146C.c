@@ -632,7 +632,7 @@ static int removeActorBySlot(u_int actorSlot, int hidden)
 
         vs_Actor* actor = vs_battle_actors[actorSlot];
 
-        if (actor != NULL) {    
+        if (actor != NULL) {
             int i;
 
             vs_battle_saveEnemyState(actorSlot, hidden);
@@ -667,15 +667,15 @@ static int removeActorBySlot(u_int actorSlot, int hidden)
     return 0;
 }
 
-void vs_battle_applyWeaponStats(vs_UiWeapon* target, vs_WeaponIntermediate* source)
+void vs_battle_applyWeaponStats(vs_Weapon* target, vs_WeaponData const* source)
 {
     int i;
 
-    vs_main_memcpy(&target->blade, &source->blade, sizeof target->blade);
-    vs_main_memcpy(&target->grip, &source->grip, sizeof target->grip);
+    vs_main_memcpy(&target->blade, (void*)&source->blade, sizeof target->blade);
+    vs_main_memcpy(&target->grip, (void*)&source->grip, sizeof target->grip);
 
     for (i = 0; i < 3; ++i) {
-        vs_main_memcpy(&target->gems[i], &source->gems[i], sizeof source->gems[i]);
+        vs_main_memcpy(&target->gems[i], (void*)&source->gems[i], sizeof source->gems[i]);
     }
 
     target->wepId = source->blade.wepId;
@@ -726,7 +726,7 @@ void vs_battle_applyWeaponStats(vs_UiWeapon* target, vs_WeaponIntermediate* sour
     }
 }
 
-void vs_battle_applyShieldStats(vs_UiShield* target, vs_ShieldIntermediate* source)
+void vs_battle_applyShieldStats(vs_Shield* target, vs_ShieldData* source)
 {
     int i;
 
@@ -777,7 +777,7 @@ void vs_battle_applyShieldStats(vs_UiShield* target, vs_ShieldIntermediate* sour
     }
 }
 
-void applyAccessoryStats(vs_UiAccessory* target, AccessoryIntermediate* source)
+void applyAccessoryStats(vs_Accessory* target, vs_AccessoryData* source)
 {
     int i;
 
@@ -802,7 +802,7 @@ void applyAccessoryStats(vs_UiAccessory* target, AccessoryIntermediate* source)
     }
 }
 
-void applyArmorStats(vs_UiArmor* target, ArmorIntermediate* source)
+void applyArmorStats(vs_Armor* target, vs_ArmorData* source)
 {
     int i;
 
@@ -839,7 +839,7 @@ void applyArmorStats(vs_UiArmor* target, ArmorIntermediate* source)
     target->unk99 = source->unk32;
 }
 
-void vs_battle_copyInventoryBladeStats(vs_UiEquipment* target, vs_InventoryBlade* source)
+void vs_battle_copyInventoryBladeStats(vs_Equipment* target, vs_InventoryBlade* source)
 {
     int i;
     vs_InventoryBlade* tempBlade;
@@ -875,7 +875,7 @@ void vs_battle_copyInventoryBladeStats(vs_UiEquipment* target, vs_InventoryBlade
     target->material = source->material;
 }
 
-void vs_battle_copyInventoryGripStats(vs_UiEquipment* target, vs_InventoryGrip* source)
+void vs_battle_copyInventoryGripStats(vs_Equipment* target, vs_InventoryGrip* source)
 {
     int i;
 
@@ -893,7 +893,7 @@ void vs_battle_copyInventoryGripStats(vs_UiEquipment* target, vs_InventoryGrip* 
     }
 }
 
-void vs_battle_copyInventoryArmorStats(vs_UiEquipment* target, vs_InventoryArmor* source)
+void vs_battle_copyInventoryArmorStats(vs_Equipment* target, vs_InventoryArmor* source)
 {
     int i;
     vs_InventoryArmor* tempArmor;
@@ -929,7 +929,7 @@ void vs_battle_copyInventoryArmorStats(vs_UiEquipment* target, vs_InventoryArmor
     target->material = source->material;
 }
 
-void vs_battle_copyInventoryGemStats(vs_UiEquipment* target, vs_InventoryGem* source)
+void vs_battle_copyInventoryGemStats(vs_Equipment* target, vs_InventoryGem* source)
 {
     int i;
 
@@ -950,11 +950,11 @@ void vs_battle_copyInventoryGemStats(vs_UiEquipment* target, vs_InventoryGem* so
     }
 }
 
-void vs_battle_applyWeapon(vs_UiWeapon* target, vs_InventoryWeapon* source)
+void vs_battle_applyWeapon(vs_Weapon* target, vs_InventoryWeapon* source)
 {
     int i;
 
-    vs_WeaponIntermediate* tempWeapon = vs_main_allocHeapR(sizeof *tempWeapon);
+    vs_WeaponData* tempWeapon = vs_main_allocHeapR(sizeof *tempWeapon);
     vs_main_bzero(tempWeapon, sizeof *tempWeapon);
 
     if (source != NULL) {
@@ -988,9 +988,9 @@ void vs_battle_applyWeapon(vs_UiWeapon* target, vs_InventoryWeapon* source)
     vs_main_freeHeapR(tempWeapon);
 }
 
-void vs_battle_applyShield(vs_UiShield* target, vs_InventoryShield* source)
+void vs_battle_applyShield(vs_Shield* target, vs_InventoryShield* source)
 {
-    vs_ShieldIntermediate* tempShield = vs_main_allocHeapR(sizeof *tempShield);
+    vs_ShieldData* tempShield = vs_main_allocHeapR(sizeof *tempShield);
     vs_main_bzero(tempShield, sizeof *tempShield);
 
     if (source != NULL) {
@@ -1014,9 +1014,9 @@ void vs_battle_applyShield(vs_UiShield* target, vs_InventoryShield* source)
     vs_main_freeHeapR(tempShield);
 }
 
-void vs_battle_applyArmor(vs_UiArmor* target, vs_InventoryArmor* source)
+void vs_battle_applyArmor(vs_Armor* target, vs_InventoryArmor* source)
 {
-    ArmorIntermediate* tempArmor = vs_main_allocHeapR(sizeof *tempArmor);
+    vs_ArmorData* tempArmor = vs_main_allocHeapR(sizeof *tempArmor);
     vs_main_bzero(tempArmor, sizeof *tempArmor);
 
     if (source != NULL) {
@@ -1031,9 +1031,9 @@ void vs_battle_applyArmor(vs_UiArmor* target, vs_InventoryArmor* source)
     vs_main_freeHeapR(tempArmor);
 }
 
-void vs_battle_applyAccessory(vs_UiAccessory* target, vs_InventoryArmor* source)
+void vs_battle_applyAccessory(vs_Accessory* target, vs_InventoryArmor* source)
 {
-    AccessoryIntermediate* tempAccessory = vs_main_allocHeapR(sizeof *tempAccessory);
+    vs_AccessoryData* tempAccessory = vs_main_allocHeapR(sizeof *tempAccessory);
     vs_main_bzero(tempAccessory, sizeof *tempAccessory);
 
     if (source != NULL) {
@@ -1127,7 +1127,7 @@ void vs_battle_equipAccessory(vs_InventoryArmor* accessory)
     func_8006B2D4();
 }
 
-void vs_battle_copyUiBladeStats(vs_InventoryBlade* target, vs_UiEquipment* source)
+void vs_battle_copyUiBladeStats(vs_InventoryBlade* target, vs_Equipment* source)
 {
     int i;
     vs_InventoryBlade* tempBlade;
@@ -1162,7 +1162,7 @@ void vs_battle_copyUiBladeStats(vs_InventoryBlade* target, vs_UiEquipment* sourc
     target->material = source->material;
 }
 
-void vs_battle_copyUiGripStats(vs_InventoryGrip* target, vs_UiEquipment* source)
+void vs_battle_copyUiGripStats(vs_InventoryGrip* target, vs_Equipment* source)
 {
     int i;
 
@@ -1179,7 +1179,7 @@ void vs_battle_copyUiGripStats(vs_InventoryGrip* target, vs_UiEquipment* source)
     }
 }
 
-void vs_battle_copyUiGemStats(vs_InventoryGem* target, vs_UiEquipment* source)
+void vs_battle_copyUiGemStats(vs_InventoryGem* target, vs_Equipment* source)
 {
     int i;
 
@@ -1199,7 +1199,7 @@ void vs_battle_copyUiGemStats(vs_InventoryGem* target, vs_UiEquipment* source)
     }
 }
 
-static void copyUiEquipmentStats(vs_InventoryArmor* target, vs_UiEquipment* source)
+static void copyEquipmentStats(vs_InventoryArmor* target, vs_Equipment* source)
 {
     int i;
     vs_InventoryArmor* tempArmor;
@@ -1234,7 +1234,7 @@ static void copyUiEquipmentStats(vs_InventoryArmor* target, vs_UiEquipment* sour
     target->material = source->material;
 }
 
-void vs_battle_copyUiWeaponStats(vs_InventoryWeapon* target, vs_UiWeapon* source)
+void vs_battle_copyWeaponStats(vs_InventoryWeapon* target, vs_Weapon* source)
 {
     if (source->blade.id != 0) {
         int i;
@@ -1260,7 +1260,7 @@ void vs_battle_copyUiWeaponStats(vs_InventoryWeapon* target, vs_UiWeapon* source
     }
 }
 
-void vs_battle_copyUiShieldStats(vs_InventoryShield* target, vs_UiShield* source)
+void vs_battle_copyShieldStats(vs_InventoryShield* target, vs_Shield* source)
 {
     if (source->base.id != 0) {
         int i;
@@ -1268,7 +1268,7 @@ void vs_battle_copyUiShieldStats(vs_InventoryShield* target, vs_UiShield* source
         source->base.currentDp = source->currentDp;
         source->base.currentPp = source->currentPp;
 
-        copyUiEquipmentStats(&target->base, &source->base);
+        copyEquipmentStats(&target->base, &source->base);
 
         for (i = 0; i < 3; ++i) {
             if (source->gems[i].id != 0) {
@@ -1279,22 +1279,22 @@ void vs_battle_copyUiShieldStats(vs_InventoryShield* target, vs_UiShield* source
     }
 }
 
-void vs_battle_copyUiArmorStats(vs_InventoryArmor* target, vs_UiArmor* source)
+void vs_battle_copyArmorStats(vs_InventoryArmor* target, vs_Armor* source)
 {
     if (source->armor.id != 0) {
         source->armor.currentDp = source->currentDp;
-        copyUiEquipmentStats(target, &source->armor);
+        copyEquipmentStats(target, &source->armor);
     }
 }
 
-void vs_battle_copyUiAccessoryStats(vs_InventoryArmor* target, vs_UiAccessory* source)
+void vs_battle_copyAccessoryStats(vs_InventoryArmor* target, vs_Accessory* source)
 {
     if (source->accessory.id != 0) {
-        copyUiEquipmentStats(target, &source->accessory);
+        copyEquipmentStats(target, &source->accessory);
     }
 }
 
-int dropWeaponRand(vs_LootedWeapon* looted, vs_UiWeapon* base)
+int dropWeaponRand(vs_LootedWeapon* looted, vs_Weapon* base)
 {
     if (vs_main_getRand(0xFF) < base->dropRate) {
         int i;
@@ -1318,12 +1318,12 @@ int dropWeaponRand(vs_LootedWeapon* looted, vs_UiWeapon* base)
     return 0;
 }
 
-int dropShieldRand(vs_LootedShield* looted, vs_UiShield* base)
+int dropShieldRand(vs_LootedShield* looted, vs_Shield* base)
 {
     if (vs_main_getRand(0xFF) < base->dropRate) {
         int i;
 
-        copyUiEquipmentStats(&looted->shield, &base->base);
+        copyEquipmentStats(&looted->shield, &base->base);
 
         for (i = 0; i < 3; ++i) {
             if (base->gems[i].id != 0) {
@@ -1338,11 +1338,11 @@ int dropShieldRand(vs_LootedShield* looted, vs_UiShield* base)
     return 0;
 }
 
-int dropAccessoryRand(LootedAccessory* looted, vs_UiAccessory* base)
+int dropAccessoryRand(LootedAccessory* looted, vs_Accessory* base)
 {
     if (vs_main_getRand(0xFF) < base->dropRate) {
 
-        copyUiEquipmentStats(&looted->accessory, &base->accessory);
+        copyEquipmentStats(&looted->accessory, &base->accessory);
 
         looted->difficultyFlags = 3;
         return 1;
@@ -1351,7 +1351,7 @@ int dropAccessoryRand(LootedAccessory* looted, vs_UiAccessory* base)
     return 0;
 }
 
-int dropArmorRand(LootedArmor* looted, vs_UiArmor* base)
+int dropArmorRand(LootedArmor* looted, vs_Armor* base)
 {
     if (vs_main_getRand(0xFF) < base->dropRate) {
         int i;
@@ -1359,7 +1359,7 @@ int dropArmorRand(LootedArmor* looted, vs_UiArmor* base)
         for (i = 0; i < 2; ++i) {
             if (looted[i].armor.id == 0) {
 
-                copyUiEquipmentStats(&looted[i].armor, &base->armor);
+                copyEquipmentStats(&looted[i].armor, &base->armor);
 
                 looted[i].difficultyFlags = 3;
                 return 1;
@@ -1370,7 +1370,7 @@ int dropArmorRand(LootedArmor* looted, vs_UiArmor* base)
     return 0;
 }
 
-int dropMisc(vs_Loot* looted, UiMisc* base)
+int dropMisc(vs_Loot* looted, vs_Misc* base)
 {
     int ret;
     int i;
@@ -1391,7 +1391,7 @@ int dropMisc(vs_Loot* looted, UiMisc* base)
     return ret;
 }
 
-int dropMiscRand(vs_Loot* looted, UiMiscRand* base)
+int dropMiscRand(vs_Loot* looted, vs_MiscDrop* base)
 {
     looted->misc[2].id = base->id;
 
@@ -10905,7 +10905,7 @@ void func_800803A4(
 }
 
 void triggerArmorAffinityChange(
-    vs_Action* action, vs_UiEquipment* equipment, int affinity, int arg3, int actorSlot)
+    vs_Action* action, vs_Equipment* equipment, int affinity, int arg3, int actorSlot)
 {
     int targetAffinity;
     int i;
@@ -11023,8 +11023,8 @@ void triggerArmorAffinityChange(
     }
 }
 
-void triggerWeaponAffinityChange(vs_Action* action, vs_UiEquipment* equipment,
-    int affinity, int arg3, int suppressNotification)
+void triggerWeaponAffinityChange(vs_Action* action, vs_Equipment* equipment, int affinity,
+    int arg3, int suppressNotification)
 {
     int targetAffinity;
     int i;
@@ -11142,8 +11142,8 @@ void triggerWeaponAffinityChange(vs_Action* action, vs_UiEquipment* equipment,
     }
 }
 
-void triggerClassChange(UNUSED vs_Action* action, vs_UiEquipment* equipment, int class,
-    int arg3, int actorSlot)
+void triggerClassChange(
+    UNUSED vs_Action* action, vs_Equipment* equipment, int class, int arg3, int actorSlot)
 {
     int opposingClass0;
     int opposingClass1;
@@ -11226,7 +11226,7 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
     int sp10[8];
     int temp_s2;
     int i;
-    vs_UiEquipment* equipment;
+    vs_Equipment* equipment;
     int var_a0 = 0;
 
     switch (arg0->unk2_4) {
@@ -11274,7 +11274,7 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
     temp_s2 = sp10[vs_main_getRand(var_a0)];
 
     if (temp_s2 == 0xFF) {
-        vs_UiEquipment* equipment = &stats->shield.base;
+        vs_Equipment* equipment = &stats->shield.base;
 
         if (stats->shield.base.id != 0) {
 
@@ -11311,7 +11311,7 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
 void func_80080F78(vs_Action* action, vs_ActorStats* stats, int arg2, int arg3)
 {
     if (action->type != actionTypeSpell) {
-        vs_UiEquipment* temp_s1 = &stats->weapon.blade;
+        vs_Equipment* temp_s1 = &stats->weapon.blade;
         if (stats->weapon.blade.id != 0) {
             if (arg2 != 0) {
                 triggerClassChange(action, temp_s1, arg2 - 1, 0xF0, stats->actorSlot);

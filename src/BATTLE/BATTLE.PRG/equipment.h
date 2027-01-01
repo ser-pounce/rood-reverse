@@ -40,13 +40,13 @@ typedef struct {
     /* 0x20 */ signed char classes[8];
     /* 0x28 */ signed char affinities[8];
     /* 0x30 */
-} vs_UiEquipment;
+} vs_Equipment;
 
 typedef struct {
     /* 0x000 */ char name[24];
-    /* 0x018 */ vs_UiEquipment blade;
-    /* 0x048 */ vs_UiEquipment grip;
-    /* 0x078 */ vs_UiEquipment gems[3];
+    /* 0x018 */ vs_Equipment blade;
+    /* 0x048 */ vs_Equipment grip;
+    /* 0x078 */ vs_Equipment gems[3];
     /* 0x108 */ char wepId;
     /* 0x109 */ char damageTypeValue;
     /* 0x10A */ char risk;
@@ -70,12 +70,12 @@ typedef struct {
     /* 0x168 */ short unk168[8];
     /* 0x178 */ vs_ClassAffinityBaseline classAffinityBaseline;
     /* 0x198 */
-} vs_UiWeapon;
+} vs_Weapon;
 
 typedef struct {
     /* 0x000 */ int unk0[6];
-    /* 0x018 */ vs_UiEquipment base;
-    /* 0x048 */ vs_UiEquipment gems[3];
+    /* 0x018 */ vs_Equipment base;
+    /* 0x048 */ vs_Equipment gems[3];
     /* 0x0D8 */ char wepId;
     /* 0x0D9 */ char dropRate;
     /* 0x0DA */ u_char index;
@@ -95,10 +95,10 @@ typedef struct {
     /* 0x134 */ short unk134[8];
     /* 0x144 */ vs_ClassAffinityBaseline classAffinityBaseline;
     /* 0x164 */
-} vs_UiShield;
+} vs_Shield;
 
 typedef struct {
-    /* 0x00 */ vs_UiEquipment armor;
+    /* 0x00 */ vs_Equipment armor;
     /* 0x30 */ u_short currentDp;
     /* 0x32 */ u_short maxDp;
     /* 0x34 */ short currentStr;
@@ -116,7 +116,7 @@ typedef struct {
     /* 0x9B */ u_char unk9B;
     /* 0x9C */ vs_ClassAffinityBaseline classAffinityBaseline;
     /* 0xBC */
-} vs_UiArmor;
+} vs_Armor;
 
 typedef struct {
     /* 0x00 */ short hp;
@@ -127,12 +127,12 @@ typedef struct {
     /* 0x07 */ char chainEvasion;
     /* 0x08 */ short types[4];
     /* 0x10 */ short affinities[8];
-    /* 0x20 */ vs_UiArmor armor;
+    /* 0x20 */ vs_Armor armor;
     /* 0xDC */
-} vs_UiEquipment_limb;
+} vs_Equipment_limb;
 
 typedef struct {
-    /* 0x00 */ vs_UiEquipment accessory;
+    /* 0x00 */ vs_Equipment accessory;
     /* 0x30 */ short currentStr;
     /* 0x32 */ short currentInt;
     /* 0x34 */ short currentAgility;
@@ -142,73 +142,72 @@ typedef struct {
     /* 0x40 */ u_short classes[8];
     /* 0x50 */ u_short affinities[8];
     /* 0x60 */
-} vs_UiAccessory;
+} vs_Accessory;
 
 typedef struct {
     u_short id;
     char count;
     char unk3;
-} UiMisc;
+} vs_Misc;
 
 typedef struct {
     u_short id;
     char dropRate;
     char unk3;
-} UiMiscRand;
+} vs_MiscDrop;
 
 typedef struct {
-    vs_UiEquipment blade;
-    vs_UiEquipment grip;
-    vs_UiEquipment gems[3];
+    vs_Equipment blade;
+    vs_Equipment grip;
+    vs_Equipment gems[3];
     char material;
     char dropRate;
     short index;
     char name[24]; /* vs_string */
-} vs_WeaponIntermediate;
+} vs_WeaponData;
 
 typedef struct {
-    vs_UiEquipment base;
-    vs_UiEquipment gems[3];
+    vs_Equipment base;
+    vs_Equipment gems[3];
     char material;
     char dropRate;
     short index;
-} vs_ShieldIntermediate;
+} vs_ShieldData;
 
 typedef struct {
-    vs_UiEquipment equip;
+    vs_Equipment equip;
     char material;
     char dropRate;
     char unk32;
     char index;
-} ArmorIntermediate;
+} vs_ArmorData;
 
 typedef struct {
-    vs_UiEquipment equip;
+    vs_Equipment equip;
     char dropRate;
     char index;
     char unk32;
     char unk33;
-} AccessoryIntermediate;
+} vs_AccessoryData;
 
-void vs_battle_copyInventoryBladeStats(vs_UiEquipment*, vs_InventoryBlade*);
-void vs_battle_copyInventoryGripStats(vs_UiEquipment*, vs_InventoryGrip*);
-void vs_battle_copyInventoryArmorStats(vs_UiEquipment*, vs_InventoryArmor*);
-void vs_battle_copyInventoryGemStats(vs_UiEquipment*, vs_InventoryGem*);
-void vs_battle_applyWeapon(vs_UiWeapon*, vs_InventoryWeapon*);
-void vs_battle_applyShield(vs_UiShield*, vs_InventoryShield*);
-void vs_battle_applyArmor(vs_UiArmor*, vs_InventoryArmor*);
-void vs_battle_applyAccessory(vs_UiAccessory* arg0, vs_InventoryArmor* arg1);
+void vs_battle_copyInventoryBladeStats(vs_Equipment*, vs_InventoryBlade*);
+void vs_battle_copyInventoryGripStats(vs_Equipment*, vs_InventoryGrip*);
+void vs_battle_copyInventoryArmorStats(vs_Equipment*, vs_InventoryArmor*);
+void vs_battle_copyInventoryGemStats(vs_Equipment*, vs_InventoryGem*);
+void vs_battle_applyWeapon(vs_Weapon*, vs_InventoryWeapon*);
+void vs_battle_applyShield(vs_Shield*, vs_InventoryShield*);
+void vs_battle_applyArmor(vs_Armor*, vs_InventoryArmor*);
+void vs_battle_applyAccessory(vs_Accessory* arg0, vs_InventoryArmor* arg1);
 void vs_battle_equipWeapon(vs_InventoryWeapon*);
 void vs_battle_equipShield(vs_InventoryShield* shield);
 void vs_battle_equipArmor(int part, vs_InventoryArmor* armor);
 void vs_battle_equipAccessory(vs_InventoryArmor* accessory);
-void vs_battle_applyShieldStats(vs_UiShield*, vs_ShieldIntermediate*);
-void vs_battle_applyWeaponStats(vs_UiWeapon*, vs_WeaponIntermediate*);
-void vs_battle_copyUiBladeStats(
-    vs_InventoryBlade* dropBlade, vs_UiEquipment* targetBlade);
-void vs_battle_copyUiGripStats(vs_InventoryGrip*, vs_UiEquipment*);
-void vs_battle_copyUiGemStats(vs_InventoryGem*, vs_UiEquipment*);
-void vs_battle_copyUiWeaponStats(vs_InventoryWeapon* arg0, vs_UiWeapon* arg1);
-void vs_battle_copyUiShieldStats(vs_InventoryShield*, vs_UiShield*);
-void vs_battle_copyUiArmorStats(vs_InventoryArmor*, vs_UiArmor*);
-void vs_battle_copyUiAccessoryStats(vs_InventoryArmor*, vs_UiAccessory*);
+void vs_battle_applyShieldStats(vs_Shield*, vs_ShieldData*);
+void vs_battle_applyWeaponStats(vs_Weapon*, vs_WeaponData const*);
+void vs_battle_copyUiBladeStats(vs_InventoryBlade* dropBlade, vs_Equipment* targetBlade);
+void vs_battle_copyUiGripStats(vs_InventoryGrip*, vs_Equipment*);
+void vs_battle_copyUiGemStats(vs_InventoryGem*, vs_Equipment*);
+void vs_battle_copyWeaponStats(vs_InventoryWeapon* arg0, vs_Weapon* arg1);
+void vs_battle_copyShieldStats(vs_InventoryShield*, vs_Shield*);
+void vs_battle_copyArmorStats(vs_InventoryArmor*, vs_Armor*);
+void vs_battle_copyAccessoryStats(vs_InventoryArmor*, vs_Accessory*);

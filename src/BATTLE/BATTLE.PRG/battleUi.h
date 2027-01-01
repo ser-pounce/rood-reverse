@@ -2,7 +2,7 @@
 #include "actor.h"
 #include "loot.h"
 #include "menuState.h"
-#include "uiEquipment.h"
+#include "equipment.h"
 #include "src/SLUS_010.40/cd.h"
 #include "src/SLUS_010.40/memory.h"
 #include "src/include/uiTexture.h"
@@ -300,7 +300,7 @@ void vs_battle_renderStatBar(int colorIndex, int w, u_long* before, int xy);
  * @return Packed bits.
  */
 int vs_battle_getStatusFlags(vs_ActorStats*);
-int vs_battle_getLimbStatus(vs_UiEquipment_limb*);
+int vs_battle_getLimbStatus(vs_Equipment_limb*);
 /**
  * Determines whether the selected spell class is available
  *

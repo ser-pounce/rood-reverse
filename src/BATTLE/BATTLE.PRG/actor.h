@@ -1,7 +1,7 @@
 #pragma once
 #include "common.h"
 #include "entity.h"
-#include "uiEquipment.h"
+#include "equipment.h"
 #include "tilePosition.h"
 #include "src/SLUS_010.40/range.h"
 #include <sys/types.h>
@@ -91,10 +91,10 @@ typedef struct {
     u_int enemyClass : 3;
     u_int reach : 5;
     vs_Range currentRange;
-    vs_UiWeapon weapon;
-    vs_UiShield shield;
-    vs_UiAccessory accessory;
-    vs_UiEquipment_limb limbs[6];
+    vs_Weapon weapon;
+    vs_Shield shield;
+    vs_Accessory accessory;
+    vs_Equipment_limb limbs[6];
     ActorLimbAction limbActions[6][4];
     char dpSplash[6][6];
     int immunities;
@@ -105,8 +105,8 @@ typedef struct {
     u_char isAnalyzed : 1;
     u_char baseCooldown : 6;
     u_char actorSlot;
-    UiMisc miscItems[2];
-    UiMiscRand randomMiscItem;
+    vs_Misc miscItems[2];
+    vs_MiscDrop randomMiscItem;
 } vs_ActorStats;
 
 enum { actorSlotNonCombatant = 0x80, actorSlotNone = 0xFF };

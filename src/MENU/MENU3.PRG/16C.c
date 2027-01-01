@@ -305,14 +305,14 @@ static void processEquipSubMenu(int hasSfx)
     }
 }
 
-static void populateUiAccessory(int accessoryId)
+static void populateAccessory(int accessoryId)
 {
 
     vs_mainMenu_resetStats();
 
     if (accessoryId != 0) {
         int i;
-        vs_UiAccessory accessory;
+        vs_Accessory accessory;
 
         vs_battle_applyAccessory(&accessory, &vs_mainMenu_armor[accessoryId - 1]);
 
@@ -363,7 +363,7 @@ static int equipAccessoryMenu(int initialize)
 
         equippedAccessory = index;
 
-        populateUiAccessory(index);
+        populateAccessory(index);
         vs_mainMenu_drawClassAffinityType(7);
         vs_mainMenu_renderEquipStats(1);
 
@@ -442,7 +442,7 @@ static int equipAccessoryMenu(int initialize)
         break;
     }
     case handleInput:
-        populateUiAccessory(equippedItem);
+        populateAccessory(equippedItem);
         processEquipSubMenu(1);
 
         selectedAccessory = getSelectedItemRow() + 1;

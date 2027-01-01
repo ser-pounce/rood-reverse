@@ -131,11 +131,11 @@ vs_MenuItem* vs_mainMenu_initShieldDetailsRow(int row, int shieldIndex, int slid
 u_char vs_mainMenu_weaponHands[] = { 0, 0, 1, 0, 1, 0, 1, 1, 1, 0 };
 
 void vs_mainMenu_setWeaponRow(
-    vs_UiWeapon* weapon, char const* menuText[], int* rowType, void* buf)
+    vs_Weapon* weapon, char const* menuText[], int* rowType, void* buf)
 {
     int maxStatRank;
 
-    vs_UiEquipment* blade = &weapon->blade;
+    vs_Equipment* blade = &weapon->blade;
     int stats = vs_mainMenu_getEquipmentMaxStats(weapon, 0);
 
     vs_battle_printfArgs.strings[0] = (char*)&vs_mainMenu_itemHelp[vs_mainMenu_itemHelp
@@ -172,15 +172,15 @@ void vs_mainMenu_setWeaponRow(
 void vs_mainMenu_setWeaponRowFromInventory(
     vs_InventoryWeapon* weapon, char const* menuText[], int* rowType, void* buf)
 {
-    vs_UiWeapon uiWeapon;
+    vs_Weapon weaponStats;
 
     if (vs_mainMenu_weapons == vs_main_inventory.weapons) {
-        vs_battle_applyWeapon(&uiWeapon, weapon);
+        vs_battle_applyWeapon(&weaponStats, weapon);
     } else {
-        vs_menuD_initUiWeapon(&uiWeapon, weapon, &vs_menuD_containerData->data);
+        vs_menuD_initWeapon(&weaponStats, weapon, &vs_menuD_containerData->data);
     }
 
-    vs_mainMenu_setWeaponRow(&uiWeapon, menuText, rowType, buf);
+    vs_mainMenu_setWeaponRow(&weaponStats, menuText, rowType, buf);
 
     menuText[0] = weapon->name;
 }
@@ -227,11 +227,11 @@ void vs_mainMenu_setGripRow(
 }
 
 void vs_mainMenu_setShieldRow(
-    vs_UiShield* shield, char const* menuText[], int* rowType, void* buf)
+    vs_Shield* shield, char const* menuText[], int* rowType, void* buf)
 {
     int maxStatRank;
 
-    vs_UiEquipment* shieldBase = &shield->base;
+    vs_Equipment* shieldBase = &shield->base;
     int stats = vs_mainMenu_getEquipmentMaxStats(shield, 1);
 
     vs_battle_printfArgs.strings[0] = (char*)&vs_mainMenu_itemHelp[vs_mainMenu_itemHelp
@@ -262,23 +262,23 @@ void vs_mainMenu_setShieldRow(
 void vs_mainMenu_setShieldRowFromInventory(
     vs_InventoryShield* shield, char const* menuText[], int* rowType, void* buf)
 {
-    vs_UiShield uiShield;
+    vs_Shield shieldStats;
 
     if (vs_mainMenu_shields == vs_main_inventory.shields) {
-        vs_battle_applyShield(&uiShield, shield);
+        vs_battle_applyShield(&shieldStats, shield);
     } else {
-        vs_menuD_initUiShield(&uiShield, shield, &vs_menuD_containerData->data);
+        vs_menuD_initShield(&shieldStats, shield, &vs_menuD_containerData->data);
     }
 
-    vs_mainMenu_setShieldRow(&uiShield, menuText, rowType, buf);
+    vs_mainMenu_setShieldRow(&shieldStats, menuText, rowType, buf);
 }
 
 void vs_mainMenu_setArmorRow(
-    vs_UiArmor* armor, char const* menuText[], int* rowType, void* buf)
+    vs_Armor* armor, char const* menuText[], int* rowType, void* buf)
 {
     int stats;
     int maxStatRank;
-    vs_UiEquipment* armorBase = &armor->armor;
+    vs_Equipment* armorBase = &armor->armor;
 
     menuText[0] = vs_mainMenu_itemNames[armorBase->id];
     *rowType = menuRowIcon(armorBase->category + mainMenuIconArmorBase)
@@ -320,10 +320,10 @@ void vs_mainMenu_setArmorRow(
 void vs_mainMenu_setArmorRowFromInventory(
     vs_InventoryArmor* armor, char const* menuText[], int* rowType, void* buf)
 {
-    vs_UiArmor uiArmor;
+    vs_Armor armorStats;
 
-    vs_battle_applyArmor(&uiArmor, armor);
-    vs_mainMenu_setArmorRow(&uiArmor, menuText, rowType, buf);
+    vs_battle_applyArmor(&armorStats, armor);
+    vs_mainMenu_setArmorRow(&armorStats, menuText, rowType, buf);
 }
 
 void vs_mainMenu_setGemRow(
@@ -361,8 +361,8 @@ void vs_mainMenu_resetStats(void)
 
 void vs_mainMenu_setStatsFromWeapon(int weaponIndex)
 {
-    vs_UiWeapon uiWeapon;
-    vs_UiWeapon* weapon = &uiWeapon;
+    vs_Weapon weaponStats;
+    vs_Weapon* weapon = &weaponStats;
 
     vs_mainMenu_resetStats();
     vs_mainMenu_setRangeRisk(0, 0, 0, 1);
@@ -375,7 +375,7 @@ void vs_mainMenu_setStatsFromWeapon(int weaponIndex)
         } else if (vs_mainMenu_weapons == vs_main_inventory.weapons) {
             vs_battle_applyWeapon(weapon, &vs_mainMenu_weapons[weaponIndex - 1]);
         } else {
-            vs_menuD_initUiWeapon(weapon, &vs_mainMenu_weapons[weaponIndex - 1],
+            vs_menuD_initWeapon(weapon, &vs_mainMenu_weapons[weaponIndex - 1],
                 &vs_menuD_containerData->data);
         }
 
@@ -446,9 +446,9 @@ void vs_mainMenu_setStatsFromGrip(int gripIndex)
 
 void vs_mainMenu_setStatsFromShield(int shieldIndex)
 {
-    vs_UiShield uiShield;
+    vs_Shield shieldStats;
     int i;
-    vs_UiShield* shield = &uiShield;
+    vs_Shield* shield = &shieldStats;
 
     vs_mainMenu_resetStats();
 
@@ -459,7 +459,7 @@ void vs_mainMenu_setStatsFromShield(int shieldIndex)
         } else if (vs_mainMenu_shields == vs_main_inventory.shields) {
             vs_battle_applyShield(shield, &vs_mainMenu_shields[shieldIndex - 1]);
         } else {
-            vs_menuD_initUiShield(shield, &vs_mainMenu_shields[shieldIndex - 1],
+            vs_menuD_initShield(shield, &vs_mainMenu_shields[shieldIndex - 1],
                 &vs_menuD_containerData->data);
         }
 
@@ -487,9 +487,9 @@ void vs_mainMenu_setStatsFromShield(int shieldIndex)
 
 void vs_mainMenu_setStatsFromArmor(int armorIndex)
 {
-    vs_UiArmor uiArmor;
+    vs_Armor armorStats;
     int i;
-    vs_UiArmor* armor = &uiArmor;
+    vs_Armor* armor = &armorStats;
     int isAccessory = 0;
 
     vs_mainMenu_resetStats();

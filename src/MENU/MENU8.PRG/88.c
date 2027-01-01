@@ -490,7 +490,7 @@ int vs_menu8_exec(u_char* state)
             break;
         }
 
-        vs_battle_menuState.currentMenu = 8;
+        vs_battle_menuState.currentMenu = vsMenuIdOptions;
         *state = none;
 
         return 1;

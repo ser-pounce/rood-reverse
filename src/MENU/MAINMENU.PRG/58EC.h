@@ -123,7 +123,12 @@ int vs_mainMenu_renderCursor(u_int animStep, int xy);
  */
 int vs_mainMenu_renderIntColor(int value, int xy, int color, u_long* before);
 
-enum vs_mainMenu_icons { mainMenuIconGem = 22 };
+enum vs_mainMenu_icons {
+    mainMenuIconGripBase = 10,
+    mainMenuIconArmorBase = 14,
+    mainMenuIconShield = 15,
+    mainMenuIconGem = 22
+};
 
 /**
  * Renders a well-known icon at the specified point.
@@ -193,7 +198,7 @@ enum vsSubmenu {
     vsSubmenuItemCategory,
     vsSubmenuItemListBase,
     vsSubmenuEquip = 52,
-    vsSubmenuWorkshop,
+    vsSubmenuSetup,
     vsSubmenuAttachGemsTop,
     vsSubmenuAttachGemsBase,
     vsSubmenuDisassembleTop = 57,
@@ -238,6 +243,13 @@ enum vsSubmenu {
  */
 #define menuRowInfo(id, level, extraWidth) \
     (((extraWidth) << 12) | ((level) << 8) | (id))
+
+#define menuRowIcon(id) ((id) << 26)
+
+enum {
+    menuRowIconShield = menuRowIcon(mainMenuIconShield),
+    menuRowIconGem = menuRowIcon(mainMenuIconGem)
+};
 
 enum vs_mainMenu_rowTypeFlags {
     rowTypeDisabled = 1,

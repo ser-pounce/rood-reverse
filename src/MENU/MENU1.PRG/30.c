@@ -17,12 +17,10 @@ static void setHPCost(int id)
 {
     static char digitBuffer[16];
 
-    int flags;
     int i;
     int cost;
-
-    flags = vs_battle_getActionFlags(0, id);
-    vs_mainmenu_setActionCost(actionCostLabel, "HP", uiMargin, (flags >> 1) & 1);
+    int blockers = vs_battle_getActionBlockers(0, id);
+    vs_mainmenu_setActionCost(actionCostLabel, "HP", uiMargin, (blockers >> 1) & 1);
 
     cost = vs_main_actions[id].cost;
     digitBuffer[15] = 0;
@@ -39,7 +37,7 @@ static void setHPCost(int id)
     digitBuffer[i] = rawTextAlignRight;
 
     vs_mainmenu_setActionCost(
-        actionCostValue, &digitBuffer[i], actionCostValueX, (flags >> 1) & 1);
+        actionCostValue, &digitBuffer[i], actionCostValueX, (blockers >> 1) & 1);
 }
 
 /**
@@ -55,11 +53,11 @@ static void setNextArtUnlockPointsRemaining(int xOffset, int weaponCategory, int
     char* pointsStr;
 
     int category = weaponCategory;
-    category %= 10;
+    category %= weaponCategories;
 
     i = vs_main_artsStatus.artsLearned[category];
 
-    if (i == 4) {
+    if (i == artsCount) {
         return;
     }
 
@@ -70,9 +68,9 @@ static void setNextArtUnlockPointsRemaining(int xOffset, int weaponCategory, int
         points = 0;
     }
 
-    pos = (xOffset + 206) | (((row * 16) + 50) << 16);
-    pointsBuf[14] = 'T';
+    pos = (xOffset + menuRowX + 12) | ((menuTopY + (row + 2) * menuRowHeight) << 16);
     pointsBuf[15] = 0;
+    pointsBuf[14] = 'T';
     pointsBuf[13] = 'P';
 
     i = 12;
@@ -119,7 +117,7 @@ static int weaponArtsMenu(int typeCursorMem)
     static u_char animationIndex;
     static char artsLearned;
     static char remainingRows;
-    static u_short actionIds[5];
+    static u_short actionIds[artsCount + 1];
 
     int i;
 
@@ -142,7 +140,7 @@ static int weaponArtsMenu(int typeCursorMem)
 
     switch (state) {
     case init: {
-        enum { ROWS = 5 };
+        enum { ROWS = artsCount + 1 };
         char const* menuStrings[ROWS * 2];
         int rowTypes[ROWS];
         int rowCount;
@@ -154,19 +152,19 @@ static int weaponArtsMenu(int typeCursorMem)
 
         rowCount = 0;
 
-        for (i = 0; i < 4; ++i) {
+        for (i = 0; i < artsCount; ++i) {
 
-            int actionId = actions_daggerArt1 + (weaponType - 1) * 4 + i;
+            int actionId = actions_daggerArt1 + (weaponType - 1) * artsCount + i;
 
             if (vs_main_actions[actionId].unlocked) {
                 menuStrings[rowCount * 2] = (char*)vs_main_actions[actionId].name;
                 menuStrings[rowCount * 2 + 1] =
                     (char*)&strings[strings[VS_strings_INDEX_daggerArt1 + i
-                                            + ((weaponType - 1) * 4)]];
+                                            + ((weaponType - 1) * artsCount)]];
                 rowTypes[rowCount] = 0;
 
                 if ((weaponType != vs_battle_player->equippedWeaponCategory)
-                    || (vs_battle_getActionFlags(0, actionId) != 0)) {
+                    || (vs_battle_getActionBlockers(0, actionId) != 0)) {
                     rowTypes[rowCount] = rowTypeDisabled;
                 }
 
@@ -174,7 +172,7 @@ static int weaponArtsMenu(int typeCursorMem)
             }
         }
 
-        for (i = 0; i < 4; ++i) {
+        for (i = 0; i < artsCount; ++i) {
             if (vs_battle_menuLockFlags & vsMenuLockBreakArts) {
                 rowTypes[i] |= rowTypeDisabled;
             }
@@ -282,42 +280,49 @@ static int weaponCategoriesMenu(int initialize)
         menuItem->targetPosition = menuTitleX;
         menuItem->highlighted = 1;
         state = init;
+
         return 0;
     }
 
     switch (state) {
     case init: {
-        enum { ROWS = 10 };
-        char const* menuStrings[ROWS * 2];
-        int rowTypes[ROWS];
-        int i;
-        int j;
+        char const* menuStrings[weaponCategories * 2];
+        int rowTypes[weaponCategories];
+        int category;
 
         if (vs_mainmenu_ready() == 0) {
             break;
         }
 
-        for (i = 0; i < ROWS; ++i) {
-            menuStrings[i * 2] = (char*)&strings[strings[i * 3]];
-            menuStrings[i * 2 + 1] = (char*)&strings[strings[i * 3 + 1]];
-            rowTypes[i] = 0x04000000 * (i + 1);
-            for (j = 0; j < 4; ++j) {
-                if (vs_main_actions[i * 4 + actions_daggerArt1 + j].unlocked) {
+        for (category = 0; category < weaponCategories; ++category) {
+            int art;
+
+            menuStrings[category * 2] = (char*)&strings[strings[category * 3]];
+            menuStrings[category * 2 + 1] = (char*)&strings[strings[category * 3 + 1]];
+            rowTypes[category] = menuRowIcon(category + 1);
+
+            for (art = 0; art < artsCount; ++art) {
+                int actionId = category * artsCount + actions_daggerArt1 + art;
+
+                if (vs_main_actions[actionId].unlocked) {
                     break;
                 }
             }
-            if (j == 4) {
-                menuStrings[i * 2 + 1] = (char*)&strings[strings[i * 3 + 2]];
-                rowTypes[i] |= rowTypeDisabled;
-            } else if (i == (vs_battle_player->equippedWeaponCategory - 1)) {
-                rowTypes[i] |= rowTypeEmphasized;
+
+            if (art == artsCount) {
+                menuStrings[category * 2 + 1] =
+                    (char*)&strings[strings[category * 3 + 2]];
+                rowTypes[category] |= rowTypeDisabled;
+            } else if (category == (vs_battle_player->equippedWeaponCategory - 1)) {
+                rowTypes[category] |= rowTypeEmphasized;
             }
         }
 
-        vs_mainmenu_setMenuRows(
-            ROWS, menuRowInfo(vsSubmenuWeaponTypes, 2, 0), menuStrings, rowTypes);
+        vs_mainmenu_setMenuRows(weaponCategories, menuRowInfo(vsSubmenuWeaponTypes, 2, 0),
+            menuStrings, rowTypes);
 
         state = waitForSelection;
+
         break;
     }
 
@@ -325,21 +330,26 @@ static int weaponCategoriesMenu(int initialize)
         selectedRow = vs_mainmenu_getSelectedRow() + 1;
 
         if (selectedRow != menuSelectionConfirm) {
+
             if (selectedRow == menuSelectionQuit) {
                 vs_mainMenu_dismissMenu();
             } else {
                 vs_mainMenu_clearMenuExcept(1);
             }
+
             state = returnSelection;
         }
+
         break;
 
     case returnSelection:
         if (vs_mainmenu_ready() != 0) {
             return selectedRow;
         }
+
         break;
     }
+
     return 0;
 }
 
@@ -459,8 +469,9 @@ int vs_menu1_exec(u_char* state)
         if (vs_mainmenu_ready() != 0) {
             vs_battle_menuResult.result = menuResultArt;
             vs_battle_menuState.returnState = vs_battle_menuState.currentMenu;
-            vs_battle_menuState.currentMenu = 2;
+            vs_battle_menuState.currentMenu = vsMenuIdBreakArts;
             *state = none;
+
             return 1;
         }
 
@@ -471,7 +482,7 @@ int vs_menu1_exec(u_char* state)
         vs_mainMenu_setMenuCommand(menuActionNone);
 
         if (vs_mainmenu_ready() != 0) {
-            vs_battle_menuState.currentMenu = 2;
+            vs_battle_menuState.currentMenu = vsMenuIdBreakArts;
             *state = none;
             return 1;
         }

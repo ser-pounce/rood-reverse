@@ -426,7 +426,7 @@ void func_80069C6C(int arg0)
     }
 }
 
-void func_80069D14(void)
+static void dropPendingActions(void)
 {
     int i;
 
@@ -435,7 +435,7 @@ void func_80069D14(void)
         vs_Actor* actor = vs_battle_actors[i];
 
         if ((actor != NULL) && (actor->commandState == commandStatePending)
-            && (vs_battle_actors[i]->command == actorCommandLimbAction)) {
+            && (vs_battle_actors[i]->command == actorCommandAction)) {
             actor->commandState = commandStateDropped;
         }
     }
@@ -585,16 +585,17 @@ int insertCombatant(vs_Actor* actor)
         int i;
 
         for (i = 0; i < 16; ++i) {
-            if ((vs_battle_actors[i] != NULL) && (vs_battle_actors[i]->next == actor)) {
+            if ((vs_battle_actors[i] != NULL)
+                && (vs_battle_actors[i]->nextCombatant == actor)) {
                 return 0;
             }
         }
 
         if (actor->slot != 0) {
-            actor->next = vs_battle_actors[0]->next;
-            vs_battle_actors[0]->next = actor;
+            actor->nextCombatant = vs_battle_actors[0]->nextCombatant;
+            vs_battle_actors[0]->nextCombatant = actor;
         } else {
-            actor->next = NULL;
+            actor->nextCombatant = NULL;
         }
 
         return 1;
@@ -609,9 +610,10 @@ int removeCombatant(vs_Actor* actor)
         int i;
 
         for (i = 0; i < 16; ++i) {
-            if (vs_battle_actors[i] != NULL && vs_battle_actors[i]->next == actor) {
-                vs_battle_actors[i]->next = actor->next;
-                actor->next = NULL;
+            if (vs_battle_actors[i] != NULL
+                && vs_battle_actors[i]->nextCombatant == actor) {
+                vs_battle_actors[i]->nextCombatant = actor->nextCombatant;
+                actor->nextCombatant = NULL;
                 return 1;
             }
         }
@@ -645,8 +647,8 @@ int removeActorBySlot(u_int actorSlot, int arg1)
             func_800E7454(actor);
 
             for (i = 0; i < 16; ++i) {
-                if (vs_battle_actors[i]->next == actor) {
-                    vs_battle_actors[i]->next = actor->next;
+                if (vs_battle_actors[i]->nextCombatant == actor) {
+                    vs_battle_actors[i]->nextCombatant = actor->nextCombatant;
                     break;
                 }
             }
@@ -1529,8 +1531,8 @@ void func_8006C250(void)
 
     for (i = 0; i < 16; ++i) {
         int temp_v0 = vs_battle_getActorFlags(i);
-        if (!(temp_v0 & 4)) {
-            vs_battle_setActorFlags(i, temp_v0 | 4);
+        if (!(temp_v0 & vsBattleActorFlagAnimated)) {
+            vs_battle_setActorFlags(i, temp_v0 | vsBattleActorFlagAnimated);
         }
     }
 }
@@ -1541,8 +1543,8 @@ void func_8006C2A0(void)
 
     for (i = 0; i < 16; ++i) {
         int temp_v0 = vs_battle_getActorFlags(i);
-        if (temp_v0 & 4) {
-            vs_battle_setActorFlags(i, temp_v0 & ~4);
+        if (temp_v0 & vsBattleActorFlagAnimated) {
+            vs_battle_setActorFlags(i, temp_v0 & ~vsBattleActorFlagAnimated);
         }
     }
 }
@@ -3146,7 +3148,7 @@ void func_8006FBCC(int arg0)
     for (i = 0; i < 16; ++i) {
         if ((i != D_800F19CC->unk8.sourceEffects.affected.actor.slot)
             && !(vs_battle_getActorFlags(i) & 0x01000000)
-            && (vs_battle_getActorFlags(i) & 1)) {
+            && (vs_battle_getActorFlags(i) & vsBattleActorFlagEnabled)) {
             func_8009E5C4(i);
         }
     }
@@ -4332,8 +4334,8 @@ void func_80072EC4(int arg0, int arg1)
     for (i = 0; i < 16; ++i) {
         if (i != D_800F19CC->unk8.sourceEffects.affected.actor.slot) {
             temp_v0 = vs_battle_getActorFlags(i);
-            if (temp_v0 & 4) {
-                vs_battle_setActorFlags(i, temp_v0 & ~4);
+            if (temp_v0 & vsBattleActorFlagAnimated) {
+                vs_battle_setActorFlags(i, temp_v0 & ~vsBattleActorFlagAnimated);
             }
         }
     }
@@ -4975,7 +4977,8 @@ int func_800744B8(void)
 void func_80074580(void)
 {
     if (vs_main_projectionDistance < 272) {
-        vs_battle_setActorFlags(0, vs_battle_getActorFlags(0) & ~2);
+        vs_battle_setActorFlags(
+            0, vs_battle_getActorFlags(0) & ~vsBattleActorFlagVisible);
     }
 
     if (stepCameraTransition() != 0) {
@@ -5032,7 +5035,7 @@ void checkFirstPersonViewExit(void)
 void func_80074744(void)
 {
     if (vs_main_projectionDistance > 272) {
-        vs_battle_setActorFlags(0, vs_battle_getActorFlags(0) | 2);
+        vs_battle_setActorFlags(0, vs_battle_getActorFlags(0) | vsBattleActorFlagVisible);
     }
     if (stepCameraTransition() != 0) {
         endBattleCameraTransition();
@@ -5811,7 +5814,7 @@ int func_80075554(void)
 
             state = 0;
             break;
-        case actorCommandLimbAction:
+        case actorCommandAction:
             setActorLook(i, -2, NULL, -1);
             state = actor->stats
                         ->limbActions[actor->commandArgs.limbAction.limb]
@@ -5992,7 +5995,7 @@ vs_Actor* func_800765B0(
         temp_v0->actor.role = actorRoleModelOnly;
         temp_v0->actor.modelType = actorModelCube;
         temp_v0->actor.slot = index;
-        temp_v0->actor.next = NULL;
+        temp_v0->actor.nextCombatant = NULL;
         temp_v0->actor.scriptedDefeat = 0;
         objData.dataType = objectDataCube;
         objData.index = index;
@@ -6447,10 +6450,10 @@ void func_800773BC(vs_Actor* arg0, int arg1, int arg2, int arg3, int arg4, int a
     func_8009DF3C(arg1, actorPoseNone);
     if (arg0->role & actorRoleCombatant) {
         if (arg1 != 0) {
-            arg0->next = vs_battle_actors[0]->next;
-            vs_battle_actors[0]->next = arg0;
+            arg0->nextCombatant = vs_battle_actors[0]->nextCombatant;
+            vs_battle_actors[0]->nextCombatant = arg0;
         } else {
-            arg0->next = NULL;
+            arg0->nextCombatant = NULL;
         }
     }
     if (arg0->weaponDrawn & 1) {
@@ -6663,8 +6666,8 @@ vs_Actor* func_800775C0(int actorSlot, MpdEnemy* spawn, vs_CharInitData* init, i
             actorSlot, actor->stats->walkSpeed * ONE, actor->stats->runSpeed * ONE);
 
         if (actor->role & actorRoleCombatant) {
-            actor->next = vs_battle_actors[0]->next;
-            vs_battle_actors[0]->next = actor;
+            actor->nextCombatant = vs_battle_actors[0]->nextCombatant;
+            vs_battle_actors[0]->nextCombatant = actor;
         }
 
         actor->disposition = spawn->disposition;
@@ -7305,7 +7308,7 @@ void func_80079030(void) { func_8007138C(); }
 void func_80079050(void)
 {
     if (func_800DEC88(&D_800F19CC->unk854[D_800F19CC->unk0 & 3]) == 0) {
-        func_80069D14();
+        dropPendingActions();
         func_8006FCBC();
     }
 }
@@ -7588,7 +7591,7 @@ void vs_battle_exec(void)
 
                             if (D_800F1858 != 0) {
                                 if ((vs_battle_player->stats->cooldown == 0)
-                                    && !(status & 0x4000) && openMenu(0, 0)) {
+                                    && !(status & 0x4000) && openMenu(vsMenuIdMain, 0)) {
                                     func_8007357C(0, 0);
                                     D_800F1858 = 0;
                                     break;
@@ -7597,7 +7600,7 @@ void vs_battle_exec(void)
                                        && !(vs_main_buttonsPreviousState & PADL2)) {
                                 if ((vs_battle_player->stats->cooldown == 0)
                                     && !(status & 0x4000)) {
-                                    if (openMenu(0, 0)) {
+                                    if (openMenu(vsMenuIdMain, 0)) {
                                         func_8007357C(0, 0);
                                         break;
                                     }
@@ -8678,7 +8681,8 @@ void hideCurrentRoom(void) { hideRoom(0); }
 void enableActor(int actorSlot)
 {
     if (vs_battle_actors[actorSlot] != NULL) {
-        vs_battle_setActorFlags(actorSlot, vs_battle_getActorFlags(actorSlot) | 1);
+        vs_battle_setActorFlags(
+            actorSlot, vs_battle_getActorFlags(actorSlot) | vsBattleActorFlagEnabled);
     }
 }
 
@@ -8694,7 +8698,8 @@ void enableAllActors(void)
 void disableActor(int actorSlot)
 {
     if (vs_battle_actors[actorSlot] != NULL) {
-        vs_battle_setActorFlags(actorSlot, vs_battle_getActorFlags(actorSlot) & ~1);
+        vs_battle_setActorFlags(
+            actorSlot, vs_battle_getActorFlags(actorSlot) & ~vsBattleActorFlagEnabled);
     }
 }
 
@@ -15677,31 +15682,31 @@ int vs_battle_getSavePointId(void)
     return 0;
 }
 
-int vs_battle_getActionFlags(int actorSlot, int actionId)
+int vs_battle_getActionBlockers(int actorSlot, int actionId)
 {
     vs_Action* action = &vs_main_actions[actionId];
     vs_ActorStats* stats = vs_battle_actors[actorSlot]->stats;
     int ret = stats->cooldown != 0;
 
     if (!(getActionCost(actionId, stats, 0) & 0xFF000000)) {
-        ret |= 2;
+        ret |= vsBattleActionBlockerCost;
     }
 
     if ((actorSlot == 0) && (!(action->unlocked << 15))) {
-        ret |= 4;
+        ret |= vsBattleActionBlockerRestricted;
     }
 
     if (actionId < 141) {
         if (stats->statuses & 0x1000) {
-            ret |= 4;
+            ret |= vsBattleActionBlockerRestricted;
         }
     } else if (actionId < 224) {
         if (vs_battle_actors[actorSlot]->weaponDrawn == 0) {
-            ret |= 4;
+            ret |= vsBattleActionBlockerRestricted;
         }
 
         if (stats->statuses & 0x2000) {
-            ret |= 4;
+            ret |= vsBattleActionBlockerRestricted;
         }
     }
     return ret;

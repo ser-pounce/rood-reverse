@@ -61,7 +61,7 @@ void func_800B28A8(vs_ShpModel* actor, MATRIX* camera, int mode)
         &scratch->rotation, actor->unk0.unk24, actor->unk0.facing, actor->unk0.unk28, +=);
 
     if (actor->unk5AC_21) {
-        if ((getEventState() == eventRunning || actor->unk0.freeze) && mode == 0) {
+        if ((getEventState() == eventRunning || actor->unk0.animated) && mode == 0) {
             if (!actor->unk5AC_22) {
                 temp = actor->unk1802[0] + 1;
 
@@ -162,7 +162,7 @@ void func_800B28A8(vs_ShpModel* actor, MATRIX* camera, int mode)
             case 4:
             case 5:
             case 6:
-                if (actor->unk0.freeze) {
+                if (actor->unk0.animated) {
                     u_short* p = actor->unk1880[temp - 3];
 
                     p[1] += p[0];
@@ -305,7 +305,7 @@ void func_800B28A8(vs_ShpModel* actor, MATRIX* camera, int mode)
                 detailed = 1;
             }
 
-            if (!actor->unk0.unk8_3) {
+            if (!actor->unk0.gouraudShaded) {
                 if (mode == 1) {
                     func_800B3CF0(&D_800F2458, actor, &actor->unk6F8, scratch->model);
                 } else {

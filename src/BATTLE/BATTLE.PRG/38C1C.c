@@ -1186,7 +1186,7 @@ int func_800A3760(int arg0, int arg1, int arg2)
             continue;
         }
         actor = vs_battle_shpModels[i];
-        if (actor == NULL || actor->unk0.skip) {
+        if (actor == NULL || actor->unk0.disabled) {
             continue;
         }
         dy = actor->unk0.position.vy - self->unk0.position.vy;
@@ -1381,7 +1381,7 @@ static vs_ShpModel* func_800A3C34(int arg0, int arg1, int arg2, int arg3)
 
     for (; i < 17; ++i) {
         vs_ShpModel* actor = vs_battle_shpModels[i];
-        if ((actor == NULL) || actor->unk0.skip || (actor->unk6E6 == 0x7F)) {
+        if ((actor == NULL) || actor->unk0.disabled || (actor->unk6E6 == 0x7F)) {
             continue;
         }
         if ((arg3 == 1)
@@ -1637,7 +1637,7 @@ int func_800A4494(int contact, SVECTOR* point)
     for (i = 0; i < 17; ++i) {
         vs_ShpModel* actor = vs_battle_shpModels[i];
 
-        if (actor == NULL || actor->unk0.skip) {
+        if (actor == NULL || actor->unk0.disabled) {
             continue;
         }
 
@@ -1736,7 +1736,7 @@ int func_800A47C4(void)
 
     for (i = 0; i < 16; ++i) {
         Cube* temp_v1 = vs_battle_cubes[i];
-        if ((vs_battle_cubes[i] != NULL) && !vs_battle_cubes[i]->unk0.skip
+        if ((vs_battle_cubes[i] != NULL) && !vs_battle_cubes[i]->unk0.disabled
             && !temp_v1->unk0.unk9_0 && temp_v1->unk0.unk1A) {
             return 1;
         }
@@ -1903,7 +1903,7 @@ void func_800A4D8C(void)
     }
     for (i = 0; i < 17; ++i) {
         if ((vs_battle_shpModels[i] != NULL)
-            && (vs_battle_shpModels[i]->unk0.skip == 0)) {
+            && (vs_battle_shpModels[i]->unk0.disabled == 0)) {
             func_800A4E68(i);
         }
     }

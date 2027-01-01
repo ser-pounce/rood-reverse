@@ -159,7 +159,7 @@ int func_800A8E84(vs_ShpModel* actor, SVECTOR* position)
             continue;
         }
 
-        if (other->unk0.skip || (other->inactive) || other->unk0.unk13 == 0xFC
+        if (other->unk0.disabled || (other->inactive) || other->unk0.unk13 == 0xFC
             || other->unk0.unkB_0 == 2 || scratch->excluded[i]) {
             continue;
         }
@@ -223,7 +223,7 @@ int func_800A8FD4(vs_ShpModel* actor, SVECTOR* motion)
         int oldDistance;
 
         if (other != NULL
-            && !(other->unk0.skip || (other->inactive) || other->unk0.unk13 == 0xFC
+            && !(other->unk0.disabled || (other->inactive) || other->unk0.unk13 == 0xFC
                  || other->unk0.unkB_0 == 2)) {
             otherRadius = other->unk640;
 
@@ -271,7 +271,7 @@ int func_800A91DC(u_int arg0, u_int arg1, int arg2)
 
     for (i = 0; i < 16; ++i) {
         Cube* temp_v1 = vs_battle_cubes[i];
-        if ((temp_v1 != NULL) && !(temp_v1->unk0.skip)
+        if ((temp_v1 != NULL) && !(temp_v1->unk0.disabled)
             && ((arg2 == 0) || (temp_v1->unk0.unk1A == 0))
             && (temp_v1->unk0.unk12 == actorSlotNone)
             && (temp_v1->cubeState.carrierActorSlot == temp_v1->unk0.unk12)
@@ -306,7 +306,7 @@ inline int func_800A92B8(u_int arg0, u_int arg1)
             continue;
         }
 
-        if (!temp_v1->unk0.skip && (temp_v1->unk0.currentTile.x == arg0)
+        if (!temp_v1->unk0.disabled && (temp_v1->unk0.currentTile.x == arg0)
             && (temp_v1->unk0.currentTile.z == arg1) && !temp_v1->unk0.unk9_0
             && (temp_v1->unk0.unk1A != 0xFE) && (temp_v1->unk0.position.vy < var_t0)) {
 

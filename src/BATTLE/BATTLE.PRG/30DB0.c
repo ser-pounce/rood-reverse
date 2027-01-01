@@ -615,7 +615,7 @@ exit:
     s1->unk0.unk30 = 0x40;
     s1->unk0.unk1A = 0;
     s1->unk0.unk64.unk0 = 0;
-    s1->unk0.skip = 1;
+    s1->unk0.disabled = 1;
     s1->unk0.visible = 0;
     memcpy(&s1->unk0.currentTile, &arg0->unkC, sizeof(s1->unk0.currentTile));
     s1->unk0.currentTile.extra = 0;
@@ -1342,7 +1342,7 @@ int parseShp(vs_ObjectData* object)
             actor->unk640 = 0x40;
             actor->unk642 = 10000;
             func_8009D468(actor->unk0.unkF);
-            actor->unk0.skip = 0;
+            actor->unk0.disabled = 0;
             func_800A30A0(actor->unk0.unkF, (func_80089888_t*)&object->unkC, 0, 1);
             D_800E8F29 = 0;
             return 0;
@@ -1382,7 +1382,7 @@ int parseShp(vs_ObjectData* object)
 
     data += 4;
     actor->unk0.currentTile = object->unkC;
-    actor->unk0.skip = 1;
+    actor->unk0.disabled = 1;
     *(int*)&actor->unk0.nBones = *(int*)data;
     *(int*)&actor->unk0.nQuads = *(int*)(data + 4);
     data += 8;
@@ -1436,7 +1436,7 @@ int parseShp(vs_ObjectData* object)
         D_800F22B8 = actor->unk0.unkE;
         vs_main_memcpy(actor->unk11A4, other->unk11A4, D_800F22B8 * 4);
         actor->unk5BB = other->unk5BB;
-        actor->unk0.unk8_3 = other->unk0.unk8_3;
+        actor->unk0.gouraudShaded = other->unk0.gouraudShaded;
         actor->unk5B0_5 = 0;
         actor->unk5AC_27 = 1;
         goto fixUVs;
@@ -1444,7 +1444,7 @@ int parseShp(vs_ObjectData* object)
 
     D_800F22BC = *data;
     actor->unk5AC_27 = D_800F22BC;
-    actor->unk0.unk8_3 = D_800F22BC >> 4;
+    actor->unk0.gouraudShaded = D_800F22BC >> 4;
     ++data;
     D_800F22C0 = *data++ * 2;
     D_800F22C4 = *data++ * 2;
@@ -1549,7 +1549,7 @@ fixUVs:
     pData = actor->unk0.unk68->polyOffset;
     texV = D_800E8F90[actor->unk5BB] * 64;
 
-    switch (actor->unk0.unk8_3) {
+    switch (actor->unk0.gouraudShaded) {
     case 0:
         for (k = 0; k < j; ++k) {
             vertices = 4;
@@ -2462,9 +2462,9 @@ void func_8009D468(int arg0)
         temp_s1->unk6EF = 0;
         temp_s1->unk1846 = 0;
         temp_s1->inactive = 0;
-        temp_s1->unk0.skip = 1;
+        temp_s1->unk0.disabled = 1;
         temp_s1->unk0.visible = 1;
-        temp_s1->unk0.freeze = 1;
+        temp_s1->unk0.animated = 1;
         temp_s1->unk5AC_15 = 0;
         s0 = &temp_s1->unk1864;
         memset(s0, 0, sizeof *s0);
@@ -3649,7 +3649,7 @@ void func_8009F530(int actorSlot)
 
         for (i = 0; i < 16; ++i) {
             temp_s0 = vs_battle_cubes[i];
-            if ((temp_s0 != NULL) && (temp_s0 != temp_s1) && !(temp_s0->unk0.skip)) {
+            if ((temp_s0 != NULL) && (temp_s0 != temp_s1) && !(temp_s0->unk0.disabled)) {
                 temp_s0->cubeState.carrierActorSlot = actorSlotNone;
                 if ((temp_s0->unk0.unk1A == 0) && !(temp_s0->cubeState.isDestroyed)
                     && (temp_s0->unk0.unk12 == actorSlotNone)
@@ -3709,7 +3709,7 @@ int func_8009F794(Cube* arg0)
 
     for (i = 0; i < 16; ++i) {
         other = vs_battle_cubes[i];
-        if ((other != NULL) && !(other->unk0.skip) && (other->unk0.unk1A == 0)
+        if ((other != NULL) && !(other->unk0.disabled) && (other->unk0.unk1A == 0)
             && !(other->cubeState.isDestroyed) && (other->unk0.unk12 == actorSlotNone)
             && VS_TILE_EQ(tile, other->unk0.currentTile)) {
             otherHeight = other->unk0.position.vy;
@@ -4356,16 +4356,16 @@ void vs_battle_setActorFlags(int actorSlot, int flags)
     if (temp_t0 == NULL) {
         Cube* temp_a0 = vs_battle_cubes[actorSlot];
         if (temp_a0 != NULL) {
-            temp_a0->unk0.skip = (flags & 1) ^ 1;
+            temp_a0->unk0.disabled = (flags & 1) ^ 1;
             temp_a0->unk0.visible = flags >> 1;
         }
     } else {
         vs_WepModel* model;
         int new_var;
 
-        temp_t0->unk0.skip = (flags & 1) ^ 1;
+        temp_t0->unk0.disabled = (flags & 1) ^ 1;
         temp_t0->unk0.visible = flags >> 1;
-        temp_t0->unk0.freeze = flags >> 2;
+        temp_t0->unk0.animated = flags >> 2;
         temp_t0->unk0.unk9_7 = flags >> 6;
 
         model = vs_battle_wepModels[actorSlot * 2];
@@ -4473,7 +4473,7 @@ u_int vs_battle_getActorFlags(int actorSlot)
     if (temp_a1 == NULL) {
         Cube* temp_v1 = vs_battle_cubes[actorSlot];
         if (temp_v1 != NULL) {
-            if (!(temp_v1->unk0.skip)) {
+            if (!(temp_v1->unk0.disabled)) {
                 D_800F49E0 = 1;
             }
             if (temp_v1->unk0.visible) {
@@ -4482,13 +4482,13 @@ u_int vs_battle_getActorFlags(int actorSlot)
         }
     } else {
         D_800F49E0 = 0x8000;
-        if (!(temp_a1->unk0.skip)) {
+        if (!(temp_a1->unk0.disabled)) {
             D_800F49E0 = 0x8001;
         }
         if (temp_a1->unk0.visible) {
             D_800F49E0 |= 2;
         }
-        if (temp_a1->unk0.freeze) {
+        if (temp_a1->unk0.animated) {
             D_800F49E0 |= 4;
         }
         if (temp_a1->unk5AC_0) {

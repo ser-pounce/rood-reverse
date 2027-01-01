@@ -21,7 +21,7 @@ typedef struct {
     short state;
     short priority;
     vs_CdFile cdFile;
-    UNUSED int unused;
+    int unused;
     void* vram;
 } vs_CdQueueSlot;
 

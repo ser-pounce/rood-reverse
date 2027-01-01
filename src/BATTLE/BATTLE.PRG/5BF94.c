@@ -2471,11 +2471,11 @@ int vs_battle_loadMenuPrg(int arg0)
     vs_MenuState* state = &vs_battle_menuState;
     int subMenu = arg0 & 0x1F;
 
-    if (subMenu == 31) {
+    if (subMenu == vsMenuIdClosing) {
         return 1;
     }
 
-    if (subMenu == 0 && loadedSubMenu > 0) {
+    if (subMenu == vsMenuIdMain && loadedSubMenu > 0) {
         return 1;
     }
 
@@ -2870,14 +2870,14 @@ void updateMenu(void)
     var_s2 = vs_battle_menuItems;
     var_s0 = vs_battle_menuState.currentMenu;
 
-    if (var_s0 == 0x7F) {
+    if (var_s0 == (vsMenuIdClosed | vsMenuIdFromMainMenu)) {
         vs_battle_menuResult.state = menuResultStateReady;
-        vs_battle_menuState.currentMenu = 0x3F;
+        vs_battle_menuState.currentMenu = vsMenuIdClosed;
     }
 
     temp_s1 = var_s0 & 0x3F;
 
-    if (temp_s1 != 0x3F) {
+    if (temp_s1 != vsMenuIdClosed) {
         if (vs_battle_loadMenuPrg(0) != 0) {
 
             if (vs_battle_shortcutInvoked == 5) {
@@ -2889,23 +2889,23 @@ void updateMenu(void)
             return;
         }
 
-        if (temp_s1 == 0) {
+        if (temp_s1 == vsMenuIdMain) {
 
             miscIndex = func_800C930C(0);
 
             if (miscIndex != 0) {
 
-                var_s0 = 0x1F;
+                var_s0 = vsMenuIdClosing;
 
                 if (miscIndex > 0) {
-                    var_s0 = miscIndex | 0x40;
+                    var_s0 = miscIndex | vsMenuIdFromMainMenu;
                 }
 
                 vs_battle_menuState.currentMenu = var_s0;
             }
         }
 
-        if ((var_s0 >= 0x1F) || (temp_s1 == 0)) {
+        if ((var_s0 >= vsMenuIdClosing) || (temp_s1 == vsMenuIdMain)) {
             for (i = 0; i < menuItemsPerLevel; ++i) {
                 vs_battle_renderMenuItem(var_s2);
                 ++var_s2;
@@ -3417,7 +3417,7 @@ void vs_battle_initUi(void* fontData)
     D_800EB9D8 = 0;
     resetScreenEffects();
     vs_battle_rMemzero(&vs_battle_menuState, 8);
-    vs_battle_menuState.currentMenu = 0x3F;
+    vs_battle_menuState.currentMenu = vsMenuIdClosed;
     vs_battle_rMemzero(&vs_battle_menuResult, sizeof vs_battle_menuResult);
     vs_battle_rMemzero(&vs_battle_textBoxes[0], sizeof vs_battle_textBoxes[0]);
     vs_battle_rMemzero(vs_battle_submenuStates, sizeof vs_battle_submenuStates);
@@ -3435,7 +3435,7 @@ void func_800CAB40(void)
     vs_battle_menuResult.result = menuResultNone;
     vs_battle_menuResult.state = menuResultStateOpen;
     if (vs_battle_shortcutInvoked == 5) {
-        vs_battle_menuState.currentMenu = 4;
+        vs_battle_menuState.currentMenu = vsMenuIdItems;
         vs_mainMenu_miscItemsShortcutMenu(2);
     } else {
         vs_battle_menuState.currentMenu = vs_battle_menuState.returnState;
@@ -3494,7 +3494,7 @@ int openMenu(int menuId, int mode)
     int var_a0;
     void* miscIndex;
 
-    if (vs_battle_menuState.currentMenu == 0x3F) {
+    if (vs_battle_menuState.currentMenu == vsMenuIdClosed) {
         vs_battle_shortcutInvoked = 0;
         D_800F4FDB = 0;
         vs_battle_menuLockFlags = func_800CABE0(mode);
@@ -3595,19 +3595,19 @@ int validateShortcutSelection(int shortcut)
     case 3:
     case 4:
         noneUnlocked = vs_battle_isSpellClassUnlocked(shortcut - 1) == 0;
-        menuState = 1;
+        menuState = vsMenuIdMagic;
         break;
     case 5:
-        menuState = 4;
+        menuState = vsMenuIdItems;
         break;
     case 6:
         noneUnlocked = breakArtsUnlocked() == 0;
-        menuState = 2;
+        menuState = vsMenuIdBreakArts;
         break;
     case 7:
     case 8:
         noneUnlocked = vs_battle_chainAbilitiesUnlocked(shortcut - 7) == 0;
-        menuState = 3;
+        menuState = vsMenuIdBattleAbilities;
         break;
     }
 
@@ -3638,19 +3638,19 @@ void func_800CB158(vs_LootListNode* arg0)
 {
     D_800EB9C4 = arg0;
     D_800EB9C8 = NULL;
-    openMenu(0xC, 2);
+    openMenu(vsMenuIdLoot, 2);
 }
 
 void func_800CB18C(vs_Loot* arg0)
 {
     D_800EB9C8 = arg0;
     D_800EB9C4 = NULL;
-    openMenu(0xC, 2);
+    openMenu(vsMenuIdLoot, 2);
 }
 
 void func_800CB1C0(int arg0)
 {
-    openMenu(7, 2);
+    openMenu(vsMenuIdData, 2);
     D_800F4E6B = arg0 + 0x40;
     vs_battle_menuLockFlags |= vsMenuLockContainerSave;
 }
@@ -3659,12 +3659,12 @@ void setArtAndAbilityToUnlock(int art, int battleAbility)
 {
     vs_battle_unlockedBreakArt = art;
     vs_battle_unlockedBattleAbility = battleAbility;
-    openMenu(3, 2);
+    openMenu(vsMenuIdBattleAbilities, 2);
 }
 
 void func_800CB23C(void)
 {
-    openMenu(0xF, 2);
+    openMenu(vsMenuIdMenuF, 2);
     D_800F4FDB = 1;
 }
 
@@ -8102,7 +8102,8 @@ int updateSourceActorColorTrack(EffectInstance* instance, func_800D5780_t* track
 
     if (event->frame == instance->unkD1C.unk30->unk2) {
         if ((instance->unkD1C.unkC.type == 4)
-            && (vs_battle_getActorFlags(instance->unkD1C.unkC.value.actor.actor) & 2)) {
+            && (vs_battle_getActorFlags(instance->unkD1C.unkC.value.actor.actor)
+                & vsBattleActorFlagVisible)) {
             transformActorColors(event->mode, event->duration,
                 instance->unkD1C.unkC.value.actor.actor, event->rOffset - 0x80,
                 event->gOffset - 0x80, event->bOffset - 0x80);
@@ -8127,7 +8128,8 @@ int updateTargetActorColorTrack(
 
         for (i = 0; i < D_800F5230.count; ++i) {
             if ((effect->targets[i].type == 4)
-                && (vs_battle_getActorFlags(effect->targets[i].value.actor.actor) & 2)) {
+                && (vs_battle_getActorFlags(effect->targets[i].value.actor.actor)
+                    & vsBattleActorFlagVisible)) {
                 transformActorColors(event->mode, event->duration,
                     effect->targets[i].value.actor.actor, event->rOffset - 128,
                     event->gOffset - 128, event->bOffset - 128);
@@ -8150,7 +8152,8 @@ int updateOtherActorColorTrack(EffectInstance* instance, func_800D5780_t* track)
 
     if (event->frame == instance->unkD1C.unk30->unk2) {
         for (i = 0; i < D_800F5230.otherCount; ++i) {
-            if (vs_battle_getActorFlags(D_800F5230.others[i]) & 2) {
+            if (vs_battle_getActorFlags(D_800F5230.others[i])
+                & vsBattleActorFlagVisible) {
                 transformActorColors(event->mode, event->duration, D_800F5230.others[i],
                     event->rOffset - 0x80, (event->gOffset - 0x80),
                     (event->bOffset - 0x80));

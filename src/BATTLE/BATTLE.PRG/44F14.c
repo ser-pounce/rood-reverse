@@ -1144,7 +1144,7 @@ void func_800AEF94(MATRIX* camera)
     for (i = 0; i < 17; ++i) {
         actor = vs_battle_shpModels[i];
 
-        if (actor == NULL || actor->unk0.nBones == 0 || actor->unk0.skip
+        if (actor == NULL || actor->unk0.nBones == 0 || actor->unk0.disabled
             || actor->unk0.unk13 == 252) {
             continue;
         }
@@ -1161,7 +1161,7 @@ void func_800AEF94(MATRIX* camera)
 
         actor->unk0.unkB_7 = 0;
 
-        if (actor->unk0.freeze) {
+        if (actor->unk0.animated) {
             updateActorSfxOverride(actor);
 
             for (j = 0; j < i; ++j) {
@@ -1207,7 +1207,7 @@ void func_800AEF94(MATRIX* camera)
                         func_800AB9A4(attached);
                     }
 
-                    if (actor->unk0.freeze) {
+                    if (actor->unk0.animated) {
                         updateActorSfxOverride(attached);
 
                         for (j = 0; j < i; ++j) {
@@ -1247,7 +1247,7 @@ void func_800AEF94(MATRIX* camera)
 
         actor = vs_battle_shpModels[weapon->actorSlot];
 
-        if (actor == NULL || actor->unk0.skip) {
+        if (actor == NULL || actor->unk0.disabled) {
             continue;
         }
 
@@ -1433,7 +1433,7 @@ void func_800AFA28(vs_ShpModel* actor, D_800F4538_unkC54* state, int mode)
             }
         }
 
-        if (actor->unk0.freeze && state->unk542 == state->unk540) {
+        if (actor->unk0.animated && state->unk542 == state->unk540) {
             func_800AD714(actor, state, mode);
         }
 
@@ -2054,7 +2054,7 @@ void func_800B0908(Cube* object, UNUSED int arg1)
         for (step = 0; step < 16; ++step) {
             Cube* child = vs_battle_cubes[step];
 
-            if (child != NULL && !child->unk0.skip
+            if (child != NULL && !child->unk0.disabled
                 && child->cubeState.carrierActorSlot == object->unk0.unkF) {
                 child->unk0.position.vy += object->unk0.unk34.vy;
                 if (object->unk0.unk1A == 0) {
@@ -2214,7 +2214,7 @@ int func_800B13CC(u_int arg0, u_int arg1, int arg2)
 
         Cube* temp_v1 = vs_battle_cubes[i];
 
-        if ((temp_v1 != NULL) && !(temp_v1->unk0.skip)
+        if ((temp_v1 != NULL) && !(temp_v1->unk0.disabled)
             && !(temp_v1->cubeState.isDestroyed) && (temp_v1->unk0.currentTile.x == arg0)
             && (temp_v1->unk0.currentTile.z == arg1)) {
 

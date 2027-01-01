@@ -140,24 +140,24 @@ void func_800E5710(func_800E78F4_t* arg0)
 
 void func_800E5998(void)
 {
-    vs_Actor* actor = vs_battle_actors[0]->next;
+    vs_Actor* actor = vs_battle_actors[0]->nextCombatant;
 
     while (actor != NULL) {
         if (D_800F5878[actor->slot]->leaderActorSlot == actorNone) {
-            vs_Actor* other = vs_battle_actors[0]->next;
+            vs_Actor* other = vs_battle_actors[0]->nextCombatant;
 
             while (other != NULL) {
                 if (other->aiSpawnSettings.groupMemberId
                     == actor->aiSpawnSettings.groupLeaderId) {
                     break;
                 }
-                other = other->next;
+                other = other->nextCombatant;
             }
             if (other != NULL) {
                 D_800F5878[actor->slot]->leaderActorSlot = other->slot;
             }
         }
-        actor = actor->next;
+        actor = actor->nextCombatant;
     }
 }
 

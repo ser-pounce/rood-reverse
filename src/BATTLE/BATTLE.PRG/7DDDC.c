@@ -397,7 +397,7 @@ void func_800E6F1C(void)
 
     do {
         func_800E7454(actor);
-        actor = actor->next;
+        actor = actor->nextCombatant;
     } while (actor != NULL);
 
     D_800F58D0 = NULL;
@@ -553,7 +553,7 @@ void restoreAiState(void)
             }
         }
 
-        actor = actor->next;
+        actor = actor->nextCombatant;
     } while (actor != NULL);
 }
 
@@ -561,7 +561,7 @@ void func_800E7370(func_800E78F4_t* state)
 {
     vs_Actor* actor;
 
-    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
         int actorSlot = actor->slot;
         func_800E78F4_t* other = D_800F5878[actorSlot];
         int value = attitudeAlly;
@@ -605,7 +605,7 @@ void func_800E7454(vs_Actor* actor)
         D_800F590C -= 1 << actorSlot;
     }
 
-    for (other = vs_battle_actors[0]; other != NULL; other = other->next) {
+    for (other = vs_battle_actors[0]; other != NULL; other = other->nextCombatant) {
         state = D_800F5878[other->slot];
 
         if (state->leaderActorSlot == actorSlot) {
@@ -674,7 +674,7 @@ void func_800E7608(int actorSlot)
             state->leaderActorSlot = actorNone;
         }
 
-        actor = actor->next;
+        actor = actor->nextCombatant;
     } while (actor != NULL);
 
     func_800D82CC(D_800F5878[actorSlot]);

@@ -305,8 +305,8 @@ static int quitDelay(void)
 
 static int func_800FAA5C(int arg0)
 {
-    if (arg0 & menuStateOpenedFromMainMenu) {
-        vs_battle_menuState.currentMenu = 0;
+    if (arg0 & vsMenuIdFromMainMenu) {
+        vs_battle_menuState.currentMenu = vsMenuIdMain;
 
         func_800C930C(1);
 
@@ -317,7 +317,7 @@ static int func_800FAA5C(int arg0)
         func_8007E0A8(26, 3, 6);
     }
 
-    vs_battle_menuState.currentMenu = 0x7F;
+    vs_battle_menuState.currentMenu = vsMenuIdClosed | vsMenuIdFromMainMenu;
     return 1;
 }
 
@@ -347,27 +347,28 @@ void vs_mainMenu_exec(int arg0)
     menuLoaded = vs_battle_loadMenuPrg(arg0);
     selectedMenu = arg0 & 0x3F;
 
-    if (selectedMenu != 0) {
-        if (selectedMenu == 31) {
+    if (selectedMenu != vsMenuIdMain) {
+        if (selectedMenu == vsMenuIdClosing) {
             submenuReturn = quitDelay();
         } else if (vs_battle_menuLockFlags & vsMenuLockScripted) {
             if (menuLoaded) {
-                if (selectedMenu == 15) {
+                if (selectedMenu == vsMenuIdMenuF) {
                     submenuReturn = vs_menuF_exec(submenuState);
-                } else if (selectedMenu == 3) {
+                } else if (selectedMenu == vsMenuIdBattleAbilities) {
                     submenuReturn = vs_menu2_actionUnlock(submenuState);
-                } else if (selectedMenu == 14) {
+                } else if (selectedMenu == vsMenuIdContainer) {
                     submenuReturn = vs_menuD_exec(submenuState);
-                } else if (selectedMenu == 8) {
+                } else if (selectedMenu == vsMenuIdOptions) {
                     submenuReturn = vs_menu8_execRename(submenuState);
-                } else if (selectedMenu == 13) {
+                } else if (selectedMenu == vsMenuIdSetup) {
                     submenuReturn = vs_menuC_exec(submenuState);
-                } else if (selectedMenu == 12) {
+                } else if (selectedMenu == vsMenuIdLoot) {
                     submenuReturn = vs_menuB_exec(submenuState);
-                } else if (selectedMenu == 7
+                } else if (selectedMenu == vsMenuIdData
                            && (vs_battle_menuLockFlags & vsMenuLockContainerSave)) {
                     submenuReturn = vs_menu7_saveContainerMenu(submenuState);
-                } else if (selectedMenu == 7 && vs_main_stateFlags.gameOver == 1) {
+                } else if (selectedMenu == vsMenuIdData
+                           && vs_main_stateFlags.gameOver == 1) {
                     submenuReturn = vs_menu7_gameOver(submenuState);
                 } else {
                     vs_battle_menuLockFlags = 0;
@@ -377,15 +378,15 @@ void vs_mainMenu_exec(int arg0)
 
             switch (*submenuState) {
             case 0:
-                if (!(arg0 & 0x40)) {
+                if (!(arg0 & vsMenuIdFromMainMenu)) {
 
                     state = 0;
 
-                    if (selectedMenu == 1) {
+                    if (selectedMenu == vsMenuIdMagic) {
                         state = (vs_battle_menuLockFlags & vsMenuLockMagic) != 0;
                     }
 
-                    if (selectedMenu == 2) {
+                    if (selectedMenu == vsMenuIdBreakArts) {
                         state = (vs_battle_menuLockFlags & vsMenuLockBreakArts) != 0;
                     }
 
@@ -396,8 +397,9 @@ void vs_mainMenu_exec(int arg0)
                         ->unselectable = state;
                 }
 
-                if (((selectedMenu - 4) < 2U) || (selectedMenu == 7)
-                    || (selectedMenu == 9)) {
+                if (((selectedMenu - vsMenuIdItems) < 2U)
+                    || (selectedMenu == vsMenuIdData)
+                    || (selectedMenu == vsMenuIdScore)) {
                     vs_mainMenu_toggleBackgroundFade(1);
                 }
 
@@ -408,7 +410,7 @@ void vs_mainMenu_exec(int arg0)
                 menuItem->targetPosition = menuTitleX;
                 menuItem->highlighted = 1;
 
-                if (selectedMenu == 5) {
+                if (selectedMenu == vsMenuIdStatus) {
 
                     vs_mainMenu_setBackgroundRenderPriority(-2, 128);
 
@@ -428,7 +430,7 @@ void vs_mainMenu_exec(int arg0)
                 menuItem->state = menuItemStateSlideY;
                 menuItem->targetPosition = menuTopY;
 
-                if (selectedMenu == 5) {
+                if (selectedMenu == vsMenuIdStatus) {
                     menuItem = vs_battle_setMenuItem(4, menuStartX, menuTopY,
                         menuTitleWidth, menuItemBgTeal, vs_battle_player->stats->name);
                     menuItem->state = menuItemStateSlideRightEdge;
@@ -454,9 +456,9 @@ void vs_mainMenu_exec(int arg0)
 
         if (state != 0) {
             if (state > 0) {
-                state |= menuStateOpenedFromMainMenu;
+                state |= vsMenuIdFromMainMenu;
             } else {
-                state = menuStateNoneClosing;
+                state = vsMenuIdClosing;
                 vs_mainMenu_setMenuCommand(menuActionNone);
             }
 
@@ -569,7 +571,8 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
             }
 
             if ((vs_battle_menuLockFlags & vsMenuLockItems) || (misc->id >= bronzeKey)
-                || (vs_battle_getActionFlags(0, actions[i]) & 2)) {
+                || (vs_battle_getActionBlockers(0, actions[i])
+                    & vsBattleActionBlockerCost)) {
                 rowTypes[i] |= rowTypeDisabled;
             }
         }
@@ -648,7 +651,7 @@ void vs_mainMenu_miscItemsShortcutMenu(int initialize)
             vs_battle_menuResult.result = menuResultItem;
         }
 
-        vs_battle_menuState.currentMenu = menuStateNoneClosed;
+        vs_battle_menuState.currentMenu = vsMenuIdClosed;
         vs_battle_menuResult.state = menuResultStateReady;
         return;
     }

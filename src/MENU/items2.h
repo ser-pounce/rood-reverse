@@ -674,7 +674,8 @@ loop_1:
             if (vs_main_inventory.misc[index].id > 457) {
                 *vs_battle_rowTypeBuf = 1;
                 sp310[1] = (char*)&vs_mainMenu_itemHelp[VS_ITEMHELP_BIN_OFFSET_cannotUse];
-            } else if (vs_battle_getActionFlags(0, miscActions[selectedRow - 1]) & 2) {
+            } else if (vs_battle_getActionBlockers(0, miscActions[selectedRow - 1])
+                       & vsBattleActionBlockerCost) {
                 *vs_battle_rowTypeBuf = 1;
                 sp310[1] = (char*)&menuTextTable[VS_menuText_OFFSET_insufficientMp];
             }

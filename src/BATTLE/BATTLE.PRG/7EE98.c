@@ -350,7 +350,7 @@ int func_800E7F8C(func_800E78F4_t* arg0)
                         - (vs_battle_shpModels[0]->menuCameraHeightOffset >> 1);
                     temp_a1->commandArgs.limbAction.at.position.vz =
                         vs_battle_shpModels[0]->unk0.position.vz;
-                    temp_a1->command = actorCommandLimbAction;
+                    temp_a1->command = actorCommandAction;
                     temp_a1->commandState = commandStatePending;
                 }
 

@@ -55,6 +55,8 @@ typedef struct {
     char name[24];
 } vs_Action;
 
+enum { weaponCategories = 10, artsCount = 4 };
+
 extern vs_Action vs_main_actions[256];
-extern u_short vs_main_artsPointsRequirements[][4];
+extern u_short vs_main_artsPointsRequirements[][artsCount];
 extern u_short vs_main_battleAbilitiesPointsRequirements[];

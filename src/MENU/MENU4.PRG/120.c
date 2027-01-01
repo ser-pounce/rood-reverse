@@ -1383,7 +1383,7 @@ static void setWeaponRow(int row, vs_UiWeapon* weapon, int init)
         if (xOffset < gemSlots) {
             menuText[1] = 0;
             menuText[0] = (char*)&vs_mainMenu_itemHelp[VS_ITEMHELP_BIN_OFFSET_none];
-            rowType = 0x58000000;
+            rowType = menuRowIconGem;
 
             if (weapon->gems[xOffset].id != 0) {
                 vs_InventoryGem gem;
@@ -1430,7 +1430,7 @@ static void setShieldRow(int row, vs_UiShield* shield, int init)
 
         menuText[1] = NULL;
         menuText[0] = (char*)(&vs_mainMenu_itemHelp[VS_ITEMHELP_BIN_OFFSET_none]);
-        rowType = 0x58000000;
+        rowType = menuRowIconGem;
 
         if (shield->gems[gemSlot].id != 0) {
             vs_InventoryGem gem;
@@ -2826,7 +2826,7 @@ int vs_menu4_exec(u_char* state)
 
         if (animWait <= 0) {
             if (vs_mainMenu_ensureItemTextUnloaded() != 0) {
-                vs_battle_menuState.currentMenu = 5;
+                vs_battle_menuState.currentMenu = vsMenuIdStatus;
                 *state = none;
                 return 1;
             }

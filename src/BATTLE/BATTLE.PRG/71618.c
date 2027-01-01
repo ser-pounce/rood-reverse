@@ -219,7 +219,7 @@ int func_800DA1D4(func_800E78F4_t* arg0)
             }
         }
 
-        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+        for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
             if (arg0->relations[actor->slot].attitude == attitudeHostile
                 && arg0->unk1E4[actor->slot] < nearest) {
                 nearest = arg0->unk1E4[actor->slot];
@@ -448,7 +448,7 @@ int looseFollowBehavior(func_800E78F4_t* arg0)
         }
     }
 
-    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->next) {
+    for (actor = vs_battle_actors[0]; actor != NULL; actor = actor->nextCombatant) {
         if (arg0->relations[actor->slot].attitude != attitudeHostile
             && arg0->relations[actor->slot].unk0_20) {
             arg0->relations[actor->slot].attitude = attitudeHostile;
@@ -539,7 +539,8 @@ void func_800DAED0(void)
 {
     vs_Actor* actor;
 
-    for (actor = vs_battle_actors[0]->next; actor != NULL; actor = actor->next) {
+    for (actor = vs_battle_actors[0]->nextCombatant; actor != NULL;
+        actor = actor->nextCombatant) {
         func_800E78F4_t* state = VS_SCRATCH_AT(func_800E78F4_t**, 0x37C)[actor->slot];
         int distance;
         int tile;

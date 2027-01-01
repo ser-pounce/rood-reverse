@@ -50,7 +50,7 @@ int func_8009FE74(int arg0, int arg1);
 void attachActor(int, int, int, int);
 int detachActor(int arg0, int arg1);
 int func_800A0024(int arg0, vs_ActorPosition* arg1);
-int func_800A0104(int index, int orientation);
+int setCubeOrientation(int, int);
 int queueActorAnimation(int, int, int, int);
 int setActorAnimationFromFrame(int, int, int, int);
 void func_800A0870(int);

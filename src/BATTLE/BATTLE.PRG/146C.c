@@ -725,14 +725,14 @@ void vs_battle_applyWeaponStats(vs_Weapon* target, vs_WeaponData const* source)
     }
 }
 
-void vs_battle_applyShieldStats(vs_Shield* target, vs_ShieldData* source)
+void vs_battle_applyShieldStats(vs_Shield* target, vs_ShieldData const* source)
 {
     int i;
 
-    vs_main_memcpy(&target->base, &source->base, sizeof source->base);
+    vs_main_memcpy(&target->base, (void*)&source->base, sizeof source->base);
 
     for (i = 0; i < 3; ++i) {
-        vs_main_memcpy(&target->gems[i], &source->gems[i], sizeof target->gems[i]);
+        vs_main_memcpy(&target->gems[i], (void*)&source->gems[i], sizeof target->gems[i]);
     }
 
     target->wepId = source->base.wepId;
@@ -837,10 +837,11 @@ void applyArmorStats(vs_Armor* target, vs_ArmorData* source)
     target->unk99 = source->unk32;
 }
 
-void vs_battle_copyInventoryBladeStats(vs_Equipment* target, vs_InventoryBlade* source)
+void vs_battle_copyInventoryBladeStats(
+    vs_Equipment* target, vs_InventoryBlade const* source)
 {
     int i;
-    vs_InventoryBlade* tempBlade;
+    vs_InventoryBlade const* tempBlade;
 
     target->id = source->id;
     target->subId = source->subId;
@@ -873,7 +874,8 @@ void vs_battle_copyInventoryBladeStats(vs_Equipment* target, vs_InventoryBlade* 
     target->material = source->material;
 }
 
-void vs_battle_copyInventoryGripStats(vs_Equipment* target, vs_InventoryGrip* source)
+void vs_battle_copyInventoryGripStats(
+    vs_Equipment* target, vs_InventoryGrip const* source)
 {
     int i;
 
@@ -891,10 +893,11 @@ void vs_battle_copyInventoryGripStats(vs_Equipment* target, vs_InventoryGrip* so
     }
 }
 
-void vs_battle_copyInventoryArmorStats(vs_Equipment* target, vs_InventoryArmor* source)
+void vs_battle_copyInventoryArmorStats(
+    vs_Equipment* target, vs_InventoryArmor const* source)
 {
     int i;
-    vs_InventoryArmor* tempArmor;
+    vs_InventoryArmor const* tempArmor;
 
     target->id = source->id;
     target->subId = source->subId;
@@ -927,7 +930,7 @@ void vs_battle_copyInventoryArmorStats(vs_Equipment* target, vs_InventoryArmor* 
     target->material = source->material;
 }
 
-void vs_battle_copyInventoryGemStats(vs_Equipment* target, vs_InventoryGem* source)
+void vs_battle_copyInventoryGemStats(vs_Equipment* target, vs_InventoryGem const* source)
 {
     int i;
 
@@ -948,7 +951,7 @@ void vs_battle_copyInventoryGemStats(vs_Equipment* target, vs_InventoryGem* sour
     }
 }
 
-void vs_battle_applyWeapon(vs_Weapon* target, vs_InventoryWeapon* source)
+void vs_battle_applyWeapon(vs_Weapon* target, vs_InventoryWeapon const* source)
 {
     int i;
 
@@ -986,7 +989,7 @@ void vs_battle_applyWeapon(vs_Weapon* target, vs_InventoryWeapon* source)
     vs_main_freeHeapR(tempWeapon);
 }
 
-void vs_battle_applyShield(vs_Shield* target, vs_InventoryShield* source)
+void vs_battle_applyShield(vs_Shield* target, vs_InventoryShield const* source)
 {
     vs_ShieldData* tempShield = vs_main_allocHeapR(sizeof *tempShield);
     vs_main_bzero(tempShield, sizeof *tempShield);
@@ -1012,7 +1015,7 @@ void vs_battle_applyShield(vs_Shield* target, vs_InventoryShield* source)
     vs_main_freeHeapR(tempShield);
 }
 
-void vs_battle_applyArmor(vs_Armor* target, vs_InventoryArmor* source)
+void vs_battle_applyArmor(vs_Armor* target, vs_InventoryArmor const* source)
 {
     vs_ArmorData* tempArmor = vs_main_allocHeapR(sizeof *tempArmor);
     vs_main_bzero(tempArmor, sizeof *tempArmor);
@@ -1029,7 +1032,7 @@ void vs_battle_applyArmor(vs_Armor* target, vs_InventoryArmor* source)
     vs_main_freeHeapR(tempArmor);
 }
 
-void vs_battle_applyAccessory(vs_Accessory* target, vs_InventoryArmor* source)
+void vs_battle_applyAccessory(vs_Accessory* target, vs_InventoryArmor const* source)
 {
     vs_AccessoryData* tempAccessory = vs_main_allocHeapR(sizeof *tempAccessory);
     vs_main_bzero(tempAccessory, sizeof *tempAccessory);
@@ -1076,7 +1079,7 @@ void func_8006B2D4(void)
     }
 }
 
-void vs_battle_equipWeapon(vs_InventoryWeapon* weapon)
+void vs_battle_equipWeapon(vs_InventoryWeapon const* weapon)
 {
     vs_ActorStats* stats;
 
@@ -1101,7 +1104,7 @@ void vs_battle_equipWeapon(vs_InventoryWeapon* weapon)
     func_8006B270();
 }
 
-void vs_battle_equipShield(vs_InventoryShield* shield)
+void vs_battle_equipShield(vs_InventoryShield const* shield)
 {
     vs_battle_applyShield(&vs_battle_player->stats->shield, shield);
     vs_battle_nop0(vs_battle_player->stats);
@@ -1109,7 +1112,7 @@ void vs_battle_equipShield(vs_InventoryShield* shield)
     func_8006B2D4();
 }
 
-void vs_battle_equipArmor(int bodyPart, vs_InventoryArmor* armor)
+void vs_battle_equipArmor(int bodyPart, vs_InventoryArmor const* armor)
 {
     vs_battle_applyArmor(&vs_battle_player->stats->limbs[bodyPart].armor, armor);
     vs_battle_nop0(vs_battle_player->stats);
@@ -1117,7 +1120,7 @@ void vs_battle_equipArmor(int bodyPart, vs_InventoryArmor* armor)
     func_8006B2D4();
 }
 
-void vs_battle_equipAccessory(vs_InventoryArmor* accessory)
+void vs_battle_equipAccessory(vs_InventoryArmor const* accessory)
 {
     vs_battle_applyAccessory(&vs_battle_player->stats->accessory, accessory);
     vs_battle_nop0(vs_battle_player->stats);
@@ -1125,7 +1128,7 @@ void vs_battle_equipAccessory(vs_InventoryArmor* accessory)
     func_8006B2D4();
 }
 
-void vs_battle_saveBladeStats(vs_InventoryBlade* target, vs_Equipment* source)
+void vs_battle_saveBladeStats(vs_InventoryBlade* target, vs_Equipment const* source)
 {
     int i;
     vs_InventoryBlade* tempBlade;
@@ -1160,7 +1163,7 @@ void vs_battle_saveBladeStats(vs_InventoryBlade* target, vs_Equipment* source)
     target->material = source->material;
 }
 
-void vs_battle_saveGripStats(vs_InventoryGrip* target, vs_Equipment* source)
+void vs_battle_saveGripStats(vs_InventoryGrip* target, vs_Equipment const* source)
 {
     int i;
 
@@ -1177,7 +1180,7 @@ void vs_battle_saveGripStats(vs_InventoryGrip* target, vs_Equipment* source)
     }
 }
 
-void vs_battle_saveGemStats(vs_InventoryGem* target, vs_Equipment* source)
+void vs_battle_saveGemStats(vs_InventoryGem* target, vs_Equipment const* source)
 {
     int i;
 
@@ -1197,7 +1200,7 @@ void vs_battle_saveGemStats(vs_InventoryGem* target, vs_Equipment* source)
     }
 }
 
-static void copyEquipmentStats(vs_InventoryArmor* target, vs_Equipment* source)
+static void copyEquipmentStats(vs_InventoryArmor* target, vs_Equipment const* source)
 {
     int i;
     vs_InventoryArmor* tempArmor;
@@ -1285,7 +1288,7 @@ void vs_battle_copyArmorStats(vs_InventoryArmor* target, vs_Armor* source)
     }
 }
 
-void vs_battle_copyAccessoryStats(vs_InventoryArmor* target, vs_Accessory* source)
+void vs_battle_copyAccessoryStats(vs_InventoryArmor* target, vs_Accessory const* source)
 {
     if (source->base.id != 0) {
         copyEquipmentStats(target, &source->base);

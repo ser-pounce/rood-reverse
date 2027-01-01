@@ -1,7 +1,5 @@
 #pragma once
 #include "src/SLUS_010.40/inventory.h"
-#include <sys/types.h>
-#include <libgte.h>
 
 typedef struct {
     short buffed[8];
@@ -170,24 +168,27 @@ typedef struct {
     char unk32;
 } vs_AccessoryData;
 
-void vs_battle_copyInventoryBladeStats(vs_Equipment*, vs_InventoryBlade*);
-void vs_battle_copyInventoryGripStats(vs_Equipment*, vs_InventoryGrip*);
-void vs_battle_copyInventoryArmorStats(vs_Equipment*, vs_InventoryArmor*);
-void vs_battle_copyInventoryGemStats(vs_Equipment*, vs_InventoryGem*);
-void vs_battle_applyWeapon(vs_Weapon*, vs_InventoryWeapon*);
-void vs_battle_applyShield(vs_Shield*, vs_InventoryShield*);
-void vs_battle_applyArmor(vs_Armor*, vs_InventoryArmor*);
-void vs_battle_applyAccessory(vs_Accessory* arg0, vs_InventoryArmor* arg1);
-void vs_battle_equipWeapon(vs_InventoryWeapon*);
-void vs_battle_equipShield(vs_InventoryShield* shield);
-void vs_battle_equipArmor(int part, vs_InventoryArmor* armor);
-void vs_battle_equipAccessory(vs_InventoryArmor* accessory);
-void vs_battle_applyShieldStats(vs_Shield*, vs_ShieldData*);
-void vs_battle_applyWeaponStats(vs_Weapon*, vs_WeaponData const*);
-void vs_battle_saveBladeStats(vs_InventoryBlade* target, vs_Equipment* source);
-void vs_battle_saveGripStats(vs_InventoryGrip*, vs_Equipment*);
-void vs_battle_saveGemStats(vs_InventoryGem*, vs_Equipment*);
-void vs_battle_copyWeaponStats(vs_InventoryWeapon* arg0, vs_Weapon* arg1);
-void vs_battle_copyShieldStats(vs_InventoryShield*, vs_Shield*);
-void vs_battle_copyArmorStats(vs_InventoryArmor*, vs_Armor*);
-void vs_battle_copyAccessoryStats(vs_InventoryArmor*, vs_Accessory*);
+void vs_battle_copyInventoryBladeStats(
+    vs_Equipment* target, vs_InventoryBlade const* source);
+void vs_battle_copyInventoryGripStats(
+    vs_Equipment* target, vs_InventoryGrip const* source);
+void vs_battle_copyInventoryArmorStats(
+    vs_Equipment* target, vs_InventoryArmor const* source);
+void vs_battle_copyInventoryGemStats(vs_Equipment* target, vs_InventoryGem const* source);
+void vs_battle_applyWeapon(vs_Weapon* target, vs_InventoryWeapon const* source);
+void vs_battle_applyShield(vs_Shield* target, vs_InventoryShield const* source);
+void vs_battle_applyArmor(vs_Armor* target, vs_InventoryArmor const* source);
+void vs_battle_applyAccessory(vs_Accessory* target, vs_InventoryArmor const* source);
+void vs_battle_equipWeapon(vs_InventoryWeapon const* weapon);
+void vs_battle_equipShield(vs_InventoryShield const* shield);
+void vs_battle_equipArmor(int bodyPart, vs_InventoryArmor const* armor);
+void vs_battle_equipAccessory(vs_InventoryArmor const* accessory);
+void vs_battle_applyShieldStats(vs_Shield* target, vs_ShieldData const* source);
+void vs_battle_applyWeaponStats(vs_Weapon* target, vs_WeaponData const* source);
+void vs_battle_saveBladeStats(vs_InventoryBlade* target, vs_Equipment const* source);
+void vs_battle_saveGripStats(vs_InventoryGrip* target, vs_Equipment const* source);
+void vs_battle_saveGemStats(vs_InventoryGem* target, vs_Equipment const* source);
+void vs_battle_copyWeaponStats(vs_InventoryWeapon* target, vs_Weapon* source);
+void vs_battle_copyShieldStats(vs_InventoryShield* target, vs_Shield* source);
+void vs_battle_copyArmorStats(vs_InventoryArmor* target, vs_Armor* source);
+void vs_battle_copyAccessoryStats(vs_InventoryArmor* target, vs_Accessory const* source);

@@ -623,7 +623,7 @@ exit:
     s1->unk0.position.vz = (s1->unk0.currentTile.z << 7) + 0x40;
     s1->unk0.position.vy =
         func_800A6EE8(&s1->unk0.position, 0, 0, 1) - (arg0->variant << 7);
-    func_800A0104(arg0->index, arg0->material);
+    setCubeOrientation(arg0->index, arg0->material);
     func_800E6898(s1);
     s1->cubeState.magnetState = 0;
 
@@ -4067,9 +4067,9 @@ int func_800A0024(int arg0, vs_ActorPosition* arg1)
     return 0;
 }
 
-int func_800A0104(int index, int orientation)
+int setCubeOrientation(int actorSlot, int orientation)
 {
-    Cube* obj = vs_battle_cubes[index];
+    Cube* obj = vs_battle_cubes[actorSlot];
 
     if ((obj == NULL) || (obj->cubeState.cubeType >= cubePush)) {
         return -1;
@@ -4754,7 +4754,7 @@ VS_HIDDEN(func_8009FE74);
 VS_HIDDEN(attachActor);
 VS_HIDDEN(detachActor);
 VS_HIDDEN(func_800A0024);
-VS_HIDDEN(func_800A0104);
+VS_HIDDEN(setCubeOrientation);
 VS_HIDDEN(queueActorAnimation);
 VS_HIDDEN(setActorAnimationFromFrame);
 VS_HIDDEN(func_800A0870);

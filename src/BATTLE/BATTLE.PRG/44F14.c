@@ -2169,7 +2169,7 @@ int func_800B101C(Cube* object)
         }
 
         if (frame == 14) {
-            func_800A0104(object->unk0.unkF, object->cubeState.orientation);
+            setCubeOrientation(object->unk0.unkF, object->cubeState.orientation);
             goto complete;
         }
     } else if (value == 248) {

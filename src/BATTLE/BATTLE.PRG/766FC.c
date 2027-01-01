@@ -113,14 +113,14 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
     case 3:
         actor->command = actorCommandTurn;
         actor->commandArgs.turn.facing = arg0->unk188 & 0xFFF;
-        actor->commandArgs.turn.step = arg0->unkBA;
+        actor->commandArgs.turn.step = arg0->trackingTurnStep;
         return;
 
     case 4:
         model = arg0->unk58;
         target = arg0->unk18A & 0xFFF;
         diff = (target - (model->unk0.unk14 + model->unk0.facing)) & 0xFFF;
-        step = arg0->unk13A;
+        step = arg0->currentTurnStep;
 
         if (diff < ONE / 2) {
             sign = 1;
@@ -266,7 +266,7 @@ void func_800DEEFC(func_800E78F4_t* arg0, int arg1)
     case 16:
         actor->command = actorCommandTurnHead;
         actor->commandArgs.head.yaw = arg0->unk188;
-        actor->commandArgs.head.speed = arg0->unk13A;
+        actor->commandArgs.head.speed = arg0->currentTurnStep;
         return;
 
     case 17:

@@ -42,7 +42,7 @@ static u_short D_800F17C8[][2] = {
     { 514, 0 },
 };
 
-static u_char D_800F17D8[] = { 0, 4, 8, 16 };
+static u_char trackingSpeeds[] = { 0, 4, 8, 16 };
 
 int func_800E5568(vs_Range* arg0)
 {
@@ -216,7 +216,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     arg0->unkB0 = D_800F17C8[arg1->unk0_8][0];
     step = arg0->unk94 > 128 ? 32 : 128;
 
-    arg0->unkBA = step * D_800F17D8[arg1->unk0_2] / 16;
+    arg0->trackingTurnStep = step * trackingSpeeds[arg1->trackingSpeed] / 16;
     arg0->unk23 = 1;
     arg0->unk21 = arg1->unk0_24;
     arg0->unk22 = arg1->unk0_23;
@@ -367,11 +367,11 @@ int func_800E6178(vs_Actor* actor, short arg1)
     }
 
     if (radius > 128) {
-        state->unk13C = 32;
+        state->fullTurnStep = 32;
         state->unk94 = radius;
     } else {
         radius = state->unk92;
-        state->unk13C = 128;
+        state->fullTurnStep = 128;
         state->unk94 = radius;
     }
 

@@ -312,7 +312,7 @@ int func_800E4180(func_800E78F4_t* state, int chance, int type, int slot)
 
     state->unk474[slot * 2] = kind;
     state->unk474[slot * 2 + 1] = timer - 1;
-    state->unk13A = 64;
+    state->currentTurnStep = 64;
 
     if (type == 2) {
         state->unk188 = timer >= 11 ? 1280 : 0;

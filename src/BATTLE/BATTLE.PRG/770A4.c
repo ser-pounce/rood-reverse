@@ -248,7 +248,7 @@ int func_800DFBCC(func_800E78F4_t* arg0, int index, int area)
                 arg0->unk18A =
                     ratan2(arg0->unk4C.vx - arg0->unk17C, arg0->unk4C.vz - arg0->unk180)
                     & 0xFFF;
-                arg0->unk13A = arg0->unk13C;
+                arg0->currentTurnStep = arg0->fullTurnStep;
                 return 4;
             }
 
@@ -1542,7 +1542,7 @@ int func_800E2B2C(func_800E78F4_t* arg0, int arg1)
         return 1;
     }
 
-    if (!arg0->unkBA) {
+    if (!arg0->trackingTurnStep) {
         return 0;
     }
 
@@ -1568,7 +1568,7 @@ int func_800E2B2C(func_800E78F4_t* arg0, int arg1)
         return 0;
     }
 
-    arg0->unk13A = arg0->unkBA;
+    arg0->currentTurnStep = arg0->trackingTurnStep;
 
     if (((model->unk0.facing + model->unk0.unk14) & 0xFFF) == (arg0->unk18A & 0xFFF)) {
         if (!arg0->unk1A4[arg1].unk0_5) {
@@ -1610,13 +1610,13 @@ void func_800E2CCC(func_800E78F4_t* arg0)
                 arg0->unk4C.vz - vs_battle_shpModels[arg0->unk15C]->unk0.position.vz)
             & 0xFFF;
         arg0->unk18A = direction;
-        arg0->unk13A = arg0->unk13C;
+        arg0->currentTurnStep = arg0->fullTurnStep;
         func_800DEEFC(arg0, 4);
     } else if (arg0->unk9) {
         direction =
             ratan2(arg0->unk4C.vx - arg0->unk158, arg0->unk4C.vz - arg0->unk15A) & 0xFFF;
         arg0->unk188 = direction;
-        arg0->unk13A = arg0->unk13C;
+        arg0->currentTurnStep = arg0->fullTurnStep;
         func_800DEEFC(arg0, 3);
     } else {
         int i;
@@ -1652,7 +1652,7 @@ void func_800E2CCC(func_800E78F4_t* arg0)
             func_800DEEFC(arg0, 0);
         } else {
             arg0->unk18A = bestDirection * (ONE / 8);
-            arg0->unk13A = arg0->unk13C;
+            arg0->currentTurnStep = arg0->fullTurnStep;
             func_800DEEFC(arg0, 4);
         }
     }

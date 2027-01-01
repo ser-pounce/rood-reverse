@@ -230,7 +230,7 @@ typedef struct func_800E78F4_t {
     u_char unkB3;
     int unkB4;
     short unkB8;
-    u_short unkBA;
+    u_short trackingTurnStep;
     short unkBC;
     short unkBE;
     u_short unkC0;
@@ -295,8 +295,8 @@ typedef struct func_800E78F4_t {
     char unk132[2];
     vs_TilePosition unk134;
     u_short unk138;
-    u_short unk13A;
-    u_short unk13C;
+    u_short currentTurnStep;
+    u_short fullTurnStep;
     char unk13E;
     u_char unk13F;
     func_800DCAA0_t unk140;

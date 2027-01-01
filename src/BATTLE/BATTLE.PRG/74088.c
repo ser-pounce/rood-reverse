@@ -307,7 +307,8 @@ void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
             func_800DC19C(arg0);
         }
 
-        if (arg0->unk30 && (arg0->unk20 == 0 || source == 0)) {
+        if (arg0->acquiresPermanentAggro
+            && (arg0->acquiresTemporaryAggro == 0 || source == 0)) {
             func_800DC784(arg0, source);
         } else if (arg0->relations[source].attitude != attitudeHostile) {
             if (other->relations[actorSlot].unk0_20) {
@@ -318,7 +319,7 @@ void func_800DD000(func_800E78F4_t* arg0, ActionOutcome* arg1)
                 arg0->relations[source].unk0_20 = 127;
                 arg0->relations[source].unk0_28 = arg0->relations[source].attitude;
 
-                if (arg0->unk20) {
+                if (arg0->acquiresTemporaryAggro) {
                     func_800DC784(arg0, source);
                 }
             }

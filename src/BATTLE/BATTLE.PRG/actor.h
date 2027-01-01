@@ -151,8 +151,8 @@ typedef struct {
     u_int allegiance : 2;
     u_int dropsAggroOnTargetLost : 1;
     u_int acquiresAllyAggro : 1;
-    u_int unk0_25 : 1;
-    u_int unk0_26 : 1;
+    u_int acquiresPermanentAggro : 1;
+    u_int acquiresTemporaryAggro : 1;
     u_int unk0_27 : 1;
     u_int unk0_28 : 2;
     u_int unk0_30 : 2;

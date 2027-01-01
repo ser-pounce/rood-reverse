@@ -26,7 +26,7 @@ void func_800DC19C(func_800E78F4_t* arg0)
 
     arg0->unk6C = NULL;
 
-    if (arg0->unk30 == 0) {
+    if (arg0->acquiresPermanentAggro == 0) {
         func_800D8260(arg0, 6, 40);
         func_800E48A8(arg0, 2, 128);
     }

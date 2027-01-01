@@ -167,7 +167,7 @@ typedef struct func_800E78F4_t {
     u_char unk1B;
     u_char unk1C;
     char unk1D[3];
-    u_char unk20;
+    u_char acquiresTemporaryAggro;
     u_char acquiresAllyAggro;
     u_char dropsAggroOnTargetLost;
     u_char unk23;
@@ -183,7 +183,7 @@ typedef struct func_800E78F4_t {
     u_char usesLongRangeAnchors;
     char unk2E;
     u_char unk2F;
-    u_char unk30;
+    u_char acquiresPermanentAggro;
     u_char unk31;
     u_char unk32;
     u_char turnsToRetreat;

@@ -637,10 +637,10 @@ static void setNextAbilityUnlockPointsRemaining(int row)
         points = 0;
     }
 
-    pos = (row + 206) | (66 << 16);
+    pos = (row + menuRowX + 12) | ((menuTopY + 3 * menuRowHeight) << 16);
 
-    pointsBuf[14] = 'T';
     pointsBuf[15] = 0;
+    pointsBuf[14] = 'T';
     pointsBuf[13] = 'P';
 
     i = 12;

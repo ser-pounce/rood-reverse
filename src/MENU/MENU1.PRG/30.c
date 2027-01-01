@@ -68,9 +68,10 @@ static void setNextArtUnlockPointsRemaining(int xOffset, int weaponCategory, int
         points = 0;
     }
 
-    pos = (xOffset + 206) | (((row * 16) + 50) << 16);
-    pointsBuf[14] = 'T';
+    pos = (xOffset + menuRowX + 12)
+        | ((menuTopY + (row + 2) * menuRowHeight) << 16);
     pointsBuf[15] = 0;
+    pointsBuf[14] = 'T';
     pointsBuf[13] = 'P';
 
     i = 12;

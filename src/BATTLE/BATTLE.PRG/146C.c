@@ -718,7 +718,7 @@ void vs_battle_applyWeaponStats(vs_Weapon* target, vs_WeaponData const* source)
                 target->classAffinityCurrent.affinity[1][i] =
                     source->blade.affinities[i] + source->gems[0].affinities[i]
                     + source->gems[1].affinities[i] + source->gems[2].affinities[i];
-        target->unk168[i] = 0;
+        target->affinityBuff[i] = 0;
     }
 
     for (i = 0; i < 24; ++i) {
@@ -773,7 +773,7 @@ void vs_battle_applyShieldStats(vs_Shield* target, vs_ShieldData* source)
                 target->classAffinityCurrent.affinity[1][i] =
                     source->base.affinities[i] + source->gems[0].affinities[i]
                     + source->gems[1].affinities[i] + source->gems[2].affinities[i];
-        target->unk134[i] = 0;
+        target->affinityBuff[i] = 0;
     }
 }
 
@@ -829,7 +829,7 @@ void applyArmorStats(vs_Armor* target, vs_ArmorData* source)
 
     for (i = 0; i < 7; ++i) {
         signed char v = source->equip.affinities[i];
-        target->unk88[i] = 0;
+        target->affinityBuff[i] = 0;
         target->classAffinityCurrent.affinity[1][i] = v;
         target->classAffinityCurrent.affinity[0][i] = v;
         target->classAffinityBaseline.affinity[i] = v;
@@ -9782,7 +9782,7 @@ void calculateArmorClassAffinity(vs_ActorStats* stats, int arg1)
         u_short v = stats->limbs[arg1].armor.armor.affinities[i];
         stats->limbs[arg1].armor.classAffinityCurrent.affinity[1][i] = v;
         stats->limbs[arg1].armor.classAffinityCurrent.affinity[0][i] =
-            v + stats->limbs[arg1].armor.unk88[i];
+            v + stats->limbs[arg1].armor.affinityBuff[i];
     }
 }
 
@@ -9804,7 +9804,7 @@ void calculateShieldClassAffinity(vs_ActorStats* stats)
                   + stats->shield.gems[2].affinities[i];
         stats->shield.classAffinityCurrent.affinity[1][i] = temp_v0_2;
         stats->shield.classAffinityCurrent.affinity[0][i] =
-            temp_v0_2 + stats->shield.unk134[i];
+            temp_v0_2 + stats->shield.affinityBuff[i];
     }
 }
 
@@ -9826,7 +9826,7 @@ void calculateWeaponClassAffinity(vs_ActorStats* stats)
             + stats->weapon.gems[1].affinities[i] + stats->weapon.gems[2].affinities[i];
         stats->weapon.classAffinityCurrent.affinity[1][i] = temp_v0_2;
         stats->weapon.classAffinityCurrent.affinity[0][i] =
-            temp_v0_2 + stats->weapon.unk168[i];
+            temp_v0_2 + stats->weapon.affinityBuff[i];
     }
 }
 
@@ -13798,8 +13798,8 @@ void func_80086754(int arg0, vs_ActorStats* stats)
                 }
             }
 
-            stats->weapon.unk168[statIncrease] = 0;
-            stats->weapon.unk168[statDecrease] = 0;
+            stats->weapon.affinityBuff[statIncrease] = 0;
+            stats->weapon.affinityBuff[statDecrease] = 0;
 
             calculateWeaponClassAffinity(stats);
         }
@@ -13860,8 +13860,8 @@ void func_80086754(int arg0, vs_ActorStats* stats)
                 }
             }
 
-            stats->shield.unk134[statIncrease] = 0;
-            stats->shield.unk134[statDecrease] = 0;
+            stats->shield.affinityBuff[statIncrease] = 0;
+            stats->shield.affinityBuff[statDecrease] = 0;
 
             calculateShieldClassAffinity(stats);
 
@@ -13890,8 +13890,8 @@ void func_80086754(int arg0, vs_ActorStats* stats)
                     }
                 }
 
-                stats->limbs[i].armor.unk88[statIncrease] = 0;
-                stats->limbs[i].armor.unk88[statDecrease] = 0;
+                stats->limbs[i].armor.affinityBuff[statIncrease] = 0;
+                stats->limbs[i].armor.affinityBuff[statDecrease] = 0;
 
                 calculateArmorClassAffinity(stats, i);
             }
@@ -13901,33 +13901,33 @@ void func_80086754(int arg0, vs_ActorStats* stats)
     }
 }
 
-void func_80086EA4(vs_ActorStats* stats, int arg1, int arg2, int arg3)
+void buffWeaponAffinity(vs_ActorStats* stats, int arg1, int arg2, int arg3)
 {
     if (stats->weapon.blade.id != 0) {
         stats->weapon.classAffinityCurrent.affinity[0][arg1] += arg3;
         stats->weapon.classAffinityCurrent.affinity[0][arg2] -= arg3;
-        stats->weapon.unk168[arg1] = arg3;
-        stats->weapon.unk168[arg2] = -arg3;
+        stats->weapon.affinityBuff[arg1] = arg3;
+        stats->weapon.affinityBuff[arg2] = -arg3;
     }
 }
 
-void func_80086EF4(vs_ActorStats* stats, int arg1, int arg2, int arg3)
+void buffDefenseAffinity(vs_ActorStats* stats, int arg1, int arg2, int arg3)
 {
     int i;
 
     if (stats->shield.base.id != 0) {
         stats->shield.classAffinityCurrent.affinity[0][arg1] += arg3;
         stats->shield.classAffinityCurrent.affinity[0][arg2] -= arg3;
-        stats->shield.unk134[arg1] = arg3;
-        stats->shield.unk134[arg2] = -arg3;
+        stats->shield.affinityBuff[arg1] = arg3;
+        stats->shield.affinityBuff[arg2] = -arg3;
     }
 
     for (i = 0; i < 6; ++i) {
         if (stats->limbs[i].armor.armor.id != 0) {
             stats->limbs[i].armor.classAffinityCurrent.affinity[0][arg1] += arg3;
             stats->limbs[i].armor.classAffinityCurrent.affinity[0][arg2] -= arg3;
-            stats->limbs[i].armor.unk88[arg1] = arg3;
-            stats->limbs[i].armor.unk88[arg2] = -arg3;
+            stats->limbs[i].armor.affinityBuff[arg1] = arg3;
+            stats->limbs[i].armor.affinityBuff[arg2] = -arg3;
         }
     }
 }
@@ -14071,16 +14071,16 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
 
         switch (temp_a0) {
         case 0x200000:
-            func_80086EA4(stats, 1, 3, var_a3);
+            buffWeaponAffinity(stats, 1, 3, var_a3);
             break;
         case 0x400000:
-            func_80086EA4(stats, 2, 4, var_a3);
+            buffWeaponAffinity(stats, 2, 4, var_a3);
             break;
         case 0x800000:
-            func_80086EA4(stats, 3, 1, var_a3);
+            buffWeaponAffinity(stats, 3, 1, var_a3);
             break;
         case 0x01000000:
-            func_80086EA4(stats, 4, 2, var_a3);
+            buffWeaponAffinity(stats, 4, 2, var_a3);
             break;
         }
     }
@@ -14097,16 +14097,16 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
 
         switch (temp_a0) {
         case 0x2000000:
-            func_80086EF4(stats, 1, 3, var_a3);
+            buffDefenseAffinity(stats, 1, 3, var_a3);
             break;
         case 0x4000000:
-            func_80086EF4(stats, 2, 4, var_a3);
+            buffDefenseAffinity(stats, 2, 4, var_a3);
             break;
         case 0x8000000:
-            func_80086EF4(stats, 3, 1, var_a3);
+            buffDefenseAffinity(stats, 3, 1, var_a3);
             break;
         case 0x10000000:
-            func_80086EF4(stats, 4, 2, var_a3);
+            buffDefenseAffinity(stats, 4, 2, var_a3);
             break;
         }
     }

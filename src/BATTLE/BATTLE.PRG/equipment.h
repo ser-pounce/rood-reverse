@@ -67,7 +67,7 @@ typedef struct {
     /* 0x122 */ u_short baseAgility;
     /* 0x124 */ vs_Range range;
     /* 0x128 */ vs_ClassAffinityCurrent classAffinityCurrent;
-    /* 0x168 */ short unk168[8];
+    /* 0x168 */ short affinityBuff[8];
     /* 0x178 */ vs_ClassAffinityBaseline classAffinityBaseline;
     /* 0x198 */
 } vs_Weapon;
@@ -92,7 +92,7 @@ typedef struct {
     /* 0x0EE */ u_short baseAgility;
     /* 0x0F0 */ char types[4];
     /* 0x0F4 */ vs_ClassAffinityCurrent classAffinityCurrent;
-    /* 0x134 */ short unk134[8];
+    /* 0x134 */ short affinityBuff[8];
     /* 0x144 */ vs_ClassAffinityBaseline classAffinityBaseline;
     /* 0x164 */
 } vs_Shield;
@@ -109,7 +109,7 @@ typedef struct {
     /* 0x3E */ u_short baseAgility;
     /* 0x40 */ u_short types[4];
     /* 0x48 */ vs_ClassAffinityCurrent classAffinityCurrent;
-    /* 0x88 */ short unk88[8];
+    /* 0x88 */ short affinityBuff[8];
     /* 0x98 */ char dropRate;
     /* 0x99 */ char unk99;
     /* 0x9A */ u_char index;

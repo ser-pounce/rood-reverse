@@ -804,9 +804,9 @@ void applyArmorStats(vs_Armor* target, vs_ArmorData* source)
 {
     int i;
 
-    vs_main_memcpy(&target->armor, &source->equip, sizeof target->armor);
+    vs_main_memcpy(&target->base, &source->equip, sizeof target->base);
 
-    target->armor.material = source->material;
+    target->base.material = source->material;
     target->currentDp = source->equip.currentDp;
     target->maxDp = source->equip.maxDp;
     target->currentStr = target->baseStr = source->equip.strength;
@@ -1279,9 +1279,9 @@ void vs_battle_copyShieldStats(vs_InventoryShield* target, vs_Shield* source)
 
 void vs_battle_copyArmorStats(vs_InventoryArmor* target, vs_Armor* source)
 {
-    if (source->armor.id != 0) {
-        source->armor.currentDp = source->currentDp;
-        copyEquipmentStats(target, &source->armor);
+    if (source->base.id != 0) {
+        source->base.currentDp = source->currentDp;
+        copyEquipmentStats(target, &source->base);
     }
 }
 
@@ -1316,16 +1316,16 @@ int dropWeaponRand(vs_LootedWeapon* looted, vs_Weapon* base)
     return 0;
 }
 
-int dropShieldRand(vs_LootedShield* looted, vs_Shield* base)
+int dropShieldRand(vs_LootedShield* looted, vs_Shield* shield)
 {
-    if (vs_main_getRand(0xFF) < base->dropRate) {
+    if (vs_main_getRand(0xFF) < shield->dropRate) {
         int i;
 
-        copyEquipmentStats(&looted->shield, &base->base);
+        copyEquipmentStats(&looted->shield, &shield->base);
 
         for (i = 0; i < 3; ++i) {
-            if (base->gems[i].id != 0) {
-                vs_battle_saveGemStats(&looted->gems[i], &base->gems[i]);
+            if (shield->gems[i].id != 0) {
+                vs_battle_saveGemStats(&looted->gems[i], &shield->gems[i]);
             }
         }
 
@@ -1349,15 +1349,15 @@ int dropAccessoryRand(LootedAccessory* looted, vs_Accessory* base)
     return 0;
 }
 
-int dropArmorRand(LootedArmor* looted, vs_Armor* base)
+int dropArmorRand(LootedArmor* looted, vs_Armor* armor)
 {
-    if (vs_main_getRand(0xFF) < base->dropRate) {
+    if (vs_main_getRand(0xFF) < armor->dropRate) {
         int i;
 
         for (i = 0; i < 2; ++i) {
             if (looted[i].armor.id == 0) {
 
-                copyEquipmentStats(&looted[i].armor, &base->armor);
+                copyEquipmentStats(&looted[i].armor, &armor->base);
 
                 looted[i].difficultyFlags = 3;
                 return 1;
@@ -1422,7 +1422,7 @@ void dropLoot(vs_Actor* enemy)
         dropAccessoryRand(&lootList->loot.accessory, &stats->accessory);
 
     for (i = 0; i < 6; ++i) {
-        if (stats->limbs[i].armor.armor.id != 0) {
+        if (stats->limbs[i].armor.base.id != 0) {
             lootList->actorSlot |=
                 dropArmorRand(lootList->loot.armor, &stats->limbs[i].armor);
         }
@@ -9771,13 +9771,13 @@ void calculateArmorClassAffinity(vs_ActorStats* stats, int arg1)
     int i;
 
     for (i = 0; i < 6; ++i) {
-        u_short v = stats->limbs[arg1].armor.armor.classes[i];
+        u_short v = stats->limbs[arg1].armor.base.classes[i];
         stats->limbs[arg1].armor.classAffinity.class.unbuffed[i] = v;
         stats->limbs[arg1].armor.classAffinity.class.buffed[i] = v;
     }
 
     for (i = 0; i < 7; ++i) {
-        u_short v = stats->limbs[arg1].armor.armor.affinities[i];
+        u_short v = stats->limbs[arg1].armor.base.affinities[i];
         stats->limbs[arg1].armor.classAffinity.affinity.unbuffed[i] = v;
         stats->limbs[arg1].armor.classAffinity.affinity.buffed[i] =
             v + stats->limbs[arg1].armor.affinityBuff[i];
@@ -10380,7 +10380,7 @@ int hitPrerequisiteCanApplyEquipDown(vs_Action* arg0, u_char* arg1)
     stats = vs_battle_actors[*arg1]->stats;
 
     for (i = 0; i < 6; ++i) {
-        if (stats->limbs[i].armor.armor.id != 0) {
+        if (stats->limbs[i].armor.base.id != 0) {
             hasEquipment = 1;
         }
     }
@@ -10434,7 +10434,7 @@ int hitPrerequisiteCanApplyEquipUp(vs_Action* arg0, u_char* arg1)
     stats = vs_battle_actors[*arg1]->stats;
 
     for (i = 0; i < 6; ++i) {
-        if (stats->limbs[i].armor.armor.id != 0) {
+        if (stats->limbs[i].armor.base.id != 0) {
             hasEquipment = 1;
         }
     }
@@ -10538,7 +10538,7 @@ int hitPrerequisiteCanApplyAirDefenseUp(UNUSED vs_Action* action, u_char* arg1)
         vs_ActorStats* stats = vs_battle_actors[*arg1]->stats;
 
         for (i = 0; i < 6; ++i) {
-            if (stats->limbs[i].armor.armor.id != 0) {
+            if (stats->limbs[i].armor.base.id != 0) {
                 hasArmor = 1;
             }
         }
@@ -10562,7 +10562,7 @@ int hitPrerequisiteCanApplyFireDefenseUp(UNUSED vs_Action* action, u_char* arg1)
         vs_ActorStats* stats = vs_battle_actors[*arg1]->stats;
 
         for (i = 0; i < 6; ++i) {
-            if (stats->limbs[i].armor.armor.id != 0) {
+            if (stats->limbs[i].armor.base.id != 0) {
                 hasArmor = 1;
             }
         }
@@ -10585,7 +10585,7 @@ int hitPrerequisiteCanApplyEarthDefenseUp(UNUSED vs_Action* action, u_char* arg1
         vs_ActorStats* stats = vs_battle_actors[*arg1]->stats;
 
         for (i = 0; i < 6; ++i) {
-            if (stats->limbs[i].armor.armor.id != 0) {
+            if (stats->limbs[i].armor.base.id != 0) {
                 hasArmor = 1;
             }
         }
@@ -10608,7 +10608,7 @@ int hitPrerequisiteCanApplyWaterDefenseUp(UNUSED vs_Action* action, u_char* arg1
         vs_ActorStats* stats = vs_battle_actors[*arg1]->stats;
 
         for (i = 0; i < 6; ++i) {
-            if (stats->limbs[i].armor.armor.id != 0) {
+            if (stats->limbs[i].armor.base.id != 0) {
                 hasArmor = 1;
             }
         }
@@ -11238,7 +11238,7 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
         }
 
         for (i = 0; i < 6; ++i) {
-            if ((stats->limbs[i].maxHp != 0) && (stats->limbs[i].armor.armor.id != 0)) {
+            if ((stats->limbs[i].maxHp != 0) && (stats->limbs[i].armor.base.id != 0)) {
                 sp10[var_a0++] = i;
             }
         }
@@ -11258,7 +11258,7 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
     case 8:
     case 11:
     case 12:
-        if (stats->limbs[arg4].maxHp && (stats->limbs[arg4].armor.armor.id != 0)) {
+        if (stats->limbs[arg4].maxHp && (stats->limbs[arg4].armor.base.id != 0)) {
             sp10[var_a0++] = arg4;
         }
 
@@ -11287,7 +11287,7 @@ void func_80080C9C(vs_Action* arg0, vs_ActorStats* stats, int arg2, int arg3, in
         calculateShieldClassAffinity(stats);
     } else {
 
-        equipment = &stats->limbs[temp_s2].armor.armor;
+        equipment = &stats->limbs[temp_s2].armor.base;
 
         if (equipment->id != 0) {
             if (arg2 != 0) {
@@ -13732,7 +13732,7 @@ void func_80086754(int arg0, vs_ActorStats* stats)
         }
 
         for (i = 0; i < 6; ++i) {
-            if (stats->limbs[i].armor.armor.id != 0) {
+            if (stats->limbs[i].armor.base.id != 0) {
                 stats->limbs[i].armor.currentStr = stats->limbs[i].armor.baseStr;
                 stats->limbs[i].armor.currentInt = stats->limbs[i].armor.baseInt;
             }
@@ -13861,22 +13861,22 @@ void func_80086754(int arg0, vs_ActorStats* stats)
             calculateShieldClassAffinity(stats);
 
             for (i = 0; i < 6; ++i) {
-                if (stats->limbs[i].armor.armor.id != 0) {
+                if (stats->limbs[i].armor.base.id != 0) {
 
-                    if ((stats->limbs[i].armor.armor.affinities[statIncrease] < 50)
+                    if ((stats->limbs[i].armor.base.affinities[statIncrease] < 50)
                         && (vs_main_getRand(8) == 0)) {
 
-                        ++stats->limbs[i].armor.armor.affinities[statIncrease];
+                        ++stats->limbs[i].armor.base.affinities[statIncrease];
 
                         if (stats->actorSlot == 0) {
                             func_80096768(stats->limbs[i].nameIndex, statIncrease + 6, 1);
                         }
                     }
 
-                    if ((stats->limbs[i].armor.armor.affinities[statDecrease] > -100)
+                    if ((stats->limbs[i].armor.base.affinities[statDecrease] > -100)
                         && (vs_main_getRand(16) == 0)) {
 
-                        --stats->limbs[i].armor.armor.affinities[statDecrease];
+                        --stats->limbs[i].armor.base.affinities[statDecrease];
 
                         if (stats->actorSlot == 0) {
                             func_80096768(
@@ -13918,7 +13918,7 @@ void buffDefenseAffinity(vs_ActorStats* stats, int arg1, int arg2, int arg3)
     }
 
     for (i = 0; i < 6; ++i) {
-        if (stats->limbs[i].armor.armor.id != 0) {
+        if (stats->limbs[i].armor.base.id != 0) {
             stats->limbs[i].armor.classAffinity.affinity.buffed[arg1] += arg3;
             stats->limbs[i].armor.classAffinity.affinity.buffed[arg2] -= arg3;
             stats->limbs[i].armor.affinityBuff[arg1] = arg3;
@@ -14021,7 +14021,7 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
         }
 
         for (i = 0; i < 6; ++i) {
-            if (stats->limbs[i].armor.armor.id != 0) {
+            if (stats->limbs[i].armor.base.id != 0) {
                 stats->limbs[i].armor.currentStr -= var_a3;
             }
         }
@@ -14044,7 +14044,7 @@ void func_80086FA8(int arg0, vs_ActorStats* stats)
         }
 
         for (i = 0; i < 6; ++i) {
-            if (stats->limbs[i].armor.armor.id != 0) {
+            if (stats->limbs[i].armor.base.id != 0) {
                 stats->limbs[i].armor.currentStr += var_a3;
             }
         }

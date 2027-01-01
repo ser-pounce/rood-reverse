@@ -80,7 +80,6 @@ typedef struct {
     char wepId;
     char dropRate;
     u_char index;
-    char unkDB;
     u_short currentPp;
     u_short maxPp;
     u_short currentDp;
@@ -98,7 +97,7 @@ typedef struct {
 } vs_Shield;
 
 typedef struct {
-    vs_Equipment armor;
+    vs_Equipment base;
     u_short currentDp;
     u_short maxDp;
     short currentStr;
@@ -113,7 +112,6 @@ typedef struct {
     char dropRate;
     char unk99;
     u_char index;
-    u_char unk9B;
     vs_ClassAffinityBaseline classAffinityBaseline;
 } vs_Armor;
 

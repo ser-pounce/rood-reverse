@@ -112,7 +112,7 @@ static void drawArmorInfo(vs_Armor* armor)
 
     vs_mainMenu_resetStats();
 
-    if (armor->armor.id != 0) {
+    if (armor->base.id != 0) {
         int i;
 
         vs_battle_memcpy(vs_mainMenu_equipmentStats, &armor->classAffinity,
@@ -1639,7 +1639,7 @@ static int equipmentDetailScreen(int row)
 
                 default:
                     if ((var_s2 - 2) >= limbs
-                        || (stats->limbs[var_s2 - 2].armor.armor.id != 0)) {
+                        || (stats->limbs[var_s2 - 2].armor.base.id != 0)) {
                         equipmentCount = 0;
                     }
                 }
@@ -1948,7 +1948,7 @@ static int equipmentScreen(int element)
             rowType = temp_s5 | 0xF400;
 
             if ((i - 2) < limbCount) {
-                if (limbs->armor.armor.id != 0) {
+                if (limbs->armor.base.id != 0) {
                     vs_mainMenu_setArmorRow(&limbs->armor, &rowStrings[i * 2],
                         &rowTypes[i], equipmentDescriptions[i]);
                 }

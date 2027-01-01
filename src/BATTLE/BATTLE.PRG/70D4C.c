@@ -30,7 +30,8 @@ int func_800D954C(func_800E78F4_t* arg0, vs_TilePosition arg1)
         return 0;
     }
 
-    if ((*(u_short(**)[32])0x1F8003C0)[z][x] & ((arg0->unk32 << 8) | 0x80B0)) {
+    if ((*(u_short(**)[32])0x1F8003C0)[z][x]
+        & ((arg0->trapAvoidanceMask << 8) | 0x80B0)) {
         return 0;
     }
 
@@ -304,7 +305,7 @@ int func_800D9B6C(func_800E78F4_t* arg0, int arg1)
                 cell = tile & 0xF;
 
                 if (((tile >> 4) & (arg0->unk6 ^ 1)) || (tile & 0xA0)
-                    || (arg0->unk32 & (tile >> 8))) {
+                    || (arg0->trapAvoidanceMask & (tile >> 8))) {
                     blocked = 1;
                 } else if ((arg0->usesRegionRoutes & (arg0->unk2 ^ 1))
                            && ((*(u_short(**)[32])0x1F8003C0)[z][x] & 0xF) != cell

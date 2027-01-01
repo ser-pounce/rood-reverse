@@ -184,8 +184,8 @@ typedef struct func_800E78F4_t {
     char unk2E;
     enum ActorRetreatCondition retreatCondition : 8;
     u_char acquiresPermanentAggro;
-    u_char unk31;
-    u_char unk32;
+    u_char trapAwareness;
+    u_char trapAvoidanceMask;
     u_char turnsToRetreat;
     vs_TilePosition unk34;
     vs_TilePosition unk38;

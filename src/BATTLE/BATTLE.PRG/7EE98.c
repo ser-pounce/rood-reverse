@@ -372,7 +372,15 @@ int func_800E7F8C(func_800E78F4_t* arg0)
     return 1;
 }
 
-const u_char D_80069C18[] = { 4, 5, 5, 7 };
+enum TrapTileBit {
+    trapTileClass0 = 1 << 0,
+    trapTileClass1 = 1 << 1,
+    trapTileRevealed = 1 << 2
+};
+
+const u_char trapAvoidanceMasks[] = { trapTileRevealed, trapTileRevealed | trapTileClass0,
+    trapTileRevealed | trapTileClass0,
+    trapTileRevealed | trapTileClass0 | trapTileClass1 };
 
 const u_int detectionRanges[] = { 0x24000, 0x40000, 0x90000, 0xC4000, 0x100000, 0x240000,
     0x310000, 0x4000000 };
@@ -382,6 +390,6 @@ const WanderTiming wanderTimings[] = { { 40, 5400, 6 }, { 40, 30, 6 }, { 240, 60
 
 VS_HIDDEN(D_800F5920);
 VS_HIDDEN(func_800E7F8C);
-VS_HIDDEN(D_80069C18);
+VS_HIDDEN(trapAvoidanceMasks);
 VS_HIDDEN(detectionRanges);
 VS_HIDDEN(wanderTimings);

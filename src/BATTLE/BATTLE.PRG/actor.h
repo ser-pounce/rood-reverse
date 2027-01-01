@@ -162,7 +162,7 @@ typedef struct {
     u_int acquiresTemporaryAggro : 1;
     u_int charmable : 1;
     enum ActorRetreatCondition retreatCondition : 2;
-    u_int unk0_30 : 2;
+    u_int trapAwareness : 2;
 } ActorAiTraits;
 
 enum ActorCommandState {

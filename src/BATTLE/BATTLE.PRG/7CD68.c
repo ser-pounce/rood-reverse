@@ -212,7 +212,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     arg0->dropsAggroOnTargetLost = arg1->dropsAggroOnTargetLost;
     arg0->allegiance = arg1->allegiance;
     arg0->retreatCondition = arg1->retreatCondition;
-    arg0->unk31 = arg1->unk0_30;
+    arg0->trapAwareness = arg1->trapAwareness;
     arg0->acquiresTemporaryAggro = arg1->acquiresTemporaryAggro;
     arg0->moveTime = wanderTimings[arg1->wanderPattern].moveTime;
     arg0->restTime = wanderTimings[arg1->wanderPattern].restTime;
@@ -221,7 +221,7 @@ void func_800E5A9C(func_800E78F4_t* arg0, ActorAiTraits* arg1)
     arg0->acquiresPermanentAggro = arg1->acquiresPermanentAggro;
 
     if (!(arg0->unk15E & 0xC0)) {
-        arg0->unk32 = D_80069C18[arg0->unk31];
+        arg0->trapAvoidanceMask = trapAvoidanceMasks[arg0->trapAwareness];
     }
 
     arg0->turnsToRetreat = arg1->turnsToRetreat;

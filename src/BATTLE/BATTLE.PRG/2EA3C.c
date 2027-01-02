@@ -285,7 +285,7 @@ static void func_80097AEC(
     func_80097AEC(ctx, 0, &m01, v0, v1);
 }
 
-static void func_80097CF0(SubdivContext* ctx, int depth, SubdivVertex* v0,
+static void subdivideQuad(SubdivContext* ctx, int depth, SubdivVertex* v0,
     SubdivVertex* v1, SubdivVertex* v2, SubdivVertex* v3)
 {
     SubdivVertex m01;
@@ -361,10 +361,10 @@ static void func_80097CF0(SubdivContext* ctx, int depth, SubdivVertex* v0,
     m02.sz = sz1;
 
     --depth;
-    func_80097CF0(ctx, depth, v0, &m01, &m02, &mc);
-    func_80097CF0(ctx, depth, v1, &m01, &m31, &mc);
-    func_80097CF0(ctx, depth, v3, &m32, &m31, &mc);
-    func_80097CF0(ctx, depth, v2, &m32, &m02, &mc);
+    subdivideQuad(ctx, depth, v0, &m01, &m02, &mc);
+    subdivideQuad(ctx, depth, v1, &m01, &m31, &mc);
+    subdivideQuad(ctx, depth, v3, &m32, &m31, &mc);
+    subdivideQuad(ctx, depth, v2, &m32, &m02, &mc);
 
     func_80097AEC(ctx, 0, v2, &m32, v3);
     func_80097AEC(ctx, 0, v2, v0, &m02);
@@ -640,7 +640,7 @@ static void func_80097388(SubdivContext* ctx, const MeshHeader* mesh, int vertex
             ctx->code = quad->color[0].cd & ~1;
             ctx->clut = quad->clut;
             ctx->tpage = quad->tpage;
-            func_80097CF0(ctx, subdivDepth, &v0, &v1, &v2, &v3);
+            subdivideQuad(ctx, subdivDepth, &v0, &v1, &v2, &v3);
         } else {
             POLY_GT4* poly = (POLY_GT4*)ctx->nextPrim;
             int otz;

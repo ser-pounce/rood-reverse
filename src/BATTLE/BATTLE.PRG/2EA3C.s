@@ -406,7 +406,7 @@ glabel func_80097388
     srl        $t5, 24
     sll        $t5, 8
     or         $t4, $t5
-    jal        func_80097CF0
+    jal        subdivideQuad
      sh        $t4, 0x6($s2)
     addu       $fp, 0x64
     lw         $s0, 0x0($fp)
@@ -717,7 +717,7 @@ glabel func_80097AEC
      addu      $fp, 0x2C
 endlabel func_80097AEC
 
-glabel func_80097CF0
+glabel subdivideQuad
     addu       $fp, -0x2C
     sw         $ra, 0x0($fp)
     sw         $t0, 0x4($fp)
@@ -844,16 +844,16 @@ glabel func_80097CF0
     swc2       $13, 0xC($t7)
     swc2       $17, 0x10($t6)
     swc2       $18, 0x10($t7)
-    jal        func_80097CF0
+    jal        subdivideQuad
      sw        $t8, 0x10($fp)
     sw         $t1, 0x4($fp)
-    jal        func_80097CF0
+    jal        subdivideQuad
      sw        $t5, 0xC($fp)
     sw         $t3, 0x4($fp)
-    jal        func_80097CF0
+    jal        subdivideQuad
      sw        $t6, 0x8($fp)
     sw         $t2, 0x4($fp)
-    jal        func_80097CF0
+    jal        subdivideQuad
      sw        $t7, 0xC($fp)
     sw         $zero, 0x0($fp)
     jal        func_80097AEC
@@ -882,7 +882,7 @@ glabel func_80097CF0
     lw         $t9, 0x28($fp)
     jr         $ra
      addu      $fp, 0x2C
-endlabel func_80097CF0
+endlabel subdivideQuad
 
 glabel func_80097F70
     lbu        $s3, 0x8($s0)
@@ -2405,3 +2405,4 @@ glabel func_80099514
 endlabel func_80099514
 
 .hidden renderSkybox
+.hidden subdivideQuad

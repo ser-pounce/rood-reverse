@@ -946,7 +946,7 @@ static int appendCircleVertices(int angle, int index)
     return index;
 }
 
-int func_800C2368(int step, int radius, int index)
+static int appendSpiralVertices(int step, int radius, int index)
 {
     short* basis = VS_SCRATCH_AT(short*, 0x398);
     int base;
@@ -1041,7 +1041,8 @@ void func_800C253C(int type)
             index = appendArcVertices((command >> 6) & 0x1C, i, index);
             break;
         case 1:
-            index = func_800C2368(command & 0x3FF, ((command >> 10) & 7) + 1, index);
+            index =
+                appendSpiralVertices(command & 0x3FF, ((command >> 10) & 7) + 1, index);
             break;
         case 2:
             src = &D_800EA2C4[command & 0x3FF];
